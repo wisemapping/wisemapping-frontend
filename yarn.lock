@@ -5584,7 +5584,7 @@ __metadata:
     "@wisemapping/mindplot": "npm:*"
     babel-jest: "npm:^30.5.2"
     cypress: "npm:^16.5.1"
-    emoji-picker-react: "npm:^4.22.3"
+    emoji-picker-react: "npm:^5.1.5"
     eslint: "npm:^10.17.0"
     eslint-config-prettier: "npm:^10.2.0"
     eslint-plugin-cypress: "npm:^7.2.1"
@@ -7227,14 +7227,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"emoji-picker-react@npm:^4.22.3":
-  version: 4.22.3
-  resolution: "emoji-picker-react@npm:4.22.3"
+"emoji-picker-react@npm:^5.1.5":
+  version: 5.1.5
+  resolution: "emoji-picker-react@npm:5.1.5"
   dependencies:
     shipstyles: "npm:1.0.0"
   peerDependencies:
     react: ">=16.8"
-  checksum: 10/175c427031d3d329db8701c167cf2cb44cda6fa92e8516e0cef1b918596d67c156f0b20d66cc584b85b56a7364f6009fef14d5fbb98dc4f5e0393cab053fb699
+  checksum: 10/2b9ce84db9247e8a3c6f9fe34228377880aff5e4ab0f886f88af4940404beeee6530fec401aca82e6235596858d91f54e9552fd78792ff0226e2b9f579695ae9
   languageName: node
   linkType: hard
 
