@@ -115,7 +115,9 @@ describe('AccountInfoDialog personal info', () => {
         field('lastname').value,
       ),
     );
-  });
+    // 400 keys, each re-rendering the form: a few seconds when the machine is busy, more than
+    // Jest's default 5s under the load of `yarn test`, which runs every package at once.
+  }, 20000);
 
   test('shows why the name could not be saved', async () => {
     const { client, onClose } = setup();
