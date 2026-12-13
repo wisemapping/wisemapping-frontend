@@ -87,7 +87,7 @@ const PAGES: PageUnderTest[] = [
     name: 'Maps',
     path: '/c/maps',
     waitUntilReady: () => {
-      cy.get('.MuiCard-root').should('have.length', 10);
+      cy.get('tbody tr').should('have.length', 10);
     },
   },
   {
