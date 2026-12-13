@@ -61,8 +61,8 @@
     "react-dom": "^19.0.0"
   },
   "devDependencies": {
-    "@babel/core": "^7.29.7",
-    "@babel/preset-env": "^7.29.7",
+    "@babel/core": "^8.1.7",
+    "@babel/preset-env": "^8.1.5",
     "@eslint-react/eslint-plugin": "^5.30.9",
     "@eslint/js": "^10.0.1",
     "@formatjs/cli": "^6.23.4",
