@@ -18,6 +18,8 @@
 
 /// <reference types="cypress" />
 
+import axe from 'axe-core';
+
 /** The `setupNodeEvents` of the Cypress config. It leaves the config unchanged. */
 const setupNodeEvents = (on: Cypress.PluginEvents): void => {
   on('task', {
@@ -32,6 +34,13 @@ const setupNodeEvents = (on: Cypress.PluginEvents): void => {
     table(rows: unknown) {
       console.table(rows);
       return null;
+    },
+    // axe.source is axe-core's own function, turned back into text with toString(), for
+    // cy.scanA11y to inject into the page it scans. It is read here, where Node loads axe-core
+    // as published: imported into a spec, it would be the spec bundler's rewrite of that
+    // function, which refers to the bundle's `exports` and throws in the page.
+    axeSource() {
+      return axe.source;
     },
   });
 };

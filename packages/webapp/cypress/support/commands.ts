@@ -18,21 +18,30 @@
 
 import '@testing-library/cypress/add-commands';
 
-import axe from 'axe-core';
+import type axe from 'axe-core';
 
 // Runs axe-core in the page under test and yields its violations (cypress/e2e/accessibility.cy.ts).
 // axe ships its own source (axe.source) to be injected into the page it scans: run from the spec's
-// frame, it would scan that frame instead.
+// frame, it would scan that frame instead. The source comes from the axeSource task
+// (cypress/plugins), not from importing axe-core here: see there why.
+type AxePage = Cypress.AUTWindow & { axe?: typeof axe };
+
+const runAxe = (page: AxePage): Promise<axe.Result[]> => {
+  if (!page.axe) {
+    throw new Error('axe-core could not be loaded into the page');
+  }
+  return page.axe.run(page.document).then((results) => results.violations);
+};
+
 Cypress.Commands.add('scanA11y', () =>
-  cy.window({ log: false }).then((win) => {
-    const page = win as typeof win & { axe?: typeof axe };
-    if (!page.axe) {
-      page.eval(axe.source);
+  cy.window({ log: false }).then((win): Cypress.Chainable<axe.Result[]> => {
+    const page: AxePage = win;
+    if (page.axe) {
+      return cy.wrap(runAxe(page), { log: false });
     }
-    const pageAxe = page.axe;
-    if (!pageAxe) {
-      throw new Error('axe-core could not be loaded into the page');
-    }
-    return pageAxe.run(win.document).then((results) => results.violations);
+    return cy.task<string>('axeSource', undefined, { log: false }).then((source) => {
+      page.eval(source);
+      return cy.wrap(runAxe(page), { log: false });
+    });
   }),
 );
