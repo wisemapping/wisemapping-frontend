@@ -191,7 +191,8 @@ describe('AccountInfoDialog password', () => {
     await waitFor(() =>
       expect(client.updateAccountPassword).toHaveBeenCalledWith(BURST_TEXT.slice(0, 39)),
     );
-  });
+    // 400 keys, as above.
+  }, 20000);
 
   test('shows why the password could not be changed', async () => {
     const { client } = await openPasswordTab();
@@ -287,7 +288,8 @@ describe('AccountInfoDialog account settings', () => {
     ).toBeTruthy();
     expect(field('deleteConfirmation').value).toBe(BURST_TEXT);
     expect(client.deleteAccount).not.toHaveBeenCalled();
-  });
+    // 200 keys, each re-rendering the dialog: more than Jest's default 5s under `yarn test`.
+  }, 20000);
 
   test('typing the phrase clears the "type the phrase" error', async () => {
     await openSettingsTab();
