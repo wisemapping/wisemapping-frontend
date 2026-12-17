@@ -31,8 +31,8 @@ const config = {
     '^@wisemapping/web2d$': '<rootDir>/../web2d/src/index.ts',
     '^@wisemapping/web2d/(.*)$': '<rootDir>/../web2d/src/$1',
   },
-  // Unit tests only: Cypress specs and the legacy bundle test run elsewhere.
-  testPathIgnorePatterns: ['/node_modules/', '/dist/', '/cypress/', '/__tests__/'],
+  // Unit tests only: Playwright specs and the legacy bundle test run elsewhere.
+  testPathIgnorePatterns: ['/node_modules/', '/dist/', '/playwright/', '/__tests__/'],
   // SvgIconAssets uses import.meta, which ts-jest can not compile; tests use a mock (see above).
   collectCoverageFrom: [
     'src/**/*.ts',
