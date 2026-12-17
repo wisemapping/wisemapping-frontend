@@ -427,8 +427,7 @@ describe('MapsManagement', () => {
         }),
       );
       await dialogClosed();
-      // jsdom lays out the multiline description slowly: 200 keys there take a few seconds.
-    }, 20000);
+    });
 
     test('refuses an empty title and can be cancelled', async () => {
       setup();

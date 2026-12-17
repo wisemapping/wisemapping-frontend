@@ -24,6 +24,10 @@ const config = {
   // that `yarn test:unit` needs no glob and behaves the same in every shell.
   testMatch: ['<rootDir>/test/unit/**/*.test.ts', '<rootDir>/test/unit/**/*.test.tsx'],
   setupFilesAfterEnv: ['<rootDir>/test/unit/setup.ts'],
+  // Tests that type a burst of 200-400 keys (test/unit/burst-typing.ts) re-render the form on
+  // each one: under a second or two alone, but past Jest's default 5s when `yarn test` runs
+  // every package, and Cypress, at once.
+  testTimeout: 20000,
   moduleFileExtensions: ['js', 'ts', 'tsx', 'json'],
   transform: {
     '^.+\\.(ts|tsx)$': 'ts-jest',
