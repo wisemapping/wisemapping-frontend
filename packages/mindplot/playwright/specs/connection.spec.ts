@@ -15,23 +15,18 @@
  *   See the License for the specific language governing permissions and
  *   limitations under the License.
  */
-const { defineConfig } = require('cypress');
-const setupNodeEvents = require('./cypress/plugins');
+import { expect, test } from '../fixtures';
 
-const { visualSnapshotExpose } = setupNodeEvents;
+test.describe('Connection', () => {
+  for (const theme of ['classic', 'prism', 'robot', 'sunrise', 'aurora', 'retro']) {
+    test(`${theme} theme`, async ({ storybook }) => {
+      await storybook.open(`mindplot-connection--${theme}`);
+      await storybook.expectScreenshot(`connection-${theme}`);
+    });
+  }
 
-module.exports = defineConfig({
-  video: process.env.CYPRESS_VIDEO === 'true',
-  projectId: 'it9g7s',
-  // Image-snapshot mode (VISUAL_SNAPSHOTS=verify, the default, or update), see cypress/plugins/index.js.
-  expose: visualSnapshotExpose(),
-  viewportWidth: 1000,
-  viewportHeight: 660,
-  e2e: {
-    setupNodeEvents,
-    baseUrl: process.env.CYPRESS_BASE_URL || 'http://localhost:6006',
-    specPattern: 'cypress/e2e/**/*.{js,ts}',
-    // Add macOS compatibility options
-    chromeWebSecurity: false,
-  },
+  test('ocean theme renders', async ({ storybook }) => {
+    await storybook.open('mindplot-connection--ocean');
+    await expect(storybook.root.locator('svg').first()).toBeVisible();
+  });
 });

@@ -29,6 +29,10 @@
     "test:unit": "lerna run test:unit --stream"
   },
   "lint-staged": {
+    "packages/mindplot/{playwright/**/*,playwright.config}.ts": [
+      "sh -c 'cd packages/mindplot && eslint \"$@\"' eslint",
+      "prettier --check"
+    ],
     "packages/mindplot/{src,test}/**/*.{ts,tsx}": [
       "sh -c 'cd packages/mindplot && eslint \"$@\"' eslint",
       "prettier --check"
@@ -52,7 +56,7 @@
     "packages/web2d/{eslint.config.mjs,vite.config.mts,playwright.config.ts,jest.config.js,.storybook/*.{mjs,ts}}": [
       "sh -c 'cd packages/web2d && eslint \"$@\"' eslint"
     ],
-    "packages/mindplot/{eslint.config.mjs,vite.config.mts,cypress.config.js,.storybook/*.{js,mjs},cypress/{e2e,plugins,support}/**/*.js}": [
+    "packages/mindplot/{eslint.config.mjs,vite.config.mts,.storybook/*.{js,mjs}}": [
       "sh -c 'cd packages/mindplot && eslint \"$@\"' eslint"
     ],
     "packages/webapp/{eslint.config.mjs,vite.config.mts}": [

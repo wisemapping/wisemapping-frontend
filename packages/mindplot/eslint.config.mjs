@@ -5,7 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import js from '@eslint/js';
 import { createNodeResolver, importX } from 'eslint-plugin-import-x';
-import cypress from 'eslint-plugin-cypress';
+import playwright from 'eslint-plugin-playwright';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -18,7 +18,8 @@ export default defineConfig([
       'coverage/**',
       '*.min.js',
       '**/*.d.ts',
-      'cypress/snapshots/**',
+      'playwright/test-results/**',
+      'playwright/report/**',
       'storybook/**',
     ],
   },
@@ -31,10 +32,6 @@ export default defineConfig([
       importX.flatConfigs.recommended,
       tseslint.configs.recommended,
     ],
-
-    plugins: {
-      cypress,
-    },
 
     languageOptions: {
       globals: {
@@ -54,7 +51,6 @@ export default defineConfig([
     },
 
     rules: {
-      ...cypress.configs.recommended.rules,
       indent: [
         'error',
         2,
@@ -150,11 +146,11 @@ export default defineConfig([
     },
   },
   {
-    // Build and tool configs, loaded by Node (eslint, vite, storybook) rather than bundled.
+    // Build and tool configs, loaded by Node (eslint, vite, playwright, storybook) rather than bundled.
     files: [
       'eslint.config.mjs',
       'vite.config.mts',
-      'cypress.config.js',
+      'playwright.config.ts',
       '.storybook/**/*.{js,mjs}',
     ],
     rules: {
@@ -166,46 +162,16 @@ export default defineConfig([
     },
   },
   {
-    // The Cypress config is CommonJS: Cypress loads it with Node's require.
-    files: ['cypress.config.js'],
+    // The Playwright specs and fixtures, held to eslint-plugin-playwright's recommended rules.
+    files: ['playwright/**/*.ts', 'playwright.config.ts'],
+    extends: [playwright.configs['flat/recommended']],
     languageOptions: {
-      globals: {
-        ...globals.node,
-      },
-      sourceType: 'commonjs',
+      globals: globals.node,
+      sourceType: 'module',
     },
     rules: {
-      '@typescript-eslint/no-require-imports': 'off',
-    },
-  },
-  {
-    // Cypress specs and support files run in the browser, with the Cypress and Mocha globals.
-    files: ['cypress/{e2e,support}/**/*.js'],
-    languageOptions: {
-      globals: {
-        ...cypress.configs.globals.languageOptions.globals,
-        ...globals.mocha,
-      },
-    },
-  },
-  {
-    // Chai property assertions (`expect(x).to.be.true`) are expressions that assert when read.
-    files: ['cypress/e2e/**/*.js'],
-    rules: {
-      '@typescript-eslint/no-unused-expressions': 'off',
-    },
-  },
-  {
-    // The Cypress plugins run in the Cypress Node process, loaded as CommonJS by cypress.config.js.
-    files: ['cypress/plugins/**/*.js'],
-    languageOptions: {
-      globals: {
-        ...globals.node,
-      },
-      sourceType: 'commonjs',
-    },
-    rules: {
-      '@typescript-eslint/no-require-imports': 'off',
+      // storybook.expectScreenshot() is an assertion (toHaveScreenshot).
+      'playwright/expect-expect': ['error', { assertFunctionNames: ['expectScreenshot'] }],
     },
   },
   {
