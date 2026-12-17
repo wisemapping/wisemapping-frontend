@@ -101,11 +101,13 @@
   "resolutions": {
     "nx/smol-toml": "^1.9.1",
     "nx/undici": "^7.30.5",
-    "glob@npm:^10.4.1": "^14.0.9",
-    "glob@npm:^13.0.6": "^14.0.9",
-    "minimatch@npm:^9.0.4": "^11.0.13",
-    "minimatch@npm:^10.0.3": "^11.0.13",
-    "minimatch@npm:^10.2.1": "^11.0.13",
-    "minimatch@npm:^10.2.2": "^11.0.13"
+    "@jest/reporters/glob": "^14.0.9",
+    "jest-config/glob": "^14.0.9",
+    "jest-runtime/glob": "^14.0.9",
+    "npm-packlist/glob": "^14.0.9",
+    "test-exclude/glob": "^14.0.9",
+    "@npmcli/arborist/minimatch": "^11.0.13",
+    "@tufjs/models/minimatch": "^11.0.13",
+    "test-exclude/minimatch": "^11.0.13"
   }
 }
