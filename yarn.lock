@@ -4344,6 +4344,17 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@playwright/test@npm:^1.66.0":
+  version: 1.66.0
+  resolution: "@playwright/test@npm:1.66.0"
+  dependencies:
+    playwright: "npm:1.66.0"
+  bin:
+    playwright: cli.js
+  checksum: 10/5865fffc8eb10b52fe1df15678f9c5883800dbb1bf5397bea17f1f3fe18d9ad8c1efde21140f10781273d7580c44ddaa6c778d2209ae1e2198738200c9dcce4e
+  languageName: node
+  linkType: hard
+
 "@popperjs/core@npm:^2.11.8":
   version: 2.11.8
   resolution: "@popperjs/core@npm:2.11.8"
@@ -5602,17 +5613,16 @@ __metadata:
   resolution: "@wisemapping/web2d@workspace:packages/web2d"
   dependencies:
     "@eslint/js": "npm:^10.0.1"
-    "@simonsmith/cypress-image-snapshot": "npm:^11.0.0"
+    "@playwright/test": "npm:^1.66.0"
     "@storybook/addon-docs": "npm:^11.0.5"
     "@storybook/addon-links": "npm:^11.0.5"
     "@storybook/html-vite": "npm:^11.0.5"
     "@types/jest": "npm:^30.0.0"
     "@types/node": "npm:^26.6.12"
     "@types/react": "npm:^19.3.3"
-    cypress: "npm:^16.5.1"
     eslint: "npm:^10.17.0"
-    eslint-plugin-cypress: "npm:^7.2.1"
     eslint-plugin-import-x: "npm:^4.20.1"
+    eslint-plugin-playwright: "npm:^2.12.3"
     globals: "npm:^17.15.0"
     jest: "npm:^30.5.2"
     jest-environment-jsdom: "npm:^30.5.2"
@@ -7400,6 +7410,17 @@ __metadata:
   languageName: node
   linkType: hard
 
+"eslint-plugin-playwright@npm:^2.12.3":
+  version: 2.12.3
+  resolution: "eslint-plugin-playwright@npm:2.12.3"
+  dependencies:
+    globals: "npm:^17.3.0"
+  peerDependencies:
+    eslint: ">=8.40.0"
+  checksum: 10/758a0a9b658d20fe1ec56d992edb13a2fde5ba4cdd011a3ec5731e260f2c869f6b3a1cd4a8f6d21a44b43d282ff7e5369dd8831fe4932312c51efe3bbe28b495
+  languageName: node
+  linkType: hard
+
 "eslint-plugin-react-dom@npm:5.30.9":
   version: 5.30.9
   resolution: "eslint-plugin-react-dom@npm:5.30.9"
@@ -8239,7 +8260,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"globals@npm:^17.15.0":
+"globals@npm:^17.15.0, globals@npm:^17.3.0":
   version: 17.15.0
   resolution: "globals@npm:17.15.0"
   checksum: 10/0051f5dfa091565380670fe3654eb062cc98b2db78855587d92489c9693d4b71fab107d26bee3951fffa65551d6afccfe16f8e66cd2859f05d813840c1dfbc07
@@ -11131,6 +11152,26 @@ __metadata:
   dependencies:
     find-up: "npm:^4.0.0"
   checksum: 10/9863e3f35132bf99ae1636d31ff1e1e3501251d480336edb1c211133c8d58906bed80f154a1d723652df1fda91e01c7442c2eeaf9dc83157c7ae89087e43c8d6
+  languageName: node
+  linkType: hard
+
+"playwright-core@npm:1.66.0":
+  version: 1.66.0
+  resolution: "playwright-core@npm:1.66.0"
+  bin:
+    playwright-core: cli.js
+  checksum: 10/62b0c7d47c497720d2834208b815cfdcc9112b2896131c6c48fe619770a78811d85e58e424acb9fbb38fd8b8ec66624e49bc86798cc57bbf79da9f67b7b8b68b
+  languageName: node
+  linkType: hard
+
+"playwright@npm:1.66.0":
+  version: 1.66.0
+  resolution: "playwright@npm:1.66.0"
+  dependencies:
+    playwright-core: "npm:1.66.0"
+  bin:
+    playwright: cli.js
+  checksum: 10/e9927da6c08be7585195fb704dab574eb30fc771c97386407d299092cc77bc4532a517727ec9ccbfb595435e6f218982b0a42e1f82845a9453e89194b0ee6098
   languageName: node
   linkType: hard
 
