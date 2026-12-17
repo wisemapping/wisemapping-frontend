@@ -22,7 +22,7 @@ describe('OAuth Callback Page', () => {
   it('displays an error when no OAuth code or token is present', () => {
     cy.visit('/c/oauth-callback');
     cy.waitForPageLoaded();
-    cy.contains('Missing OAuth code or token').should('be.visible');
+    cy.contains('The sign-in response did not include a code or a token.').should('be.visible');
     cy.screenshot('oauth-callback-error');
   });
 
@@ -38,12 +38,12 @@ describe('OAuth Callback Page', () => {
   it('displays Google OAuth callback error state', () => {
     cy.visit('/c/registration-google');
     cy.waitForPageLoaded();
-    cy.contains('Missing OAuth code or token').should('be.visible');
+    cy.contains('The sign-in response did not include a code or a token.').should('be.visible');
   });
 
   it('displays Facebook OAuth callback error state', () => {
     cy.visit('/c/registration-facebook');
     cy.waitForPageLoaded();
-    cy.contains('Missing OAuth code or token').should('be.visible');
+    cy.contains('The sign-in response did not include a code or a token.').should('be.visible');
   });
 });

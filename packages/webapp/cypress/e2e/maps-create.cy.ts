@@ -22,7 +22,7 @@ describe('Maps Page – Create Map', () => {
   beforeEach(() => {
     cy.visit('/c/maps');
     cy.waitForPageLoaded();
-    cy.get('.MuiCard-root').should('have.length', 10);
+    cy.get('tbody tr').should('have.length', 10);
   });
 
   it('"New map" button opens the create dialog', () => {
