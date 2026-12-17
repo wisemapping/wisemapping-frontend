@@ -56,8 +56,11 @@ const meta: Meta = {
         'connection-style',
       ],
       description: 'Select the mind map to display',
-      defaultValue: 'welcome',
     },
+  },
+  // Storybook 11 dropped argTypes.<name>.defaultValue: the initial value is an arg.
+  args: {
+    mapId: 'welcome',
   },
 };
 

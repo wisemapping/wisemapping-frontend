@@ -29,6 +29,11 @@ const colorButtons = (): HTMLElement[] =>
   screen.getAllByRole('button').filter((button) => button.tagName === 'BUTTON');
 
 describe('ColorPicker', () => {
+  it('lists every palette colour once', () => {
+    // Each swatch is keyed and labelled by its colour: a repeated one is a duplicate React key.
+    expect(new Set(colors).size).toBe(colors.length);
+  });
+
   it('sets the clicked colour and closes', () => {
     const colorModel = property<string | undefined>(undefined);
     const closeModal = jest.fn();

@@ -57,6 +57,10 @@ const label3: Label = {
 const cycle = <T>(list: readonly [T, ...T[]], index: number): T =>
   list[index % list.length] ?? list[0];
 
+// A copy of a map, as a backend hands out a newly parsed one on every fetch: this client changes
+// its maps in place, and the map list's memoized rows re-render only for a map that is a new object.
+const copyMap = (map: MapInfo): MapInfo => ({ ...map, labels: [...map.labels] });
+
 class MockClient implements Client {
   private maps: MapInfo[] = [];
   private labels: Label[] = [];
@@ -235,7 +239,7 @@ class MockClient implements Client {
     if (!map) {
       return Promise.reject(new Error(`Map could not be found ${id}`));
     }
-    return Promise.resolve(map);
+    return Promise.resolve(copyMap(map));
   }
 
   fetchMapMetadata(id: number, includeXml = false): Promise<MapMetadata> {
@@ -564,7 +568,7 @@ class MockClient implements Client {
 
   fetchAllMaps(): Promise<MapInfo[]> {
     log.debug('Fetching  maps from server');
-    return Promise.resolve(this.maps);
+    return Promise.resolve(this.maps.map(copyMap));
   }
 
   resetPassword(_email: string): Promise<ForgotPasswordResult> {
