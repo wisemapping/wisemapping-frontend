@@ -34,6 +34,15 @@ export type OutlineRow = {
   emojis: string[];
   linkUrl?: string | undefined;
   hasNote: boolean;
+  /** The emoji the topic shows as its image. */
+  imageEmoji?: string | undefined;
+  /** The topic shows another image: a picture or one of the gallery's. */
+  hasImage: boolean;
+  /**
+   * The topic holds more than its text: icons, a link, a note or an image. Such a topic is not
+   * empty when its text is, so Backspace does not remove it.
+   */
+  hasFeatures: boolean;
 };
 
 const byOrder = (a: Topic, b: Topic): number =>
@@ -74,6 +83,8 @@ const describe = (topic: Topic, level: number, collapsed: boolean): OutlineRow =
       hasNote = true;
     }
   });
+  const imageEmoji = model.getImageEmojiChar() || undefined;
+  const hasImage = !imageEmoji && Boolean(model.getImageGalleryIconName() || model.getImageUrl());
   return {
     id: topic.getId(),
     text: model.getText() ?? '',
@@ -85,6 +96,9 @@ const describe = (topic: Topic, level: number, collapsed: boolean): OutlineRow =
     emojis,
     linkUrl,
     hasNote,
+    imageEmoji,
+    hasImage,
+    hasFeatures: model.getFeatures().length > 0 || imageEmoji !== undefined || hasImage,
   };
 };
 

@@ -16,13 +16,14 @@
  *   limitations under the License.
  */
 
-import React, { ReactElement, useState } from 'react';
+import React, { ReactElement, useEffect, useEffectEvent, useLayoutEffect, useState } from 'react';
 import { useIntl } from 'react-intl';
 import Tooltip from '@mui/material/Tooltip';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 import LinkOutlinedIcon from '@mui/icons-material/LinkOutlined';
 import StickyNote2OutlinedIcon from '@mui/icons-material/StickyNote2Outlined';
+import ImageOutlinedIcon from '@mui/icons-material/ImageOutlined';
 import { isMacPlatform } from '@wisemapping/mindplot';
 import type { TopicMove } from '@wisemapping/mindplot';
 import type { OutlineRow } from './outline-rows';
@@ -48,6 +49,8 @@ export type OutlineActions = {
   undo: (id: number, redo: boolean) => void;
   save: () => void;
   paste: (id: number, text: string) => boolean;
+  /** The row has text typed: `commit` puts it on the map before the map is saved. */
+  typing: (commit: () => void) => () => void;
   focused: (id: number) => void;
   register: (id: number, field: HTMLTextAreaElement | undefined) => void;
 };
@@ -60,10 +63,15 @@ type OutlineRowViewProps = {
 
 type Field = HTMLTextAreaElement | HTMLInputElement;
 
+/** How long typing pauses before the text typed goes to the map (and so to its autosave). */
+export const TYPING_PAUSE_MS = 1000;
+
 /**
  * One topic of the outline: its text, edited in place, and the keys of an outliner (MindMeister's):
  * Enter adds a topic, Tab and Shift+Tab change its level, Ctrl/Cmd+↑/↓ move it, Backspace on an
- * empty topic removes it. The text is saved to the map when the row is left, as one undo step.
+ * empty topic removes it. The text typed goes to the map, one undo step each time, when typing
+ * pauses, when the row is left, and when the page or the outline closes: it is then saved with the
+ * map, as an edit on the map is.
  */
 const OutlineRowView = ({ row, readOnly, actions }: OutlineRowViewProps): ReactElement => {
   const intl = useIntl();
@@ -77,6 +85,22 @@ const OutlineRowView = ({ row, readOnly, actions }: OutlineRowViewProps): ReactE
     }
     setEditing(undefined);
   };
+
+  const commitTyped = useEffectEvent(() => commit());
+  useEffect(() => {
+    if (editing === undefined) {
+      return undefined;
+    }
+    const timer = window.setTimeout(() => commitTyped(), TYPING_PAUSE_MS);
+    // A save before the pause (the page closing, Save) commits it first.
+    const stopTyping = actions.typing(() => commitTyped());
+    return () => {
+      window.clearTimeout(timer);
+      stopTyping();
+    };
+  }, [editing, actions]);
+  // The outline closing (a layout effect: before the editor's own cleanup saves the map).
+  useLayoutEffect(() => () => commitTyped(), []);
 
   const onKeyDown = (event: React.KeyboardEvent<Field>) => {
     const field = event.currentTarget;
@@ -145,6 +169,7 @@ const OutlineRowView = ({ row, readOnly, actions }: OutlineRowViewProps): ReactE
       !shiftKey &&
       key === 'Backspace' &&
       value.length === 0 &&
+      !row.hasFeatures &&
       !row.hasChildren &&
       !row.isRoot
     ) {
@@ -198,8 +223,9 @@ const OutlineRowView = ({ row, readOnly, actions }: OutlineRowViewProps): ReactE
         !heading && <RowToggleSpace />
       )}
       {!heading && <Bullet />}
-      {(row.iconUrls.length > 0 || row.emojis.length > 0) && (
+      {(row.iconUrls.length > 0 || row.emojis.length > 0 || row.imageEmoji !== undefined) && (
         <RowDecorations>
+          {row.imageEmoji !== undefined && <span>{row.imageEmoji}</span>}
           {row.iconUrls.map((url) => (
             <img key={url} src={url} alt="" />
           ))}
@@ -236,8 +262,16 @@ const OutlineRowView = ({ row, readOnly, actions }: OutlineRowViewProps): ReactE
           },
         }}
       />
-      {(row.linkUrl !== undefined || row.hasNote) && (
+      {(row.linkUrl !== undefined || row.hasNote || row.hasImage) && (
         <RowMarkers>
+          {row.hasImage && (
+            <ImageOutlinedIcon
+              aria-label={intl.formatMessage({
+                id: 'outline-editor.has-image',
+                defaultMessage: 'Has an image',
+              })}
+            />
+          )}
           {row.linkUrl !== undefined && (
             <Tooltip title={row.linkUrl}>
               <LinkOutlinedIcon

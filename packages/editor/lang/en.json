@@ -353,6 +353,9 @@
   "outline-editor.expand": {
     "defaultMessage": "Expand"
   },
+  "outline-editor.has-image": {
+    "defaultMessage": "Has an image"
+  },
   "outline-editor.has-link": {
     "defaultMessage": "Has a link"
   },

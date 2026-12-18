@@ -727,6 +727,12 @@
       "value": "विस्तार करें"
     }
   ],
+  "outline-editor.has-image": [
+    {
+      "type": 0,
+      "value": "छवि है"
+    }
+  ],
   "outline-editor.has-link": [
     {
       "type": 0,

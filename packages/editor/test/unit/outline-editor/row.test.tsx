@@ -19,7 +19,7 @@
 /**
  * @jest-environment jsdom
  */
-import { fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 
 jest.mock('@wisemapping/mindplot', () => ({ isMacPlatform: () => false }));
 jest.mock('react-intl', () => ({
@@ -28,7 +28,10 @@ jest.mock('react-intl', () => ({
   }),
 }));
 
-import OutlineRowView, { OutlineActions } from '../../../src/components/outline-editor/row';
+import OutlineRowView, {
+  OutlineActions,
+  TYPING_PAUSE_MS,
+} from '../../../src/components/outline-editor/row';
 import type { OutlineRow } from '../../../src/components/outline-editor/outline-rows';
 
 const ROW: OutlineRow = {
@@ -41,6 +44,8 @@ const ROW: OutlineRow = {
   iconUrls: [],
   emojis: [],
   hasNote: false,
+  hasImage: false,
+  hasFeatures: false,
 };
 
 const actions = (): jest.Mocked<OutlineActions> => ({
@@ -53,15 +58,18 @@ const actions = (): jest.Mocked<OutlineActions> => ({
   undo: jest.fn(),
   save: jest.fn(),
   paste: jest.fn().mockReturnValue(true),
+  typing: jest.fn().mockReturnValue(jest.fn()),
   focused: jest.fn(),
   register: jest.fn(),
 });
 
 const show = (row: Partial<OutlineRow> = {}, readOnly = false) => {
   const spy = actions();
-  render(<OutlineRowView row={{ ...ROW, ...row }} readOnly={readOnly} actions={spy} />);
+  const view = render(
+    <OutlineRowView row={{ ...ROW, ...row }} readOnly={readOnly} actions={spy} />,
+  );
   const field = screen.getByRole('textbox', { name: 'Topic text' }) as HTMLTextAreaElement;
-  return { spy, field };
+  return { spy, field, unmount: view.unmount };
 };
 
 /** Presses `key` in the field with the caret at `caret` (its end by default). */
@@ -149,6 +157,7 @@ describe('an outline row, edited', () => {
     ['with text', { text: 'Online' }],
     ['with children', { text: '', hasChildren: true }],
     ['the central topic', { text: '', isRoot: true, level: 1 }],
+    ['with an icon, a link, a note or an image', { text: '', hasFeatures: true }],
   ])('is not removed by Backspace %s', (_name, row) => {
     const { spy, field } = show(row);
     press(field, 'Backspace');
@@ -165,6 +174,70 @@ describe('an outline row, edited', () => {
     expect(field.value).toBe('Online now');
     fireEvent.blur(field);
     expect(spy.rename).toHaveBeenCalledWith(7, 'Online now');
+  });
+
+  it('shows the image of a topic: its emoji, or a mark for a picture', () => {
+    show({ text: '', imageEmoji: '🚀', hasFeatures: true });
+    expect(screen.getByText('🚀')).toBeTruthy();
+    expect(screen.queryByLabelText('Has an image')).toBeNull();
+  });
+
+  it('marks a topic with a picture', () => {
+    show({ text: '', hasImage: true, hasFeatures: true });
+    expect(screen.getByLabelText('Has an image')).toBeTruthy();
+  });
+
+  describe('while typing', () => {
+    beforeEach(() => jest.useFakeTimers());
+    afterEach(() => jest.useRealTimers());
+
+    it('renames the topic once typing pauses, so the map and its autosave have it', () => {
+      const { spy, field } = show();
+
+      fireEvent.change(field, { target: { value: 'Online n' } });
+      act(() => jest.advanceTimersByTime(TYPING_PAUSE_MS - 1));
+      fireEvent.change(field, { target: { value: 'Online now' } });
+      act(() => jest.advanceTimersByTime(TYPING_PAUSE_MS - 1));
+      expect(spy.rename).not.toHaveBeenCalled();
+
+      act(() => jest.advanceTimersByTime(1));
+      expect(spy.rename).toHaveBeenCalledTimes(1);
+      expect(spy.rename).toHaveBeenCalledWith(7, 'Online now');
+    });
+
+    it('hands the editor the text typed, which it puts on the map before a save', () => {
+      const { spy, field } = show();
+      expect(spy.typing).not.toHaveBeenCalled();
+
+      fireEvent.change(field, { target: { value: 'Online now' } });
+      expect(spy.typing).toHaveBeenCalledTimes(1);
+      const commit = spy.typing.mock.calls[0]![0];
+      const stopTyping = spy.typing.mock.results[0]!.value as jest.Mock;
+      act(() => commit());
+
+      expect(spy.rename).toHaveBeenCalledWith(7, 'Online now');
+      expect(stopTyping).toHaveBeenCalled();
+    });
+
+    it('renames the topic when the outline closes', () => {
+      const { spy, field, unmount } = show();
+
+      fireEvent.change(field, { target: { value: 'Online now' } });
+      unmount();
+
+      expect(spy.rename).toHaveBeenCalledWith(7, 'Online now');
+    });
+
+    it('renames nothing when nothing was typed', () => {
+      const { spy, unmount } = show();
+
+      act(() => jest.advanceTimersByTime(TYPING_PAUSE_MS * 2));
+      unmount();
+
+      expect(spy.typing).not.toHaveBeenCalled();
+
+      expect(spy.rename).not.toHaveBeenCalled();
+    });
   });
 
   it('saves the text typed before a key that changes the outline', () => {

@@ -758,6 +758,9 @@
   "outline-editor.has-link": {
     "defaultMessage": "A un lien"
   },
+  "outline-editor.has-image": {
+    "defaultMessage": "A une image"
+  },
   "outline-editor.label": {
     "defaultMessage": "Plan de la carte"
   },

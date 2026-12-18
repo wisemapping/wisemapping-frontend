@@ -758,6 +758,9 @@
   "outline-editor.has-link": {
     "defaultMessage": "Hat einen Link"
   },
+  "outline-editor.has-image": {
+    "defaultMessage": "Hat ein Bild"
+  },
   "outline-editor.label": {
     "defaultMessage": "Gliederung der Map"
   },

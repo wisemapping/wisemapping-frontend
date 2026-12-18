@@ -735,6 +735,12 @@
       "value": "展开"
     }
   ],
+  "outline-editor.has-image": [
+    {
+      "type": 0,
+      "value": "有图片"
+    }
+  ],
   "outline-editor.has-link": [
     {
       "type": 0,

@@ -727,6 +727,12 @@
       "value": "展開"
     }
   ],
+  "outline-editor.has-image": [
+    {
+      "type": 0,
+      "value": "画像あり"
+    }
+  ],
   "outline-editor.has-link": [
     {
       "type": 0,

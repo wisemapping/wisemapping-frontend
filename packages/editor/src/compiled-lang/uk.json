@@ -727,6 +727,12 @@
       "value": "Розгорнути"
     }
   ],
+  "outline-editor.has-image": [
+    {
+      "type": 0,
+      "value": "Має зображення"
+    }
+  ],
   "outline-editor.has-link": [
     {
       "type": 0,
