@@ -50,30 +50,6 @@
   "appbar.tooltip-change-layout": {
     "defaultMessage": "تغيير التخطيط"
   },
-  "outline.empty": {
-    "defaultMessage": "لا يوجد محتوى للعرض"
-  },
-  "outline.expand": {
-    "defaultMessage": "توسيع"
-  },
-  "outline.collapse": {
-    "defaultMessage": "طي"
-  },
-  "outline.expand-all": {
-    "defaultMessage": "توسيع الكل"
-  },
-  "outline.collapse-all": {
-    "defaultMessage": "طي الكل"
-  },
-  "outline.has-note": {
-    "defaultMessage": "يحتوي على ملاحظة"
-  },
-  "outline.link": {
-    "defaultMessage": "رابط"
-  },
-  "outline.note": {
-    "defaultMessage": "ملاحظة"
-  },
   "editor-panel.link-panel-title": {
     "defaultMessage": "رابط"
   },
@@ -651,7 +627,7 @@
     "defaultMessage": "توسيع/طي جميع المواضيع"
   },
   "shortcut-help-pane.outline-view": {
-    "defaultMessage": "فتح عرض المخطط"
+    "defaultMessage": "التبديل بين الخريطة الذهنية والمخطط"
   },
   "shortcut-help-pane.zoom-in": {
     "defaultMessage": "تكبير"
@@ -697,9 +673,6 @@
   },
   "visualization-toolbar.tooltip-keyboard": {
     "defaultMessage": "اختصارات لوحة المفاتيح"
-  },
-  "visualization-toolbar.tooltip-outline-view": {
-    "defaultMessage": "عرض المخطط"
   },
   "visualization-toolbar.tooltip-theme-toggle": {
     "defaultMessage": "تبديل السمة"
@@ -773,7 +746,58 @@
   "rich-text-editor.outdent": {
     "defaultMessage": "إنقاص المسافة البادئة (Shift+Tab)"
   },
-  "outline.untitled-map": {
-    "defaultMessage": "خريطة بدون عنوان"
+  "outline-editor.collapse": {
+    "defaultMessage": "طي"
+  },
+  "outline-editor.expand": {
+    "defaultMessage": "توسيع"
+  },
+  "outline-editor.has-note": {
+    "defaultMessage": "يحتوي على ملاحظة"
+  },
+  "outline-editor.has-link": {
+    "defaultMessage": "يحتوي على رابط"
+  },
+  "outline-editor.label": {
+    "defaultMessage": "مخطط الخريطة"
+  },
+  "outline-editor.placeholder": {
+    "defaultMessage": "اكتب موضوعًا"
+  },
+  "outline-editor.topic-text": {
+    "defaultMessage": "نص الموضوع"
+  },
+  "shortcut-help-pane.category-outline": {
+    "defaultMessage": "المخطط"
+  },
+  "shortcut-help-pane.outline-add": {
+    "defaultMessage": "إضافة موضوع أسفله (في بداية الموضوع: أعلاه)"
+  },
+  "shortcut-help-pane.outline-collapse": {
+    "defaultMessage": "طي / توسيع الموضوع"
+  },
+  "shortcut-help-pane.outline-delete": {
+    "defaultMessage": "إزالة موضوع فارغ"
+  },
+  "shortcut-help-pane.outline-indent": {
+    "defaultMessage": "زيادة / إنقاص مسافة بادئة الموضوع"
+  },
+  "shortcut-help-pane.outline-line-break": {
+    "defaultMessage": "سطر جديد في الموضوع"
+  },
+  "shortcut-help-pane.outline-move": {
+    "defaultMessage": "نقل الموضوع لأعلى / لأسفل"
+  },
+  "shortcut-help-pane.outline-paste": {
+    "defaultMessage": "لصق قائمة ذات مسافات بادئة كمواضيع"
+  },
+  "view-switch.label": {
+    "defaultMessage": "العرض"
+  },
+  "view-switch.map": {
+    "defaultMessage": "خريطة ذهنية"
+  },
+  "view-switch.outline": {
+    "defaultMessage": "المخطط"
   }
 }

@@ -715,58 +715,46 @@
       "value": "(Approaching limit)"
     }
   ],
-  "outline.collapse": [
+  "outline-editor.collapse": [
     {
       "type": 0,
       "value": "Collapse"
     }
   ],
-  "outline.collapse-all": [
-    {
-      "type": 0,
-      "value": "Collapse All"
-    }
-  ],
-  "outline.empty": [
-    {
-      "type": 0,
-      "value": "No content to display"
-    }
-  ],
-  "outline.expand": [
+  "outline-editor.expand": [
     {
       "type": 0,
       "value": "Expand"
     }
   ],
-  "outline.expand-all": [
+  "outline-editor.has-link": [
     {
       "type": 0,
-      "value": "Expand All"
+      "value": "Has a link"
     }
   ],
-  "outline.has-note": [
+  "outline-editor.has-note": [
     {
       "type": 0,
-      "value": "Has note"
+      "value": "Has a note"
     }
   ],
-  "outline.link": [
+  "outline-editor.label": [
     {
       "type": 0,
-      "value": "Link"
+      "value": "Outline of the map"
     }
   ],
-  "outline.note": [
+  "outline-editor.placeholder": [
     {
       "type": 0,
-      "value": "Note"
+      "value": "Type a topic"
     }
   ],
-  "outline.untitled-map": [
+  "outline-editor.topic-text": [
     {
       "type": 0,
-      "value": "Untitled Map"
+      "value": "Topic text"
     }
   ],
   "relationship-style-editor.color": [
@@ -955,6 +943,12 @@
       "value": "Navigate"
     }
   ],
+  "shortcut-help-pane.category-outline": [
+    {
+      "type": 0,
+      "value": "Outline"
+    }
+  ],
   "shortcut-help-pane.category-view": [
     {
       "type": 0,
@@ -1117,10 +1111,52 @@
       "value": "Outdent topic (attach to grandparent)"
     }
   ],
+  "shortcut-help-pane.outline-add": [
+    {
+      "type": 0,
+      "value": "Add a topic below (at the start of a topic: above)"
+    }
+  ],
+  "shortcut-help-pane.outline-collapse": [
+    {
+      "type": 0,
+      "value": "Collapse / expand the topic"
+    }
+  ],
+  "shortcut-help-pane.outline-delete": [
+    {
+      "type": 0,
+      "value": "Remove an empty topic"
+    }
+  ],
+  "shortcut-help-pane.outline-indent": [
+    {
+      "type": 0,
+      "value": "Indent / outdent the topic"
+    }
+  ],
+  "shortcut-help-pane.outline-line-break": [
+    {
+      "type": 0,
+      "value": "New line in the topic"
+    }
+  ],
+  "shortcut-help-pane.outline-move": [
+    {
+      "type": 0,
+      "value": "Move the topic up / down"
+    }
+  ],
+  "shortcut-help-pane.outline-paste": [
+    {
+      "type": 0,
+      "value": "Paste an indented list as topics"
+    }
+  ],
   "shortcut-help-pane.outline-view": [
     {
       "type": 0,
-      "value": "Open outline view"
+      "value": "Switch between the mind map and the outline"
     }
   ],
   "shortcut-help-pane.overwrite-edit-topic": [
@@ -1477,6 +1513,24 @@
       "value": "Shape"
     }
   ],
+  "view-switch.label": [
+    {
+      "type": 0,
+      "value": "View"
+    }
+  ],
+  "view-switch.map": [
+    {
+      "type": 0,
+      "value": "Mind Map"
+    }
+  ],
+  "view-switch.outline": [
+    {
+      "type": 0,
+      "value": "Outline"
+    }
+  ],
   "visualization-toolbar.deeplink-copied": [
     {
       "type": 0,
@@ -1537,12 +1591,6 @@
     {
       "type": 0,
       "value": "Keyboard Shortcuts"
-    }
-  ],
-  "visualization-toolbar.tooltip-outline-view": [
-    {
-      "type": 0,
-      "value": "Outline View"
     }
   ],
   "visualization-toolbar.tooltip-switch-to-dark": [

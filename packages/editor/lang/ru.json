@@ -62,30 +62,6 @@
   "appbar.tooltip-undo": {
     "defaultMessage": "Отменить"
   },
-  "outline.empty": {
-    "defaultMessage": "Нет содержимого для отображения"
-  },
-  "outline.expand": {
-    "defaultMessage": "Развернуть"
-  },
-  "outline.collapse": {
-    "defaultMessage": "Свернуть"
-  },
-  "outline.expand-all": {
-    "defaultMessage": "Развернуть все"
-  },
-  "outline.collapse-all": {
-    "defaultMessage": "Свернуть все"
-  },
-  "outline.has-note": {
-    "defaultMessage": "Есть заметка"
-  },
-  "outline.link": {
-    "defaultMessage": "Ссылка"
-  },
-  "outline.note": {
-    "defaultMessage": "Заметка"
-  },
   "editor-panel.link-panel-title": {
     "defaultMessage": "Ссылка"
   },
@@ -651,7 +627,7 @@
     "defaultMessage": "Раскрыть/Свернуть все темы"
   },
   "shortcut-help-pane.outline-view": {
-    "defaultMessage": "Открыть просмотр структуры"
+    "defaultMessage": "Переключение между интеллект-картой и структурой"
   },
   "shortcut-help-pane.zoom-in": {
     "defaultMessage": "Увеличить"
@@ -697,9 +673,6 @@
   },
   "visualization-toolbar.tooltip-keyboard": {
     "defaultMessage": "Сочетания клавиш"
-  },
-  "visualization-toolbar.tooltip-outline-view": {
-    "defaultMessage": "Просмотр структуры"
   },
   "visualization-toolbar.tooltip-theme-toggle": {
     "defaultMessage": "Переключить тему"
@@ -773,7 +746,58 @@
   "rich-text-editor.outdent": {
     "defaultMessage": "Уменьшить отступ (Shift+Tab)"
   },
-  "outline.untitled-map": {
-    "defaultMessage": "Карта без названия"
+  "outline-editor.collapse": {
+    "defaultMessage": "Свернуть"
+  },
+  "outline-editor.expand": {
+    "defaultMessage": "Развернуть"
+  },
+  "outline-editor.has-note": {
+    "defaultMessage": "Есть заметка"
+  },
+  "outline-editor.has-link": {
+    "defaultMessage": "Есть ссылка"
+  },
+  "outline-editor.label": {
+    "defaultMessage": "Структура карты"
+  },
+  "outline-editor.placeholder": {
+    "defaultMessage": "Введите тему"
+  },
+  "outline-editor.topic-text": {
+    "defaultMessage": "Текст темы"
+  },
+  "shortcut-help-pane.category-outline": {
+    "defaultMessage": "Структура"
+  },
+  "shortcut-help-pane.outline-add": {
+    "defaultMessage": "Добавить тему ниже (в начале темы — выше)"
+  },
+  "shortcut-help-pane.outline-collapse": {
+    "defaultMessage": "Свернуть / развернуть тему"
+  },
+  "shortcut-help-pane.outline-delete": {
+    "defaultMessage": "Удалить пустую тему"
+  },
+  "shortcut-help-pane.outline-indent": {
+    "defaultMessage": "Увеличить / уменьшить отступ темы"
+  },
+  "shortcut-help-pane.outline-line-break": {
+    "defaultMessage": "Новая строка в теме"
+  },
+  "shortcut-help-pane.outline-move": {
+    "defaultMessage": "Переместить тему вверх / вниз"
+  },
+  "shortcut-help-pane.outline-paste": {
+    "defaultMessage": "Вставить список с отступами как темы"
+  },
+  "view-switch.label": {
+    "defaultMessage": "Вид"
+  },
+  "view-switch.map": {
+    "defaultMessage": "Интеллект-карта"
+  },
+  "view-switch.outline": {
+    "defaultMessage": "Структура"
   }
 }

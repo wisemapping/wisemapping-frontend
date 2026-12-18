@@ -1,0 +1,265 @@
+/*
+ *    Copyright [2007-2025] [wisemapping]
+ *
+ *   Licensed under WiseMapping Public License, Version 1.0 (the "License").
+ *   It is basically the Apache License, Version 2.0 (the "License") plus the
+ *   "powered by wisemapping" text requirement on every single page;
+ *   you may not use this file except in compliance with the License.
+ *   You may obtain a copy of the license at
+ *
+ *       https://github.com/wisemapping/wisemapping-open-source/blob/main/LICENSE.md
+ *
+ *   Unless required by applicable law or agreed to in writing, software
+ *   distributed under the License is distributed on an "AS IS" BASIS,
+ *   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ *   See the License for the specific language governing permissions and
+ *   limitations under the License.
+ */
+
+import React, { ReactElement, useState } from 'react';
+import { useIntl } from 'react-intl';
+import Tooltip from '@mui/material/Tooltip';
+import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
+import ChevronRightIcon from '@mui/icons-material/ChevronRight';
+import LinkOutlinedIcon from '@mui/icons-material/LinkOutlined';
+import StickyNote2OutlinedIcon from '@mui/icons-material/StickyNote2Outlined';
+import { isMacPlatform } from '@wisemapping/mindplot';
+import type { TopicMove } from '@wisemapping/mindplot';
+import type { OutlineRow } from './outline-rows';
+import {
+  RowBullet,
+  RowBulletCollapsed,
+  RowDecorations,
+  RowMarkers,
+  RowRoot,
+  RowText,
+  RowToggle,
+  RowToggleSpace,
+} from './styled';
+
+/** What a row asks the outline to do to its topic, by id. */
+export type OutlineActions = {
+  rename: (id: number, text: string) => void;
+  addSibling: (id: number, before: boolean) => void;
+  move: (id: number, move: TopicMove, caret: number) => void;
+  setCollapsed: (id: number, collapsed: boolean) => void;
+  removeEmpty: (id: number) => void;
+  focusNext: (id: number, direction: 1 | -1) => void;
+  undo: (id: number, redo: boolean) => void;
+  save: () => void;
+  paste: (id: number, text: string) => boolean;
+  focused: (id: number) => void;
+  register: (id: number, field: HTMLTextAreaElement | undefined) => void;
+};
+
+type OutlineRowViewProps = {
+  row: OutlineRow;
+  readOnly: boolean;
+  actions: OutlineActions;
+};
+
+type Field = HTMLTextAreaElement | HTMLInputElement;
+
+/**
+ * One topic of the outline: its text, edited in place, and the keys of an outliner (MindMeister's):
+ * Enter adds a topic, Tab and Shift+Tab change its level, Ctrl/Cmd+↑/↓ move it, Backspace on an
+ * empty topic removes it. The text is saved to the map when the row is left, as one undo step.
+ */
+const OutlineRowView = ({ row, readOnly, actions }: OutlineRowViewProps): ReactElement => {
+  const intl = useIntl();
+  // The text being typed; undefined when the row shows the map's text.
+  const [editing, setEditing] = useState<string | undefined>(undefined);
+  const value = editing ?? row.text;
+
+  const commit = () => {
+    if (editing !== undefined && editing !== row.text) {
+      actions.rename(row.id, editing);
+    }
+    setEditing(undefined);
+  };
+
+  const onKeyDown = (event: React.KeyboardEvent<Field>) => {
+    const field = event.currentTarget;
+    const { key, shiftKey, altKey } = event;
+    const mod = isMacPlatform() ? event.metaKey : event.ctrlKey;
+    const otherMod = isMacPlatform() ? event.ctrlKey : event.metaKey;
+    const start = field.selectionStart ?? 0;
+    const end = field.selectionEnd ?? 0;
+    const lowerKey = key.toLowerCase();
+    const handle = (action: () => void) => {
+      event.preventDefault();
+      action();
+    };
+
+    if (mod && !altKey && (lowerKey === 'z' || lowerKey === 'y')) {
+      handle(() => {
+        commit();
+        actions.undo(row.id, lowerKey === 'y' || shiftKey);
+      });
+      return;
+    }
+    if (mod && !altKey && !shiftKey && lowerKey === 's') {
+      handle(() => {
+        commit();
+        actions.save();
+      });
+      return;
+    }
+    if (mod && shiftKey && !altKey && (key === 'ArrowUp' || key === 'ArrowDown')) {
+      handle(() => actions.setCollapsed(row.id, key === 'ArrowUp'));
+      return;
+    }
+    const plain = !mod && !otherMod && !altKey;
+    if (plain && !shiftKey && key === 'ArrowUp' && !value.slice(0, start).includes('\n')) {
+      handle(() => actions.focusNext(row.id, -1));
+      return;
+    }
+    if (plain && !shiftKey && key === 'ArrowDown' && !value.slice(end).includes('\n')) {
+      handle(() => actions.focusNext(row.id, 1));
+      return;
+    }
+    if (readOnly) {
+      return;
+    }
+
+    if (plain && !shiftKey && key === 'Enter') {
+      handle(() => {
+        commit();
+        actions.addSibling(row.id, start === 0 && end === 0 && value.length > 0);
+      });
+    } else if (plain && key === 'Tab') {
+      handle(() => {
+        commit();
+        actions.move(row.id, shiftKey ? 'outdent' : 'indent', start);
+      });
+    } else if (
+      (key === 'ArrowUp' || key === 'ArrowDown') &&
+      ((mod && !shiftKey && !altKey) || (altKey && shiftKey && !mod))
+    ) {
+      handle(() => {
+        commit();
+        actions.move(row.id, key === 'ArrowUp' ? 'up' : 'down', start);
+      });
+    } else if (
+      plain &&
+      !shiftKey &&
+      key === 'Backspace' &&
+      value.length === 0 &&
+      !row.hasChildren &&
+      !row.isRoot
+    ) {
+      handle(() => actions.removeEmpty(row.id));
+    } else if (key === 'Escape' && editing !== undefined) {
+      handle(() => setEditing(undefined));
+    }
+  };
+
+  const onPaste = (event: React.ClipboardEvent<HTMLElement>) => {
+    if (readOnly) {
+      return;
+    }
+    const text = event.clipboardData.getData('text/plain');
+    // One line is pasted as text; several lines become topics.
+    if (/\r|\n/.test(text.trim())) {
+      commit();
+      if (actions.paste(row.id, text)) {
+        event.preventDefault();
+      }
+    }
+  };
+
+  const toggleLabel = row.collapsed
+    ? intl.formatMessage({ id: 'outline-editor.expand', defaultMessage: 'Expand' })
+    : intl.formatMessage({ id: 'outline-editor.collapse', defaultMessage: 'Collapse' });
+  const heading = row.isRoot && row.level === 1;
+  const Bullet = row.collapsed ? RowBulletCollapsed : RowBullet;
+
+  return (
+    <RowRoot
+      level={row.level}
+      role="treeitem"
+      aria-level={row.level}
+      aria-expanded={row.hasChildren && !heading ? !row.collapsed : undefined}
+      aria-label={row.text}
+      data-topic-id={row.id}
+    >
+      {row.hasChildren && !heading ? (
+        <RowToggle
+          size="small"
+          tabIndex={-1}
+          aria-label={toggleLabel}
+          // Keep the focus, and the text being typed, in the row's text.
+          onMouseDown={(event) => event.preventDefault()}
+          onClick={() => actions.setCollapsed(row.id, !row.collapsed)}
+        >
+          {row.collapsed ? <ChevronRightIcon /> : <ExpandMoreIcon />}
+        </RowToggle>
+      ) : (
+        !heading && <RowToggleSpace />
+      )}
+      {!heading && <Bullet />}
+      {(row.iconUrls.length > 0 || row.emojis.length > 0) && (
+        <RowDecorations>
+          {row.iconUrls.map((url) => (
+            <img key={url} src={url} alt="" />
+          ))}
+          {row.emojis.map((emoji) => (
+            <span key={emoji}>{emoji}</span>
+          ))}
+        </RowDecorations>
+      )}
+      <RowText
+        heading={heading}
+        multiline
+        fullWidth
+        value={value}
+        readOnly={readOnly}
+        placeholder={intl.formatMessage({
+          id: 'outline-editor.placeholder',
+          defaultMessage: 'Type a topic',
+        })}
+        inputRef={(field: HTMLTextAreaElement | null) =>
+          actions.register(row.id, field ?? undefined)
+        }
+        onChange={(event) => setEditing(event.target.value)}
+        onFocus={() => actions.focused(row.id)}
+        onBlur={commit}
+        onKeyDown={onKeyDown}
+        onPaste={onPaste}
+        slotProps={{
+          input: {
+            'aria-label': intl.formatMessage({
+              id: 'outline-editor.topic-text',
+              defaultMessage: 'Topic text',
+            }),
+            spellCheck: true,
+          },
+        }}
+      />
+      {(row.linkUrl !== undefined || row.hasNote) && (
+        <RowMarkers>
+          {row.linkUrl !== undefined && (
+            <Tooltip title={row.linkUrl}>
+              <LinkOutlinedIcon
+                aria-label={intl.formatMessage({
+                  id: 'outline-editor.has-link',
+                  defaultMessage: 'Has a link',
+                })}
+              />
+            </Tooltip>
+          )}
+          {row.hasNote && (
+            <StickyNote2OutlinedIcon
+              aria-label={intl.formatMessage({
+                id: 'outline-editor.has-note',
+                defaultMessage: 'Has a note',
+              })}
+            />
+          )}
+        </RowMarkers>
+      )}
+    </RowRoot>
+  );
+};
+
+export default React.memo(OutlineRowView);

@@ -36,6 +36,7 @@ jest.mock('@wisemapping/mindplot', () => ({
   WidgetBuilder: class {
     addHander = jest.fn();
   },
+  isMacPlatform: () => false,
 }));
 
 // The chrome children are covered by their own tests; here they only report
@@ -70,6 +71,10 @@ jest.mock('../../../src/components/visualization-toolbar', () => ({
       </div>
     );
   },
+}));
+jest.mock('../../../src/components/outline-editor', () => ({
+  __esModule: true,
+  default: () => <div>outline of the map</div>,
 }));
 jest.mock('../../../src/hooks/useDeepLinkFocus', () => ({ useDeepLinkFocus: jest.fn() }));
 jest.mock('../../../src/hooks/useCanvasViewportInsets', () => ({
@@ -264,6 +269,45 @@ describe('Editor', () => {
     expect(widgetManager.addHander).toHaveBeenCalled();
     expect(useDeepLinkFocus).toHaveBeenCalledWith(model, search);
     expect(useCanvasViewportInsets).toHaveBeenCalledWith(designer);
+  });
+
+  it('offers the outline of a loaded map, shown in place of the toolbars', () => {
+    const { model } = createModel();
+    renderEditor(configOf(model));
+    expect(screen.queryByText('outline of the map')).toBeNull();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Outline' }));
+    expect(screen.getByText('outline of the map')).toBeInTheDocument();
+    expect(screen.queryByText('editor toolbar')).toBeNull();
+    expect(screen.queryByText('Zoom In')).toBeNull();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Mind Map' }));
+    expect(screen.queryByText('outline of the map')).toBeNull();
+    expect(screen.getByText('editor toolbar')).toBeInTheDocument();
+    window.history.replaceState(null, '', '/');
+  });
+
+  it('opens on the outline with ?view=outline', () => {
+    const { model } = createModel();
+    render(
+      <Editor
+        config={configOf(model)}
+        onAction={jest.fn()}
+        themeVariantStorage={createThemeStorage()}
+        initialSearchParams={new URLSearchParams('view=outline')}
+      />,
+    );
+    expect(screen.getByText('outline of the map')).toBeInTheDocument();
+  });
+
+  it.each([
+    ['while the map loads', false, {}],
+    ['without the app bar', true, { enableAppBar: false }],
+    ['in the showcase', true, { mode: 'showcase' as const }],
+  ])('offers no outline %s', (_name, loaded, options) => {
+    const { model } = createModel(loaded);
+    renderEditor(configOf(model, options));
+    expect(screen.queryByRole('button', { name: 'Outline' })).toBeNull();
   });
 
   it('does not touch the body outside an embed', () => {

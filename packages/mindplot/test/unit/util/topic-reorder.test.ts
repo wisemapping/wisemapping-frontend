@@ -170,10 +170,10 @@ describe('resolveTopicMove', () => {
   });
 
   describe('outdent', () => {
-    it('re-attaches to the grandparent', () => {
-      const { a1, root } = buildTree();
+    it('re-attaches to the grandparent, right after the parent', () => {
+      const { a, a1, root } = buildTree();
       // a1's parent is `a`, whose parent is root -- so a1 becomes a's sibling.
-      expect(resolve(a1, 'outdent')).toEqual({ kind: 'reparent', parent: root });
+      expect(resolve(a1, 'outdent')).toEqual({ kind: 'reparent', parent: root, after: a });
     });
 
     it('refuses when the parent is the central topic', () => {
@@ -186,7 +186,7 @@ describe('resolveTopicMove', () => {
       const { a1, a } = buildTree();
       const a1x = node(6);
       attach(a1, a1x);
-      expect(resolve(a1x, 'outdent')).toEqual({ kind: 'reparent', parent: a });
+      expect(resolve(a1x, 'outdent')).toEqual({ kind: 'reparent', parent: a, after: a1 });
     });
   });
 

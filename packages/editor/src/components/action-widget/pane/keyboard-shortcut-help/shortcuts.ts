@@ -388,7 +388,7 @@ export const SHORTCUT_CATEGORIES: ShortcutCategory[] = [
       {
         message: defineMessage({
           id: 'shortcut-help-pane.outline-view',
-          defaultMessage: 'Open outline view',
+          defaultMessage: 'Switch between the mind map and the outline',
         }),
         win: [{ keys: ['Ctrl', 'O'] }],
         mac: [{ keys: ['⌘', 'O'] }],
@@ -408,6 +408,68 @@ export const SHORTCUT_CATEGORIES: ShortcutCategory[] = [
         }),
         win: [{ keys: ['Ctrl', 'Shift', 'E'] }],
         mac: [{ keys: ['⌘', 'Shift', 'E'] }],
+      },
+    ],
+  },
+  {
+    key: 'outline',
+    label: defineMessage({ id: 'shortcut-help-pane.category-outline', defaultMessage: 'Outline' }),
+    shortcuts: [
+      {
+        message: defineMessage({
+          id: 'shortcut-help-pane.outline-add',
+          defaultMessage: 'Add a topic below (at the start of a topic: above)',
+        }),
+        win: [{ keys: ['Enter'] }],
+        mac: [{ keys: ['Enter'] }],
+      },
+      {
+        message: defineMessage({
+          id: 'shortcut-help-pane.outline-line-break',
+          defaultMessage: 'New line in the topic',
+        }),
+        win: [{ keys: ['Shift', 'Enter'] }],
+        mac: [{ keys: ['Shift', 'Enter'] }],
+      },
+      {
+        message: defineMessage({
+          id: 'shortcut-help-pane.outline-indent',
+          defaultMessage: 'Indent / outdent the topic',
+        }),
+        win: [{ keys: ['Tab'] }, { keys: ['Shift', 'Tab'] }],
+        mac: [{ keys: ['Tab'] }, { keys: ['Shift', 'Tab'] }],
+      },
+      {
+        message: defineMessage({
+          id: 'shortcut-help-pane.outline-move',
+          defaultMessage: 'Move the topic up / down',
+        }),
+        win: [{ keys: ['Ctrl', '↑'] }, { keys: ['Ctrl', '↓'] }],
+        mac: [{ keys: ['⌘', '↑'] }, { keys: ['⌘', '↓'] }],
+      },
+      {
+        message: defineMessage({
+          id: 'shortcut-help-pane.outline-collapse',
+          defaultMessage: 'Collapse / expand the topic',
+        }),
+        win: [{ keys: ['Ctrl', 'Shift', '↑'] }, { keys: ['Ctrl', 'Shift', '↓'] }],
+        mac: [{ keys: ['⌘', 'Shift', '↑'] }, { keys: ['⌘', 'Shift', '↓'] }],
+      },
+      {
+        message: defineMessage({
+          id: 'shortcut-help-pane.outline-delete',
+          defaultMessage: 'Remove an empty topic',
+        }),
+        win: [{ keys: ['Backspace'] }],
+        mac: [{ keys: ['⌫'] }],
+      },
+      {
+        message: defineMessage({
+          id: 'shortcut-help-pane.outline-paste',
+          defaultMessage: 'Paste an indented list as topics',
+        }),
+        win: [{ keys: ['Ctrl', 'V'] }],
+        mac: [{ keys: ['⌘', 'V'] }],
       },
     ],
   },

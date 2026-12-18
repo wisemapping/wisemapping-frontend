@@ -715,58 +715,46 @@
       "value": "(सीमा के करीब)"
     }
   ],
-  "outline.collapse": [
+  "outline-editor.collapse": [
     {
       "type": 0,
       "value": "संक्षिप्त करें"
     }
   ],
-  "outline.collapse-all": [
-    {
-      "type": 0,
-      "value": "सभी संक्षिप्त करें"
-    }
-  ],
-  "outline.empty": [
-    {
-      "type": 0,
-      "value": "प्रदर्शित करने के लिए कोई सामग्री नहीं"
-    }
-  ],
-  "outline.expand": [
+  "outline-editor.expand": [
     {
       "type": 0,
       "value": "विस्तार करें"
     }
   ],
-  "outline.expand-all": [
+  "outline-editor.has-link": [
     {
       "type": 0,
-      "value": "सभी विस्तार करें"
+      "value": "लिंक है"
     }
   ],
-  "outline.has-note": [
+  "outline-editor.has-note": [
     {
       "type": 0,
       "value": "नोट है"
     }
   ],
-  "outline.link": [
+  "outline-editor.label": [
     {
       "type": 0,
-      "value": "लिंक"
+      "value": "मैप की रूपरेखा"
     }
   ],
-  "outline.note": [
+  "outline-editor.placeholder": [
     {
       "type": 0,
-      "value": "नोट"
+      "value": "विषय लिखें"
     }
   ],
-  "outline.untitled-map": [
+  "outline-editor.topic-text": [
     {
       "type": 0,
-      "value": "बिना शीर्षक का मानचित्र"
+      "value": "विषय का पाठ"
     }
   ],
   "relationship-style-editor.color": [
@@ -955,6 +943,12 @@
       "value": "नेविगेशन"
     }
   ],
+  "shortcut-help-pane.category-outline": [
+    {
+      "type": 0,
+      "value": "रूपरेखा"
+    }
+  ],
   "shortcut-help-pane.category-view": [
     {
       "type": 0,
@@ -1117,10 +1111,52 @@
       "value": "विषय का स्तर घटाएँ (दादा से जोड़ें)"
     }
   ],
+  "shortcut-help-pane.outline-add": [
+    {
+      "type": 0,
+      "value": "नीचे विषय जोड़ें (विषय की शुरुआत में: ऊपर)"
+    }
+  ],
+  "shortcut-help-pane.outline-collapse": [
+    {
+      "type": 0,
+      "value": "विषय संक्षिप्त / विस्तृत करें"
+    }
+  ],
+  "shortcut-help-pane.outline-delete": [
+    {
+      "type": 0,
+      "value": "खाली विषय हटाएँ"
+    }
+  ],
+  "shortcut-help-pane.outline-indent": [
+    {
+      "type": 0,
+      "value": "विषय का इंडेंट बढ़ाएँ / घटाएँ"
+    }
+  ],
+  "shortcut-help-pane.outline-line-break": [
+    {
+      "type": 0,
+      "value": "विषय में नई पंक्ति"
+    }
+  ],
+  "shortcut-help-pane.outline-move": [
+    {
+      "type": 0,
+      "value": "विषय को ऊपर / नीचे ले जाएँ"
+    }
+  ],
+  "shortcut-help-pane.outline-paste": [
+    {
+      "type": 0,
+      "value": "इंडेंट की गई सूची को विषयों के रूप में चिपकाएँ"
+    }
+  ],
   "shortcut-help-pane.outline-view": [
     {
       "type": 0,
-      "value": "आउटलाइन दृश्य खोलें"
+      "value": "माइंड मैप और रूपरेखा के बीच बदलें"
     }
   ],
   "shortcut-help-pane.overwrite-edit-topic": [
@@ -1477,6 +1513,24 @@
       "value": "आकार"
     }
   ],
+  "view-switch.label": [
+    {
+      "type": 0,
+      "value": "दृश्य"
+    }
+  ],
+  "view-switch.map": [
+    {
+      "type": 0,
+      "value": "माइंड मैप"
+    }
+  ],
+  "view-switch.outline": [
+    {
+      "type": 0,
+      "value": "रूपरेखा"
+    }
+  ],
   "visualization-toolbar.deeplink-copied": [
     {
       "type": 0,
@@ -1537,12 +1591,6 @@
     {
       "type": 0,
       "value": "कीबोर्ड शॉर्टकट"
-    }
-  ],
-  "visualization-toolbar.tooltip-outline-view": [
-    {
-      "type": 0,
-      "value": "आउटलाइन दृश्य"
     }
   ],
   "visualization-toolbar.tooltip-switch-to-dark": [

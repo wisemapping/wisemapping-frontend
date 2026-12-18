@@ -412,7 +412,7 @@ describe('buildVisualizationToolbarConfig', () => {
   });
 
   it('wires the panels to the designer and their close callback', () => {
-    const { model, designer, mindmap } = createModel();
+    const { model, designer } = createModel();
     const config = buildVisualizationToolbarConfig(
       model,
       new Capability('edition-owner', false),
@@ -429,20 +429,13 @@ describe('buildVisualizationToolbarConfig', () => {
     expect(find.props.designer).toBe(designer);
     expect(find.props.closeModal).toBe(close);
 
-    const outline = byLabel(config, 'Outline View').options![0]!.render!(close) as ReactElement<{
-      mindmap: unknown;
-      onClose: () => void;
-      open: boolean;
-    }>;
-    expect(outline.props).toEqual(expect.objectContaining({ mindmap, onClose: close, open: true }));
-
     const help = byLabel(config, 'Keyboard Shortcuts').options![0]!.render!(close) as ReactElement<{
       closeModal: () => void;
     }>;
     expect(help.props.closeModal).toBe(close);
   });
 
-  it('tracks opening the outline view, the search and the keyboard help', () => {
+  it('tracks opening the search and the keyboard help', () => {
     const { model } = createModel();
     const config = buildVisualizationToolbarConfig(
       model,
@@ -453,11 +446,9 @@ describe('buildVisualizationToolbarConfig', () => {
     );
     const event = {} as React.MouseEvent<HTMLElement>;
 
-    byLabel(config, 'Outline View').onClick!(event);
     byLabel(config, 'Find in Map').onClick!(event);
     byLabel(config, 'Keyboard Shortcuts').onClick!(event);
 
-    expect(trackEditorInteraction).toHaveBeenCalledWith('outline_view');
     expect(trackEditorInteraction).toHaveBeenCalledWith('find_in_map');
     expect(trackEditorInteraction).toHaveBeenCalledWith('keyboard_shortcuts');
   });

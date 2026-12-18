@@ -59,30 +59,6 @@
   "appbar.tooltip-undo": {
     "defaultMessage": "Rückgängig"
   },
-  "outline.empty": {
-    "defaultMessage": "Kein Inhalt zum Anzeigen"
-  },
-  "outline.expand": {
-    "defaultMessage": "Erweitern"
-  },
-  "outline.collapse": {
-    "defaultMessage": "Einklappen"
-  },
-  "outline.expand-all": {
-    "defaultMessage": "Alle erweitern"
-  },
-  "outline.collapse-all": {
-    "defaultMessage": "Alle einklappen"
-  },
-  "outline.has-note": {
-    "defaultMessage": "Hat Notiz"
-  },
-  "outline.link": {
-    "defaultMessage": "Link"
-  },
-  "outline.note": {
-    "defaultMessage": "Notiz"
-  },
   "link.help_text": {
     "defaultMessage": "Ungültige Adresse"
   },
@@ -651,7 +627,7 @@
     "defaultMessage": "Alle Themen erweitern/reduzieren"
   },
   "shortcut-help-pane.outline-view": {
-    "defaultMessage": "Gliederungsansicht öffnen"
+    "defaultMessage": "Zwischen Mindmap und Gliederung wechseln"
   },
   "shortcut-help-pane.zoom-in": {
     "defaultMessage": "Vergrößern"
@@ -697,9 +673,6 @@
   },
   "visualization-toolbar.tooltip-keyboard": {
     "defaultMessage": "Tastenkürzel"
-  },
-  "visualization-toolbar.tooltip-outline-view": {
-    "defaultMessage": "Gliederungsansicht"
   },
   "visualization-toolbar.tooltip-theme-toggle": {
     "defaultMessage": "Thema wechseln"
@@ -773,7 +746,58 @@
   "rich-text-editor.outdent": {
     "defaultMessage": "Einzug verkleinern (Umschalt+Tab)"
   },
-  "outline.untitled-map": {
-    "defaultMessage": "Unbenannte Map"
+  "outline-editor.collapse": {
+    "defaultMessage": "Einklappen"
+  },
+  "outline-editor.expand": {
+    "defaultMessage": "Erweitern"
+  },
+  "outline-editor.has-note": {
+    "defaultMessage": "Hat Notiz"
+  },
+  "outline-editor.has-link": {
+    "defaultMessage": "Hat einen Link"
+  },
+  "outline-editor.label": {
+    "defaultMessage": "Gliederung der Map"
+  },
+  "outline-editor.placeholder": {
+    "defaultMessage": "Thema eingeben"
+  },
+  "outline-editor.topic-text": {
+    "defaultMessage": "Thementext"
+  },
+  "shortcut-help-pane.category-outline": {
+    "defaultMessage": "Gliederung"
+  },
+  "shortcut-help-pane.outline-add": {
+    "defaultMessage": "Thema darunter hinzufügen (am Anfang eines Themas: darüber)"
+  },
+  "shortcut-help-pane.outline-collapse": {
+    "defaultMessage": "Thema einklappen / ausklappen"
+  },
+  "shortcut-help-pane.outline-delete": {
+    "defaultMessage": "Leeres Thema entfernen"
+  },
+  "shortcut-help-pane.outline-indent": {
+    "defaultMessage": "Thema einrücken / ausrücken"
+  },
+  "shortcut-help-pane.outline-line-break": {
+    "defaultMessage": "Neue Zeile im Thema"
+  },
+  "shortcut-help-pane.outline-move": {
+    "defaultMessage": "Thema nach oben / unten verschieben"
+  },
+  "shortcut-help-pane.outline-paste": {
+    "defaultMessage": "Eingerückte Liste als Themen einfügen"
+  },
+  "view-switch.label": {
+    "defaultMessage": "Ansicht"
+  },
+  "view-switch.map": {
+    "defaultMessage": "Mindmap"
+  },
+  "view-switch.outline": {
+    "defaultMessage": "Gliederung"
   }
 }

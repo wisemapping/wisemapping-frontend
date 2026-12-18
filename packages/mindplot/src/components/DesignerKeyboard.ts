@@ -290,10 +290,12 @@ class DesignerKeyboard extends Keyboard {
     this._container.addEventListener('mouseleave', this._mouseLeaveListener);
 
     this._keypressListener = (event: Event) => {
-      // Needs to be ignored ?
+      // Needs to be ignored ? A key typed in a field (a panel's text box, an outline row) is
+      // that field's: it must not open the selected topic's editor, as shortcuts skip fields.
       if (
         !this.isActive() ||
         DesignerKeyboard.isDisabled() ||
+        KeyboardManager.isTypingInInputField() ||
         DesignerKeyboard.excludeFromEditor.includes((event as KeyboardEvent).code)
       ) {
         return;

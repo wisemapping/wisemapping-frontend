@@ -100,7 +100,9 @@ describe('Designer.moveTopicInTree', () => {
     const self = designer as any;
     self.isReadOnly = () => readOnly;
     self.getActionDispatcher = () => ({ dragTopic });
-    self._eventBussDispatcher = { getLayoutManager: () => ({ predict }) };
+    // The layout's next order after a sibling: the order plus one, as outside the balanced sorter.
+    const getOrderAfter = (_parentId: number, order: number) => order + 1;
+    self._eventBussDispatcher = { getLayoutManager: () => ({ predict, getOrderAfter }) };
     self.revealNode = revealNode;
   };
 
@@ -129,13 +131,13 @@ describe('Designer.moveTopicInTree', () => {
   });
 
   describe('reparent', () => {
-    it('asks the layout where a child of the new parent belongs', () => {
+    it('outdents right after the old parent', () => {
       const moved = designer.moveTopicInTree(tree.a1 as unknown as Topic, 'outdent');
 
       expect(moved).toBe(true);
-      // a1 hangs off `a`, so outdenting attaches it to root.
+      // a1 hangs off `a` (order 0), so outdenting attaches it to root right after `a`.
       expect(predict).toHaveBeenCalledWith(1, undefined, undefined);
-      expect(dragTopic).toHaveBeenCalledWith(5, { x: 100, y: 200 }, 7, tree.root);
+      expect(dragTopic).toHaveBeenCalledWith(5, { x: 100, y: 200 }, 1, tree.root);
     });
 
     it('indents under the preceding sibling', () => {

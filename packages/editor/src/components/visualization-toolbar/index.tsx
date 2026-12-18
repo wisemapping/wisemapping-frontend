@@ -25,7 +25,6 @@ import Capability from '../../classes/action/capability';
 import Editor from '../../classes/model/editor';
 import Model from '../../classes/model/editor';
 import KeyboardShorcutsHelp from '../action-widget/pane/keyboard-shortcut-help';
-import OutlineViewDialog from '../action-widget/pane/outline-view-dialog';
 import FindInMapPanel from '../action-widget/pane/find-in-map';
 import { DesignerKeyboard, isMacPlatform } from '@wisemapping/mindplot';
 import Toolbar from '../toolbar';
@@ -34,7 +33,6 @@ import ZoomInOutlinedIcon from '@mui/icons-material/ZoomInOutlined';
 import CenterFocusStrongOutlinedIcon from '@mui/icons-material/CenterFocusStrongOutlined';
 import UnfoldLessIcon from '@mui/icons-material/UnfoldLess';
 import UnfoldMoreIcon from '@mui/icons-material/UnfoldMore';
-import TocOutlinedIcon from '@mui/icons-material/TocOutlined';
 import SearchOutlinedIcon from '@mui/icons-material/SearchOutlined';
 import { trackEditorInteraction } from '../../utils/analytics';
 import { handleExpandByLevel, buildExpandByLevelConfig } from './expand-by-level-icon';
@@ -158,36 +156,7 @@ export function buildVisualizationToolbarConfig(
       disabled: () => !model?.isMapLoadded(),
     },
     buildCopyNodeLinkConfig(model, intl, getDeepLink, { selectedTopicCount, isPublicOrEmbedded }),
-    // Separator between find and outline view
-    undefined as ActionConfig | undefined,
-    {
-      icon: <TocOutlinedIcon />,
-      tooltip: formatTooltip(
-        intl.formatMessage({
-          id: 'visualization-toolbar.tooltip-outline-view',
-          defaultMessage: 'Outline View',
-        }),
-        'O',
-      ),
-      ariaLabel: intl.formatMessage({
-        id: 'visualization-toolbar.tooltip-outline-view',
-        defaultMessage: 'Outline View',
-      }),
-      onClick: () => trackEditorInteraction('outline_view'),
-      options: [
-        {
-          render: (closeModal) => (
-            <OutlineViewDialog
-              open={true}
-              onClose={closeModal}
-              mindmap={model.getDesigner()?.findMindmap()}
-            />
-          ),
-        },
-      ],
-      disabled: () => !model?.isMapLoadded(),
-    },
-    // Separator between outline view and expand/collapse controls
+    // Separator between find and the expand/collapse controls
     undefined as ActionConfig | undefined,
     {
       icon: nodesCollapsed ? <UnfoldMoreIcon /> : <UnfoldLessIcon />,
