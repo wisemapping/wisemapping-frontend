@@ -66,7 +66,7 @@ class RelationshipPivot {
     this._pivot = new CurvedLine();
 
     // Calculate proper connection points and control points like in Relationship
-    const sPos = this._calculateFromPosition(targetPos);
+    const sPos = RelationshipSnap.calculateSnapPoint(sourceTopic, targetPos);
     const tPos = targetPos;
 
     // Use the same control point calculation as Relationship
@@ -132,6 +132,13 @@ class RelationshipPivot {
 
   private mouseMoveHandler(event: Event): boolean {
     const mouseEvent = event as MouseEvent;
+    // Set together by start(), which registers this handler.
+    const pivot = this._pivot;
+    const endArrow = this._endArrow;
+    const sourceTopic = this._sourceTopic;
+    if (!pivot || !endArrow || !sourceTopic) {
+      return false;
+    }
     // Throttle updates to prevent excessive redraws
     const now = Date.now();
     if (now - this._lastUpdateTime < 16) {
@@ -144,21 +151,21 @@ class RelationshipPivot {
     const pos = screen.getWorkspaceMousePosition(mouseEvent);
 
     // Calculate proper connection points and control points like in Relationship
-    const sPos = this._calculateFromPosition(pos);
+    const sPos = RelationshipSnap.calculateSnapPoint(sourceTopic, pos);
     const tPos = pos;
 
     // Use the same control point calculation as Relationship
     const ctrlPoints = Shape.calculateDefaultControlPoints(sPos, tPos);
 
     // Update pivot line with curved control points
-    this._pivot!.setFrom(sPos.x, sPos.y);
-    this._pivot!.setTo(tPos.x, tPos.y);
-    this._pivot!.setSrcControlPoint(ctrlPoints[0]);
-    this._pivot!.setDestControlPoint(ctrlPoints[1]);
+    pivot.setFrom(sPos.x, sPos.y);
+    pivot.setTo(tPos.x, tPos.y);
+    pivot.setSrcControlPoint(ctrlPoints[0]);
+    pivot.setDestControlPoint(ctrlPoints[1]);
 
     // Update end arrow to follow the curve
-    this._endArrow!.setFrom(tPos.x, tPos.y);
-    this._endArrow!.setControlPoint(ctrlPoints[1]);
+    endArrow.setFrom(tPos.x, tPos.y);
+    endArrow.setControlPoint(ctrlPoints[1]);
 
     mouseEvent.stopPropagation();
     return false;
@@ -170,29 +177,27 @@ class RelationshipPivot {
     event.stopPropagation();
   }
 
-  private _calculateFromPosition(toPosition: PositionType): PositionType {
-    // Use the snap point shared with Relationship
-    const sourceTopic = this._sourceTopic!;
-    return RelationshipSnap.calculateSnapPoint(sourceTopic, toPosition);
-  }
-
   /** A topic took the focus: its 'ontfocus' event carries the topic as detail. */
   private _connectOnFocus(event: CustomEvent<Topic>): void {
     const targetTopic = event.detail;
     const sourceTopic = this._sourceTopic;
+    // Set by start(), which registers this handler.
+    if (!sourceTopic) {
+      return;
+    }
     const mindmap = this._designer.getMindmap();
 
     // Avoid circular connections ...
-    if (targetTopic.getId() !== sourceTopic!.getId()) {
+    if (targetTopic.getId() !== sourceTopic.getId()) {
       // Validate that both topics exist in the designer model before creating relationship
       const dmodel = this._designer.getModel();
-      const sourceInModel = dmodel.findTopicById(sourceTopic!.getId());
+      const sourceInModel = dmodel.findTopicById(sourceTopic.getId());
       const targetInModel = dmodel.findTopicById(targetTopic.getId());
 
       if (!sourceInModel || !targetInModel) {
         console.error(
           '[RelationshipPivot] Cannot create relationship - topic not found in designer model.\n' +
-            `  Source topic ID: ${sourceTopic!.getId()} (${
+            `  Source topic ID: ${sourceTopic.getId()} (${
               sourceInModel ? 'found' : 'NOT FOUND'
             })\n` +
             `  Target topic ID: ${targetTopic.getId()} (${
@@ -209,9 +214,9 @@ class RelationshipPivot {
 
       // Create relationship FROM sourceTopic TO targetTopic (arrow points to target)
       console.log(
-        `[RelationshipPivot] Creating relationship: ${sourceTopic!.getId()} → ${targetTopic.getId()}`,
+        `[RelationshipPivot] Creating relationship: ${sourceTopic.getId()} → ${targetTopic.getId()}`,
       );
-      const relModel = mindmap.createRelationship(sourceTopic!.getId(), targetTopic.getId());
+      const relModel = mindmap.createRelationship(sourceTopic.getId(), targetTopic.getId());
       this._designer.getActionDispatcher().addRelationship(relModel);
     }
     this.dispose();

@@ -992,9 +992,7 @@ abstract class Topic extends NodeGraph {
 
   getIncomingLines(): TopicConnection[] {
     const children = this.getChildren();
-    return children
-      .filter((node) => node.getOutgoingLine() !== undefined)
-      .map((node) => node.getOutgoingLine()!);
+    return children.flatMap((node) => node.getOutgoingLine() ?? []);
   }
 
   getOutgoingConnectedTopic(): Topic | undefined {
@@ -1344,14 +1342,15 @@ abstract class Topic extends NodeGraph {
     const workspace = this._workspace;
     if (this._isInWorkspace && workspace) {
       if (this._outgoingLine) {
+        // The topic the line goes to: its parent (connectTo sets both).
+        const targetTopic = this._outgoingLine.getParentTopic();
         // Has the style change ?
         const connStyleChanged =
-          this._outgoingLine.getLineType() !== this.getParent()!.getConnectionStyle();
+          this._outgoingLine.getLineType() !== targetTopic.getConnectionStyle();
 
         if (connStyleChanged) {
           this._outgoingLine.removeFromWorkspace(workspace);
 
-          const targetTopic = this.getOutgoingConnectedTopic()!;
           this._outgoingLine = this.createConnectionLine(targetTopic);
           this._outgoingLine.setVisibility(this.isVisible());
 

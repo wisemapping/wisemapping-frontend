@@ -232,8 +232,10 @@ class FreemindExporter extends Exporter {
       '<html><head></head><body></body></html>',
       'application/xml',
     );
-    // The document parsed above always has a body.
-    const body = richconentDocument.getElementsByTagName('body')[0]!;
+    const body = richconentDocument.getElementsByTagName('body')[0];
+    if (!body) {
+      throw new Error('The rich content document has no body.'); // parsed above with one
+    }
 
     // Rich text is kept as markup. Plain text is added as text, so it is escaped.
     const markup = isHtml

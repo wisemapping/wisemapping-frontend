@@ -103,7 +103,10 @@ export default class FreemindImporter extends Importer {
       }
     }
 
-    const freeNode = this.freemindMap.node!;
+    const freeNode = this.freemindMap.node;
+    if (!freeNode) {
+      throw new Error('The FreeMind map has no central node.');
+    }
     this.mindmap.setVersion(FreemindConstant.CODE_VERSION);
     this.mindmap.setTheme('prism'); // Apply Prism theme for consistency
 
@@ -114,7 +117,9 @@ export default class FreemindImporter extends Importer {
 
     this.convertNodeProperties(freeNode, wiseTopic, true);
 
-    this.nodesmap.set(freeNode.ID!, wiseTopic);
+    if (freeNode.ID !== undefined) {
+      this.nodesmap.set(freeNode.ID, wiseTopic);
+    }
 
     this.convertChildNodes(freeNode, wiseTopic, this.mindmap, 1);
     this.addRelationships(this.mindmap);
@@ -387,7 +392,7 @@ export default class FreemindImporter extends Importer {
     const id = node.ID;
     // FreeMind ids look like ID_1234. Ids that do not end in a number, or whose number is already
     // used (ID_5 and Freemind_Link_5), get a generated one.
-    const idNumber = id !== undefined ? parseInt(id.split('_').pop()!, 10) : NaN;
+    const idNumber = id !== undefined ? parseInt(id.split('_').at(-1) ?? '', 10) : NaN;
     let idFreeToIdWise = idNumber;
 
     if (Number.isNaN(idNumber) || this.usedIds.has(idNumber)) {

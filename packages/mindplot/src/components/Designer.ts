@@ -861,7 +861,7 @@ class Designer extends EventDispispatcher<DesignerEvents> {
       let children = central.getChildren();
       children.forEach((c) => c.disconnect());
       // The copies belong to this designer's map, not to the clipboard one ...
-      children = children.map((m: NodeModel) => m.deepCopy(this.getMindmap()));
+      children = children.map((m: NodeModel) => m.deepCopy(this.findMindmap()));
 
       // Change position to avoid overlap ...
       children.forEach((m) => {
@@ -936,7 +936,7 @@ class Designer extends EventDispispatcher<DesignerEvents> {
     const orders = layoutManager.getOrdersForNewChildren(parentId, children.length);
     const clones = children.map((child, index) => {
       child.disconnect();
-      const clone = child.deepCopy(this.getMindmap());
+      const clone = child.deepCopy(this.findMindmap());
       clone.setPosition(predicted.position.x, predicted.position.y);
       clone.setOrder(orders[index]);
       return clone;
@@ -1199,8 +1199,17 @@ class Designer extends EventDispispatcher<DesignerEvents> {
     return this._canvas.getScreenManager();
   }
 
+  /** The loaded map. Throws before a map is loaded, and once the designer is disposed. */
   getMindmap(): Mindmap {
-    return this._mindmap!;
+    if (!this._mindmap) {
+      throw new Error('No map is loaded in the designer.');
+    }
+    return this._mindmap;
+  }
+
+  /** The loaded map, or undefined before a map is loaded (or when it failed to load). */
+  findMindmap(): Mindmap | undefined {
+    return this._mindmap;
   }
 
   changeLayout(layout: LayoutType): void {

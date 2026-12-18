@@ -93,10 +93,10 @@ class DragTopic {
     this._elem2d.setPosition(cx, cy);
 
     // In case is not free, pivot must be drawn ...
-    if (this.isConnected()) {
-      const parent = this.getConnectedToTopic();
+    const parent = this.getConnectedToTopic();
+    if (parent) {
       const predict = this._layoutManager.predict(
-        parent!.getId(),
+        parent.getId(),
         this._draggedNode.getId(),
         this.getPosition(),
       );
@@ -104,7 +104,7 @@ class DragTopic {
       if (this._order !== predict.order) {
         const dragPivot = this._getDragPivot();
         const pivotPosition = predict.position;
-        dragPivot.connectTo(parent!, pivotPosition);
+        dragPivot.connectTo(parent, pivotPosition);
         // Ensure pivot remains visible when order changes during drag
         if (!dragPivot.isVisible()) {
           dragPivot.setVisibility(true);

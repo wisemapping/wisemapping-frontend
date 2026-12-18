@@ -295,7 +295,7 @@ class FreeplaneImporter extends Importer {
   private static cdataToText(node: Node): void {
     Array.from(node.childNodes).forEach((child) => {
       if (child.nodeType === Node.CDATA_SECTION_NODE) {
-        child.replaceWith(child.ownerDocument!.createTextNode(child.textContent || ''));
+        child.replaceWith(child.textContent || ''); // a string is added as a text node
       } else {
         FreeplaneImporter.cdataToText(child);
       }

@@ -67,7 +67,11 @@ class AddFeatureToTopicCommand extends Command {
   undoExecute(commandContext: CommandContext) {
     const topics = commandContext.findTopics(this._topicIds);
     topics.forEach((topic) => {
-      topic.removeFeature(this._featureModels.get(topic.getId())!);
+      // execute() added one to each topic before it can be undone.
+      const featureModel = this._featureModels.get(topic.getId());
+      if (featureModel) {
+        topic.removeFeature(featureModel);
+      }
     });
   }
 }

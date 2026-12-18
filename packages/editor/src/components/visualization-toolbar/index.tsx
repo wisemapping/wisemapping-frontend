@@ -175,7 +175,7 @@ export function buildVisualizationToolbarConfig(
             <OutlineViewDialog
               open={true}
               onClose={closeModal}
-              mindmap={model.getDesigner()?.getMindmap()}
+              mindmap={model.getDesigner()?.findMindmap()}
             />
           ),
         },

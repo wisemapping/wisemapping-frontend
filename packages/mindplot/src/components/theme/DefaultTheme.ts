@@ -316,8 +316,9 @@ class DefaultTheme implements Theme {
     if (contrast === undefined || contrast >= MIN_TEXT_CONTRAST) {
       return color;
     }
-    const black = ColorUtil.contrastRatio('#000000', backdrop)!;
-    const white = ColorUtil.contrastRatio('#FFFFFF', backdrop)!;
+    // The backdrop was read above, so both are defined.
+    const black = ColorUtil.contrastRatio('#000000', backdrop) ?? 0;
+    const white = ColorUtil.contrastRatio('#FFFFFF', backdrop) ?? 0;
     return black >= white ? '#000000' : '#FFFFFF';
   }
 

@@ -92,6 +92,7 @@ const createModel = (
     getModel: () => designerModel,
     getThemeVariant: () => 'light',
     getMindmap: () => ({ getCanvasStyle: () => ({ backgroundColor: '#fafafa' }) }),
+    findMindmap: () => ({ getCanvasStyle: () => ({ backgroundColor: '#fafafa' }) }),
     setCanvasStyle: jest.fn(),
     showRelPivot: jest.fn(),
     addEvent: (type: string, l: () => void) => {
