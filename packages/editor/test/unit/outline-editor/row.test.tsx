@@ -1,0 +1,246 @@
+/*
+ *    Copyright [2007-2025] [wisemapping]
+ *
+ *   Licensed under WiseMapping Public License, Version 1.0 (the "License").
+ *   It is basically the Apache License, Version 2.0 (the "License") plus the
+ *   "powered by wisemapping" text requirement on every single page;
+ *   you may not use this file except in compliance with the License.
+ *   You may obtain a copy of the license at
+ *
+ *       https://github.com/wisemapping/wisemapping-open-source/blob/main/LICENSE.md
+ *
+ *   Unless required by applicable law or agreed to in writing, software
+ *   distributed under the License is distributed on an "AS IS" BASIS,
+ *   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ *   See the License for the specific language governing permissions and
+ *   limitations under the License.
+ */
+
+/**
+ * @jest-environment jsdom
+ */
+import { fireEvent, render, screen } from '@testing-library/react';
+
+jest.mock('@wisemapping/mindplot', () => ({ isMacPlatform: () => false }));
+jest.mock('react-intl', () => ({
+  useIntl: () => ({
+    formatMessage: ({ defaultMessage }: { defaultMessage?: string }) => defaultMessage ?? '',
+  }),
+}));
+
+import OutlineRowView, { OutlineActions } from '../../../src/components/outline-editor/row';
+import type { OutlineRow } from '../../../src/components/outline-editor/outline-rows';
+
+const ROW: OutlineRow = {
+  id: 7,
+  text: 'Online',
+  level: 3,
+  isRoot: false,
+  hasChildren: false,
+  collapsed: false,
+  iconUrls: [],
+  emojis: [],
+  hasNote: false,
+};
+
+const actions = (): jest.Mocked<OutlineActions> => ({
+  rename: jest.fn(),
+  addSibling: jest.fn(),
+  move: jest.fn(),
+  setCollapsed: jest.fn(),
+  removeEmpty: jest.fn(),
+  focusNext: jest.fn(),
+  undo: jest.fn(),
+  save: jest.fn(),
+  paste: jest.fn().mockReturnValue(true),
+  focused: jest.fn(),
+  register: jest.fn(),
+});
+
+const show = (row: Partial<OutlineRow> = {}, readOnly = false) => {
+  const spy = actions();
+  render(<OutlineRowView row={{ ...ROW, ...row }} readOnly={readOnly} actions={spy} />);
+  const field = screen.getByRole('textbox', { name: 'Topic text' }) as HTMLTextAreaElement;
+  return { spy, field };
+};
+
+/** Presses `key` in the field with the caret at `caret` (its end by default). */
+const press = (
+  field: HTMLTextAreaElement,
+  key: string,
+  init: KeyboardEventInit = {},
+  caret?: number,
+) => {
+  const at = caret ?? field.value.length;
+  field.setSelectionRange(at, at);
+  return fireEvent.keyDown(field, { key, ...init });
+};
+
+describe('an outline row, edited', () => {
+  it('adds a topic after it with Enter, before it with Enter at the start', () => {
+    const { spy, field } = show();
+
+    press(field, 'Enter');
+    expect(spy.addSibling).toHaveBeenLastCalledWith(7, false);
+
+    press(field, 'Enter', {}, 0);
+    expect(spy.addSibling).toHaveBeenLastCalledWith(7, true);
+  });
+
+  it('leaves Shift+Enter to the text, a line break', () => {
+    const { spy, field } = show();
+    expect(press(field, 'Enter', { shiftKey: true })).toBe(true);
+    expect(spy.addSibling).not.toHaveBeenCalled();
+  });
+
+  it('changes the level with Tab and Shift+Tab, keeping the caret', () => {
+    const { spy, field } = show();
+
+    expect(press(field, 'Tab', {}, 3)).toBe(false);
+    expect(spy.move).toHaveBeenLastCalledWith(7, 'indent', 3);
+    press(field, 'Tab', { shiftKey: true }, 3);
+    expect(spy.move).toHaveBeenLastCalledWith(7, 'outdent', 3);
+  });
+
+  it('moves with Ctrl+Up and Down, and with Alt+Shift+Up and Down', () => {
+    const { spy, field } = show();
+
+    press(field, 'ArrowUp', { ctrlKey: true });
+    expect(spy.move).toHaveBeenLastCalledWith(7, 'up', 6);
+    press(field, 'ArrowDown', { altKey: true, shiftKey: true });
+    expect(spy.move).toHaveBeenLastCalledWith(7, 'down', 6);
+  });
+
+  it('collapses with Ctrl+Shift+Up and expands with Ctrl+Shift+Down', () => {
+    const { spy, field } = show({ hasChildren: true });
+
+    press(field, 'ArrowUp', { ctrlKey: true, shiftKey: true });
+    expect(spy.setCollapsed).toHaveBeenLastCalledWith(7, true);
+    press(field, 'ArrowDown', { ctrlKey: true, shiftKey: true });
+    expect(spy.setCollapsed).toHaveBeenLastCalledWith(7, false);
+    expect(spy.move).not.toHaveBeenCalled();
+  });
+
+  it('collapses and expands from its arrow', () => {
+    const { spy } = show({ hasChildren: true });
+
+    fireEvent.click(screen.getByRole('button', { name: 'Collapse' }));
+    expect(spy.setCollapsed).toHaveBeenLastCalledWith(7, true);
+  });
+
+  it('goes to the next and previous rows with the arrows, from the first and last line', () => {
+    const { spy, field } = show({ text: 'two\nlines' });
+
+    press(field, 'ArrowDown', {}, 0);
+    expect(spy.focusNext).not.toHaveBeenCalled();
+    press(field, 'ArrowDown');
+    expect(spy.focusNext).toHaveBeenLastCalledWith(7, 1);
+    press(field, 'ArrowUp', {}, 1);
+    expect(spy.focusNext).toHaveBeenLastCalledWith(7, -1);
+  });
+
+  it('is removed by Backspace when empty and childless, never the central topic', () => {
+    const empty = show({ text: '' });
+    press(empty.field, 'Backspace');
+    expect(empty.spy.removeEmpty).toHaveBeenCalledWith(7);
+  });
+
+  it.each([
+    ['with text', { text: 'Online' }],
+    ['with children', { text: '', hasChildren: true }],
+    ['the central topic', { text: '', isRoot: true, level: 1 }],
+  ])('is not removed by Backspace %s', (_name, row) => {
+    const { spy, field } = show(row);
+    press(field, 'Backspace');
+    expect(spy.removeEmpty).not.toHaveBeenCalled();
+  });
+
+  it('renames the topic when left, only if the text changed', () => {
+    const { spy, field } = show();
+
+    fireEvent.blur(field);
+    expect(spy.rename).not.toHaveBeenCalled();
+
+    fireEvent.change(field, { target: { value: 'Online now' } });
+    expect(field.value).toBe('Online now');
+    fireEvent.blur(field);
+    expect(spy.rename).toHaveBeenCalledWith(7, 'Online now');
+  });
+
+  it('saves the text typed before a key that changes the outline', () => {
+    const { spy, field } = show();
+
+    fireEvent.change(field, { target: { value: 'Online now' } });
+    press(field, 'Enter');
+
+    expect(spy.rename).toHaveBeenCalledWith(7, 'Online now');
+    expect(spy.rename.mock.invocationCallOrder[0]).toBeLessThan(
+      spy.addSibling.mock.invocationCallOrder[0]!,
+    );
+  });
+
+  it('drops the text typed with Escape', () => {
+    const { spy, field } = show();
+
+    fireEvent.change(field, { target: { value: 'Typo' } });
+    press(field, 'Escape');
+    expect(field.value).toBe('Online');
+    fireEvent.blur(field);
+    expect(spy.rename).not.toHaveBeenCalled();
+  });
+
+  it('undoes, redoes and saves with Ctrl+Z, Ctrl+Shift+Z, Ctrl+Y and Ctrl+S', () => {
+    const { spy, field } = show();
+
+    press(field, 'z', { ctrlKey: true });
+    expect(spy.undo).toHaveBeenLastCalledWith(7, false);
+    press(field, 'Z', { ctrlKey: true, shiftKey: true });
+    expect(spy.undo).toHaveBeenLastCalledWith(7, true);
+    press(field, 'y', { ctrlKey: true });
+    expect(spy.undo).toHaveBeenLastCalledWith(7, true);
+    expect(press(field, 's', { ctrlKey: true })).toBe(false);
+    expect(spy.save).toHaveBeenCalledTimes(1);
+  });
+
+  it('pastes several lines as topics, and one line as text', () => {
+    const { spy, field } = show();
+
+    const single = fireEvent.paste(field, { clipboardData: { getData: () => 'one line' } });
+    expect(single).toBe(true);
+    expect(spy.paste).not.toHaveBeenCalled();
+
+    const several = fireEvent.paste(field, { clipboardData: { getData: () => 'a\n  b' } });
+    expect(several).toBe(false);
+    expect(spy.paste).toHaveBeenCalledWith(7, 'a\n  b');
+  });
+
+  it('is the heading for the central topic, with no bullet or arrow', () => {
+    show({ isRoot: true, level: 1, hasChildren: true });
+
+    const item = screen.getByRole('treeitem');
+    expect(item.getAttribute('aria-level')).toBe('1');
+    expect(item.getAttribute('aria-expanded')).toBeNull();
+    expect(screen.queryByRole('button')).toBeNull();
+  });
+});
+
+describe('an outline row of a read-only map', () => {
+  it('changes nothing, and still moves between rows and opens branches', () => {
+    const { spy, field } = show({ hasChildren: true }, true);
+
+    expect(field.readOnly).toBe(true);
+    press(field, 'Enter');
+    press(field, 'Tab');
+    press(field, 'ArrowUp', { ctrlKey: true });
+    press(field, 'Backspace');
+    fireEvent.paste(field, { clipboardData: { getData: () => 'a\nb' } });
+    expect(spy.addSibling).not.toHaveBeenCalled();
+    expect(spy.move).not.toHaveBeenCalled();
+    expect(spy.paste).not.toHaveBeenCalled();
+
+    press(field, 'ArrowDown');
+    expect(spy.focusNext).toHaveBeenCalledWith(7, 1);
+    press(field, 'ArrowUp', { ctrlKey: true, shiftKey: true });
+    expect(spy.setCollapsed).toHaveBeenCalledWith(7, true);
+  });
+});

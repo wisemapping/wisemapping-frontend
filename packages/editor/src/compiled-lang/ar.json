@@ -715,58 +715,46 @@
       "value": "(الاقتراب من الحد الأقصى)"
     }
   ],
-  "outline.collapse": [
+  "outline-editor.collapse": [
     {
       "type": 0,
       "value": "طي"
     }
   ],
-  "outline.collapse-all": [
-    {
-      "type": 0,
-      "value": "طي الكل"
-    }
-  ],
-  "outline.empty": [
-    {
-      "type": 0,
-      "value": "لا يوجد محتوى للعرض"
-    }
-  ],
-  "outline.expand": [
+  "outline-editor.expand": [
     {
       "type": 0,
       "value": "توسيع"
     }
   ],
-  "outline.expand-all": [
+  "outline-editor.has-link": [
     {
       "type": 0,
-      "value": "توسيع الكل"
+      "value": "يحتوي على رابط"
     }
   ],
-  "outline.has-note": [
+  "outline-editor.has-note": [
     {
       "type": 0,
       "value": "يحتوي على ملاحظة"
     }
   ],
-  "outline.link": [
+  "outline-editor.label": [
     {
       "type": 0,
-      "value": "رابط"
+      "value": "مخطط الخريطة"
     }
   ],
-  "outline.note": [
+  "outline-editor.placeholder": [
     {
       "type": 0,
-      "value": "ملاحظة"
+      "value": "اكتب موضوعًا"
     }
   ],
-  "outline.untitled-map": [
+  "outline-editor.topic-text": [
     {
       "type": 0,
-      "value": "خريطة بدون عنوان"
+      "value": "نص الموضوع"
     }
   ],
   "relationship-style-editor.color": [
@@ -955,6 +943,12 @@
       "value": "التنقل"
     }
   ],
+  "shortcut-help-pane.category-outline": [
+    {
+      "type": 0,
+      "value": "المخطط"
+    }
+  ],
   "shortcut-help-pane.category-view": [
     {
       "type": 0,
@@ -1117,10 +1111,52 @@
       "value": "تقليل مستوى الموضوع (الإرفاق بالجدّ)"
     }
   ],
+  "shortcut-help-pane.outline-add": [
+    {
+      "type": 0,
+      "value": "إضافة موضوع أسفله (في بداية الموضوع: أعلاه)"
+    }
+  ],
+  "shortcut-help-pane.outline-collapse": [
+    {
+      "type": 0,
+      "value": "طي / توسيع الموضوع"
+    }
+  ],
+  "shortcut-help-pane.outline-delete": [
+    {
+      "type": 0,
+      "value": "إزالة موضوع فارغ"
+    }
+  ],
+  "shortcut-help-pane.outline-indent": [
+    {
+      "type": 0,
+      "value": "زيادة / إنقاص مسافة بادئة الموضوع"
+    }
+  ],
+  "shortcut-help-pane.outline-line-break": [
+    {
+      "type": 0,
+      "value": "سطر جديد في الموضوع"
+    }
+  ],
+  "shortcut-help-pane.outline-move": [
+    {
+      "type": 0,
+      "value": "نقل الموضوع لأعلى / لأسفل"
+    }
+  ],
+  "shortcut-help-pane.outline-paste": [
+    {
+      "type": 0,
+      "value": "لصق قائمة ذات مسافات بادئة كمواضيع"
+    }
+  ],
   "shortcut-help-pane.outline-view": [
     {
       "type": 0,
-      "value": "فتح عرض المخطط"
+      "value": "التبديل بين الخريطة الذهنية والمخطط"
     }
   ],
   "shortcut-help-pane.overwrite-edit-topic": [
@@ -1477,6 +1513,24 @@
       "value": "الشكل"
     }
   ],
+  "view-switch.label": [
+    {
+      "type": 0,
+      "value": "العرض"
+    }
+  ],
+  "view-switch.map": [
+    {
+      "type": 0,
+      "value": "خريطة ذهنية"
+    }
+  ],
+  "view-switch.outline": [
+    {
+      "type": 0,
+      "value": "المخطط"
+    }
+  ],
   "visualization-toolbar.deeplink-copied": [
     {
       "type": 0,
@@ -1537,12 +1591,6 @@
     {
       "type": 0,
       "value": "اختصارات لوحة المفاتيح"
-    }
-  ],
-  "visualization-toolbar.tooltip-outline-view": [
-    {
-      "type": 0,
-      "value": "عرض المخطط"
     }
   ],
   "visualization-toolbar.tooltip-switch-to-dark": [

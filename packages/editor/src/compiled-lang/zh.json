@@ -723,58 +723,46 @@
       "value": "(接近限制)"
     }
   ],
-  "outline.collapse": [
+  "outline-editor.collapse": [
     {
       "type": 0,
       "value": "折叠"
     }
   ],
-  "outline.collapse-all": [
-    {
-      "type": 0,
-      "value": "全部折叠"
-    }
-  ],
-  "outline.empty": [
-    {
-      "type": 0,
-      "value": "无内容显示"
-    }
-  ],
-  "outline.expand": [
+  "outline-editor.expand": [
     {
       "type": 0,
       "value": "展开"
     }
   ],
-  "outline.expand-all": [
+  "outline-editor.has-link": [
     {
       "type": 0,
-      "value": "全部展开"
+      "value": "有链接"
     }
   ],
-  "outline.has-note": [
+  "outline-editor.has-note": [
     {
       "type": 0,
       "value": "有笔记"
     }
   ],
-  "outline.link": [
+  "outline-editor.label": [
     {
       "type": 0,
-      "value": "链接"
+      "value": "导图大纲"
     }
   ],
-  "outline.note": [
+  "outline-editor.placeholder": [
     {
       "type": 0,
-      "value": "笔记"
+      "value": "输入主题"
     }
   ],
-  "outline.untitled-map": [
+  "outline-editor.topic-text": [
     {
       "type": 0,
-      "value": "未命名导图"
+      "value": "主题文本"
     }
   ],
   "relationship-style-editor.color": [
@@ -963,6 +951,12 @@
       "value": "导航"
     }
   ],
+  "shortcut-help-pane.category-outline": [
+    {
+      "type": 0,
+      "value": "大纲"
+    }
+  ],
   "shortcut-help-pane.category-view": [
     {
       "type": 0,
@@ -1125,10 +1119,52 @@
       "value": "提升主题层级 (连接到祖父节点)"
     }
   ],
+  "shortcut-help-pane.outline-add": [
+    {
+      "type": 0,
+      "value": "在下方添加主题（在主题开头时：上方）"
+    }
+  ],
+  "shortcut-help-pane.outline-collapse": [
+    {
+      "type": 0,
+      "value": "折叠 / 展开主题"
+    }
+  ],
+  "shortcut-help-pane.outline-delete": [
+    {
+      "type": 0,
+      "value": "删除空主题"
+    }
+  ],
+  "shortcut-help-pane.outline-indent": [
+    {
+      "type": 0,
+      "value": "增加 / 减少主题缩进"
+    }
+  ],
+  "shortcut-help-pane.outline-line-break": [
+    {
+      "type": 0,
+      "value": "主题内换行"
+    }
+  ],
+  "shortcut-help-pane.outline-move": [
+    {
+      "type": 0,
+      "value": "上移 / 下移主题"
+    }
+  ],
+  "shortcut-help-pane.outline-paste": [
+    {
+      "type": 0,
+      "value": "将缩进列表粘贴为主题"
+    }
+  ],
   "shortcut-help-pane.outline-view": [
     {
       "type": 0,
-      "value": "开启大纲视图"
+      "value": "在思维导图与大纲之间切换"
     }
   ],
   "shortcut-help-pane.overwrite-edit-topic": [
@@ -1485,6 +1521,24 @@
       "value": "形状"
     }
   ],
+  "view-switch.label": [
+    {
+      "type": 0,
+      "value": "视图"
+    }
+  ],
+  "view-switch.map": [
+    {
+      "type": 0,
+      "value": "思维导图"
+    }
+  ],
+  "view-switch.outline": [
+    {
+      "type": 0,
+      "value": "大纲"
+    }
+  ],
   "visualization-toolbar.deeplink-copied": [
     {
       "type": 0,
@@ -1545,12 +1599,6 @@
     {
       "type": 0,
       "value": "键盘快捷键"
-    }
-  ],
-  "visualization-toolbar.tooltip-outline-view": [
-    {
-      "type": 0,
-      "value": "大纲视图"
     }
   ],
   "visualization-toolbar.tooltip-switch-to-dark": [

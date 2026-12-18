@@ -1,0 +1,132 @@
+/*
+ *    Copyright [2007-2025] [wisemapping]
+ *
+ *   Licensed under WiseMapping Public License, Version 1.0 (the "License").
+ *   It is basically the Apache License, Version 2.0 (the "License") plus the
+ *   "powered by wisemapping" text requirement on every single page;
+ *   you may not use this file except in compliance with the License.
+ *   You may obtain a copy of the license at
+ *
+ *       https://github.com/wisemapping/wisemapping-open-source/blob/main/LICENSE.md
+ *
+ *   Unless required by applicable law or agreed to in writing, software
+ *   distributed under the License is distributed on an "AS IS" BASIS,
+ *   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ *   See the License for the specific language governing permissions and
+ *   limitations under the License.
+ */
+
+import Box from '@mui/material/Box';
+import IconButton from '@mui/material/IconButton';
+import InputBase from '@mui/material/InputBase';
+import Paper from '@mui/material/Paper';
+import { styled } from '@mui/material/styles';
+
+/** The outline: the whole page below the app bar, over the map, which stays loaded under it. */
+export const OutlinePage = styled('main')(({ theme }) => ({
+  position: 'fixed',
+  inset: 0,
+  zIndex: theme.zIndex.appBar - 1,
+  overflowY: 'auto',
+  backgroundColor: theme.palette.background.default,
+  paddingTop: theme.spacing(10),
+  paddingBottom: theme.spacing(12),
+}));
+
+export const OutlineColumn = styled('div')(({ theme }) => ({
+  maxWidth: 860,
+  margin: '0 auto',
+  paddingLeft: theme.spacing(3),
+  paddingRight: theme.spacing(3),
+}));
+
+/** A row, indented by its level: the central topic is the page's heading. */
+export const RowRoot = styled('div', {
+  shouldForwardProp: (prop) => prop !== 'level',
+})<{ level: number }>(({ theme, level }) => ({
+  display: 'flex',
+  alignItems: 'flex-start',
+  gap: theme.spacing(0.5),
+  paddingLeft: theme.spacing(Math.max(0, level - 2) * 3.5),
+  borderRadius: theme.shape.borderRadius,
+  '&:focus-within': {
+    backgroundColor: theme.palette.action.hover,
+  },
+}));
+
+export const RowToggle = styled(IconButton)(({ theme }) => ({
+  width: 28,
+  height: 28,
+  marginTop: 2,
+  color: theme.palette.text.secondary,
+}));
+
+/** Where the toggle would be on a row with no children, to keep the bullets aligned. */
+export const RowToggleSpace = styled('span')({
+  display: 'inline-block',
+  flex: '0 0 28px',
+});
+
+export const RowBullet = styled('span')(({ theme }) => ({
+  flex: '0 0 auto',
+  width: 6,
+  height: 6,
+  marginTop: 13,
+  marginRight: theme.spacing(0.75),
+  borderRadius: '50%',
+  backgroundColor: theme.palette.text.primary,
+}));
+
+/** The bullet of a collapsed row: a ring around it says there is more inside. */
+export const RowBulletCollapsed = styled(RowBullet)(({ theme }) => ({
+  boxShadow: `0 0 0 4px ${theme.palette.action.selected}`,
+}));
+
+export const RowDecorations = styled(Box)(({ theme }) => ({
+  display: 'flex',
+  alignItems: 'center',
+  gap: theme.spacing(0.25),
+  marginTop: 5,
+  '& img': {
+    width: 18,
+    height: 18,
+  },
+}));
+
+export const RowText = styled(InputBase, {
+  shouldForwardProp: (prop) => prop !== 'heading',
+})<{ heading: boolean }>(({ theme, heading }) => ({
+  flex: 1,
+  padding: theme.spacing(0.25, 0.5),
+  ...(heading ? theme.typography.h5 : theme.typography.body1),
+  fontWeight: heading ? 600 : undefined,
+  lineHeight: 1.6,
+  '& textarea': {
+    padding: 0,
+  },
+}));
+
+export const RowMarkers = styled(Box)(({ theme }) => ({
+  display: 'flex',
+  gap: theme.spacing(0.5),
+  marginTop: 5,
+  color: theme.palette.text.secondary,
+  '& svg': {
+    fontSize: 18,
+  },
+}));
+
+/** Mind Map | Outline, at the bottom left of the page, as in MindMeister. */
+export const ViewSwitchRoot = styled(Paper)(({ theme }) => ({
+  position: 'fixed',
+  left: theme.spacing(2),
+  bottom: theme.spacing(2),
+  zIndex: theme.zIndex.appBar,
+  borderRadius: theme.spacing(1),
+  '& .MuiToggleButton-root': {
+    gap: theme.spacing(0.75),
+    paddingLeft: theme.spacing(1.5),
+    paddingRight: theme.spacing(1.5),
+    textTransform: 'none',
+  },
+}));

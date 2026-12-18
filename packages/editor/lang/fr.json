@@ -59,30 +59,6 @@
   "appbar.tooltip-undo": {
     "defaultMessage": "Annuler"
   },
-  "outline.empty": {
-    "defaultMessage": "Aucun contenu à afficher"
-  },
-  "outline.expand": {
-    "defaultMessage": "Développer"
-  },
-  "outline.collapse": {
-    "defaultMessage": "Réduire"
-  },
-  "outline.expand-all": {
-    "defaultMessage": "Tout développer"
-  },
-  "outline.collapse-all": {
-    "defaultMessage": "Tout réduire"
-  },
-  "outline.has-note": {
-    "defaultMessage": "A une note"
-  },
-  "outline.link": {
-    "defaultMessage": "Lien"
-  },
-  "outline.note": {
-    "defaultMessage": "Note"
-  },
   "link.help_text": {
     "defaultMessage": "Adresse invalide"
   },
@@ -651,7 +627,7 @@
     "defaultMessage": "Développer/Réduire tous les nœuds"
   },
   "shortcut-help-pane.outline-view": {
-    "defaultMessage": "Ouvrir la vue plan"
+    "defaultMessage": "Basculer entre la carte mentale et le plan"
   },
   "shortcut-help-pane.zoom-in": {
     "defaultMessage": "Zoom avant"
@@ -697,9 +673,6 @@
   },
   "visualization-toolbar.tooltip-keyboard": {
     "defaultMessage": "Raccourcis clavier"
-  },
-  "visualization-toolbar.tooltip-outline-view": {
-    "defaultMessage": "Vue plan"
   },
   "visualization-toolbar.tooltip-theme-toggle": {
     "defaultMessage": "Changer de thème"
@@ -773,7 +746,58 @@
   "rich-text-editor.outdent": {
     "defaultMessage": "Diminuer le retrait (Maj+Tab)"
   },
-  "outline.untitled-map": {
-    "defaultMessage": "Carte sans titre"
+  "outline-editor.collapse": {
+    "defaultMessage": "Réduire"
+  },
+  "outline-editor.expand": {
+    "defaultMessage": "Développer"
+  },
+  "outline-editor.has-note": {
+    "defaultMessage": "A une note"
+  },
+  "outline-editor.has-link": {
+    "defaultMessage": "A un lien"
+  },
+  "outline-editor.label": {
+    "defaultMessage": "Plan de la carte"
+  },
+  "outline-editor.placeholder": {
+    "defaultMessage": "Saisissez un sujet"
+  },
+  "outline-editor.topic-text": {
+    "defaultMessage": "Texte du sujet"
+  },
+  "shortcut-help-pane.category-outline": {
+    "defaultMessage": "Plan"
+  },
+  "shortcut-help-pane.outline-add": {
+    "defaultMessage": "Ajouter un sujet en dessous (au début d’un sujet : au-dessus)"
+  },
+  "shortcut-help-pane.outline-collapse": {
+    "defaultMessage": "Réduire / développer le sujet"
+  },
+  "shortcut-help-pane.outline-delete": {
+    "defaultMessage": "Supprimer un sujet vide"
+  },
+  "shortcut-help-pane.outline-indent": {
+    "defaultMessage": "Augmenter / diminuer le retrait du sujet"
+  },
+  "shortcut-help-pane.outline-line-break": {
+    "defaultMessage": "Nouvelle ligne dans le sujet"
+  },
+  "shortcut-help-pane.outline-move": {
+    "defaultMessage": "Déplacer le sujet vers le haut / le bas"
+  },
+  "shortcut-help-pane.outline-paste": {
+    "defaultMessage": "Coller une liste indentée comme sujets"
+  },
+  "view-switch.label": {
+    "defaultMessage": "Affichage"
+  },
+  "view-switch.map": {
+    "defaultMessage": "Carte mentale"
+  },
+  "view-switch.outline": {
+    "defaultMessage": "Plan"
   }
 }
