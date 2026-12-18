@@ -251,7 +251,7 @@ describe('AccountManagement', () => {
     expect(lastParams()?.search).toBe('ada');
   });
 
-  test('the search box takes 200 characters typed in one burst, as Cypress types them', async () => {
+  test('the search box takes 200 characters typed in one burst', async () => {
     setup();
     await waitForRows();
     const search = screen.getByPlaceholderText('Search users...') as HTMLInputElement;
@@ -451,7 +451,7 @@ describe('AccountManagement', () => {
       await dialogClosed();
     });
 
-    test('its fields take 200 characters typed in one burst, as Cypress types them', async () => {
+    test('its fields take 200 characters typed in one burst', async () => {
       setup();
       await waitForRows();
 
@@ -562,7 +562,7 @@ describe('AccountManagement', () => {
       await dialogClosed();
     });
 
-    test('its fields take 200 characters typed in one burst, as Cypress types them', async () => {
+    test('its fields take 200 characters typed in one burst', async () => {
       jest.spyOn(window, 'prompt').mockReturnValue('s3cret!');
       setup();
       await waitForRows();
@@ -800,7 +800,7 @@ describe('AccountManagement', () => {
       await dialogClosed();
     });
 
-    test('its fields take 200 characters typed in one burst, as Cypress types them', async () => {
+    test('its fields take 200 characters typed in one burst', async () => {
       setup();
       await waitForRows();
 
@@ -955,7 +955,7 @@ describe('AccountManagement', () => {
       expect((screen.getByLabelText('Facebook user ID') as HTMLInputElement).value).toBe('');
     });
 
-    test('the Facebook id field takes 200 characters typed in one burst, as Cypress types them', async () => {
+    test('the Facebook id field takes 200 characters typed in one burst', async () => {
       client.getUserByFacebookId.mockResolvedValue(facebookUser);
       setup({ facebook: true });
       await waitForRows();

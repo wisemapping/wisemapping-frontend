@@ -174,8 +174,8 @@ const getSearchType = (term: string): 'id' | 'email' | 'text' | undefined => {
 /**
  * The search box. It keeps what is typed and reports it, debounced, through `onSearch`: a key
  * re-renders only this field, not the page and its filter selects (in development a re-rendered
- * MUI FormControl updates itself from an effect, and characters typed in one burst, as Cypress
- * types them, add up to React's nested-update limit).
+ * MUI FormControl updates itself from an effect, and characters typed in one burst, as a text
+ * expander or a script types them, add up to React's nested-update limit).
  *
  * It stays enabled while its search loads, so the user can keep typing (a disabled field loses
  * the focus): the load shows as a spinner at its end. Each search term is its own query, so a late

@@ -25,8 +25,8 @@ import TextField from '@mui/material/TextField';
  * `onChange`, and no inline `sx` or `slotProps` objects). In development MUI's FormControl
  * (inside each TextField) gives its input a new context on every render, and the field then
  * updates the FormControl again from an effect: with every field of a form re-rendered on each
- * key, characters typed in one burst (as Cypress types them) add up to React's nested-update
- * limit ("Maximum update depth exceeded").
+ * key, characters typed in one burst (as a text expander or a script types them) add up to
+ * React's nested-update limit ("Maximum update depth exceeded").
  */
 const MemoTextField = React.memo(TextField) as typeof TextField;
 

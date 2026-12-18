@@ -18,7 +18,7 @@
 
 import path from 'path';
 import fs from 'fs';
-import { test } from '@jest/globals'; // Workaround for cypress conflict
+import { test } from '@jest/globals';
 import type Mindmap from '../../../src/components/model/Mindmap';
 import XMLSerializerFactory from '../../../src/components/persistence/XMLSerializerFactory';
 import TextExporterFactory from '../../../src/components/export/TextExporterFactory';

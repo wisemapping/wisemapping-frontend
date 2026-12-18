@@ -121,7 +121,7 @@ describe('LabelDialog', () => {
     await waitFor(() => expect(client.addLabelToMap).toHaveBeenCalledWith(50, 3));
   });
 
-  test('takes 200 characters typed in one burst, as Cypress types them', async () => {
+  test('takes 200 characters typed in one burst', async () => {
     jest.spyOn(Math, 'random').mockReturnValue(0);
     const { client } = setup([3]);
     await screen.findByText(/Gamma/);
@@ -130,7 +130,7 @@ describe('LabelDialog', () => {
     expect(await typeInBurst(title)).toEqual([]);
     fireEvent.click(screen.getByRole('button', { name: 'Add label' }));
 
-    // The field stops at the 30 characters the backend accepts, as Cypress's typing does.
+    // The field stops at the 30 characters the backend accepts, as typing in a browser does.
     await waitFor(() =>
       expect(client.createLabel).toHaveBeenCalledWith(BURST_TEXT.slice(0, 30), '#00b327'),
     );

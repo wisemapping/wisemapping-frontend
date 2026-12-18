@@ -217,7 +217,7 @@ describe('SaveAndDelete', () => {
 });
 
 describe('TopicLinkEditor typing', () => {
-  it('takes 200 characters typed in one burst, as Cypress types them', async () => {
+  it('takes 200 characters typed in one burst', async () => {
     const urlModel = property<string>('');
     renderPane(<TopicLinkEditor closeModal={jest.fn()} urlModel={urlModel} />);
 

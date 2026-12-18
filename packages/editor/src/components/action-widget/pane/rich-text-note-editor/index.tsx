@@ -65,8 +65,8 @@ type CharacterCounterHandle = { setCount: (count: number) => void };
 /**
  * The characters left. It has its own state so that an edit re-renders only the counter: a
  * re-render of the whole editor on every input, toolbar included (MUI's FormControl updates its
- * input after each of its renders in development), made characters typed in a burst, as Cypress
- * does, add up to React's nested update limit.
+ * input after each of its renders in development), made characters typed in a burst, as a text
+ * expander or a script types them, add up to React's nested update limit.
  */
 const CharacterCounter = ({
   initialCount,

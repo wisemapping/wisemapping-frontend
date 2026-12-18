@@ -18,7 +18,7 @@
 
 import path from 'path';
 import fs from 'fs';
-import { expect, test } from '@jest/globals'; // Workaround for cypress conflict
+import { expect, test } from '@jest/globals';
 import SVGExporter from '../../../src/components/export/SVGExporter';
 import { parseXMLFile, setupBlob, exporterAssert } from './Helper';
 

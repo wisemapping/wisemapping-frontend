@@ -200,7 +200,7 @@ describe('ShareDialog', () => {
     await waitFor(() => expect(screen.queryByText('You cannot share this map')).toBeNull());
   });
 
-  test('takes 200 characters typed in one burst, as Cypress types them', async () => {
+  test('takes 200 characters typed in one burst', async () => {
     renderDialog();
     await screen.findByText('Ana Ruiz');
     fireEvent.click(screen.getByRole('checkbox', { name: 'Customize share message' }));

@@ -376,7 +376,7 @@ describe('AppBar title', () => {
     expect(trackAppBarAction).toHaveBeenCalledWith('rename_map');
   });
 
-  it('takes 200 characters typed in one burst into the title, as Cypress types them', async () => {
+  it('takes 200 characters typed in one burst into the title', async () => {
     const mapInfo = createMapInfo();
     renderAppBar({ mapInfo });
 

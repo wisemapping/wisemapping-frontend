@@ -151,7 +151,7 @@ describe('FindInMapPanel results', () => {
 });
 
 describe('FindInMapPanel typing', () => {
-  it('takes 200 characters typed in one burst, as Cypress types them', async () => {
+  it('takes 200 characters typed in one burst', async () => {
     const { designer, closeModal } = harness();
     render(<FindInMapPanel designer={designer} closeModal={closeModal} />);
     const field = screen.getByRole('textbox') as HTMLInputElement;
