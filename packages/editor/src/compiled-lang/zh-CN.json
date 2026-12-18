@@ -257,18 +257,6 @@
       "value": "描述"
     }
   ],
-  "editor-panel.deeplink-copied": [
-    {
-      "type": 0,
-      "value": "已将主题链接复制到剪贴板"
-    }
-  ],
-  "editor-panel.deeplink-copy-failed": [
-    {
-      "type": 0,
-      "value": "无法将链接复制到剪贴板"
-    }
-  ],
   "editor-panel.font-family-default": [
     {
       "type": 0,
@@ -327,12 +315,6 @@
     {
       "type": 0,
       "value": "背景"
-    }
-  ],
-  "editor-panel.tooltip-copy-node-link": [
-    {
-      "type": 0,
-      "value": "复制主题链接"
     }
   ],
   "editor-panel.tooltip-relationship-style": [
@@ -1503,10 +1485,28 @@
       "value": "形状"
     }
   ],
+  "visualization-toolbar.deeplink-copied": [
+    {
+      "type": 0,
+      "value": "已将主题链接复制到剪贴板"
+    }
+  ],
+  "visualization-toolbar.deeplink-copy-failed": [
+    {
+      "type": 0,
+      "value": "无法将链接复制到剪贴板"
+    }
+  ],
   "visualization-toolbar.tooltip-collapse-all": [
     {
       "type": 0,
       "value": "折叠所有节点"
+    }
+  ],
+  "visualization-toolbar.tooltip-copy-node-link": [
+    {
+      "type": 0,
+      "value": "复制主题链接"
     }
   ],
   "visualization-toolbar.tooltip-expand-all": [

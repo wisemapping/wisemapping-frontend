@@ -719,13 +719,13 @@
   "visualization-toolbar.tooltip-zoom-to-fit": {
     "defaultMessage": "फिट करने के लिए ज़ूम"
   },
-  "editor-panel.deeplink-copied": {
+  "visualization-toolbar.deeplink-copied": {
     "defaultMessage": "विषय का लिंक क्लिपबोर्ड पर कॉपी किया गया"
   },
-  "editor-panel.deeplink-copy-failed": {
+  "visualization-toolbar.deeplink-copy-failed": {
     "defaultMessage": "लिंक को क्लिपबोर्ड पर कॉपी नहीं किया जा सका"
   },
-  "editor-panel.tooltip-copy-node-link": {
+  "visualization-toolbar.tooltip-copy-node-link": {
     "defaultMessage": "विषय का लिंक कॉपी करें"
   },
   "shortcut-help-pane.find-in-map": {

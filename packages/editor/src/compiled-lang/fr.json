@@ -257,18 +257,6 @@
       "value": "Description"
     }
   ],
-  "editor-panel.deeplink-copied": [
-    {
-      "type": 0,
-      "value": "Lien vers le nœud copié dans le presse-papiers"
-    }
-  ],
-  "editor-panel.deeplink-copy-failed": [
-    {
-      "type": 0,
-      "value": "Impossible de copier le lien dans le presse-papiers"
-    }
-  ],
   "editor-panel.font-family-default": [
     {
       "type": 0,
@@ -327,12 +315,6 @@
     {
       "type": 0,
       "value": "Arrière-plan"
-    }
-  ],
-  "editor-panel.tooltip-copy-node-link": [
-    {
-      "type": 0,
-      "value": "Copier le lien vers le nœud"
     }
   ],
   "editor-panel.tooltip-relationship-style": [
@@ -1495,10 +1477,28 @@
       "value": "Forme"
     }
   ],
+  "visualization-toolbar.deeplink-copied": [
+    {
+      "type": 0,
+      "value": "Lien vers le nœud copié dans le presse-papiers"
+    }
+  ],
+  "visualization-toolbar.deeplink-copy-failed": [
+    {
+      "type": 0,
+      "value": "Impossible de copier le lien dans le presse-papiers"
+    }
+  ],
   "visualization-toolbar.tooltip-collapse-all": [
     {
       "type": 0,
       "value": "Réduire tous les nœuds"
+    }
+  ],
+  "visualization-toolbar.tooltip-copy-node-link": [
+    {
+      "type": 0,
+      "value": "Copier le lien vers le nœud"
     }
   ],
   "visualization-toolbar.tooltip-expand-all": [

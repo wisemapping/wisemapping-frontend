@@ -257,18 +257,6 @@
       "value": "विवरण"
     }
   ],
-  "editor-panel.deeplink-copied": [
-    {
-      "type": 0,
-      "value": "विषय का लिंक क्लिपबोर्ड पर कॉपी किया गया"
-    }
-  ],
-  "editor-panel.deeplink-copy-failed": [
-    {
-      "type": 0,
-      "value": "लिंक को क्लिपबोर्ड पर कॉपी नहीं किया जा सका"
-    }
-  ],
   "editor-panel.font-family-default": [
     {
       "type": 0,
@@ -327,12 +315,6 @@
     {
       "type": 0,
       "value": "पृष्ठभूमि"
-    }
-  ],
-  "editor-panel.tooltip-copy-node-link": [
-    {
-      "type": 0,
-      "value": "विषय का लिंक कॉपी करें"
     }
   ],
   "editor-panel.tooltip-relationship-style": [
@@ -1495,10 +1477,28 @@
       "value": "आकार"
     }
   ],
+  "visualization-toolbar.deeplink-copied": [
+    {
+      "type": 0,
+      "value": "विषय का लिंक क्लिपबोर्ड पर कॉपी किया गया"
+    }
+  ],
+  "visualization-toolbar.deeplink-copy-failed": [
+    {
+      "type": 0,
+      "value": "लिंक को क्लिपबोर्ड पर कॉपी नहीं किया जा सका"
+    }
+  ],
   "visualization-toolbar.tooltip-collapse-all": [
     {
       "type": 0,
       "value": "सभी नोड संकुचित करें"
+    }
+  ],
+  "visualization-toolbar.tooltip-copy-node-link": [
+    {
+      "type": 0,
+      "value": "विषय का लिंक कॉपी करें"
     }
   ],
   "visualization-toolbar.tooltip-expand-all": [

@@ -48,20 +48,25 @@ jest.mock('../../../src/components/app-bar', () => ({
 }));
 jest.mock('../../../src/components/editor-toolbar', () => ({
   __esModule: true,
-  default: ({ getDeepLink }: { getDeepLink?: (id: number) => string }) => (
-    <div>editor toolbar {getDeepLink ? getDeepLink(3) : 'no deep link'}</div>
-  ),
+  default: () => <div>editor toolbar</div>,
 }));
 jest.mock('../../../src/components/visualization-toolbar', () => ({
   __esModule: true,
-  default: function VisualizationToolbar() {
+  default: function VisualizationToolbar({
+    getDeepLink,
+  }: {
+    getDeepLink?: (id: number) => string;
+  }) {
     const intl = useIntl();
     return (
       <div>
-        {intl.formatMessage({
-          id: 'visualization-toolbar.tooltip-zoom-in',
-          defaultMessage: 'Zoom In',
-        })}
+        <span>
+          {intl.formatMessage({
+            id: 'visualization-toolbar.tooltip-zoom-in',
+            defaultMessage: 'Zoom In',
+          })}
+        </span>
+        <span>{getDeepLink ? `link ${getDeepLink(3)}` : 'no deep link'}</span>
       </div>
     );
   },
@@ -156,8 +161,10 @@ describe('Editor', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'app bar' }));
     expect(onAction).toHaveBeenCalledWith('share');
-    expect(screen.getByText('editor toolbar https://example.com/node/3')).toBeInTheDocument();
+    expect(screen.getByText('editor toolbar')).toBeInTheDocument();
+    // The link to a topic is copied from the bottom toolbar: it changes nothing in the map.
     expect(screen.getByText('Zoom In')).toBeInTheDocument();
+    expect(screen.getByText('link https://example.com/node/3')).toBeInTheDocument();
 
     const canvas = container.ownerDocument.querySelector('mindplot-component')!;
     expect(canvas).toHaveAttribute('id', 'mindmap-comp');

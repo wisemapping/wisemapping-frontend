@@ -112,10 +112,15 @@ const renderToolbar = (
   model: Editor,
   mode: EditorRenderMode = 'edition-owner',
   storage = createThemeStorage(),
+  getDeepLink?: (nodeId: number) => string,
 ) =>
   render(
     <Providers storage={storage}>
-      <VisualizationToolbar model={model} capability={new Capability(mode, false)} />
+      <VisualizationToolbar
+        model={model}
+        capability={new Capability(mode, false)}
+        getDeepLink={getDeepLink}
+      />
     </Providers>,
   );
 
@@ -327,6 +332,37 @@ describe('VisualizationToolbar per mode', () => {
 
     expect(button('Keyboard Shortcuts')).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Toggle theme' })).not.toBeInTheDocument();
+  });
+});
+
+describe('VisualizationToolbar copy link to node', () => {
+  const getDeepLink = (id: number) => `https://host/c/maps/1/edit?node=${id}`;
+
+  it('sits after Find in Map, disabled until a topic is selected', () => {
+    const { model } = createModel();
+    renderToolbar(model, 'edition-owner', createThemeStorage(), getDeepLink);
+
+    const copy = button('Copy Link to Node');
+    expect(copy).toBeDisabled();
+    const buttons = screen.getAllByRole('button');
+    expect(buttons.indexOf(copy)).toBe(buttons.indexOf(findButton()) + 1);
+  });
+
+  it('is there for a viewer too: it changes nothing in the map', () => {
+    const { model } = createModel();
+    renderToolbar(model, 'edition-viewer', createThemeStorage(), getDeepLink);
+
+    expect(button('Copy Link to Node')).toBeInTheDocument();
+  });
+
+  it('is not offered on a public page, nor without a link builder', () => {
+    const { model } = createModel();
+    const view = renderToolbar(model, 'viewonly-public', createThemeStorage(), getDeepLink);
+    expect(screen.queryByRole('button', { name: 'Copy Link to Node' })).not.toBeInTheDocument();
+    view.unmount();
+
+    renderToolbar(model, 'edition-owner');
+    expect(screen.queryByRole('button', { name: 'Copy Link to Node' })).not.toBeInTheDocument();
   });
 });
 
