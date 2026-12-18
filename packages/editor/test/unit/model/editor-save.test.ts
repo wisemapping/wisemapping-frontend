@@ -44,6 +44,7 @@ const buildComponent = () => {
       handlers[type] = (handlers[type] || []).filter((h) => h !== handler);
     },
     getModel: () => ({ selectedTopic: () => undefined }),
+    commitTextEdit: jest.fn(),
   };
   const component = {
     save: jest.fn(() => Promise.resolve()),
@@ -52,7 +53,7 @@ const buildComponent = () => {
     getDesigner: () => designer,
   };
   const fire = (type: string) => (handlers[type] || []).forEach((h) => h());
-  return { component, fire };
+  return { component, fire, designer };
 };
 
 describe('Editor save', () => {
@@ -317,5 +318,52 @@ describe('Editor, edits still being typed', () => {
     expect(order).toEqual(['save']);
     expect(error).toHaveBeenCalled();
     error.mockRestore();
+  });
+});
+
+describe('Editor, text typed in a topic of the map', () => {
+  const build = () => {
+    const { component, fire, designer } = buildComponent();
+    const order: string[] = [];
+    designer.commitTextEdit.mockImplementation(() => order.push('commit'));
+    component.save.mockImplementation(() => {
+      order.push('save');
+      return Promise.resolve();
+    });
+    const editor = new Editor(component as unknown as MindplotWebComponent);
+    return { editor, fire, order };
+  };
+
+  it('is kept by an explicit save', async () => {
+    const { editor, order } = build();
+    await editor.save(true);
+    expect(order).toEqual(['commit', 'save']);
+  });
+
+  it('is kept by the save as the page closes', () => {
+    const { editor, order } = build();
+    editor.registerEvents(
+      jest.fn(),
+      { isHidden: () => false } as unknown as Capability,
+      {} as WidgetBuilder,
+    );
+    window.dispatchEvent(new Event('beforeunload'));
+    expect(order).toEqual(['commit', 'save']);
+    editor.dispose();
+  });
+
+  it('is left to the user by the autosave, which does not close the text box', () => {
+    jest.useFakeTimers();
+    const { editor, fire, order } = build();
+    editor.registerEvents(
+      jest.fn(),
+      { isHidden: () => false } as unknown as Capability,
+      {} as WidgetBuilder,
+    );
+    fire('modelUpdate');
+    jest.advanceTimersByTime(15000);
+    expect(order).toEqual(['save']);
+    editor.dispose();
+    jest.useRealTimers();
   });
 });

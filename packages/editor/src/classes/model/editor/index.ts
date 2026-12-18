@@ -63,6 +63,7 @@ class Editor {
       throw new Error('Designer object has not been initialized.');
     }
     this.commitPendingEdits();
+    this.commitMapTextEdit();
     return this.component.save(saveHistory);
   }
 
@@ -76,6 +77,18 @@ class Editor {
     return () => {
       this.pendingEdits.delete(commit);
     };
+  }
+
+  /**
+   * The text typed in a topic of the map, kept by an explicit save and by the save as the page or
+   * the editor closes. Not by the autosave: it would close the text box under the user's typing.
+   */
+  private commitMapTextEdit(): void {
+    try {
+      this.component.getDesigner().commitTextEdit();
+    } catch (error) {
+      console.error('Failed to apply the text typed before saving:', error);
+    }
   }
 
   private commitPendingEdits(): void {
@@ -209,6 +222,7 @@ class Editor {
     let unlocked = false;
     try {
       this.commitPendingEdits();
+      this.commitMapTextEdit();
       const saved = this.component.save(false, { urgent: true });
       if (unloading) {
         this.unlockMap();

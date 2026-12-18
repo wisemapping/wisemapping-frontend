@@ -94,6 +94,19 @@ describe('DesignerKeyboard pause', () => {
     expect(DesignerKeyboard.isDisabled()).toBe(false);
   });
 
+  it("stays on when the pointer moves onto a topic's text box, which sits over the canvas", () => {
+    const textBox = document.createElement('div');
+    textBox.id = 'textContainer';
+    const field = document.createElement('textarea');
+    textBox.appendChild(field);
+    document.body.appendChild(textBox);
+
+    container.dispatchEvent(new MouseEvent('mouseleave', { relatedTarget: field }));
+
+    expect(DesignerKeyboard.isDisabled()).toBe(false);
+    textBox.remove();
+  });
+
   it('stays paused when the pointer leaves after a dialog opened', () => {
     DesignerKeyboard.pause();
     hover(container, 'mouseleave');

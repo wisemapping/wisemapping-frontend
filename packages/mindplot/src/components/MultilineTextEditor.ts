@@ -137,6 +137,18 @@ class EditorComponent extends EventDispatcher<EditorEvents> {
           }
           break;
         }
+        case 'KeyS':
+          // Ctrl/Cmd+S saves the map with the text typed: commit it, and let the key reach the
+          // map's save shortcut (the text box gone, it is no longer typed in a field).
+          if (
+            (keyboardEvent.metaKey || keyboardEvent.ctrlKey) &&
+            !keyboardEvent.shiftKey &&
+            !keyboardEvent.altKey
+          ) {
+            this.close(true);
+            return;
+          }
+          break;
         default:
           // No actions...
           break;
