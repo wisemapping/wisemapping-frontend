@@ -719,13 +719,13 @@
   "visualization-toolbar.tooltip-zoom-to-fit": {
     "defaultMessage": "Adatta zoom"
   },
-  "editor-panel.deeplink-copied": {
+  "visualization-toolbar.deeplink-copied": {
     "defaultMessage": "Link all’argomento copiato negli appunti"
   },
-  "editor-panel.deeplink-copy-failed": {
+  "visualization-toolbar.deeplink-copy-failed": {
     "defaultMessage": "Non è stato possibile copiare il link negli appunti"
   },
-  "editor-panel.tooltip-copy-node-link": {
+  "visualization-toolbar.tooltip-copy-node-link": {
     "defaultMessage": "Copia link all’argomento"
   },
   "shortcut-help-pane.find-in-map": {

@@ -257,18 +257,6 @@
       "value": "Beschreibung"
     }
   ],
-  "editor-panel.deeplink-copied": [
-    {
-      "type": 0,
-      "value": "Link zum Thema in die Zwischenablage kopiert"
-    }
-  ],
-  "editor-panel.deeplink-copy-failed": [
-    {
-      "type": 0,
-      "value": "Der Link konnte nicht in die Zwischenablage kopiert werden"
-    }
-  ],
   "editor-panel.font-family-default": [
     {
       "type": 0,
@@ -327,12 +315,6 @@
     {
       "type": 0,
       "value": "Hintergrund"
-    }
-  ],
-  "editor-panel.tooltip-copy-node-link": [
-    {
-      "type": 0,
-      "value": "Link zum Thema kopieren"
     }
   ],
   "editor-panel.tooltip-relationship-style": [
@@ -1495,10 +1477,28 @@
       "value": "Form"
     }
   ],
+  "visualization-toolbar.deeplink-copied": [
+    {
+      "type": 0,
+      "value": "Link zum Thema in die Zwischenablage kopiert"
+    }
+  ],
+  "visualization-toolbar.deeplink-copy-failed": [
+    {
+      "type": 0,
+      "value": "Der Link konnte nicht in die Zwischenablage kopiert werden"
+    }
+  ],
   "visualization-toolbar.tooltip-collapse-all": [
     {
       "type": 0,
       "value": "Alle Knoten reduzieren"
+    }
+  ],
+  "visualization-toolbar.tooltip-copy-node-link": [
+    {
+      "type": 0,
+      "value": "Link zum Thema kopieren"
     }
   ],
   "visualization-toolbar.tooltip-expand-all": [

@@ -719,13 +719,13 @@
   "visualization-toolbar.tooltip-zoom-to-fit": {
     "defaultMessage": "ضبط للملاءمة"
   },
-  "editor-panel.deeplink-copied": {
+  "visualization-toolbar.deeplink-copied": {
     "defaultMessage": "تم نسخ رابط الموضوع إلى الحافظة"
   },
-  "editor-panel.deeplink-copy-failed": {
+  "visualization-toolbar.deeplink-copy-failed": {
     "defaultMessage": "تعذّر نسخ الرابط إلى الحافظة"
   },
-  "editor-panel.tooltip-copy-node-link": {
+  "visualization-toolbar.tooltip-copy-node-link": {
     "defaultMessage": "نسخ رابط الموضوع"
   },
   "shortcut-help-pane.find-in-map": {

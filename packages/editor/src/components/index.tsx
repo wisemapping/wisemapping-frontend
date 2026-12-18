@@ -187,8 +187,12 @@ const EditorContent = ({
 
           {model && (
             <div className="no-print">
-              <EditorToolbar model={model} capability={capability} getDeepLink={getDeepLink} />
-              <VisualizationToolbar model={model} capability={capability} />
+              <EditorToolbar model={model} capability={capability} />
+              <VisualizationToolbar
+                model={model}
+                capability={capability}
+                getDeepLink={getDeepLink}
+              />
             </div>
           )}
 

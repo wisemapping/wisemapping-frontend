@@ -61,3 +61,30 @@ for (const [name, path] of [
     await expect(app.mindplot.locator('svg g[test-id="1"]')).toBeAttached();
   });
 }
+
+test.describe('Copy link to node', () => {
+  test.beforeEach(async ({ app, context, page }) => {
+    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+    await page.goto('/c/maps/1/edit');
+    await app.waitForEditor();
+  });
+
+  test('copies a link that opens the map on the selected topic', async ({ app, page }) => {
+    const copy = page.getByRole('button', { name: 'Copy Link to Node' });
+    // In the bottom toolbar, with the view tools: it changes nothing in the map.
+    await expect(
+      page.locator('[data-canvas-inset="bottom"]').getByTestId('copy-node-link-button'),
+    ).toBeVisible();
+    // It follows the selection: a link names one topic.
+    await app.mindplot.locator('svg g[test-id="1"]').click();
+    await page.keyboard.press('ControlOrMeta+Shift+a');
+    await expect(copy).toBeDisabled();
+    await app.mindplot.locator('svg g[test-id="1"]').click();
+    await expect(copy).toBeEnabled();
+    await copy.click();
+
+    await expect(page.getByText('Link to node copied to clipboard')).toBeVisible();
+    const link = await page.evaluate(() => navigator.clipboard.readText());
+    expect(new URL(link).pathname + new URL(link).search).toBe('/c/maps/1/edit?node=1');
+  });
+});

@@ -39,6 +39,8 @@ import SearchOutlinedIcon from '@mui/icons-material/SearchOutlined';
 import { trackEditorInteraction } from '../../utils/analytics';
 import { handleExpandByLevel, buildExpandByLevelConfig } from './expand-by-level-icon';
 import { formatTooltip } from './utils';
+import { buildCopyNodeLinkConfig } from './copy-node-link';
+import { useSelection } from '../../hooks/useSelection';
 import { EDITOR_LAYOUT, EDITOR_Z_INDEX } from '../../theme/layout';
 import ZoomDisplay from './zoom-display';
 import { useTheme } from '../../contexts/ThemeContext';
@@ -66,6 +68,8 @@ export function buildVisualizationToolbarConfig(
   themeMode?: 'light' | 'dark',
   toggleTheme?: () => void,
   findInMap?: FindInMapState,
+  getDeepLink?: (nodeId: number) => string,
+  selectedTopicCount = 0,
 ): (ActionConfig | undefined)[] {
   const zoomToFitLabel = intl.formatMessage({
     id: 'visualization-toolbar.tooltip-zoom-to-fit',
@@ -153,6 +157,7 @@ export function buildVisualizationToolbarConfig(
       ],
       disabled: () => !model?.isMapLoadded(),
     },
+    buildCopyNodeLinkConfig(model, intl, getDeepLink, { selectedTopicCount, isPublicOrEmbedded }),
     // Separator between find and outline view
     undefined as ActionConfig | undefined,
     {
@@ -274,10 +279,17 @@ export function buildVisualizationToolbarConfig(
 type VisualizationToolbarProps = {
   model: Model;
   capability: Capability;
+  /** Builds the URL that opens the map on a topic; without it, there is no copy-link button. */
+  getDeepLink?: ((nodeId: number) => string) | undefined;
 };
 
-const VisualizationToolbar = ({ model, capability }: VisualizationToolbarProps): ReactElement => {
+const VisualizationToolbar = ({
+  model,
+  capability,
+  getDeepLink,
+}: VisualizationToolbarProps): ReactElement => {
   const intl = useIntl();
+  const selection = useSelection(model);
   const [expandLevel, setExpandLevel] = useState(0);
   const [findInMapOpen, setFindInMapOpen] = useState(false);
   const { mode, toggleMode } = useTheme();
@@ -347,8 +359,20 @@ const VisualizationToolbar = ({ model, capability }: VisualizationToolbarProps):
         mode,
         toggleMode,
         { open: findInMapOpen, setOpen: setFindInMapOpen },
+        getDeepLink,
+        selection.topicCount,
       ),
-    [model, capability, intl, expandLevel, mode, toggleMode, findInMapOpen],
+    [
+      model,
+      capability,
+      intl,
+      expandLevel,
+      mode,
+      toggleMode,
+      findInMapOpen,
+      getDeepLink,
+      selection.topicCount,
+    ],
   );
 
   // Check if we're in public or embedded view
