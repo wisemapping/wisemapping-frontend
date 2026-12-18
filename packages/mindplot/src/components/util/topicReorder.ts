@@ -28,7 +28,9 @@ export type TopicMove = 'up' | 'down' | 'outdent' | 'indent';
 
 /** Where a move wants the topic to end up, in terms the layout can act on. */
 type ReorderTarget =
-  { kind: 'reorder'; parent: Topic; order: number } | { kind: 'reparent'; parent: Topic };
+  | { kind: 'reorder'; parent: Topic; order: number }
+  // `after`: the sibling it goes right after; otherwise where the layout adds a child.
+  | { kind: 'reparent'; parent: Topic; after?: Topic };
 
 /**
  * Siblings of a topic in layout order, the topic itself included.
@@ -115,14 +117,15 @@ export const resolveTopicMove = (topic: Topic, move: TopicMove): ReorderTarget |
     }
 
     case 'outdent': {
-      // Re-attach to the grandparent, becoming a sibling of the current parent.
+      // Re-attach to the grandparent, becoming a sibling of the current parent right after it,
+      // the outliner meaning of outdent: the topic stays next to the branch it came from.
       const grandparent = parent.getParent();
       if (!grandparent) {
         // The parent is the central topic, so there is no level to rise to --
         // detaching here would orphan the topic rather than promote it.
         return undefined;
       }
-      return { kind: 'reparent', parent: grandparent };
+      return { kind: 'reparent', parent: grandparent, after: parent };
     }
 
     case 'indent': {

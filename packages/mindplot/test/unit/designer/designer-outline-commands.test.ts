@@ -299,6 +299,71 @@ describe('Designer.deleteTopics', () => {
   });
 });
 
+describe('Designer.addBranchesAfter', () => {
+  const PASTED = [
+    {
+      text: 'P1',
+      children: [
+        { text: 'P1a', children: [] },
+        { text: 'P1b', children: [] },
+      ],
+    },
+    { text: 'P2', children: [] },
+  ];
+
+  it('adds the branches right after the topic, in order, with their children', async () => {
+    const harness = await open(EXPANDED);
+    const before = harness.save();
+    const steps = countSteps(harness);
+
+    const ids = harness.designer.addBranchesAfter(harness.topic(11), PASTED);
+
+    expect(ids).toHaveLength(2);
+    expect(column(harness, 1)).toEqual(['R1a', 'P1', 'P2', 'R1b']);
+    const p1 = harness.topic(ids[0]!);
+    expect(
+      p1
+        .getChildren()
+        .sort((a, b) => a.getPosition().y - b.getPosition().y)
+        .map(text),
+    ).toEqual(['P1a', 'P1b']);
+    expect(steps()).toBe(1);
+
+    harness.designer.undo();
+    expect(harness.save()).toBe(before);
+  });
+
+  it('keeps the branches on the side of a first-level topic', async () => {
+    const harness = await open(EXPANDED);
+
+    harness.designer.addBranchesAfter(harness.topic(2), PASTED);
+
+    expect(column(harness, 0, 'left')).toEqual(['L1', 'P1', 'P2']);
+  });
+
+  it('adds them as children of the central topic', async () => {
+    const harness = await open(EXPANDED);
+
+    const ids = harness.designer.addBranchesAfter(harness.topic(0), PASTED);
+
+    ids.forEach((id) => expect(harness.topic(id).getParent()?.getId()).toBe(0));
+  });
+});
+
+describe('Designer.moveTopicInTree, outdent', () => {
+  it('puts the topic right after its old parent, on its side', async () => {
+    const harness = await open(EXPANDED);
+
+    harness.designer.moveTopicInTree(harness.topic(11), 'outdent');
+
+    expect(harness.topic(11).getParent()?.getId()).toBe(0);
+    expect(column(harness, 0, 'right')).toEqual(['R1', 'R1a', 'R2']);
+
+    harness.designer.moveTopicInTree(harness.topic(21), 'outdent');
+    expect(column(harness, 0, 'left')).toEqual(['L1', 'L1a']);
+  });
+});
+
 describe('the outline commands on a read-only map', () => {
   it('change nothing', async () => {
     const harness = await open(EXPANDED, 'edition-viewer');
@@ -311,6 +376,7 @@ describe('the outline commands on a read-only map', () => {
     expect(designer.renameTopic(harness.topic(2), 'Left')).toBe(false);
     expect(designer.setBranchCollapsed(harness.topic(1), true)).toBe(false);
     expect(designer.deleteTopics([harness.topic(3)])).toBe(false);
+    expect(designer.addBranchesAfter(harness.topic(3), [{ text: 'P', children: [] }])).toEqual([]);
 
     expect(steps()).toBe(0);
     expect(harness.save()).toBe(before);

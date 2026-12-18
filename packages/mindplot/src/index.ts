@@ -67,7 +67,7 @@ export type {
 };
 
 export type { default as LayoutEventBusType, LayoutEvents } from './components/LayoutEventBusType';
-export type { DesignerEvents, FeatureEditEvent } from './components/Designer';
+export type { DesignerEvents, FeatureEditEvent, TopicBranch } from './components/Designer';
 export type { ModelUpdateEvent } from './components/DesignerUndoManager';
 export type { LayoutType, OrientationType } from './components/layout/LayoutType';
 export type { FontStyleType } from './components/FontStyleType';

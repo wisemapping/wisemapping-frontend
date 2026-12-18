@@ -98,6 +98,9 @@ export type DesignerEvents = {
   loadSuccess: void;
 };
 
+/** A topic and its children, as a pasted outline describes them. */
+export type TopicBranch = { text: string; children: TopicBranch[] };
+
 class Designer extends EventDispispatcher<DesignerEvents> {
   private _mindmap: Mindmap | undefined;
 
@@ -1950,9 +1953,15 @@ class Designer extends EventDispispatcher<DesignerEvents> {
       dispatcher.dragTopic(topic.getId(), topic.getPosition(), target.order, target.parent);
     } else {
       // Ask the layout where a child of the new parent belongs, rather than
-      // inventing a position the sorter would immediately override.
+      // inventing a position the sorter would immediately override. An outdented
+      // topic goes right after its old parent, on its side.
       const predicted = layoutManager.predict(target.parent.getId(), undefined, undefined);
-      dispatcher.dragTopic(topic.getId(), predicted.position, predicted.order, target.parent);
+      const afterOrder = target.after?.getOrder();
+      const order =
+        afterOrder !== undefined
+          ? layoutManager.getOrderAfter(target.parent.getId(), afterOrder)
+          : predicted.order;
+      dispatcher.dragTopic(topic.getId(), predicted.position, order, target.parent);
     }
 
     // Indenting under a collapsed sibling would hide the topic the user just
@@ -2007,6 +2016,53 @@ class Designer extends EventDispispatcher<DesignerEvents> {
     }
     this._actionDispatcher.addTopics([model], [parent.getId()]);
     return model.getId();
+  }
+
+  /**
+   * Adds `branches` (topics with their children, as pasted from an outline) right after
+   * `topic`, in their order, as one undo step; a topic with no parent (the central topic)
+   * gets them as children. Answers the ids of the topics at the top of each branch, none when
+   * the map is read-only.
+   */
+  addBranchesAfter(topic: Topic, branches: TopicBranch[]): number[] {
+    if (this.isReadOnly() || branches.length === 0) {
+      return [];
+    }
+    const parent = topic.getOutgoingConnectedTopic();
+    const target = parent ?? topic;
+    const layoutManager = this._eventBussDispatcher.getLayoutManager();
+    const predicted = layoutManager.predict(target.getId(), undefined, undefined);
+
+    // Each insert shifts the siblings from its order on: increasing orders keep the branches in
+    // their pasted order, right after the topic.
+    let orders: number[];
+    if (parent) {
+      let order = topic.getOrder() ?? predicted.order;
+      orders = branches.map(() => {
+        order = layoutManager.getOrderAfter(parent.getId(), order);
+        return order;
+      });
+    } else {
+      orders = layoutManager.getOrdersForNewChildren(topic.getId(), branches.length);
+    }
+
+    const mindmap = topic.getModel().getMindmap();
+    const build = (branch: TopicBranch, order: number | undefined): NodeModel => {
+      const model = mindmap.createNode();
+      if (branch.text.trim().length > 0) {
+        model.setText(branch.text);
+      }
+      model.setPosition(predicted.position.x, predicted.position.y);
+      model.setOrder(order);
+      branch.children.forEach((child, index) => model.append(build(child, index)));
+      return model;
+    };
+    const models = branches.map((branch, index) => build(branch, orders[index]));
+    this._actionDispatcher.addTopics(
+      models,
+      models.map(() => target.getId()),
+    );
+    return models.map((model) => model.getId());
   }
 
   /**
