@@ -4569,20 +4569,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@simonsmith/cypress-image-snapshot@npm:^11.0.0":
-  version: 11.0.0
-  resolution: "@simonsmith/cypress-image-snapshot@npm:11.0.0"
-  dependencies:
-    "@types/pixelmatch": "npm:^5.2.6"
-    chalk: "npm:^4.1.2"
-    jest-image-snapshot: "npm:^6.5.2"
-    ssim.js: "npm:^3.5.0"
-  peerDependencies:
-    cypress: ">=15.10.0"
-  checksum: 10/8e7695f955d05af85ec2811b34e251080831e0d853741e8351544c284741e233b2d14a7b3613f63b4d8a9fbc632d1679e65c88eaf617cb71877fd4ea878aa0e0
-  languageName: node
-  linkType: hard
-
 "@simple-libs/child-process-utils@npm:^2.0.0":
   version: 2.0.0
   resolution: "@simple-libs/child-process-utils@npm:2.0.0"
@@ -5089,15 +5075,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/pixelmatch@npm:^5.2.6":
-  version: 5.2.6
-  resolution: "@types/pixelmatch@npm:5.2.6"
-  dependencies:
-    "@types/node": "npm:*"
-  checksum: 10/8299207286913414bfd95ac980418342f58e7bc93dc78befbd48ccab110b0341b400712f89fea2b0f0a3a4ad0b1aed18e98e26100b529abe60d4bcc14e11d2e3
-  languageName: node
-  linkType: hard
-
 "@types/prop-types@npm:^15.7.15":
   version: 15.7.15
   resolution: "@types/prop-types@npm:15.7.15"
@@ -5524,7 +5501,7 @@ __metadata:
     "@formatjs/cli": "npm:^6.23.4"
     "@mui/icons-material": "npm:^9.6.0"
     "@mui/material": "npm:^9.6.0"
-    "@simonsmith/cypress-image-snapshot": "npm:^11.0.0"
+    "@playwright/test": "npm:^1.66.0"
     "@storybook/addon-docs": "npm:^11.0.5"
     "@storybook/addon-links": "npm:^11.0.5"
     "@storybook/react-vite": "npm:^11.0.5"
@@ -5539,11 +5516,10 @@ __metadata:
     "@vitejs/plugin-react": "npm:^6.3.1"
     "@wisemapping/mindplot": "npm:*"
     babel-jest: "npm:^30.5.2"
-    cypress: "npm:^16.5.1"
     emoji-picker-react: "npm:^5.1.5"
     eslint: "npm:^10.17.0"
     eslint-config-prettier: "npm:^10.2.0"
-    eslint-plugin-cypress: "npm:^7.2.1"
+    eslint-plugin-playwright: "npm:^2.12.3"
     eslint-plugin-react-hooks: "npm:^7.1.1"
     globals: "npm:^17.15.0"
     jest: "npm:^30.5.2"
@@ -5553,7 +5529,6 @@ __metadata:
     react-dom: "npm:^19.3.1"
     react-ga4: "npm:^3.0.1"
     react-intl: "npm:^12.2.3"
-    start-server-and-test: "npm:^3.0.13"
     storybook: "npm:^11.0.5"
     ts-jest: "npm:^29.4.15"
     typescript: "npm:^6.0.3"
@@ -6317,7 +6292,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"chalk@npm:4.1.2, chalk@npm:^4.0.0, chalk@npm:^4.1.0, chalk@npm:^4.1.2":
+"chalk@npm:4.1.2, chalk@npm:^4.1.0, chalk@npm:^4.1.2":
   version: 4.1.2
   resolution: "chalk@npm:4.1.2"
   dependencies:
@@ -7364,21 +7339,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"eslint-plugin-cypress@npm:^7.2.1":
-  version: 7.2.1
-  resolution: "eslint-plugin-cypress@npm:7.2.1"
-  dependencies:
-    globals: "npm:^17.15.0"
-  peerDependencies:
-    "@typescript-eslint/parser": ">=8"
-    eslint: ">=10"
-  peerDependenciesMeta:
-    "@typescript-eslint/parser":
-      optional: true
-  checksum: 10/a5e389949d6c0926a4b24b2b1da82b8f196342f028d8472440009bb1acdc2f73bf4d839a86a84fa8270b4230ad812195db7bf0eeccb5f79d1c74fa695c556452
-  languageName: node
-  linkType: hard
-
 "eslint-plugin-import-x@npm:^4.20.1":
   version: 4.20.1
   resolution: "eslint-plugin-import-x@npm:4.20.1"
@@ -8160,13 +8120,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"get-stdin@npm:^5.0.1":
-  version: 5.0.1
-  resolution: "get-stdin@npm:5.0.1"
-  checksum: 10/f9784638ad3e68a0a8bdc031aedf0fca749843cd134956fbd4f3bbac17c359e0fb9210343fcbed72ee79fb19d8e4c49b7a6e742cc5d44e94ac1405e9371d4b3e
-  languageName: node
-  linkType: hard
-
 "get-stream@npm:^5.0.0":
   version: 5.2.0
   resolution: "get-stream@npm:5.2.0"
@@ -8263,13 +8216,6 @@ __metadata:
   version: 17.15.0
   resolution: "globals@npm:17.15.0"
   checksum: 10/0051f5dfa091565380670fe3654eb062cc98b2db78855587d92489c9693d4b71fab107d26bee3951fffa65551d6afccfe16f8e66cd2859f05d813840c1dfbc07
-  languageName: node
-  linkType: hard
-
-"glur@npm:^1.1.2":
-  version: 1.1.2
-  resolution: "glur@npm:1.1.2"
-  checksum: 10/3d991f38cb352886723a84b00310673312c01573c928ef49a52e74ec693cedaa95117ef6f7e0dd5167b40a3383355042ed721cfaabd54b0e9532d01d7ff72861
   languageName: node
   linkType: hard
 
@@ -9088,26 +9034,6 @@ __metadata:
     jest-worker: "npm:30.5.1"
     picomatch: "npm:^4.0.3"
   checksum: 10/0804f1436ca9d561716a16345722673050772d525337f24288950973c225cd5554ff5841c976f16e932edda7d53f5128f9413bac45dd5a7e94d895eed79636d3
-  languageName: node
-  linkType: hard
-
-"jest-image-snapshot@npm:^6.5.2":
-  version: 6.5.2
-  resolution: "jest-image-snapshot@npm:6.5.2"
-  dependencies:
-    chalk: "npm:^4.0.0"
-    get-stdin: "npm:^5.0.1"
-    glur: "npm:^1.1.2"
-    lodash: "npm:^4.17.4"
-    pixelmatch: "npm:^5.1.0"
-    pngjs: "npm:^3.4.0"
-    ssim.js: "npm:^3.1.1"
-  peerDependencies:
-    jest: ">=20 <31"
-  peerDependenciesMeta:
-    jest:
-      optional: true
-  checksum: 10/7e2270bb76e2cd95e1bffd13bab0bfafc0163e7b237fc02bc337b8d23dbaa3c408cff8eef10368378ef026c7cb45b17e2e3e9f2bfc912ce54e4823f2d3423874
   languageName: node
   linkType: hard
 
@@ -9934,7 +9860,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"lodash@npm:^4.17.23, lodash@npm:^4.17.4, lodash@npm:^4.18.1":
+"lodash@npm:^4.17.23, lodash@npm:^4.18.1":
   version: 4.18.1
   resolution: "lodash@npm:4.18.1"
   checksum: 10/306fea53dfd39dad1f03d45ba654a2405aebd35797b673077f401edb7df2543623dc44b9effbb98f69b32152295fff725a4cec99c684098947430600c6af0c3f
@@ -11134,17 +11060,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"pixelmatch@npm:^5.1.0":
-  version: 5.3.0
-  resolution: "pixelmatch@npm:5.3.0"
-  dependencies:
-    pngjs: "npm:^6.0.0"
-  bin:
-    pixelmatch: bin/pixelmatch
-  checksum: 10/10778aaa432211253ab0ae9160233d8aa56769ab6312b6bf8375100b67aaa126821626a0c3b433fb2a977864a8d2d145d754d4afa9ac14b84fcb1a0bdf98a4ae
-  languageName: node
-  linkType: hard
-
 "pkg-dir@npm:^4.2.0":
   version: 4.2.0
   resolution: "pkg-dir@npm:4.2.0"
@@ -11171,20 +11086,6 @@ __metadata:
   bin:
     playwright: cli.js
   checksum: 10/e9927da6c08be7585195fb704dab574eb30fc771c97386407d299092cc77bc4532a517727ec9ccbfb595435e6f218982b0a42e1f82845a9453e89194b0ee6098
-  languageName: node
-  linkType: hard
-
-"pngjs@npm:^3.4.0":
-  version: 3.4.0
-  resolution: "pngjs@npm:3.4.0"
-  checksum: 10/0e9227a413ce4b4f5ebae4465b366efc9ca545c74304f3cc30ba2075159eb12f01a6a821c4f61f2b048bd85356abbe6d2109df7052a9030ef4d7a42d99760af6
-  languageName: node
-  linkType: hard
-
-"pngjs@npm:^6.0.0":
-  version: 6.0.0
-  resolution: "pngjs@npm:6.0.0"
-  checksum: 10/692751ccd5e762623103900922caac982caa90258d9c6c04a6e2bc3397b1dedbaf9db826fc0fa068a29d607cad3df1d1eded0dec2ee35a0015c65cb5ef33ad18
   languageName: node
   linkType: hard
 
@@ -12089,13 +11990,6 @@ __metadata:
     sshpk-sign: bin/sshpk-sign
     sshpk-verify: bin/sshpk-verify
   checksum: 10/858339d43e3c6b6a848772a66f69442ce74f1a37655d9f35ba9d1f85329499ff0000af9f8ab83dbb39ad24c0c370edabe0be1e39863f70c6cded9924b8458c34
-  languageName: node
-  linkType: hard
-
-"ssim.js@npm:^3.1.1, ssim.js@npm:^3.5.0":
-  version: 3.5.0
-  resolution: "ssim.js@npm:3.5.0"
-  checksum: 10/fface2e7f0317a4a612d5d00c82ff3c92d4a45638457468be1775bdf77a3d8d9453d457373af9700978f66ecc9fc56237c4b1379246d86b3af7276ab63c8dec3
   languageName: node
   linkType: hard
 
@@ -13138,7 +13032,6 @@ __metadata:
     lerna: "npm:^10.1.3"
     lint-staged: "npm:^17.7.0"
     prettier: "npm:^3.10.2"
-    start-server-and-test: "npm:^3.0.13"
     typescript: "npm:^6.0.3"
     typescript-eslint: "npm:^8.75.0"
   languageName: unknown
