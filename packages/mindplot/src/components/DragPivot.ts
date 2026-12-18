@@ -89,21 +89,21 @@ class DragPivot implements CanvasElement {
 
   private _redrawLine(): void {
     // Update line position.
-    $assert(this.getTargetTopic(), 'Illegal invocation. Target node can not be null');
+    const targetTopic = this.getTargetTopic();
+    $assert(targetTopic, 'Illegal invocation. Target node can not be null');
 
     const pivotRect = this._getPivotRect();
 
     // Pivot position has not changed. In this case, position change is not required.
-    const targetTopic = this.getTargetTopic();
     const position = this._position;
 
     // Calculate pivot connection point ...
     const size = this._size;
-    const targetPosition = targetTopic!.getPosition();
+    const targetPosition = targetTopic.getPosition();
     const line = this._getConnectionLine();
 
     // Update Line position based on orientation
-    const orientation = targetTopic!.getOrientation();
+    const orientation = targetTopic.getOrientation();
     let pivotPoint: PositionType;
 
     if (orientation === 'vertical') {
@@ -127,7 +127,7 @@ class DragPivot implements CanvasElement {
 
     // Make line visible only when the position has been already changed.
     // This solve several strange effects ;)
-    const targetPoint = targetTopic!.workoutIncomingConnectionPoint(pivotPoint);
+    const targetPoint = targetTopic.workoutIncomingConnectionPoint(pivotPoint);
     line?.setTo(targetPoint.x, targetPoint.y);
 
     // Set control points based on orientation

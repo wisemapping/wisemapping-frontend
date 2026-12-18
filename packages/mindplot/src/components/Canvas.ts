@@ -60,8 +60,6 @@ class Canvas {
 
   private _mouseMoveListener: ((event: Event) => void) | undefined;
 
-  private _mouseUpListener: (() => void) | undefined;
-
   // Ends the pan in progress without treating it as a release (window blur, dispose) ...
   private _cancelPan: (() => void) | undefined;
 
@@ -110,7 +108,6 @@ class Canvas {
     this._eventsEnabled = false;
     this._queueRenderEnabled = delayRenderQueue;
     this._mouseMoveListener = undefined;
-    this._mouseUpListener = undefined;
     this._cancelPan = undefined;
     this._mouseDownListener = undefined;
     this._stopResizeObserver = undefined;
@@ -257,8 +254,11 @@ class Canvas {
     batch: number,
   ): Promise<void> {
     try {
-      for (let i = 0; i < batch && renderQueue.length > 0; i++) {
-        const elem = renderQueue.pop()!;
+      for (let i = 0; i < batch; i++) {
+        const elem = renderQueue.pop();
+        if (elem === undefined) {
+          break;
+        }
         this.appendInternal(elem);
       }
     } catch (e) {
@@ -471,7 +471,7 @@ class Canvas {
           const isObjectTap = event.type === 'touchstart' && isObjectTouch(event);
 
           let wasDragged = false;
-          this._mouseMoveListener = (mouseMoveEvent: Event) => {
+          const mouseMoveListener = (mouseMoveEvent: Event) => {
             const currentMousePosition = screenManager.getClientPosition(
               mouseMoveEvent as MouseEvent,
             );
@@ -506,21 +506,18 @@ class Canvas {
           };
           // Mouse events are listened on the document, so that a release outside the container
           // still ends the pan. Touch events always go to the element the touch started on.
-          window.document.addEventListener('mousemove', this._mouseMoveListener);
-          screenManager.addEvent('touchmove', this._mouseMoveListener);
+          this._mouseMoveListener = mouseMoveListener;
+          window.document.addEventListener('mousemove', mouseMoveListener);
+          screenManager.addEvent('touchmove', mouseMoveListener);
 
           const endPan = (isRelease: boolean) => {
             // The listeners are all set together when the pan starts, before it can end.
-            const mouseMoveListener = this._mouseMoveListener!;
-            const mouseUpListener = this._mouseUpListener!;
-            const cancelPan = this._cancelPan!;
             window.document.removeEventListener('mousemove', mouseMoveListener);
             window.document.removeEventListener('mouseup', mouseUpListener);
             screenManager.removeEvent('touchmove', mouseMoveListener);
             screenManager.removeEvent('touchend', mouseUpListener);
             screenManager.removeEvent('touchcancel', cancelPan);
             window.removeEventListener('blur', cancelPan);
-            this._mouseUpListener = undefined;
             this._mouseMoveListener = undefined;
             this._cancelPan = undefined;
             window.document.body.style.cursor = 'default';
@@ -533,19 +530,20 @@ class Canvas {
             }
           };
           // The button can be released where no mouseup reaches the page (another window) ...
-          this._cancelPan = () => endPan(false);
+          const cancelPan = () => endPan(false);
+          this._cancelPan = cancelPan;
 
           // Register mouse up listeners ...
-          this._mouseUpListener = () => endPan(true);
-          window.document.addEventListener('mouseup', this._mouseUpListener);
-          screenManager.addEvent('touchend', this._mouseUpListener);
-          screenManager.addEvent('touchcancel', this._cancelPan);
-          window.addEventListener('blur', this._cancelPan);
+          const mouseUpListener = () => endPan(true);
+          window.document.addEventListener('mouseup', mouseUpListener);
+          screenManager.addEvent('touchend', mouseUpListener);
+          screenManager.addEvent('touchcancel', cancelPan);
+          window.addEventListener('blur', cancelPan);
         }
       } else {
         // A press while a pan is in progress (the release never reached the page, or a second
         // button or finger): end the pan, but it is not a release, so it must not fire a click.
-        this._cancelPan!();
+        this._cancelPan?.();
       }
     };
     this._mouseDownListener = mouseDownListener;

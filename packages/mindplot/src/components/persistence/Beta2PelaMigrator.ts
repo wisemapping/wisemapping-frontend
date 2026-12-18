@@ -48,12 +48,13 @@ class Beta2PelaMigrator implements XMLMindmapSerializer {
     // Beta does not set position on second level nodes ...
     const branches = mindmap.getBranches();
     const me = this;
+    const [central] = branches;
     branches.forEach((model, index) => {
       // The central topic is always positioned (see Mindmap.addBranch). Any other top level
       // topic without position (hand-made maps) is stacked below it.
-      if (!model.hasPosition()) {
-        // branches is not empty: model is one of them.
-        const centralPos = branches[0]!.getPositionOrThrow();
+      // branches is not empty, model is one of them: central is defined.
+      if (central && !model.hasPosition()) {
+        const centralPos = central.getPositionOrThrow();
         model.setPosition(
           centralPos.x,
           centralPos.y + index * Beta2PelaMigrator.DETACHED_TOPIC_GAP,

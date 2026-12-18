@@ -41,7 +41,8 @@ const lowerBound = (list: Candidate[], value: number): number => {
   while (low < high) {
     const middle = Math.floor((low + high) / 2);
     // middle < high <= list.length
-    if (list[middle]!.border < value) {
+    const candidate = list[middle];
+    if (candidate !== undefined && candidate.border < value) {
       low = middle + 1;
     } else {
       high = middle;
@@ -166,7 +167,7 @@ class DragConnector {
           this._isAligned(topic.getSize(), topic.getPosition(), sPos, orientation),
           topic,
           sPos,
-          currentConnection!,
+          currentConnection,
         ),
       }))
       .sort((a, b) => a.weight - b.weight)
@@ -213,8 +214,7 @@ class DragConnector {
     if (!result) {
       const ids = new Set<number>();
       const pending: Topic[] = [dragTopic.getDraggedTopic()];
-      while (pending.length > 0) {
-        const topic = pending.pop()!;
+      for (let topic = pending.pop(); topic !== undefined; topic = pending.pop()) {
         ids.add(topic.getId());
         pending.push(...topic.getChildren());
       }
@@ -228,7 +228,7 @@ class DragConnector {
     isAligned: boolean,
     target: Topic,
     sPos: PositionType,
-    currentConnection: Topic,
+    currentConnection: Topic | undefined,
   ): number {
     const tPos = target.getPosition();
     return (

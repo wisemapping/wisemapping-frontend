@@ -25,7 +25,8 @@ class Messages {
     const userLocale = locale || 'en';
 
     // Try the full locale (zh-CN), then its base language (zh), then English.
-    const baseLanguage = userLocale.split(/[-_]/)[0]!.toLowerCase(); // split always has a first item
+    // split always returns a first item: the default is never used.
+    const [baseLanguage = userLocale] = userLocale.toLowerCase().split(/[-_]/);
     this.__bundle = Bundle[userLocale] || Bundle[baseLanguage] || Bundle.en;
   }
 }
@@ -35,7 +36,8 @@ const $msg = function $msg(key: MsgKey): string {
     Messages.init('en');
   }
   // init() always sets the bundle.
-  return Messages.__bundle![key] || Bundle.en[key] || key;
+  const bundle = Messages.__bundle ?? Bundle.en;
+  return bundle[key] || Bundle.en[key] || key;
 };
 
 export default Messages;

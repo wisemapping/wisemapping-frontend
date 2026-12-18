@@ -104,8 +104,11 @@ class TreeSorter extends AbstractBasicSorter {
    * the gap the layout leaves between two leaves of its width.
    */
   private _halfSiblingGapX(children: Node[], index: number): number {
-    // In range: every caller passes the index of a child it already holds.
-    const child = children[index]!;
+    const child = children[index];
+    if (!child) {
+      // Every caller passes the index of a child it already holds.
+      throw new Error(`No child at index ${index}.`);
+    }
     const neighbour = children[index === 0 ? 1 : index - 1];
     const gap = neighbour
       ? Math.abs(neighbour.getPosition().x - child.getPosition().x)

@@ -252,7 +252,7 @@ export function buildEditorPanelConfig(
             <CanvasStyleEditor
               closeModal={closeModal}
               initialStyle={
-                model.getDesigner().getMindmap()?.getCanvasStyle() as Partial<CanvasStyle>
+                model.getDesigner().findMindmap()?.getCanvasStyle() as Partial<CanvasStyle>
               }
               onStyleChange={(style: Partial<CanvasStyle>) => {
                 model.getDesigner().setCanvasStyle(style);

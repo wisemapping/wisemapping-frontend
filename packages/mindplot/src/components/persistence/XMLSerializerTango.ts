@@ -764,8 +764,9 @@ class XMLSerializerTango implements XMLMindmapSerializer {
     mindmap: Mindmap,
     nodeIds: Set<number>,
   ): RelationshipModel {
-    const srcId = Number.parseInt(domElement.getAttribute('srcTopicId')!, 10);
-    const destId = Number.parseInt(domElement.getAttribute('destTopicId')!, 10);
+    // A missing id reads NaN, as parseInt(null) did: it matches no topic.
+    const srcId = Number.parseInt(domElement.getAttribute('srcTopicId') ?? '', 10);
+    const destId = Number.parseInt(domElement.getAttribute('destTopicId') ?? '', 10);
     const srcCtrlPoint = domElement.getAttribute('srcCtrlPoint');
     const destCtrlPoint = domElement.getAttribute('destCtrlPoint');
 

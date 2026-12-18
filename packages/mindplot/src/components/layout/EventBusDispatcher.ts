@@ -148,7 +148,7 @@ class EventBusDispatcher {
       args.childNode.setOrder(order);
     }
 
-    this._layoutManager!.connectNode(args.parentNode.getId(), args.childNode.getId(), order);
+    this.getLayoutManager().connectNode(args.parentNode.getId(), args.childNode.getId(), order);
 
     // Recalculate layout after connection to update positions
     this._requestLayout();

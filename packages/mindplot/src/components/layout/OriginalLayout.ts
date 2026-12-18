@@ -16,6 +16,7 @@
  *   limitations under the License.
  */
 import { $assert } from '../util/assert';
+import { getOrThrow } from '../util/getOrThrow';
 import Node from './Node';
 import SymmetricSorter from './SymmetricSorter';
 import BalancedSorter from './BalancedSorter';
@@ -172,7 +173,7 @@ class OriginalLayout {
     const hasSiblings = children.length > 1;
 
     children.forEach((child) => {
-      const offset = offsetById.get(child.getId())!;
+      const offset = getOrThrow(offsetById, child.getId(), 'offset of the child');
 
       const newPos = {
         x: parentPosition.x + offset.x,
@@ -210,7 +211,7 @@ class OriginalLayout {
     if (isStartOfSubBranch && OriginalLayout._branchIsTaller(child, heightById)) {
       if (this._treeSet.hasSinglePathToSingleLeaf(child)) {
         offset =
-          heightById.get(child.getId())! / 2 -
+          (heightById.get(child.getId()) ?? 0) / 2 -
           (childHeight + child.getSorter().getVerticalPadding() * 2) / 2;
       } else {
         offset = this._treeSet.isLeaf(child) ? 0 : -(childHeight - nodeHeight) / 2;
@@ -234,7 +235,8 @@ class OriginalLayout {
 
   static _branchIsTaller(node: Node, heightById: Map<number, number>): boolean {
     return (
-      heightById.get(node.getId())! >
+      // A node the map has no height for (it holds the children of one node) is not taller.
+      (heightById.get(node.getId()) ?? 0) >
       node.getSize().height + node.getSorter().getVerticalPadding() * 2
     );
   }

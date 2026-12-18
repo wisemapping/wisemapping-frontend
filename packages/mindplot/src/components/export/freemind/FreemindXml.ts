@@ -57,7 +57,7 @@ const readAttributes = <T extends readonly string[]>(element: Element, names: T)
 const cdataToText = (node: ChildNode): void => {
   Array.from(node.childNodes).forEach((child) => {
     if (child.nodeType === Node.CDATA_SECTION_NODE) {
-      child.replaceWith(child.ownerDocument!.createTextNode(child.textContent || ''));
+      child.replaceWith(child.textContent || ''); // a string is added as a text node
     } else {
       cdataToText(child);
     }
@@ -229,6 +229,8 @@ export const freemindMapToXml = (map: FreemindMap): Document => {
   }
   document.appendChild(mapElem);
 
-  elementToXml(map.node!, mapElem, document, true);
+  if (map.node) {
+    elementToXml(map.node, mapElem, document, true);
+  }
   return document;
 };

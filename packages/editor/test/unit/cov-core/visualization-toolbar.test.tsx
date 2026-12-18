@@ -80,6 +80,7 @@ const createModel = (
     expandAllNodes: jest.fn(),
     collapseAllNodes: jest.fn(),
     getMindmap: () => mindmap,
+    findMindmap: () => mindmap,
     getModel: () => ({
       getTopics: () => [central, first, second, third],
       filterSelectedTopics: () => [],

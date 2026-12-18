@@ -146,7 +146,7 @@ class FreeplaneExporter extends FreemindExporter {
       return freeplaneBuiltin;
     }
     const codePoints = Array.from(feature.getIconType())
-      .map((char) => char.codePointAt(0)!)
+      .flatMap((char) => char.codePointAt(0) ?? []) // a character has a first code point
       .filter((codePoint) => codePoint !== 0xfe0f)
       .map((codePoint) => codePoint.toString(16).toUpperCase());
     return codePoints.length > 0 ? `emoji-${codePoints.join('-')}` : undefined;

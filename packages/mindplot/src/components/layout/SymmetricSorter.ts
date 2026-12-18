@@ -82,17 +82,14 @@ class SymmetricSorter extends AbstractBasicSorter {
     }
 
     // Try to fit within ...
-    for (let i = 0; i < parentChildren.length; i++) {
-      const parentChild = parentChildren[i]!; // i < parentChildren.length
+    for (const [i, parentChild] of parentChildren.entries()) {
       const nodeAfter = parentChildren[i + 1];
 
       // Fit at the bottom
       if (!nodeAfter && position.y > parentChild.getPosition().y) {
         const lastOrderValue = last.getOrder() ?? 0;
         const order =
-          graph.getParent(node) && graph.getParent(node)!.getId() === parent.getId()
-            ? lastOrderValue
-            : lastOrderValue + 1;
+          graph.getParent(node)?.getId() === parent.getId() ? lastOrderValue : lastOrderValue + 1;
 
         // Half a gap below the last child, as between two children.
         const result = {
@@ -297,18 +294,20 @@ class SymmetricSorter extends AbstractBasicSorter {
    * @return direction of the given child from its parent or from the root node, if isolated */
   getChildDirection(treeSet: RootedTreeSet, child: Node): 1 | -1 {
     $assert(treeSet, 'treeSet can no be null.');
-    $assert(treeSet.getParent(child), 'This should not happen');
+    const parent = treeSet.getParent(child);
+    $assert(parent, 'This should not happen');
 
     let result: 1 | -1;
     const rootNode = treeSet.getRootNode(child);
-    if (treeSet.getParent(child) === rootNode) {
+    if (parent === rootNode) {
       // This is the case of a isolated child ... In this case, the directions is based on the root.
       // Not Math.sign: it is 0 for a root at x === 0, which stacked its children on top of it.
       result = sideOf(rootNode.getPosition().x);
     } else {
       // if this is not the case, honor the direction of the parent ...
-      const parent = treeSet.getParent(child)!;
-      const grandParent = treeSet.getParent(parent)!;
+      // Not the root, so it has a parent.
+      const grandParent = treeSet.getParent(parent);
+      $assert(grandParent, 'A node below the root has a parent');
       const sorter = grandParent.getSorter();
       result = sorter.getChildDirection(treeSet, parent);
     }
@@ -326,7 +325,9 @@ class SymmetricSorter extends AbstractBasicSorter {
       // itself, the root would always say "right".
       return sideOf(rootNode.getPosition().x);
     }
-    const grandParent = treeSet.getParent(parent)!;
+    // Not the root, so it has a parent.
+    const grandParent = treeSet.getParent(parent);
+    $assert(grandParent, 'A node below the root has a parent');
     return grandParent.getSorter().getChildDirection(treeSet, parent);
   }
 

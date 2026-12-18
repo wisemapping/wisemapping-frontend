@@ -181,8 +181,7 @@ class ImageEmojiFeature {
   }
 
   // Create emoji icon for delete functionality
-  private _createEmojiIcon(): Removable {
-    const emojiTextShape = this._emojiText!;
+  private _createEmojiIcon(emojiTextShape: Text): Removable {
     const topic = this._topic;
 
     return {
@@ -210,15 +209,16 @@ class ImageEmojiFeature {
 
   setupDeleteWidget(): void {
     // The icon needs the emoji text: build it if the emoji was set since the last redraw
-    if (!this._topic.isReadOnly() && this.getOrBuildEmojiTextShape()) {
+    const emojiText = this._topic.isReadOnly() ? undefined : this.getOrBuildEmojiTextShape();
+    if (emojiText) {
       // The remove tip of the topic's designer
       this._emojiRemoveTip = ElementDeleteWidget.getInstance(this._topic.getDesigner());
 
       // Build the icon once per emoji text (it is rebuilt when the emoji is removed and
       // re-added), so decorate() recognizes it and doesn't add listeners on every redraw
-      if (!this._emojiIcon || this._emojiIconText !== this._emojiText) {
-        this._emojiIcon = this._createEmojiIcon();
-        this._emojiIconText = this._emojiText;
+      if (!this._emojiIcon || this._emojiIconText !== emojiText) {
+        this._emojiIcon = this._createEmojiIcon(emojiText);
+        this._emojiIconText = emojiText;
       }
       this._emojiRemoveTip.decorate(
         this._topic.getId(),

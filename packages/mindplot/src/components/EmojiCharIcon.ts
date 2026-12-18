@@ -70,16 +70,19 @@ class EmojiCharIcon implements Icon {
     this._iconGroup = group;
   }
 
-  getGroup(): IconGroup {
-    return this._iconGroup!;
+  getGroup(): IconGroup | undefined {
+    return this._iconGroup;
   }
 
-  getSize(): SizeType {
-    return this._iconGroup!.getSize();
+  getSize(): SizeType | undefined {
+    return this._iconGroup?.getSize();
   }
 
   getPosition(): PositionType {
-    return this._iconGroup!.getPosition();
+    if (!this._iconGroup) {
+      throw new Error('The emoji icon is not in an icon group yet.');
+    }
+    return this._iconGroup.getPosition();
   }
 
   addEvent(type: string, fnc: (e: object) => void): void {

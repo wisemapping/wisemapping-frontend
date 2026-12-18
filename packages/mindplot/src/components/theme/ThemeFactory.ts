@@ -39,8 +39,9 @@ class ThemeFactory {
     const cacheKey = `${actualId}-${variant}`;
 
     // Return cached instance if it exists
-    if (this._cache.has(cacheKey)) {
-      return this._cache.get(cacheKey)!;
+    const cached = this._cache.get(cacheKey);
+    if (cached) {
+      return cached;
     }
 
     // Create new instance and cache it
