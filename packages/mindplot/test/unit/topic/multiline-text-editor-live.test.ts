@@ -181,6 +181,55 @@ describe('MultilineTextEditor on a live designer', () => {
     expect(editor.getActiveTopic()).toBe(harness.topic(1));
   });
 
+  it('commits the text typed when the designer is asked to, for a save', async () => {
+    const harness = await open();
+    const editor = editorOf(harness);
+    harness.topic(3).showTextEditor('');
+    type('Typed before a save');
+
+    harness.designer.commitTextEdit();
+
+    expect(editor.isActive()).toBe(false);
+    expect(harness.topic(3).getModel().getText()).toBe('Typed before a save');
+  });
+
+  it('commits the text typed with Ctrl/Cmd+S, and lets the key reach the save shortcut', async () => {
+    const harness = await open();
+    const editor = editorOf(harness);
+    harness.topic(3).showTextEditor('');
+    type('Saved with the key');
+    const reached = jest.fn();
+    document.addEventListener('keydown', reached);
+
+    keydown({ code: 'KeyS', key: 's', metaKey: true });
+
+    expect(editor.isActive()).toBe(false);
+    expect(harness.topic(3).getModel().getText()).toBe('Saved with the key');
+    expect(reached).toHaveBeenCalled();
+    document.removeEventListener('keydown', reached);
+  });
+
+  it('leaves Ctrl/Cmd+Shift+S and a plain S to the text', async () => {
+    const harness = await open();
+    const editor = editorOf(harness);
+    harness.topic(3).showTextEditor('');
+
+    keydown({ code: 'KeyS', key: 'S', metaKey: true, shiftKey: true });
+    keydown({ code: 'KeyS', key: 's' });
+
+    expect(editor.isActive()).toBe(true);
+    editor.close(false);
+  });
+
+  it('commits nothing when no text editor is open', async () => {
+    const harness = await open();
+    const before = harness.save();
+
+    harness.designer.commitTextEdit();
+
+    expect(harness.save()).toEqual(before);
+  });
+
   it('does not commit to a topic deleted while it was being edited', async () => {
     const harness = await open();
     const editor = editorOf(harness);

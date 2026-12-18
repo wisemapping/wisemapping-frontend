@@ -239,6 +239,17 @@ class Designer extends EventDispispatcher<DesignerEvents> {
     return this._topicEventDispatcher.getTextEditor();
   }
 
+  /**
+   * Closes the text editor of a topic, if one is open, keeping the text typed: a save (the page
+   * closing, Save) must have it. Nothing to do on a map with no editor open.
+   */
+  commitTextEdit(): void {
+    const editor = this.getTextEditor();
+    if (editor.isActive()) {
+      editor.close(true);
+    }
+  }
+
   /** The keyboard of this designer, if it is editable: its shortcuts drive this map only. */
   getKeyboard(): DesignerKeyboard | undefined {
     return this._keyboard;
