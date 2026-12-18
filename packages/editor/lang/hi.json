@@ -758,6 +758,9 @@
   "outline-editor.has-link": {
     "defaultMessage": "लिंक है"
   },
+  "outline-editor.has-image": {
+    "defaultMessage": "छवि है"
+  },
   "outline-editor.label": {
     "defaultMessage": "मैप की रूपरेखा"
   },

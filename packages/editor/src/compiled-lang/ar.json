@@ -727,6 +727,12 @@
       "value": "توسيع"
     }
   ],
+  "outline-editor.has-image": [
+    {
+      "type": 0,
+      "value": "يحتوي على صورة"
+    }
+  ],
   "outline-editor.has-link": [
     {
       "type": 0,

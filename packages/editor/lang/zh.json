@@ -758,6 +758,9 @@
   "outline-editor.has-link": {
     "defaultMessage": "有链接"
   },
+  "outline-editor.has-image": {
+    "defaultMessage": "有图片"
+  },
   "outline-editor.label": {
     "defaultMessage": "导图大纲"
   },

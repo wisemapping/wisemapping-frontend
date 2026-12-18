@@ -758,6 +758,9 @@
   "outline-editor.has-link": {
     "defaultMessage": "يحتوي على رابط"
   },
+  "outline-editor.has-image": {
+    "defaultMessage": "يحتوي على صورة"
+  },
   "outline-editor.label": {
     "defaultMessage": "مخطط الخريطة"
   },

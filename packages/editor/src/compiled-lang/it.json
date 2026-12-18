@@ -727,6 +727,12 @@
       "value": "Espandi"
     }
   ],
+  "outline-editor.has-image": [
+    {
+      "type": 0,
+      "value": "Ha un’immagine"
+    }
+  ],
   "outline-editor.has-link": [
     {
       "type": 0,

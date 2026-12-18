@@ -43,6 +43,9 @@ class Editor {
   // Removes the designer handlers added by registerEvents; called by dispose() ...
   private removeDesignerHandlersFn: (() => void) | undefined;
 
+  // Edits still being typed outside the map (a row of the outline), put on it before each save.
+  private readonly pendingEdits = new Set<() => void>();
+
   constructor(component: MindplotWebComponent) {
     this.component = component;
   }
@@ -59,7 +62,30 @@ class Editor {
     if (!this.component) {
       throw new Error('Designer object has not been initialized.');
     }
+    this.commitPendingEdits();
     return this.component.save(saveHistory);
+  }
+
+  /**
+   * Registers an edit still being typed outside the map, such as the text of an outline row:
+   * `commit` puts it on the map, and runs before every save (an explicit one, the autosave, and the
+   * one as the page or the editor closes), so the save has it. Returns its removal.
+   */
+  addPendingEdit(commit: () => void): () => void {
+    this.pendingEdits.add(commit);
+    return () => {
+      this.pendingEdits.delete(commit);
+    };
+  }
+
+  private commitPendingEdits(): void {
+    [...this.pendingEdits].forEach((commit) => {
+      try {
+        commit();
+      } catch (error) {
+        console.error('Failed to apply an edit before saving:', error);
+      }
+    });
   }
 
   getDesigner(): Designer {
@@ -156,6 +182,7 @@ class Editor {
         // Waits 15 seconds after the last change before saving
         this.removeAutoSave();
         const debouncedAutoSave = debounce(() => {
+          this.commitPendingEdits();
           component.save(false).catch((error) => {
             console.error('Autosave failed:', error);
           });
@@ -181,6 +208,7 @@ class Editor {
 
     let unlocked = false;
     try {
+      this.commitPendingEdits();
       const saved = this.component.save(false, { urgent: true });
       if (unloading) {
         this.unlockMap();

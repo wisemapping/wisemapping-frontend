@@ -758,6 +758,9 @@
   "outline-editor.has-link": {
     "defaultMessage": "Має посилання"
   },
+  "outline-editor.has-image": {
+    "defaultMessage": "Має зображення"
+  },
   "outline-editor.label": {
     "defaultMessage": "Структура карти"
   },

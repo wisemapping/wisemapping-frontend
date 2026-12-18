@@ -215,7 +215,13 @@ const OutlineEditor = ({ model }: OutlineEditorProps): ReactElement => {
         const added = designer.addBranchesAfter(topic, branches);
         trackEditorInteraction('outline_paste');
         // Pasted on a new, empty topic: the pasted ones take its place.
-        if (!topic.getModel().getText() && topic.getChildren().length === 0 && topic.getParent()) {
+        const pastedOn = rowsRef.current.find((row) => row.id === id);
+        if (
+          !topic.getModel().getText() &&
+          topic.getChildren().length === 0 &&
+          topic.getParent() &&
+          !pastedOn?.hasFeatures
+        ) {
           designer.deleteTopics([topic]);
         }
         const last = added[added.length - 1];
@@ -224,6 +230,7 @@ const OutlineEditor = ({ model }: OutlineEditorProps): ReactElement => {
         }
         return true;
       },
+      typing: (commit) => model.addPendingEdit(commit),
       focused: (id) => {
         lastFocusedRef.current = id;
       },

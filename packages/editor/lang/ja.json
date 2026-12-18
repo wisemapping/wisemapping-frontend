@@ -758,6 +758,9 @@
   "outline-editor.has-link": {
     "defaultMessage": "リンクあり"
   },
+  "outline-editor.has-image": {
+    "defaultMessage": "画像あり"
+  },
   "outline-editor.label": {
     "defaultMessage": "マップのアウトライン"
   },

@@ -758,6 +758,9 @@
   "outline-editor.has-link": {
     "defaultMessage": "Tem um link"
   },
+  "outline-editor.has-image": {
+    "defaultMessage": "Tem uma imagem"
+  },
   "outline-editor.label": {
     "defaultMessage": "Estrutura do mapa"
   },

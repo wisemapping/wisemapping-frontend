@@ -35,6 +35,9 @@ type StubOptions = {
   collapsed?: boolean;
   text?: string | undefined;
   features?: Feature[];
+  imageEmoji?: string;
+  imageUrl?: string;
+  galleryIcon?: string;
 };
 
 /** A topic as the outline reads it; `children` are attached to it. */
@@ -49,6 +52,9 @@ const topic = (id: number, options: StubOptions = {}, children: Topic[] = []): T
     getModel: () => ({
       getText: () => ('text' in options ? options.text : `T${id}`),
       getMindmap: () => ({ getLayout: () => layout }),
+      getImageEmojiChar: () => options.imageEmoji,
+      getImageUrl: () => options.imageUrl,
+      getImageGalleryIconName: () => options.galleryIcon,
       getFeatures: () =>
         (options.features ?? []).map((feature) => ({
           isOfType: (type: string) => type === feature.type,
@@ -162,7 +168,25 @@ describe('buildOutlineRows', () => {
       emojis: ['🚀'],
       linkUrl: 'https://example.com',
       hasNote: true,
+      hasImage: false,
+      hasFeatures: true,
     });
+  });
+
+  it('tells a topic with only its text from one with an image', () => {
+    const central = topic(0, { central: true }, [
+      topic(1, { order: 0, text: '' }),
+      topic(2, { order: 2, text: '', imageEmoji: '🚀' }),
+      topic(3, { order: 4, text: '', imageUrl: 'https://example.com/a.png' }),
+      topic(4, { order: 6, text: '', galleryIcon: 'star' }),
+    ]);
+
+    const [, plain, emoji, picture, gallery] = buildOutlineRows(designerOf(central));
+
+    expect(plain).toMatchObject({ hasFeatures: false, hasImage: false, imageEmoji: undefined });
+    expect(emoji).toMatchObject({ hasFeatures: true, hasImage: false, imageEmoji: '🚀' });
+    expect(picture).toMatchObject({ hasFeatures: true, hasImage: true });
+    expect(gallery).toMatchObject({ hasFeatures: true, hasImage: true });
   });
 
   it('answers no row before a map is loaded', () => {

@@ -256,3 +256,66 @@ describe('Editor dispose (BL5-25)', () => {
     editor.dispose();
   });
 });
+
+describe('Editor, edits still being typed', () => {
+  const register = () => {
+    const { component, fire } = buildComponent();
+    const editor = new Editor(component as unknown as MindplotWebComponent);
+    const order: string[] = [];
+    component.save.mockImplementation(() => {
+      order.push('save');
+      return Promise.resolve();
+    });
+    const commit = jest.fn(() => order.push('commit'));
+    const remove = editor.addPendingEdit(commit);
+    return { component, fire, editor, order, commit, remove };
+  };
+
+  it('puts them on the map before an explicit save', async () => {
+    const { editor, order } = register();
+    await editor.save(true);
+    expect(order).toEqual(['commit', 'save']);
+  });
+
+  it('puts them on the map before the autosave', () => {
+    jest.useFakeTimers();
+    const { editor, fire, order } = register();
+    editor.registerEvents(
+      jest.fn(),
+      { isHidden: () => false } as unknown as Capability,
+      {} as WidgetBuilder,
+    );
+    fire('modelUpdate');
+    jest.advanceTimersByTime(15000);
+    expect(order).toEqual(['commit', 'save']);
+    editor.dispose();
+    jest.useRealTimers();
+  });
+
+  it('puts them on the map before the save as the page closes', () => {
+    const { editor, order } = register();
+    editor.registerEvents(
+      jest.fn(),
+      { isHidden: () => false } as unknown as Capability,
+      {} as WidgetBuilder,
+    );
+    window.dispatchEvent(new Event('beforeunload'));
+    expect(order).toEqual(['commit', 'save']);
+    editor.dispose();
+  });
+
+  it('forgets one once it is removed, and saves despite one that fails', async () => {
+    const { editor, order, remove } = register();
+    remove();
+    editor.addPendingEdit(() => {
+      throw new Error('gone');
+    });
+    const error = jest.spyOn(console, 'error').mockImplementation(() => undefined);
+
+    await editor.save(false);
+
+    expect(order).toEqual(['save']);
+    expect(error).toHaveBeenCalled();
+    error.mockRestore();
+  });
+});

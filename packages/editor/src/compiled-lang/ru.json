@@ -727,6 +727,12 @@
       "value": "Развернуть"
     }
   ],
+  "outline-editor.has-image": [
+    {
+      "type": 0,
+      "value": "Есть изображение"
+    }
+  ],
   "outline-editor.has-link": [
     {
       "type": 0,

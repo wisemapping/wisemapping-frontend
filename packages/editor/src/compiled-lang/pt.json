@@ -727,6 +727,12 @@
       "value": "Expandir"
     }
   ],
+  "outline-editor.has-image": [
+    {
+      "type": 0,
+      "value": "Tem uma imagem"
+    }
+  ],
   "outline-editor.has-link": [
     {
       "type": 0,
