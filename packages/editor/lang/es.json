@@ -59,30 +59,6 @@
   "appbar.tooltip-undo": {
     "defaultMessage": "Deshacer"
   },
-  "outline.empty": {
-    "defaultMessage": "No hay contenido para mostrar"
-  },
-  "outline.expand": {
-    "defaultMessage": "Expandir"
-  },
-  "outline.collapse": {
-    "defaultMessage": "Contraer"
-  },
-  "outline.expand-all": {
-    "defaultMessage": "Expandir todo"
-  },
-  "outline.collapse-all": {
-    "defaultMessage": "Contraer todo"
-  },
-  "outline.has-note": {
-    "defaultMessage": "Tiene nota"
-  },
-  "outline.link": {
-    "defaultMessage": "Enlace"
-  },
-  "outline.note": {
-    "defaultMessage": "Nota"
-  },
   "link.help_text": {
     "defaultMessage": "Dirección inválida"
   },
@@ -657,7 +633,7 @@
     "defaultMessage": "Expandir/Colapsar todos los tópicos"
   },
   "shortcut-help-pane.outline-view": {
-    "defaultMessage": "Abrir vista de esquema"
+    "defaultMessage": "Cambiar entre el mapa mental y el esquema"
   },
   "shortcut-help-pane.zoom-in": {
     "defaultMessage": "Acercar"
@@ -698,9 +674,6 @@
   "visualization-toolbar.tooltip-keyboard": {
     "defaultMessage": "Atajos de Teclado"
   },
-  "visualization-toolbar.tooltip-outline-view": {
-    "defaultMessage": "Vista de Esquema"
-  },
   "visualization-toolbar.tooltip-theme-toggle": {
     "defaultMessage": "Alternar Tema"
   },
@@ -719,13 +692,13 @@
   "visualization-toolbar.tooltip-zoom-to-fit": {
     "defaultMessage": "Ajustar Zoom"
   },
-  "editor-panel.deeplink-copied": {
+  "visualization-toolbar.deeplink-copied": {
     "defaultMessage": "Enlace al tópico copiado al portapapeles"
   },
-  "editor-panel.deeplink-copy-failed": {
+  "visualization-toolbar.deeplink-copy-failed": {
     "defaultMessage": "No se pudo copiar el enlace al portapapeles"
   },
-  "editor-panel.tooltip-copy-node-link": {
+  "visualization-toolbar.tooltip-copy-node-link": {
     "defaultMessage": "Copiar enlace al tópico"
   },
   "shortcut-help-pane.find-in-map": {
@@ -773,7 +746,61 @@
   "rich-text-editor.outdent": {
     "defaultMessage": "Reducir sangría (Mayús+Tab)"
   },
-  "outline.untitled-map": {
-    "defaultMessage": "Mapa sin título"
+  "outline-editor.collapse": {
+    "defaultMessage": "Contraer"
+  },
+  "outline-editor.expand": {
+    "defaultMessage": "Expandir"
+  },
+  "outline-editor.has-note": {
+    "defaultMessage": "Tiene nota"
+  },
+  "outline-editor.has-link": {
+    "defaultMessage": "Tiene un enlace"
+  },
+  "outline-editor.has-image": {
+    "defaultMessage": "Tiene una imagen"
+  },
+  "outline-editor.label": {
+    "defaultMessage": "Esquema del mapa"
+  },
+  "outline-editor.placeholder": {
+    "defaultMessage": "Escribe un tema"
+  },
+  "outline-editor.topic-text": {
+    "defaultMessage": "Texto del tema"
+  },
+  "shortcut-help-pane.category-outline": {
+    "defaultMessage": "Esquema"
+  },
+  "shortcut-help-pane.outline-add": {
+    "defaultMessage": "Agregar un tema debajo (al inicio de un tema: arriba)"
+  },
+  "shortcut-help-pane.outline-collapse": {
+    "defaultMessage": "Contraer / expandir el tema"
+  },
+  "shortcut-help-pane.outline-delete": {
+    "defaultMessage": "Quitar un tema vacío"
+  },
+  "shortcut-help-pane.outline-indent": {
+    "defaultMessage": "Aumentar / reducir la sangría del tema"
+  },
+  "shortcut-help-pane.outline-line-break": {
+    "defaultMessage": "Nueva línea en el tema"
+  },
+  "shortcut-help-pane.outline-move": {
+    "defaultMessage": "Mover el tema arriba / abajo"
+  },
+  "shortcut-help-pane.outline-paste": {
+    "defaultMessage": "Pegar una lista con sangría como temas"
+  },
+  "view-switch.label": {
+    "defaultMessage": "Vista"
+  },
+  "view-switch.map": {
+    "defaultMessage": "Mapa mental"
+  },
+  "view-switch.outline": {
+    "defaultMessage": "Esquema"
   }
 }

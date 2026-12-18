@@ -47,30 +47,6 @@
   "appbar.tooltip-undo": {
     "defaultMessage": "撤销"
   },
-  "outline.empty": {
-    "defaultMessage": "无内容显示"
-  },
-  "outline.expand": {
-    "defaultMessage": "展开"
-  },
-  "outline.collapse": {
-    "defaultMessage": "折叠"
-  },
-  "outline.expand-all": {
-    "defaultMessage": "全部展开"
-  },
-  "outline.collapse-all": {
-    "defaultMessage": "全部折叠"
-  },
-  "outline.has-note": {
-    "defaultMessage": "有笔记"
-  },
-  "outline.link": {
-    "defaultMessage": "链接"
-  },
-  "outline.note": {
-    "defaultMessage": "笔记"
-  },
   "editor-panel.link-panel-title": {
     "defaultMessage": "链接"
   },
@@ -651,7 +627,7 @@
     "defaultMessage": "展开/折叠所有主题"
   },
   "shortcut-help-pane.outline-view": {
-    "defaultMessage": "打开大纲视图"
+    "defaultMessage": "在思维导图与大纲之间切换"
   },
   "shortcut-help-pane.zoom-in": {
     "defaultMessage": "放大"
@@ -698,9 +674,6 @@
   "visualization-toolbar.tooltip-keyboard": {
     "defaultMessage": "键盘快捷键"
   },
-  "visualization-toolbar.tooltip-outline-view": {
-    "defaultMessage": "大纲视图"
-  },
   "visualization-toolbar.tooltip-theme-toggle": {
     "defaultMessage": "切换主题"
   },
@@ -719,13 +692,13 @@
   "visualization-toolbar.tooltip-zoom-to-fit": {
     "defaultMessage": "适合缩放"
   },
-  "editor-panel.deeplink-copied": {
+  "visualization-toolbar.deeplink-copied": {
     "defaultMessage": "已将主题链接复制到剪贴板"
   },
-  "editor-panel.deeplink-copy-failed": {
+  "visualization-toolbar.deeplink-copy-failed": {
     "defaultMessage": "无法将链接复制到剪贴板"
   },
-  "editor-panel.tooltip-copy-node-link": {
+  "visualization-toolbar.tooltip-copy-node-link": {
     "defaultMessage": "复制主题链接"
   },
   "shortcut-help-pane.find-in-map": {
@@ -773,7 +746,61 @@
   "rich-text-editor.outdent": {
     "defaultMessage": "减少缩进 (Shift+Tab)"
   },
-  "outline.untitled-map": {
-    "defaultMessage": "未命名导图"
+  "outline-editor.collapse": {
+    "defaultMessage": "折叠"
+  },
+  "outline-editor.expand": {
+    "defaultMessage": "展开"
+  },
+  "outline-editor.has-note": {
+    "defaultMessage": "有笔记"
+  },
+  "outline-editor.has-link": {
+    "defaultMessage": "有链接"
+  },
+  "outline-editor.has-image": {
+    "defaultMessage": "有图片"
+  },
+  "outline-editor.label": {
+    "defaultMessage": "导图大纲"
+  },
+  "outline-editor.placeholder": {
+    "defaultMessage": "输入主题"
+  },
+  "outline-editor.topic-text": {
+    "defaultMessage": "主题文本"
+  },
+  "shortcut-help-pane.category-outline": {
+    "defaultMessage": "大纲"
+  },
+  "shortcut-help-pane.outline-add": {
+    "defaultMessage": "在下方添加主题（在主题开头时：上方）"
+  },
+  "shortcut-help-pane.outline-collapse": {
+    "defaultMessage": "折叠 / 展开主题"
+  },
+  "shortcut-help-pane.outline-delete": {
+    "defaultMessage": "删除空主题"
+  },
+  "shortcut-help-pane.outline-indent": {
+    "defaultMessage": "增加 / 减少主题缩进"
+  },
+  "shortcut-help-pane.outline-line-break": {
+    "defaultMessage": "主题内换行"
+  },
+  "shortcut-help-pane.outline-move": {
+    "defaultMessage": "上移 / 下移主题"
+  },
+  "shortcut-help-pane.outline-paste": {
+    "defaultMessage": "将缩进列表粘贴为主题"
+  },
+  "view-switch.label": {
+    "defaultMessage": "视图"
+  },
+  "view-switch.map": {
+    "defaultMessage": "思维导图"
+  },
+  "view-switch.outline": {
+    "defaultMessage": "大纲"
   }
 }

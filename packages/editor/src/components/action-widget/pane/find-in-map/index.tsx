@@ -15,7 +15,7 @@
  *   See the License for the specific language governing permissions and
  *   limitations under the License.
  */
-import React, { ReactElement, useEffect, useMemo, useState } from 'react';
+import React, { ReactElement, useEffect, useId, useMemo, useState } from 'react';
 import { FormattedMessage, useIntl } from 'react-intl';
 import TextField from '@mui/material/TextField';
 import InputAdornment from '@mui/material/InputAdornment';
@@ -46,6 +46,10 @@ const FindInMapPanel = ({ designer, closeModal }: FindInMapPanelProps): ReactEle
   const intl = useIntl();
   const [query, setQuery] = useState('');
   const [activeIndex, setActiveIndex] = useState(0);
+  // The field and its results follow the ARIA combobox pattern: the arrow keys move the active
+  // option while the focus stays in the field.
+  const listId = useId();
+  const optionId = (index: number): string => `${listId}-option-${index}`;
 
   // The map's own keyboard shortcuts (delete, expand, zoom, ...) must not fire
   // while the user is typing a search term.
@@ -152,6 +156,17 @@ const FindInMapPanel = ({ designer, closeModal }: FindInMapPanelProps): ReactEle
             defaultMessage: 'Find node...',
           })}
           slotProps={{
+            htmlInput: {
+              role: 'combobox',
+              'aria-autocomplete': 'list',
+              'aria-controls': hasMatches ? listId : undefined,
+              'aria-expanded': hasMatches,
+              'aria-activedescendant': hasMatches ? optionId(activeIndex) : undefined,
+              'aria-label': intl.formatMessage({
+                id: 'find-in-map.placeholder',
+                defaultMessage: 'Find node...',
+              }),
+            },
             input: {
               startAdornment: (
                 <InputAdornment position="start">
@@ -213,11 +228,19 @@ const FindInMapPanel = ({ designer, closeModal }: FindInMapPanelProps): ReactEle
         </HeaderRow>
       )}
       {hasQuery && (
-        <ResultsList data-testid="find-in-map-results">
+        <ResultsList
+          data-testid="find-in-map-results"
+          // A listbox holds options only: the empty-state message is not one.
+          id={listId}
+          role={hasMatches ? 'listbox' : undefined}
+        >
           {hasMatches ? (
             matches.map((match, index) => (
               <ResultItem
                 key={match.id}
+                id={optionId(index)}
+                role="option"
+                aria-selected={index === activeIndex}
                 active={index === activeIndex}
                 onClick={() => selectMatch(index)}
                 title={match.text}

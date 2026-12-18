@@ -1,0 +1,90 @@
+/*
+ *    Copyright [2007-2025] [wisemapping]
+ *
+ *   Licensed under WiseMapping Public License, Version 1.0 (the "License").
+ *   It is basically the Apache License, Version 2.0 (the "License") plus the
+ *   "powered by wisemapping" text requirement on every single page;
+ *   you may not use this file except in compliance with the License.
+ *   You may obtain a copy of the license at
+ *
+ *       https://github.com/wisemapping/wisemapping-open-source/blob/main/LICENSE.md
+ *
+ *   Unless required by applicable law or agreed to in writing, software
+ *   distributed under the License is distributed on an "AS IS" BASIS,
+ *   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ *   See the License for the specific language governing permissions and
+ *   limitations under the License.
+ */
+import { expect, test } from '../fixtures';
+
+test.describe('Editor', () => {
+  test.beforeEach(async ({ app, page }) => {
+    await page.goto('/c/maps/1/edit');
+    await app.waitForEditor();
+  });
+
+  test('shows the app bar: back button, title and Share', async ({ page }) => {
+    await expect(page.getByTestId('app-bar-back-button')).toBeVisible();
+    await expect(page.getByTestId('app-bar-title')).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Share' })).toBeVisible();
+  });
+
+  test('draws the map, from its central topic', async ({ app }) => {
+    await expect(app.mindplot.locator('svg g[test-id="1"]')).toBeAttached();
+    await expect(app.mindplot.locator('svg g[test-id]').first()).toBeAttached();
+  });
+
+  test('the back button returns to the maps list', async ({ page }) => {
+    await page.getByTestId('app-bar-back-button').click();
+    await expect(page).toHaveURL(/\/c\/maps\/?$/);
+  });
+});
+
+test('Try mode: the back button returns to the previous page', async ({ app, page }) => {
+  await page.goto('/c/maps');
+  await app.waitForPage();
+  await page.goto('/c/maps/1/try');
+  await app.waitForEditor();
+  await page.getByTestId('app-bar-back-button').click();
+  await expect(page).toHaveURL(/\/c\/maps\/?$/);
+});
+
+for (const [name, path] of [
+  ['Embed', '/c/maps/1/embed'],
+  ['Print', '/c/maps/1/print'],
+  ['Public', '/c/maps/1/public'],
+  ['Try', '/c/maps/1/try'],
+] as const) {
+  test(`${name} page shows the map`, async ({ app, page }) => {
+    await page.goto(path);
+    await app.waitForEditor();
+    await expect(app.mindplot.locator('svg g[test-id="1"]')).toBeAttached();
+  });
+}
+
+test.describe('Copy link to node', () => {
+  test.beforeEach(async ({ app, context, page }) => {
+    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+    await page.goto('/c/maps/1/edit');
+    await app.waitForEditor();
+  });
+
+  test('copies a link that opens the map on the selected topic', async ({ app, page }) => {
+    const copy = page.getByRole('button', { name: 'Copy Link to Node' });
+    // In the bottom toolbar, with the view tools: it changes nothing in the map.
+    await expect(
+      page.locator('[data-canvas-inset="bottom"]').getByTestId('copy-node-link-button'),
+    ).toBeVisible();
+    // It follows the selection: a link names one topic.
+    await app.mindplot.locator('svg g[test-id="1"]').click();
+    await page.keyboard.press('ControlOrMeta+Shift+a');
+    await expect(copy).toBeDisabled();
+    await app.mindplot.locator('svg g[test-id="1"]').click();
+    await expect(copy).toBeEnabled();
+    await copy.click();
+
+    await expect(page.getByText('Link to node copied to clipboard')).toBeVisible();
+    const link = await page.evaluate(() => navigator.clipboard.readText());
+    expect(new URL(link).pathname + new URL(link).search).toBe('/c/maps/1/edit?node=1');
+  });
+});

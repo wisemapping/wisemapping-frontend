@@ -64,7 +64,7 @@ export default defineConfig({
   },
   use: {
     baseURL,
-    // The installed Chrome, as the Cypress runs used (`--browser chrome`): no browser download.
+    // The installed Chrome: no browser download.
     channel: 'chrome',
     viewport: { width: 1000, height: 660 },
     // Recording a trace slows every test: only the first retry of a failed test (on CI) records one.

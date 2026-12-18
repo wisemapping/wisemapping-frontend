@@ -55,21 +55,13 @@ Each package might provide the following scripts. You can run these for all pack
 
 `yarn test:unit`
 
-**Note:** Integration tests now use **dynamic port allocation** to prevent port conflicts. The test infrastructure will automatically:
-
-- Kill any processes blocking the preferred test ports
-- Find available ports if needed
-- Configure both dev servers and Cypress to use the allocated ports
-
-See [TESTING_PORT_ALLOCATION.md](./TESTING_PORT_ALLOCATION.md) for detailed information.
+The integration tests run on [Playwright](https://playwright.dev). Each package's `playwright.config.ts` builds what it tests (Storybook, the editor playground or the webapp), serves it on a fixed port (web2d 6106, mindplot 6107, editor playground 8081 and Storybook 6008, webapp 3000) and runs the specs in the installed Chrome. The HTML report is in `packages/<package>/playwright/report`.
 
 ## Image Snapshot Testing
 
-We use [cypress-image-snapshot](https://www.npmjs.com/package/cypress-image-snapshot) for snapshot testing. This is a relatively cheap way of identifying behavior changes based on page screenshots. See [visual testing docs](https://docs.cypress.io/guides/tooling/visual-testing) for more information.
+The web2d, mindplot and editor specs compare page screenshots with committed baselines through Playwright's [`toHaveScreenshot`](https://playwright.dev/docs/test-snapshots). This is a relatively cheap way of identifying behavior changes. The baselines live in `packages/<package>/playwright/snapshots`; when a comparison fails, the expected, actual and diff images are in `playwright/test-results` and the HTML report. If the change is intentional, update the baseline and include it in the commit.
 
-When a test that contains a `matchImageSnapshot` call is run, it compares the snapshot to the corresponding one in the `snapshots` directory. If Any change is detected, the test will fail, and the diff can be found in the `cypress/snapshots/*/__diff_output__` folder. If the change is intentional, we should "accept" those changes by updating the snapshot and include it in the commit.
-
-Colors, fonts and anti-aliasing differ between operating systems ([caveat](https://github.com/jaredpalmer/cypress-image-snapshot/issues/98)), so the baselines are rendered natively on macOS (headless Chrome) and only macOS matches them. The comparison runs with every `yarn test` (`test:integration` compares in verify mode).
+Colors, fonts and anti-aliasing differ between operating systems, so the baselines are rendered natively on macOS (headless Chrome) and only macOS matches them. The comparison runs with every `yarn test` (`test:integration` compares in verify mode).
 
 Run snapshot tests: `yarn workspace @wisemapping/editor test:visual` (also `@wisemapping/web2d` and `@wisemapping/mindplot`)  
 If anything changed, and the change was intentional, update the snapshots, review the changed images and commit them to source control.  

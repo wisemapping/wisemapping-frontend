@@ -15,6 +15,7 @@
  *   See the License for the specific language governing permissions and
  *   limitations under the License.
  */
+import Keyboard from '../../../src/components/Keyboard';
 import KeyboardManager from '../../../src/components/util/KeyboardManager';
 
 /** Owners, typing in fields, and the keys that are matched by their key code. */
@@ -165,5 +166,51 @@ describe('KeyboardManager keys', () => {
     KeyboardManager.removeShortcut(['X'], owner);
     press({ key: 'x' });
     expect(callback).not.toHaveBeenCalled();
+  });
+});
+
+describe('KeyboardManager and the default action of a key', () => {
+  it('cancels it only when the shortcut handled the key', () => {
+    KeyboardManager.addShortcut(['tab'], () => false);
+    expect(press({ key: 'Tab' }).defaultPrevented).toBe(false);
+
+    KeyboardManager.clearAll();
+    KeyboardManager.addShortcut(['tab'], () => undefined);
+    expect(press({ key: 'Tab' }).defaultPrevented).toBe(true);
+  });
+
+  it('leaves the keys alone while a keyboard is paused', () => {
+    const keyboard = new Keyboard();
+    const addChild = jest.fn();
+    keyboard.addShortcut('tab', addChild);
+    keyboard.pause();
+
+    // Tab still moves the focus, Enter still presses a button.
+    expect(press({ key: 'Tab' }).defaultPrevented).toBe(false);
+    expect(addChild).not.toHaveBeenCalled();
+
+    keyboard.resume();
+    expect(press({ key: 'Tab' }).defaultPrevented).toBe(true);
+    expect(addChild).toHaveBeenCalledTimes(1);
+  });
+
+  it('leaves a dialog its plain keys, and still runs Ctrl/Cmd shortcuts', () => {
+    const addSibling = jest.fn();
+    const save = jest.fn();
+    KeyboardManager.addShortcut(['enter'], addSibling);
+    KeyboardManager.addShortcut(['ctrl+s'], save);
+    document.body.innerHTML = '<div role="dialog"><button>Tree</button></div>';
+    document.querySelector('button')!.focus();
+
+    // Enter presses the focused button: no topic is added behind the dialog.
+    expect(press({ key: 'Enter' }).defaultPrevented).toBe(false);
+    expect(addSibling).not.toHaveBeenCalled();
+    press({ key: 's', ctrlKey: true });
+    expect(save).toHaveBeenCalledTimes(1);
+
+    // Out of the dialog, Enter is the map's again.
+    document.body.innerHTML = '';
+    press({ key: 'Enter' });
+    expect(addSibling).toHaveBeenCalledTimes(1);
   });
 });

@@ -148,7 +148,7 @@ describe('LoginPage', () => {
     await waitFor(() => expect(localStorage.getItem('themeMode')).toBe('dark'));
   });
 
-  test('takes 200 characters typed in one burst, as Cypress types them', async () => {
+  test('takes 200 characters typed in one burst', async () => {
     const client = setup();
     const email = (await screen.findByLabelText(/^Email/)) as HTMLInputElement;
     const password = screen.getByLabelText(/^Password/) as HTMLInputElement;

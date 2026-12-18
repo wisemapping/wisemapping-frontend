@@ -5,10 +5,15 @@ import reactHooks from 'eslint-plugin-react-hooks';
 import globals from 'globals';
 import js from '@eslint/js';
 import prettier from 'eslint-config-prettier/flat';
-import cypress from 'eslint-plugin-cypress';
+import playwright from 'eslint-plugin-playwright';
 
 export default defineConfig([
-  globalIgnores(['**/dist/**/*']),
+  globalIgnores([
+    '**/dist/**/*',
+    'playground-dist/**',
+    'playwright/test-results/**',
+    'playwright/report/**',
+  ]),
   {
     extends: [
       js.configs.recommended,
@@ -19,7 +24,6 @@ export default defineConfig([
 
     plugins: {
       'react-hooks': reactHooks,
-      cypress,
     },
 
     languageOptions: {
@@ -38,7 +42,6 @@ export default defineConfig([
     },
 
     rules: {
-      ...cypress.configs.recommended.rules,
       '@typescript-eslint/no-explicit-any': 'error',
       '@typescript-eslint/explicit-module-boundary-types': 'error',
       '@typescript-eslint/no-unused-vars': 'error',
@@ -55,6 +58,23 @@ export default defineConfig([
           patterns: ['@mui/*/*/*', '!@mui/material/test-utils/*'],
         },
       ],
+    },
+  },
+  {
+    // The Playwright specs, fixtures and configs, held to eslint-plugin-playwright's recommended rules.
+    files: ['playwright/**/*.ts', 'playwright.config.ts', 'vite.playground.config.mts'],
+    extends: [playwright.configs['flat/recommended']],
+    languageOptions: {
+      globals: {
+        ...globals.node,
+      },
+    },
+    rules: {
+      // mapEditor.expectScreenshot() is an assertion (toHaveScreenshot).
+      'playwright/expect-expect': ['error', { assertFunctionNames: ['expectScreenshot'] }],
+      // A Playwright fixture's use() is no React hook.
+      'react-hooks/rules-of-hooks': 'off',
+      '@eslint-react/rules-of-hooks': 'off',
     },
   },
   {

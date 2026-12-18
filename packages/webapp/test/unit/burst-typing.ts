@@ -16,7 +16,7 @@
  *   limitations under the License.
  */
 
-/** What Cypress types in one `type()` call: long enough to pass React's nested-update limit (50). */
+/** One burst of keys: long enough to pass React's nested-update limit (50). */
 export const BURST_TEXT = 'abcdefghij'.repeat(20);
 
 const setNativeValue = (field: HTMLInputElement | HTMLTextAreaElement, value: string): void => {
@@ -26,8 +26,9 @@ const setNativeValue = (field: HTMLInputElement | HTMLTextAreaElement, value: st
 };
 
 /**
- * Types `text` into a text field the way Cypress 16 does: one key after another, each in the
- * next microtask, with no task in between, and React scheduling for real (not inside act()).
+ * Types `text` into a text field in one burst, as a text expander or a script does: one key
+ * after another, each in the next microtask, with no task in between, and React scheduling for
+ * real (not inside act()).
  * In development MUI's FormControl gives its input a new context on every render, so a pane
  * that re-renders a FormControl (a TextField, a Select) on every key can add up to React's
  * nested-update limit ("Maximum update depth exceeded").

@@ -16,6 +16,7 @@
  *   limitations under the License.
  */
 import { $assert } from '../util/assert';
+import { getOrThrow } from '../util/getOrThrow';
 import Node from './Node';
 import TreeSorter from './TreeSorter';
 import LayoutPass from './LayoutPass';
@@ -133,7 +134,7 @@ class TreeLayout {
     const parentPosition = node.getPosition();
 
     children.forEach((child) => {
-      const offset = offsetById.get(child.getId())!;
+      const offset = getOrThrow(offsetById, child.getId(), 'offset of the child');
       pass.moveBranch(child, { x: parentPosition.x + offset.x, y: parentPosition.y + offset.y });
     });
 

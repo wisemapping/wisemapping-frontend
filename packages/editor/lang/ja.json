@@ -47,30 +47,6 @@
   "appbar.tooltip-undo": {
     "defaultMessage": "元に戻す"
   },
-  "outline.empty": {
-    "defaultMessage": "表示するコンテンツがありません"
-  },
-  "outline.expand": {
-    "defaultMessage": "展開"
-  },
-  "outline.collapse": {
-    "defaultMessage": "折りたたむ"
-  },
-  "outline.expand-all": {
-    "defaultMessage": "すべて展開"
-  },
-  "outline.collapse-all": {
-    "defaultMessage": "すべて折りたたむ"
-  },
-  "outline.has-note": {
-    "defaultMessage": "ノートがあります"
-  },
-  "outline.link": {
-    "defaultMessage": "リンク"
-  },
-  "outline.note": {
-    "defaultMessage": "ノート"
-  },
   "editor-panel.link-panel-title": {
     "defaultMessage": "リンク"
   },
@@ -651,7 +627,7 @@
     "defaultMessage": "すべてのトピックを展開/折りたたみ"
   },
   "shortcut-help-pane.outline-view": {
-    "defaultMessage": "アウトライン表示を開く"
+    "defaultMessage": "マインドマップとアウトラインを切り替え"
   },
   "shortcut-help-pane.zoom-in": {
     "defaultMessage": "ズームイン"
@@ -698,9 +674,6 @@
   "visualization-toolbar.tooltip-keyboard": {
     "defaultMessage": "キーボードショートカット"
   },
-  "visualization-toolbar.tooltip-outline-view": {
-    "defaultMessage": "アウトライン表示"
-  },
   "visualization-toolbar.tooltip-theme-toggle": {
     "defaultMessage": "テーマ切替"
   },
@@ -719,13 +692,13 @@
   "visualization-toolbar.tooltip-zoom-to-fit": {
     "defaultMessage": "フィットするようにズーム"
   },
-  "editor-panel.deeplink-copied": {
+  "visualization-toolbar.deeplink-copied": {
     "defaultMessage": "トピックへのリンクをクリップボードにコピーしました"
   },
-  "editor-panel.deeplink-copy-failed": {
+  "visualization-toolbar.deeplink-copy-failed": {
     "defaultMessage": "リンクをクリップボードにコピーできませんでした"
   },
-  "editor-panel.tooltip-copy-node-link": {
+  "visualization-toolbar.tooltip-copy-node-link": {
     "defaultMessage": "トピックへのリンクをコピー"
   },
   "shortcut-help-pane.find-in-map": {
@@ -773,7 +746,61 @@
   "rich-text-editor.outdent": {
     "defaultMessage": "インデントを減らす (Shift+Tab)"
   },
-  "outline.untitled-map": {
-    "defaultMessage": "無題のマップ"
+  "outline-editor.collapse": {
+    "defaultMessage": "折りたたむ"
+  },
+  "outline-editor.expand": {
+    "defaultMessage": "展開"
+  },
+  "outline-editor.has-note": {
+    "defaultMessage": "ノートがあります"
+  },
+  "outline-editor.has-link": {
+    "defaultMessage": "リンクあり"
+  },
+  "outline-editor.has-image": {
+    "defaultMessage": "画像あり"
+  },
+  "outline-editor.label": {
+    "defaultMessage": "マップのアウトライン"
+  },
+  "outline-editor.placeholder": {
+    "defaultMessage": "トピックを入力"
+  },
+  "outline-editor.topic-text": {
+    "defaultMessage": "トピックのテキスト"
+  },
+  "shortcut-help-pane.category-outline": {
+    "defaultMessage": "アウトライン"
+  },
+  "shortcut-help-pane.outline-add": {
+    "defaultMessage": "下にトピックを追加（トピックの先頭では上に追加）"
+  },
+  "shortcut-help-pane.outline-collapse": {
+    "defaultMessage": "トピックを折りたたむ / 展開する"
+  },
+  "shortcut-help-pane.outline-delete": {
+    "defaultMessage": "空のトピックを削除"
+  },
+  "shortcut-help-pane.outline-indent": {
+    "defaultMessage": "トピックのインデントを増やす / 減らす"
+  },
+  "shortcut-help-pane.outline-line-break": {
+    "defaultMessage": "トピック内で改行"
+  },
+  "shortcut-help-pane.outline-move": {
+    "defaultMessage": "トピックを上 / 下に移動"
+  },
+  "shortcut-help-pane.outline-paste": {
+    "defaultMessage": "インデントされたリストをトピックとして貼り付け"
+  },
+  "view-switch.label": {
+    "defaultMessage": "表示"
+  },
+  "view-switch.map": {
+    "defaultMessage": "マインドマップ"
+  },
+  "view-switch.outline": {
+    "defaultMessage": "アウトライン"
   }
 }

@@ -47,30 +47,6 @@
   "appbar.tooltip-undo": {
     "defaultMessage": "पूर्ववत"
   },
-  "outline.empty": {
-    "defaultMessage": "प्रदर्शित करने के लिए कोई सामग्री नहीं"
-  },
-  "outline.expand": {
-    "defaultMessage": "विस्तार करें"
-  },
-  "outline.collapse": {
-    "defaultMessage": "संक्षिप्त करें"
-  },
-  "outline.expand-all": {
-    "defaultMessage": "सभी विस्तार करें"
-  },
-  "outline.collapse-all": {
-    "defaultMessage": "सभी संक्षिप्त करें"
-  },
-  "outline.has-note": {
-    "defaultMessage": "नोट है"
-  },
-  "outline.link": {
-    "defaultMessage": "लिंक"
-  },
-  "outline.note": {
-    "defaultMessage": "नोट"
-  },
   "editor-panel.link-panel-title": {
     "defaultMessage": "लिंक"
   },
@@ -651,7 +627,7 @@
     "defaultMessage": "सभी विषय विस्तार/संकुचित करें"
   },
   "shortcut-help-pane.outline-view": {
-    "defaultMessage": "आउटलाइन दृश्य खोलें"
+    "defaultMessage": "माइंड मैप और रूपरेखा के बीच बदलें"
   },
   "shortcut-help-pane.zoom-in": {
     "defaultMessage": "ज़ूम इन"
@@ -698,9 +674,6 @@
   "visualization-toolbar.tooltip-keyboard": {
     "defaultMessage": "कीबोर्ड शॉर्टकट"
   },
-  "visualization-toolbar.tooltip-outline-view": {
-    "defaultMessage": "आउटलाइन दृश्य"
-  },
   "visualization-toolbar.tooltip-theme-toggle": {
     "defaultMessage": "थीम बदलें"
   },
@@ -719,13 +692,13 @@
   "visualization-toolbar.tooltip-zoom-to-fit": {
     "defaultMessage": "फिट करने के लिए ज़ूम"
   },
-  "editor-panel.deeplink-copied": {
+  "visualization-toolbar.deeplink-copied": {
     "defaultMessage": "विषय का लिंक क्लिपबोर्ड पर कॉपी किया गया"
   },
-  "editor-panel.deeplink-copy-failed": {
+  "visualization-toolbar.deeplink-copy-failed": {
     "defaultMessage": "लिंक को क्लिपबोर्ड पर कॉपी नहीं किया जा सका"
   },
-  "editor-panel.tooltip-copy-node-link": {
+  "visualization-toolbar.tooltip-copy-node-link": {
     "defaultMessage": "विषय का लिंक कॉपी करें"
   },
   "shortcut-help-pane.find-in-map": {
@@ -773,7 +746,61 @@
   "rich-text-editor.outdent": {
     "defaultMessage": "इंडेंट घटाएँ (Shift+Tab)"
   },
-  "outline.untitled-map": {
-    "defaultMessage": "बिना शीर्षक का मानचित्र"
+  "outline-editor.collapse": {
+    "defaultMessage": "संक्षिप्त करें"
+  },
+  "outline-editor.expand": {
+    "defaultMessage": "विस्तार करें"
+  },
+  "outline-editor.has-note": {
+    "defaultMessage": "नोट है"
+  },
+  "outline-editor.has-link": {
+    "defaultMessage": "लिंक है"
+  },
+  "outline-editor.has-image": {
+    "defaultMessage": "छवि है"
+  },
+  "outline-editor.label": {
+    "defaultMessage": "मैप की रूपरेखा"
+  },
+  "outline-editor.placeholder": {
+    "defaultMessage": "विषय लिखें"
+  },
+  "outline-editor.topic-text": {
+    "defaultMessage": "विषय का पाठ"
+  },
+  "shortcut-help-pane.category-outline": {
+    "defaultMessage": "रूपरेखा"
+  },
+  "shortcut-help-pane.outline-add": {
+    "defaultMessage": "नीचे विषय जोड़ें (विषय की शुरुआत में: ऊपर)"
+  },
+  "shortcut-help-pane.outline-collapse": {
+    "defaultMessage": "विषय संक्षिप्त / विस्तृत करें"
+  },
+  "shortcut-help-pane.outline-delete": {
+    "defaultMessage": "खाली विषय हटाएँ"
+  },
+  "shortcut-help-pane.outline-indent": {
+    "defaultMessage": "विषय का इंडेंट बढ़ाएँ / घटाएँ"
+  },
+  "shortcut-help-pane.outline-line-break": {
+    "defaultMessage": "विषय में नई पंक्ति"
+  },
+  "shortcut-help-pane.outline-move": {
+    "defaultMessage": "विषय को ऊपर / नीचे ले जाएँ"
+  },
+  "shortcut-help-pane.outline-paste": {
+    "defaultMessage": "इंडेंट की गई सूची को विषयों के रूप में चिपकाएँ"
+  },
+  "view-switch.label": {
+    "defaultMessage": "दृश्य"
+  },
+  "view-switch.map": {
+    "defaultMessage": "माइंड मैप"
+  },
+  "view-switch.outline": {
+    "defaultMessage": "रूपरेखा"
   }
 }

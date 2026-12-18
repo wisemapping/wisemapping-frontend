@@ -257,18 +257,6 @@
       "value": "Descripción"
     }
   ],
-  "editor-panel.deeplink-copied": [
-    {
-      "type": 0,
-      "value": "Enlace al tópico copiado al portapapeles"
-    }
-  ],
-  "editor-panel.deeplink-copy-failed": [
-    {
-      "type": 0,
-      "value": "No se pudo copiar el enlace al portapapeles"
-    }
-  ],
   "editor-panel.font-family-default": [
     {
       "type": 0,
@@ -327,12 +315,6 @@
     {
       "type": 0,
       "value": "Fondo"
-    }
-  ],
-  "editor-panel.tooltip-copy-node-link": [
-    {
-      "type": 0,
-      "value": "Copiar enlace al tópico"
     }
   ],
   "editor-panel.tooltip-relationship-style": [
@@ -733,58 +715,52 @@
       "value": "(Acercándose al límite)"
     }
   ],
-  "outline.collapse": [
+  "outline-editor.collapse": [
     {
       "type": 0,
       "value": "Contraer"
     }
   ],
-  "outline.collapse-all": [
-    {
-      "type": 0,
-      "value": "Contraer todo"
-    }
-  ],
-  "outline.empty": [
-    {
-      "type": 0,
-      "value": "No hay contenido para mostrar"
-    }
-  ],
-  "outline.expand": [
+  "outline-editor.expand": [
     {
       "type": 0,
       "value": "Expandir"
     }
   ],
-  "outline.expand-all": [
+  "outline-editor.has-image": [
     {
       "type": 0,
-      "value": "Expandir todo"
+      "value": "Tiene una imagen"
     }
   ],
-  "outline.has-note": [
+  "outline-editor.has-link": [
+    {
+      "type": 0,
+      "value": "Tiene un enlace"
+    }
+  ],
+  "outline-editor.has-note": [
     {
       "type": 0,
       "value": "Tiene nota"
     }
   ],
-  "outline.link": [
+  "outline-editor.label": [
     {
       "type": 0,
-      "value": "Enlace"
+      "value": "Esquema del mapa"
     }
   ],
-  "outline.note": [
+  "outline-editor.placeholder": [
     {
       "type": 0,
-      "value": "Nota"
+      "value": "Escribe un tema"
     }
   ],
-  "outline.untitled-map": [
+  "outline-editor.topic-text": [
     {
       "type": 0,
-      "value": "Mapa sin título"
+      "value": "Texto del tema"
     }
   ],
   "relationship-style-editor.color": [
@@ -973,6 +949,12 @@
       "value": "Navegación"
     }
   ],
+  "shortcut-help-pane.category-outline": [
+    {
+      "type": 0,
+      "value": "Esquema"
+    }
+  ],
   "shortcut-help-pane.category-view": [
     {
       "type": 0,
@@ -1135,10 +1117,52 @@
       "value": "Reducir nivel del tópico (unir al abuelo)"
     }
   ],
+  "shortcut-help-pane.outline-add": [
+    {
+      "type": 0,
+      "value": "Agregar un tema debajo (al inicio de un tema: arriba)"
+    }
+  ],
+  "shortcut-help-pane.outline-collapse": [
+    {
+      "type": 0,
+      "value": "Contraer / expandir el tema"
+    }
+  ],
+  "shortcut-help-pane.outline-delete": [
+    {
+      "type": 0,
+      "value": "Quitar un tema vacío"
+    }
+  ],
+  "shortcut-help-pane.outline-indent": [
+    {
+      "type": 0,
+      "value": "Aumentar / reducir la sangría del tema"
+    }
+  ],
+  "shortcut-help-pane.outline-line-break": [
+    {
+      "type": 0,
+      "value": "Nueva línea en el tema"
+    }
+  ],
+  "shortcut-help-pane.outline-move": [
+    {
+      "type": 0,
+      "value": "Mover el tema arriba / abajo"
+    }
+  ],
+  "shortcut-help-pane.outline-paste": [
+    {
+      "type": 0,
+      "value": "Pegar una lista con sangría como temas"
+    }
+  ],
   "shortcut-help-pane.outline-view": [
     {
       "type": 0,
-      "value": "Abrir vista de esquema"
+      "value": "Cambiar entre el mapa mental y el esquema"
     }
   ],
   "shortcut-help-pane.overwrite-edit-topic": [
@@ -1495,10 +1519,46 @@
       "value": "Forma"
     }
   ],
+  "view-switch.label": [
+    {
+      "type": 0,
+      "value": "Vista"
+    }
+  ],
+  "view-switch.map": [
+    {
+      "type": 0,
+      "value": "Mapa mental"
+    }
+  ],
+  "view-switch.outline": [
+    {
+      "type": 0,
+      "value": "Esquema"
+    }
+  ],
+  "visualization-toolbar.deeplink-copied": [
+    {
+      "type": 0,
+      "value": "Enlace al tópico copiado al portapapeles"
+    }
+  ],
+  "visualization-toolbar.deeplink-copy-failed": [
+    {
+      "type": 0,
+      "value": "No se pudo copiar el enlace al portapapeles"
+    }
+  ],
   "visualization-toolbar.tooltip-collapse-all": [
     {
       "type": 0,
       "value": "Colapsar Todos los Nodos"
+    }
+  ],
+  "visualization-toolbar.tooltip-copy-node-link": [
+    {
+      "type": 0,
+      "value": "Copiar enlace al tópico"
     }
   ],
   "visualization-toolbar.tooltip-expand-all": [
@@ -1537,12 +1597,6 @@
     {
       "type": 0,
       "value": "Atajos de Teclado"
-    }
-  ],
-  "visualization-toolbar.tooltip-outline-view": [
-    {
-      "type": 0,
-      "value": "Vista de Esquema"
     }
   ],
   "visualization-toolbar.tooltip-switch-to-dark": [

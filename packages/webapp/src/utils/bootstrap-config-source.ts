@@ -20,10 +20,10 @@
  * Which bootstrap configuration the build embeds, from APP_CONFIG_TYPE (and APP_CONFIG_JSON for
  * 'remote'). Used by vite.config.mts; kept free of Node APIs so the unit tests can drive it.
  *
- * Without a type the dev server and Cypress use the mock client, as before. But a deployment
- * build without one, an unknown type, or 'remote' without its JSON used to fall back quietly to
- * the mock client or to an empty config, and ship an app that talks to no backend: those now
- * fail the build.
+ * Without a type the dev server and a local build (the Playwright tests build one) use the mock
+ * client, as before. But a deployment build (on Vercel) without one, an unknown type, or
+ * 'remote' without its JSON used to fall back quietly to the mock client or to an empty config,
+ * and ship an app that talks to no backend: those now fail the build.
  */
 export type BootstrapConfigSource = {
   env: Record<string, string | undefined>;

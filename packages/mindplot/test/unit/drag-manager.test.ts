@@ -360,7 +360,8 @@ describe('DragManager', () => {
 
 // <mindplot-component> renders the canvas inside its shadow root. The browser fires pointer
 // events composed, so they leave the shadow root and reach the drag listeners on the document.
-// (A synthetic event that is not composed, as Cypress' trigger() fires, stops at the shadow root.)
+// (A synthetic event that is not composed, as `dispatchEvent` fires by default, stops at the
+// shadow root.)
 describe('DragManager with the canvas in a shadow root', () => {
   let host: HTMLElement;
   let container: HTMLDivElement;

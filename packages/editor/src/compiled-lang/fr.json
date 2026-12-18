@@ -257,18 +257,6 @@
       "value": "Description"
     }
   ],
-  "editor-panel.deeplink-copied": [
-    {
-      "type": 0,
-      "value": "Lien vers le nœud copié dans le presse-papiers"
-    }
-  ],
-  "editor-panel.deeplink-copy-failed": [
-    {
-      "type": 0,
-      "value": "Impossible de copier le lien dans le presse-papiers"
-    }
-  ],
   "editor-panel.font-family-default": [
     {
       "type": 0,
@@ -327,12 +315,6 @@
     {
       "type": 0,
       "value": "Arrière-plan"
-    }
-  ],
-  "editor-panel.tooltip-copy-node-link": [
-    {
-      "type": 0,
-      "value": "Copier le lien vers le nœud"
     }
   ],
   "editor-panel.tooltip-relationship-style": [
@@ -733,58 +715,52 @@
       "value": "(Limite bientôt atteinte)"
     }
   ],
-  "outline.collapse": [
+  "outline-editor.collapse": [
     {
       "type": 0,
       "value": "Réduire"
     }
   ],
-  "outline.collapse-all": [
-    {
-      "type": 0,
-      "value": "Tout réduire"
-    }
-  ],
-  "outline.empty": [
-    {
-      "type": 0,
-      "value": "Aucun contenu à afficher"
-    }
-  ],
-  "outline.expand": [
+  "outline-editor.expand": [
     {
       "type": 0,
       "value": "Développer"
     }
   ],
-  "outline.expand-all": [
+  "outline-editor.has-image": [
     {
       "type": 0,
-      "value": "Tout développer"
+      "value": "A une image"
     }
   ],
-  "outline.has-note": [
+  "outline-editor.has-link": [
+    {
+      "type": 0,
+      "value": "A un lien"
+    }
+  ],
+  "outline-editor.has-note": [
     {
       "type": 0,
       "value": "A une note"
     }
   ],
-  "outline.link": [
+  "outline-editor.label": [
     {
       "type": 0,
-      "value": "Lien"
+      "value": "Plan de la carte"
     }
   ],
-  "outline.note": [
+  "outline-editor.placeholder": [
     {
       "type": 0,
-      "value": "Note"
+      "value": "Saisissez un sujet"
     }
   ],
-  "outline.untitled-map": [
+  "outline-editor.topic-text": [
     {
       "type": 0,
-      "value": "Carte sans titre"
+      "value": "Texte du sujet"
     }
   ],
   "relationship-style-editor.color": [
@@ -973,6 +949,12 @@
       "value": "Navigation"
     }
   ],
+  "shortcut-help-pane.category-outline": [
+    {
+      "type": 0,
+      "value": "Plan"
+    }
+  ],
   "shortcut-help-pane.category-view": [
     {
       "type": 0,
@@ -1135,10 +1117,52 @@
       "value": "Remonter le nœud d'un niveau (rattacher au grand-parent)"
     }
   ],
+  "shortcut-help-pane.outline-add": [
+    {
+      "type": 0,
+      "value": "Ajouter un sujet en dessous (au début d’un sujet : au-dessus)"
+    }
+  ],
+  "shortcut-help-pane.outline-collapse": [
+    {
+      "type": 0,
+      "value": "Réduire / développer le sujet"
+    }
+  ],
+  "shortcut-help-pane.outline-delete": [
+    {
+      "type": 0,
+      "value": "Supprimer un sujet vide"
+    }
+  ],
+  "shortcut-help-pane.outline-indent": [
+    {
+      "type": 0,
+      "value": "Augmenter / diminuer le retrait du sujet"
+    }
+  ],
+  "shortcut-help-pane.outline-line-break": [
+    {
+      "type": 0,
+      "value": "Nouvelle ligne dans le sujet"
+    }
+  ],
+  "shortcut-help-pane.outline-move": [
+    {
+      "type": 0,
+      "value": "Déplacer le sujet vers le haut / le bas"
+    }
+  ],
+  "shortcut-help-pane.outline-paste": [
+    {
+      "type": 0,
+      "value": "Coller une liste indentée comme sujets"
+    }
+  ],
   "shortcut-help-pane.outline-view": [
     {
       "type": 0,
-      "value": "Ouvrir la vue plan"
+      "value": "Basculer entre la carte mentale et le plan"
     }
   ],
   "shortcut-help-pane.overwrite-edit-topic": [
@@ -1495,10 +1519,46 @@
       "value": "Forme"
     }
   ],
+  "view-switch.label": [
+    {
+      "type": 0,
+      "value": "Affichage"
+    }
+  ],
+  "view-switch.map": [
+    {
+      "type": 0,
+      "value": "Carte mentale"
+    }
+  ],
+  "view-switch.outline": [
+    {
+      "type": 0,
+      "value": "Plan"
+    }
+  ],
+  "visualization-toolbar.deeplink-copied": [
+    {
+      "type": 0,
+      "value": "Lien vers le nœud copié dans le presse-papiers"
+    }
+  ],
+  "visualization-toolbar.deeplink-copy-failed": [
+    {
+      "type": 0,
+      "value": "Impossible de copier le lien dans le presse-papiers"
+    }
+  ],
   "visualization-toolbar.tooltip-collapse-all": [
     {
       "type": 0,
       "value": "Réduire tous les nœuds"
+    }
+  ],
+  "visualization-toolbar.tooltip-copy-node-link": [
+    {
+      "type": 0,
+      "value": "Copier le lien vers le nœud"
     }
   ],
   "visualization-toolbar.tooltip-expand-all": [
@@ -1537,12 +1597,6 @@
     {
       "type": 0,
       "value": "Raccourcis clavier"
-    }
-  ],
-  "visualization-toolbar.tooltip-outline-view": [
-    {
-      "type": 0,
-      "value": "Vue plan"
     }
   ],
   "visualization-toolbar.tooltip-switch-to-dark": [

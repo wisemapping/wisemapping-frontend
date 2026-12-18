@@ -1,4 +1,3 @@
-cypress/screenshots
-cypress/videos
-cypress/downloads
-cypress/snapshots/*/__diff_output__
+playground-dist
+playwright/test-results
+playwright/report

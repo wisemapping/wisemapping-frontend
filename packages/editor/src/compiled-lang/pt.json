@@ -257,18 +257,6 @@
       "value": "Descrição"
     }
   ],
-  "editor-panel.deeplink-copied": [
-    {
-      "type": 0,
-      "value": "Link para o tópico copiado para a área de transferência"
-    }
-  ],
-  "editor-panel.deeplink-copy-failed": [
-    {
-      "type": 0,
-      "value": "Não foi possível copiar o link para a área de transferência"
-    }
-  ],
   "editor-panel.font-family-default": [
     {
       "type": 0,
@@ -327,12 +315,6 @@
     {
       "type": 0,
       "value": "Fundo"
-    }
-  ],
-  "editor-panel.tooltip-copy-node-link": [
-    {
-      "type": 0,
-      "value": "Copiar link para o tópico"
     }
   ],
   "editor-panel.tooltip-relationship-style": [
@@ -733,58 +715,52 @@
       "value": "(Aproximando-se do limite)"
     }
   ],
-  "outline.collapse": [
+  "outline-editor.collapse": [
     {
       "type": 0,
       "value": "Recolher"
     }
   ],
-  "outline.collapse-all": [
-    {
-      "type": 0,
-      "value": "Recolher tudo"
-    }
-  ],
-  "outline.empty": [
-    {
-      "type": 0,
-      "value": "Sem conteúdo para exibir"
-    }
-  ],
-  "outline.expand": [
+  "outline-editor.expand": [
     {
       "type": 0,
       "value": "Expandir"
     }
   ],
-  "outline.expand-all": [
+  "outline-editor.has-image": [
     {
       "type": 0,
-      "value": "Expandir tudo"
+      "value": "Tem uma imagem"
     }
   ],
-  "outline.has-note": [
+  "outline-editor.has-link": [
+    {
+      "type": 0,
+      "value": "Tem um link"
+    }
+  ],
+  "outline-editor.has-note": [
     {
       "type": 0,
       "value": "Tem nota"
     }
   ],
-  "outline.link": [
+  "outline-editor.label": [
     {
       "type": 0,
-      "value": "Link"
+      "value": "Estrutura do mapa"
     }
   ],
-  "outline.note": [
+  "outline-editor.placeholder": [
     {
       "type": 0,
-      "value": "Nota"
+      "value": "Digite um tópico"
     }
   ],
-  "outline.untitled-map": [
+  "outline-editor.topic-text": [
     {
       "type": 0,
-      "value": "Mapa sem título"
+      "value": "Texto do tópico"
     }
   ],
   "relationship-style-editor.color": [
@@ -973,6 +949,12 @@
       "value": "Navegação"
     }
   ],
+  "shortcut-help-pane.category-outline": [
+    {
+      "type": 0,
+      "value": "Estrutura"
+    }
+  ],
   "shortcut-help-pane.category-view": [
     {
       "type": 0,
@@ -1135,10 +1117,52 @@
       "value": "Diminuir nível do tópico (anexar ao avô)"
     }
   ],
+  "shortcut-help-pane.outline-add": [
+    {
+      "type": 0,
+      "value": "Adicionar um tópico abaixo (no início de um tópico: acima)"
+    }
+  ],
+  "shortcut-help-pane.outline-collapse": [
+    {
+      "type": 0,
+      "value": "Recolher / expandir o tópico"
+    }
+  ],
+  "shortcut-help-pane.outline-delete": [
+    {
+      "type": 0,
+      "value": "Remover um tópico vazio"
+    }
+  ],
+  "shortcut-help-pane.outline-indent": [
+    {
+      "type": 0,
+      "value": "Aumentar / diminuir o recuo do tópico"
+    }
+  ],
+  "shortcut-help-pane.outline-line-break": [
+    {
+      "type": 0,
+      "value": "Nova linha no tópico"
+    }
+  ],
+  "shortcut-help-pane.outline-move": [
+    {
+      "type": 0,
+      "value": "Mover o tópico para cima / para baixo"
+    }
+  ],
+  "shortcut-help-pane.outline-paste": [
+    {
+      "type": 0,
+      "value": "Colar uma lista com recuo como tópicos"
+    }
+  ],
   "shortcut-help-pane.outline-view": [
     {
       "type": 0,
-      "value": "Abrir visão de estrutura"
+      "value": "Alternar entre o mapa mental e a estrutura"
     }
   ],
   "shortcut-help-pane.overwrite-edit-topic": [
@@ -1495,10 +1519,46 @@
       "value": "Forma"
     }
   ],
+  "view-switch.label": [
+    {
+      "type": 0,
+      "value": "Visualização"
+    }
+  ],
+  "view-switch.map": [
+    {
+      "type": 0,
+      "value": "Mapa mental"
+    }
+  ],
+  "view-switch.outline": [
+    {
+      "type": 0,
+      "value": "Estrutura"
+    }
+  ],
+  "visualization-toolbar.deeplink-copied": [
+    {
+      "type": 0,
+      "value": "Link para o tópico copiado para a área de transferência"
+    }
+  ],
+  "visualization-toolbar.deeplink-copy-failed": [
+    {
+      "type": 0,
+      "value": "Não foi possível copiar o link para a área de transferência"
+    }
+  ],
   "visualization-toolbar.tooltip-collapse-all": [
     {
       "type": 0,
       "value": "Recolher Todos os Nós"
+    }
+  ],
+  "visualization-toolbar.tooltip-copy-node-link": [
+    {
+      "type": 0,
+      "value": "Copiar link para o tópico"
     }
   ],
   "visualization-toolbar.tooltip-expand-all": [
@@ -1537,12 +1597,6 @@
     {
       "type": 0,
       "value": "Atalhos de Teclado"
-    }
-  ],
-  "visualization-toolbar.tooltip-outline-view": [
-    {
-      "type": 0,
-      "value": "Visão de Estrutura"
     }
   ],
   "visualization-toolbar.tooltip-switch-to-dark": [

@@ -24,6 +24,7 @@ import NodeProperty from '../../../../classes/model/node-property';
 import { ThemeType } from '@wisemapping/mindplot';
 import {
   OptionCard,
+  OptionCardAction,
   OptionCardContent,
   OptionChooserContent,
   OptionChooserDescription,
@@ -142,15 +143,16 @@ const ThemeEditor = (props: {
         </OptionChooserDescription>
         <OptionList>
           {themes.map((themeOption) => (
-            <OptionCard
-              key={themeOption.id}
-              selected={theme === themeOption.id}
-              onClick={() => handleThemeSelect(themeOption.id)}
-            >
-              <OptionCardContent>
-                <OptionTitle variant="subtitle2">{themeOption.name}</OptionTitle>
-                <OptionDescription variant="body2">{themeOption.description}</OptionDescription>
-              </OptionCardContent>
+            <OptionCard key={themeOption.id} selected={theme === themeOption.id}>
+              <OptionCardAction
+                aria-pressed={theme === themeOption.id}
+                onClick={() => handleThemeSelect(themeOption.id)}
+              >
+                <OptionCardContent>
+                  <OptionTitle variant="subtitle2">{themeOption.name}</OptionTitle>
+                  <OptionDescription variant="body2">{themeOption.description}</OptionDescription>
+                </OptionCardContent>
+              </OptionCardAction>
             </OptionCard>
           ))}
         </OptionList>

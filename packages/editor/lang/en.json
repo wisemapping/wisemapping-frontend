@@ -128,12 +128,6 @@
   "creator-info-pane.description": {
     "defaultMessage": "Description"
   },
-  "editor-panel.deeplink-copied": {
-    "defaultMessage": "Link to node copied to clipboard"
-  },
-  "editor-panel.deeplink-copy-failed": {
-    "defaultMessage": "Could not copy the link to the clipboard"
-  },
   "editor-panel.font-family-default": {
     "defaultMessage": "Default"
   },
@@ -163,9 +157,6 @@
   },
   "editor-panel.tooltip-canvas-style": {
     "defaultMessage": "Background"
-  },
-  "editor-panel.tooltip-copy-node-link": {
-    "defaultMessage": "Copy Link to Node"
   },
   "editor-panel.tooltip-relationship-style": {
     "defaultMessage": "Relationship Style"
@@ -356,32 +347,29 @@
   "note.character.limit.warning": {
     "defaultMessage": "(Approaching limit)"
   },
-  "outline.collapse": {
+  "outline-editor.collapse": {
     "defaultMessage": "Collapse"
   },
-  "outline.collapse-all": {
-    "defaultMessage": "Collapse All"
-  },
-  "outline.empty": {
-    "defaultMessage": "No content to display"
-  },
-  "outline.expand": {
+  "outline-editor.expand": {
     "defaultMessage": "Expand"
   },
-  "outline.expand-all": {
-    "defaultMessage": "Expand All"
+  "outline-editor.has-image": {
+    "defaultMessage": "Has an image"
   },
-  "outline.has-note": {
-    "defaultMessage": "Has note"
+  "outline-editor.has-link": {
+    "defaultMessage": "Has a link"
   },
-  "outline.link": {
-    "defaultMessage": "Link"
+  "outline-editor.has-note": {
+    "defaultMessage": "Has a note"
   },
-  "outline.note": {
-    "defaultMessage": "Note"
+  "outline-editor.label": {
+    "defaultMessage": "Outline of the map"
   },
-  "outline.untitled-map": {
-    "defaultMessage": "Untitled Map"
+  "outline-editor.placeholder": {
+    "defaultMessage": "Type a topic"
+  },
+  "outline-editor.topic-text": {
+    "defaultMessage": "Topic text"
   },
   "relationship-style-editor.color": {
     "defaultMessage": "Relationship Color"
@@ -476,6 +464,9 @@
   "shortcut-help-pane.category-navigation": {
     "defaultMessage": "Navigate"
   },
+  "shortcut-help-pane.category-outline": {
+    "defaultMessage": "Outline"
+  },
   "shortcut-help-pane.category-view": {
     "defaultMessage": "View"
   },
@@ -557,8 +548,29 @@
   "shortcut-help-pane.outdent-topic": {
     "defaultMessage": "Outdent topic (attach to grandparent)"
   },
+  "shortcut-help-pane.outline-add": {
+    "defaultMessage": "Add a topic below (at the start of a topic: above)"
+  },
+  "shortcut-help-pane.outline-collapse": {
+    "defaultMessage": "Collapse / expand the topic"
+  },
+  "shortcut-help-pane.outline-delete": {
+    "defaultMessage": "Remove an empty topic"
+  },
+  "shortcut-help-pane.outline-indent": {
+    "defaultMessage": "Indent / outdent the topic"
+  },
+  "shortcut-help-pane.outline-line-break": {
+    "defaultMessage": "New line in the topic"
+  },
+  "shortcut-help-pane.outline-move": {
+    "defaultMessage": "Move the topic up / down"
+  },
+  "shortcut-help-pane.outline-paste": {
+    "defaultMessage": "Paste an indented list as topics"
+  },
   "shortcut-help-pane.outline-view": {
-    "defaultMessage": "Open outline view"
+    "defaultMessage": "Switch between the mind map and the outline"
   },
   "shortcut-help-pane.overwrite-edit-topic": {
     "defaultMessage": "Overwrite topic text"
@@ -737,8 +749,26 @@
   "unified-styling.tab.shape": {
     "defaultMessage": "Shape"
   },
+  "view-switch.label": {
+    "defaultMessage": "View"
+  },
+  "view-switch.map": {
+    "defaultMessage": "Mind Map"
+  },
+  "view-switch.outline": {
+    "defaultMessage": "Outline"
+  },
+  "visualization-toolbar.deeplink-copied": {
+    "defaultMessage": "Link to node copied to clipboard"
+  },
+  "visualization-toolbar.deeplink-copy-failed": {
+    "defaultMessage": "Could not copy the link to the clipboard"
+  },
   "visualization-toolbar.tooltip-collapse-all": {
     "defaultMessage": "Collapse All Nodes"
+  },
+  "visualization-toolbar.tooltip-copy-node-link": {
+    "defaultMessage": "Copy Link to Node"
   },
   "visualization-toolbar.tooltip-expand-all": {
     "defaultMessage": "Expand All Nodes"
@@ -754,9 +784,6 @@
   },
   "visualization-toolbar.tooltip-keyboard": {
     "defaultMessage": "Keyboard Shortcuts"
-  },
-  "visualization-toolbar.tooltip-outline-view": {
-    "defaultMessage": "Outline View"
   },
   "visualization-toolbar.tooltip-switch-to-dark": {
     "defaultMessage": "Switch to dark mode"

@@ -25,7 +25,6 @@ import Capability from '../../classes/action/capability';
 import Editor from '../../classes/model/editor';
 import Model from '../../classes/model/editor';
 import KeyboardShorcutsHelp from '../action-widget/pane/keyboard-shortcut-help';
-import OutlineViewDialog from '../action-widget/pane/outline-view-dialog';
 import FindInMapPanel from '../action-widget/pane/find-in-map';
 import { DesignerKeyboard, isMacPlatform } from '@wisemapping/mindplot';
 import Toolbar from '../toolbar';
@@ -34,11 +33,12 @@ import ZoomInOutlinedIcon from '@mui/icons-material/ZoomInOutlined';
 import CenterFocusStrongOutlinedIcon from '@mui/icons-material/CenterFocusStrongOutlined';
 import UnfoldLessIcon from '@mui/icons-material/UnfoldLess';
 import UnfoldMoreIcon from '@mui/icons-material/UnfoldMore';
-import TocOutlinedIcon from '@mui/icons-material/TocOutlined';
 import SearchOutlinedIcon from '@mui/icons-material/SearchOutlined';
 import { trackEditorInteraction } from '../../utils/analytics';
 import { handleExpandByLevel, buildExpandByLevelConfig } from './expand-by-level-icon';
 import { formatTooltip } from './utils';
+import { buildCopyNodeLinkConfig } from './copy-node-link';
+import { useSelection } from '../../hooks/useSelection';
 import { EDITOR_LAYOUT, EDITOR_Z_INDEX } from '../../theme/layout';
 import ZoomDisplay from './zoom-display';
 import { useTheme } from '../../contexts/ThemeContext';
@@ -66,6 +66,8 @@ export function buildVisualizationToolbarConfig(
   themeMode?: 'light' | 'dark',
   toggleTheme?: () => void,
   findInMap?: FindInMapState,
+  getDeepLink?: (nodeId: number) => string,
+  selectedTopicCount = 0,
 ): (ActionConfig | undefined)[] {
   const zoomToFitLabel = intl.formatMessage({
     id: 'visualization-toolbar.tooltip-zoom-to-fit',
@@ -153,36 +155,8 @@ export function buildVisualizationToolbarConfig(
       ],
       disabled: () => !model?.isMapLoadded(),
     },
-    // Separator between find and outline view
-    undefined as ActionConfig | undefined,
-    {
-      icon: <TocOutlinedIcon />,
-      tooltip: formatTooltip(
-        intl.formatMessage({
-          id: 'visualization-toolbar.tooltip-outline-view',
-          defaultMessage: 'Outline View',
-        }),
-        'O',
-      ),
-      ariaLabel: intl.formatMessage({
-        id: 'visualization-toolbar.tooltip-outline-view',
-        defaultMessage: 'Outline View',
-      }),
-      onClick: () => trackEditorInteraction('outline_view'),
-      options: [
-        {
-          render: (closeModal) => (
-            <OutlineViewDialog
-              open={true}
-              onClose={closeModal}
-              mindmap={model.getDesigner()?.getMindmap()}
-            />
-          ),
-        },
-      ],
-      disabled: () => !model?.isMapLoadded(),
-    },
-    // Separator between outline view and expand/collapse controls
+    buildCopyNodeLinkConfig(model, intl, getDeepLink, { selectedTopicCount, isPublicOrEmbedded }),
+    // Separator between find and the expand/collapse controls
     undefined as ActionConfig | undefined,
     {
       icon: nodesCollapsed ? <UnfoldMoreIcon /> : <UnfoldLessIcon />,
@@ -274,10 +248,17 @@ export function buildVisualizationToolbarConfig(
 type VisualizationToolbarProps = {
   model: Model;
   capability: Capability;
+  /** Builds the URL that opens the map on a topic; without it, there is no copy-link button. */
+  getDeepLink?: ((nodeId: number) => string) | undefined;
 };
 
-const VisualizationToolbar = ({ model, capability }: VisualizationToolbarProps): ReactElement => {
+const VisualizationToolbar = ({
+  model,
+  capability,
+  getDeepLink,
+}: VisualizationToolbarProps): ReactElement => {
   const intl = useIntl();
+  const selection = useSelection(model);
   const [expandLevel, setExpandLevel] = useState(0);
   const [findInMapOpen, setFindInMapOpen] = useState(false);
   const { mode, toggleMode } = useTheme();
@@ -347,8 +328,20 @@ const VisualizationToolbar = ({ model, capability }: VisualizationToolbarProps):
         mode,
         toggleMode,
         { open: findInMapOpen, setOpen: setFindInMapOpen },
+        getDeepLink,
+        selection.topicCount,
       ),
-    [model, capability, intl, expandLevel, mode, toggleMode, findInMapOpen],
+    [
+      model,
+      capability,
+      intl,
+      expandLevel,
+      mode,
+      toggleMode,
+      findInMapOpen,
+      getDeepLink,
+      selection.topicCount,
+    ],
   );
 
   // Check if we're in public or embedded view

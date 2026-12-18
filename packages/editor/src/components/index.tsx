@@ -41,6 +41,9 @@ import { ThemeVariantStorage } from '../types/ThemeVariantStorage';
 import EditorLoadingSkeleton from './editor-loading-skeleton';
 import { useDeepLinkFocus } from '../hooks/useDeepLinkFocus';
 import { useCanvasViewportInsets } from '../hooks/useCanvasViewportInsets';
+import { useOutlineView } from '../hooks/useOutlineView';
+import OutlineEditor from './outline-editor';
+import ViewSwitch from './outline-editor/view-switch';
 
 const EMBED_READY_ATTRIBUTE = 'data-wisemapping-embed-loaded';
 
@@ -83,6 +86,13 @@ const EditorContent = ({
 
   // Zoom to fit keeps the map clear of the app bar and the floating toolbars.
   useCanvasViewportInsets(designer);
+
+  // The mind map or its outline (`?view=outline`, Ctrl/Cmd+O, the switch at the bottom left).
+  const outlineAvailable =
+    Boolean(model?.isMapLoadded()) &&
+    Boolean(options.enableAppBar) &&
+    !capability.isHidden('outline-view');
+  const [view, setView] = useOutlineView(initialSearchParams, outlineAvailable);
 
   // Get the current theme mode from the theme context
   const mode = internalMode;
@@ -185,10 +195,14 @@ const EditorContent = ({
 
           <WidgetPopover widgetManager={widgetBulder} designer={designer} />
 
-          {model && (
+          {model && view === 'map' && (
             <div className="no-print">
-              <EditorToolbar model={model} capability={capability} getDeepLink={getDeepLink} />
-              <VisualizationToolbar model={model} capability={capability} />
+              <EditorToolbar model={model} capability={capability} />
+              <VisualizationToolbar
+                model={model}
+                capability={capability}
+                getDeepLink={getDeepLink}
+              />
             </div>
           )}
 
@@ -199,6 +213,9 @@ const EditorContent = ({
             locale: locale,
             zoom: options.zoom,
           })}
+
+          {model && view === 'outline' && <OutlineEditor model={model} />}
+          {outlineAvailable && <ViewSwitch view={view} onChange={setView} />}
 
           <Notifier id="headerNotifier" />
 

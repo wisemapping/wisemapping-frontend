@@ -201,7 +201,11 @@ class ControlPivotLine {
   }
 
   private mouseMoveHandler(event: MouseEvent) {
-    const screen = this._canvas!.getScreenManager();
+    // The dot is on the canvas before it can be pressed and moved.
+    if (!this._canvas) {
+      return;
+    }
+    const screen = this._canvas.getScreenManager();
     const mousePosition = screen.getWorkspaceMousePosition(event);
 
     // Update relationship position ...

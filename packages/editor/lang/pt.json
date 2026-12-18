@@ -47,30 +47,6 @@
   "appbar.tooltip-undo": {
     "defaultMessage": "Desfazer"
   },
-  "outline.empty": {
-    "defaultMessage": "Sem conteúdo para exibir"
-  },
-  "outline.expand": {
-    "defaultMessage": "Expandir"
-  },
-  "outline.collapse": {
-    "defaultMessage": "Recolher"
-  },
-  "outline.expand-all": {
-    "defaultMessage": "Expandir tudo"
-  },
-  "outline.collapse-all": {
-    "defaultMessage": "Recolher tudo"
-  },
-  "outline.has-note": {
-    "defaultMessage": "Tem nota"
-  },
-  "outline.link": {
-    "defaultMessage": "Link"
-  },
-  "outline.note": {
-    "defaultMessage": "Nota"
-  },
   "editor-panel.link-panel-title": {
     "defaultMessage": "Link"
   },
@@ -651,7 +627,7 @@
     "defaultMessage": "Expandir/Recolher todos os tópicos"
   },
   "shortcut-help-pane.outline-view": {
-    "defaultMessage": "Abrir visão de estrutura"
+    "defaultMessage": "Alternar entre o mapa mental e a estrutura"
   },
   "shortcut-help-pane.zoom-in": {
     "defaultMessage": "Ampliar"
@@ -698,9 +674,6 @@
   "visualization-toolbar.tooltip-keyboard": {
     "defaultMessage": "Atalhos de Teclado"
   },
-  "visualization-toolbar.tooltip-outline-view": {
-    "defaultMessage": "Visão de Estrutura"
-  },
   "visualization-toolbar.tooltip-theme-toggle": {
     "defaultMessage": "Alternar Tema"
   },
@@ -719,13 +692,13 @@
   "visualization-toolbar.tooltip-zoom-to-fit": {
     "defaultMessage": "Ajustar Zoom"
   },
-  "editor-panel.deeplink-copied": {
+  "visualization-toolbar.deeplink-copied": {
     "defaultMessage": "Link para o tópico copiado para a área de transferência"
   },
-  "editor-panel.deeplink-copy-failed": {
+  "visualization-toolbar.deeplink-copy-failed": {
     "defaultMessage": "Não foi possível copiar o link para a área de transferência"
   },
-  "editor-panel.tooltip-copy-node-link": {
+  "visualization-toolbar.tooltip-copy-node-link": {
     "defaultMessage": "Copiar link para o tópico"
   },
   "shortcut-help-pane.find-in-map": {
@@ -773,7 +746,61 @@
   "rich-text-editor.outdent": {
     "defaultMessage": "Diminuir recuo (Shift+Tab)"
   },
-  "outline.untitled-map": {
-    "defaultMessage": "Mapa sem título"
+  "outline-editor.collapse": {
+    "defaultMessage": "Recolher"
+  },
+  "outline-editor.expand": {
+    "defaultMessage": "Expandir"
+  },
+  "outline-editor.has-note": {
+    "defaultMessage": "Tem nota"
+  },
+  "outline-editor.has-link": {
+    "defaultMessage": "Tem um link"
+  },
+  "outline-editor.has-image": {
+    "defaultMessage": "Tem uma imagem"
+  },
+  "outline-editor.label": {
+    "defaultMessage": "Estrutura do mapa"
+  },
+  "outline-editor.placeholder": {
+    "defaultMessage": "Digite um tópico"
+  },
+  "outline-editor.topic-text": {
+    "defaultMessage": "Texto do tópico"
+  },
+  "shortcut-help-pane.category-outline": {
+    "defaultMessage": "Estrutura"
+  },
+  "shortcut-help-pane.outline-add": {
+    "defaultMessage": "Adicionar um tópico abaixo (no início de um tópico: acima)"
+  },
+  "shortcut-help-pane.outline-collapse": {
+    "defaultMessage": "Recolher / expandir o tópico"
+  },
+  "shortcut-help-pane.outline-delete": {
+    "defaultMessage": "Remover um tópico vazio"
+  },
+  "shortcut-help-pane.outline-indent": {
+    "defaultMessage": "Aumentar / diminuir o recuo do tópico"
+  },
+  "shortcut-help-pane.outline-line-break": {
+    "defaultMessage": "Nova linha no tópico"
+  },
+  "shortcut-help-pane.outline-move": {
+    "defaultMessage": "Mover o tópico para cima / para baixo"
+  },
+  "shortcut-help-pane.outline-paste": {
+    "defaultMessage": "Colar uma lista com recuo como tópicos"
+  },
+  "view-switch.label": {
+    "defaultMessage": "Visualização"
+  },
+  "view-switch.map": {
+    "defaultMessage": "Mapa mental"
+  },
+  "view-switch.outline": {
+    "defaultMessage": "Estrutura"
   }
 }

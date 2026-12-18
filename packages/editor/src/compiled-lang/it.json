@@ -257,18 +257,6 @@
       "value": "Descrizione"
     }
   ],
-  "editor-panel.deeplink-copied": [
-    {
-      "type": 0,
-      "value": "Link all’argomento copiato negli appunti"
-    }
-  ],
-  "editor-panel.deeplink-copy-failed": [
-    {
-      "type": 0,
-      "value": "Non è stato possibile copiare il link negli appunti"
-    }
-  ],
   "editor-panel.font-family-default": [
     {
       "type": 0,
@@ -327,12 +315,6 @@
     {
       "type": 0,
       "value": "Sfondo"
-    }
-  ],
-  "editor-panel.tooltip-copy-node-link": [
-    {
-      "type": 0,
-      "value": "Copia link all’argomento"
     }
   ],
   "editor-panel.tooltip-relationship-style": [
@@ -733,58 +715,52 @@
       "value": "(Limite vicino)"
     }
   ],
-  "outline.collapse": [
+  "outline-editor.collapse": [
     {
       "type": 0,
       "value": "Comprimi"
     }
   ],
-  "outline.collapse-all": [
-    {
-      "type": 0,
-      "value": "Comprimi tutto"
-    }
-  ],
-  "outline.empty": [
-    {
-      "type": 0,
-      "value": "Nessun contenuto da visualizzare"
-    }
-  ],
-  "outline.expand": [
+  "outline-editor.expand": [
     {
       "type": 0,
       "value": "Espandi"
     }
   ],
-  "outline.expand-all": [
+  "outline-editor.has-image": [
     {
       "type": 0,
-      "value": "Espandi tutto"
+      "value": "Ha un’immagine"
     }
   ],
-  "outline.has-note": [
+  "outline-editor.has-link": [
+    {
+      "type": 0,
+      "value": "Ha un link"
+    }
+  ],
+  "outline-editor.has-note": [
     {
       "type": 0,
       "value": "Ha nota"
     }
   ],
-  "outline.link": [
+  "outline-editor.label": [
     {
       "type": 0,
-      "value": "Link"
+      "value": "Struttura della mappa"
     }
   ],
-  "outline.note": [
+  "outline-editor.placeholder": [
     {
       "type": 0,
-      "value": "Nota"
+      "value": "Scrivi un argomento"
     }
   ],
-  "outline.untitled-map": [
+  "outline-editor.topic-text": [
     {
       "type": 0,
-      "value": "Mappa senza titolo"
+      "value": "Testo dell’argomento"
     }
   ],
   "relationship-style-editor.color": [
@@ -973,6 +949,12 @@
       "value": "Navigazione"
     }
   ],
+  "shortcut-help-pane.category-outline": [
+    {
+      "type": 0,
+      "value": "Struttura"
+    }
+  ],
   "shortcut-help-pane.category-view": [
     {
       "type": 0,
@@ -1135,10 +1117,52 @@
       "value": "Riduci livello argomento (collega al nonno)"
     }
   ],
+  "shortcut-help-pane.outline-add": [
+    {
+      "type": 0,
+      "value": "Aggiungi un argomento sotto (all’inizio di un argomento: sopra)"
+    }
+  ],
+  "shortcut-help-pane.outline-collapse": [
+    {
+      "type": 0,
+      "value": "Comprimi / espandi l’argomento"
+    }
+  ],
+  "shortcut-help-pane.outline-delete": [
+    {
+      "type": 0,
+      "value": "Rimuovi un argomento vuoto"
+    }
+  ],
+  "shortcut-help-pane.outline-indent": [
+    {
+      "type": 0,
+      "value": "Aumenta / riduci il rientro dell’argomento"
+    }
+  ],
+  "shortcut-help-pane.outline-line-break": [
+    {
+      "type": 0,
+      "value": "Nuova riga nell’argomento"
+    }
+  ],
+  "shortcut-help-pane.outline-move": [
+    {
+      "type": 0,
+      "value": "Sposta l’argomento su / giù"
+    }
+  ],
+  "shortcut-help-pane.outline-paste": [
+    {
+      "type": 0,
+      "value": "Incolla un elenco rientrato come argomenti"
+    }
+  ],
   "shortcut-help-pane.outline-view": [
     {
       "type": 0,
-      "value": "Apri vista struttura"
+      "value": "Passa dalla mappa mentale alla struttura e viceversa"
     }
   ],
   "shortcut-help-pane.overwrite-edit-topic": [
@@ -1495,10 +1519,46 @@
       "value": "Forma"
     }
   ],
+  "view-switch.label": [
+    {
+      "type": 0,
+      "value": "Vista"
+    }
+  ],
+  "view-switch.map": [
+    {
+      "type": 0,
+      "value": "Mappa mentale"
+    }
+  ],
+  "view-switch.outline": [
+    {
+      "type": 0,
+      "value": "Struttura"
+    }
+  ],
+  "visualization-toolbar.deeplink-copied": [
+    {
+      "type": 0,
+      "value": "Link all’argomento copiato negli appunti"
+    }
+  ],
+  "visualization-toolbar.deeplink-copy-failed": [
+    {
+      "type": 0,
+      "value": "Non è stato possibile copiare il link negli appunti"
+    }
+  ],
   "visualization-toolbar.tooltip-collapse-all": [
     {
       "type": 0,
       "value": "Comprimi tutti i nodi"
+    }
+  ],
+  "visualization-toolbar.tooltip-copy-node-link": [
+    {
+      "type": 0,
+      "value": "Copia link all’argomento"
     }
   ],
   "visualization-toolbar.tooltip-expand-all": [
@@ -1537,12 +1597,6 @@
     {
       "type": 0,
       "value": "Scorciatoie da tastiera"
-    }
-  ],
-  "visualization-toolbar.tooltip-outline-view": [
-    {
-      "type": 0,
-      "value": "Vista struttura"
     }
   ],
   "visualization-toolbar.tooltip-switch-to-dark": [

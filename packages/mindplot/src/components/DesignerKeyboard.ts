@@ -87,10 +87,12 @@ class DesignerKeyboard extends Keyboard {
   override addShortcut(shortcuts: string[] | string, callback: EventCallback): void {
     super.addShortcut(shortcuts, () => {
       // The shortcuts live in a page-wide registry: a disposed keyboard must not drive its designer.
+      // Not handled then: the key keeps its default action (Tab moves the focus in a dialog).
       if (this._disposed || DesignerKeyboard.isDisabled()) {
-        return;
+        return false;
       }
       callback();
+      return true;
     });
   }
 
@@ -281,17 +283,25 @@ class DesignerKeyboard extends Keyboard {
     };
     this._container.addEventListener('pointerdown', this._pointerDownListener);
 
-    this._mouseLeaveListener = () => {
+    this._mouseLeaveListener = (event: Event) => {
+      // A topic's text box sits over the canvas, outside its element: the pointer is still on
+      // the map, and Ctrl/Cmd+S typed in the box must reach the map's save.
+      const to = (event as MouseEvent).relatedTarget;
+      if (to instanceof Element && to.closest('#textContainer')) {
+        return;
+      }
       super.pause();
       DesignerKeyboard._outsideCanvas = true;
     };
     this._container.addEventListener('mouseleave', this._mouseLeaveListener);
 
     this._keypressListener = (event: Event) => {
-      // Needs to be ignored ?
+      // Needs to be ignored ? A key typed in a field (a panel's text box, an outline row) is
+      // that field's: it must not open the selected topic's editor, as shortcuts skip fields.
       if (
         !this.isActive() ||
         DesignerKeyboard.isDisabled() ||
+        KeyboardManager.isTypingInInputField() ||
         DesignerKeyboard.excludeFromEditor.includes((event as KeyboardEvent).code)
       ) {
         return;

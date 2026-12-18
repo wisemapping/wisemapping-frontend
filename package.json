@@ -41,9 +41,12 @@
       "sh -c 'cd packages/editor && eslint \"$@\"' eslint",
       "prettier --check"
     ],
-    "packages/editor/{cypress/**/*,cypress*.config}.ts": [
+    "packages/editor/{playwright/**/*,playwright.config}.ts": [
       "sh -c 'cd packages/editor && eslint \"$@\"' eslint",
       "prettier --check"
+    ],
+    "packages/editor/vite.playground.config.mts": [
+      "sh -c 'cd packages/editor && eslint \"$@\"' eslint"
     ],
     "packages/webapp/{src,test}/**/*.{ts,tsx}": [
       "sh -c 'cd packages/webapp && eslint \"$@\"' eslint",
@@ -62,7 +65,7 @@
     "packages/webapp/{eslint.config.mjs,vite.config.mts}": [
       "sh -c 'cd packages/webapp && eslint \"$@\"' eslint"
     ],
-    "packages/webapp/{cypress/**/*,cypress.config}.ts": [
+    "packages/webapp/{playwright/**/*,playwright.config}.ts": [
       "sh -c 'cd packages/webapp && eslint \"$@\"' eslint",
       "prettier --check"
     ],
@@ -96,7 +99,6 @@
     "lerna": "^10.1.3",
     "lint-staged": "^17.7.0",
     "prettier": "^3.10.2",
-    "start-server-and-test": "^3.0.13",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.75.0"
   },

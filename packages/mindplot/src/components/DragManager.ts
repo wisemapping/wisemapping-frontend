@@ -243,8 +243,12 @@ class DragManager {
     // Remove all the events.
     // Both listeners are set when the drag starts, before it can end.
     const { document } = window;
-    document.removeEventListener('mousemove', this._mouseMoveListener!);
-    document.removeEventListener('mouseup', this._mouseUpListener!);
+    if (this._mouseMoveListener) {
+      document.removeEventListener('mousemove', this._mouseMoveListener);
+    }
+    if (this._mouseUpListener) {
+      document.removeEventListener('mouseup', this._mouseUpListener);
+    }
     if (this._cancelListener) {
       window.removeEventListener('blur', this._cancelListener);
     }

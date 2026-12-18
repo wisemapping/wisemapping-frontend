@@ -257,18 +257,6 @@
       "value": "Описание"
     }
   ],
-  "editor-panel.deeplink-copied": [
-    {
-      "type": 0,
-      "value": "Ссылка на тему скопирована в буфер обмена"
-    }
-  ],
-  "editor-panel.deeplink-copy-failed": [
-    {
-      "type": 0,
-      "value": "Не удалось скопировать ссылку в буфер обмена"
-    }
-  ],
   "editor-panel.font-family-default": [
     {
       "type": 0,
@@ -327,12 +315,6 @@
     {
       "type": 0,
       "value": "Фон"
-    }
-  ],
-  "editor-panel.tooltip-copy-node-link": [
-    {
-      "type": 0,
-      "value": "Копировать ссылку на тему"
     }
   ],
   "editor-panel.tooltip-relationship-style": [
@@ -733,58 +715,52 @@
       "value": "(Приближается к лимиту)"
     }
   ],
-  "outline.collapse": [
+  "outline-editor.collapse": [
     {
       "type": 0,
       "value": "Свернуть"
     }
   ],
-  "outline.collapse-all": [
-    {
-      "type": 0,
-      "value": "Свернуть все"
-    }
-  ],
-  "outline.empty": [
-    {
-      "type": 0,
-      "value": "Нет содержимого для отображения"
-    }
-  ],
-  "outline.expand": [
+  "outline-editor.expand": [
     {
       "type": 0,
       "value": "Развернуть"
     }
   ],
-  "outline.expand-all": [
+  "outline-editor.has-image": [
     {
       "type": 0,
-      "value": "Развернуть все"
+      "value": "Есть изображение"
     }
   ],
-  "outline.has-note": [
+  "outline-editor.has-link": [
+    {
+      "type": 0,
+      "value": "Есть ссылка"
+    }
+  ],
+  "outline-editor.has-note": [
     {
       "type": 0,
       "value": "Есть заметка"
     }
   ],
-  "outline.link": [
+  "outline-editor.label": [
     {
       "type": 0,
-      "value": "Ссылка"
+      "value": "Структура карты"
     }
   ],
-  "outline.note": [
+  "outline-editor.placeholder": [
     {
       "type": 0,
-      "value": "Заметка"
+      "value": "Введите тему"
     }
   ],
-  "outline.untitled-map": [
+  "outline-editor.topic-text": [
     {
       "type": 0,
-      "value": "Карта без названия"
+      "value": "Текст темы"
     }
   ],
   "relationship-style-editor.color": [
@@ -973,6 +949,12 @@
       "value": "Навигация"
     }
   ],
+  "shortcut-help-pane.category-outline": [
+    {
+      "type": 0,
+      "value": "Структура"
+    }
+  ],
   "shortcut-help-pane.category-view": [
     {
       "type": 0,
@@ -1135,10 +1117,52 @@
       "value": "Уменьшить уровень темы (присоединить к прародителю)"
     }
   ],
+  "shortcut-help-pane.outline-add": [
+    {
+      "type": 0,
+      "value": "Добавить тему ниже (в начале темы — выше)"
+    }
+  ],
+  "shortcut-help-pane.outline-collapse": [
+    {
+      "type": 0,
+      "value": "Свернуть / развернуть тему"
+    }
+  ],
+  "shortcut-help-pane.outline-delete": [
+    {
+      "type": 0,
+      "value": "Удалить пустую тему"
+    }
+  ],
+  "shortcut-help-pane.outline-indent": [
+    {
+      "type": 0,
+      "value": "Увеличить / уменьшить отступ темы"
+    }
+  ],
+  "shortcut-help-pane.outline-line-break": [
+    {
+      "type": 0,
+      "value": "Новая строка в теме"
+    }
+  ],
+  "shortcut-help-pane.outline-move": [
+    {
+      "type": 0,
+      "value": "Переместить тему вверх / вниз"
+    }
+  ],
+  "shortcut-help-pane.outline-paste": [
+    {
+      "type": 0,
+      "value": "Вставить список с отступами как темы"
+    }
+  ],
   "shortcut-help-pane.outline-view": [
     {
       "type": 0,
-      "value": "Открыть просмотр структуры"
+      "value": "Переключение между интеллект-картой и структурой"
     }
   ],
   "shortcut-help-pane.overwrite-edit-topic": [
@@ -1495,10 +1519,46 @@
       "value": "Форма"
     }
   ],
+  "view-switch.label": [
+    {
+      "type": 0,
+      "value": "Вид"
+    }
+  ],
+  "view-switch.map": [
+    {
+      "type": 0,
+      "value": "Интеллект-карта"
+    }
+  ],
+  "view-switch.outline": [
+    {
+      "type": 0,
+      "value": "Структура"
+    }
+  ],
+  "visualization-toolbar.deeplink-copied": [
+    {
+      "type": 0,
+      "value": "Ссылка на тему скопирована в буфер обмена"
+    }
+  ],
+  "visualization-toolbar.deeplink-copy-failed": [
+    {
+      "type": 0,
+      "value": "Не удалось скопировать ссылку в буфер обмена"
+    }
+  ],
   "visualization-toolbar.tooltip-collapse-all": [
     {
       "type": 0,
       "value": "Свернуть все узлы"
+    }
+  ],
+  "visualization-toolbar.tooltip-copy-node-link": [
+    {
+      "type": 0,
+      "value": "Копировать ссылку на тему"
     }
   ],
   "visualization-toolbar.tooltip-expand-all": [
@@ -1537,12 +1597,6 @@
     {
       "type": 0,
       "value": "Сочетания клавиш"
-    }
-  ],
-  "visualization-toolbar.tooltip-outline-view": [
-    {
-      "type": 0,
-      "value": "Просмотр структуры"
     }
   ],
   "visualization-toolbar.tooltip-switch-to-dark": [

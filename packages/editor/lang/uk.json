@@ -47,30 +47,6 @@
   "appbar.tooltip-undo": {
     "defaultMessage": "Скасувати"
   },
-  "outline.empty": {
-    "defaultMessage": "Немає вмісту для відображення"
-  },
-  "outline.expand": {
-    "defaultMessage": "Розгорнути"
-  },
-  "outline.collapse": {
-    "defaultMessage": "Згорнути"
-  },
-  "outline.expand-all": {
-    "defaultMessage": "Розгорнути все"
-  },
-  "outline.collapse-all": {
-    "defaultMessage": "Згорнути все"
-  },
-  "outline.has-note": {
-    "defaultMessage": "Має нотатку"
-  },
-  "outline.link": {
-    "defaultMessage": "Посилання"
-  },
-  "outline.note": {
-    "defaultMessage": "Нотатка"
-  },
   "editor-panel.link-panel-title": {
     "defaultMessage": "Посилання"
   },
@@ -651,7 +627,7 @@
     "defaultMessage": "Розгорнути/Згорнути всі теми"
   },
   "shortcut-help-pane.outline-view": {
-    "defaultMessage": "Відкрити перегляд структури"
+    "defaultMessage": "Перемикання між ментальною картою та структурою"
   },
   "shortcut-help-pane.zoom-in": {
     "defaultMessage": "Збільшити"
@@ -698,9 +674,6 @@
   "visualization-toolbar.tooltip-keyboard": {
     "defaultMessage": "Комбінації клавіш"
   },
-  "visualization-toolbar.tooltip-outline-view": {
-    "defaultMessage": "Перегляд структури"
-  },
   "visualization-toolbar.tooltip-theme-toggle": {
     "defaultMessage": "Перемкнути тему"
   },
@@ -719,13 +692,13 @@
   "visualization-toolbar.tooltip-zoom-to-fit": {
     "defaultMessage": "Підігнати масштаб"
   },
-  "editor-panel.deeplink-copied": {
+  "visualization-toolbar.deeplink-copied": {
     "defaultMessage": "Посилання на тему скопійовано в буфер обміну"
   },
-  "editor-panel.deeplink-copy-failed": {
+  "visualization-toolbar.deeplink-copy-failed": {
     "defaultMessage": "Не вдалося скопіювати посилання в буфер обміну"
   },
-  "editor-panel.tooltip-copy-node-link": {
+  "visualization-toolbar.tooltip-copy-node-link": {
     "defaultMessage": "Копіювати посилання на тему"
   },
   "shortcut-help-pane.find-in-map": {
@@ -773,7 +746,61 @@
   "rich-text-editor.outdent": {
     "defaultMessage": "Зменшити відступ (Shift+Tab)"
   },
-  "outline.untitled-map": {
-    "defaultMessage": "Карта без назви"
+  "outline-editor.collapse": {
+    "defaultMessage": "Згорнути"
+  },
+  "outline-editor.expand": {
+    "defaultMessage": "Розгорнути"
+  },
+  "outline-editor.has-note": {
+    "defaultMessage": "Має нотатку"
+  },
+  "outline-editor.has-link": {
+    "defaultMessage": "Має посилання"
+  },
+  "outline-editor.has-image": {
+    "defaultMessage": "Має зображення"
+  },
+  "outline-editor.label": {
+    "defaultMessage": "Структура карти"
+  },
+  "outline-editor.placeholder": {
+    "defaultMessage": "Введіть тему"
+  },
+  "outline-editor.topic-text": {
+    "defaultMessage": "Текст теми"
+  },
+  "shortcut-help-pane.category-outline": {
+    "defaultMessage": "Структура"
+  },
+  "shortcut-help-pane.outline-add": {
+    "defaultMessage": "Додати тему нижче (на початку теми — вище)"
+  },
+  "shortcut-help-pane.outline-collapse": {
+    "defaultMessage": "Згорнути / розгорнути тему"
+  },
+  "shortcut-help-pane.outline-delete": {
+    "defaultMessage": "Видалити порожню тему"
+  },
+  "shortcut-help-pane.outline-indent": {
+    "defaultMessage": "Збільшити / зменшити відступ теми"
+  },
+  "shortcut-help-pane.outline-line-break": {
+    "defaultMessage": "Новий рядок у темі"
+  },
+  "shortcut-help-pane.outline-move": {
+    "defaultMessage": "Перемістити тему вгору / вниз"
+  },
+  "shortcut-help-pane.outline-paste": {
+    "defaultMessage": "Вставити список із відступами як теми"
+  },
+  "view-switch.label": {
+    "defaultMessage": "Вигляд"
+  },
+  "view-switch.map": {
+    "defaultMessage": "Ментальна карта"
+  },
+  "view-switch.outline": {
+    "defaultMessage": "Структура"
   }
 }

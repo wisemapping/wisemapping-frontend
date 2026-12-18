@@ -80,6 +80,7 @@ const createModel = (
     expandAllNodes: jest.fn(),
     collapseAllNodes: jest.fn(),
     getMindmap: () => mindmap,
+    findMindmap: () => mindmap,
     getModel: () => ({
       getTopics: () => [central, first, second, third],
       filterSelectedTopics: () => [],
@@ -111,10 +112,15 @@ const renderToolbar = (
   model: Editor,
   mode: EditorRenderMode = 'edition-owner',
   storage = createThemeStorage(),
+  getDeepLink?: (nodeId: number) => string,
 ) =>
   render(
     <Providers storage={storage}>
-      <VisualizationToolbar model={model} capability={new Capability(mode, false)} />
+      <VisualizationToolbar
+        model={model}
+        capability={new Capability(mode, false)}
+        getDeepLink={getDeepLink}
+      />
     </Providers>,
   );
 
@@ -329,6 +335,37 @@ describe('VisualizationToolbar per mode', () => {
   });
 });
 
+describe('VisualizationToolbar copy link to node', () => {
+  const getDeepLink = (id: number) => `https://host/c/maps/1/edit?node=${id}`;
+
+  it('sits after Find in Map, disabled until a topic is selected', () => {
+    const { model } = createModel();
+    renderToolbar(model, 'edition-owner', createThemeStorage(), getDeepLink);
+
+    const copy = button('Copy Link to Node');
+    expect(copy).toBeDisabled();
+    const buttons = screen.getAllByRole('button');
+    expect(buttons.indexOf(copy)).toBe(buttons.indexOf(findButton()) + 1);
+  });
+
+  it('is there for a viewer too: it changes nothing in the map', () => {
+    const { model } = createModel();
+    renderToolbar(model, 'edition-viewer', createThemeStorage(), getDeepLink);
+
+    expect(button('Copy Link to Node')).toBeInTheDocument();
+  });
+
+  it('is not offered on a public page, nor without a link builder', () => {
+    const { model } = createModel();
+    const view = renderToolbar(model, 'viewonly-public', createThemeStorage(), getDeepLink);
+    expect(screen.queryByRole('button', { name: 'Copy Link to Node' })).not.toBeInTheDocument();
+    view.unmount();
+
+    renderToolbar(model, 'edition-owner');
+    expect(screen.queryByRole('button', { name: 'Copy Link to Node' })).not.toBeInTheDocument();
+  });
+});
+
 describe('buildVisualizationToolbarConfig', () => {
   const intl = createIntl({ locale: 'en', messages: {} }, createIntlCache());
   const byLabel = (config: (ActionConfig | undefined)[], label: string) =>
@@ -375,7 +412,7 @@ describe('buildVisualizationToolbarConfig', () => {
   });
 
   it('wires the panels to the designer and their close callback', () => {
-    const { model, designer, mindmap } = createModel();
+    const { model, designer } = createModel();
     const config = buildVisualizationToolbarConfig(
       model,
       new Capability('edition-owner', false),
@@ -392,20 +429,13 @@ describe('buildVisualizationToolbarConfig', () => {
     expect(find.props.designer).toBe(designer);
     expect(find.props.closeModal).toBe(close);
 
-    const outline = byLabel(config, 'Outline View').options![0]!.render!(close) as ReactElement<{
-      mindmap: unknown;
-      onClose: () => void;
-      open: boolean;
-    }>;
-    expect(outline.props).toEqual(expect.objectContaining({ mindmap, onClose: close, open: true }));
-
     const help = byLabel(config, 'Keyboard Shortcuts').options![0]!.render!(close) as ReactElement<{
       closeModal: () => void;
     }>;
     expect(help.props.closeModal).toBe(close);
   });
 
-  it('tracks opening the outline view, the search and the keyboard help', () => {
+  it('tracks opening the search and the keyboard help', () => {
     const { model } = createModel();
     const config = buildVisualizationToolbarConfig(
       model,
@@ -416,11 +446,9 @@ describe('buildVisualizationToolbarConfig', () => {
     );
     const event = {} as React.MouseEvent<HTMLElement>;
 
-    byLabel(config, 'Outline View').onClick!(event);
     byLabel(config, 'Find in Map').onClick!(event);
     byLabel(config, 'Keyboard Shortcuts').onClick!(event);
 
-    expect(trackEditorInteraction).toHaveBeenCalledWith('outline_view');
     expect(trackEditorInteraction).toHaveBeenCalledWith('find_in_map');
     expect(trackEditorInteraction).toHaveBeenCalledWith('keyboard_shortcuts');
   });

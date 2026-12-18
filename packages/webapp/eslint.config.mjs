@@ -5,9 +5,16 @@ import reactHooks from 'eslint-plugin-react-hooks';
 import globals from 'globals';
 import js from '@eslint/js';
 import prettier from 'eslint-config-prettier/flat';
+import playwright from 'eslint-plugin-playwright';
 
 export default defineConfig([
-  globalIgnores(['**/packages/mindplot/**/*', '**/dist/**/*']),
+  globalIgnores([
+    '**/packages/mindplot/**/*',
+    '**/dist/**/*',
+    'dist-e2e/**',
+    'playwright/test-results/**',
+    'playwright/report/**',
+  ]),
   {
     extends: [
       js.configs.recommended,
@@ -55,11 +62,18 @@ export default defineConfig([
     },
   },
   {
-    // Chai property assertions (`expect(x).to.be.null`) are expressions that assert when read.
-    files: ['cypress/e2e/**/*.cy.ts'],
-
+    // The Playwright specs, fixtures and config, held to eslint-plugin-playwright's recommended rules.
+    files: ['playwright/**/*.ts', 'playwright.config.ts'],
+    extends: [playwright.configs['flat/recommended']],
+    languageOptions: {
+      globals: {
+        ...globals.node,
+      },
+    },
     rules: {
-      '@typescript-eslint/no-unused-expressions': 'off',
+      // A Playwright fixture's use() is no React hook.
+      'react-hooks/rules-of-hooks': 'off',
+      '@eslint-react/rules-of-hooks': 'off',
     },
   },
   {

@@ -6,10 +6,10 @@ coverage
 *.json
 # ... but the hand-written config files are formatted, and lint-staged checks them: the root
 # ones, those of each package root (package.json, tsconfigs, babel, webapp config.*.json) and the
-# tsconfigs of the cypress and storybook folders. Data files (icons, colours) stay ignored.
+# tsconfigs of the playwright and storybook folders. Data files (icons, colours) stay ignored.
 !/*.json
 !packages/*/*.json
-!packages/*/cypress/tsconfig.json
+!packages/*/playwright/tsconfig.json
 !packages/*/storybook/tsconfig.json
 !packages/mindplot/src/components/theme/styles/*.json
 # Test fixtures and goldens: tests compare against their exact bytes, so formatting them breaks the tests.

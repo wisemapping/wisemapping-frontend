@@ -105,12 +105,15 @@ class MindplotWebComponent extends HTMLElementBase {
     const gridColor = theme.getCanvasGridColor();
     const gridPattern = theme.getCanvasGridPattern();
 
+    // overflow: clip, not hidden: the canvas pans through the SVG viewBox and never scrolls, but
+    // a hidden overflow still scrolls when the browser brings an element into view, and then the
+    // whole map shows a few pixels off.
     let style = `position: relative;
       left: 0;
       width: 100%;
       height: 100%;
       border: 0;
-      overflow: hidden;
+      overflow: clip;
       opacity: ${opacity};
       background-color: ${backgroundColor};
       -webkit-user-select: none;
@@ -251,7 +254,7 @@ class MindplotWebComponent extends HTMLElementBase {
 
     return this.getPersistence()
       .load(id)
-      .then((mindmap) => this._designer!.loadMap(mindmap));
+      .then((mindmap) => this.getDesigner().loadMap(mindmap));
   }
 
   /**
@@ -263,8 +266,8 @@ class MindplotWebComponent extends HTMLElementBase {
     }
     console.log('Saving...');
     // Load map content ...
-    const mindmap = this._designer!.getMindmap();
-    const mindmapProp = this._designer!.getMindmapProperties();
+    const mindmap = this.getDesigner().getMindmap();
+    const mindmapProp = this.getDesigner().getMindmapProperties();
 
     // Display save message ..
     if (saveHistory) {
@@ -304,7 +307,7 @@ class MindplotWebComponent extends HTMLElementBase {
   }
 
   unlockMap(): Promise<void> {
-    const mindmap = this._designer!.getMindmap();
+    const mindmap = this._designer?.findMindmap();
     const persistenceManager = this.getPersistence();
 
     // If the map could not be loaded, partial map load could happen.

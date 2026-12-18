@@ -82,6 +82,7 @@ describe('MindplotWebComponent', () => {
         (handlers[type] = handlers[type] || []).push(handler);
       },
       getMindmap: () => mindmap,
+      findMindmap: () => mindmap ?? undefined,
       getMindmapProperties: () => ({}),
       getKeyboard: () => undefined,
       dispose,

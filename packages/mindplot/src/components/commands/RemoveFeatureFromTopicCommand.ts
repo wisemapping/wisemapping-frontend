@@ -57,7 +57,10 @@ class RemoveFeatureFromTopicCommand extends Command {
    */
   undoExecute(commandContext: CommandContext) {
     const topic = commandContext.findTopic(this._topicId);
-    topic.addFeature(this._oldFeature!);
+    // execute() keeps the feature it removed, before it can be undone.
+    if (this._oldFeature) {
+      topic.addFeature(this._oldFeature);
+    }
   }
 }
 

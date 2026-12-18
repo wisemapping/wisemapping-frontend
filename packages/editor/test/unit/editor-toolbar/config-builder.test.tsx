@@ -26,6 +26,7 @@ const model = {
   getDesigner: () => ({
     getThemeVariant: () => 'light',
     getMindmap: () => ({ getCanvasStyle: () => ({}) }),
+    findMindmap: () => ({ getCanvasStyle: () => ({}) }),
     getModel: () => ({
       selectedTopic: () => undefined,
       selectedRelationship: () => undefined,
@@ -101,6 +102,7 @@ describe('buildEditorPanelConfig disabled state', () => {
       getDesigner: () => ({
         getThemeVariant: () => 'light',
         getMindmap: () => ({ getCanvasStyle: () => ({}) }),
+        findMindmap: () => ({ getCanvasStyle: () => ({}) }),
         getModel: () => ({
           selectedTopic: () => undefined,
           selectedRelationship: () => undefined,

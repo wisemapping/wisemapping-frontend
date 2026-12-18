@@ -257,18 +257,6 @@
       "value": "Beschreibung"
     }
   ],
-  "editor-panel.deeplink-copied": [
-    {
-      "type": 0,
-      "value": "Link zum Thema in die Zwischenablage kopiert"
-    }
-  ],
-  "editor-panel.deeplink-copy-failed": [
-    {
-      "type": 0,
-      "value": "Der Link konnte nicht in die Zwischenablage kopiert werden"
-    }
-  ],
   "editor-panel.font-family-default": [
     {
       "type": 0,
@@ -327,12 +315,6 @@
     {
       "type": 0,
       "value": "Hintergrund"
-    }
-  ],
-  "editor-panel.tooltip-copy-node-link": [
-    {
-      "type": 0,
-      "value": "Link zum Thema kopieren"
     }
   ],
   "editor-panel.tooltip-relationship-style": [
@@ -733,58 +715,52 @@
       "value": "(Limit fast erreicht)"
     }
   ],
-  "outline.collapse": [
+  "outline-editor.collapse": [
     {
       "type": 0,
       "value": "Einklappen"
     }
   ],
-  "outline.collapse-all": [
-    {
-      "type": 0,
-      "value": "Alle einklappen"
-    }
-  ],
-  "outline.empty": [
-    {
-      "type": 0,
-      "value": "Kein Inhalt zum Anzeigen"
-    }
-  ],
-  "outline.expand": [
+  "outline-editor.expand": [
     {
       "type": 0,
       "value": "Erweitern"
     }
   ],
-  "outline.expand-all": [
+  "outline-editor.has-image": [
     {
       "type": 0,
-      "value": "Alle erweitern"
+      "value": "Hat ein Bild"
     }
   ],
-  "outline.has-note": [
+  "outline-editor.has-link": [
+    {
+      "type": 0,
+      "value": "Hat einen Link"
+    }
+  ],
+  "outline-editor.has-note": [
     {
       "type": 0,
       "value": "Hat Notiz"
     }
   ],
-  "outline.link": [
+  "outline-editor.label": [
     {
       "type": 0,
-      "value": "Link"
+      "value": "Gliederung der Map"
     }
   ],
-  "outline.note": [
+  "outline-editor.placeholder": [
     {
       "type": 0,
-      "value": "Notiz"
+      "value": "Thema eingeben"
     }
   ],
-  "outline.untitled-map": [
+  "outline-editor.topic-text": [
     {
       "type": 0,
-      "value": "Unbenannte Map"
+      "value": "Thementext"
     }
   ],
   "relationship-style-editor.color": [
@@ -973,6 +949,12 @@
       "value": "Navigieren"
     }
   ],
+  "shortcut-help-pane.category-outline": [
+    {
+      "type": 0,
+      "value": "Gliederung"
+    }
+  ],
   "shortcut-help-pane.category-view": [
     {
       "type": 0,
@@ -1135,10 +1117,52 @@
       "value": "Thema ausrücken (an Großeltern anhängen)"
     }
   ],
+  "shortcut-help-pane.outline-add": [
+    {
+      "type": 0,
+      "value": "Thema darunter hinzufügen (am Anfang eines Themas: darüber)"
+    }
+  ],
+  "shortcut-help-pane.outline-collapse": [
+    {
+      "type": 0,
+      "value": "Thema einklappen / ausklappen"
+    }
+  ],
+  "shortcut-help-pane.outline-delete": [
+    {
+      "type": 0,
+      "value": "Leeres Thema entfernen"
+    }
+  ],
+  "shortcut-help-pane.outline-indent": [
+    {
+      "type": 0,
+      "value": "Thema einrücken / ausrücken"
+    }
+  ],
+  "shortcut-help-pane.outline-line-break": [
+    {
+      "type": 0,
+      "value": "Neue Zeile im Thema"
+    }
+  ],
+  "shortcut-help-pane.outline-move": [
+    {
+      "type": 0,
+      "value": "Thema nach oben / unten verschieben"
+    }
+  ],
+  "shortcut-help-pane.outline-paste": [
+    {
+      "type": 0,
+      "value": "Eingerückte Liste als Themen einfügen"
+    }
+  ],
   "shortcut-help-pane.outline-view": [
     {
       "type": 0,
-      "value": "Gliederungsansicht öffnen"
+      "value": "Zwischen Mindmap und Gliederung wechseln"
     }
   ],
   "shortcut-help-pane.overwrite-edit-topic": [
@@ -1495,10 +1519,46 @@
       "value": "Form"
     }
   ],
+  "view-switch.label": [
+    {
+      "type": 0,
+      "value": "Ansicht"
+    }
+  ],
+  "view-switch.map": [
+    {
+      "type": 0,
+      "value": "Mindmap"
+    }
+  ],
+  "view-switch.outline": [
+    {
+      "type": 0,
+      "value": "Gliederung"
+    }
+  ],
+  "visualization-toolbar.deeplink-copied": [
+    {
+      "type": 0,
+      "value": "Link zum Thema in die Zwischenablage kopiert"
+    }
+  ],
+  "visualization-toolbar.deeplink-copy-failed": [
+    {
+      "type": 0,
+      "value": "Der Link konnte nicht in die Zwischenablage kopiert werden"
+    }
+  ],
   "visualization-toolbar.tooltip-collapse-all": [
     {
       "type": 0,
       "value": "Alle Knoten reduzieren"
+    }
+  ],
+  "visualization-toolbar.tooltip-copy-node-link": [
+    {
+      "type": 0,
+      "value": "Link zum Thema kopieren"
     }
   ],
   "visualization-toolbar.tooltip-expand-all": [
@@ -1537,12 +1597,6 @@
     {
       "type": 0,
       "value": "Tastenkürzel"
-    }
-  ],
-  "visualization-toolbar.tooltip-outline-view": [
-    {
-      "type": 0,
-      "value": "Gliederungsansicht"
     }
   ],
   "visualization-toolbar.tooltip-switch-to-dark": [

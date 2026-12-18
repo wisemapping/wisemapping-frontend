@@ -64,7 +64,13 @@ const createModel = (
     getNoteValue: () => 'a note',
     getImageEmojiChar: () => '🙂',
     getImageGalleryIconName: () => undefined,
-    getModel: () => ({ getShapeType: () => 'rectangle', getConnectionStyle: () => undefined }),
+    getModel: () => ({
+      getShapeType: () => 'rectangle',
+      getConnectionStyle: () => undefined,
+      // The topic's own font: set in the map, as getFontFamily above resolves it.
+      getFontFamily: () => 'Arial',
+      getFontColor: () => undefined,
+    }),
   };
   const relationship = {
     getModel: () => ({
@@ -86,6 +92,7 @@ const createModel = (
     getModel: () => designerModel,
     getThemeVariant: () => 'light',
     getMindmap: () => ({ getCanvasStyle: () => ({ backgroundColor: '#fafafa' }) }),
+    findMindmap: () => ({ getCanvasStyle: () => ({ backgroundColor: '#fafafa' }) }),
     setCanvasStyle: jest.fn(),
     showRelPivot: jest.fn(),
     addEvent: (type: string, l: () => void) => {

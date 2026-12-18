@@ -42,7 +42,7 @@ class BinaryImageExporter extends Exporter {
     adjustToFit = true,
     backgroundColor = 'white',
   ) {
-    super(imgFormat.split('/')[0]!, imgFormat); // split always returns at least one item
+    super('image', imgFormat); // the type of image/png and image/jpeg
     this.svgElement = svgElement;
     this.adjustToFit = adjustToFit;
     this.width = width;
@@ -95,7 +95,10 @@ class BinaryImageExporter extends Exporter {
       const result = new Promise<string>((resolve, reject) => {
         img.onload = () => {
           try {
-            const ctx = canvas.getContext('2d')!;
+            const ctx = canvas.getContext('2d');
+            if (!ctx) {
+              throw new Error('The browser gives no 2D canvas to render the map image.');
+            }
             // Fill background first so JPEG/PNG have a solid fill ...
             ctx.fillStyle = this.backgroundColor;
             ctx.fillRect(0, 0, canvas.width, canvas.height);

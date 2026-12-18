@@ -87,7 +87,7 @@ abstract class WidgetBuilder {
       const tempDiv = document.createElement('div');
       tempDiv.innerHTML = tooltipHTML;
       webcomponentShadowRoot.appendChild(tempDiv.firstChild as HTMLElement);
-      tooltip = webcomponentShadowRoot.getElementById('mindplot-svg-tooltip')!;
+      tooltip = webcomponentShadowRoot.getElementById('mindplot-svg-tooltip');
 
       if (tooltip) {
         tooltip.addEventListener('mouseover', (evt) => {
@@ -113,29 +113,29 @@ abstract class WidgetBuilder {
 
       // Delay showing tooltip to avoid flashing on quick hover
       this._showTimeout = window.setTimeout(() => {
-        const tooltipTitle = webcomponentShadowRoot.getElementById('mindplot-svg-tooltip-title')!;
+        // Built together with the tooltip, above.
+        const tooltipTitle = webcomponentShadowRoot.getElementById('mindplot-svg-tooltip-title');
+        const tooltipLink = webcomponentShadowRoot.getElementById(
+          'mindplot-svg-tooltip-content-link',
+        );
+        const tooltipNote = webcomponentShadowRoot.getElementById(
+          'mindplot-svg-tooltip-content-note',
+        );
+        if (!tooltipTitle || !tooltipLink || !tooltipNote) {
+          return;
+        }
         tooltipTitle.textContent = title;
 
         // Configure content based on tooltip type
         if (linkModel) {
-          const tooltipLink = webcomponentShadowRoot.getElementById(
-            'mindplot-svg-tooltip-content-link',
-          )! as HTMLAnchorElement;
           tooltipLink.setAttribute('href', linkModel.getUrl());
           tooltipLink.setAttribute('rel', 'nofollow noopener noreferrer');
           tooltipLink.textContent = linkModel.getUrl();
           tooltipLink.style.display = 'block';
-
-          const tooltipNote = webcomponentShadowRoot.getElementById(
-            'mindplot-svg-tooltip-content-note',
-          )!;
           tooltipNote.style.display = 'none';
         }
 
         if (noteModel) {
-          const tooltipNote = webcomponentShadowRoot.getElementById(
-            'mindplot-svg-tooltip-content-note',
-          )!;
           if (noteModel.getContentType() === ContentType.HTML) {
             try {
               // Its links open in a new tab, so the map stays open.
@@ -148,10 +148,6 @@ abstract class WidgetBuilder {
             tooltipNote.textContent = noteModel.getText();
           }
           tooltipNote.style.display = 'block';
-
-          const tooltipLink = webcomponentShadowRoot.getElementById(
-            'mindplot-svg-tooltip-content-link',
-          )!;
           tooltipLink.style.display = 'none';
         }
 

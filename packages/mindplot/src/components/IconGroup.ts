@@ -25,13 +25,15 @@ import type FeatureModel from './model/FeatureModel';
 import type Icon from './Icon';
 import type PositionType from './PositionType';
 import type Designer from './Designer';
+import type FeatureType from './model/FeatureType';
 
-const ORDER_BY_TYPE = new Map<string, number>();
-// Emoji icons come from the same icon picker as image icons, so they share their slot
-ORDER_BY_TYPE.set('icon', 0);
-ORDER_BY_TYPE.set('eicon', 0);
-ORDER_BY_TYPE.set('note', 1);
-ORDER_BY_TYPE.set('link', 2);
+const ORDER_BY_TYPE: Record<FeatureType, number> = {
+  // Emoji icons come from the same icon picker as image icons, so they share their slot
+  icon: 0,
+  eicon: 0,
+  note: 1,
+  link: 2,
+};
 
 class IconGroup {
   private _icons: Icon[];
@@ -103,7 +105,7 @@ class IconGroup {
     // stable sort does, and move only the icons that follow it, instead of removing and
     // re-adding them all (O(n^2) per icon).
     icon.setGroup(this);
-    const rank = (i: Icon): number => ORDER_BY_TYPE.get(i.getModel().getType())!;
+    const rank = (i: Icon): number => ORDER_BY_TYPE[i.getModel().getType()];
     const iconRank = rank(icon);
     let index = this._icons.findIndex((i) => rank(i) > iconRank);
     if (index < 0) {

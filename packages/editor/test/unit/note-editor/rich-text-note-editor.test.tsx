@@ -104,7 +104,7 @@ describe('RichTextNoteEditor', () => {
     expect(editor.innerHTML).toBe('<ul><li><br></li></ul>');
   });
 
-  test('takes 200 characters typed in one burst, as Cypress types them', async () => {
+  test('takes 200 characters typed in one burst', async () => {
     // Real scheduling: React renders in a microtask after each key, not inside act().
     const reactAct = globalThis as unknown as { IS_REACT_ACT_ENVIRONMENT?: boolean | undefined };
     const previousAct = reactAct.IS_REACT_ACT_ENVIRONMENT;

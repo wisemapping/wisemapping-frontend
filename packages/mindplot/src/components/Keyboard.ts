@@ -15,18 +15,19 @@
  *   See the License for the specific language governing permissions and
  *   limitations under the License.
  */
-import KeyboardManager from './util/KeyboardManager';
+import KeyboardManager, { type ShortcutCallback } from './util/KeyboardManager';
 
 class Keyboard {
   private _disabled = false;
 
-  addShortcut(shortcuts: string[] | string, callback: () => void) {
+  addShortcut(shortcuts: string[] | string, callback: ShortcutCallback) {
     const shortcutsArray = Array.isArray(shortcuts) ? shortcuts : [shortcuts];
     KeyboardManager.addShortcut(
       shortcutsArray,
       () => {
-        if (this.isDisabled()) return;
-        callback();
+        // Paused: not handled, the key keeps its default action.
+        if (this.isDisabled()) return false;
+        return callback();
       },
       this,
     );

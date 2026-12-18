@@ -62,6 +62,9 @@ const fakeTopic = (props: TopicProps = {}) => {
     getModel: () => ({
       getConnectionStyle: () => props.connectionStyle,
       getShapeType: () => props.shapeType,
+      // The topic's own values, as the map sets them (undefined when the theme decides).
+      getFontFamily: () => props.fontFamily,
+      getFontColor: () => props.fontColor,
     }),
   };
   return topic;
@@ -208,13 +211,12 @@ describe('NodePropertyBuilder font models', () => {
     expect(builder.getFontFamilyModel().getValue()).toBeUndefined();
   });
 
-  it('changes the font family, ignoring an empty choice', () => {
+  it('changes the font family, and clears it on undefined or an empty choice', () => {
     const { builder, spies } = setup({ topics: [fakeTopic()] });
     builder.getFontFamilyModel().setValue!('Verdana');
     builder.getFontFamilyModel().setValue!(undefined);
     builder.getFontFamilyModel().setValue!('');
-    expect(spies.changeFontFamily).toHaveBeenCalledTimes(1);
-    expect(spies.changeFontFamily).toHaveBeenCalledWith('Verdana');
+    expect(spies.changeFontFamily.mock.calls).toEqual([['Verdana'], [undefined], [undefined]]);
     expect(builder.getFontFamilyModel()).toBe(builder.getFontFamilyModel());
   });
 
@@ -234,11 +236,14 @@ describe('NodePropertyBuilder font models', () => {
     expect(builder.getFontStyleModel()).toBe(builder.getFontStyleModel());
   });
 
-  it('reads the font colour for the current theme variant', () => {
-    const topic = fakeTopic({ fontColor: '#ffffff' });
-    const { builder } = setup({ topics: [topic], variant: 'dark' });
+  it("reports the topic's own font colour", () => {
+    const { builder } = setup({ topics: [fakeTopic({ fontColor: '#ffffff' })] });
     expect(builder.getFontColorModel().getValue()).toBe('#ffffff');
-    expect(topic.getFontColor).toHaveBeenCalledWith('dark');
+  });
+
+  it('reports no font colour when the theme decides it', () => {
+    const { builder } = setup({ topics: [fakeTopic()] });
+    expect(builder.getFontColorModel().getValue()).toBeUndefined();
   });
 
   it('changes the font colour through the designer', () => {

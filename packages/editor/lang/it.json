@@ -47,30 +47,6 @@
   "appbar.tooltip-undo": {
     "defaultMessage": "Annulla"
   },
-  "outline.empty": {
-    "defaultMessage": "Nessun contenuto da visualizzare"
-  },
-  "outline.expand": {
-    "defaultMessage": "Espandi"
-  },
-  "outline.collapse": {
-    "defaultMessage": "Comprimi"
-  },
-  "outline.expand-all": {
-    "defaultMessage": "Espandi tutto"
-  },
-  "outline.collapse-all": {
-    "defaultMessage": "Comprimi tutto"
-  },
-  "outline.has-note": {
-    "defaultMessage": "Ha nota"
-  },
-  "outline.link": {
-    "defaultMessage": "Link"
-  },
-  "outline.note": {
-    "defaultMessage": "Nota"
-  },
   "editor-panel.link-panel-title": {
     "defaultMessage": "Collegamento"
   },
@@ -651,7 +627,7 @@
     "defaultMessage": "Espandi/Comprimi tutti gli argomenti"
   },
   "shortcut-help-pane.outline-view": {
-    "defaultMessage": "Apri vista struttura"
+    "defaultMessage": "Passa dalla mappa mentale alla struttura e viceversa"
   },
   "shortcut-help-pane.zoom-in": {
     "defaultMessage": "Zoom avanti"
@@ -698,9 +674,6 @@
   "visualization-toolbar.tooltip-keyboard": {
     "defaultMessage": "Scorciatoie da tastiera"
   },
-  "visualization-toolbar.tooltip-outline-view": {
-    "defaultMessage": "Vista struttura"
-  },
   "visualization-toolbar.tooltip-theme-toggle": {
     "defaultMessage": "Cambia tema"
   },
@@ -719,13 +692,13 @@
   "visualization-toolbar.tooltip-zoom-to-fit": {
     "defaultMessage": "Adatta zoom"
   },
-  "editor-panel.deeplink-copied": {
+  "visualization-toolbar.deeplink-copied": {
     "defaultMessage": "Link all’argomento copiato negli appunti"
   },
-  "editor-panel.deeplink-copy-failed": {
+  "visualization-toolbar.deeplink-copy-failed": {
     "defaultMessage": "Non è stato possibile copiare il link negli appunti"
   },
-  "editor-panel.tooltip-copy-node-link": {
+  "visualization-toolbar.tooltip-copy-node-link": {
     "defaultMessage": "Copia link all’argomento"
   },
   "shortcut-help-pane.find-in-map": {
@@ -773,7 +746,61 @@
   "rich-text-editor.outdent": {
     "defaultMessage": "Riduci rientro (Maiusc+Tab)"
   },
-  "outline.untitled-map": {
-    "defaultMessage": "Mappa senza titolo"
+  "outline-editor.collapse": {
+    "defaultMessage": "Comprimi"
+  },
+  "outline-editor.expand": {
+    "defaultMessage": "Espandi"
+  },
+  "outline-editor.has-note": {
+    "defaultMessage": "Ha nota"
+  },
+  "outline-editor.has-link": {
+    "defaultMessage": "Ha un link"
+  },
+  "outline-editor.has-image": {
+    "defaultMessage": "Ha un’immagine"
+  },
+  "outline-editor.label": {
+    "defaultMessage": "Struttura della mappa"
+  },
+  "outline-editor.placeholder": {
+    "defaultMessage": "Scrivi un argomento"
+  },
+  "outline-editor.topic-text": {
+    "defaultMessage": "Testo dell’argomento"
+  },
+  "shortcut-help-pane.category-outline": {
+    "defaultMessage": "Struttura"
+  },
+  "shortcut-help-pane.outline-add": {
+    "defaultMessage": "Aggiungi un argomento sotto (all’inizio di un argomento: sopra)"
+  },
+  "shortcut-help-pane.outline-collapse": {
+    "defaultMessage": "Comprimi / espandi l’argomento"
+  },
+  "shortcut-help-pane.outline-delete": {
+    "defaultMessage": "Rimuovi un argomento vuoto"
+  },
+  "shortcut-help-pane.outline-indent": {
+    "defaultMessage": "Aumenta / riduci il rientro dell’argomento"
+  },
+  "shortcut-help-pane.outline-line-break": {
+    "defaultMessage": "Nuova riga nell’argomento"
+  },
+  "shortcut-help-pane.outline-move": {
+    "defaultMessage": "Sposta l’argomento su / giù"
+  },
+  "shortcut-help-pane.outline-paste": {
+    "defaultMessage": "Incolla un elenco rientrato come argomenti"
+  },
+  "view-switch.label": {
+    "defaultMessage": "Vista"
+  },
+  "view-switch.map": {
+    "defaultMessage": "Mappa mentale"
+  },
+  "view-switch.outline": {
+    "defaultMessage": "Struttura"
   }
 }

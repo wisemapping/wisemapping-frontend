@@ -36,6 +36,7 @@ jest.mock('@wisemapping/mindplot', () => ({
   WidgetBuilder: class {
     addHander = jest.fn();
   },
+  isMacPlatform: () => false,
 }));
 
 // The chrome children are covered by their own tests; here they only report
@@ -48,23 +49,32 @@ jest.mock('../../../src/components/app-bar', () => ({
 }));
 jest.mock('../../../src/components/editor-toolbar', () => ({
   __esModule: true,
-  default: ({ getDeepLink }: { getDeepLink?: (id: number) => string }) => (
-    <div>editor toolbar {getDeepLink ? getDeepLink(3) : 'no deep link'}</div>
-  ),
+  default: () => <div>editor toolbar</div>,
 }));
 jest.mock('../../../src/components/visualization-toolbar', () => ({
   __esModule: true,
-  default: function VisualizationToolbar() {
+  default: function VisualizationToolbar({
+    getDeepLink,
+  }: {
+    getDeepLink?: (id: number) => string;
+  }) {
     const intl = useIntl();
     return (
       <div>
-        {intl.formatMessage({
-          id: 'visualization-toolbar.tooltip-zoom-in',
-          defaultMessage: 'Zoom In',
-        })}
+        <span>
+          {intl.formatMessage({
+            id: 'visualization-toolbar.tooltip-zoom-in',
+            defaultMessage: 'Zoom In',
+          })}
+        </span>
+        <span>{getDeepLink ? `link ${getDeepLink(3)}` : 'no deep link'}</span>
       </div>
     );
   },
+}));
+jest.mock('../../../src/components/outline-editor', () => ({
+  __esModule: true,
+  default: () => <div>outline of the map</div>,
 }));
 jest.mock('../../../src/hooks/useDeepLinkFocus', () => ({ useDeepLinkFocus: jest.fn() }));
 jest.mock('../../../src/hooks/useCanvasViewportInsets', () => ({
@@ -156,8 +166,10 @@ describe('Editor', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'app bar' }));
     expect(onAction).toHaveBeenCalledWith('share');
-    expect(screen.getByText('editor toolbar https://example.com/node/3')).toBeInTheDocument();
+    expect(screen.getByText('editor toolbar')).toBeInTheDocument();
+    // The link to a topic is copied from the bottom toolbar: it changes nothing in the map.
     expect(screen.getByText('Zoom In')).toBeInTheDocument();
+    expect(screen.getByText('link https://example.com/node/3')).toBeInTheDocument();
 
     const canvas = container.ownerDocument.querySelector('mindplot-component')!;
     expect(canvas).toHaveAttribute('id', 'mindmap-comp');
@@ -257,6 +269,45 @@ describe('Editor', () => {
     expect(widgetManager.addHander).toHaveBeenCalled();
     expect(useDeepLinkFocus).toHaveBeenCalledWith(model, search);
     expect(useCanvasViewportInsets).toHaveBeenCalledWith(designer);
+  });
+
+  it('offers the outline of a loaded map, shown in place of the toolbars', () => {
+    const { model } = createModel();
+    renderEditor(configOf(model));
+    expect(screen.queryByText('outline of the map')).toBeNull();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Outline' }));
+    expect(screen.getByText('outline of the map')).toBeInTheDocument();
+    expect(screen.queryByText('editor toolbar')).toBeNull();
+    expect(screen.queryByText('Zoom In')).toBeNull();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Mind Map' }));
+    expect(screen.queryByText('outline of the map')).toBeNull();
+    expect(screen.getByText('editor toolbar')).toBeInTheDocument();
+    window.history.replaceState(null, '', '/');
+  });
+
+  it('opens on the outline with ?view=outline', () => {
+    const { model } = createModel();
+    render(
+      <Editor
+        config={configOf(model)}
+        onAction={jest.fn()}
+        themeVariantStorage={createThemeStorage()}
+        initialSearchParams={new URLSearchParams('view=outline')}
+      />,
+    );
+    expect(screen.getByText('outline of the map')).toBeInTheDocument();
+  });
+
+  it.each([
+    ['while the map loads', false, {}],
+    ['without the app bar', true, { enableAppBar: false }],
+    ['in the showcase', true, { mode: 'showcase' as const }],
+  ])('offers no outline %s', (_name, loaded, options) => {
+    const { model } = createModel(loaded);
+    renderEditor(configOf(model, options));
+    expect(screen.queryByRole('button', { name: 'Outline' })).toBeNull();
   });
 
   it('does not touch the body outside an embed', () => {
