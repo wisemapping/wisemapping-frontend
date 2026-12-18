@@ -1440,12 +1440,13 @@ class Designer extends EventDispispatcher<DesignerEvents> {
       backgroundGridColor: customStyle?.backgroundGridColor ?? themeStyle.backgroundGridColor,
     };
 
+    // overflow: clip, as MindplotWebComponent sets it: the canvas never scrolls.
     let cssStyle = `position: relative;
       left: 0;
       width: 100%;
       height: 100%;
       border: 0;
-      overflow: hidden;
+      overflow: clip;
       opacity: 1;
       background-color: ${resolved.backgroundColor};
       -webkit-user-select: none;

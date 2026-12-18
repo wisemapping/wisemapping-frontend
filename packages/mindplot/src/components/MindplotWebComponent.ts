@@ -105,12 +105,15 @@ class MindplotWebComponent extends HTMLElementBase {
     const gridColor = theme.getCanvasGridColor();
     const gridPattern = theme.getCanvasGridPattern();
 
+    // overflow: clip, not hidden: the canvas pans through the SVG viewBox and never scrolls, but
+    // a hidden overflow still scrolls when the browser brings an element into view, and then the
+    // whole map shows a few pixels off.
     let style = `position: relative;
       left: 0;
       width: 100%;
       height: 100%;
       border: 0;
-      overflow: hidden;
+      overflow: clip;
       opacity: ${opacity};
       background-color: ${backgroundColor};
       -webkit-user-select: none;
