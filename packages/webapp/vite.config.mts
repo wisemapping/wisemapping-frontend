@@ -46,38 +46,47 @@ const wxmlLoader = () => {
   };
 };
 
-const sitemapMiddleware = () => ({
-  name: 'sitemap-dev-middleware',
-  configureServer(server) {
-    server.middlewares.use('/sitemap.xml', (req, res, next) => {
-      if (req.method && req.method !== 'GET') {
+// Serves /sitemap.xml from the dev server and from `vite preview` (the Playwright specs run against a
+// preview of a build), as api/sitemap.ts does on Vercel.
+const serveSitemap = (middlewares) => {
+  middlewares.use('/sitemap.xml', (req, res, next) => {
+    if (req.method && req.method !== 'GET') {
+      return next();
+    }
+
+    try {
+      const forwardedProto = req.headers['x-forwarded-proto'];
+      const forwardedValue = Array.isArray(forwardedProto) ? forwardedProto[0] : forwardedProto;
+      const protocol =
+        forwardedValue ||
+        ((req.socket as { encrypted?: boolean } | undefined)?.encrypted ? 'https' : 'http');
+      const host = req.headers.host;
+
+      if (!host) {
         return next();
       }
 
-      try {
-        const forwardedProto = req.headers['x-forwarded-proto'];
-        const forwardedValue = Array.isArray(forwardedProto) ? forwardedProto[0] : forwardedProto;
-        const protocol =
-          forwardedValue ||
-          ((req.socket as { encrypted?: boolean } | undefined)?.encrypted ? 'https' : 'http');
-        const host = req.headers.host;
+      const baseUrl = `${protocol}://${host}`;
+      const urls = buildStaticUrls({ baseUrl });
+      const xml = generateSitemapXml(urls);
 
-        if (!host) {
-          return next();
-        }
+      res.statusCode = 200;
+      res.setHeader('Content-Type', 'application/xml');
+      res.end(xml);
+    } catch (error) {
+      console.error('Failed to generate sitemap.xml', error);
+      next(error);
+    }
+  });
+};
 
-        const baseUrl = `${protocol}://${host}`;
-        const urls = buildStaticUrls({ baseUrl });
-        const xml = generateSitemapXml(urls);
-
-        res.statusCode = 200;
-        res.setHeader('Content-Type', 'application/xml');
-        res.end(xml);
-      } catch (error) {
-        console.error('Failed to generate sitemap.xml in dev server', error);
-        next(error);
-      }
-    });
+const sitemapMiddleware = () => ({
+  name: 'sitemap-middleware',
+  configureServer(server) {
+    serveSitemap(server.middlewares);
+  },
+  configurePreviewServer(server) {
+    serveSitemap(server.middlewares);
   },
 });
 

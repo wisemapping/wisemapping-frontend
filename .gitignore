@@ -28,9 +28,6 @@ Thumbs.db
 .cursor
 
 # Test artifacts
-cypress/screenshots
-cypress/videos
-cypress/downloads
 storybook-static
 test-results.json
 
