@@ -86,8 +86,9 @@ describe('HTMLTopicSelected follows the canvas', () => {
     return { harness, topic, overlay, moveTopic };
   };
 
-  // A screenshot of the window taken right after a resize (Cypress shrinks the viewport while it
-  // captures) showed the overlay where the topic was before: it moved two animation frames later.
+  // A screenshot of the window taken right after a resize (a screenshot tool may resize the
+  // viewport while it captures) showed the overlay where the topic was before: it moved two
+  // animation frames later.
   it('moves the overlay with its topic in the same frame when the window is resized', async () => {
     const { overlay, moveTopic } = await selectTopic();
 

@@ -72,7 +72,7 @@ describe('ForgotPasswordPage', () => {
     );
   });
 
-  test('takes 200 characters typed in one burst, as Cypress types them', async () => {
+  test('takes 200 characters typed in one burst', async () => {
     const client = setup();
     const email = screen.getByLabelText(/^Email/) as HTMLInputElement;
 
@@ -151,7 +151,7 @@ describe('ResetPasswordPage', () => {
     await waitFor(() => expect(routerState.navigate).toHaveBeenCalledWith('/c/login'));
   });
 
-  test('takes 200 characters typed in one burst, as Cypress types them', async () => {
+  test('takes 200 characters typed in one burst', async () => {
     const client = setup();
     const password = screen.getByLabelText(/^New password/) as HTMLInputElement;
     const confirm = screen.getByLabelText(/^Confirm new password/) as HTMLInputElement;

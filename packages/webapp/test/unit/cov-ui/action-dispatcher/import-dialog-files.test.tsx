@@ -107,7 +107,7 @@ describe('ImportDialog files', () => {
     expect(description.maxLength).toBe(MAP_DESCRIPTION_MAX_LENGTH);
   });
 
-  test('takes 200 characters typed in one burst, as Cypress types them', async () => {
+  test('takes 200 characters typed in one burst', async () => {
     const { importMap } = setup();
     selectFile(new File(['<map/>'], 'Plan.wxml', { type: 'text/xml' }));
     await waitFor(() => expect(nameInput().value).toBe('Plan'));

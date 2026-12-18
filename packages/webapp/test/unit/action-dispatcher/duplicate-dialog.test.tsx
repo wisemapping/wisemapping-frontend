@@ -107,7 +107,7 @@ describe('DuplicateDialog', () => {
     );
   });
 
-  test('takes 200 characters typed in one burst, as Cypress types them', async () => {
+  test('takes 200 characters typed in one burst', async () => {
     renderDialog(101);
     const title = (await screen.findByDisplayValue('Copy of Original Mindmap')) as HTMLInputElement;
     const description = screen.getByDisplayValue('Original Description') as HTMLInputElement;

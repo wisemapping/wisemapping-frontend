@@ -39,8 +39,8 @@ type FacebookLookupProps = {
  * The Facebook data deletion lookup: finds the account of a Facebook user id. It owns the id
  * field and the lookup result, so that a key re-renders only this lookup, not the accounts page
  * and its filter selects (in development a re-rendered MUI FormControl updates itself from an
- * effect, and characters typed in one burst, as Cypress types them, add up to React's
- * nested-update limit). Give it a new `key` to clear it.
+ * effect, and characters typed in one burst, as a text expander or a script types them, add up
+ * to React's nested-update limit). Give it a new `key` to clear it.
  */
 const FacebookLookup = ({ onLookup, onRemove }: FacebookLookupProps): ReactElement => {
   const intl = useIntl();

@@ -297,7 +297,7 @@ describe('MapsList', () => {
     ).toHaveLength(1);
   });
 
-  test('the search box takes 200 characters typed in one burst, as Cypress types them', async () => {
+  test('the search box takes 200 characters typed in one burst', async () => {
     renderList();
     await screen.findAllByText('Alpha plan');
     const search = screen.getByRole('textbox', { name: 'Search maps' }) as HTMLInputElement;

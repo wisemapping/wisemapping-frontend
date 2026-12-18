@@ -136,3 +136,56 @@ describe('Selection plus buttons on a touch screen', () => {
     expect(reached).not.toHaveBeenCalled();
   });
 });
+
+describe('Selection plus buttons next to other topics', () => {
+  // jsdom lays nothing out: each test gives the topics it needs a screen rectangle.
+  const placeTopic = (harness: Harness, id: number, left: number, top: number) => {
+    const box = { left, top, width: 100, height: 30, right: left + 100, bottom: top + 30 };
+    jest
+      .spyOn(harness.topic(id).get2DElement().getNode(), 'getBoundingClientRect')
+      .mockReturnValue({ ...box, x: left, y: top, toJSON: () => ({}) });
+  };
+
+  // jsdom runs animation frames on a ~16 ms timer; the overlay updates two frames later.
+  const reselect = async (harness: Harness, id: number) => {
+    harness.designer.deselectAll();
+    harness.topic(id).setOnFocus(true);
+    await new Promise((resolve) => {
+      setTimeout(resolve, 100);
+    });
+  };
+
+  it('hides the sibling button where it would cover the topic below', async () => {
+    const { harness, right, bottom } = await open();
+    placeTopic(harness, 1, 200, 100);
+    // 5 px below A, as the layout stacks siblings: the button (11 px below A) would cover it.
+    placeTopic(harness, 3, 200, 135);
+    await reselect(harness, 1);
+
+    expect(bottom.style.display).toBe('none');
+    // A has a child, so its child button is hidden too, as before.
+    expect(right.style.display).toBe('none');
+  });
+
+  it('shows the sibling button when nothing is below', async () => {
+    const { harness, bottom } = await open();
+    placeTopic(harness, 1, 200, 100);
+    placeTopic(harness, 3, 200, 200);
+    await reselect(harness, 1);
+
+    expect(bottom.style.display).toBe('flex');
+  });
+
+  it('hides the sibling button of a tree where it would cover a topic beside', async () => {
+    const TREE = SAMPLE_MAP.replace('version="tango"', 'version="tango" layout="tree"');
+    const { harness, right } = await open(TREE);
+    placeTopic(harness, 1, 200, 100);
+    // 5 px from A on either side, as a tree lays siblings out: the button (26 px from A's edge,
+    // on the side away from the central topic) would cover one of them.
+    placeTopic(harness, 3, 95, 100);
+    placeTopic(harness, 4, 305, 100);
+    await reselect(harness, 1);
+
+    expect(right.style.display).toBe('none');
+  });
+});

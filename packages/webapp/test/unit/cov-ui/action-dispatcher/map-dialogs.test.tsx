@@ -139,7 +139,7 @@ describe('RenameDialog', () => {
     expect(renameMap.mock.calls[0]).toEqual([7, { title: 'Winter plans' }]);
   });
 
-  test('takes 200 characters typed in one burst, as Cypress types them', async () => {
+  test('takes 200 characters typed in one burst', async () => {
     const { renameMap } = setup();
     await screen.findByDisplayValue('Travel plans');
     fireEvent.change(textbox(/Name/), { target: { value: '' } });
@@ -351,7 +351,7 @@ describe('CreateDialog', () => {
     expect(onClose).not.toHaveBeenCalled();
   });
 
-  test('takes 200 characters typed in one burst, as Cypress types them', async () => {
+  test('takes 200 characters typed in one burst', async () => {
     const { createMap } = setup();
 
     expect(await typeInBurst(textbox(/Name/))).toEqual([]);

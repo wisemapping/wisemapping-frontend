@@ -55,6 +55,15 @@ type HelperElements = {
   enterText: HTMLSpanElement;
 };
 
+/** A box in the container's coordinates. */
+type Box = { left: number; top: number; right: number; bottom: number };
+
+/** The plus buttons' diameter, in screen pixels at every zoom. */
+const PLUS_BUTTON_SIZE = 20;
+
+const overlaps = (a: Box, b: Box): boolean =>
+  a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+
 type OverlayGeometry = {
   overlayLeft: number;
   overlayTop: number;
@@ -418,6 +427,8 @@ class HTMLTopicSelected {
     }
 
     const hasChildren = this.withTopic((topic) => topic.getChildren().length > 0) ?? false;
+    // Read before the styles below are written, in the same layout as the geometry.
+    const otherTopics = this.withTopic((topic) => this.otherTopicBoxes(topic)) ?? [];
 
     const colorsUpdated = this.updateColors();
     if (colorsUpdated === false) {
@@ -433,7 +444,34 @@ class HTMLTopicSelected {
     }
     this.updateHelperBox(geometry, hasChildren);
     this.ensurePlusButtons();
-    this.updatePlusButtons(geometry, hasChildren);
+    this.updatePlusButtons(geometry, hasChildren, otherTopics);
+  }
+
+  /**
+   * The boxes of the other topics on the canvas, where a plus button must not go: siblings are
+   * laid out 5 px apart, so the button below a topic (11 px under it) would sit on the next one,
+   * and a click meant for that topic would add a new one instead.
+   */
+  private otherTopicBoxes(topic: Topic): Box[] {
+    const topics = topic.getDesigner()?.getModel().getTopics() ?? [];
+    const containerPosition = this._screenManager.getContainerPosition();
+    return topics.flatMap((other) => {
+      if (other === topic || !other.isVisible()) {
+        return [];
+      }
+      const corners = other.getAbsoluteCornerCoordinates();
+      if (!corners) {
+        return [];
+      }
+      return [
+        {
+          left: corners.topLeft.x - containerPosition.left,
+          top: corners.topLeft.y - containerPosition.top,
+          right: corners.bottomRight.x - containerPosition.left,
+          bottom: corners.bottomRight.y - containerPosition.top,
+        },
+      ];
+    });
   }
 
   private applyOverlayFrame({
@@ -792,8 +830,8 @@ class HTMLTopicSelected {
       rightPlus.style.position = 'absolute';
       rightPlus.style.left = '0px';
       rightPlus.style.top = '0px';
-      rightPlus.style.width = '20px';
-      rightPlus.style.height = '20px';
+      rightPlus.style.width = `${PLUS_BUTTON_SIZE}px`;
+      rightPlus.style.height = `${PLUS_BUTTON_SIZE}px`;
       rightPlus.style.borderRadius = '50%';
       rightPlus.style.color = 'white';
       rightPlus.style.display = 'flex';
@@ -829,8 +867,8 @@ class HTMLTopicSelected {
       bottomPlus.style.position = 'absolute';
       bottomPlus.style.left = '0px';
       bottomPlus.style.top = '0px';
-      bottomPlus.style.width = '20px';
-      bottomPlus.style.height = '20px';
+      bottomPlus.style.width = `${PLUS_BUTTON_SIZE}px`;
+      bottomPlus.style.height = `${PLUS_BUTTON_SIZE}px`;
       bottomPlus.style.borderRadius = '50%';
       bottomPlus.style.color = 'white';
       bottomPlus.style.display = 'flex';
@@ -889,23 +927,34 @@ class HTMLTopicSelected {
     }
   }
 
-  private updatePlusButtons(geometry: OverlayGeometry, hasChildren: boolean): void {
+  private updatePlusButtons(
+    geometry: OverlayGeometry,
+    hasChildren: boolean,
+    otherTopics: Box[],
+  ): void {
     const plusButtonDistance = 26; // 26px distance from topic edge (for right/left buttons)
     const plusButtonDistanceBottom = 11; // 11px distance from topic edge (for bottom button)
+    const half = PLUS_BUTTON_SIZE / 2;
+    // A button that would cover another topic is not shown: Enter and Tab still add the topic.
+    const isClear = (box: Box) => !otherTopics.some((other) => overlaps(box, other));
 
     if (this._rightPlus) {
-      if (geometry.isOnLeft) {
-        // Position 26px from the left edge of the topic
-        this._rightPlus.style.left = `${geometry.topicLeft - plusButtonDistance}px`;
-        this._rightPlus.style.right = 'auto';
-      } else {
-        // Position 26px from the right edge of the topic
-        this._rightPlus.style.left = `${geometry.topicRight + plusButtonDistance}px`;
-        this._rightPlus.style.right = 'auto';
-      }
+      // Centred 26px from the topic's outer edge: its left edge on the left side, else its right.
+      const centerX = geometry.isOnLeft
+        ? geometry.topicLeft - plusButtonDistance
+        : geometry.topicRight + plusButtonDistance;
+      this._rightPlus.style.left = `${centerX}px`;
+      this._rightPlus.style.right = 'auto';
       // Center vertically on the topic - use exact center without rounding for precision
       this._rightPlus.style.top = `${geometry.topicCenterY}px`;
-      const shouldDisplay = geometry.isVertical || !hasChildren;
+      const shouldDisplay =
+        (geometry.isVertical || !hasChildren) &&
+        isClear({
+          left: centerX - half,
+          right: centerX + half,
+          top: geometry.topicCenterY - half,
+          bottom: geometry.topicCenterY + half,
+        });
 
       if (shouldDisplay) {
         this._rightPlus.style.display = 'flex';
@@ -925,8 +974,16 @@ class HTMLTopicSelected {
       // Center horizontally on the topic - use exact center without rounding for precision
       this._bottomPlus.style.left = `${geometry.topicCenterX}px`;
       // Position 11px from the bottom edge of the topic
-      this._bottomPlus.style.top = `${geometry.topicBottom + plusButtonDistanceBottom}px`;
-      const shouldDisplay = !geometry.isVertical || !hasChildren;
+      const top = geometry.topicBottom + plusButtonDistanceBottom;
+      this._bottomPlus.style.top = `${top}px`;
+      const shouldDisplay =
+        (!geometry.isVertical || !hasChildren) &&
+        isClear({
+          left: geometry.topicCenterX - half,
+          right: geometry.topicCenterX + half,
+          top,
+          bottom: top + PLUS_BUTTON_SIZE,
+        });
 
       if (shouldDisplay) {
         this._bottomPlus.style.display = 'flex';

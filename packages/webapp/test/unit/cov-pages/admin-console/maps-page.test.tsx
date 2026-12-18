@@ -192,7 +192,7 @@ describe('MapsManagement', () => {
     expect(lastParams()?.search).toBe('#11');
   });
 
-  test('the search box takes 200 characters typed in one burst, as Cypress types them', async () => {
+  test('the search box takes 200 characters typed in one burst', async () => {
     setup();
     await waitForRows();
     const search = screen.getByPlaceholderText(/Search maps/) as HTMLInputElement;
@@ -405,7 +405,7 @@ describe('MapsManagement', () => {
       expect(description.maxLength).toBe(MAP_DESCRIPTION_MAX_LENGTH);
     });
 
-    test('its fields take 200 characters typed in one burst, as Cypress types them', async () => {
+    test('its fields take 200 characters typed in one burst', async () => {
       setup();
       await waitForRows();
 

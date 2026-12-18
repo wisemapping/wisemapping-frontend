@@ -245,7 +245,7 @@ describe('TopicImagePicker', () => {
 });
 
 describe('icon search typing', () => {
-  it('takes 200 characters typed in one burst, as Cypress types them', async () => {
+  it('takes 200 characters typed in one burst', async () => {
     renderPane(
       <ImageIconTab
         iconModel={property<string | undefined>(undefined)}

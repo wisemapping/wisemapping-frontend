@@ -26,7 +26,7 @@ const config = {
   setupFilesAfterEnv: ['<rootDir>/test/unit/setup.ts'],
   // Tests that type a burst of 200-400 keys (test/unit/burst-typing.ts) re-render the form on
   // each one: under a second or two alone, but past Jest's default 5s when `yarn test` runs
-  // every package, and Cypress, at once.
+  // every package, and the Playwright specs, at once.
   testTimeout: 20000,
   moduleFileExtensions: ['js', 'ts', 'tsx', 'json'],
   transform: {

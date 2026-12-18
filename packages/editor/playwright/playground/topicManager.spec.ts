@@ -46,9 +46,9 @@ test.describe('Topic manager', () => {
     await expect(mapEditor.topic('Child 1 mind Mapping rocks!!')).toBeVisible();
     await expect(mapEditor.topic('Child 2 mind Mapping rocks!!')).toBeVisible();
     await mapEditor.topic('Child 1 mind Mapping rocks!!').click();
-    // The selected topic's "Create sibling topic" button covers the middle of the next sibling:
-    // click Child 2 near its start.
-    await mapEditor.topic('Child 2 mind Mapping rocks!!').click({ position: { x: 4, y: 4 } });
+    // Child 2 sits right below Child 1, where its "Create sibling topic" button would cover it.
+    await expect(page.getByLabel('Create sibling topic').filter({ visible: true })).toHaveCount(0);
+    await mapEditor.topic('Child 2 mind Mapping rocks!!').click();
     await mapEditor.expectScreenshot('addChildNodeSortcut');
   });
 

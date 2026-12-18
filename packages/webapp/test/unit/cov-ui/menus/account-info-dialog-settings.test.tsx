@@ -99,7 +99,7 @@ describe('AccountInfoDialog personal info', () => {
     await waitFor(() => expect(onClose).toHaveBeenCalledTimes(1));
   });
 
-  test('takes 200 characters typed in one burst, as Cypress types them', async () => {
+  test('takes 200 characters typed in one burst', async () => {
     const { client } = setup();
     await waitFor(() => expect(field('firstname').value).toBe('Jane'));
     type('firstname', '');
@@ -178,7 +178,7 @@ describe('AccountInfoDialog password', () => {
     await waitFor(() => expect(onClose).toHaveBeenCalledTimes(1));
   });
 
-  test('takes a password typed in one burst, as Cypress types it', async () => {
+  test('takes a password typed in one burst', async () => {
     const { client } = await openPasswordTab();
 
     // The fields take at most 39 characters.
@@ -271,7 +271,7 @@ describe('AccountInfoDialog account settings', () => {
     expect(screen.queryByText('Are you absolutely sure?')).toBeNull();
   });
 
-  test('takes 200 characters typed in one burst into the confirmation, as Cypress types them', async () => {
+  test('takes 200 characters typed in one burst into the confirmation', async () => {
     const { client } = await openSettingsTab();
     fireEvent.click(screen.getByRole('button', { name: 'Delete Account' }));
     await screen.findByText('Are you absolutely sure?');

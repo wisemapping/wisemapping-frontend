@@ -62,8 +62,8 @@ type ShareFieldProps = {
 /*
  * The text fields are memoised: a key re-renders only the field typed in. In development MUI's
  * FormControl (inside each TextField) updates itself from an effect after each of its renders;
- * with every field re-rendered on each key, characters typed in one burst (as Cypress types
- * them) add up to React's nested-update limit.
+ * with every field re-rendered on each key, characters typed in one burst (as a text expander or
+ * a script types them) add up to React's nested-update limit.
  */
 const EmailsField = React.memo(function EmailsField({
   value,
