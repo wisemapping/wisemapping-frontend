@@ -257,18 +257,6 @@
       "value": "説明"
     }
   ],
-  "editor-panel.deeplink-copied": [
-    {
-      "type": 0,
-      "value": "トピックへのリンクをクリップボードにコピーしました"
-    }
-  ],
-  "editor-panel.deeplink-copy-failed": [
-    {
-      "type": 0,
-      "value": "リンクをクリップボードにコピーできませんでした"
-    }
-  ],
   "editor-panel.font-family-default": [
     {
       "type": 0,
@@ -327,12 +315,6 @@
     {
       "type": 0,
       "value": "背景"
-    }
-  ],
-  "editor-panel.tooltip-copy-node-link": [
-    {
-      "type": 0,
-      "value": "トピックへのリンクをコピー"
     }
   ],
   "editor-panel.tooltip-relationship-style": [
@@ -1495,10 +1477,28 @@
       "value": "形状"
     }
   ],
+  "visualization-toolbar.deeplink-copied": [
+    {
+      "type": 0,
+      "value": "トピックへのリンクをクリップボードにコピーしました"
+    }
+  ],
+  "visualization-toolbar.deeplink-copy-failed": [
+    {
+      "type": 0,
+      "value": "リンクをクリップボードにコピーできませんでした"
+    }
+  ],
   "visualization-toolbar.tooltip-collapse-all": [
     {
       "type": 0,
       "value": "すべてのノードを折りたたむ"
+    }
+  ],
+  "visualization-toolbar.tooltip-copy-node-link": [
+    {
+      "type": 0,
+      "value": "トピックへのリンクをコピー"
     }
   ],
   "visualization-toolbar.tooltip-expand-all": [

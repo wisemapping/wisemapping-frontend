@@ -719,13 +719,13 @@
   "visualization-toolbar.tooltip-zoom-to-fit": {
     "defaultMessage": "Zoom anpassen"
   },
-  "editor-panel.deeplink-copied": {
+  "visualization-toolbar.deeplink-copied": {
     "defaultMessage": "Link zum Thema in die Zwischenablage kopiert"
   },
-  "editor-panel.deeplink-copy-failed": {
+  "visualization-toolbar.deeplink-copy-failed": {
     "defaultMessage": "Der Link konnte nicht in die Zwischenablage kopiert werden"
   },
-  "editor-panel.tooltip-copy-node-link": {
+  "visualization-toolbar.tooltip-copy-node-link": {
     "defaultMessage": "Link zum Thema kopieren"
   },
   "shortcut-help-pane.find-in-map": {

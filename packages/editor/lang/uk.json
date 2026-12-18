@@ -719,13 +719,13 @@
   "visualization-toolbar.tooltip-zoom-to-fit": {
     "defaultMessage": "Підігнати масштаб"
   },
-  "editor-panel.deeplink-copied": {
+  "visualization-toolbar.deeplink-copied": {
     "defaultMessage": "Посилання на тему скопійовано в буфер обміну"
   },
-  "editor-panel.deeplink-copy-failed": {
+  "visualization-toolbar.deeplink-copy-failed": {
     "defaultMessage": "Не вдалося скопіювати посилання в буфер обміну"
   },
-  "editor-panel.tooltip-copy-node-link": {
+  "visualization-toolbar.tooltip-copy-node-link": {
     "defaultMessage": "Копіювати посилання на тему"
   },
   "shortcut-help-pane.find-in-map": {

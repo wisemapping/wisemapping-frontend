@@ -257,18 +257,6 @@
       "value": "الوصف"
     }
   ],
-  "editor-panel.deeplink-copied": [
-    {
-      "type": 0,
-      "value": "تم نسخ رابط الموضوع إلى الحافظة"
-    }
-  ],
-  "editor-panel.deeplink-copy-failed": [
-    {
-      "type": 0,
-      "value": "تعذّر نسخ الرابط إلى الحافظة"
-    }
-  ],
   "editor-panel.font-family-default": [
     {
       "type": 0,
@@ -327,12 +315,6 @@
     {
       "type": 0,
       "value": "الخلفية"
-    }
-  ],
-  "editor-panel.tooltip-copy-node-link": [
-    {
-      "type": 0,
-      "value": "نسخ رابط الموضوع"
     }
   ],
   "editor-panel.tooltip-relationship-style": [
@@ -1495,10 +1477,28 @@
       "value": "الشكل"
     }
   ],
+  "visualization-toolbar.deeplink-copied": [
+    {
+      "type": 0,
+      "value": "تم نسخ رابط الموضوع إلى الحافظة"
+    }
+  ],
+  "visualization-toolbar.deeplink-copy-failed": [
+    {
+      "type": 0,
+      "value": "تعذّر نسخ الرابط إلى الحافظة"
+    }
+  ],
   "visualization-toolbar.tooltip-collapse-all": [
     {
       "type": 0,
       "value": "طي جميع العقد"
+    }
+  ],
+  "visualization-toolbar.tooltip-copy-node-link": [
+    {
+      "type": 0,
+      "value": "نسخ رابط الموضوع"
     }
   ],
   "visualization-toolbar.tooltip-expand-all": [

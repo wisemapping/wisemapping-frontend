@@ -257,18 +257,6 @@
       "value": "Descrição"
     }
   ],
-  "editor-panel.deeplink-copied": [
-    {
-      "type": 0,
-      "value": "Link para o tópico copiado para a área de transferência"
-    }
-  ],
-  "editor-panel.deeplink-copy-failed": [
-    {
-      "type": 0,
-      "value": "Não foi possível copiar o link para a área de transferência"
-    }
-  ],
   "editor-panel.font-family-default": [
     {
       "type": 0,
@@ -327,12 +315,6 @@
     {
       "type": 0,
       "value": "Fundo"
-    }
-  ],
-  "editor-panel.tooltip-copy-node-link": [
-    {
-      "type": 0,
-      "value": "Copiar link para o tópico"
     }
   ],
   "editor-panel.tooltip-relationship-style": [
@@ -1495,10 +1477,28 @@
       "value": "Forma"
     }
   ],
+  "visualization-toolbar.deeplink-copied": [
+    {
+      "type": 0,
+      "value": "Link para o tópico copiado para a área de transferência"
+    }
+  ],
+  "visualization-toolbar.deeplink-copy-failed": [
+    {
+      "type": 0,
+      "value": "Não foi possível copiar o link para a área de transferência"
+    }
+  ],
   "visualization-toolbar.tooltip-collapse-all": [
     {
       "type": 0,
       "value": "Recolher Todos os Nós"
+    }
+  ],
+  "visualization-toolbar.tooltip-copy-node-link": [
+    {
+      "type": 0,
+      "value": "Copiar link para o tópico"
     }
   ],
   "visualization-toolbar.tooltip-expand-all": [

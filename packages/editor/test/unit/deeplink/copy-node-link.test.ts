@@ -22,8 +22,7 @@
 import type { IntlShape } from 'react-intl';
 import type ActionConfig from '../../../src/classes/action/action-config';
 import type Editor from '../../../src/classes/model/editor';
-import type { SelectionSnapshot } from '../../../src/hooks/useSelection';
-import { buildEditorPanelConfig } from '../../../src/components/editor-toolbar/configBuilder';
+import { buildCopyNodeLinkConfig } from '../../../src/components/visualization-toolbar/copy-node-link';
 
 const notify = jest.fn();
 jest.mock('@wisemapping/mindplot', () => ({
@@ -35,7 +34,7 @@ jest.mock('@wisemapping/mindplot', () => ({
 }));
 
 // react-intl ships ESM only and this package's jest config does not transform
-// node_modules, so the transitive imports in configBuilder need a stand-in.
+// node_modules, so its imports need a stand-in.
 jest.mock('react-intl', () => ({
   useIntl: () => ({
     formatMessage: ({ defaultMessage }: { defaultMessage?: string }) => defaultMessage ?? '',
@@ -65,25 +64,15 @@ const makeModel = (selectedIds: number[]): Editor =>
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
   }) as any as Editor;
 
-// `buildEditorPanelConfig` takes a useSelection snapshot alongside the model,
-// so the two have to agree on how much is selected.
-const selectionOf = (selectedIds: number[]): SelectionSnapshot => ({
-  topicCount: selectedIds.length,
-  relationshipCount: 0,
-  isMapLoaded: true,
-});
-
-const buildConfig = (
+const findCopyEntry = (
   selectedIds: number[],
   getDeepLink?: (nodeId: number) => string,
-): ActionConfig[] =>
-  buildEditorPanelConfig(makeModel(selectedIds), intl, selectionOf(selectedIds), getDeepLink);
-
-const findCopyEntry = (config: ActionConfig[]): ActionConfig => {
-  const entry = config.find((c) => c['data-testid'] === 'copy-node-link-button');
-  expect(entry).toBeDefined();
-  return entry!;
-};
+  isPublicOrEmbedded = false,
+): ActionConfig =>
+  buildCopyNodeLinkConfig(makeModel(selectedIds), intl, getDeepLink, {
+    selectedTopicCount: selectedIds.length,
+    isPublicOrEmbedded,
+  });
 
 describe('Copy link to node toolbar entry', () => {
   let writeText: jest.Mock;
@@ -98,28 +87,34 @@ describe('Copy link to node toolbar entry', () => {
   });
 
   it('is hidden when the host does not supply getDeepLink', () => {
-    const entry = findCopyEntry(buildConfig([5]));
+    const entry = findCopyEntry([5]);
 
     expect(entry.visible).toBe(false);
     expect(entry.disabled!()).toBe(true);
   });
 
+  it('is hidden on a public or embedded page: its link would open the editor', () => {
+    const entry = findCopyEntry([5], (id) => `https://host/n/${id}`, true);
+
+    expect(entry.visible).toBe(false);
+  });
+
   it('is disabled while nothing is selected', () => {
-    const entry = findCopyEntry(buildConfig([], (id) => `https://host/n/${id}`));
+    const entry = findCopyEntry([], (id) => `https://host/n/${id}`);
 
     expect(entry.visible).toBe(true);
     expect(entry.disabled!()).toBe(true);
   });
 
   it('is disabled for a multi-node selection -- a link names one node', () => {
-    const entry = findCopyEntry(buildConfig([5, 6], (id) => `https://host/n/${id}`));
+    const entry = findCopyEntry([5, 6], (id) => `https://host/n/${id}`);
 
     expect(entry.disabled!()).toBe(true);
   });
 
   it('copies the link for the selected node and notifies', async () => {
     const getDeepLink = jest.fn((id: number) => `https://host/c/maps/3/edit?node=${id}`);
-    const entry = findCopyEntry(buildConfig([12], getDeepLink));
+    const entry = findCopyEntry([12], getDeepLink);
 
     expect(entry.disabled!()).toBe(false);
     entry.onClick!(undefined as unknown as React.MouseEvent<HTMLElement>);
@@ -135,7 +130,7 @@ describe('Copy link to node toolbar entry', () => {
     writeText.mockRejectedValue(new Error('denied'));
     jest.spyOn(console, 'error').mockImplementation();
 
-    const entry = findCopyEntry(buildConfig([12], (id) => `https://host/n/${id}`));
+    const entry = findCopyEntry([12], (id) => `https://host/n/${id}`);
     entry.onClick!(undefined as unknown as React.MouseEvent<HTMLElement>);
     await Promise.resolve();
     await Promise.resolve();
@@ -148,7 +143,7 @@ describe('Copy link to node toolbar entry', () => {
     Object.defineProperty(navigator, 'clipboard', { configurable: true, value: undefined });
     jest.spyOn(console, 'error').mockImplementation();
 
-    const entry = findCopyEntry(buildConfig([12], (id) => `https://host/n/${id}`));
+    const entry = findCopyEntry([12], (id) => `https://host/n/${id}`);
     entry.onClick!(undefined as unknown as React.MouseEvent<HTMLElement>);
 
     expect(notify).toHaveBeenCalledWith('Could not copy the link to the clipboard');

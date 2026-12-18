@@ -128,12 +128,6 @@
   "creator-info-pane.description": {
     "defaultMessage": "Description"
   },
-  "editor-panel.deeplink-copied": {
-    "defaultMessage": "Link to node copied to clipboard"
-  },
-  "editor-panel.deeplink-copy-failed": {
-    "defaultMessage": "Could not copy the link to the clipboard"
-  },
   "editor-panel.font-family-default": {
     "defaultMessage": "Default"
   },
@@ -163,9 +157,6 @@
   },
   "editor-panel.tooltip-canvas-style": {
     "defaultMessage": "Background"
-  },
-  "editor-panel.tooltip-copy-node-link": {
-    "defaultMessage": "Copy Link to Node"
   },
   "editor-panel.tooltip-relationship-style": {
     "defaultMessage": "Relationship Style"
@@ -737,8 +728,17 @@
   "unified-styling.tab.shape": {
     "defaultMessage": "Shape"
   },
+  "visualization-toolbar.deeplink-copied": {
+    "defaultMessage": "Link to node copied to clipboard"
+  },
+  "visualization-toolbar.deeplink-copy-failed": {
+    "defaultMessage": "Could not copy the link to the clipboard"
+  },
   "visualization-toolbar.tooltip-collapse-all": {
     "defaultMessage": "Collapse All Nodes"
+  },
+  "visualization-toolbar.tooltip-copy-node-link": {
+    "defaultMessage": "Copy Link to Node"
   },
   "visualization-toolbar.tooltip-expand-all": {
     "defaultMessage": "Expand All Nodes"
