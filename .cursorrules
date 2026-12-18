@@ -139,7 +139,7 @@ import ThemeToggle from '../common/theme-toggle/ThemeToggle'; // ❌ Redundant
 ## 6. Testing
 
 - Unit tests: `*.test.ts` or `*.test.tsx`
-- Integration tests: Cypress
+- Integration tests: Playwright (`packages/*/playwright/`, see CLAUDE.md)
 - Aim for good coverage on critical paths
 
 ## 7. TypeScript Type Safety (CRITICAL)

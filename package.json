@@ -65,7 +65,7 @@
     "packages/webapp/{eslint.config.mjs,vite.config.mts}": [
       "sh -c 'cd packages/webapp && eslint \"$@\"' eslint"
     ],
-    "packages/webapp/{cypress/**/*,cypress.config}.ts": [
+    "packages/webapp/{playwright/**/*,playwright.config}.ts": [
       "sh -c 'cd packages/webapp && eslint \"$@\"' eslint",
       "prettier --check"
     ],

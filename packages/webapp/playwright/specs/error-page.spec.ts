@@ -15,16 +15,21 @@
  *   See the License for the specific language governing permissions and
  *   limitations under the License.
  */
+import { expect, test } from '../fixtures';
 
-/// <reference types="cypress" />
-
-describe('Embed Page', () => {
-  beforeEach(() => {
-    cy.visit('/c/maps/1/embed');
-    cy.waitForEditorLoaded();
-  });
-
-  it('page loaded', () => {
-    cy.screenshot('embed-page');
+test.describe('Error page', () => {
+  test('an unknown route shows the 404 page, with a way home and back', async ({
+    app,
+    page,
+    pageConsole,
+  }) => {
+    // The catch-all route logs the 404 it shows.
+    pageConsole.expectError('Page not found error (catch-all route)');
+    pageConsole.expectError('Exception details: 404');
+    await page.goto('/c/this-route-does-not-exist');
+    await app.waitForPage();
+    await expect(page.getByText("We can't find that page.")).toBeVisible();
+    await expect(page.getByText('Go to Home')).toBeVisible();
+    await expect(page.getByText('Go Back')).toBeVisible();
   });
 });

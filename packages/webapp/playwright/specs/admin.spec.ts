@@ -15,19 +15,28 @@
  *   See the License for the specific language governing permissions and
  *   limitations under the License.
  */
+import { expect, test } from '../fixtures';
 
-/// <reference types="cypress" />
-
-describe('Reset Password Page', () => {
-  it('renders invalid link error when no token is provided', () => {
-    cy.visit('/c/reset-password');
-    cy.waitForPageLoaded();
-    cy.screenshot('reset-password-no-token');
+test.describe('Admin console', () => {
+  test('/c/admin opens the accounts page', async ({ app, page }) => {
+    await page.goto('/c/admin');
+    await app.waitForPage();
+    await expect(page).toHaveURL(/\/c\/admin\/accounts/);
   });
 
-  it('renders change password form when a token is provided', () => {
-    cy.visit('/c/reset-password?token=test-token');
-    cy.waitForPageLoaded();
-    cy.screenshot('reset-password-with-token');
+  for (const page of ['accounts', 'maps']) {
+    test(`the ${page} page lists its rows`, async ({ app, page: browserPage }) => {
+      await browserPage.goto(`/c/admin/${page}`);
+      await app.waitForPage();
+      await expect(
+        browserPage.locator('.MuiTableBody-root .MuiTableRow-root').first(),
+      ).toBeVisible();
+    });
+  }
+
+  test('the system page shows its cards', async ({ app, page }) => {
+    await page.goto('/c/admin/system');
+    await app.waitForPage();
+    await expect(page.locator('.MuiCard-root').first()).toBeVisible();
   });
 });
