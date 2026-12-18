@@ -72,6 +72,8 @@ export type { ModelUpdateEvent } from './components/DesignerUndoManager';
 export type { LayoutType, OrientationType } from './components/layout/LayoutType';
 export type { FontStyleType } from './components/FontStyleType';
 export type { FontWeightType } from './components/FontWeightType';
+export type { TopicMove } from './components/util/topicReorder';
+export { orderedSiblings } from './components/util/topicReorder';
 
 export {
   Mindmap,

@@ -1019,7 +1019,7 @@ class Designer extends EventDispispatcher<DesignerEvents> {
     }
   }
 
-  private _createSiblingModel(topic: Topic): NodeModel | undefined {
+  private _createSiblingModel(topic: Topic, before = false): NodeModel | undefined {
     let result: NodeModel | undefined;
     let model: NodeModel;
     const parentTopic = topic.getOutgoingConnectedTopic();
@@ -1035,7 +1035,11 @@ class Designer extends EventDispispatcher<DesignerEvents> {
       const currentOrder = topic.getOrder();
       let newOrder: number;
 
-      if (currentOrder !== undefined) {
+      if (currentOrder !== undefined && before) {
+        // Insert at the current topic's order: the layout's insert shifts it, and the siblings
+        // after it, one slot down (two under the balanced sorter, keeping their side).
+        newOrder = currentOrder;
+      } else if (currentOrder !== undefined) {
         // Insert right after the current topic. The parent's sorter decides what that
         // order is: usually currentOrder + 1, but the central topic's balanced sorter
         // encodes the side in the order parity, so there it is currentOrder + 2.
@@ -1954,6 +1958,106 @@ class Designer extends EventDispispatcher<DesignerEvents> {
     // Indenting under a collapsed sibling would hide the topic the user just
     // moved, so make sure it stays on screen and selected.
     this.revealNode(topic);
+    return true;
+  }
+
+  // Editing a given topic, rather than the selection: what an outline of the map does. Each
+  // call is one undo step, and does nothing on a read-only map.
+
+  /**
+   * Adds a child to `parent` where the map adds one (Tab on the map), with `text`, and selects
+   * it. A collapsed parent is expanded in the same undo step. Answers the new topic's id, or
+   * undefined when the map is read-only.
+   */
+  addChildTopic(parent: Topic, text?: string): number | undefined {
+    if (this.isReadOnly()) {
+      return undefined;
+    }
+    const model = this._createChildModel(parent);
+    if (text !== undefined) {
+      model.setText(text);
+    }
+    this._actionDispatcher.addTopics([model], [parent.getId()]);
+    return model.getId();
+  }
+
+  /**
+   * Adds a sibling right after `topic`, or right before it with `before`, with `text`, and
+   * selects it. A topic with no parent (the central topic, a floating topic) gets a child
+   * instead, as Enter does on the map. Answers the new topic's id, or undefined when the map
+   * is read-only.
+   */
+  addSiblingTopic(
+    topic: Topic,
+    options: { before?: boolean; text?: string } = {},
+  ): number | undefined {
+    if (this.isReadOnly()) {
+      return undefined;
+    }
+    const parent = topic.getOutgoingConnectedTopic();
+    if (!parent) {
+      return this.addChildTopic(topic, options.text);
+    }
+    const model = this._createSiblingModel(topic, options.before ?? false);
+    if (!model) {
+      return undefined;
+    }
+    if (options.text !== undefined) {
+      model.setText(options.text);
+    }
+    this._actionDispatcher.addTopics([model], [parent.getId()]);
+    return model.getId();
+  }
+
+  /**
+   * Sets the text of `topic` (topic text is plain; its font and colour stay); empty or blank
+   * text clears it. Answers false, changing nothing, when the map is read-only or the text is
+   * the same.
+   */
+  renameTopic(topic: Topic, text: string): boolean {
+    if (this.isReadOnly()) {
+      return false;
+    }
+    const newText = text.trim().length === 0 ? undefined : text;
+    if (topic.getModel().getText() === newText) {
+      return false;
+    }
+    this._actionDispatcher.changeTextToTopic([topic.getId()], text);
+    return true;
+  }
+
+  /**
+   * Collapses or expands the branch of `topic`. Answers false, changing nothing, when the map
+   * is read-only, the topic is the central one or has no children, or the branch is already
+   * so.
+   */
+  setBranchCollapsed(topic: Topic, collapsed: boolean): boolean {
+    if (
+      this.isReadOnly() ||
+      topic.isCentralTopic() ||
+      topic.getChildren().length === 0 ||
+      topic.areChildrenShrunken() === collapsed
+    ) {
+      return false;
+    }
+    this._actionDispatcher.shrinkBranch([topic.getId()], collapsed);
+    return true;
+  }
+
+  /**
+   * Deletes `topics` with their branches, in one undo step. The central topic is never
+   * deleted. Answers false, changing nothing, when the map is read-only or no topic is left
+   * to delete.
+   */
+  deleteTopics(topics: Topic[]): boolean {
+    if (this.isReadOnly()) {
+      return false;
+    }
+    const ids = topics.filter((topic) => !topic.isCentralTopic()).map((topic) => topic.getId());
+    if (ids.length === 0) {
+      return false;
+    }
+    this._actionDispatcher.deleteEntities(ids, []);
     return true;
   }
 

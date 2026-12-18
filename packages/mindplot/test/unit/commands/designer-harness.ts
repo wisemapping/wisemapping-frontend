@@ -24,6 +24,7 @@
  * per file), as the other designer tests do.
  */
 import Designer from '../../../src/components/Designer';
+import type EditorRenderMode from '../../../src/components/EditorRenderMode';
 import type LinkIcon from '../../../src/components/LinkIcon';
 import type NoteIcon from '../../../src/components/NoteIcon';
 import type Topic from '../../../src/components/Topic';
@@ -124,10 +125,11 @@ export type Harness = {
 export const buildDesigner = async (
   xml: string = SAMPLE_MAP,
   container: HTMLDivElement = document.body.appendChild(document.createElement('div')),
+  mode: EditorRenderMode = 'edition-owner',
 ): Promise<Harness> => {
   const designer = new Designer({
     zoom: 1,
-    mode: 'edition-owner',
+    mode,
     divContainer: container,
     widgetManager: new StubWidgetManager(),
   });
