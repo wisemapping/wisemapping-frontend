@@ -231,10 +231,9 @@ class NodePropertyBuilder {
   getFontColorModel(): NodeProperty<string | undefined> {
     if (!this.fontColorModel)
       this.fontColorModel = {
-        getValue: () => {
-          const variant = this.designer.getThemeVariant();
-          return this.uniqueOrUndefined((node) => node.getFontColor(variant));
-        },
+        // The topic's own colour: undefined when the theme decides, which the colour picker shows as
+        // its "Default color" choice and the font editor as nothing to reset.
+        getValue: () => this.uniqueOrUndefined((node) => node.getModel().getFontColor()),
         setValue: (hex: string | undefined) => this.designer.changeFontColor(hex),
       };
     return this.fontColorModel;
@@ -282,12 +281,12 @@ class NodePropertyBuilder {
   getFontFamilyModel(): NodeProperty<string | undefined> {
     if (!this.fontFamilyModel)
       this.fontFamilyModel = {
-        getValue: () => this.uniqueOrUndefined((node) => node.getFontFamily()),
-        setValue: (value: string | undefined) => {
-          if (value) {
-            this.designer.changeFontFamily(value);
-          }
-        },
+        // The topic's own family: undefined when the theme decides, so the font editor can tell a
+        // customized topic (and offer Reset to Default) from a themed one.
+        getValue: () => this.uniqueOrUndefined((node) => node.getModel().getFontFamily()),
+        // undefined or an empty choice clears the family back to the theme's (Reset to Default,
+        // "Default" in the family select).
+        setValue: (value: string | undefined) => this.designer.changeFontFamily(value || undefined),
       };
     return this.fontFamilyModel;
   }
