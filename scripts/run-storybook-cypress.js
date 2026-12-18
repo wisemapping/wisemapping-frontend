@@ -1,6 +1,6 @@
 /**
  * Starts a dev server (Storybook by default) on PORT, runs Cypress against it and stops it.
- * Used by the `test:integration` and `test:visual*` scripts of web2d, mindplot and editor.
+ * Used by the `test:integration` and `test:visual*` scripts of the editor.
  *
  *   PORT=6107 node ../../scripts/run-storybook-cypress.js
  *   PORT=8081 node ../../scripts/run-storybook-cypress.js --server 'vite --port 8081 --host 127.0.0.1'

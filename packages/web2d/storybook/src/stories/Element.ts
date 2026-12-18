@@ -47,8 +47,8 @@ export type EventRegistrationArgs = EventArgs & {
 
 type Log = (entry: string) => void;
 
-// Optional on-page log of the events received, as "<element>:<type>" items, so Cypress can assert
-// the event wiring (Storybook actions are only visible in the manager UI).
+// Optional on-page log of the events received, as "<element>:<type>" items, so the Playwright
+// specs can assert the event wiring (Storybook actions are only visible in the manager UI).
 const createEventLog = (divElem: HTMLDivElement, enabled: boolean): Log => {
   if (!enabled) {
     return () => {};

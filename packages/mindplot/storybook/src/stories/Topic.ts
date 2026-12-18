@@ -32,8 +32,10 @@ import LayoutEventBus from '../../../src/components/layout/LayoutEventBus';
 
 // The stories render a lone topic, without a Designer. The note and link icons get the designer
 // from the topic (NodeOption.designer) to register their tooltips and edit handlers: this one
-// provides those as no-ops, and the story's own layout event bus.
-const storyDesignerFor = (layoutEventBus: LayoutEventBus): Designer =>
+// provides those as no-ops, and the story's own layout event bus. An editable topic also asks it
+// to select the topic on click (it only focuses the topic, as a topic without a designer does),
+// records nothing as selected, and gives the container that the text editor opens next to.
+const storyDesignerFor = (layoutEventBus: LayoutEventBus, container: HTMLDivElement): Designer =>
   ({
     getWidgetManager: () => ({
       configureTooltipForNode: () => {},
@@ -41,6 +43,9 @@ const storyDesignerFor = (layoutEventBus: LayoutEventBus): Designer =>
     }),
     fireEvent: () => {},
     getLayoutEventBus: () => layoutEventBus,
+    selectOnClick: (topic: Topic, focus: boolean) => topic.setOnFocus(focus),
+    getModel: () => ({ setTopicSelected: () => {} }),
+    getContainer: () => container,
   }) as unknown as Designer;
 
 const registerRefreshHook = (topic: Topic) => {
@@ -150,7 +155,12 @@ const createTopic = (
   mindmap.addBranch(model);
   const centralTopic = new CentralTopic(
     model,
-    { readOnly, topicEventDispatcher, designer: storyDesignerFor(layoutEventBus), layoutEventBus },
+    {
+      readOnly,
+      topicEventDispatcher,
+      designer: storyDesignerFor(layoutEventBus, divElem),
+      layoutEventBus,
+    },
     'light',
   ); // Default to light for storybook
   workspace.append(centralTopic);

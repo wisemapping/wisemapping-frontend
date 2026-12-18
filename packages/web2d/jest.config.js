@@ -25,8 +25,14 @@ const config = {
   },
   // jsdom has no layout: getBBox, getScreenCTM, getComputedTextLength and ResizeObserver are faked.
   setupFiles: ['<rootDir>/test/setup.ts'],
-  // Unit tests only: Cypress specs and Storybook stories run elsewhere.
-  testPathIgnorePatterns: ['/node_modules/', '/dist/', '/cypress/', '/__tests__/', '/storybook/'],
+  // Unit tests only: Playwright specs and Storybook stories run elsewhere.
+  testPathIgnorePatterns: [
+    '/node_modules/',
+    '/dist/',
+    '/playwright/',
+    '/__tests__/',
+    '/storybook/',
+  ],
   collectCoverageFrom: ['src/**/*.ts', '!src/**/*.d.ts', '!src/index.ts'],
   coverageReporters: ['text-summary', 'lcov', 'json-summary'],
   // Set at the measured baseline (rounded down). Ratchet these up as coverage improves; never lower them.

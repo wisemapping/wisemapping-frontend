@@ -5,16 +5,16 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import js from '@eslint/js';
 import { createNodeResolver, importX } from 'eslint-plugin-import-x';
-import cypress from 'eslint-plugin-cypress';
+import playwright from 'eslint-plugin-playwright';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-// Build and tool configs, loaded by Node (eslint, vite, cypress, jest, storybook) rather than bundled.
+// Build and tool configs, loaded by Node (eslint, vite, playwright, jest, storybook) rather than bundled.
 const toolConfigFiles = [
   'eslint.config.mjs',
   'vite.config.mts',
-  'cypress.config.ts',
+  'playwright.config.ts',
   'jest.config.js',
   '.storybook/**/*.{mjs,ts}',
 ];
@@ -27,7 +27,8 @@ export default defineConfig([
       'coverage/**',
       '*.min.js',
       '**/*.d.ts',
-      'cypress/**',
+      'playwright/test-results/**',
+      'playwright/report/**',
       'storybook/**',
     ],
   },
@@ -41,10 +42,6 @@ export default defineConfig([
       importX.flatConfigs.recommended,
       tseslint.configs.recommended,
     ],
-
-    plugins: {
-      cypress,
-    },
 
     languageOptions: {
       globals: {
@@ -63,7 +60,6 @@ export default defineConfig([
     },
 
     rules: {
-      ...cypress.configs.recommended.rules,
       'no-restricted-syntax': 'off',
       'no-underscore-dangle': 'off',
       'no-plusplus': 'off',
@@ -120,6 +116,22 @@ export default defineConfig([
         'error',
         { devDependencies: true, packageDir: [__dirname, path.join(__dirname, '../..')] },
       ],
+    },
+  },
+  {
+    // The Playwright specs and fixtures, held to eslint-plugin-playwright's recommended rules.
+    files: ['playwright/**/*.ts'],
+    extends: [
+      js.configs.recommended,
+      tseslint.configs.recommended,
+      playwright.configs['flat/recommended'],
+    ],
+    languageOptions: {
+      globals: globals.node,
+    },
+    rules: {
+      // storybook.expectScreenshot() is an assertion (toHaveScreenshot).
+      'playwright/expect-expect': ['error', { assertFunctionNames: ['expectScreenshot'] }],
     },
   },
   {
