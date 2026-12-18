@@ -319,18 +319,19 @@ describe('AppBar starred', () => {
   it('shows the starred state and toggles it', async () => {
     const mapInfo = createMapInfo({ isStarred: jest.fn(() => Promise.resolve(true)) });
     renderAppBar({ mapInfo });
-    await waitFor(() => expect(mapInfo.isStarred).toHaveBeenCalled());
-    await act(async () => undefined);
+    // The star shows the state once it is read: grey until then.
+    const starColor = () => button('Starred').querySelector('svg')?.style.color;
+    await waitFor(() => expect(starColor()).not.toBe('gray'));
 
     fireEvent.click(button('Starred'));
 
     expect(mapInfo.updateStarred).toHaveBeenCalledWith(false);
     expect(trackAppBarAction).toHaveBeenCalledWith('starred', 'unstar');
-    await act(async () => undefined);
+    await waitFor(() => expect(starColor()).toBe('gray'));
 
     fireEvent.click(button('Starred'));
     expect(mapInfo.updateStarred).toHaveBeenLastCalledWith(true);
-    await act(async () => undefined);
+    await waitFor(() => expect(starColor()).not.toBe('gray'));
   });
 
   it('logs a failure to read the starred state', async () => {
