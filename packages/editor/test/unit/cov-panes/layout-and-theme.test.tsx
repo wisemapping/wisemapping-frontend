@@ -88,6 +88,25 @@ describe('LayoutSelector', () => {
     expect(layoutModel.setValue).toHaveBeenCalledWith('mindmap');
   });
 
+  it('offers each layout as a button that says which one is chosen', () => {
+    const { model } = fakeModel();
+    renderPane(
+      <LayoutSelector
+        closeModal={jest.fn()}
+        layoutModel={property<LayoutType>('mindmap')}
+        model={model}
+      />,
+    );
+    const pressed = (name: RegExp) =>
+      screen.getByRole('button', { name }).getAttribute('aria-pressed');
+    expect(pressed(/^Mindmap/)).toBe('true');
+    expect(pressed(/^Tree/)).toBe('false');
+
+    fireEvent.click(screen.getByRole('button', { name: /^Tree/ }));
+    expect(pressed(/^Mindmap/)).toBe('false');
+    expect(pressed(/^Tree/)).toBe('true');
+  });
+
   it('discards the choice on Cancel', () => {
     const layoutModel = property<LayoutType>('mindmap');
     const closeModal = jest.fn();
@@ -166,6 +185,18 @@ describe('ThemeEditor', () => {
 
     expect(themeModel.setValue).toHaveBeenCalledWith(id);
     expect(closeModal).toHaveBeenCalledTimes(1);
+  });
+
+  it('offers each theme as a button that says which one is chosen', () => {
+    renderPane(<ThemeEditor closeModal={jest.fn()} themeModel={property<ThemeType>('ocean')} />);
+    const pressed = (name: RegExp) =>
+      screen.getByRole('button', { name }).getAttribute('aria-pressed');
+    expect(pressed(/^Ocean/)).toBe('true');
+    expect(pressed(/^Robot/)).toBe('false');
+
+    fireEvent.click(screen.getByRole('button', { name: /^Robot/ }));
+    expect(pressed(/^Ocean/)).toBe('false');
+    expect(pressed(/^Robot/)).toBe('true');
   });
 
   it('keeps the current theme when applied without picking another', () => {

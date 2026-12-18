@@ -29,6 +29,7 @@ import Model from '../../../../classes/model/editor';
 import { trackEditorInteraction } from '../../../../utils/analytics';
 import {
   OptionCard,
+  OptionCardAction,
   OptionCardContent,
   OptionChooserContent,
   OptionChooserDescription,
@@ -141,22 +142,23 @@ const LayoutSelector = ({ closeModal, layoutModel, model }: LayoutSelectorProps)
         </OptionChooserDescription>
         <OptionList>
           {layouts.map((layoutOption) => (
-            <OptionCard
-              key={layoutOption.id}
-              selected={selectedLayout === layoutOption.id}
-              onClick={() => handleLayoutSelect(layoutOption.id)}
-            >
-              <OptionCardContent>
-                <OptionRow>
-                  <OptionIcon>{layoutOption.icon}</OptionIcon>
-                  <OptionText>
-                    <OptionTitle variant="subtitle2">{layoutOption.name}</OptionTitle>
-                    <OptionDescription variant="body2">
-                      {layoutOption.description}
-                    </OptionDescription>
-                  </OptionText>
-                </OptionRow>
-              </OptionCardContent>
+            <OptionCard key={layoutOption.id} selected={selectedLayout === layoutOption.id}>
+              <OptionCardAction
+                aria-pressed={selectedLayout === layoutOption.id}
+                onClick={() => handleLayoutSelect(layoutOption.id)}
+              >
+                <OptionCardContent>
+                  <OptionRow>
+                    <OptionIcon>{layoutOption.icon}</OptionIcon>
+                    <OptionText>
+                      <OptionTitle variant="subtitle2">{layoutOption.name}</OptionTitle>
+                      <OptionDescription variant="body2">
+                        {layoutOption.description}
+                      </OptionDescription>
+                    </OptionText>
+                  </OptionRow>
+                </OptionCardContent>
+              </OptionCardAction>
             </OptionCard>
           ))}
         </OptionList>

@@ -87,10 +87,12 @@ class DesignerKeyboard extends Keyboard {
   override addShortcut(shortcuts: string[] | string, callback: EventCallback): void {
     super.addShortcut(shortcuts, () => {
       // The shortcuts live in a page-wide registry: a disposed keyboard must not drive its designer.
+      // Not handled then: the key keeps its default action (Tab moves the focus in a dialog).
       if (this._disposed || DesignerKeyboard.isDisabled()) {
-        return;
+        return false;
       }
       callback();
+      return true;
     });
   }
 

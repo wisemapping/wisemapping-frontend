@@ -23,6 +23,13 @@ const MODIFIER_ORDER = ['ctrl', 'alt', 'shift'];
  * Keyboard shortcut manager to replace jQuery hotkeys plugin
  * Handles complex key combinations and cross-browser compatibility
  */
+/**
+ * Runs a shortcut. It returns false when it did not handle the key (its keyboard is paused, or
+ * disposed): the key then keeps its default action, so Tab still moves the focus and Enter
+ * still presses a button.
+ */
+export type ShortcutCallback = () => boolean | void;
+
 // The owner of the shortcuts added without one (code outside a designer).
 const SHARED_OWNER = {};
 
@@ -35,7 +42,7 @@ const SHARED_OWNER = {};
  * added with the first shortcut and removed with the last owner.
  */
 class KeyboardManager {
-  private static owners: Map<object, Map<string, () => void>> = new Map();
+  private static owners: Map<object, Map<string, ShortcutCallback>> = new Map();
 
   private static active: object | undefined;
 
@@ -65,7 +72,7 @@ class KeyboardManager {
    */
   static addShortcut(
     shortcuts: string[],
-    callback: () => void,
+    callback: ShortcutCallback,
     owner: object = SHARED_OWNER,
   ): void {
     this.listen();
@@ -127,16 +134,33 @@ class KeyboardManager {
       return;
     }
 
+    // A dialog over the map owns its plain keys (Tab, Enter, Space, the arrows...): they move
+    // and press its controls, and must not add or delete topics behind it. Shortcuts with
+    // Ctrl/Cmd or Alt (save, undo) still reach the map.
+    const plainKey = !event.ctrlKey && !event.metaKey && !event.altKey;
+    if (plainKey && this.isFocusInDialog()) {
+      return;
+    }
+
     const pressedShortcut = this.getEventShortcut(event);
     const callback =
       (this.active && this.owners.get(this.active)?.get(pressedShortcut)) ||
       this.owners.get(SHARED_OWNER)?.get(pressedShortcut);
 
-    if (callback) {
+    // A paused shortcut leaves the key alone: only a handled one cancels the browser's action.
+    if (callback && callback() !== false) {
       event.preventDefault();
       event.stopPropagation();
-      callback();
     }
+  }
+
+  /** The focus is in a dialog: a modal over the map, as the layout or theme chooser. */
+  private static isFocusInDialog(): boolean {
+    let { activeElement } = document;
+    while (activeElement?.shadowRoot?.activeElement) {
+      activeElement = activeElement.shadowRoot.activeElement;
+    }
+    return Boolean(activeElement?.closest('[role="dialog"], [role="alertdialog"], dialog'));
   }
 
   /**

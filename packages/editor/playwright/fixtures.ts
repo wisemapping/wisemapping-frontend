@@ -47,6 +47,10 @@ export type ToolbarButton =
  * differs from run to run; macOS overlay scrollbars fade out on a timer. Playwright itself stops
  * the animations and transitions and hides the caret.
  */
+type SelectionDesigner = {
+  getModel(): { filterSelectedTopics(): { getId(): number }[] };
+};
+
 const SCREENSHOT_STYLE = `
 * { scroll-behavior: auto !important; scrollbar-width: none !important; }
 *::-webkit-scrollbar { display: none !important; }
@@ -206,6 +210,21 @@ export class MapEditor {
       return { x: screen.x, y: screen.y };
     });
     await this.page.mouse.click(point.x, point.y);
+  }
+
+  /**
+   * The ids of the selected topics, read from the designer: what a user sees as the selection
+   * frame. Read only, to check where an action left the selection; the input stays real.
+   */
+  async selectedTopicIds(): Promise<number[]> {
+    return this.host.evaluate((host: DesignerHost<SelectionDesigner>) =>
+      host
+        .getDesigner()
+        .getModel()
+        .filterSelectedTopics()
+        .map((topic) => topic.getId())
+        .sort((a, b) => a - b),
+    );
   }
 
   /** The toolbar's Undo button. */

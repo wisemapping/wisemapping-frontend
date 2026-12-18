@@ -18,6 +18,7 @@
 
 import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
+import CardActionArea, { cardActionAreaClasses } from '@mui/material/CardActionArea';
 import CardContent from '@mui/material/CardContent';
 import Dialog from '@mui/material/Dialog';
 import DialogContent from '@mui/material/DialogContent';
@@ -65,6 +66,23 @@ export const OptionCard = styled(Card, {
     borderColor: theme.palette.primary.main,
   },
 }));
+
+/**
+ * The option's button, over the whole card: a keyboard reaches and picks it (Tab, Enter, Space),
+ * and `aria-pressed` tells assistive technology which option is chosen. The card already shows
+ * the chosen option and the pointer's hover, so the button adds no tint of its own (the app bar's
+ * page-wide `button[aria-pressed]` rule included), only the keyboard focus.
+ */
+export const OptionCardAction = styled(CardActionArea)({
+  borderRadius: 'inherit',
+  '&[aria-pressed="true"]': {
+    backgroundColor: 'transparent',
+  },
+  [`&:hover:not(.${cardActionAreaClasses.focusVisible}) .${cardActionAreaClasses.focusHighlight}`]:
+    {
+      opacity: 0,
+    },
+});
 
 export const OptionCardContent = styled(CardContent)(({ theme }) => ({
   padding: theme.spacing(1.5),

@@ -75,7 +75,9 @@ const harness = (): Harness => {
 };
 
 const search = (term: string): void => {
-  fireEvent.change(screen.getByRole('textbox'), { target: { value: term } });
+  fireEvent.change(screen.getByRole('combobox', { name: 'Find node...' }), {
+    target: { value: term },
+  });
 };
 
 describe('FindInMapPanel results', () => {
@@ -108,6 +110,34 @@ describe('FindInMapPanel results', () => {
 
     expect(revealNode).toHaveBeenCalledTimes(1);
     expect(revealNode.mock.calls[0][0].getId()).toBe(3);
+  });
+
+  it('is a combobox whose options mark the current match', () => {
+    const { designer, closeModal } = harness();
+    render(<FindInMapPanel designer={designer} closeModal={closeModal} />);
+    const field = screen.getByRole('combobox', { name: 'Find node...' });
+    expect(field.getAttribute('aria-expanded')).toBe('false');
+
+    search('node');
+    const options = screen.getAllByRole('option');
+    expect(options.map((option) => option.textContent)).toEqual(['Alpha node', 'Beta node']);
+    expect(options.map((option) => option.getAttribute('aria-selected'))).toEqual([
+      'true',
+      'false',
+    ]);
+    expect(field.getAttribute('aria-expanded')).toBe('true');
+    expect(field.getAttribute('aria-activedescendant')).toBe(options[0]?.id);
+    expect(screen.getByRole('listbox').id).toBe(field.getAttribute('aria-controls'));
+
+    fireEvent.keyDown(field, { key: 'ArrowDown' });
+    expect(field.getAttribute('aria-activedescendant')).toBe(options[1]?.id);
+    expect(options[1]?.getAttribute('aria-selected')).toBe('true');
+
+    // No match: no listbox, and nothing for the field to point at.
+    search('nothing');
+    expect(screen.queryByRole('listbox')).toBeNull();
+    expect(field.getAttribute('aria-expanded')).toBe('false');
+    expect(field.hasAttribute('aria-activedescendant')).toBe(false);
   });
 
   it('goes back to the first match each time the search changes', () => {
@@ -154,7 +184,7 @@ describe('FindInMapPanel typing', () => {
   it('takes 200 characters typed in one burst', async () => {
     const { designer, closeModal } = harness();
     render(<FindInMapPanel designer={designer} closeModal={closeModal} />);
-    const field = screen.getByRole('textbox') as HTMLInputElement;
+    const field = screen.getByRole('combobox', { name: 'Find node...' }) as HTMLInputElement;
 
     const errors = await typeInBurst(field, `node ${BURST_TEXT}`);
 
