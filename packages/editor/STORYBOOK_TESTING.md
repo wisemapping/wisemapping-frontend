@@ -1,10 +1,10 @@
 # Storybook Actions and Testing Implementation
 
-This document summarizes the implementation of Storybook actions and Cypress tests for all editor components.
+This document summarizes the implementation of Storybook actions and the smoke tests of the editor components.
 
 ## Overview
 
-All editor component Storybook stories have been updated to properly log actions in the Storybook Actions panel. Additionally, comprehensive Cypress tests have been created to verify that these actions work correctly.
+All editor component Storybook stories have been updated to properly log actions in the Storybook Actions panel. Playwright smoke tests (`playwright/storybook/stories.spec.ts`) check that every story renders and reacts to input.
 
 ## Fixed Storybook Stories
 
@@ -150,96 +150,15 @@ All editor component Storybook stories have been updated to properly log actions
 
 **Implementation**: Uses direct `argTypes` configuration (no wrapper needed).
 
-## Cypress Tests
+## Smoke Tests
 
-### Test Files Created
+`playwright/storybook/stories.spec.ts` opens each component's stories in a static Storybook build and checks that they render and react to input: one `test.describe` per component, through the `storybook` fixture of `playwright/fixtures.ts`. The tests run in the `storybook` project of `playwright.config.ts`, which builds Storybook and serves it on port 6008 itself; the editor's playground specs run in its `playground` project. See "Playwright tests" in the repository CLAUDE.md.
 
-All Cypress tests are located in `cypress/e2e/storybook/`:
-
-1. `topicStyleEditor.storybook.cy.ts` - Tests all style change actions
-2. `topicFontEditor.storybook.cy.ts` - Tests all font change actions
-3. `topicLinkEditor.storybook.cy.ts` - Tests URL changes
-4. `richTextNoteEditor.storybook.cy.ts` - Tests note editing
-5. `topicIconEditor.storybook.cy.ts` - Tests icon selection
-6. `colorPicker.storybook.cy.ts` - Tests color selection
-7. `iconPicker.storybook.cy.ts` - Tests icon picker
-8. `topicImagePicker.storybook.cy.ts` - Tests image/emoji selection
-9. `canvasStyleEditor.storybook.cy.ts` - Tests canvas style selection
-10. `keyboardShortcutHelp.storybook.cy.ts` - Tests help dialog
-
-### Running the Tests
-
-#### Option 1: Run ALL tests (Unit + Integration + Storybook)
-
-```bash
-cd /Users/pveiga/repos/wiseapp/wisemapping-frontend/packages/editor
-yarn test
+```sh
+yarn test:integration                                  # both projects
+npx playwright test --project=storybook                # the Storybook smoke tests only
+npx playwright test --project=storybook --ui           # Playwright's UI mode, to debug
 ```
-
-This will run:
-
-1. Unit tests (`test:unit`)
-2. Integration tests - Playground (`test:integration:playground`)
-3. Integration tests - Storybook (`test:integration:storybook`)
-
-#### Option 2: Run only integration tests (Playground + Storybook)
-
-```bash
-cd /Users/pveiga/repos/wiseapp/wisemapping-frontend/packages/editor
-yarn test:integration
-```
-
-This will run both:
-
-1. Playground integration tests
-2. Storybook integration tests
-
-#### Option 3: Run only Storybook tests
-
-```bash
-cd /Users/pveiga/repos/wiseapp/wisemapping-frontend/packages/editor
-yarn test:integration:storybook
-```
-
-This command will:
-
-1. Start Storybook on port 6008
-2. Wait for it to be ready
-3. Run all Cypress Storybook tests
-4. Shut down Storybook
-
-#### Option 4: Manual test run (with Storybook already running)
-
-```bash
-# Terminal 1: Start Storybook
-cd /Users/pveiga/repos/wiseapp/wisemapping-frontend/packages/editor
-yarn storybook
-
-# Terminal 2: Run Cypress tests
-cd /Users/pveiga/repos/wiseapp/wisemapping-frontend/packages/editor
-yarn cy:storybook:run
-```
-
-#### Option 5: Interactive Cypress UI
-
-```bash
-# Terminal 1: Start Storybook
-cd /Users/pveiga/repos/wiseapp/wisemapping-frontend/packages/editor
-yarn storybook
-
-# Terminal 2: Open Cypress UI
-cd /Users/pveiga/repos/wiseapp/wisemapping-frontend/packages/editor
-yarn cy:storybook:open
-```
-
-### Configuration Files
-
-- **cypress.storybook.config.ts** - Cypress configuration for Storybook tests
-  - Sets `baseUrl` to `http://localhost:6008`
-  - Specifies test files in `cypress/e2e/storybook/`
-- **cypress.config.ts** - Original Cypress configuration for integration tests
-  - Sets `baseUrl` to `http://localhost:8081`
-  - Tests the full editor application
 
 ## Technical Approach
 
@@ -290,32 +209,6 @@ The wrapper pattern solves this by:
 2. Only calling the tracked callback (`onXxxChange`) when actual changes occur
 3. Using `React.useMemo` to keep `NodeProperty` references stable
 
-## Package.json Changes
-
-Updated `package.json` scripts:
-
-```json
-{
-  "scripts": {
-    "storybook": "storybook dev -p 6008", // Changed from 6006 to 6008
-    "cy:storybook:open": "cypress open --config-file cypress.storybook.config.ts",
-    "cy:storybook:run": "cypress run --config-file cypress.storybook.config.ts",
-    "test": "yarn test:unit && yarn test:integration",
-    "test:integration": "yarn test:integration:playground && yarn test:integration:storybook",
-    "test:integration:playground": "npx start-server-and-test 'yarn playground' http-get://localhost:8081 'yarn cy:run'",
-    "test:integration:storybook": "npx start-server-and-test 'yarn storybook' http-get://localhost:6008 'yarn cy:storybook:run'"
-  }
-}
-```
-
-**Test Hierarchy:**
-
-- `yarn test` - Runs unit tests + integration tests (playground + storybook)
-- `yarn test:unit` - Runs Jest unit tests only
-- `yarn test:integration` - Runs both playground and Storybook integration tests
-- `yarn test:integration:playground` - Runs Cypress tests against the playground editor
-- `yarn test:integration:storybook` - Runs Cypress tests against Storybook stories
-
 ## Best Practices
 
 1. **Always use wrapper components** for components with `NodeProperty` props
@@ -334,12 +227,7 @@ To verify actions are working:
 4. Interact with the component
 5. Verify actions are logged in the panel
 
-To verify tests are passing:
-
-1. Run: `yarn test:integration:storybook` (Storybook only)
-2. Or run: `yarn test:integration` (Playground + Storybook)
-3. Or run: `yarn test` (Unit + Playground + Storybook)
-4. All tests should pass ✓
+To verify the tests pass: `npx playwright test --project=storybook` (Storybook only), `yarn test:integration` (playground and Storybook) or `yarn test` (unit tests too).
 
 ## Files Modified
 
@@ -356,29 +244,14 @@ To verify tests are passing:
 - `src/components/action-widget/pane/canvas-style-editor/CanvasStyleEditor.stories.tsx`
 - `src/components/action-widget/pane/keyboard-shortcut-help/KeyboardShortcutHelp.stories.tsx`
 
-### Cypress Tests
+### Smoke Tests
 
-- `cypress/e2e/storybook/topicStyleEditor.storybook.cy.ts` (created)
-- `cypress/e2e/storybook/topicFontEditor.storybook.cy.ts` (created)
-- `cypress/e2e/storybook/topicLinkEditor.storybook.cy.ts` (created)
-- `cypress/e2e/storybook/richTextNoteEditor.storybook.cy.ts` (created)
-- `cypress/e2e/storybook/topicIconEditor.storybook.cy.ts` (created)
-- `cypress/e2e/storybook/colorPicker.storybook.cy.ts` (created)
-- `cypress/e2e/storybook/iconPicker.storybook.cy.ts` (created)
-- `cypress/e2e/storybook/topicImagePicker.storybook.cy.ts` (created)
-- `cypress/e2e/storybook/canvasStyleEditor.storybook.cy.ts` (created)
-- `cypress/e2e/storybook/keyboardShortcutHelp.storybook.cy.ts` (created)
-- `cypress/e2e/storybook/README.md` (created)
-
-### Configuration
-
-- `package.json` (updated scripts)
-- `cypress.storybook.config.ts` (created)
+- `playwright/storybook/stories.spec.ts`
+- `playwright.config.ts` (the `storybook` project)
 
 ## Future Improvements
 
 1. Consider adding visual regression testing with Percy or Chromatic
 2. Add tests for keyboard interactions
 3. Add tests for accessibility (a11y)
-4. Consider using Storybook's interaction testing addon as an alternative to Cypress
-5. Add performance monitoring for component render times
+4. Add performance monitoring for component render times

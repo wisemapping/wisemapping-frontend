@@ -64,7 +64,13 @@ const createModel = (
     getNoteValue: () => 'a note',
     getImageEmojiChar: () => '🙂',
     getImageGalleryIconName: () => undefined,
-    getModel: () => ({ getShapeType: () => 'rectangle', getConnectionStyle: () => undefined }),
+    getModel: () => ({
+      getShapeType: () => 'rectangle',
+      getConnectionStyle: () => undefined,
+      // The topic's own font: set in the map, as getFontFamily above resolves it.
+      getFontFamily: () => 'Arial',
+      getFontColor: () => undefined,
+    }),
   };
   const relationship = {
     getModel: () => ({
