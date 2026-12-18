@@ -371,6 +371,12 @@
   "outline-editor.topic-text": {
     "defaultMessage": "Topic text"
   },
+  "outline-help.description": {
+    "defaultMessage": "The outline is your mind map as a list: the central topic is the title, and each line is a topic, indented under its parent. Click a line and type to change it; the mind map follows every change."
+  },
+  "outline-help.title": {
+    "defaultMessage": "How to use the outline"
+  },
   "relationship-style-editor.color": {
     "defaultMessage": "Relationship Color"
   },

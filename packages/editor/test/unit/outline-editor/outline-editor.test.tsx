@@ -35,6 +35,9 @@ jest.mock('react-intl', () => ({
   useIntl: () => ({
     formatMessage: ({ defaultMessage }: { defaultMessage?: string }) => defaultMessage ?? '',
   }),
+  // The guide's keys come from the shortcut reference, which defines its messages on import.
+  defineMessage: <T,>(message: T): T => message,
+  FormattedMessage: ({ defaultMessage }: { defaultMessage?: string }) => defaultMessage ?? '',
 }));
 jest.mock('../../../src/utils/analytics', () => ({ trackEditorInteraction: jest.fn() }));
 
@@ -310,5 +313,34 @@ describe('OutlineEditor on a read-only map', () => {
 
     expect(harness.save()).toBe(before);
     expect(fieldOf('B').readOnly).toBe(true);
+  });
+});
+
+describe('OutlineEditor on the try page', () => {
+  it('opens with a guide to its keys, which closes back to the rows', async () => {
+    const harness = await buildDesigner(MAP);
+    harnesses.push(harness);
+    model = {
+      getDesigner: () => harness.designer,
+      save: jest.fn(() => Promise.resolve()),
+      addPendingEdit: jest.fn(() => () => undefined),
+    } as unknown as typeof model;
+    render(<OutlineEditor model={model} showHelp />);
+
+    const guide = screen.getByRole('region', { name: 'How to use the outline' });
+    expect(guide.textContent).toContain('Indent / outdent the topic');
+    expect(guide.textContent).toContain('Switch between the mind map and the outline');
+    const typing = document.activeElement;
+    expect(typing).toBeInstanceOf(HTMLTextAreaElement);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Close' }));
+
+    expect(screen.queryByRole('region', { name: 'How to use the outline' })).toBeNull();
+    expect(document.activeElement).toBe(typing);
+  });
+
+  it('has no guide elsewhere', async () => {
+    await open();
+    expect(screen.queryByRole('region', { name: 'How to use the outline' })).toBeNull();
   });
 });

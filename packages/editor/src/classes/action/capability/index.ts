@@ -299,10 +299,8 @@ const ActionConfigByRenderMode: Record<ActionType, CapabilitySupport> = {
       ],
     },
   },
+  // Shown in every mode on a desktop, try (showcase) included: there it opens with a guide.
   'outline-view': {
-    desktop: {
-      hidden: ['showcase'],
-    },
     mobile: {
       hidden: [
         'viewonly-public',

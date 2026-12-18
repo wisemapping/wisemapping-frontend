@@ -49,6 +49,26 @@ test('Try mode: the back button returns to the previous page', async ({ app, pag
   await expect(page).toHaveURL(/\/c\/maps\/?$/);
 });
 
+test('Try mode: the outline opens with a guide on how to use it', async ({ app, page }) => {
+  await page.goto('/c/maps/1/try');
+  await app.waitForEditor();
+  // The try page's welcome sits at the bottom of the page: out of the way first.
+  await page.getByRole('button', { name: 'Close' }).click();
+
+  await page.getByRole('button', { name: 'Outline' }).click();
+  const outline = page.getByTestId('outline-editor');
+  const guide = outline.getByRole('region', { name: 'How to use the outline' });
+  await expect(guide).toBeVisible();
+  await expect(guide.getByText('Indent / outdent the topic')).toBeVisible();
+
+  await guide.getByRole('button', { name: 'Close' }).click();
+  await expect(guide).toHaveCount(0);
+  await expect(outline.getByRole('tree')).toBeVisible();
+
+  await page.getByRole('button', { name: 'Mind Map' }).click();
+  await expect(outline).toHaveCount(0);
+});
+
 for (const [name, path] of [
   ['Embed', '/c/maps/1/embed'],
   ['Print', '/c/maps/1/print'],

@@ -770,6 +770,12 @@
   "outline-editor.topic-text": {
     "defaultMessage": "Текст теми"
   },
+  "outline-help.description": {
+    "defaultMessage": "Структура — це ваша ментальна карта у вигляді списку: центральна тема — заголовок, а кожен рядок — тема з відступом під батьківською темою. Натисніть на рядок і введіть текст, щоб змінити його; ментальна карта відображає кожну зміну."
+  },
+  "outline-help.title": {
+    "defaultMessage": "Як користуватися структурою"
+  },
   "shortcut-help-pane.category-outline": {
     "defaultMessage": "Структура"
   },

@@ -214,7 +214,9 @@ const EditorContent = ({
             zoom: options.zoom,
           })}
 
-          {model && view === 'outline' && <OutlineEditor model={model} />}
+          {model && view === 'outline' && (
+            <OutlineEditor model={model} showHelp={capability.mode === 'showcase'} />
+          )}
           {outlineAvailable && <ViewSwitch view={view} onChange={setView} />}
 
           <Notifier id="headerNotifier" />

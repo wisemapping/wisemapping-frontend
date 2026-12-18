@@ -324,7 +324,17 @@ test.describe('Outline', () => {
   });
 });
 
-test('the showcase offers no outline', async ({ page }) => {
+test('the showcase (the try page) opens the outline with a guide', async ({ mapEditor, page }) => {
   await page.goto('/map-render/html/showcase.html');
-  await expect(page.getByRole('button', { name: 'Mind Map' })).toHaveCount(0);
+  await mapEditor.waitUntilLoaded();
+
+  await toOutline(page).click();
+  const guide = page.getByRole('region', { name: 'How to use the outline' });
+  await expect(guide).toBeVisible();
+  await expect(outline(page)).toBeVisible();
+
+  await guide.getByRole('button', { name: 'Close' }).click();
+  await expect(guide).toHaveCount(0);
+  await toMap(page).click();
+  await expect(outline(page)).toHaveCount(0);
 });

@@ -770,6 +770,12 @@
   "outline-editor.topic-text": {
     "defaultMessage": "主题文本"
   },
+  "outline-help.description": {
+    "defaultMessage": "大纲是以列表形式呈现的思维导图：中心主题是标题，每一行是一个主题，缩进在其父主题之下。点击一行并输入即可修改；思维导图会同步每一处更改。"
+  },
+  "outline-help.title": {
+    "defaultMessage": "如何使用大纲"
+  },
   "shortcut-help-pane.category-outline": {
     "defaultMessage": "大纲"
   },

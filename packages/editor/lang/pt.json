@@ -770,6 +770,12 @@
   "outline-editor.topic-text": {
     "defaultMessage": "Texto do tópico"
   },
+  "outline-help.description": {
+    "defaultMessage": "A estrutura é o seu mapa mental em forma de lista: o tópico central é o título, e cada linha é um tópico, recuado sob o tópico pai. Clique numa linha e digite para alterá-la; o mapa mental acompanha cada alteração."
+  },
+  "outline-help.title": {
+    "defaultMessage": "Como usar a estrutura"
+  },
   "shortcut-help-pane.category-outline": {
     "defaultMessage": "Estrutura"
   },

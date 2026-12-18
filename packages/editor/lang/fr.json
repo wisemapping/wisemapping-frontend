@@ -770,6 +770,12 @@
   "outline-editor.topic-text": {
     "defaultMessage": "Texte du sujet"
   },
+  "outline-help.description": {
+    "defaultMessage": "Le plan est votre carte mentale sous forme de liste : le sujet central en est le titre, et chaque ligne est un sujet, en retrait sous son parent. Cliquez sur une ligne et tapez pour la modifier ; la carte mentale suit chaque modification."
+  },
+  "outline-help.title": {
+    "defaultMessage": "Comment utiliser le plan"
+  },
   "shortcut-help-pane.category-outline": {
     "defaultMessage": "Plan"
   },

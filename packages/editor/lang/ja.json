@@ -770,6 +770,12 @@
   "outline-editor.topic-text": {
     "defaultMessage": "トピックのテキスト"
   },
+  "outline-help.description": {
+    "defaultMessage": "アウトラインはマインドマップをリストにしたものです。中心トピックがタイトルになり、各行がトピックとして親トピックの下にインデントされます。行をクリックして入力すると変更でき、マインドマップにもすべての変更が反映されます。"
+  },
+  "outline-help.title": {
+    "defaultMessage": "アウトラインの使い方"
+  },
   "shortcut-help-pane.category-outline": {
     "defaultMessage": "アウトライン"
   },
