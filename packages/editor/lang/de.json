@@ -770,6 +770,12 @@
   "outline-editor.topic-text": {
     "defaultMessage": "Thementext"
   },
+  "outline-help.description": {
+    "defaultMessage": "Die Gliederung ist deine Mindmap als Liste: Das zentrale Thema ist der Titel, und jede Zeile ist ein Thema, eingerückt unter seinem übergeordneten Thema. Klicke auf eine Zeile und tippe, um sie zu ändern; die Mindmap übernimmt jede Änderung."
+  },
+  "outline-help.title": {
+    "defaultMessage": "So verwendest du die Gliederung"
+  },
   "shortcut-help-pane.category-outline": {
     "defaultMessage": "Gliederung"
   },

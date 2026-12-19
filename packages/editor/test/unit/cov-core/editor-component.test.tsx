@@ -74,7 +74,9 @@ jest.mock('../../../src/components/visualization-toolbar', () => ({
 }));
 jest.mock('../../../src/components/outline-editor', () => ({
   __esModule: true,
-  default: () => <div>outline of the map</div>,
+  default: ({ showHelp }: { showHelp?: boolean }) => (
+    <div>{showHelp ? 'outline of the map, with its guide' : 'outline of the map'}</div>
+  ),
 }));
 jest.mock('../../../src/hooks/useDeepLinkFocus', () => ({ useDeepLinkFocus: jest.fn() }));
 jest.mock('../../../src/hooks/useCanvasViewportInsets', () => ({
@@ -303,11 +305,17 @@ describe('Editor', () => {
   it.each([
     ['while the map loads', false, {}],
     ['without the app bar', true, { enableAppBar: false }],
-    ['in the showcase', true, { mode: 'showcase' as const }],
   ])('offers no outline %s', (_name, loaded, options) => {
     const { model } = createModel(loaded);
     renderEditor(configOf(model, options));
     expect(screen.queryByRole('button', { name: 'Outline' })).toBeNull();
+  });
+
+  it('offers the outline in the showcase (the try page), opening with its guide', () => {
+    const { model } = createModel();
+    renderEditor(configOf(model, { mode: 'showcase' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Outline' }));
+    expect(screen.getByText('outline of the map, with its guide')).toBeInTheDocument();
   });
 
   it('does not touch the body outside an embed', () => {

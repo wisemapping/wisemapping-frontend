@@ -770,6 +770,12 @@
   "outline-editor.topic-text": {
     "defaultMessage": "Текст темы"
   },
+  "outline-help.description": {
+    "defaultMessage": "Структура — это ваша интеллект-карта в виде списка: центральная тема — заголовок, а каждая строка — тема с отступом под родительской темой. Нажмите на строку и введите текст, чтобы изменить её; интеллект-карта отражает каждое изменение."
+  },
+  "outline-help.title": {
+    "defaultMessage": "Как пользоваться структурой"
+  },
   "shortcut-help-pane.category-outline": {
     "defaultMessage": "Структура"
   },
