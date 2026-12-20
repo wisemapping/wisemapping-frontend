@@ -94,12 +94,13 @@ export const RowDecorations = styled(Box)(({ theme }) => ({
 }));
 
 export const RowText = styled(InputBase, {
-  shouldForwardProp: (prop) => prop !== 'heading',
-})<{ heading: boolean }>(({ theme, heading }) => ({
+  shouldForwardProp: (prop) => prop !== 'heading' && prop !== 'bold' && prop !== 'italic',
+})<{ heading: boolean; bold: boolean; italic: boolean }>(({ theme, heading, bold, italic }) => ({
   flex: 1,
   padding: theme.spacing(0.25, 0.5),
   ...(heading ? theme.typography.h5 : theme.typography.body1),
-  fontWeight: heading ? 600 : undefined,
+  fontWeight: heading || bold ? 600 : undefined,
+  fontStyle: italic ? 'italic' : undefined,
   lineHeight: 1.6,
   '& textarea': {
     padding: 0,

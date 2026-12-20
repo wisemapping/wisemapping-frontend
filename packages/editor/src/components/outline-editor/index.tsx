@@ -237,6 +237,12 @@ const OutlineEditor = ({ model, showHelp = false }: OutlineEditorProps): ReactEl
       typing: (commit) => model.addPendingEdit(commit),
       focused: (id) => {
         lastFocusedRef.current = id;
+        // The topic typed is the one selected on the map: the toolbar's tools act on it.
+        const topic = topicOf(id);
+        const selected = designer.getModel().filterSelectedTopics();
+        if (topic && !(selected.length === 1 && selected[0] === topic)) {
+          designer.goToNode(topic);
+        }
       },
       register: (id, field) => {
         if (field) {

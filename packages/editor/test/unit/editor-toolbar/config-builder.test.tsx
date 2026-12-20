@@ -16,7 +16,10 @@
  *   limitations under the License.
  */
 import { createIntl, createIntlCache } from 'react-intl';
-import { buildEditorPanelConfig } from '../../../src/components/editor-toolbar/configBuilder';
+import {
+  buildEditorPanelConfig,
+  buildOutlinePanelConfig,
+} from '../../../src/components/editor-toolbar/configBuilder';
 import { SelectionSnapshot } from '../../../src/hooks/useSelection';
 import type Editor from '../../../src/classes/model/editor';
 
@@ -124,5 +127,27 @@ describe('buildEditorPanelConfig disabled state', () => {
     TOPIC_SCOPED.forEach((tooltip) => expect(byTooltip(config, tooltip)!()).toBe(false));
     expect(byTooltip(config, 'Relationship Style')!()).toBe(true);
     expect(filterSelectedTopics).not.toHaveBeenCalled();
+  });
+});
+
+describe('buildOutlinePanelConfig', () => {
+  it("offers the tools for the row's topic, not relationships or the background", () => {
+    const tooltips = buildOutlinePanelConfig(model, intl, selection(1, 0)).map(
+      (entry) => entry.tooltip,
+    );
+    expect(tooltips).toEqual([
+      'Style Topic & Connections',
+      'Font Style',
+      'Add Icon',
+      'Add Topic Image',
+      expect.stringContaining('Add Note'),
+      expect.stringContaining('Add Link'),
+    ]);
+  });
+
+  it('disables them with no topic selected', () => {
+    buildOutlinePanelConfig(model, intl, selection(0, 0)).forEach((entry) => {
+      expect(entry.disabled?.()).toBe(true);
+    });
   });
 });

@@ -20,15 +20,17 @@ import { useIntl } from 'react-intl';
 import Capability from '../../classes/action/capability';
 import Model from '../../classes/model/editor';
 import Toolbar from '../toolbar';
-import { buildEditorPanelConfig } from './configBuilder';
+import { buildEditorPanelConfig, buildOutlinePanelConfig } from './configBuilder';
 import { useSelection } from '../../hooks/useSelection';
 
 type EditorToolbarProps = {
   model: Model | undefined;
   capability: Capability;
+  /** The map's full set of tools, or the outline's: those for the topic of the row typed. */
+  view?: 'map' | 'outline';
 };
 
-const EditorToolbar = ({ model, capability }: EditorToolbarProps): ReactElement => {
+const EditorToolbar = ({ model, capability, view = 'map' }: EditorToolbarProps): ReactElement => {
   const intl = useIntl();
   const selection = useSelection(model);
 
@@ -36,8 +38,10 @@ const EditorToolbar = ({ model, capability }: EditorToolbarProps): ReactElement 
     if (capability.isHidden('edition-toolbar') || !model || !selection.isMapLoaded) {
       return undefined;
     }
-    return buildEditorPanelConfig(model, intl, selection);
-  }, [capability, intl, model, selection]);
+    return view === 'outline'
+      ? buildOutlinePanelConfig(model, intl, selection)
+      : buildEditorPanelConfig(model, intl, selection);
+  }, [capability, intl, model, selection, view]);
 
   return <span>{config ? <Toolbar configurations={config} /> : <></>}</span>;
 };

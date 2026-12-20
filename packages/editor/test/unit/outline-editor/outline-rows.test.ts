@@ -38,6 +38,8 @@ type StubOptions = {
   imageEmoji?: string;
   imageUrl?: string;
   galleryIcon?: string;
+  fontWeight?: string;
+  fontStyle?: string;
 };
 
 /** A topic as the outline reads it; `children` are attached to it. */
@@ -55,6 +57,8 @@ const topic = (id: number, options: StubOptions = {}, children: Topic[] = []): T
       getImageEmojiChar: () => options.imageEmoji,
       getImageUrl: () => options.imageUrl,
       getImageGalleryIconName: () => options.galleryIcon,
+      getFontWeight: () => options.fontWeight,
+      getFontStyle: () => options.fontStyle,
       getFeatures: () =>
         (options.features ?? []).map((feature) => ({
           isOfType: (type: string) => type === feature.type,
@@ -187,6 +191,20 @@ describe('buildOutlineRows', () => {
     expect(emoji).toMatchObject({ hasFeatures: true, hasImage: false, imageEmoji: '🚀' });
     expect(picture).toMatchObject({ hasFeatures: true, hasImage: true });
     expect(gallery).toMatchObject({ hasFeatures: true, hasImage: true });
+  });
+
+  it('shows the font the topic was given: bold, italic, or neither', () => {
+    const central = topic(0, { central: true }, [
+      topic(1, { order: 0 }),
+      topic(2, { order: 2, fontWeight: 'bold' }),
+      topic(3, { order: 4, fontStyle: 'italic', fontWeight: 'normal' }),
+    ]);
+
+    const [, plain, bold, italic] = buildOutlineRows(designerOf(central));
+
+    expect(plain).toMatchObject({ bold: false, italic: false });
+    expect(bold).toMatchObject({ bold: true, italic: false });
+    expect(italic).toMatchObject({ bold: false, italic: true });
   });
 
   it('answers no row before a map is loaded', () => {
