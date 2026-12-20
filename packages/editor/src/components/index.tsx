@@ -215,7 +215,12 @@ const EditorContent = ({
           })}
 
           {model && view === 'outline' && (
-            <OutlineEditor model={model} showHelp={capability.mode === 'showcase'} />
+            <>
+              <OutlineEditor model={model} showHelp={capability.mode === 'showcase'} />
+              <div className="no-print">
+                <EditorToolbar model={model} capability={capability} view="outline" />
+              </div>
+            </>
           )}
           {outlineAvailable && <ViewSwitch view={view} onChange={setView} />}
 

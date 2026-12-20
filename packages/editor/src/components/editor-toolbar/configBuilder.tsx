@@ -47,11 +47,7 @@ import type { SelectionSnapshot } from '../../hooks/useSelection';
  * polling the designer made them correct only when an unrelated re-render
  * happened to occur after the selection changed.
  */
-export function buildEditorPanelConfig(
-  model: Editor,
-  intl: IntlShape,
-  selection: SelectionSnapshot,
-): ActionConfig[] {
+const buildPanelConfigs = (model: Editor, intl: IntlShape, selection: SelectionSnapshot) => {
   const modelBuilder = new NodePropertyValueModelBuilder(model.getDesigner());
   const noTopicSelected = selection.topicCount === 0;
   const noRelationshipSelected = selection.relationshipCount === 0;
@@ -282,7 +278,7 @@ export function buildEditorPanelConfig(
     disabled: () => noTopicSelected,
   };
 
-  return [
+  return {
     styleConfiguration,
     fontFormatToolbarConfiguration,
     editIconConfiguration,
@@ -292,5 +288,45 @@ export function buildEditorPanelConfig(
     addRelationConfiguration,
     relationshipStyleConfiguration,
     editCanvasStyleConfiguration,
+  };
+};
+
+export function buildEditorPanelConfig(
+  model: Editor,
+  intl: IntlShape,
+  selection: SelectionSnapshot,
+): ActionConfig[] {
+  const configs = buildPanelConfigs(model, intl, selection);
+  return [
+    configs.styleConfiguration,
+    configs.fontFormatToolbarConfiguration,
+    configs.editIconConfiguration,
+    configs.editTopicImageConfiguration,
+    configs.editNoteConfiguration,
+    configs.editLinkUrlConfiguration,
+    configs.addRelationConfiguration,
+    configs.relationshipStyleConfiguration,
+    configs.editCanvasStyleConfiguration,
+  ];
+}
+
+/**
+ * The outline's toolbar: the tools for the topic of the row being typed (its style, font, icons,
+ * image, note and link). Relationships and the background are left out: a list does not show
+ * them, and a relationship is drawn between topics on the canvas.
+ */
+export function buildOutlinePanelConfig(
+  model: Editor,
+  intl: IntlShape,
+  selection: SelectionSnapshot,
+): ActionConfig[] {
+  const configs = buildPanelConfigs(model, intl, selection);
+  return [
+    configs.styleConfiguration,
+    configs.fontFormatToolbarConfiguration,
+    configs.editIconConfiguration,
+    configs.editTopicImageConfiguration,
+    configs.editNoteConfiguration,
+    configs.editLinkUrlConfiguration,
   ];
 }

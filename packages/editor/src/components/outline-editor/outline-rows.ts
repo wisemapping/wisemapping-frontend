@@ -30,6 +30,9 @@ export type OutlineRow = {
   isRoot: boolean;
   hasChildren: boolean;
   collapsed: boolean;
+  /** The font the topic was given on the map, bold or italic, shown on its row. */
+  bold: boolean;
+  italic: boolean;
   iconUrls: string[];
   emojis: string[];
   linkUrl?: string | undefined;
@@ -92,6 +95,8 @@ const describe = (topic: Topic, level: number, collapsed: boolean): OutlineRow =
     isRoot: !topic.getParent(),
     hasChildren: topic.getChildren().length > 0,
     collapsed,
+    bold: model.getFontWeight() === 'bold' || model.getFontWeight() === '600',
+    italic: model.getFontStyle() === 'italic',
     iconUrls,
     emojis,
     linkUrl,

@@ -15,6 +15,7 @@
  *   See the License for the specific language governing permissions and
  *   limitations under the License.
  */
+import type { Page } from '@playwright/test';
 import { expect, test } from '../fixtures';
 
 test.describe('Editor', () => {
@@ -68,6 +69,38 @@ test('Try mode: the outline opens with a guide on how to use it', async ({ app, 
   await page.getByRole('button', { name: 'Mind Map' }).click();
   await expect(outline).toHaveCount(0);
 });
+
+/** The try page's welcome sits at the bottom of the page: out of the way first. */
+const closeTryWelcome = (page: Page) => page.getByRole('button', { name: 'Close' }).click();
+
+for (const [name, path, before] of [
+  ['Editor', '/c/maps/1/edit', async () => undefined],
+  ['Try', '/c/maps/1/try', closeTryWelcome],
+] as const) {
+  test(`${name} page: the outline's toolbar styles the topic of the row typed`, async ({
+    app,
+    page,
+  }) => {
+    await page.goto(path);
+    await app.waitForEditor();
+    await before(page);
+    await page.getByRole('button', { name: 'Outline' }).click();
+
+    // The mock map is its central topic alone.
+    const topic = page.getByRole('treeitem').first().getByRole('textbox');
+    await topic.click();
+    await page.getByRole('button', { name: /^Font Style/ }).click();
+    await page
+      .getByRole('button', { name: /Italic/ })
+      .first()
+      .click();
+    await page.keyboard.press('Escape');
+    await expect(topic).toHaveCSS('font-style', 'italic');
+
+    // The map's relationship and background tools are not in the outline's toolbar.
+    await expect(page.getByRole('button', { name: /^Add Relationship/ })).toHaveCount(0);
+  });
+}
 
 for (const [name, path] of [
   ['Embed', '/c/maps/1/embed'],

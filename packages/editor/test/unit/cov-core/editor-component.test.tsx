@@ -49,7 +49,9 @@ jest.mock('../../../src/components/app-bar', () => ({
 }));
 jest.mock('../../../src/components/editor-toolbar', () => ({
   __esModule: true,
-  default: () => <div>editor toolbar</div>,
+  default: ({ view = 'map' }: { view?: string }) => (
+    <div>{view === 'outline' ? 'outline toolbar' : 'editor toolbar'}</div>
+  ),
 }));
 jest.mock('../../../src/components/visualization-toolbar', () => ({
   __esModule: true,
@@ -273,18 +275,20 @@ describe('Editor', () => {
     expect(useCanvasViewportInsets).toHaveBeenCalledWith(designer);
   });
 
-  it('offers the outline of a loaded map, shown in place of the toolbars', () => {
+  it("offers the outline of a loaded map, with its own toolbar in place of the map's", () => {
     const { model } = createModel();
     renderEditor(configOf(model));
     expect(screen.queryByText('outline of the map')).toBeNull();
 
     fireEvent.click(screen.getByRole('button', { name: 'Outline' }));
     expect(screen.getByText('outline of the map')).toBeInTheDocument();
+    expect(screen.getByText('outline toolbar')).toBeInTheDocument();
     expect(screen.queryByText('editor toolbar')).toBeNull();
     expect(screen.queryByText('Zoom In')).toBeNull();
 
     fireEvent.click(screen.getByRole('button', { name: 'Mind Map' }));
     expect(screen.queryByText('outline of the map')).toBeNull();
+    expect(screen.queryByText('outline toolbar')).toBeNull();
     expect(screen.getByText('editor toolbar')).toBeInTheDocument();
     window.history.replaceState(null, '', '/');
   });

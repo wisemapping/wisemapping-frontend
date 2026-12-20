@@ -41,6 +41,8 @@ const ROW: OutlineRow = {
   isRoot: false,
   hasChildren: false,
   collapsed: false,
+  bold: false,
+  italic: false,
   iconUrls: [],
   emojis: [],
   hasNote: false,
