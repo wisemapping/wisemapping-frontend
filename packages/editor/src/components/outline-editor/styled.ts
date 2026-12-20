@@ -130,3 +130,30 @@ export const ViewSwitchRoot = styled(Paper)(({ theme }) => ({
     textTransform: 'none',
   },
 }));
+
+/** The guide above the outline on the try page: what the outline is, and its keys. */
+export const OutlineHelpRoot = styled(Paper)(({ theme }) => ({
+  position: 'relative',
+  marginBottom: theme.spacing(3),
+  padding: theme.spacing(2, 6, 2, 2.5),
+}));
+
+export const OutlineHelpClose = styled(IconButton)(({ theme }) => ({
+  position: 'absolute',
+  top: theme.spacing(1),
+  right: theme.spacing(1),
+}));
+
+/** The keys, each beside what it does. */
+export const OutlineHelpKeys = styled('dl')(({ theme }) => ({
+  display: 'grid',
+  gridTemplateColumns: 'max-content 1fr',
+  alignItems: 'center',
+  columnGap: theme.spacing(2),
+  rowGap: theme.spacing(0.75),
+  margin: theme.spacing(1.5, 0, 0),
+  '& dd': {
+    margin: 0,
+    ...theme.typography.body2,
+  },
+}));

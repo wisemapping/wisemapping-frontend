@@ -763,6 +763,18 @@
       "value": "Testo dell’argomento"
     }
   ],
+  "outline-help.description": [
+    {
+      "type": 0,
+      "value": "La struttura è la tua mappa mentale sotto forma di elenco: l'argomento centrale è il titolo e ogni riga è un argomento, rientrato sotto il suo argomento padre. Fai clic su una riga e scrivi per modificarla; la mappa mentale segue ogni modifica."
+    }
+  ],
+  "outline-help.title": [
+    {
+      "type": 0,
+      "value": "Come usare la struttura"
+    }
+  ],
   "relationship-style-editor.color": [
     {
       "type": 0,

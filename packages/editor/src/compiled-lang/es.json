@@ -763,6 +763,18 @@
       "value": "Texto del tema"
     }
   ],
+  "outline-help.description": [
+    {
+      "type": 0,
+      "value": "El esquema es tu mapa mental como una lista: el tema central es el título y cada línea es un tema, con sangría bajo su tema padre. Haz clic en una línea y escribe para cambiarla; el mapa mental sigue cada cambio."
+    }
+  ],
+  "outline-help.title": [
+    {
+      "type": 0,
+      "value": "Cómo usar el esquema"
+    }
+  ],
   "relationship-style-editor.color": [
     {
       "type": 0,

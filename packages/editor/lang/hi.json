@@ -770,6 +770,12 @@
   "outline-editor.topic-text": {
     "defaultMessage": "विषय का पाठ"
   },
+  "outline-help.description": {
+    "defaultMessage": "रूपरेखा आपका माइंड मैप एक सूची के रूप में है: केंद्रीय विषय शीर्षक है, और हर पंक्ति एक विषय है, जो अपने मूल विषय के नीचे इंडेंट की गई है। किसी पंक्ति पर क्लिक करें और उसे बदलने के लिए टाइप करें; माइंड मैप हर बदलाव के साथ चलता है।"
+  },
+  "outline-help.title": {
+    "defaultMessage": "रूपरेखा का उपयोग कैसे करें"
+  },
   "shortcut-help-pane.category-outline": {
     "defaultMessage": "रूपरेखा"
   },

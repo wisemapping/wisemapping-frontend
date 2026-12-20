@@ -770,6 +770,12 @@
   "outline-editor.topic-text": {
     "defaultMessage": "نص الموضوع"
   },
+  "outline-help.description": {
+    "defaultMessage": "المخطط هو خريطتك الذهنية في شكل قائمة: الموضوع المركزي هو العنوان، وكل سطر موضوع مُزاح تحت الموضوع الأب. انقر على سطر واكتب لتغييره؛ وتتبع الخريطة الذهنية كل تغيير."
+  },
+  "outline-help.title": {
+    "defaultMessage": "كيفية استخدام المخطط"
+  },
   "shortcut-help-pane.category-outline": {
     "defaultMessage": "المخطط"
   },

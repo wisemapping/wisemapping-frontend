@@ -177,6 +177,18 @@ describe('Capability.isHidden', () => {
     });
   });
 
+  describe('try page (showcase)', () => {
+    it('offers the outline on a desktop', () => {
+      setUserAgent(DESKTOP_UA);
+      expect(new Capability('showcase', false).isHidden('outline-view')).toBe(false);
+    });
+
+    it('but not on a phone', () => {
+      setUserAgent(MOBILE_UA);
+      expect(new Capability('showcase', false).isHidden('outline-view')).toBe(true);
+    });
+  });
+
   describe('locked map', () => {
     it.each(LOCKED_SUPPRESSED)('hides %s even for an owner', (action) => {
       expect(new Capability('edition-owner', true).isHidden(action)).toBe(true);
@@ -249,7 +261,6 @@ describe('Capability.isHidden', () => {
         'edition-viewer',
         'edition-editor',
       ],
-      'outline-view': ['showcase'],
       layout: ['showcase', 'viewonly-public', 'viewonly-private', 'edition-viewer', 'desktop'],
     };
 

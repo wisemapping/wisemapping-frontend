@@ -770,6 +770,12 @@
   "outline-editor.topic-text": {
     "defaultMessage": "Testo dell’argomento"
   },
+  "outline-help.description": {
+    "defaultMessage": "La struttura è la tua mappa mentale sotto forma di elenco: l'argomento centrale è il titolo e ogni riga è un argomento, rientrato sotto il suo argomento padre. Fai clic su una riga e scrivi per modificarla; la mappa mentale segue ogni modifica."
+  },
+  "outline-help.title": {
+    "defaultMessage": "Come usare la struttura"
+  },
   "shortcut-help-pane.category-outline": {
     "defaultMessage": "Struttura"
   },

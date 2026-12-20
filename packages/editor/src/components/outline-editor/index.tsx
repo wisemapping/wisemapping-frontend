@@ -32,6 +32,7 @@ import type Model from '../../classes/model/editor';
 import { trackEditorInteraction } from '../../utils/analytics';
 import { buildOutlineRows, OutlineRow } from './outline-rows';
 import { parseOutline } from './parse-outline';
+import OutlineHelp from './help';
 import OutlineRowView, { OutlineActions } from './row';
 import { OutlineColumn, OutlinePage } from './styled';
 
@@ -69,6 +70,8 @@ const useOutlineRows = (
 
 type OutlineEditorProps = {
   model: Model;
+  /** Opens with a guide on how to use it, above the rows (the try page). */
+  showHelp?: boolean;
 };
 
 /**
@@ -77,8 +80,9 @@ type OutlineEditorProps = {
  * its undo history and its autosave follow, and the map's own keys are paused meanwhile.
  * Leaving the outline shows the map centred on the topic the outline was on.
  */
-const OutlineEditor = ({ model }: OutlineEditorProps): ReactElement => {
+const OutlineEditor = ({ model, showHelp = false }: OutlineEditorProps): ReactElement => {
   const intl = useIntl();
+  const [helpOpen, setHelpOpen] = useState(showHelp);
   const designer = model.getDesigner();
   const readOnly = designer.isReadOnly();
   // A read-only map can not be changed: the outline opens and closes its branches for itself.
@@ -246,6 +250,19 @@ const OutlineEditor = ({ model }: OutlineEditorProps): ReactElement => {
 
   return (
     <OutlinePage data-testid="outline-editor">
+      {helpOpen && (
+        <OutlineColumn>
+          <OutlineHelp
+            onClose={() => {
+              setHelpOpen(false);
+              const id = lastFocusedRef.current;
+              if (id !== undefined) {
+                focusField(id, 'end');
+              }
+            }}
+          />
+        </OutlineColumn>
+      )}
       <OutlineColumn
         role="tree"
         aria-label={intl.formatMessage({
