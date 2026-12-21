@@ -739,16 +739,48 @@
       "value": "Tem um link"
     }
   ],
-  "outline-editor.has-note": [
+  "outline-editor.hint-enter": [
+    {
+      "type": 8,
+      "value": "key",
+      "children": [
+        {
+          "type": 0,
+          "value": "Enter"
+        }
+      ]
+    },
     {
       "type": 0,
-      "value": "Tem nota"
+      "value": " para criar tópicos"
+    }
+  ],
+  "outline-editor.hint-tab": [
+    {
+      "type": 8,
+      "value": "key",
+      "children": [
+        {
+          "type": 0,
+          "value": "Tab"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": " para recuar tópicos"
     }
   ],
   "outline-editor.label": [
     {
       "type": 0,
       "value": "Estrutura do mapa"
+    }
+  ],
+  "outline-editor.open-note": [
+    {
+      "type": 0,
+      "value": "Abrir a nota"
     }
   ],
   "outline-editor.placeholder": [

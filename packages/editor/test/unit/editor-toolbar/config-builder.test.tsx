@@ -140,8 +140,9 @@ describe('buildOutlinePanelConfig', () => {
       'Font Style',
       'Add Icon',
       'Add Topic Image',
-      expect.stringContaining('Add Note'),
-      expect.stringContaining('Add Link'),
+      expect.stringMatching(/^Add Note \(.+\+K\)$/),
+      // No Ctrl+L: the map's keys are paused in the outline.
+      'Add Link',
     ]);
   });
 

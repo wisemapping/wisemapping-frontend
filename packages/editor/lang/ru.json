@@ -752,17 +752,23 @@
   "outline-editor.expand": {
     "defaultMessage": "Развернуть"
   },
-  "outline-editor.has-note": {
-    "defaultMessage": "Есть заметка"
-  },
   "outline-editor.has-link": {
     "defaultMessage": "Есть ссылка"
   },
   "outline-editor.has-image": {
     "defaultMessage": "Есть изображение"
   },
+  "outline-editor.hint-enter": {
+    "defaultMessage": "<key>Enter</key> — создать тему"
+  },
+  "outline-editor.hint-tab": {
+    "defaultMessage": "<key>Tab</key> — увеличить отступ"
+  },
   "outline-editor.label": {
     "defaultMessage": "Структура карты"
+  },
+  "outline-editor.open-note": {
+    "defaultMessage": "Открыть заметку"
   },
   "outline-editor.placeholder": {
     "defaultMessage": "Введите тему"

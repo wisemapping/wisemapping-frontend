@@ -359,11 +359,17 @@
   "outline-editor.has-link": {
     "defaultMessage": "Has a link"
   },
-  "outline-editor.has-note": {
-    "defaultMessage": "Has a note"
+  "outline-editor.hint-enter": {
+    "defaultMessage": "<key>Enter</key> to create topics"
+  },
+  "outline-editor.hint-tab": {
+    "defaultMessage": "<key>Tab</key> to indent topics"
   },
   "outline-editor.label": {
     "defaultMessage": "Outline of the map"
+  },
+  "outline-editor.open-note": {
+    "defaultMessage": "Open the note"
   },
   "outline-editor.placeholder": {
     "defaultMessage": "Type a topic"

@@ -752,17 +752,23 @@
   "outline-editor.expand": {
     "defaultMessage": "Expandir"
   },
-  "outline-editor.has-note": {
-    "defaultMessage": "Tem nota"
-  },
   "outline-editor.has-link": {
     "defaultMessage": "Tem um link"
   },
   "outline-editor.has-image": {
     "defaultMessage": "Tem uma imagem"
   },
+  "outline-editor.hint-enter": {
+    "defaultMessage": "<key>Enter</key> para criar tópicos"
+  },
+  "outline-editor.hint-tab": {
+    "defaultMessage": "<key>Tab</key> para recuar tópicos"
+  },
   "outline-editor.label": {
     "defaultMessage": "Estrutura do mapa"
+  },
+  "outline-editor.open-note": {
+    "defaultMessage": "Abrir a nota"
   },
   "outline-editor.placeholder": {
     "defaultMessage": "Digite um tópico"

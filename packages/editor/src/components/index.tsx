@@ -44,6 +44,7 @@ import { useCanvasViewportInsets } from '../hooks/useCanvasViewportInsets';
 import { useOutlineView } from '../hooks/useOutlineView';
 import OutlineEditor from './outline-editor';
 import ViewSwitch from './outline-editor/view-switch';
+import OutlineVisualizationToolbar from './visualization-toolbar/outline-toolbar';
 
 const EMBED_READY_ATTRIBUTE = 'data-wisemapping-embed-loaded';
 
@@ -219,6 +220,7 @@ const EditorContent = ({
               <OutlineEditor model={model} showHelp={capability.mode === 'showcase'} />
               <div className="no-print">
                 <EditorToolbar model={model} capability={capability} view="outline" />
+                <OutlineVisualizationToolbar capability={capability} />
               </div>
             </>
           )}

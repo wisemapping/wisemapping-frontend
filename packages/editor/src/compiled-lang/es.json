@@ -739,16 +739,48 @@
       "value": "Tiene un enlace"
     }
   ],
-  "outline-editor.has-note": [
+  "outline-editor.hint-enter": [
+    {
+      "type": 8,
+      "value": "key",
+      "children": [
+        {
+          "type": 0,
+          "value": "Enter"
+        }
+      ]
+    },
     {
       "type": 0,
-      "value": "Tiene nota"
+      "value": " para crear temas"
+    }
+  ],
+  "outline-editor.hint-tab": [
+    {
+      "type": 8,
+      "value": "key",
+      "children": [
+        {
+          "type": 0,
+          "value": "Tab"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": " para aplicar sangría"
     }
   ],
   "outline-editor.label": [
     {
       "type": 0,
       "value": "Esquema del mapa"
+    }
+  ],
+  "outline-editor.open-note": [
+    {
+      "type": 0,
+      "value": "Abrir la nota"
     }
   ],
   "outline-editor.placeholder": [

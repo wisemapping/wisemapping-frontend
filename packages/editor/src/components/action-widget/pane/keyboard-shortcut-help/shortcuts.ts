@@ -475,4 +475,26 @@ export const SHORTCUT_CATEGORIES: ShortcutCategory[] = [
   },
 ];
 
+/** The map's keys that work in the outline too. The others are paused while it is open. */
+const SHARED_WITH_OUTLINE = [
+  'shortcut-help-pane.add-note',
+  'shortcut-help-pane.undo',
+  'shortcut-help-pane.redo',
+  'shortcut-help-pane.save-changes',
+  'shortcut-help-pane.outline-view',
+];
+
+const outlineCategory = SHORTCUT_CATEGORIES.filter((category) => category.key === 'outline');
+
+/** Every key that works in the outline: its own, then the ones it shares with the map. */
+export const OUTLINE_SHORTCUTS: ShortcutCategory[] = outlineCategory.map((category) => ({
+  ...category,
+  shortcuts: [
+    ...category.shortcuts,
+    ...SHORTCUT_CATEGORIES.flatMap(({ shortcuts }) => shortcuts).filter(({ message }) =>
+      SHARED_WITH_OUTLINE.includes(String(message.id)),
+    ),
+  ],
+}));
+
 export default SHORTCUT_CATEGORIES;
