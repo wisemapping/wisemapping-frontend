@@ -608,6 +608,12 @@
   "layout-selector.title": {
     "defaultMessage": "Вибрати макет"
   },
+  "layout.list.description": {
+    "defaultMessage": "Одна тема в рядку, кожна гілка з відступом під своєю темою. Найкраще для нотаток, списків завдань і довгих гілок."
+  },
+  "layout.list.name": {
+    "defaultMessage": "Список"
+  },
   "layout.mindmap.description": {
     "defaultMessage": "Горизонтальний макет із симетричними гілками з обох сторін. Найкраще для традиційних карт розуму і мозкового штурму."
   },

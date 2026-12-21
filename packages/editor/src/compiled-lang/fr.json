@@ -663,6 +663,18 @@
       "value": "Choisir la disposition"
     }
   ],
+  "layout.list.description": [
+    {
+      "type": 0,
+      "value": "Un sujet par ligne, chaque branche en retrait sous son sujet. Idéal pour les notes, les listes de tâches et les longues branches."
+    }
+  ],
+  "layout.list.name": [
+    {
+      "type": 0,
+      "value": "Liste"
+    }
+  ],
   "layout.mindmap.description": [
     {
       "type": 0,

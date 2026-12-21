@@ -614,6 +614,12 @@
   "layout-selector.title": {
     "defaultMessage": "Elegir Diseño"
   },
+  "layout.list.description": {
+    "defaultMessage": "Un tema por fila, con cada rama sangrada debajo de su tema. Ideal para notas, listas de tareas y ramas largas."
+  },
+  "layout.list.name": {
+    "defaultMessage": "Lista"
+  },
   "layout.mindmap.description": {
     "defaultMessage": "Diseño horizontal con ramas equilibradas en ambos lados. Ideal para la creación de mapas mentales tradicionales y lluvia de ideas."
   },

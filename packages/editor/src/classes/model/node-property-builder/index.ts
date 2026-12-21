@@ -17,6 +17,7 @@
  */
 
 import { Designer, Topic } from '@wisemapping/mindplot';
+import type { LayoutType } from '@wisemapping/mindplot';
 import {
   Relationship,
   StrokeStyle,
@@ -395,10 +396,10 @@ class NodePropertyBuilder {
     return this.topicShapeModel;
   }
 
-  getLayoutModel(): NodeProperty<'mindmap' | 'tree'> {
+  getLayoutModel(): NodeProperty<LayoutType> {
     return {
       getValue: () => this.designer.getLayout(),
-      setValue: (value: 'mindmap' | 'tree') => this.designer.changeLayout(value),
+      setValue: (value: LayoutType) => this.designer.changeLayout(value),
     };
   }
 }

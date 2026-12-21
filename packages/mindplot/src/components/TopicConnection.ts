@@ -65,6 +65,18 @@ class TopicConnection extends BaseConnectionLine {
     return this._parentTopic.isCentralTopic() ? 20 : 5;
   }
 
+  /** The width of the curve of this line style, before the layout has its say. */
+  private _getStyleWidth(): number {
+    switch (this.getLineType()) {
+      case LineType.THICK_CURVED:
+        return this.getLineWidth();
+      case LineType.THICK_CURVED_ORGANIC:
+        return this.getLineWidthOrganic();
+      default:
+        return BaseConnectionLine.THIN_CURVE_WIDTH;
+    }
+  }
+
   protected createArcLine(): Line {
     return new ArcLine(this._childTopic, this._parentTopic);
   }
@@ -164,6 +176,7 @@ class TopicConnection extends BaseConnectionLine {
 
     // The curved line types (thin, thick and organic) draw a CurvedLine.
     if (line2d instanceof CurvedLine) {
+      line2d.setWidth(layoutStrategyOf(orientation).curveWidth(this._getStyleWidth()));
       const ctrlPoints = this._getCtrlPoints(this._childTopic, this._parentTopic);
       line2d.setSrcControlPoint(ctrlPoints[0]);
       line2d.setDestControlPoint(ctrlPoints[1]);

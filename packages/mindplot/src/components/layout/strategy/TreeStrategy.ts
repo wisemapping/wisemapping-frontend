@@ -81,6 +81,10 @@ class TreeStrategy implements LayoutStrategy {
     ];
   }
 
+  curveWidth(styleWidth: number): number {
+    return styleWidth;
+  }
+
   arcStart(point: PositionType, parent: Topic, child: Topic): PositionType {
     return parent.isCentralTopic()
       ? { x: point.x, y: Math.sign(child.getPosition().y) * 10 }
@@ -106,7 +110,11 @@ class TreeStrategy implements LayoutStrategy {
     return { x: pivot.x, y: pivot.y - pivotSize.height / 2 };
   }
 
-  createDropSearch(topics: Topic[], draggedBranch: ReadonlySet<number>): DropSearch {
+  createDropSearch(
+    topics: Topic[],
+    _dragged: Topic,
+    draggedBranch: ReadonlySet<number>,
+  ): DropSearch {
     return new TopDropSearch(topics, draggedBranch);
   }
 

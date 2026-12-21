@@ -663,6 +663,18 @@
       "value": "Elegir Diseño"
     }
   ],
+  "layout.list.description": [
+    {
+      "type": 0,
+      "value": "Un tema por fila, con cada rama sangrada debajo de su tema. Ideal para notas, listas de tareas y ramas largas."
+    }
+  ],
+  "layout.list.name": [
+    {
+      "type": 0,
+      "value": "Lista"
+    }
+  ],
   "layout.mindmap.description": [
     {
       "type": 0,

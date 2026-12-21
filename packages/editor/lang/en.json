@@ -323,6 +323,12 @@
   "layout-selector.title": {
     "defaultMessage": "Choose Layout"
   },
+  "layout.list.description": {
+    "defaultMessage": "One topic per row, each branch indented under its topic. Best for notes, task lists and long branches."
+  },
+  "layout.list.name": {
+    "defaultMessage": "List"
+  },
   "layout.mindmap.description": {
     "defaultMessage": "Horizontal layout with balanced branches on both sides. Best for traditional mind mapping and brainstorming."
   },

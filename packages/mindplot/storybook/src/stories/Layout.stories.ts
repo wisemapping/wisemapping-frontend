@@ -211,6 +211,29 @@ const SAMPLE_MAP_XML = `
 </map>
 `.trim();
 
+type ListArgs = {
+  /** A LineType, as persisted: 1 and 2 are elbows, 4 is the default curve, 6 the arc. */
+  lineType: number;
+  shape: string;
+};
+
+/** The list layout: several levels, a collapsed branch and topics of different widths. */
+const listMapXml = ({ lineType, shape }: ListArgs) => {
+  const topic = (id: number, order: number, text: string, children = '', extra = '') =>
+    `<topic id="${id}" order="${order}" text="${text}" connStyle="${lineType}" shape="${shape}"${extra}>${children}</topic>`;
+  const plan =
+    topic(11, 0, 'Goals') +
+    topic(12, 1, 'Milestones', topic(121, 0, 'First release') + topic(122, 1, 'Second release'));
+  return `<map name="storybook-list" version="tango" layout="list">
+  <topic central="true" id="0" text="Project" connStyle="${lineType}">
+    ${topic(1, 0, 'Plan', plan)}
+    ${topic(2, 1, 'A main topic with a longer text')}
+    ${topic(3, 2, 'Collapsed', topic(31, 0, 'Hidden'), ' shrink="true"')}
+    ${topic(4, 3, 'Team', topic(41, 0, 'Design'))}
+  </topic>
+</map>`;
+};
+
 type WidgetBuilderElement = ReturnType<WidgetBuilder['buildEditorForLink']>;
 
 class StorybookWidgetBuilder extends WidgetBuilder {
@@ -225,13 +248,18 @@ class StorybookWidgetBuilder extends WidgetBuilder {
 
 declare global {
   interface Window {
-    __mindplotStoryContainer?: HTMLDivElement;
     __mindplotStoryDesigner?: Designer;
   }
 }
 
-const ensureMindmapStory = (): HTMLDivElement => {
-  if (!window.__mindplotStoryContainer) {
+type MapStory = { container: HTMLDivElement; designer: Designer };
+
+// A story is rendered again with the same map when its page is: it keeps its designer.
+const mapStories = new Map<string, MapStory>();
+
+const ensureMapStory = (xml: string, onLoad?: (designer: Designer) => void): HTMLDivElement => {
+  let story = mapStories.get(xml);
+  if (!story) {
     const container = document.createElement('div');
     container.id = 'mindplot-story-root';
     container.style.width = '960px';
@@ -248,20 +276,20 @@ const ensureMindmapStory = (): HTMLDivElement => {
     mindplotElement.style.height = '100%';
     container.appendChild(mindplotElement);
 
-    const persistence = new MockPersistenceManager(SAMPLE_MAP_XML);
+    const persistence = new MockPersistenceManager(xml);
     const widgetManager = new StorybookWidgetBuilder();
 
     const designer = mindplotElement.buildDesigner(persistence, widgetManager);
-    window.__mindplotStoryDesigner = designer;
     container.setAttribute('data-loaded', 'building');
 
     designer.addEvent('loadSuccess', () => {
+      onLoad?.(designer);
       container.setAttribute('data-loaded', 'ready');
     });
 
     try {
       const parser = new DOMParser();
-      const document = parser.parseFromString(SAMPLE_MAP_XML, 'text/xml');
+      const document = parser.parseFromString(xml, 'text/xml');
       const mindmap = PersistenceManager.loadFromDom('storybook-sample-map', document);
       void designer.loadMap(mindmap).catch((error) => {
         console.error('Mindmap story failed to load', error);
@@ -272,12 +300,28 @@ const ensureMindmapStory = (): HTMLDivElement => {
       container.setAttribute('data-loaded', 'error');
     }
 
-    window.__mindplotStoryContainer = container;
+    story = { container, designer };
+    mapStories.set(xml, story);
   }
 
-  return window.__mindplotStoryContainer!;
+  window.__mindplotStoryDesigner = story.designer;
+  return story.container;
 };
 
-const RenderedMindmapTemplate: StoryFn = () => ensureMindmapStory();
+const RenderedMindmapTemplate: StoryFn = () => ensureMapStory(SAMPLE_MAP_XML);
 
 export const RenderedMindmap = RenderedMindmapTemplate.bind({});
+
+// The central topic opens at the centre and the list goes down from it: fitted, all of it shows.
+const RenderedListTemplate: StoryFn<ListArgs> = (args) =>
+  ensureMapStory(listMapXml(args), (designer) => designer.zoomToFit());
+
+export const RenderedList = RenderedListTemplate.bind({});
+RenderedList.args = { lineType: 4, shape: 'line' };
+RenderedList.argTypes = {
+  lineType: { control: 'select', options: [0, 1, 2, 3, 4, 5, 6, 7, 8] },
+  shape: {
+    control: 'select',
+    options: ['none', 'rectangle', 'rounded rectangle', 'elipse', 'line'],
+  },
+};

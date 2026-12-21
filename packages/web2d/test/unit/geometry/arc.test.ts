@@ -35,6 +35,13 @@ describe('geometry/arc arcControlPoints', () => {
     ]);
   });
 
+  it('indented: leaves straight down, and arrives level with the target from the side', () => {
+    expect(arcControlPoints(O, { x: 20, y: 80 }, 'indented')).toEqual([
+      { x: 0, y: 40 },
+      { x: 0, y: 80 },
+    ]);
+  });
+
   it.each(['horizontal', 'vertical'] as const)('handles negative directions (%s)', (o) => {
     const [c1, c2] = arcControlPoints({ x: 10, y: 10 }, { x: -70, y: -150 }, o);
     if (o === 'horizontal') {
@@ -50,7 +57,7 @@ describe('geometry/arc arcControlPoints', () => {
     }
   });
 
-  it.each(['horizontal', 'vertical'] as const)(
+  it.each(['horizontal', 'vertical', 'indented'] as const)(
     'collapses onto the ends for a zero-length arc (%s)',
     (o) => {
       const p = { x: 4, y: 5 };

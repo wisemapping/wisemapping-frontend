@@ -671,6 +671,18 @@
       "value": "选择布局"
     }
   ],
+  "layout.list.description": [
+    {
+      "type": 0,
+      "value": "每行一个主题，各分支缩进显示在其主题下方。最适合笔记、任务清单和较长的分支。"
+    }
+  ],
+  "layout.list.name": [
+    {
+      "type": 0,
+      "value": "列表"
+    }
+  ],
   "layout.mindmap.description": [
     {
       "type": 0,

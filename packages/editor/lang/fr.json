@@ -608,6 +608,12 @@
   "layout-selector.title": {
     "defaultMessage": "Choisir la disposition"
   },
+  "layout.list.description": {
+    "defaultMessage": "Un sujet par ligne, chaque branche en retrait sous son sujet. Idéal pour les notes, les listes de tâches et les longues branches."
+  },
+  "layout.list.name": {
+    "defaultMessage": "Liste"
+  },
   "layout.mindmap.description": {
     "defaultMessage": "Disposition horizontale avec des branches équilibrées des deux côtés. Idéale pour la création de cartes mentales traditionnelles et le brainstorming."
   },

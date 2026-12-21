@@ -17,6 +17,7 @@
  */
 import type { OrientationType } from '../LayoutType';
 import type { LayoutStrategy } from './LayoutStrategy';
+import ListStrategy from './ListStrategy';
 import MindmapStrategy from './MindmapStrategy';
 import TreeStrategy from './TreeStrategy';
 
@@ -24,6 +25,7 @@ import TreeStrategy from './TreeStrategy';
 const LAYOUT_STRATEGIES: Record<OrientationType, LayoutStrategy> = {
   horizontal: new MindmapStrategy(),
   vertical: new TreeStrategy(),
+  indented: new ListStrategy(),
 };
 
 /** The strategy of the layout that gives its topics `orientation`. */

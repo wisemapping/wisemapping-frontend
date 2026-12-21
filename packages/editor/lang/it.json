@@ -608,6 +608,12 @@
   "layout-selector.title": {
     "defaultMessage": "Scegli layout"
   },
+  "layout.list.description": {
+    "defaultMessage": "Un argomento per riga, con ogni ramo rientrato sotto il suo argomento. Ideale per appunti, elenchi di attività e rami lunghi."
+  },
+  "layout.list.name": {
+    "defaultMessage": "Elenco"
+  },
   "layout.mindmap.description": {
     "defaultMessage": "Layout orizzontale con rami equilibrati su entrambi i lati. Ideale per la creazione di mappe mentali tradizionali e il brainstorming."
   },

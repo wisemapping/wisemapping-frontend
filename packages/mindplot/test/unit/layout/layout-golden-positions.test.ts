@@ -28,6 +28,7 @@ import path from 'path';
 import { describe, expect, it } from '@jest/globals';
 import LayoutManager from '../../../src/components/layout/LayoutManager';
 import type ChangeEvent from '../../../src/components/layout/ChangeEvent';
+import type { LayoutType } from '../../../src/components/layout/LayoutType';
 import type SizeType from '../../../src/components/SizeType';
 
 type TreeNode = { id: number; text: string; shrink: boolean; children: TreeNode[] };
@@ -68,7 +69,7 @@ type Step = {
   nodes: string[];
 };
 
-const buildScenario = (file: string, layoutType: 'mindmap' | 'tree') => {
+const buildScenario = (file: string, layoutType: LayoutType) => {
   const tree = readTree(file);
   const ids: number[] = [];
   const parentOf = new Map<number, number>();
@@ -148,7 +149,7 @@ const buildScenario = (file: string, layoutType: 'mindmap' | 'tree') => {
   return { manager, tree, steps, record, remove, childrenOf, reconnect, ids, parentOf };
 };
 
-const run = (file: string, layoutType: 'mindmap' | 'tree'): Step[] => {
+const run = (file: string, layoutType: LayoutType): Step[] => {
   const scenario = buildScenario(file, layoutType);
   const { manager, tree, record, remove, childrenOf, reconnect, parentOf } = scenario;
   const resize = (id: number, dw: number, dh: number) => {
@@ -239,5 +240,9 @@ describe.each(['complex.wxml', 'bug3.wxml'])('layout golden positions (%s)', (fi
 
   it('tree: every node lands where it did before the layout was incremental', () => {
     expect(run(file, 'tree')).toMatchSnapshot();
+  });
+
+  it('list: every node stays where the first version of the layout put it', () => {
+    expect(run(file, 'list')).toMatchSnapshot();
   });
 });

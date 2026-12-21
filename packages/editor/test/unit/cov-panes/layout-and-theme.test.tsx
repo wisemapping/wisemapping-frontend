@@ -42,7 +42,10 @@ describe('LayoutSelector', () => {
     jest.restoreAllMocks();
   });
 
-  it('saves the map and reloads the page when a different layout is accepted', async () => {
+  it.each([
+    ['Tree', 'tree'],
+    ['List', 'list'],
+  ])('%s: saves the map and reloads the page when it is accepted', async (name, layout) => {
     // jsdom cannot navigate: it reports the reload attempt as a "not implemented" error.
     const consoleError = jest.spyOn(console, 'error').mockImplementation(() => undefined);
     const layoutModel = property<LayoutType>('mindmap');
@@ -50,10 +53,10 @@ describe('LayoutSelector', () => {
     const { model, save } = fakeModel();
     renderPane(<LayoutSelector closeModal={closeModal} layoutModel={layoutModel} model={model} />);
 
-    fireEvent.click(screen.getByText('Tree'));
+    fireEvent.click(screen.getByText(name));
     fireEvent.click(screen.getByRole('button', { name: 'Accept' }));
 
-    expect(layoutModel.setValue).toHaveBeenCalledWith('tree');
+    expect(layoutModel.setValue).toHaveBeenCalledWith(layout);
     await waitFor(() => expect(closeModal).toHaveBeenCalledTimes(1));
     // Saved (with history, to force it) before the page reloads.
     expect(save).toHaveBeenCalledWith(true);
@@ -102,9 +105,15 @@ describe('LayoutSelector', () => {
     expect(pressed(/^Mindmap/)).toBe('true');
     expect(pressed(/^Tree/)).toBe('false');
 
+    expect(pressed(/^List/)).toBe('false');
+
     fireEvent.click(screen.getByRole('button', { name: /^Tree/ }));
     expect(pressed(/^Mindmap/)).toBe('false');
     expect(pressed(/^Tree/)).toBe('true');
+
+    fireEvent.click(screen.getByRole('button', { name: /^List/ }));
+    expect(pressed(/^Tree/)).toBe('false');
+    expect(pressed(/^List/)).toBe('true');
   });
 
   it('discards the choice on Cancel', () => {

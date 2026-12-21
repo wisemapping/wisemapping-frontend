@@ -663,6 +663,18 @@
       "value": "レイアウトを選択"
     }
   ],
+  "layout.list.description": [
+    {
+      "type": 0,
+      "value": "1 行に 1 トピック。各ブランチは親トピックの下にインデントされます。メモ、タスクリスト、長いブランチに最適です。"
+    }
+  ],
+  "layout.list.name": [
+    {
+      "type": 0,
+      "value": "リスト"
+    }
+  ],
   "layout.mindmap.description": [
     {
       "type": 0,

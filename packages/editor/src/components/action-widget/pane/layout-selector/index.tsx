@@ -66,6 +66,16 @@ const MindmapIcon = (props: SvgIconProps) => (
   </SvgIcon>
 );
 
+// Three rows, the last two indented under the first and joined to it by an elbow line.
+const ListLayoutIcon = () => (
+  <SvgIcon viewBox="0 0 48 48">
+    <rect x="4" y="6" width="26" height="9" rx="2" fill="currentColor" />
+    <rect x="20" y="20" width="24" height="9" rx="2" fill="currentColor" />
+    <rect x="20" y="34" width="24" height="9" rx="2" fill="currentColor" />
+    <path d="M10 15V38.5H20M10 24.5H20" fill="none" stroke="currentColor" strokeWidth="3" />
+  </SvgIcon>
+);
+
 type LayoutSelectorProps = {
   closeModal: () => void;
   layoutModel: NodeProperty<LayoutType>;
@@ -98,6 +108,16 @@ const LayoutSelector = ({ closeModal, layoutModel, model }: LayoutSelectorProps)
           'Vertical hierarchy flowing top-to-bottom. Great for organizational charts and hierarchical structures.',
       }),
       icon: <AccountTreeIcon />,
+    },
+    {
+      id: 'list' as LayoutType,
+      name: intl.formatMessage({ id: 'layout.list.name', defaultMessage: 'List' }),
+      description: intl.formatMessage({
+        id: 'layout.list.description',
+        defaultMessage:
+          'One topic per row, each branch indented under its topic. Best for notes, task lists and long branches.',
+      }),
+      icon: <ListLayoutIcon />,
     },
   ];
 

@@ -37,7 +37,11 @@ export type PolyLineStyle = (typeof POLYLINE_STYLES)[number];
 export const isPolyLineStyle: (value: unknown) => value is PolyLineStyle = isOneOf(POLYLINE_STYLES);
 
 /** The axis a connection line leaves its source along. */
-export const ORIENTATIONS = ['horizontal', 'vertical'] as const;
+/**
+ * How a connection bends: it leaves and arrives along x (a mind map), along y (a tree), or leaves
+ * along y and arrives along x, with a single corner (an indented list).
+ */
+export const ORIENTATIONS = ['horizontal', 'vertical', 'indented'] as const;
 export type Orientation = (typeof ORIENTATIONS)[number];
 
 /** Font styles. */

@@ -20,6 +20,7 @@ import type Topic from '../../Topic';
 import { sideOf } from '../../util/side';
 import getCollapsedAncestorIds from '../../util/topicVisibility';
 import type { ArrowDirection } from './LayoutStrategy';
+import { listRows } from './listRows';
 
 type Axis = 'x' | 'y';
 
@@ -169,6 +170,21 @@ class TopicNavigator {
         target = child;
       }
     });
+    if (!target) {
+      return false;
+    }
+    this._designer.revealNode(target);
+    return true;
+  }
+
+  /** Selects the topic in the row above or below `node`, in a list. */
+  goToRow(node: Topic, direction: 'UP' | 'DOWN'): boolean {
+    let root = node;
+    for (let parent = root.getParent(); parent; parent = root.getParent()) {
+      root = parent;
+    }
+    const rows = listRows(root);
+    const target = rows[rows.indexOf(node) + (direction === 'UP' ? -1 : 1)];
     if (!target) {
       return false;
     }

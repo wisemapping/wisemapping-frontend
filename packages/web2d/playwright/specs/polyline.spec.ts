@@ -62,4 +62,19 @@ test.describe('Polyline', () => {
     await storybook.open('shapes-polyline--vertical-curved');
     await storybook.expectScreenshot('polyline-vertical-curved');
   });
+
+  test('indented straight', async ({ storybook }) => {
+    await storybook.open('shapes-polyline--indented-straight');
+    await storybook.expectScreenshot('polyline-indented-straight');
+  });
+
+  test('indented middle curved', async ({ storybook }) => {
+    await storybook.open('shapes-polyline--indented-middle-curved');
+    await storybook.expectScreenshot('polyline-indented-middle-curved');
+  });
+
+  test('indented curved', async ({ storybook }) => {
+    await storybook.open('shapes-polyline--indented-curved');
+    await storybook.expectScreenshot('polyline-indented-curved');
+  });
 });

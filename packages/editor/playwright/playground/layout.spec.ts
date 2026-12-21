@@ -20,13 +20,13 @@ import type { Page } from '@playwright/test';
 import { expect, test, type MapEditor } from '../fixtures';
 
 /**
- * The layout (app bar › Change Layout): the dialog offers Mindmap and Tree; accepting another one
- * saves the map and reloads the page, which then draws the map in the new layout. In a tree the
+ * The layout (app bar › Change Layout): the dialog offers Mindmap, Tree and List (whose own spec
+ * is listLayout.spec.ts); accepting another one saves the map and reloads the page, which then draws the map in the new layout. In a tree the
  * plus buttons swap roles: the one on the side adds a sibling, the one below a child.
  */
 
 const dialog = (page: Page) => page.getByRole('dialog', { name: 'Choose Layout' });
-const option = (page: Page, name: 'Mindmap' | 'Tree') =>
+const option = (page: Page, name: 'Mindmap' | 'Tree' | 'List') =>
   dialog(page).getByRole('button', { name: new RegExp(`^${name}`) });
 
 /** Picks `name` in the layout dialog and accepts it: the page reloads with the map saved. */
@@ -44,10 +44,12 @@ test.describe('Layout', () => {
     await mapEditor.open();
   });
 
-  test('offers both layouts, the current one pressed', async ({ page }) => {
+  test('offers every layout, the current one pressed', async ({ mapEditor, page }) => {
     await page.getByRole('button', { name: 'Change Layout' }).click();
     await expect(option(page, 'Mindmap')).toHaveAttribute('aria-pressed', 'true');
     await expect(option(page, 'Tree')).toHaveAttribute('aria-pressed', 'false');
+    await expect(option(page, 'List')).toHaveAttribute('aria-pressed', 'false');
+    await mapEditor.expectScreenshot('layout-dialog');
   });
 
   test('draws the map as a tree, and keeps it after a reload', async ({ mapEditor, page }) => {

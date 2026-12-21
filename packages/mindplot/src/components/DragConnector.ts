@@ -67,6 +67,7 @@ class DragConnector {
       // Get orientation from topic - it should be updated when layout changes
       search = layoutStrategyOf(draggedNode.getOrientation()).createDropSearch(
         this._designerModel.getTopics(),
+        draggedNode,
         DragConnector._branchIds(draggedNode),
       );
       this._dropSearches.set(dragTopic, search);

@@ -19,7 +19,7 @@
 import ChangeLayoutCommand from '../../../src/components/commands/ChangeLayoutCommand';
 import ChangeThemeCommand from '../../../src/components/commands/ChangeThemeCommand';
 import CommandContext from '../../../src/components/CommandContext';
-import { buildDesigner } from './designer-harness';
+import { buildDesigner, SAMPLE_MAP } from './designer-harness';
 
 jest.mock('../../../src/components/export/PDFExporter', () => ({
   __esModule: true,
@@ -109,6 +109,29 @@ describe('ChangeLayoutCommand undo/redo', () => {
 
     designer.redo();
     expect(designer.getLayout()).toBe('tree');
+    expect(save()).toEqual(after);
+  });
+
+  it.each([
+    ['mindmap', 'horizontal'],
+    ['tree', 'vertical'],
+  ] as const)('switches from %s to the list, and back with undo', async (from, orientation) => {
+    const xml = SAMPLE_MAP.replace('version="tango"', `version="tango" layout="${from}"`);
+    const { designer, save, topic } = await buildDesigner(xml);
+    const before = save();
+
+    designer.changeLayout('list');
+    const after = save();
+    expect(designer.getLayout()).toBe('list');
+    expect(after).toContain('layout="list"');
+    [0, 1, 2, 5].forEach((id) => expect(topic(id).getOrientation()).toBe('indented'));
+
+    designer.undo();
+    expect(designer.getLayout()).toBe(from);
+    [0, 1, 2, 5].forEach((id) => expect(topic(id).getOrientation()).toBe(orientation));
+    expect(save()).toEqual(before);
+
+    designer.redo();
     expect(save()).toEqual(after);
   });
 

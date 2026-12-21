@@ -55,6 +55,36 @@ const lineTo = (orientation: 'horizontal' | 'vertical', across: number) => {
   return { from, to, controls: line.getControlPoints() };
 };
 
+describe('DragPivot line in a list', () => {
+  it('comes down from the parent and turns into the left side of the mark', () => {
+    const target = {
+      getPosition: () => ({ x: 0, y: 0 }),
+      getSize: () => ({ width: 100, height: 40 }),
+      getOrientation: () => 'indented',
+      workoutIncomingConnectionPoint: (): PositionType => ({ x: -30, y: 20 }),
+    } as unknown as Topic;
+    const pivot = new DragPivot();
+    const group = new Group();
+    pivot.addToWorkspace({
+      append: (element: CurvedLine) => group.append(element),
+    } as unknown as Canvas);
+    pivot.connectTo(target, { x: 15, y: 60 });
+
+    const line = (pivot as unknown as { _straightLine: CurvedLine })._straightLine;
+    // The line is drawn from the mark to the parent.
+    const [mark, parent] = [line.getFrom(), line.getTo()];
+    expect(mark.x).toBeCloseTo(15 - DragPivot.DEFAULT_PIVOT_SIZE.width / 2, -1);
+    expect(mark.x).toBeLessThan(15);
+    expect(parent).toEqual({ x: -30, y: 20 });
+    const [atMark, atParent] = line.getControlPoints();
+    // Level with the mark at one end, straight under the parent at the other.
+    expect(atMark.y).toBeCloseTo(0);
+    expect(atMark.x).toBeLessThan(0);
+    expect(atParent.x).toBeCloseTo(0);
+    expect(atParent.y).toBeGreaterThan(0);
+  });
+});
+
 describe('DragPivot line (BL5-75)', () => {
   it.each(['horizontal', 'vertical'] as const)(
     '%s: straight within the tolerance, curved beyond it',

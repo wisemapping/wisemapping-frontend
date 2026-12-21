@@ -608,6 +608,12 @@
   "layout-selector.title": {
     "defaultMessage": "レイアウトを選択"
   },
+  "layout.list.description": {
+    "defaultMessage": "1 行に 1 トピック。各ブランチは親トピックの下にインデントされます。メモ、タスクリスト、長いブランチに最適です。"
+  },
+  "layout.list.name": {
+    "defaultMessage": "リスト"
+  },
   "layout.mindmap.description": {
     "defaultMessage": "両側に均衡した枝を持つ水平レイアウト。従来のマインドマッピングやブレインストーミングに最適。"
   },

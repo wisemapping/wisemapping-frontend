@@ -663,6 +663,18 @@
       "value": "Choose Layout"
     }
   ],
+  "layout.list.description": [
+    {
+      "type": 0,
+      "value": "One topic per row, each branch indented under its topic. Best for notes, task lists and long branches."
+    }
+  ],
+  "layout.list.name": [
+    {
+      "type": 0,
+      "value": "List"
+    }
+  ],
   "layout.mindmap.description": [
     {
       "type": 0,

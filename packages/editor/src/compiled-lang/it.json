@@ -663,6 +663,18 @@
       "value": "Scegli layout"
     }
   ],
+  "layout.list.description": [
+    {
+      "type": 0,
+      "value": "Un argomento per riga, con ogni ramo rientrato sotto il suo argomento. Ideale per appunti, elenchi di attività e rami lunghi."
+    }
+  ],
+  "layout.list.name": [
+    {
+      "type": 0,
+      "value": "Elenco"
+    }
+  ],
   "layout.mindmap.description": [
     {
       "type": 0,

@@ -86,6 +86,10 @@ class MindmapStrategy implements LayoutStrategy {
     ];
   }
 
+  curveWidth(styleWidth: number): number {
+    return styleWidth;
+  }
+
   arcStart(point: PositionType, parent: Topic, child: Topic): PositionType {
     return parent.isCentralTopic()
       ? { x: Math.sign(child.getPosition().x) * 10, y: point.y }
@@ -127,7 +131,11 @@ class MindmapStrategy implements LayoutStrategy {
     );
   }
 
-  createDropSearch(topics: Topic[], draggedBranch: ReadonlySet<number>): DropSearch {
+  createDropSearch(
+    topics: Topic[],
+    _dragged: Topic,
+    draggedBranch: ReadonlySet<number>,
+  ): DropSearch {
     return new SideDropSearch(topics, draggedBranch);
   }
 

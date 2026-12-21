@@ -21,6 +21,7 @@ import type { RaphaelPaper } from './RootedTreeSet';
 import RootedTreeSet from './RootedTreeSet';
 import OriginalLayout from './OriginalLayout';
 import TreeLayout from './TreeLayout';
+import ListLayout from './ListLayout';
 import type NodeLayout from './NodeLayout';
 import ChangeEvent from './ChangeEvent';
 import type SizeType from '../SizeType';
@@ -85,6 +86,7 @@ class LayoutManager extends EventDispispatcher<LayoutManagerEvents> {
     this._layouts = {
       mindmap: new OriginalLayout(this._treeSet),
       tree: new TreeLayout(this._treeSet),
+      list: new ListLayout(this._treeSet),
     };
     this._layoutType = layoutType;
     this._rootNodeId = rootNodeId;

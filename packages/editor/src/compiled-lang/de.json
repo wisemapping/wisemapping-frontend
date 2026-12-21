@@ -663,6 +663,18 @@
       "value": "Layout auswählen"
     }
   ],
+  "layout.list.description": [
+    {
+      "type": 0,
+      "value": "Ein Thema pro Zeile, jeder Zweig unter seinem Thema eingerückt. Ideal für Notizen, Aufgabenlisten und lange Zweige."
+    }
+  ],
+  "layout.list.name": [
+    {
+      "type": 0,
+      "value": "Liste"
+    }
+  ],
   "layout.mindmap.description": [
     {
       "type": 0,

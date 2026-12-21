@@ -663,6 +663,18 @@
       "value": "Escolher Layout"
     }
   ],
+  "layout.list.description": [
+    {
+      "type": 0,
+      "value": "Um tópico por linha, com cada ramo recuado abaixo do seu tópico. Ideal para notas, listas de tarefas e ramos longos."
+    }
+  ],
+  "layout.list.name": [
+    {
+      "type": 0,
+      "value": "Lista"
+    }
+  ],
   "layout.mindmap.description": [
     {
       "type": 0,

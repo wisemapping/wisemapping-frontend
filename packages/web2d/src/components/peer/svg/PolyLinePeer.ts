@@ -21,8 +21,6 @@ import type { Orientation, PolyLineStyle } from '../../types';
 import type PositionType from '../../PositionType';
 
 class PolyLinePeer extends ElementPeer<SVGPolylineElement> {
-  private _breakDistance: number;
-
   private _x1: number;
 
   private _y1: number;
@@ -42,7 +40,6 @@ class PolyLinePeer extends ElementPeer<SVGPolylineElement> {
   constructor() {
     super(ElementPeer.createNode('polyline'));
     this.setFill('none');
-    this._breakDistance = 10;
     this._x1 = 0;
     this._x2 = 0;
     this._y1 = 0;
@@ -134,22 +131,13 @@ class PolyLinePeer extends ElementPeer<SVGPolylineElement> {
   }
 
   private _updateStraightPath() {
-    const path =
-      this._orientation === 'vertical'
-        ? PolyLineUtils.buildVerticalStraightPath(
-            this._breakDistance,
-            this._x1,
-            this._y1,
-            this._x2,
-            this._y2,
-          )
-        : PolyLineUtils.buildStraightPath(
-            this._breakDistance,
-            this._x1,
-            this._y1,
-            this._x2,
-            this._y2,
-          );
+    const path = PolyLineUtils.buildElbowPath(
+      this._x1,
+      this._y1,
+      this._x2,
+      this._y2,
+      this._orientation,
+    );
     this.attr('points', path);
   }
 
@@ -179,22 +167,14 @@ class PolyLinePeer extends ElementPeer<SVGPolylineElement> {
   }
 
   private _updateCurvePath() {
-    const path =
-      this._orientation === 'vertical'
-        ? PolyLineUtils.buildVerticalCurvedPath(
-            this._breakDistance,
-            this._x1,
-            this._y1,
-            this._x2,
-            this._y2,
-          )
-        : PolyLineUtils.buildCurvedPath(
-            this._breakDistance,
-            this._x1,
-            this._y1,
-            this._x2,
-            this._y2,
-          );
+    const path = PolyLineUtils.buildChamferedElbowPath(
+      this._x1,
+      this._y1,
+      this._x2,
+      this._y2,
+      PolyLineUtils.CURVED_CHAMFER,
+      this._orientation,
+    );
     this.attr('points', path);
   }
 }

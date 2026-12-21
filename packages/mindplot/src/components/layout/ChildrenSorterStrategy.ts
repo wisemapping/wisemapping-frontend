@@ -65,6 +65,11 @@ abstract class ChildrenSorterStrategy {
 
   abstract getChildDirection(treeSet: RootedTreeSet, node: Node): 1 | -1;
 
+  /** The children as someone reads them, one after the other: by their order, unless it has sides. */
+  inReadingOrder(children: Node[]): Node[] {
+    return [...children].sort((a, b) => (a.getOrder() ?? 0) - (b.getOrder() ?? 0));
+  }
+
   /**
    * Order a new child must be inserted with to sit right after the sibling with the given
    * order. Children orders are contiguous by default, so it is the next one.

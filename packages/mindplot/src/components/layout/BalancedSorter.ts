@@ -28,6 +28,13 @@ class BalancedSorter extends AbstractBasicSorter {
 
   private static INTERNODE_HORIZONTAL_PADDING = 30;
 
+  /** The right side (even orders) and then the left one, each from top to bottom. */
+  override inReadingOrder(children: Node[]): Node[] {
+    const sorted = super.inReadingOrder(children);
+    const isRight = (child: Node) => (child.getOrder() ?? 0) % 2 === 0;
+    return [...sorted.filter(isRight), ...sorted.filter((child) => !isRight(child))];
+  }
+
   predict(
     graph: RootedTreeSet,
     parent: Node,

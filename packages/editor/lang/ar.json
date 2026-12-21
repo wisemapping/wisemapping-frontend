@@ -608,6 +608,12 @@
   "layout-selector.title": {
     "defaultMessage": "اختر التخطيط"
   },
+  "layout.list.description": {
+    "defaultMessage": "موضوع واحد في كل صف، مع إزاحة كل فرع أسفل موضوعه. الأنسب للملاحظات وقوائم المهام والفروع الطويلة."
+  },
+  "layout.list.name": {
+    "defaultMessage": "قائمة"
+  },
   "layout.mindmap.description": {
     "defaultMessage": "تخطيط أفقي بفروع متوازنة على الجانبين. الأفضل لرسم الخرائط الذهنية التقليدية والعصف الذهني."
   },

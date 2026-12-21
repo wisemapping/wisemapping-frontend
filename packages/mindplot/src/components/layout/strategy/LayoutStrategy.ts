@@ -61,6 +61,9 @@ export interface LayoutStrategy {
     organic: boolean,
   ): [PositionType, PositionType];
 
+  /** The width a curved line leaves its parent with, from the one its style has: it tapers off. */
+  curveWidth(styleWidth: number): number;
+
   /** Where an arc that leaves `parent` at `point` starts, clear of the collapse connector. */
   arcStart(point: PositionType, parent: Topic, child: Topic): PositionType;
 
@@ -89,7 +92,7 @@ export interface LayoutStrategy {
    * Finds the parents a drag may drop on. Built once per drag, which does not change the map.
    * @param draggedBranch ids of the dragged topic and of all its branch
    */
-  createDropSearch(topics: Topic[], draggedBranch: ReadonlySet<number>): DropSearch;
+  createDropSearch(topics: Topic[], dragged: Topic, draggedBranch: ReadonlySet<number>): DropSearch;
 
   // --- Keyboard and selection ---
 
