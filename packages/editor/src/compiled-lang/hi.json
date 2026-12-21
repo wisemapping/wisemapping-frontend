@@ -663,6 +663,18 @@
       "value": "लेआउट चुनें"
     }
   ],
+  "layout.list.description": [
+    {
+      "type": 0,
+      "value": "हर पंक्ति में एक विषय, और हर शाखा अपने विषय के नीचे इंडेंट की हुई। नोट्स, कार्य सूचियों और लंबी शाखाओं के लिए सबसे अच्छा।"
+    }
+  ],
+  "layout.list.name": [
+    {
+      "type": 0,
+      "value": "सूची"
+    }
+  ],
   "layout.mindmap.description": [
     {
       "type": 0,
@@ -751,6 +763,36 @@
         {
           "type": 0,
           "value": "Enter"
+        }
+      ]
+    }
+  ],
+  "outline-editor.hint-outdent": [
+    {
+      "type": 0,
+      "value": "इंडेंट घटाने के लिए "
+    },
+    {
+      "type": 8,
+      "value": "key",
+      "children": [
+        {
+          "type": 0,
+          "value": "Shift"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": " + "
+    },
+    {
+      "type": 8,
+      "value": "key",
+      "children": [
+        {
+          "type": 0,
+          "value": "Tab"
         }
       ]
     }

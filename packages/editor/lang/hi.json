@@ -608,6 +608,12 @@
   "layout-selector.title": {
     "defaultMessage": "लेआउट चुनें"
   },
+  "layout.list.description": {
+    "defaultMessage": "हर पंक्ति में एक विषय, और हर शाखा अपने विषय के नीचे इंडेंट की हुई। नोट्स, कार्य सूचियों और लंबी शाखाओं के लिए सबसे अच्छा।"
+  },
+  "layout.list.name": {
+    "defaultMessage": "सूची"
+  },
   "layout.mindmap.description": {
     "defaultMessage": "दोनों तरफ संतुलित शाखाओं के साथ क्षैतिज लेआउट। पारंपरिक माइंडमैपिंग और विचार-मंथन के लिए सर्वश्रेष्ठ।"
   },
@@ -760,6 +766,9 @@
   },
   "outline-editor.hint-enter": {
     "defaultMessage": "विषय बनाने के लिए <key>Enter</key>"
+  },
+  "outline-editor.hint-outdent": {
+    "defaultMessage": "इंडेंट घटाने के लिए <key>Shift</key> + <key>Tab</key>"
   },
   "outline-editor.hint-tab": {
     "defaultMessage": "इंडेंट करने के लिए <key>Tab</key>"

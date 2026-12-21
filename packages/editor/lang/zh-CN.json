@@ -608,6 +608,12 @@
   "layout-selector.title": {
     "defaultMessage": "选择布局"
   },
+  "layout.list.description": {
+    "defaultMessage": "每行一个主题，各分支缩进显示在其主题下方。最适合笔记、任务清单和较长的分支。"
+  },
+  "layout.list.name": {
+    "defaultMessage": "列表"
+  },
   "layout.mindmap.description": {
     "defaultMessage": "两侧具有均衡分支的水平布局。最适合传统思维导图和头脑风暴。"
   },
@@ -760,6 +766,9 @@
   },
   "outline-editor.hint-enter": {
     "defaultMessage": "<key>Enter</key> 创建主题"
+  },
+  "outline-editor.hint-outdent": {
+    "defaultMessage": "<key>Shift</key> + <key>Tab</key> 减少缩进"
   },
   "outline-editor.hint-tab": {
     "defaultMessage": "<key>Tab</key> 缩进主题"

@@ -215,6 +215,7 @@ test.describe('Outline key hints', () => {
     await expect(hints).toHaveCount(1);
     await expect(hints).toContainText('Enter to create topics');
     await expect(hints).toContainText('Tab to indent topics');
+    await expect(hints).toContainText('Shift + Tab to outdent topics');
     await mapEditor.expectScreenshot('outline-key-hints');
 
     // They follow the row typed: a new topic has them, one with children does not.
@@ -223,6 +224,20 @@ test.describe('Outline key hints', () => {
     await expect(hints).toBeVisible();
     await onRow(page, 'Styles');
     await expect(hints).toHaveCount(0);
+  });
+
+  test('offer to outdent only a topic that has a level to rise to', async ({ mapEditor, page }) => {
+    await mapEditor.open();
+    await page.getByRole('button', { name: 'Outline' }).click();
+    const hints = page.getByTestId('outline-key-hints');
+
+    await onRow(page, 'Links to Sites');
+    await expect(hints).toContainText('Shift + Tab to outdent topics');
+
+    // Now a child of the central topic: it can only be indented.
+    await page.keyboard.press('Shift+Tab');
+    await expect(hints).not.toContainText('outdent');
+    await expect(hints).toContainText('Tab to indent topics');
   });
 
   test('leave a narrow page, which has no margin for them', async ({ mapEditor, page }) => {

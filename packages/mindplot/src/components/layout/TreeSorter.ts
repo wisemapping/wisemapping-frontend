@@ -15,14 +15,15 @@
  *   See the License for the specific language governing permissions and
  *   limitations under the License.
  */
-import { $assert } from '../util/assert';
-import AbstractBasicSorter from './AbstractBasicSorter';
+import ContiguousSorter from './ContiguousSorter';
 import type { SorterPrediction } from './ChildrenSorterStrategy';
 import type RootedTreeSet from './RootedTreeSet';
 import type Node from './Node';
 import type PositionType from '../PositionType';
 
-class TreeSorter extends AbstractBasicSorter {
+class TreeSorter extends ContiguousSorter {
+  protected readonly name = 'TreeSorter';
+
   private static INTERNODE_VERTICAL_PADDING = 70; // Increased spacing between parent and child (5x the original 14)
 
   private static INTERNODE_HORIZONTAL_PADDING = 5; // Very compact horizontal spacing (75% reduction)
@@ -116,90 +117,6 @@ class TreeSorter extends AbstractBasicSorter {
     return gap / 2;
   }
 
-  insert(treeSet: RootedTreeSet, parent: Node, child: Node, order: number): void {
-    const children = this._getSortedChildren(treeSet, parent);
-
-    // Validate and fix order if invalid
-    let recovered = false;
-
-    // Check for invalid order values
-    if (!Number.isFinite(order) || order < 0) {
-      console.error(
-        '[TreeSorter] Invalid order value detected - attempting recovery.\n' +
-          `  Child ID: ${child.getId()}\n` +
-          `  Parent ID: ${parent.getId()}\n` +
-          `  Invalid order: ${order} (${typeof order})\n` +
-          `  Current children count: ${children.length}\n` +
-          `  Recovering by adjusting order to: ${children.length}`,
-      );
-      order = children.length;
-      recovered = true;
-    } else if (order > children.length) {
-      // Check for gaps/holes in sequence
-      console.error(
-        '[TreeSorter] Order discontinuity detected - attempting recovery.\n' +
-          `  Child ID: ${child.getId()}\n` +
-          `  Parent ID: ${parent.getId()}\n` +
-          `  Requested order: ${order}\n` +
-          `  Current children count: ${children.length}\n` +
-          `  Max valid order: ${children.length}\n` +
-          `  Existing children orders: [${children.map((c) => c.getOrder()).join(', ')}]\n` +
-          `  Recovering by adjusting order to: ${children.length}`,
-      );
-      order = children.length;
-      recovered = true;
-    }
-
-    // Check if existing children have discontinuous orders
-    if (!recovered && children.length > 0) {
-      const expectedOrders = children.map((_, idx) => idx);
-      const actualOrders = children.map((c) => c.getOrder());
-      const hasHoles = !expectedOrders.every((exp, idx) => exp === actualOrders[idx]);
-
-      if (hasHoles) {
-        console.error(
-          '[TreeSorter] Existing children have discontinuous orders - repairing.\n' +
-            `  Parent ID: ${parent.getId()}\n` +
-            `  Expected orders: [${expectedOrders.join(', ')}]\n` +
-            `  Actual orders: [${actualOrders.join(', ')}]\n` +
-            '  Repairing by reassigning sequential orders...',
-        );
-        // Fix existing children orders
-        children.forEach((c, idx) => c.setOrder(idx));
-      }
-    }
-
-    // Shift all elements after insertion point
-    children.forEach((node, i) => {
-      if (i >= order) {
-        node.setOrder(i + 1);
-      }
-    });
-    child.setOrder(order);
-  }
-
-  detach(treeSet: RootedTreeSet, node: Node): void {
-    const parent = treeSet.getParent(node);
-    $assert(parent !== undefined, 'cannot detach node with null parent');
-    const children = this._getSortedChildren(treeSet, parent);
-    const order = node.getOrder();
-    $assert(order !== undefined, 'Node must have an order to be detached');
-    // TypeScript doesn't understand $assert narrows the type, so we use non-null assertion
-    $assert(children[order] === node, 'Node seems not to be in the right position');
-
-    // Shift all nodes after the removed node
-    const nodeOrder = node.getOrder();
-    if (nodeOrder !== undefined) {
-      children.slice(nodeOrder + 1).forEach((child) => {
-        const childOrder = child.getOrder();
-        if (childOrder !== undefined) {
-          child.setOrder(childOrder - 1);
-        }
-      });
-    }
-    node.setOrder(0);
-  }
-
   computeOffsets(
     treeSet: RootedTreeSet,
     node: Node,
@@ -280,21 +197,6 @@ class TreeSorter extends AbstractBasicSorter {
     }
 
     return result;
-  }
-
-  verify(treeSet: RootedTreeSet, node: Node): void {
-    // Check that all orders are consistent
-    const children = this._getSortedChildren(treeSet, node);
-
-    children.forEach((child, i) => {
-      $assert(child.getOrder() === i, 'missing order elements');
-    });
-  }
-
-  getChildDirection(_treeSet: RootedTreeSet, _child: Node): 1 | -1 {
-    // In tree layout, all children go down (positive Y direction)
-    // Return 1 for consistency with interface
-    return 1;
   }
 
   toString(): string {

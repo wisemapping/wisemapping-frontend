@@ -663,6 +663,18 @@
       "value": "اختر التخطيط"
     }
   ],
+  "layout.list.description": [
+    {
+      "type": 0,
+      "value": "موضوع واحد في كل صف، مع إزاحة كل فرع أسفل موضوعه. الأنسب للملاحظات وقوائم المهام والفروع الطويلة."
+    }
+  ],
+  "layout.list.name": [
+    {
+      "type": 0,
+      "value": "قائمة"
+    }
+  ],
   "layout.mindmap.description": [
     {
       "type": 0,
@@ -753,6 +765,36 @@
     {
       "type": 0,
       "value": " لإنشاء المواضيع"
+    }
+  ],
+  "outline-editor.hint-outdent": [
+    {
+      "type": 8,
+      "value": "key",
+      "children": [
+        {
+          "type": 0,
+          "value": "Shift"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": " + "
+    },
+    {
+      "type": 8,
+      "value": "key",
+      "children": [
+        {
+          "type": 0,
+          "value": "Tab"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": " لتقليل المسافة البادئة"
     }
   ],
   "outline-editor.hint-tab": [

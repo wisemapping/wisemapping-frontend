@@ -663,6 +663,18 @@
       "value": "レイアウトを選択"
     }
   ],
+  "layout.list.description": [
+    {
+      "type": 0,
+      "value": "1 行に 1 トピック。各ブランチは親トピックの下にインデントされます。メモ、タスクリスト、長いブランチに最適です。"
+    }
+  ],
+  "layout.list.name": [
+    {
+      "type": 0,
+      "value": "リスト"
+    }
+  ],
   "layout.mindmap.description": [
     {
       "type": 0,
@@ -753,6 +765,36 @@
     {
       "type": 0,
       "value": " でトピックを作成"
+    }
+  ],
+  "outline-editor.hint-outdent": [
+    {
+      "type": 8,
+      "value": "key",
+      "children": [
+        {
+          "type": 0,
+          "value": "Shift"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": " + "
+    },
+    {
+      "type": 8,
+      "value": "key",
+      "children": [
+        {
+          "type": 0,
+          "value": "Tab"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": " でインデント解除"
     }
   ],
   "outline-editor.hint-tab": [

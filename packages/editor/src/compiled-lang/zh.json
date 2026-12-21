@@ -671,6 +671,18 @@
       "value": "选择布局"
     }
   ],
+  "layout.list.description": [
+    {
+      "type": 0,
+      "value": "每行一个主题，各分支缩进显示在其主题下方。最适合笔记、任务清单和较长的分支。"
+    }
+  ],
+  "layout.list.name": [
+    {
+      "type": 0,
+      "value": "列表"
+    }
+  ],
   "layout.mindmap.description": [
     {
       "type": 0,
@@ -761,6 +773,36 @@
     {
       "type": 0,
       "value": " 创建主题"
+    }
+  ],
+  "outline-editor.hint-outdent": [
+    {
+      "type": 8,
+      "value": "key",
+      "children": [
+        {
+          "type": 0,
+          "value": "Shift"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": " + "
+    },
+    {
+      "type": 8,
+      "value": "key",
+      "children": [
+        {
+          "type": 0,
+          "value": "Tab"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": " 减少缩进"
     }
   ],
   "outline-editor.hint-tab": [

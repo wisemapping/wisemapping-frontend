@@ -70,44 +70,47 @@ const staleLines = (harness: Harness): number[] =>
     .map((topic) => topic.getId());
 
 describe('connection lines after a parent moves or resizes (BL5-126)', () => {
-  it.each(['mindmap', 'tree'] as const)('are all up to date (%s layout)', async (layout) => {
-    const harness = await buildDesigner();
-    const { designer } = harness;
-    const dispatcher = designer.getActionDispatcher();
-    designer.applyLayout(layout);
-    expect(staleLines(harness)).toEqual([]);
-
-    // A parent (A, 1) and the central topic get wider: their children move.
-    dispatcher.changeTextToTopic([1], 'A with a much longer text');
-    expect(staleLines(harness)).toEqual([]);
-
-    // A collapsed parent moves; its hidden child moves with it and is shown again.
-    dispatcher.shrinkBranch([1], true);
-    const hiddenChild = harness.topic(2).getPosition();
-    dispatcher.changeTextToTopic([0], 'Central with a much longer text');
-    expect(staleLines(harness)).toEqual([]);
-    dispatcher.shrinkBranch([1], false);
-    expect(staleLines(harness)).toEqual([]);
-    if (layout === 'mindmap') {
-      expect(harness.topic(2).getPosition()).not.toEqual(hiddenChild);
-    }
-
-    // Parents change shape, which moves the point their children connect to.
-    (['line', 'none', 'elipse', 'rectangle'] as TopicShapeType[]).forEach((shape) => {
-      dispatcher.changeShapeTypeToTopic([0, 1, 3], shape);
+  it.each(['mindmap', 'tree', 'list'] as const)(
+    'are all up to date (%s layout)',
+    async (layout) => {
+      const harness = await buildDesigner();
+      const { designer } = harness;
+      const dispatcher = designer.getActionDispatcher();
+      designer.applyLayout(layout);
       expect(staleLines(harness)).toEqual([]);
-    });
 
-    // A parent gets a gallery icon, which makes it taller.
-    dispatcher.changeImageGalleryIconNameToTopic([3], 'star');
-    expect(staleLines(harness)).toEqual([]);
-
-    // Undoing all of it.
-    for (let i = 0; i < 9; i++) {
-      designer.undo();
+      // A parent (A, 1) and the central topic get wider: their children move.
+      dispatcher.changeTextToTopic([1], 'A with a much longer text');
       expect(staleLines(harness)).toEqual([]);
-    }
-  });
+
+      // A collapsed parent moves; its hidden child moves with it and is shown again.
+      dispatcher.shrinkBranch([1], true);
+      const hiddenChild = harness.topic(2).getPosition();
+      dispatcher.changeTextToTopic([0], 'Central with a much longer text');
+      expect(staleLines(harness)).toEqual([]);
+      dispatcher.shrinkBranch([1], false);
+      expect(staleLines(harness)).toEqual([]);
+      if (layout !== 'tree') {
+        expect(harness.topic(2).getPosition()).not.toEqual(hiddenChild);
+      }
+
+      // Parents change shape, which moves the point their children connect to.
+      (['line', 'none', 'elipse', 'rectangle'] as TopicShapeType[]).forEach((shape) => {
+        dispatcher.changeShapeTypeToTopic([0, 1, 3], shape);
+        expect(staleLines(harness)).toEqual([]);
+      });
+
+      // A parent gets a gallery icon, which makes it taller.
+      dispatcher.changeImageGalleryIconNameToTopic([3], 'star');
+      expect(staleLines(harness)).toEqual([]);
+
+      // Undoing all of it.
+      for (let i = 0; i < 9; i++) {
+        designer.undo();
+        expect(staleLines(harness)).toEqual([]);
+      }
+    },
+  );
 
   // The check above can fail: a parent moved alone, which the layout never does, leaves the line
   // to its child stale.

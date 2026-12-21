@@ -18,12 +18,19 @@
 import {
   buildCurvedPath,
   buildStraightPath,
-  buildVerticalCurvedPath,
-  buildVerticalStraightPath,
+  buildChamferedElbowPath,
+  buildElbowPath,
+  CURVED_CHAMFER,
 } from '../../src/components/geometry/polyline';
 import { parsePoints } from '../helpers/geometry';
 
 type Builder = typeof buildCurvedPath;
+
+// The vertical ones, with the signature of the horizontal ones that PolyLine offers.
+const buildVerticalStraightPath: Builder = (_dist, x1, y1, x2, y2) =>
+  buildElbowPath(x1, y1, x2, y2, 'vertical');
+const buildVerticalCurvedPath: Builder = (_dist, x1, y1, x2, y2) =>
+  buildChamferedElbowPath(x1, y1, x2, y2, CURVED_CHAMFER, 'vertical');
 
 const QUADRANTS: [string, number, number][] = [
   ['right-down', 100, 100],

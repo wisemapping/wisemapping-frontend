@@ -1523,11 +1523,8 @@ abstract class Topic extends NodeGraph {
         textShape.setPosition(padding + iconGroupWith + textIconSpacing, positioning.textY);
         iconGroup.setPosition(padding, positioning.iconY);
 
-        // Show emoji, but only show text if this specific topic is not being edited
-        this._imageEmojiFeature.setVisibility(true);
-        const isThisTopicBeingEdited =
-          this._getTopicEventDispatcher()?.isEditingTopic(this) ?? false;
-        textShape.setVisibility(!isThisTopicBeingEdited);
+        this._imageEmojiFeature.setVisibility(this.isVisible());
+        textShape.setVisibility(this.showsText());
       } else if (hasSVG) {
         // Setup delete widget for SVG
         this._imageSVGFeature.buildRemoveTip();
@@ -1536,16 +1533,10 @@ abstract class Topic extends NodeGraph {
         textShape.setPosition(padding + iconGroupWith + textIconSpacing, positioning.textY);
         iconGroup.setPosition(padding, positioning.iconY);
 
-        // Show SVG, but only show text if this specific topic is not being edited
-        const isThisTopicBeingEdited =
-          this._getTopicEventDispatcher()?.isEditingTopic(this) ?? false;
-        textShape.setVisibility(!isThisTopicBeingEdited);
+        textShape.setVisibility(this.showsText());
       } else {
         // Default positioning for shapes without emoji or SVG
-        // Only show text if this specific topic is not being edited
-        const isThisTopicBeingEdited =
-          this._getTopicEventDispatcher()?.isEditingTopic(this) ?? false;
-        textShape.setVisibility(!isThisTopicBeingEdited);
+        textShape.setVisibility(this.showsText());
         iconGroup.setPosition(padding, positioning.iconY);
         textShape.setPosition(padding + iconGroupWith + textIconSpacing, positioning.textY);
       }
@@ -1570,6 +1561,15 @@ abstract class Topic extends NodeGraph {
         this.getChildren().forEach((t) => t.redraw(variant, true));
       }
     }
+  }
+
+  /**
+   * Whether the text is drawn. Not in a collapsed branch, whose topics are redrawn too (a change of
+   * the layout or the theme redraws them all), nor under the text editor while it is open.
+   */
+  private showsText(): boolean {
+    const isBeingEdited = this._getTopicEventDispatcher()?.isEditingTopic(this) ?? false;
+    return this.isVisible() && this.getShapeType() !== 'image' && !isBeingEdited;
   }
 
   /**

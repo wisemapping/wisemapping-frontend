@@ -60,6 +60,15 @@ Every package (and its Playwright and Storybook type checks) extends `tsconfig.s
 - With `exactOptionalPropertyTypes`, an optional property written `undefined` on purpose (cleared, or copied from a value that may be missing) is typed `?: T | undefined`; otherwise leave the key out.
 - Checks match the type: `x === undefined` / `x !== undefined`, `x ?? fallback`, `x?.y`; `=== null` only on a boundary value typed `| null`. No loose `== null` / `!= null`: a value is never both.
 
+## Map layouts (mindplot)
+
+A layout (`mindmap`, `tree`, `list`) is two strategies in `packages/mindplot/src/components/layout/`, and the canvas code does not ask which layout a map has (`util/topicReorder.ts` does, for the even and odd orders of a mind map's two sides):
+
+- **Where the topics go**: a `NodeLayout` with its sorters (`ListLayout` + `ListSorter`), registered in `LayoutManager`.
+- **What the canvas asks of it**: a `LayoutStrategy` (`strategy/ListStrategy.ts`), registered in `strategy/layoutStrategyOf.ts`: where the lines join the topics and how they bend, the collapse button, the drop search and the drag shadow, the arrow keys, the add buttons.
+
+Both registries are `Record`s keyed by the layout type or orientation, so a layout missing from one does not compile. Something new that differs by layout is a member of the strategy, not an `if` on the layout in `Topic`, `TopicConnection` or `DragTopic`. A new layout also needs its orientation in web2d (`types.ts`, the line geometry), its option in the editor's layout selector, and its value in the backend's `mindmap.xsd`.
+
 ## Bundle size
 
 The webapp resolves `@wisemapping/editor`, `mindplot` and `web2d` to their sources (`vite.config.mts` aliases), and the editor and mindplot barrels can not be tree-shaken: one value import of `@wisemapping/editor` or `@wisemapping/mindplot` puts the whole editor (about 1.3 MB) in that chunk. So:

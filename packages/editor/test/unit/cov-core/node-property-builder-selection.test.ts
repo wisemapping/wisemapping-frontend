@@ -523,10 +523,14 @@ describe('NodePropertyBuilder map-scoped models', () => {
     expect(builder.getThemeModel()).toBe(builder.getThemeModel());
   });
 
-  it('reads the layout and changes it', () => {
-    const { builder, spies } = setup({ layout: 'tree' });
-    expect(builder.getLayoutModel().getValue()).toBe('tree');
-    builder.getLayoutModel().setValue!('mindmap');
-    expect(spies.changeLayout).toHaveBeenCalledWith('mindmap');
+  it.each([
+    ['tree', 'mindmap'],
+    ['mindmap', 'list'],
+    ['list', 'tree'],
+  ] as const)('reads the layout (%s) and changes it (to %s)', (from, to) => {
+    const { builder, spies } = setup({ layout: from });
+    expect(builder.getLayoutModel().getValue()).toBe(from);
+    builder.getLayoutModel().setValue!(to);
+    expect(spies.changeLayout).toHaveBeenCalledWith(to);
   });
 });

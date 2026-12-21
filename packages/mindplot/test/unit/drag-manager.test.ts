@@ -126,7 +126,6 @@ describe('DragManager', () => {
     dragTopicAction = jest.fn();
     jest.spyOn(ActionDispatcher, 'getInstance').mockReturnValue({
       dragTopic: dragTopicAction,
-      moveTopic: jest.fn(),
     } as unknown as CommandDispatcher);
 
     const eventDispatcher = {
@@ -388,7 +387,6 @@ describe('DragManager with the canvas in a shadow root', () => {
     dragTopicAction = jest.fn();
     jest.spyOn(ActionDispatcher, 'getInstance').mockReturnValue({
       dragTopic: dragTopicAction,
-      moveTopic: jest.fn(),
     } as unknown as CommandDispatcher);
 
     const dragManager = new DragManager(canvas, {

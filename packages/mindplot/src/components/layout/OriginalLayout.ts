@@ -27,8 +27,9 @@ import type ChildrenSorterStrategy from './ChildrenSorterStrategy';
 import AbstractBasicSorter from './AbstractBasicSorter';
 import LayoutPass from './LayoutPass';
 import type { OrientationType } from './LayoutType';
+import type NodeLayout from './NodeLayout';
 
-class OriginalLayout {
+class OriginalLayout implements NodeLayout {
   private _treeSet: RootedTreeSet;
 
   constructor(treeSet: RootedTreeSet) {

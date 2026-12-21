@@ -49,6 +49,35 @@ class Shape {
     return result;
   }
 
+  /**
+   * Where the line from its parent reaches the left side of `topic`, or its right one: at half
+   * its height, or at the end of its underline when that is its shape.
+   */
+  static sideConnectionPoint(topic: Topic, onLeft: boolean): PositionType {
+    const pos = topic.getPosition();
+    const size = topic.getSize();
+    if (topic.getShapeType() !== 'line') {
+      return Shape.calculateRectConnectionPoint(pos, size, onLeft);
+    }
+
+    const underline = topic.getInnerShape().getSize();
+    if (!underline) {
+      // The size has not been defined: the topic has not been added. Do our best ...
+      return {
+        x: pos.x + (onLeft ? -size.width / 2 : size.width / 2),
+        y: pos.y + size.height / 2,
+      };
+    }
+    const magicCorrectionNumber = 0.3;
+    const corner = topic.get2DElement().getPosition();
+    return {
+      x: onLeft
+        ? corner.x + magicCorrectionNumber
+        : corner.x + underline.width - magicCorrectionNumber,
+      y: corner.y + underline.height,
+    };
+  }
+
   static calculateRelationShipPointCoordinates(
     topic: Topic,
     controlPoint: PositionType,

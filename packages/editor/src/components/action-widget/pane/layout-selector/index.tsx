@@ -25,7 +25,6 @@ import SvgIcon from '@mui/material/SvgIcon';
 import type { SvgIconProps } from '@mui/material/SvgIcon';
 import type { LayoutType } from '@wisemapping/mindplot';
 import NodeProperty from '../../../../classes/model/node-property';
-import Model from '../../../../classes/model/editor';
 import { trackEditorInteraction } from '../../../../utils/analytics';
 import {
   OptionCard,
@@ -66,13 +65,22 @@ const MindmapIcon = (props: SvgIconProps) => (
   </SvgIcon>
 );
 
+// Three rows, the last two indented under the first and joined to it by an elbow line.
+const ListLayoutIcon = () => (
+  <SvgIcon viewBox="0 0 48 48">
+    <rect x="4" y="6" width="26" height="9" rx="2" fill="currentColor" />
+    <rect x="20" y="20" width="24" height="9" rx="2" fill="currentColor" />
+    <rect x="20" y="34" width="24" height="9" rx="2" fill="currentColor" />
+    <path d="M10 15V38.5H20M10 24.5H20" fill="none" stroke="currentColor" strokeWidth="3" />
+  </SvgIcon>
+);
+
 type LayoutSelectorProps = {
   closeModal: () => void;
   layoutModel: NodeProperty<LayoutType>;
-  model: Model;
 };
 
-const LayoutSelector = ({ closeModal, layoutModel, model }: LayoutSelectorProps): ReactElement => {
+const LayoutSelector = ({ closeModal, layoutModel }: LayoutSelectorProps): ReactElement => {
   const [selectedLayout, setSelectedLayout] = useState<LayoutType>(
     layoutModel.getValue() || 'mindmap',
   );
@@ -99,28 +107,27 @@ const LayoutSelector = ({ closeModal, layoutModel, model }: LayoutSelectorProps)
       }),
       icon: <AccountTreeIcon />,
     },
+    {
+      id: 'list' as LayoutType,
+      name: intl.formatMessage({ id: 'layout.list.name', defaultMessage: 'List' }),
+      description: intl.formatMessage({
+        id: 'layout.list.description',
+        defaultMessage:
+          'One topic per row, each branch indented under its topic. Best for notes, task lists and long branches.',
+      }),
+      icon: <ListLayoutIcon />,
+    },
   ];
 
   const handleLayoutSelect = (layout: LayoutType) => {
     setSelectedLayout(layout);
   };
 
-  const handleAccept = async () => {
-    const setValue = layoutModel.setValue;
-    if (setValue) {
-      const previousLayout = layoutModel.getValue();
-      setValue(selectedLayout);
-
-      // Trigger a full page refresh if the layout changed
-      if (previousLayout !== selectedLayout) {
-        // Track layout change
-        trackEditorInteraction('layout_change', selectedLayout);
-
-        // Force save with the new layout before refreshing
-        // Use saveHistory=true to bypass saveRequired check and ensure save happens
-        await model.save(true);
-        window.location.reload();
-      }
+  const handleAccept = () => {
+    // An edit as any other: it can be undone, and the autosave saves it.
+    if (layoutModel.setValue && selectedLayout !== (layoutModel.getValue() || 'mindmap')) {
+      layoutModel.setValue(selectedLayout);
+      trackEditorInteraction('layout_change', selectedLayout);
     }
     closeModal();
   };

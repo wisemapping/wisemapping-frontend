@@ -16,13 +16,14 @@
  *   limitations under the License.
  */
 
-export type LayoutType = 'mindmap' | 'tree';
+export type LayoutType = 'mindmap' | 'tree' | 'list';
 
-export type OrientationType = 'horizontal' | 'vertical';
+export type OrientationType = 'horizontal' | 'vertical' | 'indented';
 
 export const LAYOUT_ORIENTATION: Record<LayoutType, OrientationType> = {
   mindmap: 'horizontal',
   tree: 'vertical',
+  list: 'indented',
 };
 
 export default LayoutType;

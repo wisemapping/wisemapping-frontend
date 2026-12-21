@@ -85,3 +85,86 @@ test.describe('Layout', () => {
     ).toBe(true);
   });
 });
+
+test.describe('List layout', () => {
+  type Box = { left: number; top: number; bottom: number };
+
+  /** The box of each topic of the list story, by id, as the designer laid them out. */
+  const readBoxes = (page: Page) =>
+    page.evaluate(() => {
+      type Node = {
+        getId(): number;
+        getPosition(): Position;
+        getSize(): { width: number; height: number };
+      };
+      type Designer = { getModel(): { getTopics(): Node[] } };
+      const designer = (window as unknown as { __mindplotStoryDesigner: Designer })
+        .__mindplotStoryDesigner;
+      return Object.fromEntries(
+        designer
+          .getModel()
+          .getTopics()
+          .map((topic) => {
+            const { x, y } = topic.getPosition();
+            const { width, height } = topic.getSize();
+            return [
+              topic.getId(),
+              { left: x - width / 2, top: y - height / 2, bottom: y + height / 2 },
+            ];
+          }),
+      ) as Record<number, Box>;
+    });
+
+  /** The visible topics from top to bottom, with their level. */
+  const ROWS = [
+    [0, 0],
+    [1, 1],
+    [11, 2],
+    [12, 2],
+    [121, 3],
+    [122, 3],
+    [2, 1],
+    [3, 1],
+    [4, 1],
+    [41, 2],
+  ] as const;
+
+  test('puts a topic per row, each level indented, with real text sizes', async ({
+    page,
+    storybook,
+  }) => {
+    await storybook.open('mindplot-layout--rendered-list');
+    await expect(storybook.root.getByTestId('mindmap-story-container')).toHaveAttribute(
+      'data-loaded',
+      'ready',
+    );
+    /** How deep each topic starts, and its gap to the row above. */
+    const measured = async () => {
+      const boxes = await readBoxes(page);
+      const rows = ROWS.map(([id]) => boxes[id] ?? { left: NaN, top: NaN, bottom: NaN });
+      return rows.map(({ left, top }, index) => ({
+        indent: Math.round(left - (rows[0]?.left ?? NaN)),
+        gap: Math.round(top - (rows[index - 1]?.bottom ?? top - 16)),
+      }));
+    };
+    await expect.poll(measured).toEqual(ROWS.map(([, level]) => ({ indent: level * 40, gap: 16 })));
+    await expect(storybook.root.getByText('Hidden')).toBeHidden();
+  });
+
+  for (const [name, args] of [
+    ['curved', { lineType: 4, shape: 'line' }],
+    ['elbow', { lineType: 1, shape: 'rounded rectangle' }],
+    ['elbow-chamfered', { lineType: 2, shape: 'line' }],
+    ['arc', { lineType: 6, shape: 'elipse' }],
+    ['no-shape', { lineType: 0, shape: 'none' }],
+  ] as const) {
+    test(`draws its lines: ${name}`, async ({ storybook }) => {
+      await storybook.open('mindplot-layout--rendered-list', args);
+      await expect(storybook.root.getByTestId('mindmap-story-container')).toHaveAttribute(
+        'data-loaded',
+        'ready',
+      );
+      await storybook.expectScreenshot(`list-${name}`);
+    });
+  }
+});

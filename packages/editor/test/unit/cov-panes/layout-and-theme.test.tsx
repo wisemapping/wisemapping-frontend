@@ -19,17 +19,11 @@
 /**
  * @jest-environment jsdom
  */
-import { fireEvent, screen, waitFor } from '@testing-library/react';
+import { fireEvent, screen } from '@testing-library/react';
 import type { LayoutType, ThemeType } from '@wisemapping/mindplot';
 import LayoutSelector from '../../../src/components/action-widget/pane/layout-selector';
 import ThemeEditor from '../../../src/components/action-widget/pane/theme-editor';
-import type Model from '../../../src/classes/model/editor';
 import { property, readOnlyProperty, renderPane } from './helpers';
-
-const fakeModel = () => {
-  const save = jest.fn(() => Promise.resolve());
-  return { model: { save } as unknown as Model, save };
-};
 
 describe('LayoutSelector', () => {
   beforeEach(() => {
@@ -42,113 +36,90 @@ describe('LayoutSelector', () => {
     jest.restoreAllMocks();
   });
 
-  it('saves the map and reloads the page when a different layout is accepted', async () => {
-    // jsdom cannot navigate: it reports the reload attempt as a "not implemented" error.
-    const consoleError = jest.spyOn(console, 'error').mockImplementation(() => undefined);
+  it.each([
+    ['Tree', 'tree'],
+    ['List', 'list'],
+  ])('%s: changes the layout when it is accepted, and closes', (name, layout) => {
     const layoutModel = property<LayoutType>('mindmap');
     const closeModal = jest.fn();
-    const { model, save } = fakeModel();
-    renderPane(<LayoutSelector closeModal={closeModal} layoutModel={layoutModel} model={model} />);
+    renderPane(<LayoutSelector closeModal={closeModal} layoutModel={layoutModel} />);
 
-    fireEvent.click(screen.getByText('Tree'));
+    fireEvent.click(screen.getByText(name));
+    expect(layoutModel.setValue).not.toHaveBeenCalled();
     fireEvent.click(screen.getByRole('button', { name: 'Accept' }));
 
-    expect(layoutModel.setValue).toHaveBeenCalledWith('tree');
-    await waitFor(() => expect(closeModal).toHaveBeenCalledTimes(1));
-    // Saved (with history, to force it) before the page reloads.
-    expect(save).toHaveBeenCalledWith(true);
-    const reloadAttempt = consoleError.mock.calls.some((call) =>
-      String((call[0] as Error)?.message ?? call[0]).includes('navigation'),
-    );
-    expect(reloadAttempt).toBe(true);
+    expect(layoutModel.setValue).toHaveBeenCalledTimes(1);
+    expect(layoutModel.setValue).toHaveBeenCalledWith(layout);
+    expect(closeModal).toHaveBeenCalledTimes(1);
   });
 
-  it('neither saves nor reloads when the layout did not change', async () => {
-    const layoutModel = property<LayoutType>('tree');
+  // A change to the same layout would be a step to undo that does nothing.
+  it.each([
+    ['Tree', 'tree'],
+    ['Mindmap', undefined],
+  ])('changes nothing when %s, the current layout, is accepted', (name, current) => {
+    const layoutModel = property<LayoutType>(current as LayoutType);
     const closeModal = jest.fn();
-    const { model, save } = fakeModel();
-    renderPane(<LayoutSelector closeModal={closeModal} layoutModel={layoutModel} model={model} />);
+    renderPane(<LayoutSelector closeModal={closeModal} layoutModel={layoutModel} />);
 
-    fireEvent.click(screen.getByText('Tree'));
+    fireEvent.click(screen.getByText(name));
     fireEvent.click(screen.getByRole('button', { name: 'Accept' }));
 
-    await waitFor(() => expect(closeModal).toHaveBeenCalledTimes(1));
-    expect(layoutModel.setValue).toHaveBeenCalledWith('tree');
-    expect(save).not.toHaveBeenCalled();
-  });
-
-  it('defaults to the mindmap layout when none is set', async () => {
-    const layoutModel = property<LayoutType>(undefined as unknown as LayoutType);
-    const { model } = fakeModel();
-    jest.spyOn(console, 'error').mockImplementation(() => undefined);
-    renderPane(<LayoutSelector closeModal={jest.fn()} layoutModel={layoutModel} model={model} />);
-
-    fireEvent.click(screen.getByRole('button', { name: 'Accept' }));
-
-    expect(layoutModel.setValue).toHaveBeenCalledWith('mindmap');
+    expect(closeModal).toHaveBeenCalledTimes(1);
+    expect(layoutModel.setValue).not.toHaveBeenCalled();
   });
 
   it('offers each layout as a button that says which one is chosen', () => {
-    const { model } = fakeModel();
     renderPane(
-      <LayoutSelector
-        closeModal={jest.fn()}
-        layoutModel={property<LayoutType>('mindmap')}
-        model={model}
-      />,
+      <LayoutSelector closeModal={jest.fn()} layoutModel={property<LayoutType>('mindmap')} />,
     );
     const pressed = (name: RegExp) =>
       screen.getByRole('button', { name }).getAttribute('aria-pressed');
     expect(pressed(/^Mindmap/)).toBe('true');
     expect(pressed(/^Tree/)).toBe('false');
 
+    expect(pressed(/^List/)).toBe('false');
+
     fireEvent.click(screen.getByRole('button', { name: /^Tree/ }));
     expect(pressed(/^Mindmap/)).toBe('false');
     expect(pressed(/^Tree/)).toBe('true');
+
+    fireEvent.click(screen.getByRole('button', { name: /^List/ }));
+    expect(pressed(/^Tree/)).toBe('false');
+    expect(pressed(/^List/)).toBe('true');
   });
 
   it('discards the choice on Cancel', () => {
     const layoutModel = property<LayoutType>('mindmap');
     const closeModal = jest.fn();
-    const { model, save } = fakeModel();
-    renderPane(<LayoutSelector closeModal={closeModal} layoutModel={layoutModel} model={model} />);
+    renderPane(<LayoutSelector closeModal={closeModal} layoutModel={layoutModel} />);
 
     fireEvent.click(screen.getByText('Tree'));
     fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
 
     expect(closeModal).toHaveBeenCalledTimes(1);
     expect(layoutModel.setValue).not.toHaveBeenCalled();
-    expect(save).not.toHaveBeenCalled();
   });
 
-  it('just closes when the layout cannot be changed', async () => {
+  it('just closes when the layout cannot be changed', () => {
     const closeModal = jest.fn();
-    const { model, save } = fakeModel();
     renderPane(
       <LayoutSelector
         closeModal={closeModal}
         layoutModel={readOnlyProperty<LayoutType>('mindmap')}
-        model={model}
       />,
     );
 
     fireEvent.click(screen.getByText('Tree'));
     fireEvent.click(screen.getByRole('button', { name: 'Accept' }));
 
-    await waitFor(() => expect(closeModal).toHaveBeenCalledTimes(1));
-    expect(save).not.toHaveBeenCalled();
+    expect(closeModal).toHaveBeenCalledTimes(1);
   });
 
   it('closes like Cancel on Escape', () => {
     const layoutModel = property<LayoutType>('mindmap');
     const closeModal = jest.fn();
-    renderPane(
-      <LayoutSelector
-        closeModal={closeModal}
-        layoutModel={layoutModel}
-        model={fakeModel().model}
-      />,
-    );
+    renderPane(<LayoutSelector closeModal={closeModal} layoutModel={layoutModel} />);
 
     fireEvent.keyDown(screen.getByRole('dialog'), { key: 'Escape' });
 

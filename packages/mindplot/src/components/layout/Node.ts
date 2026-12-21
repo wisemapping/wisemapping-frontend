@@ -25,7 +25,6 @@ type NodeProps = {
   order: number | undefined;
   position: PositionType;
   size: SizeType;
-  freeDisplacement: PositionType;
   shrink: boolean;
 };
 type NodeKey = keyof NodeProps;
@@ -62,7 +61,6 @@ class Node {
       order: unset(),
       position: unset(),
       size: unset(),
-      freeDisplacement: unset(),
       shrink: unset(),
     };
 
@@ -73,10 +71,6 @@ class Node {
 
   getId(): number {
     return this._id;
-  }
-
-  hasFreeDisplacementChanged(): boolean {
-    return this.isPropertyChanged('freeDisplacement');
   }
 
   setShrunken(value: boolean): void {
@@ -109,10 +103,6 @@ class Node {
 
   resetOrderState(): void {
     this._properties.order.hasChanged = false;
-  }
-
-  resetFreeState(): void {
-    this._properties.freeDisplacement.hasChanged = false;
   }
 
   /**
@@ -168,26 +158,6 @@ class Node {
     // Use assertion since we know it's always defined
     $assert(size !== undefined, 'Size should always be defined');
     return size;
-  }
-
-  setFreeDisplacement(displacement: PositionType): void {
-    const oldDisplacement = this.getFreeDisplacement();
-    const newDisplacement = {
-      x: oldDisplacement.x + displacement.x,
-      y: oldDisplacement.y + displacement.y,
-    };
-
-    this.setProperty('freeDisplacement', { ...newDisplacement });
-  }
-
-  /**
-   * Get the free displacement of this node.
-   * Returns {x: 0, y: 0} if not set (default value).
-   * @returns The free displacement
-   */
-  getFreeDisplacement(): PositionType {
-    const freeDisplacement = this.getProperty('freeDisplacement');
-    return freeDisplacement || { x: 0, y: 0 };
   }
 
   /**

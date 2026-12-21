@@ -608,6 +608,12 @@
   "layout-selector.title": {
     "defaultMessage": "Layout auswählen"
   },
+  "layout.list.description": {
+    "defaultMessage": "Ein Thema pro Zeile, jeder Zweig unter seinem Thema eingerückt. Ideal für Notizen, Aufgabenlisten und lange Zweige."
+  },
+  "layout.list.name": {
+    "defaultMessage": "Liste"
+  },
   "layout.mindmap.description": {
     "defaultMessage": "Horizontales Layout mit ausgewogenen Ästen auf beiden Seiten. Ideal für traditionelle Mindmaps und Brainstorming."
   },
@@ -760,6 +766,9 @@
   },
   "outline-editor.hint-enter": {
     "defaultMessage": "<key>Enter</key> zum Erstellen von Themen"
+  },
+  "outline-editor.hint-outdent": {
+    "defaultMessage": "<key>Shift</key> + <key>Tab</key> zum Ausrücken von Themen"
   },
   "outline-editor.hint-tab": {
     "defaultMessage": "<key>Tab</key> zum Einrücken von Themen"

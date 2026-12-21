@@ -20,7 +20,7 @@ import type { Orientation } from '../types';
 
 /*
  * The elbow connectors of PolyLine: the straight elbow, the chamfered elbow (`Curved` and
- * `MiddleCurved`) and the rounded-middle elbow (`MiddleStraight`), in both orientations.
+ * `MiddleCurved`) and the rounded-middle elbow (`MiddleStraight`), in every orientation.
  */
 
 /** The corner chamfer of the `Curved` style. */
@@ -36,20 +36,29 @@ export const MIDDLE_CURVED_CHAMFER = 10;
  */
 export const STRAIGHT_TOLERANCE_PX = 5;
 
-/** Whether the ends of an elbow are close enough across `orientation` to draw it straight. */
+/**
+ * Whether the ends of an elbow are close enough across `orientation` to draw it straight. An
+ * indented one never is: it always turns, from the axis it leaves along to the other.
+ */
 export const isWithinStraightTolerance = (
   x1: number,
   y1: number,
   x2: number,
   y2: number,
   orientation: Orientation,
-): boolean => Math.abs(orientation === 'vertical' ? x2 - x1 : y2 - y1) <= STRAIGHT_TOLERANCE_PX;
+): boolean =>
+  orientation !== 'indented' &&
+  Math.abs(orientation === 'vertical' ? x2 - x1 : y2 - y1) <= STRAIGHT_TOLERANCE_PX;
 
 /**
  * An elbow that breaks at 50% of the distance along the main axis: 4 points, or the 2 ends when
- * they are within STRAIGHT_TOLERANCE_PX across it.
+ * they are within STRAIGHT_TOLERANCE_PX across it. An indented one has its only corner under (or
+ * over) the start, level with the end: 3 points.
  */
 export const elbowPoints = (from: Vec, to: Vec, orientation: Orientation): Vec[] => {
+  if (orientation === 'indented') {
+    return [from, { x: from.x, y: to.y }, to];
+  }
   if (isWithinStraightTolerance(from.x, from.y, to.x, to.y, orientation)) {
     return [from, to];
   }
@@ -66,6 +75,7 @@ export const elbowPoints = (from: Vec, to: Vec, orientation: Orientation): Vec[]
  * vertical), with both corners chamfered by the same amount: 6 points. The chamfer is clamped to
  * half of each leg, so the line never overshoots an end nor turns back (W-HCURVE, W-VCURVE).
  * When the ends are at most STRAIGHT_TOLERANCE_PX apart across the main axis, it is the 2 ends.
+ * An indented one has a single corner, whose chamfer may take a whole leg: 4 points.
  */
 export const chamferedElbowPoints = (
   from: Vec,
@@ -73,6 +83,17 @@ export const chamferedElbowPoints = (
   chamfer: number,
   orientation: Orientation,
 ): Vec[] => {
+  if (orientation === 'indented') {
+    const dx = to.x - from.x;
+    const dy = to.y - from.y;
+    const cut = Math.min(chamfer, Math.abs(dx), Math.abs(dy));
+    return [
+      from,
+      { x: from.x, y: to.y - cut * Math.sign(dy) },
+      { x: from.x + cut * Math.sign(dx), y: to.y },
+      to,
+    ];
+  }
   if (isWithinStraightTolerance(from.x, from.y, to.x, to.y, orientation)) {
     return [from, to];
   }
@@ -101,6 +122,16 @@ export const chamferedElbowPoints = (
   ).map(toXY);
 };
 
+/** The elbow (see elbowPoints) as a `points` list, at full precision. */
+export const buildElbowPath = (
+  x1: number,
+  y1: number,
+  x2: number,
+  y2: number,
+  orientation: Orientation,
+): string =>
+  pointsData(elbowPoints({ x: x1, y: y1 }, { x: x2, y: y2 }, orientation), fullPrecision);
+
 /** The chamfered elbow (see chamferedElbowPoints) as a `points` list, with 1 decimal. */
 export const buildChamferedElbowPath = (
   x1: number,
@@ -126,6 +157,10 @@ export const buildMiddleStraightPath = (
   y2: number,
   orientation: Orientation,
 ): string => {
+  if (orientation === 'indented') {
+    // Its corner takes the coordinates of the ends: there is no middle to round.
+    return buildElbowPath(x1, y1, x2, y2, orientation);
+  }
   if (isWithinStraightTolerance(x1, y1, x2, y2, orientation)) {
     return pointsData(
       [
@@ -162,22 +197,4 @@ export const buildStraightPath = (
   y1: number,
   x2: number,
   y2: number,
-): string =>
-  pointsData(elbowPoints({ x: x1, y: y1 }, { x: x2, y: y2 }, 'horizontal'), fullPrecision);
-
-/** The vertical elbow (see elbowPoints) as a `points` list, at full precision. */
-export const buildVerticalStraightPath = (
-  _dist: number,
-  x1: number,
-  y1: number,
-  x2: number,
-  y2: number,
-): string => pointsData(elbowPoints({ x: x1, y: y1 }, { x: x2, y: y2 }, 'vertical'), fullPrecision);
-
-export const buildVerticalCurvedPath = (
-  _dist: number,
-  x1: number,
-  y1: number,
-  x2: number,
-  y2: number,
-): string => buildChamferedElbowPath(x1, y1, x2, y2, CURVED_CHAMFER, 'vertical');
+): string => buildElbowPath(x1, y1, x2, y2, 'horizontal');

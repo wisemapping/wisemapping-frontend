@@ -109,8 +109,8 @@ describe('outlineChildren', () => {
     expect(outlineChildren(central).map((child) => child.getId())).toEqual([2, 4, 3, 1]);
   });
 
-  it('lists the children in order elsewhere', () => {
-    layout = 'tree';
+  it.each(['tree', 'list'])('lists the children in order elsewhere (%s)', (other) => {
+    layout = other;
     const central = topic(0, { central: true }, [topic(1, { order: 1 }), topic(2, { order: 0 })]);
     const branch = topic(5, { order: 0 }, [topic(6, { order: 2 }), topic(7, { order: 1 })]);
 

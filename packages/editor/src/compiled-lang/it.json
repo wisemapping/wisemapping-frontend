@@ -663,6 +663,18 @@
       "value": "Scegli layout"
     }
   ],
+  "layout.list.description": [
+    {
+      "type": 0,
+      "value": "Un argomento per riga, con ogni ramo rientrato sotto il suo argomento. Ideale per appunti, elenchi di attività e rami lunghi."
+    }
+  ],
+  "layout.list.name": [
+    {
+      "type": 0,
+      "value": "Elenco"
+    }
+  ],
   "layout.mindmap.description": [
     {
       "type": 0,
@@ -753,6 +765,36 @@
     {
       "type": 0,
       "value": " per creare argomenti"
+    }
+  ],
+  "outline-editor.hint-outdent": [
+    {
+      "type": 8,
+      "value": "key",
+      "children": [
+        {
+          "type": 0,
+          "value": "Shift"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": " + "
+    },
+    {
+      "type": 8,
+      "value": "key",
+      "children": [
+        {
+          "type": 0,
+          "value": "Tab"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": " per ridurre il rientro"
     }
   ],
   "outline-editor.hint-tab": [

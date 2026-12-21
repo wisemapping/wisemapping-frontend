@@ -70,6 +70,7 @@ describe.each(['tango', 'pela'])('%s map attributes', (version) => {
   test('an unknown layout falls back to mindmap', () => {
     expect(loadMap(version, 'layout="spiral"').getLayout()).toBe('mindmap');
     expect(loadMap(version, 'layout="tree"').getLayout()).toBe('tree');
+    expect(loadMap(version, 'layout="list"').getLayout()).toBe('list');
   });
 
   test('an unknown background pattern is ignored', () => {

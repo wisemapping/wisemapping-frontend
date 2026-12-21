@@ -19,7 +19,12 @@ import PolyLinePeer from '../../src/components/peer/svg/PolyLinePeer';
 import PolyLine from '../../src/components/PolyLine';
 import { STRAIGHT_TOLERANCE_PX } from '../../src/components/geometry/polyline';
 import { parsePoints } from '../helpers/geometry';
-import { POLYLINE_STYLES, type Orientation, type PolyLineStyle } from '../../src/components/types';
+import {
+  ORIENTATIONS,
+  POLYLINE_STYLES,
+  type Orientation,
+  type PolyLineStyle,
+} from '../../src/components/types';
 
 const poly = (
   style: PolyLineStyle,
@@ -55,6 +60,10 @@ describe('PolyLinePeer points per style and orientation', () => {
     ],
     ['Curved', 'horizontal', '0.0, 0.0 45.0, 0.0 50.0, 5.0 50.0, 95.0 55.0, 100.0 100.0, 100.0'],
     ['Curved', 'vertical', '0.0, 0.0 0.0, 45.0 5.0, 50.0 95.0, 50.0 100.0, 55.0 100.0, 100.0'],
+    ['Straight', 'indented', '0, 0 0, 100 100, 100'],
+    ['MiddleStraight', 'indented', '0, 0 0, 100 100, 100'],
+    ['MiddleCurved', 'indented', '0.0, 0.0 0.0, 90.0 10.0, 100.0 100.0, 100.0'],
+    ['Curved', 'indented', '0.0, 0.0 0.0, 95.0 5.0, 100.0 100.0, 100.0'],
   ] as [PolyLineStyle, Orientation, string][])(
     '%s %s (0,0)->(100,100)',
     (style, orientation, expected) => {
@@ -65,7 +74,7 @@ describe('PolyLinePeer points per style and orientation', () => {
   it.each(POLYLINE_STYLES)(
     '%s starts and ends at the given points in every quadrant and orientation',
     (style) => {
-      (['horizontal', 'vertical'] as Orientation[]).forEach((o) => {
+      ORIENTATIONS.forEach((o) => {
         [
           [100, 100],
           [-100, -100],
@@ -189,7 +198,7 @@ describe('PolyLine', () => {
  */
 describe('PolyLinePeer straight-line tolerance (BL5-72)', () => {
   const STYLES = POLYLINE_STYLES;
-  const ORIENTATIONS: Orientation[] = ['horizontal', 'vertical'];
+  const STRAIGHTENED: Orientation[] = ['horizontal', 'vertical'];
   // From (10, 20), 100 along the layout and `across` across it.
   const elbow = (style: PolyLineStyle, orientation: Orientation, across: number) => {
     const [x2, y2] = orientation === 'vertical' ? [10 + across, 120] : [110, 20 + across];
@@ -201,7 +210,7 @@ describe('PolyLinePeer straight-line tolerance (BL5-72)', () => {
   });
 
   describe.each(STYLES)('%s', (style) => {
-    it.each(ORIENTATIONS.flatMap((o) => [0, 5, -5].map((across) => [o, across])))(
+    it.each(STRAIGHTENED.flatMap((o) => [0, 5, -5].map((across) => [o, across])))(
       '%s: straight when the ends are %d apart across the layout',
       (orientation, across) => {
         const { pts, end } = elbow(style, orientation as Orientation, across as number);
@@ -209,7 +218,7 @@ describe('PolyLinePeer straight-line tolerance (BL5-72)', () => {
       },
     );
 
-    it.each(ORIENTATIONS.flatMap((o) => [6, -6].map((across) => [o, across])))(
+    it.each(STRAIGHTENED.flatMap((o) => [6, -6].map((across) => [o, across])))(
       '%s: a jog when the ends are %d apart across the layout',
       (orientation, across) => {
         const { pts, end } = elbow(style, orientation as Orientation, across as number);
