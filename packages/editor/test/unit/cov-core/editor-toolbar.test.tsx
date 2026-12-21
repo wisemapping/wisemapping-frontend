@@ -40,6 +40,40 @@ jest.mock('@wisemapping/mindplot', () => ({
   LineType: {},
 }));
 
+// The panels render nothing: these tests read what the toolbar gives them, not what they draw.
+jest.mock('../../../src/components/action-widget/pane/topic-style-editor', () => ({
+  __esModule: true,
+  default: () => null,
+}));
+jest.mock('../../../src/components/action-widget/pane/relationship-style-editor', () => ({
+  __esModule: true,
+  default: () => null,
+}));
+jest.mock('../../../src/components/action-widget/pane/topic-font-editor', () => ({
+  __esModule: true,
+  default: () => null,
+}));
+jest.mock('../../../src/components/action-widget/pane/topic-link-editor', () => ({
+  __esModule: true,
+  default: () => null,
+}));
+jest.mock('../../../src/components/action-widget/pane/rich-text-note-editor', () => ({
+  __esModule: true,
+  default: () => null,
+}));
+jest.mock('../../../src/components/action-widget/pane/topic-icon-editor', () => ({
+  __esModule: true,
+  default: () => null,
+}));
+jest.mock('../../../src/components/action-widget/pane/topic-image-picker', () => ({
+  __esModule: true,
+  default: () => null,
+}));
+jest.mock('../../../src/components/action-widget/pane/canvas-style-editor', () => ({
+  __esModule: true,
+  default: () => null,
+}));
+
 jest.mock('../../../src/utils/analytics', () => ({
   trackEditorPanelAction: jest.fn(),
   trackRelationshipAction: jest.fn(),
@@ -127,6 +161,40 @@ afterEach(() => {
   jest.clearAllMocks();
 });
 
+describe('panel analytics', () => {
+  it.each([
+    ['Style Topic', 'open_topic_style_editor'],
+    ['Relationship Style', 'open_relationship_style_editor'],
+    ['Font Style', 'open_font_style_editor'],
+    ['Add Link', 'open_link_editor'],
+    ['Add Note', 'open_note_editor'],
+    ['Add Icon', 'open_icon_editor'],
+    ['Add Topic Image', 'open_topic_image_editor'],
+    ['Background', 'open_canvas_style_editor'],
+  ])('counts the %s panel once as it opens, however often it renders', (tooltip, tracked) => {
+    const { model, fire, state } = createModel({ topics: 1, relationships: 1 });
+    const capability = new Capability('edition-owner', false);
+    const ui = () => (
+      <Providers>
+        <EditorToolbar model={model} capability={capability} />
+      </Providers>
+    );
+    const { rerender } = render(ui());
+    const opens = () =>
+      (trackEditorPanelAction as jest.Mock).mock.calls.filter(([action]) => action === tracked)
+        .length;
+
+    fireEvent.click(screen.getByRole('button', { name: new RegExp(`^${tooltip}`) }));
+    expect(opens()).toBe(1);
+
+    // The open panel renders again: as the selection changes, and as the editor renders.
+    state.relationships = 0;
+    fire('onblur');
+    rerender(ui());
+    expect(opens()).toBe(1);
+  });
+});
+
 describe('buildEditorPanelConfig panels', () => {
   const selection = { topicCount: 1, relationshipCount: 1, isMapLoaded: true };
 
@@ -144,7 +212,6 @@ describe('buildEditorPanelConfig panels', () => {
       'connectionStyleModel',
       'connectionColorModel',
     ].forEach((name) => expect(props[name]).toBeDefined());
-    expect(trackEditorPanelAction).toHaveBeenCalledWith('open_topic_style_editor');
   });
 
   it('wires the relationship panel to the selected relationship', () => {
@@ -159,7 +226,6 @@ describe('buildEditorPanelConfig panels', () => {
     expect(value(props['strokeStyleModel'])).toBe('dotted');
     expect(value(props['endArrowModel'])).toBe(true);
     expect(value(props['startArrowModel'])).toBe(false);
-    expect(trackEditorPanelAction).toHaveBeenCalledWith('open_relationship_style_editor');
   });
 
   it('wires the font panel to the selected topic and the editor', () => {
@@ -175,20 +241,18 @@ describe('buildEditorPanelConfig panels', () => {
     ['fontSizeModel', 'fontWeightModel', 'fontStyleModel', 'fontColorModel'].forEach((name) =>
       expect(props[name]).toBeDefined(),
     );
-    expect(trackEditorPanelAction).toHaveBeenCalledWith('open_font_style_editor');
   });
 
   it.each([
-    ['Add Link', 'urlModel', 'https://example.com', 'open_link_editor'],
-    ['Add Note', 'noteModel', 'a note', 'open_note_editor'],
-    ['Add Icon', 'iconModel', undefined, 'open_icon_editor'],
-    ['Add Topic Image', 'emojiModel', '🙂', 'open_topic_image_editor'],
-  ])('wires the %s panel', (tooltip, prop, expected, tracked) => {
+    ['Add Link', 'urlModel', 'https://example.com'],
+    ['Add Note', 'noteModel', 'a note'],
+    ['Add Icon', 'iconModel', undefined],
+    ['Add Topic Image', 'emojiModel', '🙂'],
+  ])('wires the %s panel', (tooltip, prop, expected) => {
     const { model } = createModel({ topics: 1 });
     const props = pane(buildEditorPanelConfig(model, intl, selection), tooltip, jest.fn()).props;
 
     expect(value(props[prop])).toBe(expected);
-    expect(trackEditorPanelAction).toHaveBeenCalledWith(tracked);
   });
 
   it('starts the background panel from the map style and applies changes to it', () => {
@@ -200,7 +264,6 @@ describe('buildEditorPanelConfig panels', () => {
     props.onStyleChange({ backgroundColor: '#000000' });
 
     expect(designer.setCanvasStyle).toHaveBeenCalledWith({ backgroundColor: '#000000' });
-    expect(trackEditorPanelAction).toHaveBeenCalledWith('open_canvas_style_editor');
   });
 
   it('starts a relationship from the pointer event', () => {

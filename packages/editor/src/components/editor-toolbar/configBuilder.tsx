@@ -46,6 +46,9 @@ import type { SelectionSnapshot } from '../../hooks/useSelection';
  * the designer here: these `disabled` thunks are evaluated during render, and
  * polling the designer made them correct only when an unrelated re-render
  * happened to occur after the selection changed.
+ *
+ * A panel is tracked as it opens, by its button: its render runs again on every render of the
+ * toolbar while it is open.
  */
 const buildPanelConfigs = (model: Editor, intl: IntlShape, selection: SelectionSnapshot) => {
   const modelBuilder = new NodePropertyValueModelBuilder(model.getDesigner());
@@ -58,10 +61,10 @@ const buildPanelConfigs = (model: Editor, intl: IntlShape, selection: SelectionS
       id: 'editor-panel.tooltip-unified-styling',
       defaultMessage: 'Style Topic & Connections',
     }),
+    onClick: () => trackEditorPanelAction('open_topic_style_editor'),
     options: [
       {
         render: (closeModal) => {
-          trackEditorPanelAction('open_topic_style_editor');
           return (
             <TopicStyleEditor
               closeModal={closeModal}
@@ -85,10 +88,10 @@ const buildPanelConfigs = (model: Editor, intl: IntlShape, selection: SelectionS
       id: 'editor-panel.tooltip-relationship-style',
       defaultMessage: 'Relationship Style',
     }),
+    onClick: () => trackEditorPanelAction('open_relationship_style_editor'),
     options: [
       {
         render: (closeModal) => {
-          trackEditorPanelAction('open_relationship_style_editor');
           return (
             <RelationshipStyleEditor
               closeModal={closeModal}
@@ -113,10 +116,10 @@ const buildPanelConfigs = (model: Editor, intl: IntlShape, selection: SelectionS
       id: 'editor-panel.tooltip-topic-font-style',
       defaultMessage: 'Font Style',
     }),
+    onClick: () => trackEditorPanelAction('open_font_style_editor'),
     options: [
       {
         render: (closeModal) => {
-          trackEditorPanelAction('open_font_style_editor');
           return (
             <TopicFontEditor
               closeModal={closeModal}
@@ -160,10 +163,10 @@ const buildPanelConfigs = (model: Editor, intl: IntlShape, selection: SelectionS
       intl.formatMessage({ id: 'editor-panel.tooltip-add-link', defaultMessage: 'Add Link' }),
       'L',
     ),
+    onClick: () => trackEditorPanelAction('open_link_editor'),
     options: [
       {
         render: (closeModal) => {
-          trackEditorPanelAction('open_link_editor');
           return <TopicLinkEditor closeModal={closeModal} urlModel={modelBuilder.getLinkModel()} />;
         },
       },
@@ -180,10 +183,10 @@ const buildPanelConfigs = (model: Editor, intl: IntlShape, selection: SelectionS
       id: 'editor-panel.tooltip-canvas-style',
       defaultMessage: 'Background',
     }),
+    onClick: () => trackEditorPanelAction('open_canvas_style_editor'),
     options: [
       {
         render: (closeModal) => {
-          trackEditorPanelAction('open_canvas_style_editor');
           return (
             <CanvasStyleEditor
               closeModal={closeModal}
@@ -209,6 +212,7 @@ const buildPanelConfigs = (model: Editor, intl: IntlShape, selection: SelectionS
       intl.formatMessage({ id: 'editor-panel.tooltip-add-note', defaultMessage: 'Add Note' }),
       'K',
     ),
+    onClick: () => trackEditorPanelAction('open_note_editor'),
     options: [
       {
         tooltip: intl.formatMessage({
@@ -216,7 +220,6 @@ const buildPanelConfigs = (model: Editor, intl: IntlShape, selection: SelectionS
           defaultMessage: 'Note',
         }),
         render: (closeModal) => {
-          trackEditorPanelAction('open_note_editor');
           return (
             <RichTextNoteEditor closeModal={closeModal} noteModel={modelBuilder.getNoteModel()} />
           );
@@ -235,10 +238,10 @@ const buildPanelConfigs = (model: Editor, intl: IntlShape, selection: SelectionS
       id: 'editor-panel.tooltip-add-icon',
       defaultMessage: 'Add Icon',
     }),
+    onClick: () => trackEditorPanelAction('open_icon_editor'),
     options: [
       {
         render: (closeModal) => {
-          trackEditorPanelAction('open_icon_editor');
           return (
             <TopicIconEditor closeModal={closeModal} iconModel={modelBuilder.getTopicIconModel()} />
           );
@@ -257,6 +260,7 @@ const buildPanelConfigs = (model: Editor, intl: IntlShape, selection: SelectionS
       id: 'editor-panel.tooltip-add-topic-image',
       defaultMessage: 'Add Topic Image',
     }),
+    onClick: () => trackEditorPanelAction('open_topic_image_editor'),
     options: [
       {
         tooltip: intl.formatMessage({
@@ -264,7 +268,6 @@ const buildPanelConfigs = (model: Editor, intl: IntlShape, selection: SelectionS
           defaultMessage: 'Add Topic Image',
         }),
         render: (closeModal) => {
-          trackEditorPanelAction('open_topic_image_editor');
           return (
             <TopicImagePicker
               triggerClose={closeModal}
