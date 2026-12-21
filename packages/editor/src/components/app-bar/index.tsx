@@ -508,7 +508,6 @@ const AppBar = ({
                 <LayoutSelector
                   closeModal={closeModal}
                   layoutModel={modelBuilder.getLayoutModel()}
-                  model={model}
                 />
               );
             }

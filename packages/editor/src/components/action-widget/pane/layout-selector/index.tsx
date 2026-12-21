@@ -25,7 +25,6 @@ import SvgIcon from '@mui/material/SvgIcon';
 import type { SvgIconProps } from '@mui/material/SvgIcon';
 import type { LayoutType } from '@wisemapping/mindplot';
 import NodeProperty from '../../../../classes/model/node-property';
-import Model from '../../../../classes/model/editor';
 import { trackEditorInteraction } from '../../../../utils/analytics';
 import {
   OptionCard,
@@ -79,10 +78,9 @@ const ListLayoutIcon = () => (
 type LayoutSelectorProps = {
   closeModal: () => void;
   layoutModel: NodeProperty<LayoutType>;
-  model: Model;
 };
 
-const LayoutSelector = ({ closeModal, layoutModel, model }: LayoutSelectorProps): ReactElement => {
+const LayoutSelector = ({ closeModal, layoutModel }: LayoutSelectorProps): ReactElement => {
   const [selectedLayout, setSelectedLayout] = useState<LayoutType>(
     layoutModel.getValue() || 'mindmap',
   );
@@ -125,22 +123,11 @@ const LayoutSelector = ({ closeModal, layoutModel, model }: LayoutSelectorProps)
     setSelectedLayout(layout);
   };
 
-  const handleAccept = async () => {
-    const setValue = layoutModel.setValue;
-    if (setValue) {
-      const previousLayout = layoutModel.getValue();
-      setValue(selectedLayout);
-
-      // Trigger a full page refresh if the layout changed
-      if (previousLayout !== selectedLayout) {
-        // Track layout change
-        trackEditorInteraction('layout_change', selectedLayout);
-
-        // Force save with the new layout before refreshing
-        // Use saveHistory=true to bypass saveRequired check and ensure save happens
-        await model.save(true);
-        window.location.reload();
-      }
+  const handleAccept = () => {
+    // An edit as any other: it can be undone, and the autosave saves it.
+    if (layoutModel.setValue && selectedLayout !== (layoutModel.getValue() || 'mindmap')) {
+      layoutModel.setValue(selectedLayout);
+      trackEditorInteraction('layout_change', selectedLayout);
     }
     closeModal();
   };

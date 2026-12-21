@@ -116,18 +116,12 @@ const openList = async (mapEditor: MapEditor, page: Page) => {
   await expect.poll(() => structure(mapEditor)).toEqual(INITIAL);
 };
 
-const chooseLayout = async (
-  mapEditor: MapEditor,
-  page: Page,
-  name: 'Mindmap' | 'Tree' | 'List',
-) => {
+const chooseLayout = async (page: Page, name: 'Mindmap' | 'Tree' | 'List') => {
   const dialog = page.getByRole('dialog', { name: 'Choose Layout' });
   await page.getByRole('button', { name: 'Change Layout' }).click();
   await dialog.getByRole('button', { name: new RegExp(`^${name}`) }).click();
-  const reloaded = page.waitForEvent('load');
   await dialog.getByRole('button', { name: 'Accept' }).click();
-  await reloaded;
-  await mapEditor.waitUntilLoaded();
+  await expect(dialog).toBeHidden();
 };
 
 const zoomToFit = (page: Page) => page.getByRole('button', { name: /^Zoom to Fit/ }).click();
@@ -138,7 +132,7 @@ test.describe('List layout, chosen for a map', () => {
   });
 
   test('draws the map as a list, and keeps it after a reload', async ({ mapEditor, page }) => {
-    await chooseLayout(mapEditor, page, 'List');
+    await chooseLayout(page, 'List');
     await mapEditor.expectScreenshot('list');
     await zoomToFit(page);
     await mapEditor.expectScreenshot('list-whole-map');
@@ -164,13 +158,13 @@ test.describe('List layout, chosen for a map', () => {
       );
     const before = await structure(mapEditor);
     // The mind map lays itself out again on the way, so it is compared with itself saved.
-    await chooseLayout(mapEditor, page, 'List');
-    await chooseLayout(mapEditor, page, 'Mindmap');
+    await chooseLayout(page, 'List');
+    await chooseLayout(page, 'Mindmap');
     const first = await positions();
     expect((await structure(mapEditor)).sort()).toEqual(before.sort());
 
-    await chooseLayout(mapEditor, page, 'List');
-    await chooseLayout(mapEditor, page, 'Mindmap');
+    await chooseLayout(page, 'List');
+    await chooseLayout(page, 'Mindmap');
     expect(await positions()).toEqual(first);
   });
 
@@ -178,11 +172,11 @@ test.describe('List layout, chosen for a map', () => {
     mapEditor,
     page,
   }) => {
-    await chooseLayout(mapEditor, page, 'Tree');
+    await chooseLayout(page, 'Tree');
     const tree = await structure(mapEditor);
-    await chooseLayout(mapEditor, page, 'List');
+    await chooseLayout(page, 'List');
     expect(await structure(mapEditor)).toEqual(tree);
-    await chooseLayout(mapEditor, page, 'Tree');
+    await chooseLayout(page, 'Tree');
     expect(await structure(mapEditor)).toEqual(tree);
   });
 });
@@ -446,5 +440,31 @@ test.describe('List layout, dragging', () => {
       .poll(() => structure(mapEditor))
       .toEqual(INITIAL.filter((line) => line !== '  There'));
     await expect(mapEditor.topic('There')).toBeVisible();
+  });
+
+  // The change used to reload the page: the list is edited here as it was redrawn in place.
+  test('works in a map just changed from a tree', async ({ mapEditor, page }) => {
+    await chooseLayout(page, 'Tree');
+    await chooseLayout(page, 'List');
+    await zoomToFit(page);
+
+    await dragUnder(mapEditor, page, 'Luggage', 'There', 1);
+    await page.mouse.up();
+    const moved = [
+      ...INITIAL.slice(0, 3),
+      '  There',
+      '    Luggage',
+      '      Clothes',
+      '      Camera',
+      '  Back home',
+    ];
+    await expect.poll(() => structure(mapEditor)).toEqual(moved);
+
+    // Back through the drag and both changes of the layout.
+    for (let step = 0; step < 3; step += 1) {
+      await mapEditor.undoButton.click();
+    }
+    await expect(mapEditor.undoButton).toBeDisabled();
+    expect(await structure(mapEditor)).toEqual(INITIAL);
   });
 });
