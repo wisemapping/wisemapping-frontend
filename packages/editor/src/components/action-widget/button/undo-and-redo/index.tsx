@@ -16,7 +16,7 @@
  *   limitations under the License.
  */
 import { ReactElement, useEffect, useRef, useState } from 'react';
-import ActionConfig from '../../../../classes/action/action-config';
+import type { ButtonAction } from '../../../../classes/action/action-config';
 import Editor from '../../../../classes/model/editor';
 import { ToolbarMenuItem } from '../../../toolbar';
 
@@ -24,21 +24,22 @@ import { ToolbarMenuItem } from '../../../toolbar';
 type UndoRedoEvent = { undoSteps: number; redoSteps: number };
 
 type UndoAndRedo = {
-  configuration: ActionConfig;
-  disabledCondition: (event: UndoRedoEvent) => boolean;
+  configuration: ButtonAction;
+  /** Whether the button can be used after the change the event reports: there is a step to take. */
+  isEnabled: (event: UndoRedoEvent) => boolean;
   model: Editor | undefined;
 };
 
-const UndoAndRedo = ({ configuration, disabledCondition, model }: UndoAndRedo): ReactElement => {
+const UndoAndRedo = ({ configuration, isEnabled, model }: UndoAndRedo): ReactElement => {
   const [disabled, setDisabled] = useState(true);
   const mapLoaded = model?.isMapLoadded() ?? false;
 
   // The parent passes a new condition on every render: read the latest one from a ref, so that
   // the modelUpdate subscription below is not dropped and added again on every render ...
-  const disabledConditionRef = useRef(disabledCondition);
+  const isEnabledRef = useRef(isEnabled);
   useEffect(() => {
-    disabledConditionRef.current = disabledCondition;
-  }, [disabledCondition]);
+    isEnabledRef.current = isEnabled;
+  }, [isEnabled]);
 
   // Subscribes again when the model changes, or once its map has loaded. The button starts
   // disabled for each subscription: the previous model's undo steps say nothing about this one ...
@@ -52,8 +53,7 @@ const UndoAndRedo = ({ configuration, disabledCondition, model }: UndoAndRedo): 
     }
 
     const handleUpdate = (event?: unknown) => {
-      const isDisabled = disabledConditionRef.current(event as UndoRedoEvent);
-      setDisabled(!isDisabled);
+      setDisabled(!isEnabledRef.current(event as UndoRedoEvent));
     };
     designer.addEvent('modelUpdate', handleUpdate);
     return () => {

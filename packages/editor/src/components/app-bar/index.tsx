@@ -397,12 +397,11 @@ const AppBar = ({
               model!.getDesigner().undo();
             },
           }}
-          disabledCondition={(event) => event.undoSteps > 0}
+          isEnabled={(event) => event.undoSteps > 0}
           model={model}
         />
       ),
       visible: !capability.isHidden('undo-changes'),
-      disabled: () => !model?.isMapLoadded(),
     },
     {
       render: () => (
@@ -418,12 +417,11 @@ const AppBar = ({
               model!.getDesigner().redo();
             },
           }}
-          disabledCondition={(event) => event.redoSteps > 0}
+          isEnabled={(event) => event.redoSteps > 0}
           model={model}
         />
       ),
       visible: !capability.isHidden('redo-changes'),
-      disabled: () => !model?.isMapLoadded(),
     },
     undefined,
     {
@@ -471,7 +469,6 @@ const AppBar = ({
         </Tooltip>
       ),
       visible: !capability.isHidden('starred'),
-      disabled: () => isStarred !== undefined,
     },
     appBarDivisor,
     {

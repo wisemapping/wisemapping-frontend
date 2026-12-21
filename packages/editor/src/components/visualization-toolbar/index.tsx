@@ -19,7 +19,8 @@ import Brightness4 from '@mui/icons-material/Brightness4';
 import Brightness7 from '@mui/icons-material/Brightness7';
 import { ReactElement, useState, useEffect, useMemo } from 'react';
 import { IntlShape, useIntl } from 'react-intl';
-import ActionConfig from '../../classes/action/action-config';
+import type ActionConfig from '../../classes/action/action-config';
+import type { ButtonAction } from '../../classes/action/action-config';
 import Capability from '../../classes/action/capability';
 import Editor from '../../classes/model/editor';
 import Model from '../../classes/model/editor';
@@ -106,7 +107,6 @@ export function buildVisualizationToolbarConfig(
     },
     {
       render: () => <ZoomDisplay model={model} />,
-      disabled: () => !model?.isMapLoadded(),
     },
     {
       icon: <ZoomInOutlinedIcon />,
@@ -128,7 +128,7 @@ export function buildVisualizationToolbarConfig(
       disabled: () => !model?.isMapLoadded(),
     },
     // Separator between zoom controls and outline view
-    undefined as ActionConfig | undefined,
+    undefined,
     {
       icon: <SearchOutlinedIcon />,
       tooltip: formatTooltip(
@@ -156,7 +156,7 @@ export function buildVisualizationToolbarConfig(
     },
     buildCopyNodeLinkConfig(model, intl, getDeepLink, { selectedTopicCount, isPublicOrEmbedded }),
     // Separator between find and the expand/collapse controls
-    undefined as ActionConfig | undefined,
+    undefined,
     {
       icon: nodesCollapsed ? <UnfoldMoreIcon /> : <UnfoldLessIcon />,
       tooltip: formatTooltip(
@@ -198,10 +198,10 @@ export function buildVisualizationToolbarConfig(
       trackEditorInteraction('expand_by_level'),
     ),
     // Separator between expand controls and keyboard shortcuts
-    undefined as ActionConfig | undefined,
+    undefined,
     buildKeyboardHelpConfig(capability, intl, 'map'),
     // Separator before theme toggle - only if theme toggle will be shown
-    ...(isPublicOrEmbedded && toggleTheme ? [undefined as ActionConfig | undefined] : []),
+    ...(isPublicOrEmbedded && toggleTheme ? [undefined] : []),
     // Theme toggle - only for public and embedded views
     ...(isPublicOrEmbedded && toggleTheme
       ? [
@@ -225,7 +225,7 @@ export function buildVisualizationToolbarConfig(
               trackEditorInteraction('theme_toggle');
               toggleTheme();
             },
-          } as ActionConfig,
+          } satisfies ButtonAction,
         ]
       : []),
   ];

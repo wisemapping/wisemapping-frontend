@@ -66,11 +66,9 @@ const disabledSubMenuConfig: ActionConfig = {
   disabled: () => true,
 };
 const withRenderConfig: ActionConfig = {
-  icon: <ThreeDRotation></ThreeDRotation>,
   render: () => <div data-testid="custom-render-div">test</div>,
 };
 const withCloseSubmenuRender: ActionConfig = {
-  icon: <ThreeDRotation></ThreeDRotation>,
   render: (closeMenu) => {
     return (
       <div data-testid="custom-render-div" onClick={closeMenu}>

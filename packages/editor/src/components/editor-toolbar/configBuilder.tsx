@@ -24,7 +24,9 @@ import SentimentSatisfiedAltIcon from '@mui/icons-material/SentimentSatisfiedAlt
 import ImageOutlinedIcon from '@mui/icons-material/ImageOutlined';
 import TextureIcon from '@mui/icons-material/Texture';
 
-import ActionConfig from '../../classes/action/action-config';
+import type { ReactElement } from 'react';
+import type ActionConfig from '../../classes/action/action-config';
+import type { ButtonAction, MenuAction } from '../../classes/action/action-config';
 import buildNodeProperties from '../../classes/model/node-properties';
 import TopicLinkEditor from '../action-widget/pane/topic-link-editor';
 import RichTextNoteEditor from '../action-widget/pane/rich-text-note-editor';
@@ -41,107 +43,103 @@ import CanvasStyleEditor, { CanvasStyle } from '../action-widget/pane/canvas-sty
 import { formatTooltip } from '../visualization-toolbar/utils';
 import type { SelectionSnapshot } from '../../hooks/useSelection';
 
+/** The button of a panel: what it shows, and when it can not be used. */
+type PanelButton = Pick<MenuAction, 'icon' | 'tooltip' | 'disabled'>;
+
+/**
+ * A button that opens a panel. It is tracked as it opens, by its button: the panel's render runs
+ * again on every render of the toolbar while it is open.
+ */
+const panel = (
+  button: PanelButton,
+  tracked: string,
+  content: (closeModal: () => void) => ReactElement,
+): MenuAction => ({
+  ...button,
+  onClick: () => trackEditorPanelAction(tracked),
+  options: [{ render: content }],
+});
+
 /**
  * `selection` is a snapshot from useSelection rather than something read off
  * the designer here: these `disabled` thunks are evaluated during render, and
  * polling the designer made them correct only when an unrelated re-render
  * happened to occur after the selection changed.
- *
- * A panel is tracked as it opens, by its button: its render runs again on every render of the
- * toolbar while it is open.
  */
 const buildPanelConfigs = (model: Editor, intl: IntlShape, selection: SelectionSnapshot) => {
   const properties = buildNodeProperties(model.getDesigner());
-  const noTopicSelected = selection.topicCount === 0;
-  const noRelationshipSelected = selection.relationshipCount === 0;
+  const noTopicSelected = () => selection.topicCount === 0;
+  const noRelationshipSelected = () => selection.relationshipCount === 0;
 
-  const styleConfiguration: ActionConfig = {
-    icon: <BrushIcon />,
-    tooltip: intl.formatMessage({
-      id: 'editor-panel.tooltip-unified-styling',
-      defaultMessage: 'Style Topic & Connections',
-    }),
-    onClick: () => trackEditorPanelAction('open_topic_style_editor'),
-    options: [
-      {
-        render: (closeModal) => {
-          return (
-            <TopicStyleEditor
-              closeModal={closeModal}
-              shapeModel={properties.shape}
-              fillColorModel={properties.fillColor}
-              borderColorModel={properties.borderColor}
-              borderStyleModel={properties.borderStyle}
-              connectionStyleModel={properties.connectionStyle}
-              connectionColorModel={properties.connectionColor}
-            />
-          );
-        },
-      },
-    ],
-    disabled: () => noTopicSelected,
-  };
+  const styleConfiguration = panel(
+    {
+      icon: <BrushIcon />,
+      tooltip: intl.formatMessage({
+        id: 'editor-panel.tooltip-unified-styling',
+        defaultMessage: 'Style Topic & Connections',
+      }),
+      disabled: noTopicSelected,
+    },
+    'open_topic_style_editor',
+    (closeModal) => (
+      <TopicStyleEditor
+        closeModal={closeModal}
+        shapeModel={properties.shape}
+        fillColorModel={properties.fillColor}
+        borderColorModel={properties.borderColor}
+        borderStyleModel={properties.borderStyle}
+        connectionStyleModel={properties.connectionStyle}
+        connectionColorModel={properties.connectionColor}
+      />
+    ),
+  );
 
-  const relationshipStyleConfiguration: ActionConfig = {
-    icon: <RelationshipStyleIcon />,
-    tooltip: intl.formatMessage({
-      id: 'editor-panel.tooltip-relationship-style',
-      defaultMessage: 'Relationship Style',
-    }),
-    onClick: () => trackEditorPanelAction('open_relationship_style_editor'),
-    options: [
-      {
-        render: (closeModal) => {
-          return (
-            <RelationshipStyleEditor
-              closeModal={closeModal}
-              strokeStyleModel={properties.relationshipStrokeStyle}
-              startArrowModel={properties.relationshipStartArrow}
-              endArrowModel={properties.relationshipEndArrow}
-              colorModel={properties.relationshipColor}
-            />
-          );
-        },
-      },
-    ],
-    disabled: () => noRelationshipSelected,
-  };
+  const relationshipStyleConfiguration = panel(
+    {
+      icon: <RelationshipStyleIcon />,
+      tooltip: intl.formatMessage({
+        id: 'editor-panel.tooltip-relationship-style',
+        defaultMessage: 'Relationship Style',
+      }),
+      disabled: noRelationshipSelected,
+    },
+    'open_relationship_style_editor',
+    (closeModal) => (
+      <RelationshipStyleEditor
+        closeModal={closeModal}
+        strokeStyleModel={properties.relationshipStrokeStyle}
+        startArrowModel={properties.relationshipStartArrow}
+        endArrowModel={properties.relationshipEndArrow}
+        colorModel={properties.relationshipColor}
+      />
+    ),
+  );
 
-  /**
-   * submenu to manipulate node font
-   */
-  const fontFormatToolbarConfiguration: ActionConfig = {
-    icon: <FontDownloadOutlinedIcon />,
-    tooltip: intl.formatMessage({
-      id: 'editor-panel.tooltip-topic-font-style',
-      defaultMessage: 'Font Style',
-    }),
-    onClick: () => trackEditorPanelAction('open_font_style_editor'),
-    options: [
-      {
-        render: (closeModal) => {
-          return (
-            <TopicFontEditor
-              closeModal={closeModal}
-              fontFamilyModel={properties.fontFamily}
-              fontSizeModel={properties.fontSize}
-              fontWeightModel={properties.fontWeight}
-              fontStyleModel={properties.fontStyle}
-              fontColorModel={properties.fontColor}
-              // @todo: This does not seem correct.
-              model={model}
-            />
-          );
-        },
-      },
-    ],
-    disabled: () => noTopicSelected,
-  };
+  const fontFormatToolbarConfiguration = panel(
+    {
+      icon: <FontDownloadOutlinedIcon />,
+      tooltip: intl.formatMessage({
+        id: 'editor-panel.tooltip-topic-font-style',
+        defaultMessage: 'Font Style',
+      }),
+      disabled: noTopicSelected,
+    },
+    'open_font_style_editor',
+    (closeModal) => (
+      <TopicFontEditor
+        closeModal={closeModal}
+        fontFamilyModel={properties.fontFamily}
+        fontSizeModel={properties.fontSize}
+        fontWeightModel={properties.fontWeight}
+        fontStyleModel={properties.fontStyle}
+        fontColorModel={properties.fontColor}
+        // @todo: This does not seem correct.
+        model={model}
+      />
+    ),
+  );
 
-  /**
-   * button to show relation pivot
-   */
-  const addRelationConfiguration: ActionConfig = {
+  const addRelationConfiguration: ButtonAction = {
     icon: <SettingsEthernetIcon />,
     tooltip: intl.formatMessage({
       id: 'editor-panel.tooltip-add-relationship',
@@ -151,131 +149,86 @@ const buildPanelConfigs = (model: Editor, intl: IntlShape, selection: SelectionS
       trackRelationshipAction('show_relationship_pivot');
       model.getDesigner().showRelPivot(e.nativeEvent);
     },
-    disabled: () => noTopicSelected,
+    disabled: noTopicSelected,
   };
 
-  /**
-   * tool for node link edition
-   */
-  const editLinkUrlConfiguration: ActionConfig = {
-    icon: <LinkOutlinedIcon />,
-    tooltip: formatTooltip(
-      intl.formatMessage({ id: 'editor-panel.tooltip-add-link', defaultMessage: 'Add Link' }),
-      'L',
+  const editLinkUrlConfiguration = panel(
+    {
+      icon: <LinkOutlinedIcon />,
+      tooltip: formatTooltip(
+        intl.formatMessage({ id: 'editor-panel.tooltip-add-link', defaultMessage: 'Add Link' }),
+        'L',
+      ),
+      disabled: noTopicSelected,
+    },
+    'open_link_editor',
+    (closeModal) => <TopicLinkEditor closeModal={closeModal} urlModel={properties.link} />,
+  );
+
+  const editCanvasStyleConfiguration = panel(
+    {
+      icon: <TextureIcon />,
+      tooltip: intl.formatMessage({
+        id: 'editor-panel.tooltip-canvas-style',
+        defaultMessage: 'Background',
+      }),
+    },
+    'open_canvas_style_editor',
+    (closeModal) => (
+      <CanvasStyleEditor
+        closeModal={closeModal}
+        initialStyle={model.getDesigner().findMindmap()?.getCanvasStyle() as Partial<CanvasStyle>}
+        onStyleChange={(style: Partial<CanvasStyle>) => {
+          model.getDesigner().setCanvasStyle(style);
+        }}
+      />
     ),
-    onClick: () => trackEditorPanelAction('open_link_editor'),
-    options: [
-      {
-        render: (closeModal) => {
-          return <TopicLinkEditor closeModal={closeModal} urlModel={properties.link} />;
-        },
-      },
-    ],
-    disabled: () => noTopicSelected,
-  };
+  );
 
-  /**
-   * tool for background customization
-   */
-  const editCanvasStyleConfiguration: ActionConfig = {
-    icon: <TextureIcon />,
-    tooltip: intl.formatMessage({
-      id: 'editor-panel.tooltip-canvas-style',
-      defaultMessage: 'Background',
-    }),
-    onClick: () => trackEditorPanelAction('open_canvas_style_editor'),
-    options: [
-      {
-        render: (closeModal) => {
-          return (
-            <CanvasStyleEditor
-              closeModal={closeModal}
-              initialStyle={
-                model.getDesigner().findMindmap()?.getCanvasStyle() as Partial<CanvasStyle>
-              }
-              onStyleChange={(style: Partial<CanvasStyle>) => {
-                model.getDesigner().setCanvasStyle(style);
-              }}
-            />
-          );
-        },
-      },
-    ],
-  };
+  const editNoteConfiguration = panel(
+    {
+      icon: <NoteOutlinedIcon />,
+      tooltip: formatTooltip(
+        intl.formatMessage({ id: 'editor-panel.tooltip-add-note', defaultMessage: 'Add Note' }),
+        'K',
+      ),
+      disabled: noTopicSelected,
+    },
+    'open_note_editor',
+    (closeModal) => <RichTextNoteEditor closeModal={closeModal} noteModel={properties.note} />,
+  );
 
-  /**
-   * tool for node note edition
-   */
-  const editNoteConfiguration: ActionConfig = {
-    icon: <NoteOutlinedIcon />,
-    tooltip: formatTooltip(
-      intl.formatMessage({ id: 'editor-panel.tooltip-add-note', defaultMessage: 'Add Note' }),
-      'K',
+  const editIconConfiguration = panel(
+    {
+      icon: <SentimentSatisfiedAltIcon />,
+      tooltip: intl.formatMessage({
+        id: 'editor-panel.tooltip-add-icon',
+        defaultMessage: 'Add Icon',
+      }),
+      disabled: noTopicSelected,
+    },
+    'open_icon_editor',
+    (closeModal) => <TopicIconEditor closeModal={closeModal} iconModel={properties.topicIcon} />,
+  );
+
+  const editTopicImageConfiguration = panel(
+    {
+      icon: <ImageOutlinedIcon />,
+      tooltip: intl.formatMessage({
+        id: 'editor-panel.tooltip-add-topic-image',
+        defaultMessage: 'Add Topic Image',
+      }),
+      disabled: noTopicSelected,
+    },
+    'open_topic_image_editor',
+    (closeModal) => (
+      <TopicImagePicker
+        triggerClose={closeModal}
+        emojiModel={properties.imageEmoji}
+        iconsGalleryModel={properties.imageGalleryIcon}
+      />
     ),
-    onClick: () => trackEditorPanelAction('open_note_editor'),
-    options: [
-      {
-        tooltip: intl.formatMessage({
-          id: 'editor-panel.note-panel-title',
-          defaultMessage: 'Note',
-        }),
-        render: (closeModal) => {
-          return <RichTextNoteEditor closeModal={closeModal} noteModel={properties.note} />;
-        },
-      },
-    ],
-    disabled: () => noTopicSelected,
-  };
-
-  /**
-   * tool for emoji selection
-   */
-  const editIconConfiguration: ActionConfig = {
-    icon: <SentimentSatisfiedAltIcon />,
-    tooltip: intl.formatMessage({
-      id: 'editor-panel.tooltip-add-icon',
-      defaultMessage: 'Add Icon',
-    }),
-    onClick: () => trackEditorPanelAction('open_icon_editor'),
-    options: [
-      {
-        render: (closeModal) => {
-          return <TopicIconEditor closeModal={closeModal} iconModel={properties.topicIcon} />;
-        },
-      },
-    ],
-    disabled: () => noTopicSelected,
-  };
-
-  /**
-   * tool for topic image selection
-   */
-  const editTopicImageConfiguration: ActionConfig = {
-    icon: <ImageOutlinedIcon />,
-    tooltip: intl.formatMessage({
-      id: 'editor-panel.tooltip-add-topic-image',
-      defaultMessage: 'Add Topic Image',
-    }),
-    onClick: () => trackEditorPanelAction('open_topic_image_editor'),
-    options: [
-      {
-        tooltip: intl.formatMessage({
-          id: 'editor-panel.tooltip-add-topic-image',
-          defaultMessage: 'Add Topic Image',
-        }),
-        render: (closeModal) => {
-          return (
-            <TopicImagePicker
-              triggerClose={closeModal}
-              emojiModel={properties.imageEmoji}
-              iconsGalleryModel={properties.imageGalleryIcon}
-            />
-          );
-        },
-      },
-    ],
-    disabled: () => noTopicSelected,
-  };
+  );
 
   return {
     styleConfiguration,
