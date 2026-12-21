@@ -21,8 +21,9 @@ import type RootedTreeSet from './RootedTreeSet';
 import type Node from './Node';
 
 /**
- * A sorter whose children have the orders 0..n-1, in the sequence they are laid out in: there are
- * no sides to encode in them. An insert that would leave a gap is repaired, and reported.
+ * A sorter whose children have the orders 0..n-1, in the sequence they are laid out in: all of them
+ * go on the same side, so there are no sides to encode in their orders. An insert that would leave
+ * a gap is repaired, and reported.
  */
 abstract class ContiguousSorter extends AbstractBasicSorter {
   /** Names the sorter in the errors it reports. */

@@ -20,22 +20,15 @@ import { getOrThrow } from '../util/getOrThrow';
 import Node from './Node';
 import SymmetricSorter from './SymmetricSorter';
 import BalancedSorter from './BalancedSorter';
-import type RootedTreeSet from './RootedTreeSet';
 import type SizeType from '../SizeType';
 import type PositionType from '../PositionType';
 import type ChildrenSorterStrategy from './ChildrenSorterStrategy';
 import AbstractBasicSorter from './AbstractBasicSorter';
 import LayoutPass from './LayoutPass';
 import type { OrientationType } from './LayoutType';
-import type NodeLayout from './NodeLayout';
+import AbstractLayout from './AbstractLayout';
 
-class OriginalLayout implements NodeLayout {
-  private _treeSet: RootedTreeSet;
-
-  constructor(treeSet: RootedTreeSet) {
-    this._treeSet = treeSet;
-  }
-
+class OriginalLayout extends AbstractLayout {
   getOrientation(): OrientationType {
     return 'horizontal';
   }
@@ -45,39 +38,6 @@ class OriginalLayout implements NodeLayout {
     const strategy: ChildrenSorterStrategy =
       type === 'root' ? OriginalLayout.BALANCED_SORTER : OriginalLayout.SYMMETRIC_SORTER;
     return new Node(id, size, position, strategy);
-  }
-
-  connectNode(parentId: number, childId: number, order: number): void {
-    const parent = this._treeSet.find(parentId);
-    const child = this._treeSet.find(childId);
-
-    // Insert the new node ...
-    const sorter = parent.getSorter();
-    sorter.insert(this._treeSet, parent, child, order);
-
-    // Connect the new node ...
-    this._treeSet.connect(parentId, childId);
-
-    // Fire a basic validation ...
-    sorter.verify(this._treeSet, parent);
-  }
-
-  disconnectNode(nodeId: number): void {
-    const node = this._treeSet.find(nodeId);
-    const parent = this._treeSet.getParent(node);
-    if (!parent) {
-      throw new Error('Node already disconnected');
-    }
-
-    // Remove from children list.
-    const sorter = parent.getSorter();
-    sorter.detach(this._treeSet, node);
-
-    // Disconnect the new node ...
-    this._treeSet.disconnect(nodeId);
-
-    // Fire a basic validation ...
-    parent.getSorter().verify(this._treeSet, parent);
   }
 
   layout(): void {
