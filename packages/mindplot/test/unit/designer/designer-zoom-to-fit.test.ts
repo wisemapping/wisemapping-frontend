@@ -20,6 +20,7 @@ import { buildDesigner } from '../commands/designer-harness';
 import type Designer from '../../../src/components/Designer';
 import type PositionType from '../../../src/components/PositionType';
 import type ScreenManager from '../../../src/components/ScreenManager';
+import { resize, sizeContainer, toScreen, viewportOf } from './viewport';
 
 jest.mock('../../../src/components/export/PDFExporter', () => ({
   __esModule: true,
@@ -33,51 +34,13 @@ jest.mock('../../../src/components/export/PDFExporter', () => ({
  * later mouse mapping, pan and zoom step was off for a map bigger than the screen.
  */
 
-type Viewport = {
-  origin: PositionType;
-  size: { width: number; height: number };
-  svgWidth: number;
-  svgHeight: number;
-};
-
 const designers: Designer[] = [];
-
-/** jsdom does no layout: the container takes the size given here. */
-const sizeContainer = (designer: Designer, width: number, height: number): void => {
-  const container = designer.getContainer();
-  Object.defineProperty(container, 'offsetWidth', { value: width, configurable: true });
-  Object.defineProperty(container, 'offsetHeight', { value: height, configurable: true });
-};
 
 const build = async (width: number, height: number): Promise<Designer> => {
   const { designer } = await buildDesigner();
   designers.push(designer);
   sizeContainer(designer, width, height);
   return designer;
-};
-
-/** The viewport as the browser draws it: the SVG's size and viewBox. */
-const viewportOf = (designer: Designer): Viewport => {
-  const svg = designer.getContainer().querySelector('svg')!;
-  const [x = NaN, y = NaN, width = NaN, height = NaN] = svg
-    .getAttribute('viewBox')!
-    .split(' ')
-    .map((value) => Number.parseFloat(value));
-  return {
-    origin: { x, y },
-    size: { width, height },
-    svgWidth: Number.parseFloat(svg.getAttribute('width')!),
-    svgHeight: Number.parseFloat(svg.getAttribute('height')!),
-  };
-};
-
-/** Where a workspace point is drawn, in pixels from the container's top-left corner. */
-const toScreen = (designer: Designer, position: PositionType): PositionType => {
-  const viewport = viewportOf(designer);
-  return {
-    x: ((position.x - viewport.origin.x) * viewport.svgWidth) / viewport.size.width,
-    y: ((position.y - viewport.origin.y) * viewport.svgHeight) / viewport.size.height,
-  };
 };
 
 const screenManagerOf = (designer: Designer): ScreenManager =>
@@ -383,11 +346,6 @@ describe('Designer.zoomToFit edge cases', () => {
  * the view is theirs: the resize keeps the zoom and the point at the centre of the view.
  */
 describe('Designer container resize', () => {
-  const resize = (designer: Designer, width: number, height: number): void => {
-    sizeContainer(designer, width, height);
-    window.dispatchEvent(new Event('resize'));
-  };
-
   /** The viewport and zoom zoomToFit gives at a size, on a fresh designer. */
   const fittedAt = async (width: number, height: number, top: number) => {
     const designer = await build(width, height);

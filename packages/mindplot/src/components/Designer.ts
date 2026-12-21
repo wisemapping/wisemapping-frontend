@@ -86,6 +86,17 @@ export type ViewportInsets = { top?: number; right?: number; bottom?: number; le
 
 export type ZoomToFitOptions = { insets?: ViewportInsets };
 
+/** How fitTopics() frames its topics. */
+export type FitTopicsOptions = ZoomToFitOptions & {
+  /**
+   * The smallest zoom the fit may choose, that is how far it may magnify: 1 (the default) never
+   * magnifies, as zoomToFit; 0.5 shows the topics at up to twice their size.
+   */
+  minZoom?: number;
+  /** Glide to the new view instead of jumping to it (Canvas.animateViewport). */
+  animate?: boolean;
+};
+
 /** The payload of 'featureEdit': open the link or note editor of a topic, or close it. */
 export type FeatureEditEvent = { event: 'link' | 'note'; topic: Topic } | { event: 'close' };
 
@@ -156,10 +167,12 @@ class Designer extends EventDispispatcher<DesignerEvents> {
 
   private _viewportInsets: ViewportInsets | (() => ViewportInsets) = {};
 
-  // The last zoomToFit: its options and the viewport it left, to re-fit on a container resize ...
+  // The last fit: what it framed, how, and the viewport it went to, to re-fit on a container
+  // resize ...
   private _lastFit:
     | {
-        options?: ZoomToFitOptions | undefined;
+        topics: () => Topic[];
+        options: FitTopicsOptions;
         zoom: number;
         origin: PositionType;
       }
@@ -584,9 +597,30 @@ class Designer extends EventDispispatcher<DesignerEvents> {
    * with setViewportInsets(), or none.
    */
   zoomToFit(options?: ZoomToFitOptions): void {
+    this._fit(() => this._visibleTopics(), { ...options });
+  }
+
+  /**
+   * Zooms and pans so that `topics` fill the part of the canvas that the insets leave uncovered,
+   * centred in it, with a 10% margin. It zooms in no further than `minZoom` (1, no
+   * magnification, by default) and out no further than the zoomOut() limit. A container resize
+   * frames the same topics again, as long as the view is still the one the fit chose.
+   */
+  fitTopics(topics: Topic[], options: FitTopicsOptions = {}): void {
+    const framed = [...topics];
+    this._fit(() => framed, options);
+  }
+
+  private _visibleTopics(): Topic[] {
+    return this.getModel()
+      .getTopics()
+      .filter((topic) => topic.isVisible());
+  }
+
+  private _fit(topics: () => Topic[], options: FitTopicsOptions): void {
     const configured =
       typeof this._viewportInsets === 'function' ? this._viewportInsets() : this._viewportInsets;
-    const insets = options?.insets ?? configured;
+    const insets = options.insets ?? configured;
     const inset = (value: number | undefined): number =>
       Number.isFinite(value) ? Math.max(value as number, 0) : 0;
     const top = inset(insets.top);
@@ -600,23 +634,19 @@ class Designer extends EventDispispatcher<DesignerEvents> {
     const visibleWidth = Math.max(containerWidth - left - right, 1);
     const visibleHeight = Math.max(containerHeight - top - bottom, 1);
 
-    // Bounding box of the visible topics (not the ones under a collapsed branch), with a 10%
-    // padding on each side. An empty map is centred on the origin.
+    // Bounding box of the topics, with a 10% padding on each side. No topic centres the origin.
     let minX = Infinity;
     let maxX = -Infinity;
     let minY = Infinity;
     let maxY = -Infinity;
-    this.getModel()
-      .getTopics()
-      .filter((topic) => topic.isVisible())
-      .forEach((topic) => {
-        const position = topic.getPosition();
-        const size = topic.getSize();
-        minX = Math.min(minX, position.x - size.width / 2);
-        maxX = Math.max(maxX, position.x + size.width / 2);
-        minY = Math.min(minY, position.y - size.height / 2);
-        maxY = Math.max(maxY, position.y + size.height / 2);
-      });
+    topics().forEach((topic) => {
+      const position = topic.getPosition();
+      const size = topic.getSize();
+      minX = Math.min(minX, position.x - size.width / 2);
+      maxX = Math.max(maxX, position.x + size.width / 2);
+      minY = Math.min(minY, position.y - size.height / 2);
+      maxY = Math.max(maxY, position.y + size.height / 2);
+    });
 
     let contentWidth = 0;
     let contentHeight = 0;
@@ -628,17 +658,23 @@ class Designer extends EventDispispatcher<DesignerEvents> {
     }
 
     // Workspace units per screen pixel, as everywhere else: above 1 shows more of the map.
+    const minZoom = Math.max(options.minZoom ?? 1, ZOOM_RANGE.min);
     const zoom = Math.min(
-      Math.max(contentWidth / visibleWidth, contentHeight / visibleHeight, 1),
+      Math.max(contentWidth / visibleWidth, contentHeight / visibleHeight, minZoom),
       ZOOM_RANGE.max,
     );
 
-    this.getModel().setZoom(zoom);
-    this._canvas.setZoomAt(zoom, contentCenter, {
+    const viewport = this._canvas.viewportAt(zoom, contentCenter, {
       x: left + visibleWidth / 2,
       y: top + visibleHeight / 2,
     });
-    this._lastFit = { options, zoom, origin: { ...this._canvas.getCoordOrigin() } };
+    this.getModel().setZoom(zoom);
+    if (options.animate) {
+      this._canvas.animateViewport(viewport);
+    } else {
+      this._canvas.setViewport(viewport);
+    }
+    this._lastFit = { topics, options, zoom, origin: viewport.origin };
   }
 
   /**
@@ -650,14 +686,16 @@ class Designer extends EventDispispatcher<DesignerEvents> {
    */
   private _onContainerResize(): void {
     const fit = this._lastFit;
-    const origin = this._canvas.getCoordOrigin();
+    // An animated fit still going counts as the view the fit chose: its target is.
+    const viewport = this._canvas.getViewportTarget();
     if (
       fit &&
-      fit.zoom === this._canvas.getZoom() &&
-      fit.origin.x === origin.x &&
-      fit.origin.y === origin.y
+      fit.zoom === viewport.zoom &&
+      fit.origin.x === viewport.origin.x &&
+      fit.origin.y === viewport.origin.y
     ) {
-      this.zoomToFit(fit.options);
+      // The new size frames the same topics, without a glide: the page is already moving.
+      this._fit(fit.topics, { ...fit.options, animate: false });
     } else {
       this._lastFit = undefined;
       this._canvas.adjustToContainer();

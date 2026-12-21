@@ -41,6 +41,24 @@ const NO_FRAME_TIMEOUT = 100;
 const VISIBILITY_PADDING_RATIO = 0.08;
 type BoundsType = { left: number; right: number; top: number; bottom: number };
 
+/** How long animateViewport() takes, in milliseconds, unless told otherwise. */
+const VIEWPORT_ANIMATION_MS = 450;
+
+/**
+ * What the canvas shows: its zoom (workspace units per screen pixel) and the workspace point
+ * drawn at the container's top-left corner.
+ */
+export type ViewportType = { zoom: number; origin: PositionType };
+
+/** Whether the person asked their system for less motion. */
+const prefersReducedMotion = (): boolean =>
+  typeof window !== 'undefined' &&
+  typeof window.matchMedia === 'function' &&
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/** Slow at both ends, fast in the middle. */
+const easeInOut = (t: number): number => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
+
 class Canvas {
   private _zoom: number;
 
@@ -72,6 +90,9 @@ class Canvas {
 
   // Receives canvasPanned and canvasZoomed: the bus of the designer the canvas belongs to.
   private _layoutEventBus: LayoutEventBus;
+
+  // The animateViewport() in progress: where it goes, and how to stop it. Undefined otherwise.
+  private _viewportAnimation: { target: ViewportType; cancel: () => void } | undefined;
 
   constructor(
     screenManager: ScreenManager,
@@ -148,6 +169,7 @@ class Canvas {
    * container: a designer built again on it adds its own.
    */
   dispose(): void {
+    this._stopViewportAnimation();
     if (this._cancelPan) {
       this._cancelPan();
     }
@@ -294,6 +316,7 @@ class Canvas {
   }
 
   setZoom(zoom: number, center = false): void {
+    this._stopViewportAnimation();
     const workspace = this._workspace;
 
     const containerWidth = this._screenManager.getContainerWidth();
@@ -334,7 +357,89 @@ class Canvas {
    * `screenPoint` (in pixels from the container's top-left corner).
    */
   setZoomAt(zoom: number, position: PositionType, screenPoint: PositionType): void {
+    this._stopViewportAnimation();
     this._applyViewport(zoom, position.x - screenPoint.x * zoom, position.y - screenPoint.y * zoom);
+  }
+
+  /** The viewport that `position` drawn at `screenPoint` with `zoom` gives (see setZoomAt). */
+  viewportAt(zoom: number, position: PositionType, screenPoint: PositionType): ViewportType {
+    return {
+      zoom,
+      origin: { x: position.x - screenPoint.x * zoom, y: position.y - screenPoint.y * zoom },
+    };
+  }
+
+  /** What the canvas shows now. */
+  getViewport(): ViewportType {
+    const origin = this._workspace.getCoordOrigin();
+    return { zoom: this._zoom, origin: { x: origin.x, y: origin.y } };
+  }
+
+  /** Where the view is going: the end of the animation in progress, or the view itself. */
+  getViewportTarget(): ViewportType {
+    return this._viewportAnimation?.target ?? this.getViewport();
+  }
+
+  /** Shows `viewport` at once, stopping any animation. */
+  setViewport(viewport: ViewportType): void {
+    this._stopViewportAnimation();
+    this._applyViewport(viewport.zoom, viewport.origin.x, viewport.origin.y);
+  }
+
+  /**
+   * Glides to `target` over `duration` milliseconds: the centre of the view moves in a straight
+   * line and the zoom changes at a steady rate (geometrically), so the motion reads as one camera
+   * move. Another viewport change stops it where it is. It shows `target` at once where the
+   * person asked for less motion, or where animation frames do not run.
+   */
+  animateViewport(target: ViewportType, duration = VIEWPORT_ANIMATION_MS): void {
+    this._stopViewportAnimation();
+    if (duration <= 0 || prefersReducedMotion() || typeof requestAnimationFrame !== 'function') {
+      this._applyViewport(target.zoom, target.origin.x, target.origin.y);
+      return;
+    }
+
+    const width = this._screenManager.getContainerWidth();
+    const height = this._screenManager.getContainerHeight();
+    const centreOf = ({ zoom, origin }: ViewportType): PositionType => ({
+      x: origin.x + (width * zoom) / 2,
+      y: origin.y + (height * zoom) / 2,
+    });
+    const from = this.getViewport();
+    const fromCentre = centreOf(from);
+    const toCentre = centreOf(target);
+
+    let start: number | undefined;
+    let frame = 0;
+    const step = (now: number): void => {
+      start ??= now;
+      const progress = Math.min((now - start) / duration, 1);
+      const t = easeInOut(progress);
+      const zoom = from.zoom * (target.zoom / from.zoom) ** t;
+      const centre = {
+        x: fromCentre.x + (toCentre.x - fromCentre.x) * t,
+        y: fromCentre.y + (toCentre.y - fromCentre.y) * t,
+      };
+      if (progress < 1) {
+        this._applyViewport(zoom, centre.x - (width * zoom) / 2, centre.y - (height * zoom) / 2);
+        frame = requestAnimationFrame(step);
+      } else {
+        this._viewportAnimation = undefined;
+        this._applyViewport(target.zoom, target.origin.x, target.origin.y);
+      }
+    };
+    frame = requestAnimationFrame(step);
+    this._viewportAnimation = { target, cancel: () => cancelAnimationFrame(frame) };
+  }
+
+  /** Whether animateViewport() is still moving the view. */
+  isViewportAnimating(): boolean {
+    return this._viewportAnimation !== undefined;
+  }
+
+  private _stopViewportAnimation(): void {
+    this._viewportAnimation?.cancel();
+    this._viewportAnimation = undefined;
   }
 
   /**
@@ -375,6 +480,7 @@ class Canvas {
 
   panBy(deltaX: number, deltaY: number): void {
     if (deltaX === 0 && deltaY === 0) return;
+    this._stopViewportAnimation();
     const origin = this._workspace.getCoordOrigin();
     const newOriginX = origin.x + deltaX * this._zoom;
     const newOriginY = origin.y + deltaY * this._zoom;
@@ -464,6 +570,8 @@ class Canvas {
           // pixel). Mapping each move to workspace coordinates would read them through the very
           // viewBox the pan is moving, so the canvas would lag behind the pointer.
           const mouseDownPosition = screenManager.getClientPosition(originalEvent as MouseEvent);
+          // The drag moves the view from where it is: an animation would fight it.
+          this._stopViewportAnimation();
           const originalCoordOrigin = workspace.getCoordOrigin();
 
           // A tap on a topic or a relationship selects it through the mousedown the browser
@@ -600,6 +708,7 @@ class Canvas {
     }
 
     if (newOriginX !== origin.x || newOriginY !== origin.y) {
+      this._stopViewportAnimation();
       workspace.setCoordOrigin(newOriginX, newOriginY);
       this._screenManager.fireEvent('update');
       this._layoutEventBus.fireEvent('canvasPanned');
@@ -621,6 +730,7 @@ class Canvas {
    * Returns true when the viewport actually moved.
    */
   centerOnPosition(position: PositionType): boolean {
+    this._stopViewportAnimation();
     const workspace = this._workspace;
     const coordSize = workspace.getCoordSize();
     const origin = workspace.getCoordOrigin();
