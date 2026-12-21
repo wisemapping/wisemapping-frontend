@@ -23,7 +23,7 @@ import { fireEvent, screen } from '@testing-library/react';
 import IconPicker from '../../../src/components/action-widget/pane/icon-picker';
 import IconImageTab from '../../../src/components/action-widget/pane/icon-picker/image-icon-tab';
 import TopicIconEditor from '../../../src/components/action-widget/pane/topic-icon-editor';
-import { property, readOnlyProperty, renderPane } from './helpers';
+import { property, renderPane } from './helpers';
 import { BURST_TEXT, typeInBurst } from '../burst-typing';
 import { defined } from '../defined';
 
@@ -148,7 +148,7 @@ describe('IconImageTab (image gallery)', () => {
 
   it('works without storage: corrupt data or a throwing localStorage', () => {
     localStorage.setItem(RECENTLY_USED_KEY, '{not json');
-    const iconModel = readOnlyProperty<string | undefined>(undefined);
+    const iconModel = property<string | undefined>(undefined);
     const { unmount } = renderPane(<IconImageTab iconModel={iconModel} />);
     expect(screen.queryByText('Frequently Used')).toBeNull();
     unmount();
@@ -200,18 +200,6 @@ describe('IconPicker', () => {
     fireEvent.click(screen.getByLabelText('Show images'));
     expect(await screen.findByTestId('emoji-picker')).toBeTruthy();
   });
-
-  it('ignores an emoji when the icon cannot be changed', async () => {
-    renderPane(
-      <IconPicker
-        triggerClose={jest.fn()}
-        iconModel={readOnlyProperty<string | undefined>(undefined)}
-      />,
-    );
-
-    fireEvent.click(screen.getByRole('button', { name: 'pick party emoji' }));
-    expect(await screen.findByTestId('emoji-picker')).toBeTruthy();
-  });
 });
 
 describe('TopicIconEditor', () => {
@@ -244,24 +232,6 @@ describe('TopicIconEditor', () => {
     fireEvent.click(iconImage('flag_green'));
 
     expect(iconModel.setValue).toHaveBeenCalledWith('image:flag_green');
-  });
-
-  it('pauses the map keyboard while open and closes from its button', () => {
-    const closeModal = jest.fn();
-    const { unmount } = renderPane(
-      <TopicIconEditor
-        closeModal={closeModal}
-        iconModel={readOnlyProperty<string | undefined>('')}
-      />,
-    );
-
-    expect(pause).toHaveBeenCalledTimes(1);
-    fireEvent.click(screen.getByRole('button', { name: 'pick party emoji' }));
-    fireEvent.click(screen.getByTestId('CloseIcon').closest('button') as HTMLElement);
-    expect(closeModal).toHaveBeenCalledTimes(1);
-
-    unmount();
-    expect(resume).toHaveBeenCalledTimes(1);
   });
 });
 

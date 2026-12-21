@@ -57,7 +57,7 @@ import MapInfo from '../../classes/model/map-info';
 import { useIntl } from 'react-intl';
 import ThemeEditor from '../action-widget/pane/theme-editor';
 import LayoutSelector from '../action-widget/pane/layout-selector';
-import NodePropertyValueModelBuilder from '../../classes/model/node-property-builder';
+import buildNodeProperties from '../../classes/model/node-properties';
 import TextField from '@mui/material/TextField';
 import { $notify } from '@wisemapping/mindplot';
 import { useTheme } from '../../contexts/ThemeContext';
@@ -397,12 +397,11 @@ const AppBar = ({
               model!.getDesigner().undo();
             },
           }}
-          disabledCondition={(event) => event.undoSteps > 0}
+          isEnabled={(event) => event.undoSteps > 0}
           model={model}
         />
       ),
       visible: !capability.isHidden('undo-changes'),
-      disabled: () => !model?.isMapLoadded(),
     },
     {
       render: () => (
@@ -418,12 +417,11 @@ const AppBar = ({
               model!.getDesigner().redo();
             },
           }}
-          disabledCondition={(event) => event.redoSteps > 0}
+          isEnabled={(event) => event.redoSteps > 0}
           model={model}
         />
       ),
       visible: !capability.isHidden('redo-changes'),
-      disabled: () => !model?.isMapLoadded(),
     },
     undefined,
     {
@@ -471,7 +469,6 @@ const AppBar = ({
         </Tooltip>
       ),
       visible: !capability.isHidden('starred'),
-      disabled: () => isStarred !== undefined,
     },
     appBarDivisor,
     {
@@ -481,9 +478,11 @@ const AppBar = ({
         {
           render: (closeModal) => {
             if (model) {
-              const modelBuilder = new NodePropertyValueModelBuilder(model.getDesigner());
               return (
-                <ThemeEditor closeModal={closeModal} themeModel={modelBuilder.getThemeModel()} />
+                <ThemeEditor
+                  closeModal={closeModal}
+                  themeModel={buildNodeProperties(model.getDesigner()).theme}
+                />
               );
             }
             return <div>Theme Editor not available</div>;
@@ -503,11 +502,10 @@ const AppBar = ({
         {
           render: (closeModal) => {
             if (model) {
-              const modelBuilder = new NodePropertyValueModelBuilder(model.getDesigner());
               return (
                 <LayoutSelector
                   closeModal={closeModal}
-                  layoutModel={modelBuilder.getLayoutModel()}
+                  layoutModel={buildNodeProperties(model.getDesigner()).layout}
                 />
               );
             }

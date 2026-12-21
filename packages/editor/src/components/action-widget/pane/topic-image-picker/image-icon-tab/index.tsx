@@ -721,13 +721,9 @@ const ImageIconTab: React.FC<ImageIconTabProps> = ({ iconModel, emojiModel }) =>
 
   const handleIconSelect = (iconName: string) => {
     // Clear emoji if icon is selected
-    if (emojiModel && emojiModel.setValue) {
-      emojiModel.setValue(undefined);
-    }
+    emojiModel.setValue(undefined);
     // Set the icon using the descriptive name (which will be saved to XML)
-    if (iconModel && iconModel.setValue) {
-      iconModel.setValue(iconName.toLowerCase());
-    }
+    iconModel.setValue(iconName.toLowerCase());
     // Don't close the picker - allow multiple icon selections
     // triggerClose();
   };

@@ -24,7 +24,8 @@ import Tooltip from '@mui/material/Tooltip';
 import '../app-bar/styles.css';
 import Box from '@mui/material/Box';
 import ToolbarPosition from '../../classes/model/toolbar-position';
-import ActionConfig from '../../classes/action/action-config';
+import type ActionConfig from '../../classes/action/action-config';
+import type { ButtonAction, MenuAction } from '../../classes/action/action-config';
 import { useTheme } from '@mui/material/styles';
 import { EDITOR_LAYOUT, EDITOR_Z_INDEX } from '../../theme/layout';
 
@@ -34,11 +35,13 @@ import { EDITOR_LAYOUT, EDITOR_Z_INDEX } from '../../theme/layout';
  * @returns common button menu entry that uses the onClick of the configuration.
  */
 export const ToolbarButtonOption = (props: {
-  configuration: ActionConfig;
+  configuration: ButtonAction | MenuAction;
   /** Set when this button opens a submenu, so it reports expanded state. */
   expanded?: boolean;
+  /** In place of the configuration's: the submenu's, which opens it. */
+  onClick?: (event: React.MouseEvent<HTMLElement>) => void;
 }): ReactElement => {
-  const selected = props.configuration.selected && props.configuration.selected();
+  const selected = props.configuration.selected?.();
   const ariaLabel = props.configuration.ariaLabel || props.configuration.tooltip || '';
   const isDisclosure = props.expanded !== undefined;
   return (
@@ -55,7 +58,7 @@ export const ToolbarButtonOption = (props: {
         }}
       >
         <IconButton
-          onClick={props.configuration.onClick}
+          onClick={props.onClick ?? props.configuration.onClick}
           disabled={props.configuration.disabled && props.configuration.disabled()}
           // A disclosure reports aria-expanded/aria-haspopup; only a real
           // toggle reports aria-pressed. Submenu triggers used to claim
@@ -99,7 +102,7 @@ const horizontalAligment: { anchorOrigin: PopoverOrigin; transformOrigin: Popove
 };
 
 type ToolbarSubmenuProps = {
-  configuration: ActionConfig;
+  configuration: MenuAction;
   vertical?: boolean | undefined;
   elevation?: number;
 };
@@ -129,7 +132,7 @@ export const ToolbarSubmenu = ({
 
   const orientationProps = vertical ? verticalAligment : horizontalAligment;
   // If options has custom render, use click-to-close behavior, otherwise hover
-  const hasCustomRender = configuration.options?.some((o) => o?.render);
+  const hasCustomRender = configuration.options.some((o) => o?.render);
 
   return (
     <Box
@@ -147,13 +150,10 @@ export const ToolbarSubmenu = ({
     >
       <ToolbarButtonOption
         expanded={open}
-        configuration={{
-          ...configuration,
-          onClick: (event) => {
-            setOpen(true);
-            if (configuration.onClick) configuration.onClick(event);
-          },
-          selected: () => open,
+        configuration={configuration}
+        onClick={(event) => {
+          setOpen(true);
+          configuration.onClick?.(event);
         }}
       />
       <Popover
@@ -187,7 +187,7 @@ export const ToolbarSubmenu = ({
         }}
       >
         <div style={{ display: 'flex' }} onScroll={(e) => e.stopPropagation()}>
-          {configuration.options?.map((o, i) => {
+          {configuration.options.map((o, i) => {
             if (o?.visible === false) {
               return null;
             }
@@ -225,7 +225,7 @@ type ToolbarMenuItemProps = {
 /**
  * Wrapper for all menu entries
  * @param props.configuration the configuration
- * @returns menu item wich contains a submenu if options is set or a button if onClick is set or an empty fragment otherwise.
+ * @returns the entry the caller draws, a submenu for one with options, or a button.
  */
 export const ToolbarMenuItem = ({
   configuration,
@@ -252,19 +252,17 @@ export const ToolbarMenuItem = ({
     return <>{configuration.render(() => {})}</>;
   }
 
-  if (!configuration.options && configuration.onClick)
-    return <ToolbarButtonOption configuration={configuration} />;
-  else {
-    if (configuration.options)
-      return (
-        <ToolbarSubmenu
-          configuration={configuration}
-          vertical={vertical}
-          elevation={elevation || 0}
-        />
-      );
-    else return <></>;
+  if (configuration.options) {
+    return (
+      <ToolbarSubmenu
+        configuration={configuration}
+        vertical={vertical}
+        elevation={elevation || 0}
+      />
+    );
   }
+
+  return <ToolbarButtonOption configuration={configuration} />;
 };
 
 const defaultPosition: ToolbarPosition = {

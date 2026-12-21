@@ -59,7 +59,7 @@ const createModel = (loaded = true) => {
 const Undo = ({ model }: { model: Model | undefined }) => (
   <UndoAndRedo
     configuration={{ icon: <UndoOutlinedIcon />, ariaLabel: 'Undo', onClick: jest.fn() }}
-    disabledCondition={(event) => event.undoSteps > 0}
+    isEnabled={(event) => event.undoSteps > 0}
     model={model}
   />
 );
@@ -141,14 +141,14 @@ describe('UndoAndRedo (BL4-58)', () => {
     const { model, listeners, fire } = createModel();
     const config = { icon: <UndoOutlinedIcon />, ariaLabel: 'Undo', onClick: jest.fn() };
     const { rerender } = render(
-      <UndoAndRedo configuration={config} disabledCondition={() => false} model={model} />,
+      <UndoAndRedo configuration={config} isEnabled={() => false} model={model} />,
     );
     const subscribed = listeners[0];
 
     rerender(
       <UndoAndRedo
         configuration={config}
-        disabledCondition={(event) => event.undoSteps > 0}
+        isEnabled={(event) => event.undoSteps > 0}
         model={model}
       />,
     );

@@ -21,7 +21,7 @@
  */
 import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import RichTextNoteEditor from '../../../src/components/action-widget/pane/rich-text-note-editor';
-import { property, readOnlyProperty, renderPane } from './helpers';
+import { property, renderPane } from './helpers';
 
 jest.mock('emoji-picker-react', () => jest.requireActual('./emoji-picker-mock'));
 
@@ -113,16 +113,6 @@ describe('RichTextNoteEditor', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Accept' }));
 
     expect(noteModel.setValue).toHaveBeenCalledWith('Hello <i>world</i>');
-  });
-
-  it('does not try to save into a read-only note', () => {
-    const closeModal = jest.fn();
-    renderPane(
-      <RichTextNoteEditor closeModal={closeModal} noteModel={readOnlyProperty('read only')} />,
-    );
-
-    fireEvent.click(screen.getByRole('button', { name: 'Accept' }));
-    expect(closeModal).toHaveBeenCalledTimes(1);
   });
 
   it('deletes the note through the Delete button', () => {

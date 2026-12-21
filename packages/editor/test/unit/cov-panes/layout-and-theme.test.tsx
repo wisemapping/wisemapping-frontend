@@ -23,7 +23,7 @@ import { fireEvent, screen } from '@testing-library/react';
 import type { LayoutType, ThemeType } from '@wisemapping/mindplot';
 import LayoutSelector from '../../../src/components/action-widget/pane/layout-selector';
 import ThemeEditor from '../../../src/components/action-widget/pane/theme-editor';
-import { property, readOnlyProperty, renderPane } from './helpers';
+import { property, renderPane } from './helpers';
 
 describe('LayoutSelector', () => {
   beforeEach(() => {
@@ -101,21 +101,6 @@ describe('LayoutSelector', () => {
     expect(layoutModel.setValue).not.toHaveBeenCalled();
   });
 
-  it('just closes when the layout cannot be changed', () => {
-    const closeModal = jest.fn();
-    renderPane(
-      <LayoutSelector
-        closeModal={closeModal}
-        layoutModel={readOnlyProperty<LayoutType>('mindmap')}
-      />,
-    );
-
-    fireEvent.click(screen.getByText('Tree'));
-    fireEvent.click(screen.getByRole('button', { name: 'Accept' }));
-
-    expect(closeModal).toHaveBeenCalledTimes(1);
-  });
-
   it('closes like Cancel on Escape', () => {
     const layoutModel = property<LayoutType>('mindmap');
     const closeModal = jest.fn();
@@ -190,16 +175,5 @@ describe('ThemeEditor', () => {
 
     expect(closeModal).toHaveBeenCalledTimes(2);
     expect(themeModel.setValue).not.toHaveBeenCalled();
-  });
-
-  it('just closes when the theme cannot be changed', () => {
-    const closeModal = jest.fn();
-    renderPane(
-      <ThemeEditor closeModal={closeModal} themeModel={readOnlyProperty<ThemeType>('classic')} />,
-    );
-
-    fireEvent.click(screen.getByRole('button', { name: 'Apply Theme' }));
-
-    expect(closeModal).toHaveBeenCalledTimes(1);
   });
 });

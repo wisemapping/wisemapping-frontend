@@ -15,25 +15,21 @@
  *   See the License for the specific language governing permissions and
  *   limitations under the License.
  */
+import type { SwitchValueDirection } from '../value-stepper';
 
-import { SwitchValueDirection } from '../value-stepper';
+/** A value of the selection, or of the map, that a panel reads and sets. */
+interface NodeProperty<Type> {
+  getValue: () => Type;
+  setValue: (value: Type) => void;
+}
 
 /**
- * Interface to get and set a property of the mindplot selected node
+ * A value that a panel does not set but steps: bold on and off, or the next or the previous font
+ * size of a short list.
  */
-
-interface NodeProperty<Type> {
-  /**
-   * get the property value
-   */
+export interface SteppedProperty<Type> {
   getValue: () => Type;
-  /**
-   * set the property value
-   */
-  setValue?: (value: Type) => void;
-  /**
-   * toogle boolean values or change for next/previous in reduced lists of values
-   */
-  switchValue?: (direction?: SwitchValueDirection) => void;
+  switchValue: (direction?: SwitchValueDirection) => void;
 }
+
 export default NodeProperty;

@@ -30,12 +30,12 @@ const TopicLinkEditorWithActions = (props: {
   const { onUrlChange } = props;
   const [url, setUrl] = React.useState<string>(props.initialUrl || '');
 
-  const urlModel: NodeProperty<string> = React.useMemo(
+  const urlModel: NodeProperty<string | undefined> = React.useMemo(
     () => ({
       getValue: () => url,
-      setValue: (v: string) => {
-        setUrl(v);
-        onUrlChange?.(v);
+      setValue: (v) => {
+        setUrl(v ?? '');
+        onUrlChange?.(v ?? '');
       },
     }),
     [url, onUrlChange],

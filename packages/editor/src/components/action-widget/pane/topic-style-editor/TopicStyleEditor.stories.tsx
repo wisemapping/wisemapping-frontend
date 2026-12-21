@@ -56,7 +56,6 @@ const TopicStyleEditorWithActions = (props: {
         setShape(v);
         onShapeChange?.(v);
       },
-      switchValue: () => {},
     }),
     [shape, onShapeChange],
   );
@@ -68,7 +67,6 @@ const TopicStyleEditorWithActions = (props: {
         setFillColor(v);
         onFillColorChange?.(v);
       },
-      switchValue: () => {},
     }),
     [fillColor, onFillColorChange],
   );
@@ -80,7 +78,6 @@ const TopicStyleEditorWithActions = (props: {
         setBorderColor(v);
         onBorderColorChange?.(v);
       },
-      switchValue: () => {},
     }),
     [borderColor, onBorderColorChange],
   );
@@ -92,7 +89,6 @@ const TopicStyleEditorWithActions = (props: {
         setBorderStyle(v);
         onBorderStyleChange?.(v);
       },
-      switchValue: () => {},
     }),
     [borderStyle, onBorderStyleChange],
   );
@@ -104,7 +100,6 @@ const TopicStyleEditorWithActions = (props: {
         setConnectionStyle(v);
         onConnectionStyleChange?.(v);
       },
-      switchValue: () => {},
     }),
     [connectionStyle, onConnectionStyleChange],
   );
@@ -116,7 +111,6 @@ const TopicStyleEditorWithActions = (props: {
         setConnectionColor(v);
         onConnectionColorChange?.(v);
       },
-      switchValue: () => {},
     }),
     [connectionColor, onConnectionColorChange],
   );

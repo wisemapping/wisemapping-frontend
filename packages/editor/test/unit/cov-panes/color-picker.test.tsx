@@ -22,7 +22,7 @@
 import { fireEvent, screen } from '@testing-library/react';
 import ColorPicker from '../../../src/components/action-widget/pane/color-picker';
 import colors from '../../../src/components/action-widget/pane/color-picker/colors.json';
-import { property, readOnlyProperty, renderPane } from './helpers';
+import { property, renderPane } from './helpers';
 import { defined } from '../defined';
 
 const colorButtons = (): HTMLElement[] =>
@@ -79,17 +79,5 @@ describe('ColorPicker', () => {
     expect(screen.queryByRole('button', { name: 'Default color' })).toBeNull();
     expect(colorButtons()).toHaveLength(colors.length);
     expect(screen.getByRole('button', { name: defined(colors[0]) })).toBeTruthy();
-  });
-
-  it('still closes when the colour cannot be changed', () => {
-    const closeModal = jest.fn();
-    renderPane(
-      <ColorPicker closeModal={closeModal} colorModel={readOnlyProperty<string | undefined>('')} />,
-    );
-
-    fireEvent.click(screen.getByRole('button', { name: 'Default color' }));
-    fireEvent.click(screen.getByRole('button', { name: '#f1c232' }));
-
-    expect(closeModal).toHaveBeenCalledTimes(2);
   });
 });

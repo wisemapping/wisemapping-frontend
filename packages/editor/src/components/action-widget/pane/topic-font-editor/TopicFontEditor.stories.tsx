@@ -18,11 +18,12 @@
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import TopicFontEditor from './index';
-import NodeProperty from '../../../../classes/model/node-property';
+import type NodeProperty from '../../../../classes/model/node-property';
+import type { SteppedProperty } from '../../../../classes/model/node-property';
 import { SwitchValueDirection } from '../../../../classes/model/value-stepper';
 import React from 'react';
 
-// Wrapper component to expose all setValue and switchValue calls as action-trackable callbacks
+// Wrapper component to expose all the setValue and switchValue calls as action-trackable callbacks
 const TopicFontEditorWithActions = (props: {
   closeModal: () => void;
   onFontFamilyChange?: (family: string | undefined) => void;
@@ -51,17 +52,13 @@ const TopicFontEditorWithActions = (props: {
         setFontFamily(v);
         onFontFamilyChange?.(v);
       },
-      switchValue: () => {},
     }),
     [fontFamily, onFontFamilyChange],
   );
 
-  const fontSizeModel: NodeProperty<number> = React.useMemo(
+  const fontSizeModel: SteppedProperty<number> = React.useMemo(
     () => ({
       getValue: () => fontSize,
-      setValue: (v: number) => {
-        setFontSize(v);
-      },
       switchValue: (direction?: SwitchValueDirection) => {
         const newSize = direction === SwitchValueDirection.up ? fontSize + 1 : fontSize - 1;
         setFontSize(newSize);
@@ -71,12 +68,9 @@ const TopicFontEditorWithActions = (props: {
     [fontSize, onFontSizeSwitch],
   );
 
-  const fontWeightModel: NodeProperty<string | undefined> = React.useMemo(
+  const fontWeightModel: SteppedProperty<string | undefined> = React.useMemo(
     () => ({
       getValue: () => fontWeight,
-      setValue: (v: string | undefined) => {
-        setFontWeight(v);
-      },
       switchValue: () => {
         const newWeight = fontWeight === 'bold' ? 'normal' : 'bold';
         setFontWeight(newWeight);
@@ -86,12 +80,9 @@ const TopicFontEditorWithActions = (props: {
     [fontWeight, onFontWeightSwitch],
   );
 
-  const fontStyleModel: NodeProperty<string> = React.useMemo(
+  const fontStyleModel: SteppedProperty<string> = React.useMemo(
     () => ({
       getValue: () => fontStyle,
-      setValue: (v: string) => {
-        setFontStyle(v);
-      },
       switchValue: () => {
         const newStyle = fontStyle === 'italic' ? 'normal' : 'italic';
         setFontStyle(newStyle);
@@ -108,7 +99,6 @@ const TopicFontEditorWithActions = (props: {
         setFontColor(v);
         onFontColorChange?.(v);
       },
-      switchValue: () => {},
     }),
     [fontColor, onFontColorChange],
   );

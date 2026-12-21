@@ -37,11 +37,6 @@ export const property = <T,>(value: T): FakeProperty<T> => ({
   switchValue: jest.fn<void, [unknown?]>(),
 });
 
-/** A read-only NodeProperty: the editor cannot change it. */
-export const readOnlyProperty = <T,>(value: T): { getValue: () => T } => ({
-  getValue: () => value,
-});
-
 const storage = (mode: Mode): ThemeVariantStorage => ({
   getThemeVariant: () => mode,
   setThemeVariant: () => undefined,

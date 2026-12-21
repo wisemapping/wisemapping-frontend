@@ -49,10 +49,7 @@ const IconPicker = ({ iconModel }: IconPickerProp): ReactElement => {
 
   const handleEmojiSelect = (emoji: EmojiClickData) => {
     const emojiChar = emoji.emoji;
-    const setValue = iconModel.setValue;
-    if (setValue) {
-      setValue(`emoji:${emojiChar}`);
-    }
+    iconModel.setValue(`emoji:${emojiChar}`);
     // Don't close the picker - allow multiple emoji selections
     // triggerClose();
   };
