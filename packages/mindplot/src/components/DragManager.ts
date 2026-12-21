@@ -107,6 +107,7 @@ class DragManager {
         const dragNode: DragTopic = DragTopic.withPivot(me._dragPivot, () =>
           topic.createDragNode(layoutManager),
         );
+        dragNode.setGrabPoint(me._mouseDownPosition);
 
         // Mouse events are listened on the document, so that a release outside the container
         // still ends the drag ...

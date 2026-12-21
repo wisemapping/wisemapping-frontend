@@ -21,7 +21,8 @@ import type Topic from './Topic';
 import type Designer from './Designer';
 import ColorUtil from './theme/ColorUtil';
 import type { ThemeVariant } from './theme/Theme';
-import type { OrientationType } from './layout/LayoutType';
+import type { AddButtons } from './layout/strategy/LayoutStrategy';
+import layoutStrategyOf from './layout/strategy/layoutStrategyOf';
 import { $msg } from './Messages';
 import type { LayoutEventPayloads } from './layout/LayoutEventBus';
 import type { LayoutEventBusType } from './LayoutEventBusType';
@@ -75,8 +76,7 @@ type OverlayGeometry = {
   topicBottom: number;
   topicCenterX: number;
   topicCenterY: number;
-  orientation: OrientationType;
-  isVertical: boolean;
+  addButtons: AddButtons;
   isOnLeft: boolean;
 };
 
@@ -378,9 +378,8 @@ class HTMLTopicSelected {
       return undefined;
     }
 
-    const orientation = topic.getOrientation();
-    const isVertical = orientation === 'vertical';
-    const isOnLeft = this.isTopicOnLeftSide();
+    const { addButtons } = layoutStrategyOf(topic.getOrientation());
+    const isOnLeft = addButtons.twoSided && this.isTopicOnLeftSide();
 
     // Use ScreenManager's getContainerPosition for consistency
     const containerPosition = this._screenManager.getContainerPosition();
@@ -411,8 +410,7 @@ class HTMLTopicSelected {
       topicBottom: top + height,
       topicCenterX: left + width / 2,
       topicCenterY: top + height / 2,
-      orientation,
-      isVertical,
+      addButtons,
       isOnLeft,
     };
   }
@@ -626,8 +624,9 @@ class HTMLTopicSelected {
     const helperHorizontalGap = 13; // Gap between plus button and helper text
     const helperVerticalGap = 13; // Gap between plus button and helper text
 
-    if (geometry.isVertical) {
-      // For vertical layout, center helper text horizontally on the bottom plus button
+    // The hints go past the button that adds a child.
+    if (geometry.addButtons.child === 'bottom') {
+      // Center helper text horizontally on the bottom plus button
       container.style.flexDirection = 'column';
       container.style.alignItems = 'center';
       container.style.justifyContent = 'flex-start';
@@ -641,7 +640,7 @@ class HTMLTopicSelected {
       this.setHelperRowLayout(tabRow, 'row', 'center', 'center');
       this.setHelperRowLayout(enterRow, 'row', 'center', 'center');
     } else {
-      // For horizontal layout, center helper text vertically on the right/left plus button
+      // Center helper text vertically on the right/left plus button
       container.style.flexDirection = 'column';
       container.style.alignItems = geometry.isOnLeft ? 'flex-end' : 'flex-start';
       container.style.justifyContent = 'center'; // Center vertically
@@ -845,15 +844,7 @@ class HTMLTopicSelected {
       rightPlus.style.zIndex = CANVAS_AFFORDANCE_Z_INDEX;
       rightPlus.style.transformOrigin = 'center center';
       rightPlus.style.transform = 'translate(-50%, -50%)';
-      this.addPlusButtonHandlers(rightPlus, () => {
-        const isVertical =
-          this.withTopic((topic) => topic.getOrientation() === 'vertical') ?? false;
-        if (isVertical) {
-          this._createSibling();
-        } else {
-          this._createChild();
-        }
-      });
+      this.addPlusButtonHandlers(rightPlus, () => this.addFrom('side'));
       this._containerElement.appendChild(rightPlus);
       this._rightPlus = rightPlus;
       this.updateColors();
@@ -882,15 +873,7 @@ class HTMLTopicSelected {
       bottomPlus.style.zIndex = CANVAS_AFFORDANCE_Z_INDEX;
       bottomPlus.style.transformOrigin = 'center center';
       bottomPlus.style.transform = 'translateX(-50%)';
-      this.addPlusButtonHandlers(bottomPlus, () => {
-        const isVertical =
-          this.withTopic((topic) => topic.getOrientation() === 'vertical') ?? false;
-        if (isVertical) {
-          this._createChild();
-        } else {
-          this._createSibling();
-        }
-      });
+      this.addPlusButtonHandlers(bottomPlus, () => this.addFrom('bottom'));
       this._containerElement.appendChild(bottomPlus);
       this._bottomPlus = bottomPlus;
       this.updateColors();
@@ -898,17 +881,30 @@ class HTMLTopicSelected {
     }
   }
 
+  /** Whether that button adds a child in the layout of the topic, or else a sibling. */
+  private addsChild(button: AddButtons['child']): boolean {
+    const child =
+      this.withTopic((topic) => layoutStrategyOf(topic.getOrientation()).addButtons.child) ??
+      'side';
+    return child === button;
+  }
+
+  private addFrom(button: AddButtons['child']): void {
+    if (this.addsChild(button)) {
+      this._createChild();
+    } else {
+      this._createSibling();
+    }
+  }
+
   /**
-   * Update tooltips for plus buttons based on orientation
+   * Update tooltips for plus buttons, for what each one adds in the layout
    */
   private updatePlusButtonTooltips(): void {
-    const isVertical = this.withTopic((topic) => topic.getOrientation() === 'vertical') ?? false;
-
     if (this._rightPlus) {
-      // Right button: creates child in horizontal, sibling in vertical
-      const tooltip = isVertical
-        ? $msg('PLUS_TOOLTIP_CREATE_SIBLING')
-        : $msg('PLUS_TOOLTIP_CREATE_CHILD');
+      const tooltip = this.addsChild('side')
+        ? $msg('PLUS_TOOLTIP_CREATE_CHILD')
+        : $msg('PLUS_TOOLTIP_CREATE_SIBLING');
       // Set title attribute for native browser tooltip
       this._rightPlus.setAttribute('title', tooltip);
       // Also set aria-label for accessibility
@@ -916,8 +912,7 @@ class HTMLTopicSelected {
     }
 
     if (this._bottomPlus) {
-      // Bottom button: creates sibling in horizontal, child in vertical
-      const tooltip = isVertical
+      const tooltip = this.addsChild('bottom')
         ? $msg('PLUS_TOOLTIP_CREATE_CHILD')
         : $msg('PLUS_TOOLTIP_CREATE_SIBLING');
       // Set title attribute for native browser tooltip
@@ -937,6 +932,10 @@ class HTMLTopicSelected {
     const half = PLUS_BUTTON_SIZE / 2;
     // A button that would cover another topic is not shown: Enter and Tab still add the topic.
     const isClear = (box: Box) => !otherTopics.some((other) => overlaps(box, other));
+    // The children of a topic are where its child button would be, in the layouts that hide it.
+    const { child, childOnParents } = geometry.addButtons;
+    const isOffered = (button: AddButtons['child']) =>
+      button !== child || !hasChildren || childOnParents;
 
     if (this._rightPlus) {
       // Centred 26px from the topic's outer edge: its left edge on the left side, else its right.
@@ -948,7 +947,7 @@ class HTMLTopicSelected {
       // Center vertically on the topic - use exact center without rounding for precision
       this._rightPlus.style.top = `${geometry.topicCenterY}px`;
       const shouldDisplay =
-        (geometry.isVertical || !hasChildren) &&
+        isOffered('side') &&
         isClear({
           left: centerX - half,
           right: centerX + half,
@@ -977,7 +976,7 @@ class HTMLTopicSelected {
       const top = geometry.topicBottom + plusButtonDistanceBottom;
       this._bottomPlus.style.top = `${top}px`;
       const shouldDisplay =
-        (!geometry.isVertical || !hasChildren) &&
+        isOffered('bottom') &&
         isClear({
           left: geometry.topicCenterX - half,
           right: geometry.topicCenterX + half,
@@ -999,7 +998,7 @@ class HTMLTopicSelected {
       }
     }
 
-    // Update tooltips when orientation might have changed
+    // Update tooltips when the layout might have changed
     this.updatePlusButtonTooltips();
   }
 

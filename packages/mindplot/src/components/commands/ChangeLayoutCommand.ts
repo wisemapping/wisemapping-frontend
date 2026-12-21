@@ -45,11 +45,6 @@ class ChangeLayoutCommand extends Command {
         `[ChangeLayoutCommand] Executing layout change: ${this._oldLayout} -> ${this._newLayout}`,
       );
 
-      // Track tree/org layout selection
-      if (this._newLayout === 'tree') {
-        console.log('[ChangeLayoutCommand] TREE (org) layout is being applied');
-      }
-
       // Apply the new layout
       designer.applyLayout(this._newLayout);
 

@@ -24,8 +24,9 @@ import type RootedTreeSet from './RootedTreeSet';
 import type SizeType from '../SizeType';
 import type PositionType from '../PositionType';
 import type { OrientationType } from './LayoutType';
+import type NodeLayout from './NodeLayout';
 
-class TreeLayout {
+class TreeLayout implements NodeLayout {
   private _treeSet: RootedTreeSet;
 
   constructor(treeSet: RootedTreeSet) {
