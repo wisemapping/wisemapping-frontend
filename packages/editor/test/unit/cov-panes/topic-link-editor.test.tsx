@@ -47,7 +47,7 @@ const type = (value: string): void => {
 
 describe('TopicLinkEditor', () => {
   it('saves a valid URL on Accept and closes', () => {
-    const urlModel = property<string>('');
+    const urlModel = property<string | undefined>('');
     const closeModal = jest.fn();
     renderPane(<TopicLinkEditor closeModal={closeModal} urlModel={urlModel} />);
 
@@ -59,7 +59,7 @@ describe('TopicLinkEditor', () => {
   });
 
   it('saves on Enter', () => {
-    const urlModel = property<string>('');
+    const urlModel = property<string | undefined>('');
     const closeModal = jest.fn();
     renderPane(<TopicLinkEditor closeModal={closeModal} urlModel={urlModel} />);
 
@@ -73,7 +73,7 @@ describe('TopicLinkEditor', () => {
   });
 
   it('rejects an address that is not a URL and says so', () => {
-    const urlModel = property<string>('');
+    const urlModel = property<string | undefined>('');
     const closeModal = jest.fn();
     renderPane(<TopicLinkEditor closeModal={closeModal} urlModel={urlModel} />);
 
@@ -94,7 +94,7 @@ describe('TopicLinkEditor', () => {
   });
 
   it('accepts an empty field without complaint but does not save it', () => {
-    const urlModel = property<string>('');
+    const urlModel = property<string | undefined>('');
     const closeModal = jest.fn();
     renderPane(<TopicLinkEditor closeModal={closeModal} urlModel={urlModel} />);
 
@@ -107,7 +107,10 @@ describe('TopicLinkEditor', () => {
 
   it('shows the existing link with an open-in-new-tab shortcut', () => {
     renderPane(
-      <TopicLinkEditor closeModal={jest.fn()} urlModel={property<string>('https://a.com')} />,
+      <TopicLinkEditor
+        closeModal={jest.fn()}
+        urlModel={property<string | undefined>('https://a.com')}
+      />,
     );
 
     expect(urlField().value).toBe('https://a.com');
@@ -117,7 +120,7 @@ describe('TopicLinkEditor', () => {
   });
 
   it('removes the existing link with Delete', () => {
-    const urlModel = property<string>('https://a.com');
+    const urlModel = property<string | undefined>('https://a.com');
     const closeModal = jest.fn();
     renderPane(<TopicLinkEditor closeModal={closeModal} urlModel={urlModel} />);
 
@@ -128,7 +131,7 @@ describe('TopicLinkEditor', () => {
   });
 
   it('closes without saving from the close button', () => {
-    const urlModel = property<string>('https://a.com');
+    const urlModel = property<string | undefined>('https://a.com');
     const closeModal = jest.fn();
     renderPane(<TopicLinkEditor closeModal={closeModal} urlModel={urlModel} />);
 
@@ -140,7 +143,7 @@ describe('TopicLinkEditor', () => {
 
   it('pauses the map shortcuts while the field has focus', () => {
     const { unmount } = renderPane(
-      <TopicLinkEditor closeModal={jest.fn()} urlModel={property<string>('')} />,
+      <TopicLinkEditor closeModal={jest.fn()} urlModel={property<string | undefined>('')} />,
     );
 
     // The field is auto-focused.
@@ -194,7 +197,7 @@ describe('SaveAndDelete', () => {
 
 describe('TopicLinkEditor typing', () => {
   it('takes 200 characters typed in one burst', async () => {
-    const urlModel = property<string>('');
+    const urlModel = property<string | undefined>('');
     renderPane(<TopicLinkEditor closeModal={jest.fn()} urlModel={urlModel} />);
 
     const typed = `https://example.org/${BURST_TEXT}`;

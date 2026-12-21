@@ -17,7 +17,11 @@
  */
 
 import { Designer, StrokeStyle } from '@wisemapping/mindplot';
-import buildNodeProperties from '../../../src/classes/model/node-properties';
+import type { Topic } from '@wisemapping/mindplot';
+import buildNodeProperties, {
+  linkProperty,
+  noteProperty,
+} from '../../../src/classes/model/node-properties';
 
 /**
  * Toolbar widgets read their property models on every selection change, the
@@ -108,5 +112,34 @@ describe('buildNodeProperties with an empty selection', () => {
 
     expect(() => properties.relationshipStrokeStyle.getValue()).not.toThrow();
     expect(properties.relationshipStrokeStyle.getValue()).toEqual(StrokeStyle.DASHED);
+  });
+});
+
+describe('linkProperty and noteProperty', () => {
+  const topicWith = () => {
+    const setLinkValue = jest.fn();
+    const setNoteValue = jest.fn();
+    const topic = { setLinkValue, setNoteValue } as unknown as Topic;
+    return { topic, setLinkValue, setNoteValue };
+  };
+
+  it.each([
+    ['a link', 'https://example.com', 'https://example.com'],
+    ['blank text', '  ', undefined],
+    ['nothing (Delete)', undefined, undefined],
+  ])('given %s, sets the link to %p', (_case, value, expected) => {
+    const { topic, setLinkValue } = topicWith();
+    linkProperty(() => topic).setValue(value);
+    expect(setLinkValue).toHaveBeenCalledWith(expected);
+  });
+
+  it.each([
+    ['a note', 'text', 'text'],
+    ['blank text', '  ', undefined],
+    ['nothing (Delete)', undefined, undefined],
+  ])('given %s, sets the note to %p', (_case, value, expected) => {
+    const { topic, setNoteValue } = topicWith();
+    noteProperty(() => topic).setValue(value);
+    expect(setNoteValue).toHaveBeenCalledWith(expected);
   });
 });

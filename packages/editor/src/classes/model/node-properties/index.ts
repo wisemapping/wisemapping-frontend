@@ -37,9 +37,9 @@ import { SwitchValueDirection, fontSizes, getNextValue, getPreviousValue } from 
 const DEFAULT_FONT_SIZE = 10;
 
 /** The link of a topic: blank text removes it. */
-export const linkProperty = (topic: () => Topic | undefined): NodeProperty<string> => ({
+export const linkProperty = (topic: () => Topic | undefined): NodeProperty<string | undefined> => ({
   getValue: () => topic()?.getLinkValue() ?? '',
-  setValue: (value) => topic()?.setLinkValue(value.trim() !== '' ? value : undefined),
+  setValue: (value) => topic()?.setLinkValue(value?.trim() ? value : undefined),
 });
 
 /** The note of a topic: undefined when it has none, and blank text removes it. */
@@ -65,7 +65,7 @@ export type NodeProperties = {
   shape: NodeProperty<TopicShapeType | undefined>;
   connectionStyle: NodeProperty<LineType | undefined>;
   connectionColor: NodeProperty<string | undefined>;
-  link: NodeProperty<string>;
+  link: NodeProperty<string | undefined>;
   note: NodeProperty<string | undefined>;
   topicIcon: NodeProperty<string | undefined>;
   imageEmoji: NodeProperty<string | undefined>;
