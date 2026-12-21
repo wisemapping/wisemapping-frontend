@@ -1272,6 +1272,9 @@ class Designer extends EventDispispatcher<DesignerEvents> {
     // redrawn once, parents before children: redrawing every topic with its subtree
     // redrew each one once per ancestor.
     this.redrawAllTopics();
+
+    // The topics have moved away from what was in view: start from the central one, as a load does.
+    this.centerNode(this.getModel().getCentralTopic());
   }
 
   /**

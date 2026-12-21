@@ -45,10 +45,6 @@ class ChangeLayoutCommand extends Command {
       this._oldLayout = mindmap.getLayout();
       this._oldOrders = designer.getLayoutOrders();
 
-      console.log(
-        `[ChangeLayoutCommand] Executing layout change: ${this._oldLayout} -> ${this._newLayout}`,
-      );
-
       // Apply the new layout
       designer.applyLayout(this._newLayout);
 
@@ -61,10 +57,6 @@ class ChangeLayoutCommand extends Command {
   undoExecute(commandContext: CommandContext): void {
     if (this._applied) {
       const { designer } = commandContext;
-
-      console.log(
-        `[ChangeLayoutCommand] Undoing layout change: ${this._newLayout} -> ${this._oldLayout}`,
-      );
 
       // Restore the old layout
       if (this._oldLayout) {
