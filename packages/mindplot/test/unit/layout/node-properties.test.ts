@@ -23,15 +23,13 @@ import SymmetricSorter from '../../../src/components/layout/SymmetricSorter';
 const build = () => new Node(1, { width: 80, height: 60 }, { x: 10, y: 20 }, new SymmetricSorter());
 
 describe('layout Node properties (BL5-185)', () => {
-  it('starts with its size, position and shrink set, no order and no free displacement', () => {
+  it('starts with its size, position and shrink set, and no order', () => {
     const node = build();
 
     expect(node.hasPositionChanged()).toBe(true);
     expect(node.isPropertyChanged('size')).toBe(true);
     expect(node.getOrder()).toBeUndefined();
     expect(node.hasOrderChanged()).toBe(false);
-    expect(node.getFreeDisplacement()).toEqual({ x: 0, y: 0 });
-    expect(node.hasFreeDisplacementChanged()).toBe(false);
     expect(node.areChildrenShrunken()).toBe(false);
     // The constructor sets it to false, which counts as a change from unset.
     expect(node.isPropertyChanged('shrink')).toBe(true);
@@ -61,17 +59,6 @@ describe('layout Node properties (BL5-185)', () => {
 
     node.setSize({ width: 100.5, height: 40.5 });
     expect(node.getSize()).toEqual({ width: 100, height: 40 });
-  });
-
-  it('adds up free displacements', () => {
-    const node = build();
-    node.setFreeDisplacement({ x: 5, y: -3 });
-    node.setFreeDisplacement({ x: 1, y: 1 });
-
-    expect(node.getFreeDisplacement()).toEqual({ x: 6, y: -2 });
-    expect(node.hasFreeDisplacementChanged()).toBe(true);
-    node.resetFreeState();
-    expect(node.hasFreeDisplacementChanged()).toBe(false);
   });
 
   it('stores whether its children are shrunken', () => {

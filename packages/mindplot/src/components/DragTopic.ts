@@ -82,7 +82,7 @@ class DragTopic {
     const corner = strategy.dragShadowPosition(this._position, this._draggedNode.getSize());
     this._elem2d.setPosition(corner.x, corner.y);
 
-    // In case is not free, pivot must be drawn ...
+    // Over a parent, the pivot shows where it would go ...
     const parent = this.getConnectedToTopic();
     if (parent) {
       const predict = this._layoutManager.predict(
@@ -218,21 +218,10 @@ class DragTopic {
     const topicId = draggedTopic.getId();
     const position = this.getPosition();
 
-    if (!this.isFreeLayoutOn()) {
-      let order: number | undefined;
-      let parent: Topic | undefined;
-      const isDragConnected = this.isConnected();
-      if (isDragConnected) {
-        const targetTopic = this.getConnectedToTopic();
-        order = this._order;
-        parent = targetTopic;
-      }
-
-      // If the node is not connected, position based on the original drag topic position.
-      actionDispatcher.dragTopic(topicId, position, order, parent);
-    } else {
-      actionDispatcher.moveTopic(topicId, position);
-    }
+    // Dropped on a parent, at the order the pivot showed; left floating where it is otherwise.
+    const parent = this.getConnectedToTopic();
+    const order = parent ? this._order : undefined;
+    actionDispatcher.dragTopic(topicId, position, order, parent);
   }
 
   getConnectedToTopic(): Topic | undefined {
@@ -242,10 +231,6 @@ class DragTopic {
 
   isConnected(): boolean {
     return this.getConnectedToTopic() !== undefined;
-  }
-
-  isFreeLayoutOn(): false {
-    return false;
   }
 
   /**

@@ -131,55 +131,6 @@ const fullSuite = () => {
 
   <h3>testSymmetricDragPredict:</h3>
   <div id="testSymmetricDragPredict1"></div>
-</div>
-
-<div id="freeTest" style="display: none">
-  <h1>Free Positioning Tests</h1>
-
-  <h3>testFreePosition:</h3>
-  <div id="testFreePosition1" class="col"></div>
-  <div id="testFreePosition2" class="col last"></div>
-  <div id="testFreePosition3" class="col last"></div>
-  <div id="testFreePosition4" class="col last"></div>
-  <div id="testFreePosition5" class="col last"></div>
-  <div id="testFreePosition6" class="col last"></div>
-  <div id="testFreePosition7" class="col last"></div>
-  <div id="testFreePosition8" class="col last"></div>
-  <div id="testFreePosition9" class="col last"></div>
-
-  <h3>testFreePredict:</h3>
-  <div id="testFreePredict1" class="col"></div>
-
-  <h3>testReconnectFreeNode:</h3>
-  <div id="testReconnectFreeNode1" class="col"></div>
-  <div id="testReconnectFreeNode2" class="col"></div>
-  <div id="testReconnectFreeNode3" class="col"></div>
-  <div id="testReconnectFreeNode4" class="col"></div>
-  <div id="testReconnectFreeNode5" class="col"></div>
-  <div id="testReconnectFreeNode6" class="col"></div>
-  <div id="testReconnectFreeNode7" class="col"></div>
-
-  <h3>testSiblingOverlapping:</h3>
-  <div id="testSiblingOverlapping1" class="col"></div>
-  <div id="testSiblingOverlapping2" class="col"></div>
-  <div id="testSiblingOverlapping3" class="col"></div>
-
-  <h3>testRootNodeChildrenPositioning:</h3>
-  <div id="testRootNodeChildrenPositioning1" class="col"></div>
-  <div id="testRootNodeChildrenPositioning2" class="col"></div>
-  <div id="testRootNodeChildrenPositioning3" class="col"></div>
-  <div id="testRootNodeChildrenPositioning4" class="col"></div>
-  <div id="testRootNodeChildrenPositioning5" class="col"></div>
-
-  <h3>testBalancedFreePredict:</h3>
-  <div id="testBalancedFreePredict1" class="col"></div>
-
-  <h3>testFreeReorder:</h3>
-  <div id="testFreeReorder1" class="col"></div>
-
-  <h3>testFreeOverlap:</h3>
-  <div id="testFreeOverlap1" class="col"></div>
-  <div id="testFreeOverlap2" class="col"></div>
 </div>`;
   window.addEventListener('DOMContentLoaded', () => {
     new TestSuite();
