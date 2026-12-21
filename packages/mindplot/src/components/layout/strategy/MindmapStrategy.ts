@@ -22,7 +22,9 @@ import type Topic from '../../Topic';
 import TopicConfig from '../../TopicConfig';
 import Shape from '../../util/Shape';
 import { sideOf } from '../../util/side';
+import { splitBySide } from '../mindmapSides';
 import BorderDropSearch, { type Border } from './BorderDropSearch';
+import childrenByOrder from './childrenByOrder';
 import type { DropSearch } from './DropSearch';
 import type { AddButtons, ArrowDirection, LayoutStrategy } from './LayoutStrategy';
 import organicVariation from './organicVariation';
@@ -137,6 +139,12 @@ class MindmapStrategy implements LayoutStrategy {
     draggedBranch: ReadonlySet<number>,
   ): DropSearch {
     return new SideDropSearch(topics, draggedBranch);
+  }
+
+  /** The main topics, on the right of the central one and then on its left; elsewhere, a side. */
+  childrenBySide(parent: Topic): Topic[][] {
+    const children = childrenByOrder(parent);
+    return parent.isCentralTopic() ? splitBySide(children) : [children];
   }
 
   moveSelection(navigator: TopicNavigator, node: Topic, direction: ArrowDirection): boolean {

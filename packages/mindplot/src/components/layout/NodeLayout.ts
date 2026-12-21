@@ -17,14 +17,13 @@
  */
 import type PositionType from '../PositionType';
 import type SizeType from '../SizeType';
-import type { OrientationType } from './LayoutType';
 import type Node from './Node';
 
-/** How the layout manager lays out the nodes of its trees. There is one per LayoutType. */
+/**
+ * How the layout manager lays out the nodes of its trees. There is one per LayoutType; its
+ * orientation, which names the strategy of the canvas, is in LAYOUT_ORIENTATION.
+ */
 interface NodeLayout {
-  /** Names the strategy of the canvas for this layout: see layoutStrategyOf. */
-  getOrientation(): OrientationType;
-
   createNode(id: number, size: SizeType, position: PositionType, type: string): Node;
 
   connectNode(parentId: number, childId: number, order: number): void;

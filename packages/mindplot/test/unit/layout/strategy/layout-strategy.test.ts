@@ -187,3 +187,41 @@ describe('The buttons that add a topic', () => {
     expect(layoutStrategyOf(LAYOUT_ORIENTATION[layout]).addButtons).toEqual(expected);
   });
 });
+
+describe('childrenBySide', () => {
+  /** A parent whose children, given in this sequence, have these orders. */
+  const parentOf = (central: boolean, orders: (number | undefined)[]): Topic =>
+    ({
+      isCentralTopic: () => central,
+      getChildren: () =>
+        orders.map((order, index) => ({ getId: () => index, getOrder: () => order })),
+    }) as unknown as Topic;
+  const ids = (sides: Topic[][]) => sides.map((side) => side.map((child) => child.getId()));
+
+  it("splits the central topic's children of a mind map: the right side (even), then the left", () => {
+    const sides = new MindmapStrategy().childrenBySide(parentOf(true, [3, 0, 1, 2]));
+    expect(ids(sides)).toEqual([
+      [1, 3],
+      [2, 0],
+    ]);
+  });
+
+  it('keeps the children of any other topic of a mind map on one side, by order', () => {
+    expect(ids(new MindmapStrategy().childrenBySide(parentOf(false, [2, 0, 1])))).toEqual([
+      [1, 2, 0],
+    ]);
+  });
+
+  it.each([
+    ['tree', new TreeStrategy()],
+    ['list', new ListStrategy()],
+  ] as const)('has a single side in a %s, the central topic included', (_layout, strategy) => {
+    expect(ids(strategy.childrenBySide(parentOf(true, [1, 3, 0, 2])))).toEqual([[2, 0, 3, 1]]);
+  });
+
+  it('puts the children without an order last, in the sequence they came in', () => {
+    expect(
+      ids(new TreeStrategy().childrenBySide(parentOf(false, [undefined, 1, undefined, 0]))),
+    ).toEqual([[3, 1, 0, 2]]);
+  });
+});

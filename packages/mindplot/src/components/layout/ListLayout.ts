@@ -16,7 +16,6 @@
  *   limitations under the License.
  */
 import type ChildrenSorterStrategy from './ChildrenSorterStrategy';
-import type { OrientationType } from './LayoutType';
 import ListSorter from './ListSorter';
 import type Node from './Node';
 import type RootedTreeSet from './RootedTreeSet';
@@ -26,10 +25,6 @@ import SingleSorterLayout from './SingleSorterLayout';
 class ListLayout extends SingleSorterLayout {
   constructor(treeSet: RootedTreeSet) {
     super(treeSet, ListLayout.LIST_SORTER);
-  }
-
-  getOrientation(): OrientationType {
-    return 'indented';
   }
 
   /**
