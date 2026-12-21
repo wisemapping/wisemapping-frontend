@@ -18,10 +18,10 @@
 import type { OrientationType } from './LayoutType';
 import type RootedTreeSet from './RootedTreeSet';
 import TreeSorter from './TreeSorter';
-import UniformLayout from './UniformLayout';
+import SingleSorterLayout from './SingleSorterLayout';
 
 /** The tree: every topic is over its children, which sit side by side. */
-class TreeLayout extends UniformLayout {
+class TreeLayout extends SingleSorterLayout {
   constructor(treeSet: RootedTreeSet) {
     super(treeSet, TreeLayout.TREE_SORTER);
   }

@@ -20,10 +20,10 @@ import type { OrientationType } from './LayoutType';
 import ListSorter from './ListSorter';
 import type Node from './Node';
 import type RootedTreeSet from './RootedTreeSet';
-import UniformLayout from './UniformLayout';
+import SingleSorterLayout from './SingleSorterLayout';
 
 /** The list: a topic per row, each branch indented under its parent. */
-class ListLayout extends UniformLayout {
+class ListLayout extends SingleSorterLayout {
   constructor(treeSet: RootedTreeSet) {
     super(treeSet, ListLayout.LIST_SORTER);
   }

@@ -31,7 +31,7 @@ import type NodeLayout from './NodeLayout';
  * A layout with the same sorter for every topic, the central one included, and contiguous orders.
  * What tells one from another is where its sorter puts the children.
  */
-abstract class UniformLayout implements NodeLayout {
+abstract class SingleSorterLayout implements NodeLayout {
   private _treeSet: RootedTreeSet;
 
   // One for all the nodes, so that LayoutPass measures the branches once.
@@ -157,4 +157,4 @@ abstract class UniformLayout implements NodeLayout {
   }
 }
 
-export default UniformLayout;
+export default SingleSorterLayout;
