@@ -86,9 +86,9 @@ const LayoutSelector = ({ closeModal, layoutModel }: LayoutSelectorProps): React
   );
   const intl = useIntl();
 
-  const layouts = [
-    {
-      id: 'mindmap' as LayoutType,
+  // Keyed by the layout, so the compiler reports a layout without its option.
+  const options: Record<LayoutType, { name: string; description: string; icon: ReactElement }> = {
+    mindmap: {
       name: intl.formatMessage({ id: 'layout.mindmap.name', defaultMessage: 'Mindmap' }),
       description: intl.formatMessage({
         id: 'layout.mindmap.description',
@@ -97,8 +97,7 @@ const LayoutSelector = ({ closeModal, layoutModel }: LayoutSelectorProps): React
       }),
       icon: <MindmapIcon />,
     },
-    {
-      id: 'tree' as LayoutType,
+    tree: {
       name: intl.formatMessage({ id: 'layout.tree.name', defaultMessage: 'Tree' }),
       description: intl.formatMessage({
         id: 'layout.tree.description',
@@ -107,8 +106,7 @@ const LayoutSelector = ({ closeModal, layoutModel }: LayoutSelectorProps): React
       }),
       icon: <AccountTreeIcon />,
     },
-    {
-      id: 'list' as LayoutType,
+    list: {
       name: intl.formatMessage({ id: 'layout.list.name', defaultMessage: 'List' }),
       description: intl.formatMessage({
         id: 'layout.list.description',
@@ -117,7 +115,8 @@ const LayoutSelector = ({ closeModal, layoutModel }: LayoutSelectorProps): React
       }),
       icon: <ListLayoutIcon />,
     },
-  ];
+  };
+  const layouts = (Object.keys(options) as LayoutType[]).map((id) => ({ id, ...options[id] }));
 
   const handleLayoutSelect = (layout: LayoutType) => {
     setSelectedLayout(layout);

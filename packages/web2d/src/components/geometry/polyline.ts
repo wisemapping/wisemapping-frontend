@@ -37,8 +37,19 @@ export const MIDDLE_CURVED_CHAMFER = 10;
 export const STRAIGHT_TOLERANCE_PX = 5;
 
 /**
+ * How far apart the ends of a connection are across the layout: in y for a mind map, in x for a
+ * tree. An indented one has no such distance: it always turns, from the axis it leaves along to
+ * the other.
+ */
+const ACROSS: Record<Orientation, ((dx: number, dy: number) => number) | undefined> = {
+  horizontal: (_dx, dy) => dy,
+  vertical: (dx) => dx,
+  indented: undefined,
+};
+
+/**
  * Whether the ends of an elbow are close enough across `orientation` to draw it straight. An
- * indented one never is: it always turns, from the axis it leaves along to the other.
+ * indented one never is.
  */
 export const isWithinStraightTolerance = (
   x1: number,
@@ -46,23 +57,14 @@ export const isWithinStraightTolerance = (
   x2: number,
   y2: number,
   orientation: Orientation,
-): boolean =>
-  orientation !== 'indented' &&
-  Math.abs(orientation === 'vertical' ? x2 - x1 : y2 - y1) <= STRAIGHT_TOLERANCE_PX;
+): boolean => {
+  const across = ACROSS[orientation];
+  return across !== undefined && Math.abs(across(x2 - x1, y2 - y1)) <= STRAIGHT_TOLERANCE_PX;
+};
 
-/**
- * An elbow that breaks at 50% of the distance along the main axis: 4 points, or the 2 ends when
- * they are within STRAIGHT_TOLERANCE_PX across it. An indented one has its only corner under (or
- * over) the start, level with the end: 3 points.
- */
-export const elbowPoints = (from: Vec, to: Vec, orientation: Orientation): Vec[] => {
-  if (orientation === 'indented') {
-    return [from, { x: from.x, y: to.y }, to];
-  }
-  if (isWithinStraightTolerance(from.x, from.y, to.x, to.y, orientation)) {
-    return [from, to];
-  }
-  if (orientation === 'vertical') {
+/** The 4 points of the elbow of a mind map or a tree: it breaks at 50% along its main axis. */
+const middleElbow = (from: Vec, to: Vec, vertical: boolean): Vec[] => {
+  if (vertical) {
     const middley = from.y + (to.y - from.y) * 0.5;
     return [from, { x: from.x, y: middley }, { x: to.x, y: middley }, to];
   }
@@ -70,35 +72,28 @@ export const elbowPoints = (from: Vec, to: Vec, orientation: Orientation): Vec[]
   return [from, { x: middlex, y: from.y }, { x: middlex, y: to.y }, to];
 };
 
+const ELBOW_POINTS: Record<Orientation, (from: Vec, to: Vec) => Vec[]> = {
+  horizontal: (from, to) => middleElbow(from, to, false),
+  vertical: (from, to) => middleElbow(from, to, true),
+  indented: (from, to) => [from, { x: from.x, y: to.y }, to],
+};
+
 /**
- * An elbow that breaks at 50% of the distance along the main axis (x when horizontal, y when
- * vertical), with both corners chamfered by the same amount: 6 points. The chamfer is clamped to
- * half of each leg, so the line never overshoots an end nor turns back (W-HCURVE, W-VCURVE).
- * When the ends are at most STRAIGHT_TOLERANCE_PX apart across the main axis, it is the 2 ends.
- * An indented one has a single corner, whose chamfer may take a whole leg: 4 points.
+ * An elbow that breaks at 50% of the distance along the main axis: 4 points, or the 2 ends when
+ * they are within STRAIGHT_TOLERANCE_PX across it. An indented one has its only corner under (or
+ * over) the start, level with the end: 3 points.
  */
-export const chamferedElbowPoints = (
-  from: Vec,
-  to: Vec,
-  chamfer: number,
-  orientation: Orientation,
-): Vec[] => {
-  if (orientation === 'indented') {
-    const dx = to.x - from.x;
-    const dy = to.y - from.y;
-    const cut = Math.min(chamfer, Math.abs(dx), Math.abs(dy));
-    return [
-      from,
-      { x: from.x, y: to.y - cut * Math.sign(dy) },
-      { x: from.x + cut * Math.sign(dx), y: to.y },
-      to,
-    ];
-  }
-  if (isWithinStraightTolerance(from.x, from.y, to.x, to.y, orientation)) {
-    return [from, to];
-  }
+export const elbowPoints = (from: Vec, to: Vec, orientation: Orientation): Vec[] =>
+  isWithinStraightTolerance(from.x, from.y, to.x, to.y, orientation)
+    ? [from, to]
+    : ELBOW_POINTS[orientation](from, to);
+
+/**
+ * The 6 points of the chamfered elbow of a mind map or a tree. The chamfer is clamped to half of
+ * each leg, so the line never overshoots an end nor turns back (W-HCURVE, W-VCURVE).
+ */
+const chamferedMiddleElbow = (from: Vec, to: Vec, chamfer: number, vertical: boolean): Vec[] => {
   // Work in (along, across) coordinates: along the main axis, and across it.
-  const vertical = orientation === 'vertical';
   const a1 = vertical ? from.y : from.x;
   const b1 = vertical ? from.x : from.y;
   const a2 = vertical ? to.y : to.x;
@@ -121,6 +116,40 @@ export const chamferedElbowPoints = (
     ] as [number, number][]
   ).map(toXY);
 };
+
+const CHAMFERED_ELBOW_POINTS: Record<Orientation, (from: Vec, to: Vec, chamfer: number) => Vec[]> =
+  {
+    horizontal: (from, to, chamfer) => chamferedMiddleElbow(from, to, chamfer, false),
+    vertical: (from, to, chamfer) => chamferedMiddleElbow(from, to, chamfer, true),
+    // A single corner, whose chamfer may take a whole leg.
+    indented: (from, to, chamfer) => {
+      const dx = to.x - from.x;
+      const dy = to.y - from.y;
+      const cut = Math.min(chamfer, Math.abs(dx), Math.abs(dy));
+      return [
+        from,
+        { x: from.x, y: to.y - cut * Math.sign(dy) },
+        { x: from.x + cut * Math.sign(dx), y: to.y },
+        to,
+      ];
+    },
+  };
+
+/**
+ * An elbow that breaks at 50% of the distance along the main axis (x when horizontal, y when
+ * vertical), with both corners chamfered by the same amount: 6 points. When the ends are at most
+ * STRAIGHT_TOLERANCE_PX apart across the main axis, it is the 2 ends. An indented one has a single
+ * corner: 4 points.
+ */
+export const chamferedElbowPoints = (
+  from: Vec,
+  to: Vec,
+  chamfer: number,
+  orientation: Orientation,
+): Vec[] =>
+  isWithinStraightTolerance(from.x, from.y, to.x, to.y, orientation)
+    ? [from, to]
+    : CHAMFERED_ELBOW_POINTS[orientation](from, to, chamfer);
 
 /** The elbow (see elbowPoints) as a `points` list, at full precision. */
 export const buildElbowPath = (
@@ -147,32 +176,19 @@ export const buildChamferedElbowPath = (
   );
 
 /**
- * The `MiddleStraight` elbow as a `points` list: the ends at full precision and the middle
- * rounded to whole units, as the legacy peer wrote it (so `-0` can appear for the middle).
+ * The ends and the middle of the `MiddleStraight` elbow of a mind map or a tree, the middle rounded
+ * to whole units as the legacy peer wrote it (so `-0` can appear for the middle).
  */
-export const buildMiddleStraightPath = (
+const middleStraightPath = (
   x1: number,
   y1: number,
   x2: number,
   y2: number,
-  orientation: Orientation,
+  vertical: boolean,
 ): string => {
-  if (orientation === 'indented') {
-    // Its corner takes the coordinates of the ends: there is no middle to round.
-    return buildElbowPath(x1, y1, x2, y2, orientation);
-  }
-  if (isWithinStraightTolerance(x1, y1, x2, y2, orientation)) {
-    return pointsData(
-      [
-        { x: x1, y: y1 },
-        { x: x2, y: y2 },
-      ],
-      fullPrecision,
-    );
-  }
   const end1 = formatPoint({ x: x1, y: y1 }, fullPrecision, ', ');
   const end2 = formatPoint({ x: x2, y: y2 }, fullPrecision, ', ');
-  if (orientation === 'vertical') {
+  if (vertical) {
     // For vertical tree layout: go down, then horizontal, then down
     const middley = fixed(0)((y2 - y1) * 0.5 + y1);
     return `${end1} ${x1}, ${middley} ${x2}, ${middley} ${end2}`;
@@ -181,6 +197,37 @@ export const buildMiddleStraightPath = (
   const middlex = fixed(0)((x2 - x1) * 0.5 + x1);
   return `${end1} ${middlex}, ${y1} ${middlex}, ${y2} ${end2}`;
 };
+
+const MIDDLE_STRAIGHT_PATH: Record<
+  Orientation,
+  (x1: number, y1: number, x2: number, y2: number) => string
+> = {
+  horizontal: (x1, y1, x2, y2) => middleStraightPath(x1, y1, x2, y2, false),
+  vertical: (x1, y1, x2, y2) => middleStraightPath(x1, y1, x2, y2, true),
+  // Its corner takes the coordinates of the ends: there is no middle to round.
+  indented: (x1, y1, x2, y2) => buildElbowPath(x1, y1, x2, y2, 'indented'),
+};
+
+/**
+ * The `MiddleStraight` elbow as a `points` list: the ends at full precision and the middle
+ * rounded to whole units, or the 2 ends when they are within STRAIGHT_TOLERANCE_PX across it.
+ */
+export const buildMiddleStraightPath = (
+  x1: number,
+  y1: number,
+  x2: number,
+  y2: number,
+  orientation: Orientation,
+): string =>
+  isWithinStraightTolerance(x1, y1, x2, y2, orientation)
+    ? pointsData(
+        [
+          { x: x1, y: y1 },
+          { x: x2, y: y2 },
+        ],
+        fullPrecision,
+      )
+    : MIDDLE_STRAIGHT_PATH[orientation](x1, y1, x2, y2);
 
 export const buildCurvedPath = (
   _dist: number,
