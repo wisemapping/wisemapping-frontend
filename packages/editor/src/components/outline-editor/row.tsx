@@ -236,6 +236,8 @@ const OutlineRowView = ({ row, readOnly, actions }: OutlineRowViewProps): ReactE
       )}
       <RowText
         heading={heading}
+        bold={row.bold}
+        italic={row.italic}
         multiline
         fullWidth
         value={value}

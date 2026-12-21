@@ -134,6 +134,18 @@ describe('OutlineEditor on a map', () => {
     expect(reveal).toHaveBeenCalledWith(harness.topic(4), true);
   });
 
+  it('selects the topic of the row typed on the map, for the toolbar to act on', async () => {
+    const { harness } = await open();
+    const goToNode = jest.spyOn(harness.designer, 'goToNode');
+
+    fireEvent.focus(fieldOf('L'));
+
+    expect(harness.designer.getModel().filterSelectedTopics()).toEqual([harness.topic(4)]);
+    goToNode.mockClear();
+    fireEvent.focus(fieldOf('L'));
+    expect(goToNode).not.toHaveBeenCalled();
+  });
+
   it("pauses the map's keys while shown", async () => {
     const { unmount } = await open();
     expect(DesignerKeyboard.isDisabled()).toBe(true);
