@@ -67,17 +67,9 @@ const TopicImagePicker = ({
 
   const handleEmojiSelect = (emoji: EmojiClickData) => {
     const emojiChar = emoji.emoji;
-    const setEmojiValue = emojiModel.setValue;
-    const setIconsValue = iconsGalleryModel.setValue;
-
-    if (setEmojiValue) {
-      setEmojiValue(emojiChar); // Store just the emoji character
-    }
-
+    emojiModel.setValue(emojiChar); // Store just the emoji character
     // Clear the icons gallery when emoji is selected
-    if (setIconsValue) {
-      setIconsValue(undefined);
-    }
+    iconsGalleryModel.setValue(undefined);
 
     // Don't close the picker - allow multiple emoji selections
     // triggerClose();

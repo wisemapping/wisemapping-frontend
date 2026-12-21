@@ -57,18 +57,12 @@ const ColorPicker = (props: {
   const isNoneSelected = currentValue === undefined;
 
   const handleNoneClick = () => {
-    const setValue = props.colorModel.setValue;
-    if (setValue) {
-      setValue(undefined);
-    }
+    props.colorModel.setValue(undefined);
     props.closeModal();
   };
 
   const handleColorChange = (color: { hex: string }) => {
-    const setValue = props.colorModel.setValue;
-    if (setValue) {
-      setValue(color.hex);
-    }
+    props.colorModel.setValue(color.hex);
     props.closeModal();
   };
 

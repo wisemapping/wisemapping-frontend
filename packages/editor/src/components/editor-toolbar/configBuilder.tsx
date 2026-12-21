@@ -25,7 +25,7 @@ import ImageOutlinedIcon from '@mui/icons-material/ImageOutlined';
 import TextureIcon from '@mui/icons-material/Texture';
 
 import ActionConfig from '../../classes/action/action-config';
-import NodePropertyValueModelBuilder from '../../classes/model/node-property-builder';
+import buildNodeProperties from '../../classes/model/node-properties';
 import TopicLinkEditor from '../action-widget/pane/topic-link-editor';
 import RichTextNoteEditor from '../action-widget/pane/rich-text-note-editor';
 import TopicImagePicker from '../action-widget/pane/topic-image-picker';
@@ -51,7 +51,7 @@ import type { SelectionSnapshot } from '../../hooks/useSelection';
  * toolbar while it is open.
  */
 const buildPanelConfigs = (model: Editor, intl: IntlShape, selection: SelectionSnapshot) => {
-  const modelBuilder = new NodePropertyValueModelBuilder(model.getDesigner());
+  const properties = buildNodeProperties(model.getDesigner());
   const noTopicSelected = selection.topicCount === 0;
   const noRelationshipSelected = selection.relationshipCount === 0;
 
@@ -68,12 +68,12 @@ const buildPanelConfigs = (model: Editor, intl: IntlShape, selection: SelectionS
           return (
             <TopicStyleEditor
               closeModal={closeModal}
-              shapeModel={modelBuilder.getTopicShapeModel()}
-              fillColorModel={modelBuilder.getSelectedTopicColorModel()}
-              borderColorModel={modelBuilder.getColorBorderModel()}
-              borderStyleModel={modelBuilder.getBorderStyleModel()}
-              connectionStyleModel={modelBuilder.getConnectionStyleModel()}
-              connectionColorModel={modelBuilder.getConnectionColorModel()}
+              shapeModel={properties.shape}
+              fillColorModel={properties.fillColor}
+              borderColorModel={properties.borderColor}
+              borderStyleModel={properties.borderStyle}
+              connectionStyleModel={properties.connectionStyle}
+              connectionColorModel={properties.connectionColor}
             />
           );
         },
@@ -95,10 +95,10 @@ const buildPanelConfigs = (model: Editor, intl: IntlShape, selection: SelectionS
           return (
             <RelationshipStyleEditor
               closeModal={closeModal}
-              strokeStyleModel={modelBuilder.getRelationshipStrokeStyleModel()}
-              startArrowModel={modelBuilder.getRelationshipStartArrowModel()}
-              endArrowModel={modelBuilder.getRelationshipEndArrowModel()}
-              colorModel={modelBuilder.getRelationshipColorModel()}
+              strokeStyleModel={properties.relationshipStrokeStyle}
+              startArrowModel={properties.relationshipStartArrow}
+              endArrowModel={properties.relationshipEndArrow}
+              colorModel={properties.relationshipColor}
             />
           );
         },
@@ -123,11 +123,11 @@ const buildPanelConfigs = (model: Editor, intl: IntlShape, selection: SelectionS
           return (
             <TopicFontEditor
               closeModal={closeModal}
-              fontFamilyModel={modelBuilder.getFontFamilyModel()}
-              fontSizeModel={modelBuilder.getFontSizeModel()}
-              fontWeightModel={modelBuilder.fontWeigthModel()}
-              fontStyleModel={modelBuilder.getFontStyleModel()}
-              fontColorModel={modelBuilder.getFontColorModel()}
+              fontFamilyModel={properties.fontFamily}
+              fontSizeModel={properties.fontSize}
+              fontWeightModel={properties.fontWeight}
+              fontStyleModel={properties.fontStyle}
+              fontColorModel={properties.fontColor}
               // @todo: This does not seem correct.
               model={model}
             />
@@ -167,7 +167,7 @@ const buildPanelConfigs = (model: Editor, intl: IntlShape, selection: SelectionS
     options: [
       {
         render: (closeModal) => {
-          return <TopicLinkEditor closeModal={closeModal} urlModel={modelBuilder.getLinkModel()} />;
+          return <TopicLinkEditor closeModal={closeModal} urlModel={properties.link} />;
         },
       },
     ],
@@ -220,9 +220,7 @@ const buildPanelConfigs = (model: Editor, intl: IntlShape, selection: SelectionS
           defaultMessage: 'Note',
         }),
         render: (closeModal) => {
-          return (
-            <RichTextNoteEditor closeModal={closeModal} noteModel={modelBuilder.getNoteModel()} />
-          );
+          return <RichTextNoteEditor closeModal={closeModal} noteModel={properties.note} />;
         },
       },
     ],
@@ -242,9 +240,7 @@ const buildPanelConfigs = (model: Editor, intl: IntlShape, selection: SelectionS
     options: [
       {
         render: (closeModal) => {
-          return (
-            <TopicIconEditor closeModal={closeModal} iconModel={modelBuilder.getTopicIconModel()} />
-          );
+          return <TopicIconEditor closeModal={closeModal} iconModel={properties.topicIcon} />;
         },
       },
     ],
@@ -271,8 +267,8 @@ const buildPanelConfigs = (model: Editor, intl: IntlShape, selection: SelectionS
           return (
             <TopicImagePicker
               triggerClose={closeModal}
-              emojiModel={modelBuilder.getImageEmojiCharModel()}
-              iconsGalleryModel={modelBuilder.getImageGalleryIconNameModel()}
+              emojiModel={properties.imageEmoji}
+              iconsGalleryModel={properties.imageGalleryIcon}
             />
           );
         },

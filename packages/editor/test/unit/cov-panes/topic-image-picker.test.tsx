@@ -24,7 +24,7 @@ import TopicImagePicker from '../../../src/components/action-widget/pane/topic-i
 import ImageIconTab, {
   PICKER_ICON_NAMES,
 } from '../../../src/components/action-widget/pane/topic-image-picker/image-icon-tab';
-import { property, readOnlyProperty, renderPane } from './helpers';
+import { property, renderPane } from './helpers';
 import { BURST_TEXT, typeInBurst } from '../burst-typing';
 import { defined } from '../defined';
 
@@ -150,18 +150,6 @@ describe('ImageIconTab (material icon gallery)', () => {
     expect((screen.getByPlaceholderText('Search icons...') as HTMLInputElement).value).toBe('');
     expect(screen.getByText(`All (${PICKER_ICON_NAMES.length} icons)`)).toBeTruthy();
   });
-
-  it('ignores clicks when neither model can be changed', () => {
-    renderPane(
-      <ImageIconTab
-        iconModel={readOnlyProperty<string | undefined>(undefined)}
-        emojiModel={readOnlyProperty<string | undefined>(undefined)}
-      />,
-    );
-
-    fireEvent.click(screen.getByRole('button', { name: 'coffee' }));
-    expect(screen.getByRole('button', { name: 'coffee' })).toBeTruthy();
-  });
 });
 
 describe('TopicImagePicker', () => {
@@ -215,21 +203,6 @@ describe('TopicImagePicker', () => {
     fireEvent.click(screen.getByRole('tab', { name: 'Emojis' }));
 
     expect((await screen.findByTestId('emoji-picker')).getAttribute('data-theme')).toBe('dark');
-  });
-
-  it('ignores an emoji when the models cannot be changed', async () => {
-    renderPane(
-      <TopicImagePicker
-        triggerClose={jest.fn()}
-        emojiModel={readOnlyProperty<string | undefined>(undefined)}
-        iconsGalleryModel={readOnlyProperty<string | undefined>(undefined)}
-      />,
-    );
-
-    fireEvent.click(screen.getByRole('tab', { name: 'Emojis' }));
-    fireEvent.click(screen.getByRole('button', { name: 'pick party emoji' }));
-
-    expect(await screen.findByTestId('emoji-picker')).toBeTruthy();
   });
 
   it('closes from the close button', () => {

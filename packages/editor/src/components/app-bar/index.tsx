@@ -57,7 +57,7 @@ import MapInfo from '../../classes/model/map-info';
 import { useIntl } from 'react-intl';
 import ThemeEditor from '../action-widget/pane/theme-editor';
 import LayoutSelector from '../action-widget/pane/layout-selector';
-import NodePropertyValueModelBuilder from '../../classes/model/node-property-builder';
+import buildNodeProperties from '../../classes/model/node-properties';
 import TextField from '@mui/material/TextField';
 import { $notify } from '@wisemapping/mindplot';
 import { useTheme } from '../../contexts/ThemeContext';
@@ -481,9 +481,11 @@ const AppBar = ({
         {
           render: (closeModal) => {
             if (model) {
-              const modelBuilder = new NodePropertyValueModelBuilder(model.getDesigner());
               return (
-                <ThemeEditor closeModal={closeModal} themeModel={modelBuilder.getThemeModel()} />
+                <ThemeEditor
+                  closeModal={closeModal}
+                  themeModel={buildNodeProperties(model.getDesigner()).theme}
+                />
               );
             }
             return <div>Theme Editor not available</div>;
@@ -503,11 +505,10 @@ const AppBar = ({
         {
           render: (closeModal) => {
             if (model) {
-              const modelBuilder = new NodePropertyValueModelBuilder(model.getDesigner());
               return (
                 <LayoutSelector
                   closeModal={closeModal}
-                  layoutModel={modelBuilder.getLayoutModel()}
+                  layoutModel={buildNodeProperties(model.getDesigner()).layout}
                 />
               );
             }

@@ -22,7 +22,7 @@
 import { fireEvent, screen } from '@testing-library/react';
 import TopicLinkEditor from '../../../src/components/action-widget/pane/topic-link-editor';
 import SaveAndDelete from '../../../src/components/action-widget/pane/save-and-delete';
-import { property, readOnlyProperty, renderPane } from './helpers';
+import { property, renderPane } from './helpers';
 import { BURST_TEXT, typeInBurst } from '../burst-typing';
 
 const pause = jest.fn();
@@ -153,15 +153,6 @@ describe('TopicLinkEditor', () => {
     unmount();
     expect(resume).toHaveBeenCalledTimes(2);
   });
-
-  it('closes on a valid URL even when the link cannot be changed', () => {
-    const closeModal = jest.fn();
-    renderPane(<TopicLinkEditor closeModal={closeModal} urlModel={readOnlyProperty('a.com')} />);
-
-    fireEvent.click(screen.getByRole('button', { name: 'Accept' }));
-
-    expect(closeModal).toHaveBeenCalledTimes(1);
-  });
 });
 
 describe('SaveAndDelete', () => {
@@ -198,21 +189,6 @@ describe('SaveAndDelete', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Accept' }));
 
     expect(submitHandler).toHaveBeenCalledTimes(1);
-  });
-
-  it('closes on Delete even when the value cannot be changed', () => {
-    const closeModal = jest.fn();
-    renderPane(
-      <SaveAndDelete
-        model={readOnlyProperty<string | undefined>('x')}
-        closeModal={closeModal}
-        submitHandler={jest.fn()}
-      />,
-    );
-
-    fireEvent.click(screen.getByRole('button', { name: 'Delete' }));
-
-    expect(closeModal).toHaveBeenCalledTimes(1);
   });
 });
 

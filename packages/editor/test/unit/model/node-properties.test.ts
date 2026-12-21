@@ -17,7 +17,7 @@
  */
 
 import { Designer, StrokeStyle } from '@wisemapping/mindplot';
-import NodePropertyBuilder from '../../../src/classes/model/node-property-builder';
+import buildNodeProperties from '../../../src/classes/model/node-properties';
 
 /**
  * Toolbar widgets read their property models on every selection change, the
@@ -41,72 +41,72 @@ const emptySelectionDesigner = (): { designer: Designer; changeBackgroundColor: 
   return { designer, changeBackgroundColor };
 };
 
-describe('NodePropertyBuilder with an empty selection', () => {
+describe('buildNodeProperties with an empty selection', () => {
   it('reports a font size instead of throwing', () => {
     const { designer } = emptySelectionDesigner();
-    const builder = new NodePropertyBuilder(designer);
+    const properties = buildNodeProperties(designer);
 
-    expect(() => builder.getFontSizeModel().getValue()).not.toThrow();
-    expect(builder.getFontSizeModel().getValue()).toEqual(10);
+    expect(() => properties.fontSize.getValue()).not.toThrow();
+    expect(properties.fontSize.getValue()).toEqual(10);
   });
 
   it('does not dispatch a font size change when nothing is selected', () => {
     const { designer } = emptySelectionDesigner();
-    const builder = new NodePropertyBuilder(designer);
+    const properties = buildNodeProperties(designer);
 
-    builder.getFontSizeModel().switchValue!();
+    properties.fontSize.switchValue();
 
     expect(designer.changeFontSize).not.toHaveBeenCalled();
   });
 
   it('reports no background colour instead of throwing', () => {
     const { designer } = emptySelectionDesigner();
-    const builder = new NodePropertyBuilder(designer);
+    const properties = buildNodeProperties(designer);
 
-    expect(() => builder.getSelectedTopicColorModel().getValue()).not.toThrow();
-    expect(builder.getSelectedTopicColorModel().getValue()).toBeUndefined();
+    expect(() => properties.fillColor.getValue()).not.toThrow();
+    expect(properties.fillColor.getValue()).toBeUndefined();
   });
 
   it('keeps the background colour setter wired to the designer', () => {
     const { designer, changeBackgroundColor } = emptySelectionDesigner();
-    const builder = new NodePropertyBuilder(designer);
+    const properties = buildNodeProperties(designer);
 
-    builder.getSelectedTopicColorModel().setValue!('#ff0000');
+    properties.fillColor.setValue('#ff0000');
 
     expect(changeBackgroundColor).toHaveBeenCalledWith('#ff0000');
   });
 
   it('reports an empty link instead of throwing', () => {
     const { designer } = emptySelectionDesigner();
-    const builder = new NodePropertyBuilder(designer);
+    const properties = buildNodeProperties(designer);
 
-    expect(() => builder.getLinkModel().getValue()).not.toThrow();
-    expect(builder.getLinkModel().getValue()).toEqual('');
-    expect(() => builder.getLinkModel().setValue!('https://example.com')).not.toThrow();
+    expect(() => properties.link.getValue()).not.toThrow();
+    expect(properties.link.getValue()).toEqual('');
+    expect(() => properties.link.setValue('https://example.com')).not.toThrow();
   });
 
   it('reports no note instead of throwing', () => {
     const { designer } = emptySelectionDesigner();
-    const builder = new NodePropertyBuilder(designer);
+    const properties = buildNodeProperties(designer);
 
-    expect(() => builder.getNoteModel().getValue()).not.toThrow();
-    expect(builder.getNoteModel().getValue()).toBeUndefined();
-    expect(() => builder.getNoteModel().setValue!('a note')).not.toThrow();
+    expect(() => properties.note.getValue()).not.toThrow();
+    expect(properties.note.getValue()).toBeUndefined();
+    expect(() => properties.note.setValue('a note')).not.toThrow();
   });
 
   it('reports a font style instead of throwing', () => {
     const { designer } = emptySelectionDesigner();
-    const builder = new NodePropertyBuilder(designer);
+    const properties = buildNodeProperties(designer);
 
-    expect(() => builder.getFontStyleModel().getValue()).not.toThrow();
-    expect(builder.getFontStyleModel().getValue()).toEqual('normal');
+    expect(() => properties.fontStyle.getValue()).not.toThrow();
+    expect(properties.fontStyle.getValue()).toEqual('normal');
   });
 
   it('falls back to the relationship model defaults instead of throwing', () => {
     const { designer } = emptySelectionDesigner();
-    const builder = new NodePropertyBuilder(designer);
+    const properties = buildNodeProperties(designer);
 
-    expect(() => builder.getRelationshipStrokeStyleModel().getValue()).not.toThrow();
-    expect(builder.getRelationshipStrokeStyleModel().getValue()).toEqual(StrokeStyle.DASHED);
+    expect(() => properties.relationshipStrokeStyle.getValue()).not.toThrow();
+    expect(properties.relationshipStrokeStyle.getValue()).toEqual(StrokeStyle.DASHED);
   });
 });

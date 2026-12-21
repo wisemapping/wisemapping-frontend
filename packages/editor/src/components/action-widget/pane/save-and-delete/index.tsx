@@ -44,9 +44,7 @@ const SaveAndDelete = ({ model, closeModal, submitHandler }: SaveAndDeleteProps)
           variant="outlined"
           onClick={() => {
             closeModal();
-            if (model.setValue) {
-              model.setValue(undefined);
-            }
+            model.setValue(undefined);
           }}
           sx={{ mr: 1 }}
           size="small"

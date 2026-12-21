@@ -40,10 +40,7 @@ const TopicLinkEditor = (props: {
   const submitHandler = () => {
     if (checkURL(url)) {
       props.closeModal();
-      const setValue = props.urlModel.setValue;
-      if (setValue) {
-        setValue(url);
-      }
+      props.urlModel.setValue(url);
     }
   };
 

@@ -67,26 +67,17 @@ const RelationshipStyleEditor = (props: RelationshipStyleEditorProps): ReactElem
 
   const handleStrokeStyleChange = (style: StrokeStyle) => {
     trackRelationshipAction('stroke_style_change', style.toLowerCase());
-    const setValue = props.strokeStyleModel.setValue;
-    if (setValue) {
-      setValue(style);
-    }
+    props.strokeStyleModel.setValue(style);
   };
 
   const handleStartArrowToggle = () => {
     trackRelationshipAction('arrow_toggle', 'start_arrow');
-    const setValue = props.startArrowModel.setValue;
-    if (setValue) {
-      setValue(!props.startArrowModel.getValue());
-    }
+    props.startArrowModel.setValue(!props.startArrowModel.getValue());
   };
 
   const handleEndArrowToggle = () => {
     trackRelationshipAction('arrow_toggle', 'end_arrow');
-    const setValue = props.endArrowModel.setValue;
-    if (setValue) {
-      setValue(!props.endArrowModel.getValue());
-    }
+    props.endArrowModel.setValue(!props.endArrowModel.getValue());
   };
 
   return (

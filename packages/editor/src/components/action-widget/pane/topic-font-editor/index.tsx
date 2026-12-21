@@ -28,7 +28,8 @@ import NotInterestedOutlined from '@mui/icons-material/NotInterestedOutlined';
 import { FormattedMessage, useIntl } from 'react-intl';
 import type { SelectChangeEvent } from '@mui/material/Select';
 
-import NodeProperty from '../../../../classes/model/node-property';
+import type NodeProperty from '../../../../classes/model/node-property';
+import type { SteppedProperty } from '../../../../classes/model/node-property';
 import { SwitchValueDirection } from '../../../../classes/model/value-stepper';
 import ColorPicker from '../color-picker';
 import Editor from '../../../../classes/model/editor';
@@ -55,9 +56,9 @@ import {
 interface TopicFontEditorProps {
   closeModal: () => void;
   fontFamilyModel: NodeProperty<string | undefined>;
-  fontSizeModel: NodeProperty<number>;
-  fontWeightModel: NodeProperty<string | undefined>;
-  fontStyleModel: NodeProperty<string>;
+  fontSizeModel: SteppedProperty<number>;
+  fontWeightModel: SteppedProperty<string | undefined>;
+  fontStyleModel: SteppedProperty<string>;
   fontColorModel: NodeProperty<string | undefined>;
   model?: Editor;
 }
@@ -102,43 +103,28 @@ const TopicFontEditor = (props: TopicFontEditorProps): ReactElement => {
 
   // The styled select does not carry Select's generic: the value is read as a string here.
   const handleFontFamilyChange = (event: SelectChangeEvent<unknown>) => {
-    const setValue = props.fontFamilyModel.setValue;
-    if (setValue) {
-      const value = event.target.value === '' ? undefined : String(event.target.value);
-      setValue(value);
-    }
+    const value = event.target.value === '' ? undefined : String(event.target.value);
+    props.fontFamilyModel.setValue(value);
   };
 
   const handleFontSizeIncrease = () => {
     trackFontFormatAction('font_size_change', 'increase');
-    const switchValue = props.fontSizeModel.switchValue;
-    if (switchValue) {
-      switchValue(SwitchValueDirection.up);
-    }
+    props.fontSizeModel.switchValue(SwitchValueDirection.up);
   };
 
   const handleFontSizeDecrease = () => {
     trackFontFormatAction('font_size_change', 'decrease');
-    const switchValue = props.fontSizeModel.switchValue;
-    if (switchValue) {
-      switchValue(SwitchValueDirection.down);
-    }
+    props.fontSizeModel.switchValue(SwitchValueDirection.down);
   };
 
   const handleBoldToggle = () => {
     trackFontFormatAction('font_weight_toggle');
-    const switchValue = props.fontWeightModel.switchValue;
-    if (switchValue) {
-      switchValue();
-    }
+    props.fontWeightModel.switchValue();
   };
 
   const handleItalicToggle = () => {
     trackFontFormatAction('font_style_toggle');
-    const switchValue = props.fontStyleModel.switchValue;
-    if (switchValue) {
-      switchValue();
-    }
+    props.fontStyleModel.switchValue();
   };
 
   // Check if any font property is customized
@@ -146,8 +132,8 @@ const TopicFontEditor = (props: TopicFontEditorProps): ReactElement => {
 
   const handleResetToDefault = () => {
     // Reset all font properties to undefined (theme defaults)
-    props.fontFamilyModel.setValue?.(undefined);
-    props.fontColorModel.setValue?.(undefined);
+    props.fontFamilyModel.setValue(undefined);
+    props.fontColorModel.setValue(undefined);
   };
 
   return (

@@ -63,10 +63,7 @@ const IconImageTab = ({ iconModel }: IconImageTab): ReactElement => {
 
   const handleIconClick = useCallback(
     (icon: string) => {
-      const setValue = iconModel.setValue;
-      if (setValue) {
-        setValue(`image:${icon}`);
-      }
+      iconModel.setValue(`image:${icon}`);
       addToRecentlyUsed(icon);
       setRecentlyUsed(getRecentlyUsed());
     },

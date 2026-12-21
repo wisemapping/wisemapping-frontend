@@ -124,7 +124,7 @@ const LayoutSelector = ({ closeModal, layoutModel }: LayoutSelectorProps): React
 
   const handleAccept = () => {
     // An edit as any other: it can be undone, and the autosave saves it.
-    if (layoutModel.setValue && selectedLayout !== (layoutModel.getValue() || 'mindmap')) {
+    if (selectedLayout !== (layoutModel.getValue() || 'mindmap')) {
       layoutModel.setValue(selectedLayout);
       trackEditorInteraction('layout_change', selectedLayout);
     }
