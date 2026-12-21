@@ -20,6 +20,7 @@ export type LayoutType = 'mindmap' | 'tree' | 'list';
 
 export type OrientationType = 'horizontal' | 'vertical' | 'indented';
 
+/** How the lines of each layout bend, which also names its strategy: see layoutStrategyOf. */
 export const LAYOUT_ORIENTATION: Record<LayoutType, OrientationType> = {
   mindmap: 'horizontal',
   tree: 'vertical',

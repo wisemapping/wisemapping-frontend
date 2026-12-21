@@ -25,14 +25,10 @@ import type PositionType from '../PositionType';
 import type ChildrenSorterStrategy from './ChildrenSorterStrategy';
 import AbstractBasicSorter from './AbstractBasicSorter';
 import LayoutPass from './LayoutPass';
-import type { OrientationType } from './LayoutType';
 import AbstractLayout from './AbstractLayout';
 
+/** The mind map: the central topic's children on both sides of it, the branches growing sideways. */
 class OriginalLayout extends AbstractLayout {
-  getOrientation(): OrientationType {
-    return 'horizontal';
-  }
-
   createNode(id: number, size: SizeType, position: PositionType, type: string): Node {
     $assert(typeof id === 'number', 'id can not be null');
     const strategy: ChildrenSorterStrategy =

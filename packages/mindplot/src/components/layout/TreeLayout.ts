@@ -15,7 +15,6 @@
  *   See the License for the specific language governing permissions and
  *   limitations under the License.
  */
-import type { OrientationType } from './LayoutType';
 import type RootedTreeSet from './RootedTreeSet';
 import TreeSorter from './TreeSorter';
 import SingleSorterLayout from './SingleSorterLayout';
@@ -24,10 +23,6 @@ import SingleSorterLayout from './SingleSorterLayout';
 class TreeLayout extends SingleSorterLayout {
   constructor(treeSet: RootedTreeSet) {
     super(treeSet, TreeLayout.TREE_SORTER);
-  }
-
-  getOrientation(): OrientationType {
-    return 'vertical';
   }
 
   static TREE_SORTER = new TreeSorter();

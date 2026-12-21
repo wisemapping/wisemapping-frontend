@@ -30,7 +30,7 @@ import type PositionType from '../PositionType';
 import type LayoutEventType from './LayoutEventType';
 import type { SorterPrediction } from './ChildrenSorterStrategy';
 
-import type { LayoutType, OrientationType } from './LayoutType';
+import { LAYOUT_ORIENTATION, type LayoutType, type OrientationType } from './LayoutType';
 
 /** The events of the layout manager: 'change' sends each node the layout moved. */
 type LayoutManagerEvents = Record<LayoutEventType, ChangeEvent>;
@@ -319,7 +319,7 @@ class LayoutManager extends EventDispispatcher<LayoutManagerEvents> {
   }
 
   getOrientation(): OrientationType {
-    return this._getCurrentLayout().getOrientation();
+    return LAYOUT_ORIENTATION[this._layoutType];
   }
 
   private _flushEvents() {

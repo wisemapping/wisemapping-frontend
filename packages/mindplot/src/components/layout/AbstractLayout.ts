@@ -17,7 +17,6 @@
  */
 import type PositionType from '../PositionType';
 import type SizeType from '../SizeType';
-import type { OrientationType } from './LayoutType';
 import type Node from './Node';
 import type NodeLayout from './NodeLayout';
 import type RootedTreeSet from './RootedTreeSet';
@@ -32,8 +31,6 @@ abstract class AbstractLayout implements NodeLayout {
   constructor(treeSet: RootedTreeSet) {
     this._treeSet = treeSet;
   }
-
-  abstract getOrientation(): OrientationType;
 
   abstract createNode(id: number, size: SizeType, position: PositionType, type: string): Node;
 
