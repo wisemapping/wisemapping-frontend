@@ -752,17 +752,23 @@
   "outline-editor.expand": {
     "defaultMessage": "展开"
   },
-  "outline-editor.has-note": {
-    "defaultMessage": "有笔记"
-  },
   "outline-editor.has-link": {
     "defaultMessage": "有链接"
   },
   "outline-editor.has-image": {
     "defaultMessage": "有图片"
   },
+  "outline-editor.hint-enter": {
+    "defaultMessage": "<key>Enter</key> 创建主题"
+  },
+  "outline-editor.hint-tab": {
+    "defaultMessage": "<key>Tab</key> 缩进主题"
+  },
   "outline-editor.label": {
     "defaultMessage": "导图大纲"
+  },
+  "outline-editor.open-note": {
+    "defaultMessage": "打开备注"
   },
   "outline-editor.placeholder": {
     "defaultMessage": "输入主题"

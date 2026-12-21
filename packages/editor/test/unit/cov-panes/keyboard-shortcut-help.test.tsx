@@ -56,6 +56,28 @@ const joiners = (text: string): number =>
   Array.from(document.querySelectorAll('tbody span')).filter((s) => s.textContent === text).length;
 
 describe('KeyboardShortcutsHelp', () => {
+  it('lists only the keys that work in the outline, when opened from it', () => {
+    renderPane(<KeyboardShortcutsHelp view="outline" />);
+
+    expect(screen.getByRole('heading', { name: 'Outline' })).toBeTruthy();
+    expect(screen.queryByRole('tab')).toBeNull();
+    expect(screen.queryByRole('img')).toBeNull();
+    expect(bodyRows().map((row) => row.querySelector('td')?.textContent)).toEqual([
+      'Add a topic below (at the start of a topic: above)',
+      'New line in the topic',
+      'Indent / outdent the topic',
+      'Move the topic up / down',
+      'Collapse / expand the topic',
+      'Remove an empty topic',
+      'Paste an indented list as topics',
+      'Undo edition',
+      'Redo edition',
+      'Save changes',
+      'Add note',
+      'Switch between the mind map and the outline',
+    ]);
+  });
+
   it('opens on the navigation tab with the arrow-key diagram', () => {
     renderPane(<KeyboardShortcutsHelp />);
 

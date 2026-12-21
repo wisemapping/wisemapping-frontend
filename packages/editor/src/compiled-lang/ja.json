@@ -739,16 +739,48 @@
       "value": "リンクあり"
     }
   ],
-  "outline-editor.has-note": [
+  "outline-editor.hint-enter": [
+    {
+      "type": 8,
+      "value": "key",
+      "children": [
+        {
+          "type": 0,
+          "value": "Enter"
+        }
+      ]
+    },
     {
       "type": 0,
-      "value": "ノートがあります"
+      "value": " でトピックを作成"
+    }
+  ],
+  "outline-editor.hint-tab": [
+    {
+      "type": 8,
+      "value": "key",
+      "children": [
+        {
+          "type": 0,
+          "value": "Tab"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": " でインデント"
     }
   ],
   "outline-editor.label": [
     {
       "type": 0,
       "value": "マップのアウトライン"
+    }
+  ],
+  "outline-editor.open-note": [
+    {
+      "type": 0,
+      "value": "ノートを開く"
     }
   ],
   "outline-editor.placeholder": [

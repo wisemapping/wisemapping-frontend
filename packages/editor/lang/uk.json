@@ -752,17 +752,23 @@
   "outline-editor.expand": {
     "defaultMessage": "Розгорнути"
   },
-  "outline-editor.has-note": {
-    "defaultMessage": "Має нотатку"
-  },
   "outline-editor.has-link": {
     "defaultMessage": "Має посилання"
   },
   "outline-editor.has-image": {
     "defaultMessage": "Має зображення"
   },
+  "outline-editor.hint-enter": {
+    "defaultMessage": "<key>Enter</key> — створити тему"
+  },
+  "outline-editor.hint-tab": {
+    "defaultMessage": "<key>Tab</key> — збільшити відступ"
+  },
   "outline-editor.label": {
     "defaultMessage": "Структура карти"
+  },
+  "outline-editor.open-note": {
+    "defaultMessage": "Відкрити нотатку"
   },
   "outline-editor.placeholder": {
     "defaultMessage": "Введіть тему"

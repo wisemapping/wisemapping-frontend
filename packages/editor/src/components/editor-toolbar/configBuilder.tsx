@@ -327,6 +327,13 @@ export function buildOutlinePanelConfig(
     configs.editIconConfiguration,
     configs.editTopicImageConfiguration,
     configs.editNoteConfiguration,
-    configs.editLinkUrlConfiguration,
+    // Without its key (Ctrl/Cmd+L): that is the map's, paused in the outline.
+    {
+      ...configs.editLinkUrlConfiguration,
+      tooltip: intl.formatMessage({
+        id: 'editor-panel.tooltip-add-link',
+        defaultMessage: 'Add Link',
+      }),
+    },
   ];
 }

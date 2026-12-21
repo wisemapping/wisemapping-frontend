@@ -28,15 +28,18 @@ import TableRow from '@mui/material/TableRow';
 import Tab from '@mui/material/Tab';
 import Tabs from '@mui/material/Tabs';
 import Paper from '@mui/material/Paper';
+import Typography from '@mui/material/Typography';
 import CloseIcon from '@mui/icons-material/Close';
 import type { Theme } from '@mui/material/styles';
 import { isMacPlatform } from '@wisemapping/mindplot';
 import ComboList from './key-cap';
 import NavigationDiagram from './navigation-diagram';
-import { SHORTCUT_CATEGORIES } from './shortcuts';
+import { OUTLINE_SHORTCUTS, SHORTCUT_CATEGORIES } from './shortcuts';
 
 type KeyboardShorcutsHelpProps = {
   closeModal?: () => void;
+  /** In the outline only its own keys work: they are listed alone, with no other tab. */
+  view?: 'map' | 'outline';
 };
 
 /**
@@ -72,12 +75,16 @@ const HEADER_CELL_SX = {
  *
  * The rows themselves come from `shortcuts.ts`; this file is layout only.
  */
-const KeyboardShorcutsHelp = ({ closeModal }: KeyboardShorcutsHelpProps): ReactElement => {
+const KeyboardShorcutsHelp = ({
+  closeModal,
+  view = 'map',
+}: KeyboardShorcutsHelpProps): ReactElement => {
   const [tab, setTab] = useState(0);
   // One column, not two: the reader only has one keyboard. isMacPlatform is the
   // same check the visualization toolbar uses to label its tooltips.
   const isMac = isMacPlatform();
-  const category = SHORTCUT_CATEGORIES[tab];
+  const categories = view === 'outline' ? OUTLINE_SHORTCUTS : SHORTCUT_CATEGORIES;
+  const category = categories[tab];
 
   return (
     <Box
@@ -117,31 +124,39 @@ const KeyboardShorcutsHelp = ({ closeModal }: KeyboardShorcutsHelpProps): ReactE
         </IconButton>
       )}
 
-      <Tabs
-        value={tab}
-        onChange={(_event, value: number) => setTab(value)}
-        variant="scrollable"
-        scrollButtons="auto"
-        sx={{
-          minHeight: 32,
-          mr: 3,
-          mb: 1,
-          borderBottom: '1px solid',
-          borderColor: 'divider',
-          '& .MuiTab-root': {
+      {/* One group needs a title, not a tab. */}
+      {view === 'outline' && category && (
+        <Typography component="h2" variant="subtitle2" sx={{ px: 1, pb: 1, mr: 3 }}>
+          <FormattedMessage {...category.label} />
+        </Typography>
+      )}
+      {view === 'map' && (
+        <Tabs
+          value={tab}
+          onChange={(_event, value: number) => setTab(value)}
+          variant="scrollable"
+          scrollButtons="auto"
+          sx={{
             minHeight: 32,
-            minWidth: 0,
-            px: 1.5,
-            py: 0.5,
-            fontSize: '0.7rem',
-            textTransform: 'none',
-          },
-        }}
-      >
-        {SHORTCUT_CATEGORIES.map((entry) => (
-          <Tab key={entry.key} label={<FormattedMessage {...entry.label} />} />
-        ))}
-      </Tabs>
+            mr: 3,
+            mb: 1,
+            borderBottom: '1px solid',
+            borderColor: 'divider',
+            '& .MuiTab-root': {
+              minHeight: 32,
+              minWidth: 0,
+              px: 1.5,
+              py: 0.5,
+              fontSize: '0.7rem',
+              textTransform: 'none',
+            },
+          }}
+        >
+          {categories.map((entry) => (
+            <Tab key={entry.key} label={<FormattedMessage {...entry.label} />} />
+          ))}
+        </Tabs>
+      )}
 
       {/* Navigation is the one group the key names alone do not explain. */}
       {category?.key === 'navigation' && <NavigationDiagram />}

@@ -24,6 +24,7 @@ import { render, screen, fireEvent, act } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import { createIntl, createIntlCache } from 'react-intl';
 import type { EditorRenderMode } from '@wisemapping/mindplot';
+import OutlineVisualizationToolbar from '../../../src/components/visualization-toolbar/outline-toolbar';
 import VisualizationToolbar, {
   buildVisualizationToolbarConfig,
 } from '../../../src/components/visualization-toolbar';
@@ -332,6 +333,34 @@ describe('VisualizationToolbar per mode', () => {
 
     expect(button('Keyboard Shortcuts')).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Toggle theme' })).not.toBeInTheDocument();
+  });
+});
+
+describe('OutlineVisualizationToolbar', () => {
+  const renderOutlineToolbar = (mode: EditorRenderMode, locked = false) =>
+    render(
+      <Providers storage={createThemeStorage()}>
+        <OutlineVisualizationToolbar capability={new Capability(mode, locked)} />
+      </Providers>,
+    );
+
+  it("offers the keyboard help alone, on the outline's keys", () => {
+    renderOutlineToolbar('edition-owner');
+
+    expect(screen.getAllByRole('button')).toEqual([button('Keyboard Shortcuts')]);
+    fireEvent.click(button('Keyboard Shortcuts'));
+
+    expect(screen.getByRole('heading', { name: 'Outline' })).toBeInTheDocument();
+    expect(screen.queryByRole('tab')).toBeNull();
+    expect(trackEditorInteraction).toHaveBeenCalledWith('keyboard_shortcuts');
+  });
+
+  it.each([
+    ['a read-only map', 'viewonly-public', false],
+    ['a locked map', 'edition-owner', true],
+  ] as const)('shows no bar on %s', (_name, mode, locked) => {
+    renderOutlineToolbar(mode, locked);
+    expect(screen.queryByRole('menu')).toBeNull();
   });
 });
 

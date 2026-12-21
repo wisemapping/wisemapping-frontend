@@ -752,17 +752,23 @@
   "outline-editor.expand": {
     "defaultMessage": "Expandir"
   },
-  "outline-editor.has-note": {
-    "defaultMessage": "Tiene nota"
-  },
   "outline-editor.has-link": {
     "defaultMessage": "Tiene un enlace"
   },
   "outline-editor.has-image": {
     "defaultMessage": "Tiene una imagen"
   },
+  "outline-editor.hint-enter": {
+    "defaultMessage": "<key>Enter</key> para crear temas"
+  },
+  "outline-editor.hint-tab": {
+    "defaultMessage": "<key>Tab</key> para aplicar sangría"
+  },
   "outline-editor.label": {
     "defaultMessage": "Esquema del mapa"
+  },
+  "outline-editor.open-note": {
+    "defaultMessage": "Abrir la nota"
   },
   "outline-editor.placeholder": {
     "defaultMessage": "Escribe un tema"

@@ -74,6 +74,10 @@ jest.mock('../../../src/components/visualization-toolbar', () => ({
     );
   },
 }));
+jest.mock('../../../src/components/visualization-toolbar/outline-toolbar', () => ({
+  __esModule: true,
+  default: () => <div>outline keyboard help</div>,
+}));
 jest.mock('../../../src/components/outline-editor', () => ({
   __esModule: true,
   default: ({ showHelp }: { showHelp?: boolean }) => (
@@ -283,6 +287,7 @@ describe('Editor', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Outline' }));
     expect(screen.getByText('outline of the map')).toBeInTheDocument();
     expect(screen.getByText('outline toolbar')).toBeInTheDocument();
+    expect(screen.getByText('outline keyboard help')).toBeInTheDocument();
     expect(screen.queryByText('editor toolbar')).toBeNull();
     expect(screen.queryByText('Zoom In')).toBeNull();
 

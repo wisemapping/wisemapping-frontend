@@ -22,16 +22,19 @@ import Tooltip from '@mui/material/Tooltip';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 import LinkOutlinedIcon from '@mui/icons-material/LinkOutlined';
+import NoteAddOutlinedIcon from '@mui/icons-material/NoteAddOutlined';
 import StickyNote2OutlinedIcon from '@mui/icons-material/StickyNote2Outlined';
 import ImageOutlinedIcon from '@mui/icons-material/ImageOutlined';
 import { isMacPlatform } from '@wisemapping/mindplot';
 import type { TopicMove } from '@wisemapping/mindplot';
+import KeyHints from './key-hints';
 import type { OutlineRow } from './outline-rows';
 import {
   RowBullet,
   RowBulletCollapsed,
   RowDecorations,
   RowMarkers,
+  RowNoteButton,
   RowRoot,
   RowText,
   RowToggle,
@@ -52,6 +55,9 @@ export type OutlineActions = {
   /** The row has text typed: `commit` puts it on the map before the map is saved. */
   typing: (commit: () => void) => () => void;
   focused: (id: number) => void;
+  /** Opens the topic's note, or a new one: beside the row's note button. */
+  openNote: (id: number) => void;
+  registerNoteButton: (id: number, button: HTMLElement | undefined) => void;
   register: (id: number, field: HTMLTextAreaElement | undefined) => void;
 };
 
@@ -77,6 +83,7 @@ const OutlineRowView = ({ row, readOnly, actions }: OutlineRowViewProps): ReactE
   const intl = useIntl();
   // The text being typed; undefined when the row shows the map's text.
   const [editing, setEditing] = useState<string | undefined>(undefined);
+  const [focused, setFocused] = useState(false);
   const value = editing ?? row.text;
 
   const commit = () => {
@@ -102,6 +109,9 @@ const OutlineRowView = ({ row, readOnly, actions }: OutlineRowViewProps): ReactE
   // The outline closing (a layout effect: before the editor's own cleanup saves the map).
   useLayoutEffect(() => () => commitTyped(), []);
 
+  // A read-only map has its notes to read, and none to add.
+  const hasNoteButton = row.hasNote || !readOnly;
+
   const onKeyDown = (event: React.KeyboardEvent<Field>) => {
     const field = event.currentTarget;
     const { key, shiftKey, altKey } = event;
@@ -126,6 +136,13 @@ const OutlineRowView = ({ row, readOnly, actions }: OutlineRowViewProps): ReactE
       handle(() => {
         commit();
         actions.save();
+      });
+      return;
+    }
+    if (mod && !altKey && !shiftKey && lowerKey === 'k' && hasNoteButton) {
+      handle(() => {
+        commit();
+        actions.openNote(row.id);
       });
       return;
     }
@@ -196,6 +213,9 @@ const OutlineRowView = ({ row, readOnly, actions }: OutlineRowViewProps): ReactE
   const toggleLabel = row.collapsed
     ? intl.formatMessage({ id: 'outline-editor.expand', defaultMessage: 'Expand' })
     : intl.formatMessage({ id: 'outline-editor.collapse', defaultMessage: 'Collapse' });
+  const noteLabel = row.hasNote
+    ? intl.formatMessage({ id: 'outline-editor.open-note', defaultMessage: 'Open the note' })
+    : intl.formatMessage({ id: 'editor-panel.tooltip-add-note', defaultMessage: 'Add Note' });
   const heading = row.isRoot && row.level === 1;
   const Bullet = row.collapsed ? RowBulletCollapsed : RowBullet;
 
@@ -208,6 +228,8 @@ const OutlineRowView = ({ row, readOnly, actions }: OutlineRowViewProps): ReactE
       aria-label={row.text}
       data-topic-id={row.id}
     >
+      {/* As on the map: not on a topic that has children already. */}
+      {focused && !readOnly && !row.isRoot && !row.hasChildren && <KeyHints />}
       {row.hasChildren && !heading ? (
         <RowToggle
           size="small"
@@ -250,8 +272,14 @@ const OutlineRowView = ({ row, readOnly, actions }: OutlineRowViewProps): ReactE
           actions.register(row.id, field ?? undefined)
         }
         onChange={(event) => setEditing(event.target.value)}
-        onFocus={() => actions.focused(row.id)}
-        onBlur={commit}
+        onFocus={() => {
+          setFocused(true);
+          actions.focused(row.id);
+        }}
+        onBlur={() => {
+          setFocused(false);
+          commit();
+        }}
         onKeyDown={onKeyDown}
         onPaste={onPaste}
         slotProps={{
@@ -264,7 +292,7 @@ const OutlineRowView = ({ row, readOnly, actions }: OutlineRowViewProps): ReactE
           },
         }}
       />
-      {(row.linkUrl !== undefined || row.hasNote || row.hasImage) && (
+      {(row.linkUrl !== undefined || hasNoteButton || row.hasImage) && (
         <RowMarkers>
           {row.hasImage && (
             <ImageOutlinedIcon
@@ -284,13 +312,23 @@ const OutlineRowView = ({ row, readOnly, actions }: OutlineRowViewProps): ReactE
               />
             </Tooltip>
           )}
-          {row.hasNote && (
-            <StickyNote2OutlinedIcon
-              aria-label={intl.formatMessage({
-                id: 'outline-editor.has-note',
-                defaultMessage: 'Has a note',
-              })}
-            />
+          {hasNoteButton && (
+            <Tooltip title={noteLabel} disableInteractive>
+              <RowNoteButton
+                onDemand={!row.hasNote}
+                aria-label={noteLabel}
+                // In an editable row Tab changes the level: the note opens with Ctrl/Cmd+K.
+                tabIndex={readOnly ? 0 : -1}
+                ref={(button: HTMLButtonElement | null) =>
+                  actions.registerNoteButton(row.id, button ?? undefined)
+                }
+                // Keep the focus, and the text being typed, in the row's text.
+                onMouseDown={(event) => event.preventDefault()}
+                onClick={() => actions.openNote(row.id)}
+              >
+                {row.hasNote ? <StickyNote2OutlinedIcon /> : <NoteAddOutlinedIcon />}
+              </RowNoteButton>
+            </Tooltip>
           )}
         </RowMarkers>
       )}

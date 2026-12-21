@@ -27,7 +27,7 @@ import type { Combo } from './shortcuts';
  * the reader parsing where one key ended and the next began. Caps make the
  * count obvious at a glance.
  */
-const KeyCap = ({ children }: { children: React.ReactNode }): ReactElement => (
+export const KeyCap = ({ children }: { children: React.ReactNode }): ReactElement => (
   <Box
     component="kbd"
     sx={{

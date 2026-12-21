@@ -752,17 +752,23 @@
   "outline-editor.expand": {
     "defaultMessage": "Erweitern"
   },
-  "outline-editor.has-note": {
-    "defaultMessage": "Hat Notiz"
-  },
   "outline-editor.has-link": {
     "defaultMessage": "Hat einen Link"
   },
   "outline-editor.has-image": {
     "defaultMessage": "Hat ein Bild"
   },
+  "outline-editor.hint-enter": {
+    "defaultMessage": "<key>Enter</key> zum Erstellen von Themen"
+  },
+  "outline-editor.hint-tab": {
+    "defaultMessage": "<key>Tab</key> zum Einrücken von Themen"
+  },
   "outline-editor.label": {
     "defaultMessage": "Gliederung der Map"
+  },
+  "outline-editor.open-note": {
+    "defaultMessage": "Notiz öffnen"
   },
   "outline-editor.placeholder": {
     "defaultMessage": "Thema eingeben"

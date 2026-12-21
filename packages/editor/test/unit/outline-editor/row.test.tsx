@@ -26,6 +26,7 @@ jest.mock('react-intl', () => ({
   useIntl: () => ({
     formatMessage: ({ defaultMessage }: { defaultMessage?: string }) => defaultMessage ?? '',
   }),
+  FormattedMessage: ({ defaultMessage }: { defaultMessage?: string }) => defaultMessage ?? '',
 }));
 
 import OutlineRowView, {
@@ -62,6 +63,8 @@ const actions = (): jest.Mocked<OutlineActions> => ({
   paste: jest.fn().mockReturnValue(true),
   typing: jest.fn().mockReturnValue(jest.fn()),
   focused: jest.fn(),
+  openNote: jest.fn(),
+  registerNoteButton: jest.fn(),
   register: jest.fn(),
 });
 
@@ -85,6 +88,61 @@ const press = (
   field.setSelectionRange(at, at);
   return fireEvent.keyDown(field, { key, ...init });
 };
+
+describe('the key hints of a row', () => {
+  const hints = () => screen.queryByTestId('outline-key-hints');
+
+  it('show while the row is typed', () => {
+    const { field } = show();
+    expect(hints()).toBeNull();
+    fireEvent.focus(field);
+    expect(hints()).not.toBeNull();
+    fireEvent.blur(field);
+    expect(hints()).toBeNull();
+  });
+
+  it.each([
+    ['the central topic', { isRoot: true, level: 1 }, false],
+    ['a topic with children', { hasChildren: true }, false],
+    ['a read-only map', {}, true],
+  ] as const)('do not show on %s', (_name, row, readOnly) => {
+    const { field } = show(row, readOnly);
+    fireEvent.focus(field);
+    expect(hints()).toBeNull();
+  });
+});
+
+describe('the note of a row', () => {
+  it('opens from its button, or a new one is added', () => {
+    const { spy, unmount } = show({ hasNote: true });
+    fireEvent.click(screen.getByRole('button', { name: 'Open the note' }));
+    expect(spy.openNote).toHaveBeenCalledWith(7);
+    unmount();
+
+    const other = show();
+    fireEvent.click(screen.getByRole('button', { name: 'Add Note' }));
+    expect(other.spy.openNote).toHaveBeenCalledWith(7);
+  });
+
+  it('opens with Ctrl+K, the text typed first', () => {
+    const { spy, field } = show();
+    fireEvent.change(field, { target: { value: 'Typed' } });
+    expect(press(field, 'k', { ctrlKey: true })).toBe(false);
+    expect(spy.rename).toHaveBeenCalledWith(7, 'Typed');
+    expect(spy.openNote).toHaveBeenCalledWith(7);
+  });
+
+  it('can be read on a read-only map, but not added', () => {
+    const { spy, field, unmount } = show({}, true);
+    expect(screen.queryByRole('button', { name: 'Add Note' })).toBeNull();
+    press(field, 'k', { ctrlKey: true });
+    expect(spy.openNote).not.toHaveBeenCalled();
+    unmount();
+
+    show({ hasNote: true }, true);
+    expect(screen.queryByRole('button', { name: 'Open the note' })).not.toBeNull();
+  });
+});
 
 describe('an outline row, edited', () => {
   it('adds a topic after it with Enter, before it with Enter at the start', () => {
@@ -295,7 +353,7 @@ describe('an outline row, edited', () => {
     const item = screen.getByRole('treeitem');
     expect(item.getAttribute('aria-level')).toBe('1');
     expect(item.getAttribute('aria-expanded')).toBeNull();
-    expect(screen.queryByRole('button')).toBeNull();
+    expect(screen.queryByRole('button', { name: /Collapse|Expand/ })).toBeNull();
   });
 });
 

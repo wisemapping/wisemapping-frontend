@@ -752,17 +752,23 @@
   "outline-editor.expand": {
     "defaultMessage": "विस्तार करें"
   },
-  "outline-editor.has-note": {
-    "defaultMessage": "नोट है"
-  },
   "outline-editor.has-link": {
     "defaultMessage": "लिंक है"
   },
   "outline-editor.has-image": {
     "defaultMessage": "छवि है"
   },
+  "outline-editor.hint-enter": {
+    "defaultMessage": "विषय बनाने के लिए <key>Enter</key>"
+  },
+  "outline-editor.hint-tab": {
+    "defaultMessage": "इंडेंट करने के लिए <key>Tab</key>"
+  },
   "outline-editor.label": {
     "defaultMessage": "मैप की रूपरेखा"
+  },
+  "outline-editor.open-note": {
+    "defaultMessage": "नोट खोलें"
   },
   "outline-editor.placeholder": {
     "defaultMessage": "विषय लिखें"

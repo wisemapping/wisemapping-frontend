@@ -752,17 +752,23 @@
   "outline-editor.expand": {
     "defaultMessage": "Développer"
   },
-  "outline-editor.has-note": {
-    "defaultMessage": "A une note"
-  },
   "outline-editor.has-link": {
     "defaultMessage": "A un lien"
   },
   "outline-editor.has-image": {
     "defaultMessage": "A une image"
   },
+  "outline-editor.hint-enter": {
+    "defaultMessage": "<key>Enter</key> pour créer des sujets"
+  },
+  "outline-editor.hint-tab": {
+    "defaultMessage": "<key>Tab</key> pour mettre en retrait"
+  },
   "outline-editor.label": {
     "defaultMessage": "Plan de la carte"
+  },
+  "outline-editor.open-note": {
+    "defaultMessage": "Ouvrir la note"
   },
   "outline-editor.placeholder": {
     "defaultMessage": "Saisissez un sujet"

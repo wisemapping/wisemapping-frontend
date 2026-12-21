@@ -326,6 +326,20 @@ describe('OutlineEditor on a read-only map', () => {
     expect(harness.save()).toBe(before);
     expect(fieldOf('B').readOnly).toBe(true);
   });
+
+  it('opens a note to read it, sanitized, with no editor', async () => {
+    const { harness } = await open('viewonly-private');
+    act(() => {
+      harness.topic(3).setNoteValue('<p>Read me</p><script>alert(1)</script>');
+    });
+
+    fireEvent.click(screen.getByRole('button', { name: 'Open the note' }));
+
+    const note = screen.getByTestId('outline-note');
+    expect(note.textContent).toBe('Read me');
+    expect(note.querySelector('script')).toBeNull();
+    expect(document.querySelector('[contenteditable="true"]')).toBeNull();
+  });
 });
 
 describe('OutlineEditor on the try page', () => {
