@@ -22,12 +22,17 @@ import { RowKeyHints } from './styled';
 
 const key = (label: ReactNode[]): ReactElement => <KeyCap>{label}</KeyCap>;
 
+type KeyHintsProps = {
+  /** The topic hangs off another than the central one, so Shift + Tab has a level to raise it to. */
+  canOutdent: boolean;
+};
+
 /**
- * The two keys an outline is written with, beside the row typed, as the map shows its own beside
+ * The keys an outline is written with, beside the row typed, as the map shows its own beside
  * the topic selected. Hidden from screen readers, which would read them on every row: the
  * keyboard help lists the same keys.
  */
-const KeyHints = (): ReactElement => (
+const KeyHints = ({ canOutdent }: KeyHintsProps): ReactElement => (
   <RowKeyHints aria-hidden="true" data-testid="outline-key-hints">
     <span>
       <FormattedMessage
@@ -43,6 +48,15 @@ const KeyHints = (): ReactElement => (
         values={{ key }}
       />
     </span>
+    {canOutdent && (
+      <span>
+        <FormattedMessage
+          id="outline-editor.hint-outdent"
+          defaultMessage="<key>Shift</key> + <key>Tab</key> to outdent topics"
+          values={{ key }}
+        />
+      </span>
+    )}
   </RowKeyHints>
 );
 

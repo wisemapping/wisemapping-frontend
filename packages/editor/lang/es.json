@@ -761,6 +761,9 @@
   "outline-editor.hint-enter": {
     "defaultMessage": "<key>Enter</key> para crear temas"
   },
+  "outline-editor.hint-outdent": {
+    "defaultMessage": "<key>Shift</key> + <key>Tab</key> para quitar sangría"
+  },
   "outline-editor.hint-tab": {
     "defaultMessage": "<key>Tab</key> para aplicar sangría"
   },

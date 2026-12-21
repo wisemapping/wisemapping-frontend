@@ -362,6 +362,9 @@
   "outline-editor.hint-enter": {
     "defaultMessage": "<key>Enter</key> to create topics"
   },
+  "outline-editor.hint-outdent": {
+    "defaultMessage": "<key>Shift</key> + <key>Tab</key> to outdent topics"
+  },
   "outline-editor.hint-tab": {
     "defaultMessage": "<key>Tab</key> to indent topics"
   },

@@ -761,6 +761,9 @@
   "outline-editor.hint-enter": {
     "defaultMessage": "विषय बनाने के लिए <key>Enter</key>"
   },
+  "outline-editor.hint-outdent": {
+    "defaultMessage": "इंडेंट घटाने के लिए <key>Shift</key> + <key>Tab</key>"
+  },
   "outline-editor.hint-tab": {
     "defaultMessage": "इंडेंट करने के लिए <key>Tab</key>"
   },

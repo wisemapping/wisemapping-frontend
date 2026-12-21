@@ -761,6 +761,9 @@
   "outline-editor.hint-enter": {
     "defaultMessage": "<key>Enter</key> 创建主题"
   },
+  "outline-editor.hint-outdent": {
+    "defaultMessage": "<key>Shift</key> + <key>Tab</key> 减少缩进"
+  },
   "outline-editor.hint-tab": {
     "defaultMessage": "<key>Tab</key> 缩进主题"
   },

@@ -102,6 +102,16 @@ describe('the key hints of a row', () => {
   });
 
   it.each([
+    [2, false],
+    [3, true],
+    [5, true],
+  ])('offer to outdent a topic of level %i: %s', (level, offered) => {
+    const { field } = show({ level });
+    fireEvent.focus(field);
+    expect(hints()?.textContent?.includes('outdent')).toBe(offered);
+  });
+
+  it.each([
     ['the central topic', { isRoot: true, level: 1 }, false],
     ['a topic with children', { hasChildren: true }, false],
     ['a read-only map', {}, true],

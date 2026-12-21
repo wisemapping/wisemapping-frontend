@@ -761,6 +761,9 @@
   "outline-editor.hint-enter": {
     "defaultMessage": "<key>Enter</key> pour créer des sujets"
   },
+  "outline-editor.hint-outdent": {
+    "defaultMessage": "<key>Shift</key> + <key>Tab</key> pour réduire le retrait"
+  },
   "outline-editor.hint-tab": {
     "defaultMessage": "<key>Tab</key> pour mettre en retrait"
   },

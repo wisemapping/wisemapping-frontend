@@ -67,7 +67,7 @@ export const RowKeyHints = styled('div')(({ theme }) => ({
   top: theme.spacing(0.5),
   right: '100%',
   width: 'max-content',
-  maxWidth: 176,
+  maxWidth: 184,
   marginRight: theme.spacing(1.5),
   flexDirection: 'column',
   gap: theme.spacing(1),

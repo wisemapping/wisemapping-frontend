@@ -755,6 +755,36 @@
       ]
     }
   ],
+  "outline-editor.hint-outdent": [
+    {
+      "type": 0,
+      "value": "इंडेंट घटाने के लिए "
+    },
+    {
+      "type": 8,
+      "value": "key",
+      "children": [
+        {
+          "type": 0,
+          "value": "Shift"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": " + "
+    },
+    {
+      "type": 8,
+      "value": "key",
+      "children": [
+        {
+          "type": 0,
+          "value": "Tab"
+        }
+      ]
+    }
+  ],
   "outline-editor.hint-tab": [
     {
       "type": 0,

@@ -229,7 +229,9 @@ const OutlineRowView = ({ row, readOnly, actions }: OutlineRowViewProps): ReactE
       data-topic-id={row.id}
     >
       {/* As on the map: not on a topic that has children already. */}
-      {focused && !readOnly && !row.isRoot && !row.hasChildren && <KeyHints />}
+      {focused && !readOnly && !row.isRoot && !row.hasChildren && (
+        <KeyHints canOutdent={row.level > 2} />
+      )}
       {row.hasChildren && !heading ? (
         <RowToggle
           size="small"

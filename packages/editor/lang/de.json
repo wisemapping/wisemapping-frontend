@@ -761,6 +761,9 @@
   "outline-editor.hint-enter": {
     "defaultMessage": "<key>Enter</key> zum Erstellen von Themen"
   },
+  "outline-editor.hint-outdent": {
+    "defaultMessage": "<key>Shift</key> + <key>Tab</key> zum Ausrücken von Themen"
+  },
   "outline-editor.hint-tab": {
     "defaultMessage": "<key>Tab</key> zum Einrücken von Themen"
   },

@@ -761,6 +761,9 @@
   "outline-editor.hint-enter": {
     "defaultMessage": "<key>Enter</key> — создать тему"
   },
+  "outline-editor.hint-outdent": {
+    "defaultMessage": "<key>Shift</key> + <key>Tab</key> — уменьшить отступ"
+  },
   "outline-editor.hint-tab": {
     "defaultMessage": "<key>Tab</key> — увеличить отступ"
   },

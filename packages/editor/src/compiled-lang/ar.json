@@ -755,6 +755,36 @@
       "value": " لإنشاء المواضيع"
     }
   ],
+  "outline-editor.hint-outdent": [
+    {
+      "type": 8,
+      "value": "key",
+      "children": [
+        {
+          "type": 0,
+          "value": "Shift"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": " + "
+    },
+    {
+      "type": 8,
+      "value": "key",
+      "children": [
+        {
+          "type": 0,
+          "value": "Tab"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": " لتقليل المسافة البادئة"
+    }
+  ],
   "outline-editor.hint-tab": [
     {
       "type": 8,

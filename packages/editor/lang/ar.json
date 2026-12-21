@@ -761,6 +761,9 @@
   "outline-editor.hint-enter": {
     "defaultMessage": "<key>Enter</key> لإنشاء المواضيع"
   },
+  "outline-editor.hint-outdent": {
+    "defaultMessage": "<key>Shift</key> + <key>Tab</key> لتقليل المسافة البادئة"
+  },
   "outline-editor.hint-tab": {
     "defaultMessage": "<key>Tab</key> لزيادة المسافة البادئة"
   },
