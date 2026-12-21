@@ -1235,17 +1235,26 @@ class Designer extends EventDispispatcher<DesignerEvents> {
   }
 
   /**
-   * Apply layout directly (internal use - no undo history)
-   * @param layout - Layout type
+   * The order of each topic in the current layout, by id.
    * @internal
    */
-  applyLayout(layout: LayoutType): void {
+  getLayoutOrders(): ReadonlyMap<number, number> {
+    return this._eventBussDispatcher.getLayoutManager().getOrders();
+  }
+
+  /**
+   * Apply layout directly (internal use - no undo history)
+   * @param layout - Layout type
+   * @param orders - The orders the topics had in it, to go back to it: see getLayoutOrders
+   * @internal
+   */
+  applyLayout(layout: LayoutType, orders?: ReadonlyMap<number, number>): void {
     const mindmap = this.getMindmap();
     mindmap.setLayout(layout);
 
     // Update layout manager
     const layoutManager = this._eventBussDispatcher.getLayoutManager();
-    layoutManager.setLayoutType(layout);
+    layoutManager.setLayoutType(layout, orders);
 
     // Update orientation on all topics
     // The DragPivot reads orientation from topics when drawing connections

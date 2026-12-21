@@ -24,6 +24,9 @@ class ChangeLayoutCommand extends Command {
 
   private _oldLayout: LayoutType | undefined;
 
+  // The new layout renumbers the topics: undo puts back the orders they had.
+  private _oldOrders: ReadonlyMap<number, number> | undefined;
+
   private _applied: boolean;
 
   constructor(newLayout: LayoutType) {
@@ -40,6 +43,7 @@ class ChangeLayoutCommand extends Command {
 
       // Store the old layout for undo
       this._oldLayout = mindmap.getLayout();
+      this._oldOrders = designer.getLayoutOrders();
 
       console.log(
         `[ChangeLayoutCommand] Executing layout change: ${this._oldLayout} -> ${this._newLayout}`,
@@ -64,11 +68,12 @@ class ChangeLayoutCommand extends Command {
 
       // Restore the old layout
       if (this._oldLayout) {
-        designer.applyLayout(this._oldLayout);
+        designer.applyLayout(this._oldLayout, this._oldOrders);
       }
 
       this._applied = false;
       this._oldLayout = undefined;
+      this._oldOrders = undefined;
     } else {
       throw new Error('ChangeLayoutCommand undo can not be applied.');
     }
