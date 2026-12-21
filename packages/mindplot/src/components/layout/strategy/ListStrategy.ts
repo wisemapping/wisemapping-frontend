@@ -21,6 +21,7 @@ import type Topic from '../../Topic';
 import TopicConfig from '../../TopicConfig';
 import Shape from '../../util/Shape';
 import { LIST_LINE_WIDTH, listSpineOffset } from '../listGeometry';
+import childrenByOrder from './childrenByOrder';
 import type { DropSearch } from './DropSearch';
 import type { AddButtons, ArrowDirection, LayoutStrategy } from './LayoutStrategy';
 import ListDropSearch from './ListDropSearch';
@@ -108,6 +109,11 @@ class ListStrategy implements LayoutStrategy {
     draggedBranch: ReadonlySet<number>,
   ): DropSearch {
     return new ListDropSearch(topics, dragged, draggedBranch);
+  }
+
+  /** All on the same side. */
+  childrenBySide(parent: Topic): Topic[][] {
+    return [childrenByOrder(parent)];
   }
 
   moveSelection(navigator: TopicNavigator, node: Topic, direction: ArrowDirection): boolean {

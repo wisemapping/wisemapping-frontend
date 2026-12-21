@@ -21,6 +21,7 @@ import type SizeType from '../../SizeType';
 import type Topic from '../../Topic';
 import TopicConfig from '../../TopicConfig';
 import BorderDropSearch, { type Border } from './BorderDropSearch';
+import childrenByOrder from './childrenByOrder';
 import type { DropSearch } from './DropSearch';
 import type { AddButtons, ArrowDirection, LayoutStrategy } from './LayoutStrategy';
 import organicVariation from './organicVariation';
@@ -116,6 +117,11 @@ class TreeStrategy implements LayoutStrategy {
     draggedBranch: ReadonlySet<number>,
   ): DropSearch {
     return new TopDropSearch(topics, draggedBranch);
+  }
+
+  /** All on the same side. */
+  childrenBySide(parent: Topic): Topic[][] {
+    return [childrenByOrder(parent)];
   }
 
   moveSelection(navigator: TopicNavigator, node: Topic, direction: ArrowDirection): boolean {

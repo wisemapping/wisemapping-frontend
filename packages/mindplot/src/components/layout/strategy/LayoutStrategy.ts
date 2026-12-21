@@ -35,8 +35,8 @@ export type AddButtons = {
 
 /**
  * All that a layout decides outside the layout manager: where its lines start, end and bend, where
- * a dragged topic may be dropped, what the arrow keys do and where a topic is added from. The
- * position of the topics themselves is the sorter's (see ChildrenSorterStrategy).
+ * a dragged topic may be dropped, how its topics read, what the arrow keys do and where a topic is
+ * added from. The position of the topics themselves is the sorter's (see ChildrenSorterStrategy).
  *
  * There is one per orientation, found with layoutStrategyOf(topic.getOrientation()). The canvas
  * code asks it, and never tests the orientation itself: a new layout is a new strategy, not a new
@@ -93,6 +93,14 @@ export interface LayoutStrategy {
    * @param draggedBranch ids of the dragged topic and of all its branch
    */
   createDropSearch(topics: Topic[], dragged: Topic, draggedBranch: ReadonlySet<number>): DropSearch;
+
+  // --- Reading the map ---
+
+  /**
+   * The children of `parent` as someone reads them: one list per side they sit on, each in order.
+   * A topic moves up and down within its own list, and the outline reads one after the other.
+   */
+  childrenBySide(parent: Topic): Topic[][];
 
   // --- Keyboard and selection ---
 

@@ -18,7 +18,11 @@
 import type { TopicMove } from '../../../src/components/util/topicReorder';
 import resolveTopicMove, { orderedSiblings } from '../../../src/components/util/topicReorder';
 import type Topic from '../../../src/components/Topic';
-import type { LayoutType } from '../../../src/components/layout/LayoutType';
+import {
+  LAYOUT_ORIENTATION,
+  type LayoutType,
+  type OrientationType,
+} from '../../../src/components/layout/LayoutType';
 import LayoutManager from '../../../src/components/layout/LayoutManager';
 
 type Stub = {
@@ -33,7 +37,7 @@ type Stub = {
   getParent(): Topic | undefined;
   getChildren(): Topic[];
   isCentralTopic(): boolean;
-  getModel(): { getMindmap(): { getLayout(): LayoutType } };
+  getOrientation(): OrientationType;
 };
 
 /**
@@ -58,7 +62,7 @@ const node = (
     getParent: () => self.parent as unknown as Topic | undefined,
     getChildren: () => self.children as unknown as Topic[],
     isCentralTopic: () => self.central,
-    getModel: () => ({ getMindmap: () => ({ getLayout: () => self.layout }) }),
+    getOrientation: () => LAYOUT_ORIENTATION[self.layout],
   };
   return self;
 };

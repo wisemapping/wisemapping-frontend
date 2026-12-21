@@ -62,10 +62,10 @@ Every package (and its Playwright and Storybook type checks) extends `tsconfig.s
 
 ## Map layouts (mindplot)
 
-A layout (`mindmap`, `tree`, `list`) is two strategies in `packages/mindplot/src/components/layout/`, and the canvas code does not ask which layout a map has (`util/topicReorder.ts` does, for the even and odd orders of a mind map's two sides):
+A layout (`mindmap`, `tree`, `list`) is two strategies in `packages/mindplot/src/components/layout/`, and nothing outside them asks which layout a map has, the editor included:
 
 - **Where the topics go**: a `NodeLayout` with its sorters (`ListLayout` + `ListSorter`), registered in `LayoutManager`.
-- **What the canvas asks of it**: a `LayoutStrategy` (`strategy/ListStrategy.ts`), registered in `strategy/layoutStrategyOf.ts`: where the lines join the topics and how they bend, the collapse button, the drop search and the drag shadow, the arrow keys, the add buttons.
+- **What the canvas asks of it**: a `LayoutStrategy` (`strategy/ListStrategy.ts`), registered in `strategy/layoutStrategyOf.ts`: where the lines join the topics and how they bend, the collapse button, the drop search and the drag shadow, the arrow keys, the add buttons, and the sides the children read in (`childrenBySide`: a topic moves up and down within its side, and the outline reads one side after the other). Only `layout/mindmapSides.ts` knows that the parity of a main topic's order is its side.
 
 Both registries are `Record`s keyed by the layout type or orientation, so a layout missing from one does not compile. Something new that differs by layout is a member of the strategy, not an `if` on the layout in `Topic`, `TopicConnection` or `DragTopic`. A new layout also needs its orientation in web2d (`types.ts`, the line geometry), its option in the editor's layout selector, and its value in the backend's `mindmap.xsd`.
 

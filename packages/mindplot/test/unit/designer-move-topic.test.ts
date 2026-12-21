@@ -30,7 +30,7 @@ type Stub = {
   getChildren(): Topic[];
   isCentralTopic(): boolean;
   getPosition(): { x: number; y: number };
-  getModel(): { getMindmap(): { getLayout(): string } };
+  getOrientation(): string;
 };
 
 const node = (
@@ -51,7 +51,7 @@ const node = (
     getPosition: () => options.position ?? { x: 10, y: 20 },
     // Tree layout: the fixtures use contiguous orders under the central topic,
     // which in the mindmap layout would put siblings on alternate sides.
-    getModel: () => ({ getMindmap: () => ({ getLayout: () => 'tree' }) }),
+    getOrientation: () => 'vertical',
   };
   return self;
 };

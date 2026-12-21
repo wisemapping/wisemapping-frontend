@@ -48,24 +48,6 @@ export type OutlineRow = {
   hasFeatures: boolean;
 };
 
-const byOrder = (a: Topic, b: Topic): number =>
-  (a.getOrder() ?? Number.MAX_SAFE_INTEGER) - (b.getOrder() ?? Number.MAX_SAFE_INTEGER);
-
-/**
- * The children of `topic`, top to bottom as the outline lists them. Under the central topic of
- * a mind map the children sit on two sides (even orders on the right, odd on the left): the
- * outline reads the right side, then the left, so a topic added after another one on a side
- * is listed right after it.
- */
-export const outlineChildren = (topic: Topic): Topic[] => {
-  const children = [...topic.getChildren()].sort(byOrder);
-  if (!topic.isCentralTopic() || topic.getModel().getMindmap().getLayout() !== 'mindmap') {
-    return children;
-  }
-  const isRight = (child: Topic) => (child.getOrder() ?? 0) % 2 === 0;
-  return [...children.filter(isRight), ...children.filter((child) => !isRight(child))];
-};
-
 const describe = (topic: Topic, level: number, collapsed: boolean): OutlineRow => {
   const model = topic.getModel();
   const iconUrls: string[] = [];
@@ -128,7 +110,7 @@ export const buildOutlineRows = (
       (collapsedOverride.get(topic.getId()) ?? topic.areChildrenShrunken());
     rows.push(describe(topic, level, collapsed));
     if (!collapsed) {
-      outlineChildren(topic).forEach((child) => visit(child, level + 1));
+      topic.getChildrenInReadingOrder().forEach((child) => visit(child, level + 1));
     }
   };
   const roots = designer

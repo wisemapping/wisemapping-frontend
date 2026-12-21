@@ -60,6 +60,7 @@ import type Theme from './theme/Theme';
 import type TopicShape from './shape/TopicShape';
 import TopicShapeFactory from './shape/TopicShapeFactory';
 import type { OrientationType } from './layout/LayoutType';
+import layoutStrategyOf from './layout/strategy/layoutStrategyOf';
 
 const ICON_SCALING_FACTOR = 1.3;
 
@@ -1267,6 +1268,14 @@ abstract class Topic extends NodeGraph {
   removeChild(child: Topic): void {
     const children = this.getChildren();
     this._children = children.filter((c) => c !== child);
+  }
+
+  /**
+   * The children as someone reads them: the ones on one side of the topic and then those on the
+   * other, each in order (see LayoutStrategy.childrenBySide). The outline lists them so.
+   */
+  getChildrenInReadingOrder(): Topic[] {
+    return layoutStrategyOf(this.getOrientation()).childrenBySide(this).flat();
   }
 
   getChildren(): Topic[] {

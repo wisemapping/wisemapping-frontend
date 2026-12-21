@@ -19,6 +19,7 @@ import { $assert } from '../util/assert';
 import type PositionType from '../PositionType';
 import AbstractBasicSorter from './AbstractBasicSorter';
 import type { SorterPrediction } from './ChildrenSorterStrategy';
+import { sideOfOrder, splitBySide } from './mindmapSides';
 import type Node from './Node';
 import type RootedTreeSet from './RootedTreeSet';
 import { sideOf } from '../util/side';
@@ -28,11 +29,9 @@ class BalancedSorter extends AbstractBasicSorter {
 
   private static INTERNODE_HORIZONTAL_PADDING = 30;
 
-  /** The right side (even orders) and then the left one, each from top to bottom. */
+  /** The right side and then the left one, each from top to bottom. */
   override inReadingOrder(children: Node[]): Node[] {
-    const sorted = super.inReadingOrder(children);
-    const isRight = (child: Node) => (child.getOrder() ?? 0) % 2 === 0;
-    return [...sorted.filter(isRight), ...sorted.filter((child) => !isRight(child))];
+    return splitBySide(super.inReadingOrder(children)).flat();
   }
 
   predict(
@@ -67,7 +66,7 @@ class BalancedSorter extends AbstractBasicSorter {
       order = sideOf(position.x, rootNode.getPosition().x) > 0 ? 0 : 1;
     }
 
-    const direction = order % 2 === 0 ? 1 : -1;
+    const direction = sideOfOrder(order);
 
     // Exclude the dragged node (if set)
     const children = this._getChildrenForOrder(parent, graph, order).filter(
@@ -206,7 +205,7 @@ class BalancedSorter extends AbstractBasicSorter {
     let totalNHeight = 0;
 
     heights.forEach((elem) => {
-      if (elem.order % 2 === 0) {
+      if (sideOfOrder(elem.order) > 0) {
         totalPHeight += elem.height;
       } else {
         totalNHeight += elem.height;
@@ -219,7 +218,7 @@ class BalancedSorter extends AbstractBasicSorter {
     // Calculate the offsets ...
     const result = new Map<number, PositionType>();
     heights.forEach((height) => {
-      const direction = height.order % 2 ? -1 : 1;
+      const direction = sideOfOrder(height.order);
 
       if (direction > 0) {
         psum -= height.height;
@@ -262,7 +261,7 @@ class BalancedSorter extends AbstractBasicSorter {
   }
 
   getChildDirection(_treeSet: RootedTreeSet, child: Node): 1 | -1 {
-    return (child.getOrder() ?? 0) % 2 === 0 ? 1 : -1;
+    return sideOfOrder(child.getOrder());
   }
 
   override getOrderAfter(order: number): number {
