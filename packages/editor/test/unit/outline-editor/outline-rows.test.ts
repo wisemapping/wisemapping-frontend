@@ -22,10 +22,7 @@ jest.mock('@wisemapping/mindplot', () => ({
   SvgImageIcon: { getImageUrl: (id: string) => `/icons/${id}.svg` },
 }));
 
-import {
-  buildOutlineRows,
-  outlineChildren,
-} from '../../../src/components/outline-editor/outline-rows';
+import { buildOutlineRows } from '../../../src/components/outline-editor/outline-rows';
 
 type Feature = { type: string; id?: string; url?: string };
 
@@ -50,10 +47,12 @@ const topic = (id: number, options: StubOptions = {}, children: Topic[] = []): T
     isCentralTopic: () => options.central === true,
     getParent: (): Topic | undefined => undefined,
     getChildren: () => children,
+    // As the layout reads them: by order here. A mind map's two sides are mindplot's to tell.
+    getChildrenInReadingOrder: () =>
+      [...children].sort((a, b) => (a.getOrder() ?? 0) - (b.getOrder() ?? 0)),
     areChildrenShrunken: () => options.collapsed === true,
     getModel: () => ({
       getText: () => ('text' in options ? options.text : `T${id}`),
-      getMindmap: () => ({ getLayout: () => layout }),
       getImageEmojiChar: () => options.imageEmoji,
       getImageUrl: () => options.imageUrl,
       getImageGalleryIconName: () => options.galleryIcon,
@@ -74,8 +73,6 @@ const topic = (id: number, options: StubOptions = {}, children: Topic[] = []): T
   return self;
 };
 
-let layout = 'mindmap';
-
 const designerOf = (...roots: Topic[]): Designer => {
   const all: Topic[] = [];
   const collect = (node: Topic) => {
@@ -92,34 +89,21 @@ const designerOf = (...roots: Topic[]): Designer => {
 const texts = (designer: Designer) =>
   buildOutlineRows(designer).map((row) => `${'  '.repeat(row.level - 1)}${row.text}`);
 
-beforeEach(() => {
-  layout = 'mindmap';
-});
-
-describe('outlineChildren', () => {
-  it('lists the right side of a mind map first, then the left one, each by order', () => {
-    // Even orders are on the right, odd ones on the left.
-    const central = topic(0, { central: true }, [
-      topic(1, { order: 3 }),
-      topic(2, { order: 0 }),
-      topic(3, { order: 1 }),
-      topic(4, { order: 2 }),
-    ]);
-
-    expect(outlineChildren(central).map((child) => child.getId())).toEqual([2, 4, 3, 1]);
-  });
-
-  it('lists the children in order elsewhere', () => {
-    layout = 'tree';
-    const central = topic(0, { central: true }, [topic(1, { order: 1 }), topic(2, { order: 0 })]);
-    const branch = topic(5, { order: 0 }, [topic(6, { order: 2 }), topic(7, { order: 1 })]);
-
-    expect(outlineChildren(central).map((child) => child.getId())).toEqual([2, 1]);
-    expect(outlineChildren(branch).map((child) => child.getId())).toEqual([7, 6]);
-  });
-});
-
 describe('buildOutlineRows', () => {
+  it('lists the children in the order the layout reads them, not as they were added', () => {
+    const central = topic(0, { central: true }, [
+      topic(1, { order: 0 }),
+      topic(2, { order: 1 }),
+      topic(3, { order: 2 }),
+    ]);
+    // A mind map reads its right side (1, 3) before its left one (2).
+    const [first, second, third] = central.getChildren();
+    (central as unknown as { getChildrenInReadingOrder: () => Topic[] }).getChildrenInReadingOrder =
+      () => [first!, third!, second!];
+
+    expect(texts(designerOf(central))).toEqual(['T0', '  T1', '  T3', '  T2']);
+  });
+
   it('lists the central topic, then its branch depth first, then floating topics', () => {
     const central = topic(0, { central: true }, [
       topic(1, { order: 0 }, [topic(11, { order: 0 }), topic(12, { order: 1 })]),

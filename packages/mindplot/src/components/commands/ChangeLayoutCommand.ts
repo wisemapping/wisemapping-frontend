@@ -24,6 +24,9 @@ class ChangeLayoutCommand extends Command {
 
   private _oldLayout: LayoutType | undefined;
 
+  // The new layout renumbers the topics: undo puts back the orders they had.
+  private _oldOrders: ReadonlyMap<number, number> | undefined;
+
   private _applied: boolean;
 
   constructor(newLayout: LayoutType) {
@@ -40,15 +43,7 @@ class ChangeLayoutCommand extends Command {
 
       // Store the old layout for undo
       this._oldLayout = mindmap.getLayout();
-
-      console.log(
-        `[ChangeLayoutCommand] Executing layout change: ${this._oldLayout} -> ${this._newLayout}`,
-      );
-
-      // Track tree/org layout selection
-      if (this._newLayout === 'tree') {
-        console.log('[ChangeLayoutCommand] TREE (org) layout is being applied');
-      }
+      this._oldOrders = designer.getLayoutOrders();
 
       // Apply the new layout
       designer.applyLayout(this._newLayout);
@@ -63,17 +58,14 @@ class ChangeLayoutCommand extends Command {
     if (this._applied) {
       const { designer } = commandContext;
 
-      console.log(
-        `[ChangeLayoutCommand] Undoing layout change: ${this._newLayout} -> ${this._oldLayout}`,
-      );
-
       // Restore the old layout
       if (this._oldLayout) {
-        designer.applyLayout(this._oldLayout);
+        designer.applyLayout(this._oldLayout, this._oldOrders);
       }
 
       this._applied = false;
       this._oldLayout = undefined;
+      this._oldOrders = undefined;
     } else {
       throw new Error('ChangeLayoutCommand undo can not be applied.');
     }

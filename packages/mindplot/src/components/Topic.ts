@@ -60,6 +60,7 @@ import type Theme from './theme/Theme';
 import type TopicShape from './shape/TopicShape';
 import TopicShapeFactory from './shape/TopicShapeFactory';
 import type { OrientationType } from './layout/LayoutType';
+import layoutStrategyOf from './layout/strategy/layoutStrategyOf';
 
 const ICON_SCALING_FACTOR = 1.3;
 
@@ -1269,6 +1270,14 @@ abstract class Topic extends NodeGraph {
     this._children = children.filter((c) => c !== child);
   }
 
+  /**
+   * The children as someone reads them: the ones on one side of the topic and then those on the
+   * other, each in order (see LayoutStrategy.childrenBySide). The outline lists them so.
+   */
+  getChildrenInReadingOrder(): Topic[] {
+    return layoutStrategyOf(this.getOrientation()).childrenBySide(this).flat();
+  }
+
   getChildren(): Topic[] {
     let result = this._children;
     if (result === undefined) {
@@ -1523,11 +1532,8 @@ abstract class Topic extends NodeGraph {
         textShape.setPosition(padding + iconGroupWith + textIconSpacing, positioning.textY);
         iconGroup.setPosition(padding, positioning.iconY);
 
-        // Show emoji, but only show text if this specific topic is not being edited
-        this._imageEmojiFeature.setVisibility(true);
-        const isThisTopicBeingEdited =
-          this._getTopicEventDispatcher()?.isEditingTopic(this) ?? false;
-        textShape.setVisibility(!isThisTopicBeingEdited);
+        this._imageEmojiFeature.setVisibility(this.isVisible());
+        textShape.setVisibility(this.showsText());
       } else if (hasSVG) {
         // Setup delete widget for SVG
         this._imageSVGFeature.buildRemoveTip();
@@ -1536,16 +1542,10 @@ abstract class Topic extends NodeGraph {
         textShape.setPosition(padding + iconGroupWith + textIconSpacing, positioning.textY);
         iconGroup.setPosition(padding, positioning.iconY);
 
-        // Show SVG, but only show text if this specific topic is not being edited
-        const isThisTopicBeingEdited =
-          this._getTopicEventDispatcher()?.isEditingTopic(this) ?? false;
-        textShape.setVisibility(!isThisTopicBeingEdited);
+        textShape.setVisibility(this.showsText());
       } else {
         // Default positioning for shapes without emoji or SVG
-        // Only show text if this specific topic is not being edited
-        const isThisTopicBeingEdited =
-          this._getTopicEventDispatcher()?.isEditingTopic(this) ?? false;
-        textShape.setVisibility(!isThisTopicBeingEdited);
+        textShape.setVisibility(this.showsText());
         iconGroup.setPosition(padding, positioning.iconY);
         textShape.setPosition(padding + iconGroupWith + textIconSpacing, positioning.textY);
       }
@@ -1570,6 +1570,15 @@ abstract class Topic extends NodeGraph {
         this.getChildren().forEach((t) => t.redraw(variant, true));
       }
     }
+  }
+
+  /**
+   * Whether the text is drawn. Not in a collapsed branch, whose topics are redrawn too (a change of
+   * the layout or the theme redraws them all), nor under the text editor while it is open.
+   */
+  private showsText(): boolean {
+    const isBeingEdited = this._getTopicEventDispatcher()?.isEditingTopic(this) ?? false;
+    return this.isVisible() && this.getShapeType() !== 'image' && !isBeingEdited;
   }
 
   /**

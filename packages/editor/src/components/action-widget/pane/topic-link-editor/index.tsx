@@ -32,7 +32,7 @@ import { useIntl } from 'react-intl';
  */
 const TopicLinkEditor = (props: {
   closeModal: () => void;
-  urlModel: NodeProperty<string>;
+  urlModel: NodeProperty<string | undefined>;
 }): ReactElement => {
   const [url, setUrl] = useState<string>(props.urlModel.getValue() || '');
   const intl = useIntl();
@@ -40,10 +40,7 @@ const TopicLinkEditor = (props: {
   const submitHandler = () => {
     if (checkURL(url)) {
       props.closeModal();
-      const setValue = props.urlModel.setValue;
-      if (setValue) {
-        setValue(url);
-      }
+      props.urlModel.setValue(url);
     }
   };
 
@@ -128,7 +125,7 @@ const TopicLinkEditor = (props: {
         }}
       />
       <SaveAndDelete
-        model={props.urlModel as NodeProperty<string | undefined>}
+        model={props.urlModel}
         closeModal={props.closeModal}
         submitHandler={submitHandler}
       />

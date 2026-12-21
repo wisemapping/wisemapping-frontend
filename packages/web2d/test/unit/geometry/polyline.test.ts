@@ -21,6 +21,7 @@ import {
   STRAIGHT_TOLERANCE_PX,
   buildChamferedElbowPath,
   buildMiddleStraightPath,
+  buildElbowPath,
   chamferedElbowPoints,
   elbowPoints,
   isWithinStraightTolerance,
@@ -218,6 +219,58 @@ describe('geometry/polyline buildMiddleStraightPath', () => {
   it('writes NaN through, rather than throwing', () => {
     expect(buildMiddleStraightPath(0, 0, NaN, 100, 'horizontal')).toBe(
       '0, 0 NaN, 0 NaN, 100 NaN, 100',
+    );
+  });
+});
+
+/** The indented list: down from the parent, then right to the child, with one corner. */
+describe('geometry/polyline indented', () => {
+  const CHILD = { x: 20, y: 60 };
+
+  it('is never drawn straight, however close its ends are', () => {
+    expect(isWithinStraightTolerance(0, 0, 0, 0, 'indented')).toBe(false);
+    expect(isWithinStraightTolerance(0, 0, 100, 2, 'indented')).toBe(false);
+    expect(isWithinStraightTolerance(0, 0, 2, 100, 'indented')).toBe(false);
+  });
+
+  it('the elbow turns under the start, level with the end', () => {
+    expect(elbowPoints(O, CHILD, 'indented')).toEqual([O, { x: 0, y: 60 }, CHILD]);
+  });
+
+  it.each([
+    [20, 60],
+    [-20, 60],
+    [20, -60],
+    [-20, -60],
+  ])('the chamfer cuts the corner, going to (%i, %i)', (x, y) => {
+    expect(chamferedElbowPoints(O, { x, y }, 5, 'indented')).toEqual([
+      O,
+      { x: 0, y: y - 5 * Math.sign(y) },
+      { x: 5 * Math.sign(x), y },
+      { x, y },
+    ]);
+  });
+
+  it('the chamfer takes at most the shorter leg, so the line never turns back', () => {
+    expect(chamferedElbowPoints(O, { x: 4, y: 60 }, 10, 'indented')).toEqual([
+      O,
+      { x: 0, y: 56 },
+      { x: 4, y: 60 },
+      { x: 4, y: 60 },
+    ]);
+    expect(chamferedElbowPoints(O, { x: 20, y: 3 }, 10, 'indented')[1]).toEqual({ x: 0, y: 0 });
+  });
+
+  it('stays on the point for a zero length', () => {
+    expect(elbowPoints(O, O, 'indented')).toEqual([O, O, O]);
+    expect(chamferedElbowPoints(O, O, 5, 'indented')).toEqual([O, O, O, O]);
+  });
+
+  it('every style is written as points', () => {
+    expect(buildElbowPath(0, 0, 20.5, 60, 'indented')).toBe('0, 0 0, 60 20.5, 60');
+    expect(buildMiddleStraightPath(0, 0, 20.5, 60, 'indented')).toBe('0, 0 0, 60 20.5, 60');
+    expect(buildChamferedElbowPath(0, 0, 20, 60, 5, 'indented')).toBe(
+      '0.0, 0.0 0.0, 55.0 5.0, 60.0 20.0, 60.0',
     );
   });
 });

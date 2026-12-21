@@ -663,6 +663,18 @@
       "value": "Вибрати макет"
     }
   ],
+  "layout.list.description": [
+    {
+      "type": 0,
+      "value": "Одна тема в рядку, кожна гілка з відступом під своєю темою. Найкраще для нотаток, списків завдань і довгих гілок."
+    }
+  ],
+  "layout.list.name": [
+    {
+      "type": 0,
+      "value": "Список"
+    }
+  ],
   "layout.mindmap.description": [
     {
       "type": 0,
@@ -739,16 +751,78 @@
       "value": "Має посилання"
     }
   ],
-  "outline-editor.has-note": [
+  "outline-editor.hint-enter": [
+    {
+      "type": 8,
+      "value": "key",
+      "children": [
+        {
+          "type": 0,
+          "value": "Enter"
+        }
+      ]
+    },
     {
       "type": 0,
-      "value": "Має нотатку"
+      "value": " — створити тему"
+    }
+  ],
+  "outline-editor.hint-outdent": [
+    {
+      "type": 8,
+      "value": "key",
+      "children": [
+        {
+          "type": 0,
+          "value": "Shift"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": " + "
+    },
+    {
+      "type": 8,
+      "value": "key",
+      "children": [
+        {
+          "type": 0,
+          "value": "Tab"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": " — зменшити відступ"
+    }
+  ],
+  "outline-editor.hint-tab": [
+    {
+      "type": 8,
+      "value": "key",
+      "children": [
+        {
+          "type": 0,
+          "value": "Tab"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": " — збільшити відступ"
     }
   ],
   "outline-editor.label": [
     {
       "type": 0,
       "value": "Структура карти"
+    }
+  ],
+  "outline-editor.open-note": [
+    {
+      "type": 0,
+      "value": "Відкрити нотатку"
     }
   ],
   "outline-editor.placeholder": [

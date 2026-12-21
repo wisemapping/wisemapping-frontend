@@ -29,7 +29,7 @@ export default {
     },
     orientation: {
       control: { type: 'select' },
-      options: ['horizontal', 'vertical'],
+      options: ['horizontal', 'vertical', 'indented'],
     },
     strokeColor: { control: 'color' },
     strokeStyle: {
@@ -125,4 +125,32 @@ VerticalCurved.args = {
   strokeColor: 'blue',
   style: 'Curved',
   orientation: 'vertical',
+};
+
+// Indented orientation (list layout): down from the parent, then right to the child.
+export const IndentedStraight = Template.bind({});
+IndentedStraight.args = {
+  strokeWidth: 1,
+  strokeStyle: 'solid',
+  strokeColor: 'blue',
+  style: 'Straight',
+  orientation: 'indented',
+};
+
+export const IndentedMiddleCurved = Template.bind({});
+IndentedMiddleCurved.args = {
+  strokeWidth: 1,
+  strokeStyle: 'solid',
+  strokeColor: 'blue',
+  style: 'MiddleCurved',
+  orientation: 'indented',
+};
+
+export const IndentedCurved = Template.bind({});
+IndentedCurved.args = {
+  strokeWidth: 1,
+  strokeStyle: 'solid',
+  strokeColor: 'blue',
+  style: 'Curved',
+  orientation: 'indented',
 };

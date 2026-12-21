@@ -663,6 +663,18 @@
       "value": "Scegli layout"
     }
   ],
+  "layout.list.description": [
+    {
+      "type": 0,
+      "value": "Un argomento per riga, con ogni ramo rientrato sotto il suo argomento. Ideale per appunti, elenchi di attività e rami lunghi."
+    }
+  ],
+  "layout.list.name": [
+    {
+      "type": 0,
+      "value": "Elenco"
+    }
+  ],
   "layout.mindmap.description": [
     {
       "type": 0,
@@ -739,16 +751,78 @@
       "value": "Ha un link"
     }
   ],
-  "outline-editor.has-note": [
+  "outline-editor.hint-enter": [
+    {
+      "type": 8,
+      "value": "key",
+      "children": [
+        {
+          "type": 0,
+          "value": "Enter"
+        }
+      ]
+    },
     {
       "type": 0,
-      "value": "Ha nota"
+      "value": " per creare argomenti"
+    }
+  ],
+  "outline-editor.hint-outdent": [
+    {
+      "type": 8,
+      "value": "key",
+      "children": [
+        {
+          "type": 0,
+          "value": "Shift"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": " + "
+    },
+    {
+      "type": 8,
+      "value": "key",
+      "children": [
+        {
+          "type": 0,
+          "value": "Tab"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": " per ridurre il rientro"
+    }
+  ],
+  "outline-editor.hint-tab": [
+    {
+      "type": 8,
+      "value": "key",
+      "children": [
+        {
+          "type": 0,
+          "value": "Tab"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": " per aumentare il rientro"
     }
   ],
   "outline-editor.label": [
     {
       "type": 0,
       "value": "Struttura della mappa"
+    }
+  ],
+  "outline-editor.open-note": [
+    {
+      "type": 0,
+      "value": "Apri la nota"
     }
   ],
   "outline-editor.placeholder": [

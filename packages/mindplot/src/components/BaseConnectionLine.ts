@@ -79,7 +79,7 @@ abstract class BaseConnectionLine<L extends Line = Line> {
         (line as PolyLine).setStyle('Straight');
         break;
       case LineType.THIN_CURVED:
-        line = BaseConnectionLine.createCurvedLine(10);
+        line = BaseConnectionLine.createCurvedLine(BaseConnectionLine.THIN_CURVE_WIDTH);
         break;
       case LineType.THICK_CURVED:
         line = BaseConnectionLine.createCurvedLine(this.getLineWidth());
@@ -104,7 +104,9 @@ abstract class BaseConnectionLine<L extends Line = Line> {
     return line;
   }
 
-  /** A curved line of `width` (the thin curve is 10). */
+  protected static readonly THIN_CURVE_WIDTH = 10;
+
+  /** A curved line of `width`. */
   protected static createCurvedLine(width: number): CurvedLine {
     const line = new CurvedLine();
     line.setWidth(width);

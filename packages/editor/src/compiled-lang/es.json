@@ -663,6 +663,18 @@
       "value": "Elegir Diseño"
     }
   ],
+  "layout.list.description": [
+    {
+      "type": 0,
+      "value": "Un tema por fila, con cada rama sangrada debajo de su tema. Ideal para notas, listas de tareas y ramas largas."
+    }
+  ],
+  "layout.list.name": [
+    {
+      "type": 0,
+      "value": "Lista"
+    }
+  ],
   "layout.mindmap.description": [
     {
       "type": 0,
@@ -739,16 +751,78 @@
       "value": "Tiene un enlace"
     }
   ],
-  "outline-editor.has-note": [
+  "outline-editor.hint-enter": [
+    {
+      "type": 8,
+      "value": "key",
+      "children": [
+        {
+          "type": 0,
+          "value": "Enter"
+        }
+      ]
+    },
     {
       "type": 0,
-      "value": "Tiene nota"
+      "value": " para crear temas"
+    }
+  ],
+  "outline-editor.hint-outdent": [
+    {
+      "type": 8,
+      "value": "key",
+      "children": [
+        {
+          "type": 0,
+          "value": "Shift"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": " + "
+    },
+    {
+      "type": 8,
+      "value": "key",
+      "children": [
+        {
+          "type": 0,
+          "value": "Tab"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": " para quitar sangría"
+    }
+  ],
+  "outline-editor.hint-tab": [
+    {
+      "type": 8,
+      "value": "key",
+      "children": [
+        {
+          "type": 0,
+          "value": "Tab"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": " para aplicar sangría"
     }
   ],
   "outline-editor.label": [
     {
       "type": 0,
       "value": "Esquema del mapa"
+    }
+  ],
+  "outline-editor.open-note": [
+    {
+      "type": 0,
+      "value": "Abrir la nota"
     }
   ],
   "outline-editor.placeholder": [

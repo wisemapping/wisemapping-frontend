@@ -663,6 +663,18 @@
       "value": "レイアウトを選択"
     }
   ],
+  "layout.list.description": [
+    {
+      "type": 0,
+      "value": "1 行に 1 トピック。各ブランチは親トピックの下にインデントされます。メモ、タスクリスト、長いブランチに最適です。"
+    }
+  ],
+  "layout.list.name": [
+    {
+      "type": 0,
+      "value": "リスト"
+    }
+  ],
   "layout.mindmap.description": [
     {
       "type": 0,
@@ -739,16 +751,78 @@
       "value": "リンクあり"
     }
   ],
-  "outline-editor.has-note": [
+  "outline-editor.hint-enter": [
+    {
+      "type": 8,
+      "value": "key",
+      "children": [
+        {
+          "type": 0,
+          "value": "Enter"
+        }
+      ]
+    },
     {
       "type": 0,
-      "value": "ノートがあります"
+      "value": " でトピックを作成"
+    }
+  ],
+  "outline-editor.hint-outdent": [
+    {
+      "type": 8,
+      "value": "key",
+      "children": [
+        {
+          "type": 0,
+          "value": "Shift"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": " + "
+    },
+    {
+      "type": 8,
+      "value": "key",
+      "children": [
+        {
+          "type": 0,
+          "value": "Tab"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": " でインデント解除"
+    }
+  ],
+  "outline-editor.hint-tab": [
+    {
+      "type": 8,
+      "value": "key",
+      "children": [
+        {
+          "type": 0,
+          "value": "Tab"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": " でインデント"
     }
   ],
   "outline-editor.label": [
     {
       "type": 0,
       "value": "マップのアウトライン"
+    }
+  ],
+  "outline-editor.open-note": [
+    {
+      "type": 0,
+      "value": "ノートを開く"
     }
   ],
   "outline-editor.placeholder": [

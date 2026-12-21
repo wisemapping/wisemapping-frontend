@@ -15,19 +15,13 @@
  *   See the License for the specific language governing permissions and
  *   limitations under the License.
  */
-import {
-  Point,
-  CurvedLine,
-  Rect,
-  defaultControlPoints,
-  isWithinStraightTolerance,
-} from '@wisemapping/web2d';
+import { Point, CurvedLine, Rect } from '@wisemapping/web2d';
 import { $assert } from './util/assert';
 import type PositionType from './PositionType';
 
 import type SizeType from './SizeType';
 import type Topic from './Topic';
-import Shape from './util/Shape';
+import layoutStrategyOf from './layout/strategy/layoutStrategyOf';
 import type Canvas from './Canvas';
 import type CanvasElement from './CanvasElement';
 
@@ -102,22 +96,8 @@ class DragPivot implements CanvasElement {
     const targetPosition = targetTopic.getPosition();
     const line = this._getConnectionLine();
 
-    // Update Line position based on orientation
-    const orientation = targetTopic.getOrientation();
-    let pivotPoint: PositionType;
-
-    if (orientation === 'vertical') {
-      // Tree layout: connect from top center of pivot (going up to parent)
-      pivotPoint = {
-        x: position.x,
-        y: position.y - size.height / 2,
-      };
-    } else {
-      // Mindmap layout: connect from left or right side
-      const isAtRight = Shape.isAtRight(targetPosition, position);
-      pivotPoint = Shape.calculateRectConnectionPoint(position, size, isAtRight);
-    }
-
+    const strategy = layoutStrategyOf(targetTopic.getOrientation());
+    const pivotPoint = strategy.pivotConnectionPoint(position, size, targetPosition);
     line?.setFrom(pivotPoint.x, pivotPoint.y);
 
     // Update rect position
@@ -130,33 +110,11 @@ class DragPivot implements CanvasElement {
     const targetPoint = targetTopic.workoutIncomingConnectionPoint(pivotPoint);
     line?.setTo(targetPoint.x, targetPoint.y);
 
-    // Set control points based on orientation
+    // Bent as TopicConnection draws it, but from the pivot to the parent.
     if (line) {
-      // Ends at (almost) the same height, as TopicConnection draws it: control points on the
-      // chord, so the line is straight.
-      if (
-        isWithinStraightTolerance(
-          pivotPoint.x,
-          pivotPoint.y,
-          targetPoint.x,
-          targetPoint.y,
-          orientation,
-        )
-      ) {
-        const [src, dest] = defaultControlPoints(pivotPoint, targetPoint);
-        line.setSrcControlPoint(new Point(src.x, src.y));
-        line.setDestControlPoint(new Point(dest.x, dest.y));
-      } else if (orientation === 'vertical') {
-        // Vertical orientation: control points based on Y distance
-        const deltaY = (targetPoint.y - pivotPoint.y) / 3;
-        line.setSrcControlPoint(new Point(0, deltaY));
-        line.setDestControlPoint(new Point(0, -deltaY));
-      } else {
-        // Horizontal orientation: control points based on X distance
-        const deltaX = (targetPoint.x - pivotPoint.x) / 3;
-        line.setSrcControlPoint(new Point(deltaX, 0));
-        line.setDestControlPoint(new Point(-deltaX, 0));
-      }
+      const [atTarget, atPivot] = strategy.curveControlPoints(targetPoint, pivotPoint, false);
+      line.setSrcControlPoint(new Point(atPivot.x, atPivot.y));
+      line.setDestControlPoint(new Point(atTarget.x, atTarget.y));
     }
   }
 

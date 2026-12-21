@@ -608,6 +608,12 @@
   "layout-selector.title": {
     "defaultMessage": "レイアウトを選択"
   },
+  "layout.list.description": {
+    "defaultMessage": "1 行に 1 トピック。各ブランチは親トピックの下にインデントされます。メモ、タスクリスト、長いブランチに最適です。"
+  },
+  "layout.list.name": {
+    "defaultMessage": "リスト"
+  },
   "layout.mindmap.description": {
     "defaultMessage": "両側に均衡した枝を持つ水平レイアウト。従来のマインドマッピングやブレインストーミングに最適。"
   },
@@ -752,17 +758,26 @@
   "outline-editor.expand": {
     "defaultMessage": "展開"
   },
-  "outline-editor.has-note": {
-    "defaultMessage": "ノートがあります"
-  },
   "outline-editor.has-link": {
     "defaultMessage": "リンクあり"
   },
   "outline-editor.has-image": {
     "defaultMessage": "画像あり"
   },
+  "outline-editor.hint-enter": {
+    "defaultMessage": "<key>Enter</key> でトピックを作成"
+  },
+  "outline-editor.hint-outdent": {
+    "defaultMessage": "<key>Shift</key> + <key>Tab</key> でインデント解除"
+  },
+  "outline-editor.hint-tab": {
+    "defaultMessage": "<key>Tab</key> でインデント"
+  },
   "outline-editor.label": {
     "defaultMessage": "マップのアウトライン"
+  },
+  "outline-editor.open-note": {
+    "defaultMessage": "ノートを開く"
   },
   "outline-editor.placeholder": {
     "defaultMessage": "トピックを入力"

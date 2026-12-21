@@ -60,10 +60,7 @@ const TopicIconEditor = ({ closeModal, iconModel }: TopicIconEditorProps): React
 
   const handleEmojiSelect = (emoji: EmojiClickData) => {
     const emojiChar = emoji.emoji;
-    const setValue = iconModel.setValue;
-    if (setValue) {
-      setValue(`emoji:${emojiChar}`);
-    }
+    iconModel.setValue(`emoji:${emojiChar}`);
   };
 
   return (

@@ -28,6 +28,7 @@ import path from 'path';
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import LayoutManager from '../../../src/components/layout/LayoutManager';
 import AbstractBasicSorter from '../../../src/components/layout/AbstractBasicSorter';
+import ListSorter from '../../../src/components/layout/ListSorter';
 import TreeSorter from '../../../src/components/layout/TreeSorter';
 import RootedTreeSet from '../../../src/components/layout/RootedTreeSet';
 import type { LayoutType } from '../../../src/components/layout/LayoutType';
@@ -66,12 +67,14 @@ const build = (layoutType: LayoutType) => {
 
 describe('layout pass work (bug3.wxml, 278 topics)', () => {
   let heights: jest.SpiedFunction<AbstractBasicSorter['_computeChildrenHeight']>;
+  let listHeights: jest.SpiedFunction<ListSorter['_computeChildrenHeight']>;
   let widths: jest.SpiedFunction<(...args: unknown[]) => number>;
   let updates: jest.SpiedFunction<RootedTreeSet['updateBranchPosition']>;
   let shifts: jest.SpiedFunction<RootedTreeSet['shiftBranchPosition']>;
 
   beforeEach(() => {
     heights = jest.spyOn(AbstractBasicSorter.prototype, '_computeChildrenHeight');
+    listHeights = jest.spyOn(ListSorter.prototype, '_computeChildrenHeight');
     widths = jest.spyOn(
       TreeSorter.prototype as unknown as { _computeChildrenWidth: (...args: unknown[]) => number },
       '_computeChildrenWidth',
@@ -85,15 +88,16 @@ describe('layout pass work (bug3.wxml, 278 topics)', () => {
   });
 
   const work = (pass: () => void) => {
-    [heights, widths, updates, shifts].forEach((spy) => spy.mockClear());
+    [heights, listHeights, widths, updates, shifts].forEach((spy) => spy.mockClear());
     pass();
     return {
-      measured: heights.mock.calls.length + widths.mock.calls.length,
+      measured:
+        heights.mock.calls.length + listHeights.mock.calls.length + widths.mock.calls.length,
       moved: updates.mock.calls.length + shifts.mock.calls.length,
     };
   };
 
-  it.each(['mindmap', 'tree'] as LayoutType[])(
+  it.each(['mindmap', 'tree', 'list'] as LayoutType[])(
     '%s: a pass that changes nothing measures each branch once and moves nothing',
     (layoutType) => {
       const { manager, ids } = build(layoutType);
@@ -107,14 +111,14 @@ describe('layout pass work (bug3.wxml, 278 topics)', () => {
     },
   );
 
-  it.each(['mindmap', 'tree'] as LayoutType[])(
+  it.each(['mindmap', 'tree', 'list'] as LayoutType[])(
     '%s: a change that moves one leaf walks that leaf only',
     (layoutType) => {
       const { manager, tree, ids } = build(layoutType);
       manager.layout(true);
 
       // A leaf deep in the first branch. Across the axis its siblings are laid out on (wider in
-      // the mind map, taller in the tree) it moves, and nothing else does.
+      // the mind map and the list, taller in the tree) it moves, and nothing else does.
       let leaf = tree.children[0]!;
       while (leaf.children.length > 0) {
         leaf = leaf.children[0]!;
@@ -122,9 +126,9 @@ describe('layout pass work (bug3.wxml, 278 topics)', () => {
       const size = manager.find(leaf.id).getSize();
       manager.updateNodeSize(
         leaf.id,
-        layoutType === 'mindmap'
-          ? { width: size.width + 100, height: size.height }
-          : { width: size.width, height: size.height + 100 },
+        layoutType === 'tree'
+          ? { width: size.width, height: size.height + 100 }
+          : { width: size.width + 100, height: size.height },
       );
       const events: number[] = [];
       manager.addEvent('change', (event: { getId(): number }) => events.push(event.getId()));

@@ -21,7 +21,7 @@ import RichTextNoteEditor from '../../components/action-widget/pane/rich-text-no
 import NodeProperty from '../model/node-property';
 
 const linkContent = (
-  linkModel: NodeProperty<string>,
+  linkModel: NodeProperty<string | undefined>,
   closeModal: () => void,
 ): React.ReactElement => {
   return <TopicLinkEditor closeModal={closeModal} urlModel={linkModel}></TopicLinkEditor>;

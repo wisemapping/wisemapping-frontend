@@ -20,7 +20,7 @@ import type { Orientation } from '../types';
 
 /*
  * The arc connector of ArcLine: a cubic curve that leaves the source along the cross axis and
- * reaches the target along the main axis.
+ * reaches the target along the main axis. An indented one leaves along y and arrives along x.
  */
 
 /** Coordinates are written with 1 decimal (a negative zero is kept as `-0.0`). */
@@ -29,20 +29,25 @@ const format = fixed(1);
 /**
  * The two absolute control points. Horizontal (mind map): the curve first bends along y, an
  * eighth of the way, and arrives level with the target. Vertical (tree): the same with the axes
- * swapped.
+ * swapped. Indented (list): straight down first, then round the corner to the side of the target.
  */
-export const arcControlPoints = (from: Vec, to: Vec, orientation: Orientation): [Vec, Vec] => {
-  if (orientation === 'vertical') {
-    return [
-      { x: from.x + (to.x - from.x) / 8, y: from.y },
-      { x: to.x, y: to.y - (to.y - from.y) },
-    ];
-  }
-  return [
+const ARC_CONTROL_POINTS: Record<Orientation, (from: Vec, to: Vec) => [Vec, Vec]> = {
+  horizontal: (from, to) => [
     { x: from.x, y: from.y + (to.y - from.y) / 8 },
     { x: to.x - (to.x - from.x), y: to.y },
-  ];
+  ],
+  vertical: (from, to) => [
+    { x: from.x + (to.x - from.x) / 8, y: from.y },
+    { x: to.x, y: to.y - (to.y - from.y) },
+  ],
+  indented: (from, to) => [
+    { x: from.x, y: from.y + (to.y - from.y) / 2 },
+    { x: from.x, y: to.y },
+  ],
 };
+
+export const arcControlPoints = (from: Vec, to: Vec, orientation: Orientation): [Vec, Vec] =>
+  ARC_CONTROL_POINTS[orientation](from, to);
 
 /**
  * The `d` of the arc. The legacy spacing (`M0.0,0.0  C0.0,1.0 ,8.0,8.0  8.0,8.0 `, a trailing

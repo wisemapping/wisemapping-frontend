@@ -143,13 +143,6 @@ describe('ToolbarMenuItem', () => {
     expect(screen.getByTestId('divider')).toHaveClass('MuiDivider-vertical');
   });
 
-  it('renders nothing for an entry with neither a handler nor options', () => {
-    const { container } = render(
-      <ToolbarMenuItem configuration={{ icon: <span>x</span>, tooltip: 'Inert' }} />,
-    );
-    expect(container).toBeEmptyDOMElement();
-  });
-
   it('renders a horizontal divider in a vertical list', () => {
     render(<ToolbarMenuItem vertical />);
     expect(screen.getByTestId('divider')).not.toHaveClass('MuiDivider-vertical');

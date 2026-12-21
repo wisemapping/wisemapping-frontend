@@ -116,10 +116,7 @@ const ThemeEditor = (props: {
   };
 
   const handleAccept = () => {
-    const setValue = props.themeModel.setValue;
-    if (setValue) {
-      setValue(theme);
-    }
+    props.themeModel.setValue(theme);
     props.closeModal();
   };
 

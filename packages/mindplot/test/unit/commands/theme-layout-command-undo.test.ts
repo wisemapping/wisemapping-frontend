@@ -19,7 +19,7 @@
 import ChangeLayoutCommand from '../../../src/components/commands/ChangeLayoutCommand';
 import ChangeThemeCommand from '../../../src/components/commands/ChangeThemeCommand';
 import CommandContext from '../../../src/components/CommandContext';
-import { buildDesigner } from './designer-harness';
+import { buildDesigner, SAMPLE_MAP } from './designer-harness';
 
 jest.mock('../../../src/components/export/PDFExporter', () => ({
   __esModule: true,
@@ -109,6 +109,96 @@ describe('ChangeLayoutCommand undo/redo', () => {
 
     designer.redo();
     expect(designer.getLayout()).toBe('tree');
+    expect(save()).toEqual(after);
+  });
+
+  // Orders of T0, T1...: even is the right side of the mind map, odd the left one.
+  describe.each([
+    ['two on each side', [0, 1, 2, 3]],
+    ['all on the right', [0, 2, 4, 6]],
+    ['all on the left', [1, 3, 5, 7]],
+    ['three on the right, one on the left', [0, 2, 4, 1]],
+    ['one on the right, three on the left', [1, 3, 0, 5]],
+  ])('on a mind map with its main topics %s', (_name, orders) => {
+    const FIRST_ID = 10;
+    const MAP = `<map name="sides" version="tango"><topic id="0" central="true" text="C">${orders
+      .map(
+        (order, index) =>
+          `<topic id="${FIRST_ID + index}" order="${order}" text="T${index}" position="${order % 2 === 0 ? 200 : -200},0"><topic id="${FIRST_ID * 10 + index}" order="0" text="Child" position="0,0"/></topic>`,
+      )
+      .join('')}</topic></map>`;
+
+    it.each(['tree', 'list'] as const)('undoing a change to the %s', async (layout) => {
+      const { designer, save, topic } = await buildDesigner(MAP);
+      const main = () =>
+        orders.map((_, index) => ({
+          order: topic(FIRST_ID + index).getOrder(),
+          position: topic(FIRST_ID + index).getPosition(),
+        }));
+      const before = { xml: save(), main: main() };
+      expect(before.main.map(({ order }) => order)).toEqual(orders);
+
+      designer.changeLayout(layout);
+      const after = save();
+      designer.undo();
+      // The side and the place of every topic, on the canvas and in the saved map.
+      expect(main()).toEqual(before.main);
+      expect(save()).toEqual(before.xml);
+
+      designer.redo();
+      expect(save()).toEqual(after);
+      designer.undo();
+      expect(save()).toEqual(before.xml);
+    });
+
+    it('undoing one change after the other', async () => {
+      const { designer, save } = await buildDesigner(MAP);
+      const saved = [save()];
+      (['tree', 'list', 'mindmap', 'list'] as const).forEach((layout) => {
+        designer.changeLayout(layout);
+        saved.push(save());
+      });
+      for (const expected of saved.reverse().slice(1)) {
+        designer.undo();
+        expect(save()).toEqual(expected);
+      }
+    });
+
+    it('undoing the change after the edits made in the new layout', async () => {
+      const { designer, save, topic } = await buildDesigner(MAP);
+      const before = save();
+      designer.changeLayout('list');
+      const dispatcher = designer.getActionDispatcher();
+      dispatcher.dragTopic(FIRST_ID, topic(FIRST_ID).getPosition(), 3, topic(0));
+      dispatcher.deleteEntities([FIRST_ID + 1], []);
+
+      designer.undo();
+      designer.undo();
+      designer.undo();
+      expect(save()).toEqual(before);
+    });
+  });
+
+  it.each([
+    ['mindmap', 'horizontal'],
+    ['tree', 'vertical'],
+  ] as const)('switches from %s to the list, and back with undo', async (from, orientation) => {
+    const xml = SAMPLE_MAP.replace('version="tango"', `version="tango" layout="${from}"`);
+    const { designer, save, topic } = await buildDesigner(xml);
+    const before = save();
+
+    designer.changeLayout('list');
+    const after = save();
+    expect(designer.getLayout()).toBe('list');
+    expect(after).toContain('layout="list"');
+    [0, 1, 2, 5].forEach((id) => expect(topic(id).getOrientation()).toBe('indented'));
+
+    designer.undo();
+    expect(designer.getLayout()).toBe(from);
+    [0, 1, 2, 5].forEach((id) => expect(topic(id).getOrientation()).toBe(orientation));
+    expect(save()).toEqual(before);
+
+    designer.redo();
     expect(save()).toEqual(after);
   });
 

@@ -608,6 +608,12 @@
   "layout-selector.title": {
     "defaultMessage": "Scegli layout"
   },
+  "layout.list.description": {
+    "defaultMessage": "Un argomento per riga, con ogni ramo rientrato sotto il suo argomento. Ideale per appunti, elenchi di attività e rami lunghi."
+  },
+  "layout.list.name": {
+    "defaultMessage": "Elenco"
+  },
   "layout.mindmap.description": {
     "defaultMessage": "Layout orizzontale con rami equilibrati su entrambi i lati. Ideale per la creazione di mappe mentali tradizionali e il brainstorming."
   },
@@ -752,17 +758,26 @@
   "outline-editor.expand": {
     "defaultMessage": "Espandi"
   },
-  "outline-editor.has-note": {
-    "defaultMessage": "Ha nota"
-  },
   "outline-editor.has-link": {
     "defaultMessage": "Ha un link"
   },
   "outline-editor.has-image": {
     "defaultMessage": "Ha un’immagine"
   },
+  "outline-editor.hint-enter": {
+    "defaultMessage": "<key>Enter</key> per creare argomenti"
+  },
+  "outline-editor.hint-outdent": {
+    "defaultMessage": "<key>Shift</key> + <key>Tab</key> per ridurre il rientro"
+  },
+  "outline-editor.hint-tab": {
+    "defaultMessage": "<key>Tab</key> per aumentare il rientro"
+  },
   "outline-editor.label": {
     "defaultMessage": "Struttura della mappa"
+  },
+  "outline-editor.open-note": {
+    "defaultMessage": "Apri la nota"
   },
   "outline-editor.placeholder": {
     "defaultMessage": "Scrivi un argomento"

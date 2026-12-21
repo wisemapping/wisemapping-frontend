@@ -380,7 +380,7 @@ class RootedTreeSet {
       };
       const rectSize = { width: rect.attr('width'), height: rect.attr('height') };
 
-      const nodeInfo = `[id:${node.getId()}, order:${node.getOrder()}, position:(${rectPosition.x},${rectPosition.y}), size:${rectSize.width}x${rectSize.height}, freeDisplacement:(${node.getFreeDisplacement().x},${node.getFreeDisplacement().y})]`;
+      const nodeInfo = `[id:${node.getId()}, order:${node.getOrder()}, position:(${rectPosition.x},${rectPosition.y}), size:${rectSize.width}x${rectSize.height}]`;
 
       rect.click(() => console.log(nodeInfo));
       text.click(() => console.log(nodeInfo));

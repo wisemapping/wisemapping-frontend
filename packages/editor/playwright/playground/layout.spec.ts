@@ -17,25 +17,63 @@
  */
 
 import type { Page } from '@playwright/test';
-import { expect, test, type MapEditor } from '../fixtures';
+import { expect, test, type DesignerHost, type MapEditor } from '../fixtures';
 
 /**
- * The layout (app bar › Change Layout): the dialog offers Mindmap and Tree; accepting another one
- * saves the map and reloads the page, which then draws the map in the new layout. In a tree the
- * plus buttons swap roles: the one on the side adds a sibling, the one below a child.
+ * The layout (app bar › Change Layout): the dialog offers Mindmap, Tree and List (whose own spec
+ * is listLayout.spec.ts); accepting another one redraws the map in place, a change to undo and to
+ * save as any other. In a tree the plus buttons swap roles: the one on the side adds a sibling, the
+ * one below a child.
  */
 
 const dialog = (page: Page) => page.getByRole('dialog', { name: 'Choose Layout' });
-const option = (page: Page, name: 'Mindmap' | 'Tree') =>
+const option = (page: Page, name: 'Mindmap' | 'Tree' | 'List') =>
   dialog(page).getByRole('button', { name: new RegExp(`^${name}`) });
 
-/** Picks `name` in the layout dialog and accepts it: the page reloads with the map saved. */
-const changeLayout = async (mapEditor: MapEditor, page: Page, name: 'Mindmap' | 'Tree') => {
+/** Picks `name` in the layout dialog and accepts it. */
+const changeLayout = async (page: Page, name: 'Mindmap' | 'Tree' | 'List') => {
   await page.getByRole('button', { name: 'Change Layout' }).click();
   await option(page, name).click();
-  const reloaded = page.waitForEvent('load');
   await dialog(page).getByRole('button', { name: 'Accept' }).click();
-  await reloaded;
+  await expect(dialog(page)).toBeHidden();
+};
+
+type Point = { x: number; y: number };
+type Designer = {
+  getLayout(): string;
+  getModel(): {
+    getCentralTopic(): { getPosition(): Point };
+    getTopics(): {
+      getId(): number;
+      getText(): string;
+      getOrder(): number | undefined;
+      getPosition(): Point;
+    }[];
+  };
+};
+
+const layout = (mapEditor: MapEditor): Promise<string> =>
+  mapEditor.host.evaluate((host: DesignerHost<Designer>) => host.getDesigner().getLayout());
+
+/** The place and the order of every topic. */
+const places = (mapEditor: MapEditor) =>
+  mapEditor.host.evaluate((host: DesignerHost<Designer>) =>
+    host
+      .getDesigner()
+      .getModel()
+      .getTopics()
+      .map((topic) => ({
+        id: topic.getId(),
+        order: topic.getOrder(),
+        x: topic.getPosition().x,
+        y: topic.getPosition().y,
+      }))
+      .sort((one, other) => one.id - other.id),
+  );
+
+const openMap = async (mapEditor: MapEditor, page: Page, xml: string) => {
+  await page.evaluate((value) => localStorage.setItem('welcome-xml', value), xml);
+  await page.reload();
   await mapEditor.waitUntilLoaded();
 };
 
@@ -44,14 +82,16 @@ test.describe('Layout', () => {
     await mapEditor.open();
   });
 
-  test('offers both layouts, the current one pressed', async ({ page }) => {
+  test('offers every layout, the current one pressed', async ({ mapEditor, page }) => {
     await page.getByRole('button', { name: 'Change Layout' }).click();
     await expect(option(page, 'Mindmap')).toHaveAttribute('aria-pressed', 'true');
     await expect(option(page, 'Tree')).toHaveAttribute('aria-pressed', 'false');
+    await expect(option(page, 'List')).toHaveAttribute('aria-pressed', 'false');
+    await mapEditor.expectScreenshot('layout-dialog');
   });
 
   test('draws the map as a tree, and keeps it after a reload', async ({ mapEditor, page }) => {
-    await changeLayout(mapEditor, page, 'Tree');
+    await changeLayout(page, 'Tree');
     await mapEditor.expectScreenshot('layout-tree');
 
     await page.reload();
@@ -61,8 +101,8 @@ test.describe('Layout', () => {
   });
 
   test('goes back to the mind map', async ({ mapEditor, page }) => {
-    await changeLayout(mapEditor, page, 'Tree');
-    await changeLayout(mapEditor, page, 'Mindmap');
+    await changeLayout(page, 'Tree');
+    await changeLayout(page, 'Mindmap');
     await mapEditor.expectScreenshot('layout-back-to-mindmap');
   });
 
@@ -85,10 +125,8 @@ test.describe('Layout', () => {
     await page.keyboard.press('Enter');
     await expect(option(page, 'Tree')).toHaveAttribute('aria-pressed', 'true');
 
-    const reloaded = page.waitForEvent('load');
     await dialog(page).getByRole('button', { name: 'Accept' }).click();
-    await reloaded;
-    await mapEditor.waitUntilLoaded();
+    await expect.poll(() => layout(mapEditor)).toBe('tree');
     await page.getByRole('button', { name: 'Change Layout' }).click();
     await expect(option(page, 'Tree')).toHaveAttribute('aria-pressed', 'true');
   });
@@ -97,7 +135,7 @@ test.describe('Layout', () => {
     mapEditor,
     page,
   }) => {
-    await changeLayout(mapEditor, page, 'Tree');
+    await changeLayout(page, 'Tree');
     // "Free!!!" is a leaf: room below it. Its side button would cover "Share your ideas", the
     // next branch, 5 px away: it is not shown.
     await mapEditor.topic('Free!!!').click();
@@ -114,5 +152,113 @@ test.describe('Layout', () => {
     await page.keyboard.press('Enter');
     await expect(mapEditor.topic('Tree sibling')).toBeVisible();
     await mapEditor.expectScreenshot('layout-tree-plus-buttons');
+  });
+
+  // The change used to reload the page, which hid what a redraw in place got wrong.
+  test('changes the layout without loading the page again', async ({ mapEditor, page }) => {
+    let loads = 0;
+    page.on('load', () => {
+      loads += 1;
+    });
+    await changeLayout(page, 'Tree');
+    await changeLayout(page, 'List');
+    await expect.poll(() => layout(mapEditor)).toBe('list');
+    await expect(mapEditor.undoButton).toBeEnabled();
+    expect(loads).toBe(0);
+  });
+
+  for (const [name, type] of [
+    ['Tree', 'tree'],
+    ['List', 'list'],
+  ] as const) {
+    test(`undoes and redoes a change to the ${type}, each topic on its side`, async ({
+      mapEditor,
+      page,
+    }) => {
+      // Three topics on the right and one on the left: not how a mind map would split them.
+      await openMap(
+        mapEditor,
+        page,
+        `<map name="welcome" version="tango"><topic central="true" text="Trip" id="1">
+          <topic order="0" text="One" id="2"/><topic order="2" text="Two" id="3"/>
+          <topic order="4" text="Three" id="4"/><topic order="1" text="Left" id="5"/>
+        </topic></map>`,
+      );
+      const before = await places(mapEditor);
+      expect(before.map(({ x }) => Math.sign(x))).toEqual([0, 1, 1, 1, -1]);
+
+      await changeLayout(page, name);
+      await expect.poll(() => layout(mapEditor)).toBe(type);
+      const after = await places(mapEditor);
+      expect(after).not.toEqual(before);
+
+      await mapEditor.undoButton.click();
+      await expect.poll(() => layout(mapEditor)).toBe('mindmap');
+      expect(await places(mapEditor)).toEqual(before);
+
+      await page.getByRole('button', { name: /^Redo/ }).click();
+      await expect.poll(() => layout(mapEditor)).toBe(type);
+      expect(await places(mapEditor)).toEqual(after);
+    });
+  }
+
+  test('keeps the topics of a collapsed branch hidden, and shows them once expanded', async ({
+    mapEditor,
+    page,
+  }) => {
+    await openMap(
+      mapEditor,
+      page,
+      `<map name="welcome" version="tango"><topic central="true" text="Trip" id="1">
+        <topic order="0" text="Before" id="2" shrink="true">
+          <topic order="0" text="Tickets" id="3"/>
+          <topic order="1" text="Luggage" id="4"><topic order="0" text="Clothes" id="5"/></topic>
+        </topic>
+        <topic order="1" text="There" id="6"/>
+      </topic></map>`,
+    );
+    const hidden = ['Tickets', 'Luggage', 'Clothes'];
+    await expect(mapEditor.topic('Tickets')).toBeHidden();
+
+    for (const name of ['Tree', 'List', 'Mindmap'] as const) {
+      await changeLayout(page, name);
+      await expect.poll(() => layout(mapEditor)).toBe(name.toLowerCase());
+      await expect(mapEditor.topic('There')).toBeVisible();
+      for (const text of hidden) {
+        await expect(mapEditor.topic(text)).toBeHidden();
+      }
+    }
+    await changeLayout(page, 'Tree');
+    await mapEditor.expectScreenshot('layout-tree-collapsed');
+
+    await mapEditor.topic('Before').click();
+    await page.keyboard.press('Space');
+    for (const text of hidden) {
+      await expect(mapEditor.topic(text)).toBeVisible();
+    }
+  });
+
+  test('shows the central topic after the change, wherever the map was moved to', async ({
+    mapEditor,
+    page,
+  }) => {
+    const central = mapEditor.topic('Welcome To');
+    const start = (await central.boundingBox())!;
+    // Drag the canvas by an empty corner until the central topic is off to the side.
+    await page.mouse.move(120, 520);
+    await page.mouse.down();
+    await page.mouse.move(520, 560, { steps: 8 });
+    await page.mouse.up();
+    await expect
+      .poll(async () => ((await central.boundingBox())?.x ?? 0) - start.x)
+      .toBeGreaterThan(200);
+
+    await changeLayout(page, 'Tree');
+    await expect
+      .poll(async () => {
+        const box = (await central.boundingBox())!;
+        return Math.abs(box.x + box.width / 2 - page.viewportSize()!.width / 2);
+      })
+      .toBeLessThan(40);
   });
 });

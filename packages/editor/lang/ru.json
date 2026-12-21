@@ -608,6 +608,12 @@
   "layout-selector.title": {
     "defaultMessage": "Выбрать макет"
   },
+  "layout.list.description": {
+    "defaultMessage": "Одна тема в строке, каждая ветвь с отступом под своей темой. Лучше всего для заметок, списков задач и длинных ветвей."
+  },
+  "layout.list.name": {
+    "defaultMessage": "Список"
+  },
   "layout.mindmap.description": {
     "defaultMessage": "Горизонтальный макет с симметричными ветвями с обеих сторон. Лучший вариант для традиционных майнд-карт и мозгового штурма."
   },
@@ -752,17 +758,26 @@
   "outline-editor.expand": {
     "defaultMessage": "Развернуть"
   },
-  "outline-editor.has-note": {
-    "defaultMessage": "Есть заметка"
-  },
   "outline-editor.has-link": {
     "defaultMessage": "Есть ссылка"
   },
   "outline-editor.has-image": {
     "defaultMessage": "Есть изображение"
   },
+  "outline-editor.hint-enter": {
+    "defaultMessage": "<key>Enter</key> — создать тему"
+  },
+  "outline-editor.hint-outdent": {
+    "defaultMessage": "<key>Shift</key> + <key>Tab</key> — уменьшить отступ"
+  },
+  "outline-editor.hint-tab": {
+    "defaultMessage": "<key>Tab</key> — увеличить отступ"
+  },
   "outline-editor.label": {
     "defaultMessage": "Структура карты"
+  },
+  "outline-editor.open-note": {
+    "defaultMessage": "Открыть заметку"
   },
   "outline-editor.placeholder": {
     "defaultMessage": "Введите тему"

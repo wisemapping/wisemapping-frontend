@@ -23,7 +23,7 @@ import { act, fireEvent, screen, within } from '@testing-library/react';
 import TopicFontEditor from '../../../src/components/action-widget/pane/topic-font-editor';
 import { SwitchValueDirection } from '../../../src/classes/model/value-stepper';
 import type Editor from '../../../src/classes/model/editor';
-import { FakeProperty, property, readOnlyProperty, renderPane } from './helpers';
+import { FakeProperty, property, renderPane } from './helpers';
 
 type Models = {
   fontFamilyModel: FakeProperty<string | undefined>;
@@ -149,28 +149,6 @@ describe('TopicFontEditor', () => {
     fireEvent.click(screen.getByTestId('CloseIcon').closest('button') as HTMLElement);
 
     expect(closeModal).toHaveBeenCalledTimes(1);
-  });
-
-  it('does nothing on models that cannot be changed', () => {
-    renderPane(
-      <TopicFontEditor
-        closeModal={jest.fn()}
-        fontFamilyModel={readOnlyProperty<string | undefined>('Arial')}
-        fontSizeModel={readOnlyProperty(10)}
-        fontWeightModel={readOnlyProperty<string | undefined>(undefined)}
-        fontStyleModel={readOnlyProperty('normal')}
-        fontColorModel={readOnlyProperty<string | undefined>(undefined)}
-      />,
-    );
-
-    fireEvent.click(screen.getByRole('button', { name: 'Bigger' }));
-    fireEvent.click(screen.getByRole('button', { name: 'Smaller' }));
-    fireEvent.click(screen.getByRole('button', { name: 'Bold' }));
-    fireEvent.click(screen.getByRole('button', { name: 'Italic' }));
-    fireEvent.click(screen.getByRole('button', { name: 'Reset to Default' }));
-    pickFont('Georgia');
-
-    expect(screen.getByRole('combobox').textContent).toContain('Arial');
   });
 
   it('follows selection and model changes reported by the designer', () => {

@@ -17,7 +17,7 @@
  */
 import { WidgetBuilder, Topic } from '@wisemapping/mindplot';
 import { linkContent, noteContent } from './react-component';
-import NodeProperty from '../model/node-property';
+import { linkProperty, noteProperty } from '../model/node-properties';
 
 export class DefaultWidgetBuilder extends WidgetBuilder {
   constructor() {
@@ -25,32 +25,21 @@ export class DefaultWidgetBuilder extends WidgetBuilder {
   }
 
   buildEditorForLink(topic: Topic): React.ReactElement {
-    const model = {
-      // A topic without a link has no value.
-      getValue: (): string => topic.getLinkValue() ?? '',
-      setValue: (value: string) => topic.setLinkValue(value),
-    };
-
-    return linkContent(model, () => {
-      this._listener('none');
-    });
+    return linkContent(
+      linkProperty(() => topic),
+      () => {
+        this._listener('none');
+      },
+    );
   }
 
   buidEditorForNote(topic: Topic): React.ReactElement {
-    const model: NodeProperty<string | undefined> = {
-      getValue(): string | undefined {
-        const result = topic.getNoteValue();
-        return result ? result : undefined;
+    return noteContent(
+      noteProperty(() => topic),
+      () => {
+        this._listener('none');
       },
-      setValue(value: string | undefined) {
-        const note = value && value.trim() !== '' ? value : undefined;
-        topic.setNoteValue(note);
-      },
-    };
-
-    return noteContent(model, () => {
-      this._listener('none');
-    });
+    );
   }
 }
 

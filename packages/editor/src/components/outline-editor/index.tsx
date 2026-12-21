@@ -27,12 +27,13 @@ import {
 } from 'react';
 import { useIntl } from 'react-intl';
 import { DesignerKeyboard } from '@wisemapping/mindplot';
-import type { Designer } from '@wisemapping/mindplot';
+import type { Designer, Topic } from '@wisemapping/mindplot';
 import type Model from '../../classes/model/editor';
 import { trackEditorInteraction } from '../../utils/analytics';
 import { buildOutlineRows, OutlineRow } from './outline-rows';
 import { parseOutline } from './parse-outline';
 import OutlineHelp from './help';
+import NotePopover from './note-popover';
 import OutlineRowView, { OutlineActions } from './row';
 import { OutlineColumn, OutlinePage } from './styled';
 
@@ -95,6 +96,8 @@ const OutlineEditor = ({ model, showHelp = false }: OutlineEditorProps): ReactEl
   const rowsRef = useRef(rows);
   rowsRef.current = rows;
   const lastFocusedRef = useRef<number | undefined>(undefined);
+  const noteButtonsRef = useRef(new Map<number, HTMLElement>());
+  const [openNote, setOpenNote] = useState<{ topic: Topic; anchor: HTMLElement }>();
   // The row to focus once the rows the last command changed are drawn.
   const pendingFocusRef = useRef<{ id: number; caret: Caret } | undefined>(undefined);
 
@@ -244,6 +247,23 @@ const OutlineEditor = ({ model, showHelp = false }: OutlineEditorProps): ReactEl
           designer.goToNode(topic);
         }
       },
+      openNote: (id) => {
+        const topic = topicOf(id);
+        const anchor = noteButtonsRef.current.get(id);
+        if (topic && anchor) {
+          // From its text, which gets the focus back when the note closes.
+          focusField(id, 'end');
+          trackEditorInteraction('outline_note');
+          setOpenNote({ topic, anchor });
+        }
+      },
+      registerNoteButton: (id, button) => {
+        if (button) {
+          noteButtonsRef.current.set(id, button);
+        } else {
+          noteButtonsRef.current.delete(id);
+        }
+      },
       register: (id, field) => {
         if (field) {
           fieldsRef.current.set(id, field);
@@ -280,6 +300,14 @@ const OutlineEditor = ({ model, showHelp = false }: OutlineEditorProps): ReactEl
           <OutlineRowView key={row.id} row={row} readOnly={readOnly} actions={actions} />
         ))}
       </OutlineColumn>
+      {openNote && (
+        <NotePopover
+          topic={openNote.topic}
+          anchor={openNote.anchor}
+          readOnly={readOnly}
+          onClose={() => setOpenNote(undefined)}
+        />
+      )}
     </OutlinePage>
   );
 };

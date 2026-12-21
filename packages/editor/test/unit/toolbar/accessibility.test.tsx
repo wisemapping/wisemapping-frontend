@@ -21,6 +21,7 @@ import { ThemeProvider, createTheme } from '@mui/material/styles';
 import '@testing-library/jest-dom';
 import Toolbar, { ToolbarButtonOption, ToolbarSubmenu } from '../../../src/components/toolbar';
 import ActionConfig from '../../../src/classes/action/action-config';
+import type { ButtonAction } from '../../../src/classes/action/action-config';
 
 const trigger = (): HTMLElement => screen.getByTestId('trigger');
 
@@ -147,7 +148,7 @@ describe('toolbar accessibility', () => {
     // with no arrow handling at all.
     // Distinct tooltip text: getByLabelText also matches a `title` attribute,
     // and MUI's Tooltip puts the tooltip string on the wrapper.
-    const button = (label: string): ActionConfig => ({
+    const button = (label: string): ButtonAction => ({
       icon: <span />,
       tooltip: `${label} tooltip`,
       ariaLabel: label,

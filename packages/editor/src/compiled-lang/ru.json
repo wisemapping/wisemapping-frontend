@@ -663,6 +663,18 @@
       "value": "Выбрать макет"
     }
   ],
+  "layout.list.description": [
+    {
+      "type": 0,
+      "value": "Одна тема в строке, каждая ветвь с отступом под своей темой. Лучше всего для заметок, списков задач и длинных ветвей."
+    }
+  ],
+  "layout.list.name": [
+    {
+      "type": 0,
+      "value": "Список"
+    }
+  ],
   "layout.mindmap.description": [
     {
       "type": 0,
@@ -739,16 +751,78 @@
       "value": "Есть ссылка"
     }
   ],
-  "outline-editor.has-note": [
+  "outline-editor.hint-enter": [
+    {
+      "type": 8,
+      "value": "key",
+      "children": [
+        {
+          "type": 0,
+          "value": "Enter"
+        }
+      ]
+    },
     {
       "type": 0,
-      "value": "Есть заметка"
+      "value": " — создать тему"
+    }
+  ],
+  "outline-editor.hint-outdent": [
+    {
+      "type": 8,
+      "value": "key",
+      "children": [
+        {
+          "type": 0,
+          "value": "Shift"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": " + "
+    },
+    {
+      "type": 8,
+      "value": "key",
+      "children": [
+        {
+          "type": 0,
+          "value": "Tab"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": " — уменьшить отступ"
+    }
+  ],
+  "outline-editor.hint-tab": [
+    {
+      "type": 8,
+      "value": "key",
+      "children": [
+        {
+          "type": 0,
+          "value": "Tab"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": " — увеличить отступ"
     }
   ],
   "outline-editor.label": [
     {
       "type": 0,
       "value": "Структура карты"
+    }
+  ],
+  "outline-editor.open-note": [
+    {
+      "type": 0,
+      "value": "Открыть заметку"
     }
   ],
   "outline-editor.placeholder": [

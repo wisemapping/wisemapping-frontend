@@ -44,14 +44,36 @@ export const OutlineColumn = styled('div')(({ theme }) => ({
 export const RowRoot = styled('div', {
   shouldForwardProp: (prop) => prop !== 'level',
 })<{ level: number }>(({ theme, level }) => ({
+  position: 'relative',
   display: 'flex',
   alignItems: 'flex-start',
   gap: theme.spacing(0.5),
+  // The title stands apart from the topics below it.
+  marginBottom: level === 1 ? theme.spacing(2.5) : 0,
   paddingLeft: theme.spacing(Math.max(0, level - 2) * 3.5),
   borderRadius: theme.shape.borderRadius,
   '&:focus-within': {
     backgroundColor: theme.palette.action.hover,
   },
+}));
+
+/** In the margin at the left of the row, on the pages wide enough to have one. */
+export const RowKeyHints = styled('div')(({ theme }) => ({
+  display: 'none',
+  [theme.breakpoints.up('lg')]: {
+    display: 'flex',
+  },
+  position: 'absolute',
+  top: theme.spacing(0.5),
+  right: '100%',
+  width: 'max-content',
+  maxWidth: 184,
+  marginRight: theme.spacing(1.5),
+  flexDirection: 'column',
+  gap: theme.spacing(1),
+  pointerEvents: 'none',
+  color: theme.palette.text.secondary,
+  ...theme.typography.caption,
 }));
 
 export const RowToggle = styled(IconButton)(({ theme }) => ({
@@ -157,4 +179,30 @@ export const OutlineHelpKeys = styled('dl')(({ theme }) => ({
     margin: 0,
     ...theme.typography.body2,
   },
+}));
+
+/** Opens the row's note. To add one, it shows on the row pointed at or typed only. */
+export const RowNoteButton = styled(IconButton, {
+  shouldForwardProp: (prop) => prop !== 'onDemand',
+})<{ onDemand: boolean }>(({ theme, onDemand }) => ({
+  width: 28,
+  height: 28,
+  // Lined up with the other markers, which are smaller.
+  margin: '-5px 0',
+  color: theme.palette.text.secondary,
+  opacity: onDemand ? 0 : 1,
+  '[role="treeitem"]:hover &, [role="treeitem"]:focus-within &': {
+    opacity: 1,
+  },
+}));
+
+/** A note on a read-only map. */
+export const NoteReader = styled('div')(({ theme }) => ({
+  ...theme.typography.body2,
+  maxWidth: 480,
+  maxHeight: 360,
+  overflowY: 'auto',
+  overflowWrap: 'anywhere',
+  padding: theme.spacing(2),
+  outline: 'none',
 }));

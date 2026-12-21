@@ -15,16 +15,15 @@
  *   See the License for the specific language governing permissions and
  *   limitations under the License.
  */
-import KeyboardOutlined from '@mui/icons-material/KeyboardOutlined';
 import Brightness4 from '@mui/icons-material/Brightness4';
 import Brightness7 from '@mui/icons-material/Brightness7';
 import { ReactElement, useState, useEffect, useMemo } from 'react';
 import { IntlShape, useIntl } from 'react-intl';
-import ActionConfig from '../../classes/action/action-config';
+import type ActionConfig from '../../classes/action/action-config';
+import type { ButtonAction } from '../../classes/action/action-config';
 import Capability from '../../classes/action/capability';
 import Editor from '../../classes/model/editor';
 import Model from '../../classes/model/editor';
-import KeyboardShorcutsHelp from '../action-widget/pane/keyboard-shortcut-help';
 import FindInMapPanel from '../action-widget/pane/find-in-map';
 import { DesignerKeyboard, isMacPlatform } from '@wisemapping/mindplot';
 import Toolbar from '../toolbar';
@@ -38,6 +37,7 @@ import { trackEditorInteraction } from '../../utils/analytics';
 import { handleExpandByLevel, buildExpandByLevelConfig } from './expand-by-level-icon';
 import { formatTooltip } from './utils';
 import { buildCopyNodeLinkConfig } from './copy-node-link';
+import { buildKeyboardHelpConfig } from './keyboard-help';
 import { useSelection } from '../../hooks/useSelection';
 import { EDITOR_LAYOUT, EDITOR_Z_INDEX } from '../../theme/layout';
 import ZoomDisplay from './zoom-display';
@@ -107,7 +107,6 @@ export function buildVisualizationToolbarConfig(
     },
     {
       render: () => <ZoomDisplay model={model} />,
-      disabled: () => !model?.isMapLoadded(),
     },
     {
       icon: <ZoomInOutlinedIcon />,
@@ -129,7 +128,7 @@ export function buildVisualizationToolbarConfig(
       disabled: () => !model?.isMapLoadded(),
     },
     // Separator between zoom controls and outline view
-    undefined as ActionConfig | undefined,
+    undefined,
     {
       icon: <SearchOutlinedIcon />,
       tooltip: formatTooltip(
@@ -157,7 +156,7 @@ export function buildVisualizationToolbarConfig(
     },
     buildCopyNodeLinkConfig(model, intl, getDeepLink, { selectedTopicCount, isPublicOrEmbedded }),
     // Separator between find and the expand/collapse controls
-    undefined as ActionConfig | undefined,
+    undefined,
     {
       icon: nodesCollapsed ? <UnfoldMoreIcon /> : <UnfoldLessIcon />,
       tooltip: formatTooltip(
@@ -199,23 +198,10 @@ export function buildVisualizationToolbarConfig(
       trackEditorInteraction('expand_by_level'),
     ),
     // Separator between expand controls and keyboard shortcuts
-    undefined as ActionConfig | undefined,
-    {
-      icon: <KeyboardOutlined />,
-      tooltip: intl.formatMessage({
-        id: 'visualization-toolbar.tooltip-keyboard',
-        defaultMessage: 'Keyboard Shortcuts',
-      }),
-      visible: !capability.isHidden('keyboard-shortcuts'),
-      onClick: () => trackEditorInteraction('keyboard_shortcuts'),
-      options: [
-        {
-          render: (closeModal) => <KeyboardShorcutsHelp closeModal={closeModal} />,
-        },
-      ],
-    },
+    undefined,
+    buildKeyboardHelpConfig(capability, intl, 'map'),
     // Separator before theme toggle - only if theme toggle will be shown
-    ...(isPublicOrEmbedded && toggleTheme ? [undefined as ActionConfig | undefined] : []),
+    ...(isPublicOrEmbedded && toggleTheme ? [undefined] : []),
     // Theme toggle - only for public and embedded views
     ...(isPublicOrEmbedded && toggleTheme
       ? [
@@ -239,7 +225,7 @@ export function buildVisualizationToolbarConfig(
               trackEditorInteraction('theme_toggle');
               toggleTheme();
             },
-          } as ActionConfig,
+          } satisfies ButtonAction,
         ]
       : []),
   ];

@@ -608,6 +608,12 @@
   "layout-selector.title": {
     "defaultMessage": "اختر التخطيط"
   },
+  "layout.list.description": {
+    "defaultMessage": "موضوع واحد في كل صف، مع إزاحة كل فرع أسفل موضوعه. الأنسب للملاحظات وقوائم المهام والفروع الطويلة."
+  },
+  "layout.list.name": {
+    "defaultMessage": "قائمة"
+  },
   "layout.mindmap.description": {
     "defaultMessage": "تخطيط أفقي بفروع متوازنة على الجانبين. الأفضل لرسم الخرائط الذهنية التقليدية والعصف الذهني."
   },
@@ -752,17 +758,26 @@
   "outline-editor.expand": {
     "defaultMessage": "توسيع"
   },
-  "outline-editor.has-note": {
-    "defaultMessage": "يحتوي على ملاحظة"
-  },
   "outline-editor.has-link": {
     "defaultMessage": "يحتوي على رابط"
   },
   "outline-editor.has-image": {
     "defaultMessage": "يحتوي على صورة"
   },
+  "outline-editor.hint-enter": {
+    "defaultMessage": "<key>Enter</key> لإنشاء المواضيع"
+  },
+  "outline-editor.hint-outdent": {
+    "defaultMessage": "<key>Shift</key> + <key>Tab</key> لتقليل المسافة البادئة"
+  },
+  "outline-editor.hint-tab": {
+    "defaultMessage": "<key>Tab</key> لزيادة المسافة البادئة"
+  },
   "outline-editor.label": {
     "defaultMessage": "مخطط الخريطة"
+  },
+  "outline-editor.open-note": {
+    "defaultMessage": "فتح الملاحظة"
   },
   "outline-editor.placeholder": {
     "defaultMessage": "اكتب موضوعًا"

@@ -18,11 +18,11 @@
 import { render, screen, fireEvent } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import { ToolbarSubmenu } from '../../../src/components/toolbar';
-import ActionConfig from '../../../src/classes/action/action-config';
+import type { MenuAction } from '../../../src/classes/action/action-config';
 
 const panel = <div data-testid="panel">panel body</div>;
 
-const baseConfig = (overrides: Partial<ActionConfig> = {}): ActionConfig => ({
+const baseConfig = (overrides: Partial<MenuAction> = {}): MenuAction => ({
   icon: <span>icon</span>,
   tooltip: 'Find',
   'data-testid': 'trigger',

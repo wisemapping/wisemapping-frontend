@@ -29,6 +29,9 @@ const row = (page: Page, text: string) =>
   outline(page).getByRole('treeitem', { name: text, exact: true });
 const field = (page: Page, text: string) => row(page, text).getByRole('textbox');
 
+/** The toolbar's note button, named with its key: each row has an "Add Note" too. */
+const toolbarNote = (page: Page) => page.getByRole('button', { name: /^Add Note \(/ });
+
 /** Puts the caret in the row: its topic becomes the one the toolbar acts on. */
 const onRow = async (page: Page, text: string): Promise<Locator> => {
   const target = field(page, text);
@@ -92,11 +95,11 @@ test.describe('Outline toolbar', () => {
       'Font Style',
       'Add Icon',
       'Add Topic Image',
-      'Add Note',
       'Add Link',
     ] as const) {
       await expect(mapEditor.toolbarButton(tool)).toBeEnabled();
     }
+    await expect(toolbarNote(page)).toBeEnabled();
     await expect(mapEditor.toolbarButton('Add Relationship')).toHaveCount(0);
     await expect(mapEditor.toolbarButton('Relationship Style')).toHaveCount(0);
     await expect(page.getByRole('button', { name: 'Background' })).toHaveCount(0);
@@ -143,10 +146,10 @@ test.describe('Outline toolbar', () => {
 
   test('adds a note and a link to a topic, marked on its row', async ({ mapEditor, page }) => {
     await onRow(page, 'Fonts');
-    await mapEditor.toolbarButton('Add Note').click();
+    await toolbarNote(page).click();
     await page.locator('[contenteditable="true"]').first().pressSequentially('From the outline');
     await page.getByRole('button', { name: 'Accept' }).click();
-    await expect(row(page, 'Fonts').getByLabel('Has a note')).toBeVisible();
+    await expect(row(page, 'Fonts').getByRole('button', { name: 'Open the note' })).toBeVisible();
 
     await mapEditor.toolbarButton('Add Link').click();
     await page.locator('input[type="url"]').fill('https://www.wisemapping.com');
@@ -173,5 +176,122 @@ test.describe('Outline toolbar', () => {
     );
     // The map's own toolbar is back, with the tools the outline leaves out.
     await expect(mapEditor.toolbarButton('Add Relationship')).toBeVisible();
+  });
+
+  test("the bottom bar opens the keyboard help, on the outline's keys", async ({
+    mapEditor,
+    page,
+  }) => {
+    await expect(page.getByRole('button', { name: 'Zoom In' })).toHaveCount(0);
+    await page.getByRole('button', { name: 'Keyboard Shortcuts' }).click();
+
+    const title = page.getByRole('heading', { name: 'Outline' });
+    await expect(title).toBeVisible();
+    await expect(page.getByRole('tab')).toHaveCount(0);
+    await expect(page.getByRole('row', { name: /Indent \/ outdent the topic/ })).toBeVisible();
+    await expect(page.getByRole('row', { name: /Save changes/ })).toBeVisible();
+    await mapEditor.expectScreenshot('outline-keyboard-help');
+
+    await page.keyboard.press('Escape');
+    await expect(title).toHaveCount(0);
+
+    // The map's help keeps its tabs.
+    await page.getByRole('button', { name: 'Mind Map' }).click();
+    await page.getByRole('button', { name: 'Keyboard Shortcuts' }).click();
+    await expect(page.getByRole('tab', { name: 'Navigate' })).toBeVisible();
+  });
+});
+
+test.describe('Outline key hints', () => {
+  test.use({ viewport: { width: 1280, height: 720 } });
+
+  test('sit in the margin beside the topic typed', async ({ mapEditor, page }) => {
+    await mapEditor.open();
+    await page.getByRole('button', { name: 'Outline' }).click();
+    const hints = page.getByTestId('outline-key-hints');
+
+    await onRow(page, 'Fonts');
+    await expect(row(page, 'Fonts').getByTestId('outline-key-hints')).toBeVisible();
+    await expect(hints).toHaveCount(1);
+    await expect(hints).toContainText('Enter to create topics');
+    await expect(hints).toContainText('Tab to indent topics');
+    await expect(hints).toContainText('Shift + Tab to outdent topics');
+    await mapEditor.expectScreenshot('outline-key-hints');
+
+    // They follow the row typed: a new topic has them, one with children does not.
+    await page.keyboard.press('Enter');
+    await expect(row(page, 'Fonts').getByTestId('outline-key-hints')).toHaveCount(0);
+    await expect(hints).toBeVisible();
+    await onRow(page, 'Styles');
+    await expect(hints).toHaveCount(0);
+  });
+
+  test('offer to outdent only a topic that has a level to rise to', async ({ mapEditor, page }) => {
+    await mapEditor.open();
+    await page.getByRole('button', { name: 'Outline' }).click();
+    const hints = page.getByTestId('outline-key-hints');
+
+    await onRow(page, 'Links to Sites');
+    await expect(hints).toContainText('Shift + Tab to outdent topics');
+
+    // Now a child of the central topic: it can only be indented.
+    await page.keyboard.press('Shift+Tab');
+    await expect(hints).not.toContainText('outdent');
+    await expect(hints).toContainText('Tab to indent topics');
+  });
+
+  test('leave a narrow page, which has no margin for them', async ({ mapEditor, page }) => {
+    await page.setViewportSize({ width: 1000, height: 660 });
+    await mapEditor.open();
+    await page.getByRole('button', { name: 'Outline' }).click();
+    await onRow(page, 'Fonts');
+    await expect(page.getByTestId('outline-key-hints')).toBeHidden();
+  });
+});
+
+test.describe('Outline notes', () => {
+  const noteEditor = (page: Page) => page.locator('[contenteditable="true"]');
+  const openButton = (page: Page, text: string) =>
+    row(page, text).getByRole('button', { name: 'Open the note' });
+
+  test.beforeEach(async ({ mapEditor, page }) => {
+    await mapEditor.open();
+    await page.getByRole('button', { name: 'Outline' }).click();
+    await expect(outline(page)).toBeVisible();
+  });
+
+  test("a note is added from the row's button, then opened and changed", async ({
+    mapEditor,
+    page,
+  }) => {
+    const add = row(page, 'Fonts').getByRole('button', { name: 'Add Note' });
+    await expect(add).toHaveCSS('opacity', '0');
+    await row(page, 'Fonts').hover();
+    await expect(add).toHaveCSS('opacity', '1');
+    await add.click();
+    await expect(noteEditor(page)).toBeFocused();
+    await mapEditor.expectScreenshot('outline-note-editor');
+    await noteEditor(page).pressSequentially('First');
+    await page.getByRole('button', { name: 'Accept' }).click();
+
+    // Back to the row's text, to go on typing.
+    await expect(field(page, 'Fonts')).toBeFocused();
+    await expect.poll(async () => (await onMap(mapEditor, 'Fonts')).features).toEqual(['note']);
+
+    await openButton(page, 'Fonts').click();
+    await expect(noteEditor(page)).toHaveText('First');
+    await page.getByRole('button', { name: 'Delete' }).click();
+    await expect(openButton(page, 'Fonts')).toHaveCount(0);
+    await expect.poll(async () => (await onMap(mapEditor, 'Fonts')).features).toEqual([]);
+  });
+
+  test('Ctrl/Cmd+K opens the note of the row typed', async ({ page }) => {
+    await onRow(page, 'Styles');
+    await page.keyboard.press('ControlOrMeta+k');
+    await expect(noteEditor(page)).toBeFocused();
+    await noteEditor(page).pressSequentially('From the keyboard');
+    await page.getByRole('button', { name: 'Accept' }).click();
+    await expect(openButton(page, 'Styles')).toBeVisible();
+    await expect(field(page, 'Styles')).toBeFocused();
   });
 });

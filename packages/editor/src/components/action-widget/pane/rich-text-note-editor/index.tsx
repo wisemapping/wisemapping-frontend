@@ -123,11 +123,9 @@ const RichTextNoteEditor = ({ closeModal, noteModel }: RichTextNoteEditorProps):
 
   const submitHandler = useCallback(() => {
     closeModal();
-    if (noteModel.setValue) {
-      // The content is read from the editor, which is rendered with the component. Only the
-      // markup the note sanitizer keeps is saved.
-      noteModel.setValue(HtmlSanitizer.sanitize(editorRef.current!.innerHTML));
-    }
+    // The content is read from the editor, which is rendered with the component. Only the
+    // markup the note sanitizer keeps is saved.
+    noteModel.setValue(HtmlSanitizer.sanitize(editorRef.current!.innerHTML));
   }, [closeModal, noteModel]);
 
   // The content stays in the editor's DOM: an edit only updates the character count.

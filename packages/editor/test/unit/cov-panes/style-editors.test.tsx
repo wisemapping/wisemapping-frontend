@@ -25,7 +25,7 @@ import type { TopicShapeType } from '@wisemapping/mindplot';
 import RelationshipStyleEditor from '../../../src/components/action-widget/pane/relationship-style-editor';
 import TopicStyleEditor from '../../../src/components/action-widget/pane/topic-style-editor';
 import IconCollection from '../../../src/components/action-widget/pane/topic-style-editor/IconCollection';
-import { property, readOnlyProperty, renderPane } from './helpers';
+import { property, renderPane } from './helpers';
 
 const relationshipModels = () => ({
   strokeStyleModel: property<StrokeStyle>(StrokeStyle.DASHED),
@@ -76,23 +76,6 @@ describe('RelationshipStyleEditor', () => {
     fireEvent.click(screen.getByTestId('CloseIcon').closest('button') as HTMLElement);
 
     expect(closeModal).toHaveBeenCalledTimes(1);
-  });
-
-  it('ignores clicks on models that cannot be changed', () => {
-    renderPane(
-      <RelationshipStyleEditor
-        closeModal={jest.fn()}
-        strokeStyleModel={readOnlyProperty(StrokeStyle.SOLID)}
-        startArrowModel={readOnlyProperty(true)}
-        endArrowModel={readOnlyProperty(false)}
-        colorModel={readOnlyProperty<string | undefined>('#000000')}
-      />,
-    );
-
-    for (const name of ['Solid Line', 'Dashed Line', 'Dotted Line', 'Start Arrow', 'End Arrow']) {
-      fireEvent.click(screen.getByRole('button', { name }));
-    }
-    expect(screen.getByRole('button', { name: 'Solid Line' })).toBeTruthy();
   });
 });
 
@@ -229,28 +212,6 @@ describe('TopicStyleEditor', () => {
     fireEvent.click(screen.getByTestId('CloseIcon').closest('button') as HTMLElement);
 
     expect(closeModal).toHaveBeenCalledTimes(1);
-  });
-
-  it('ignores picks on models that cannot be changed', () => {
-    renderPane(
-      <TopicStyleEditor
-        closeModal={jest.fn()}
-        shapeModel={readOnlyProperty<TopicShapeType | undefined>('line')}
-        fillColorModel={readOnlyProperty<string | undefined>(undefined)}
-        borderColorModel={readOnlyProperty<string | undefined>(undefined)}
-        borderStyleModel={readOnlyProperty<StrokeStyle | undefined>(undefined)}
-        connectionStyleModel={readOnlyProperty<LineType | undefined>(undefined)}
-        connectionColorModel={readOnlyProperty<string | undefined>(undefined)}
-      />,
-    );
-
-    fireEvent.click(screen.getByRole('button', { name: 'Rectangle shape' }));
-    fireEvent.click(screen.getByRole('tab', { name: 'Border' }));
-    fireEvent.click(screen.getByRole('button', { name: 'Solid Line' }));
-    fireEvent.click(screen.getByRole('tab', { name: 'Connector' }));
-    fireEvent.click(screen.getByRole('button', { name: 'Arc' }));
-
-    expect(screen.getByRole('button', { name: 'Arc' })).toBeTruthy();
   });
 });
 

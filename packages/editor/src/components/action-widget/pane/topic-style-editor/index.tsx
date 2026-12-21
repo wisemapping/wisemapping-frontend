@@ -318,26 +318,17 @@ const TopicStyleEditor = (props: TopicStyleEditorProps): ReactElement => {
   };
 
   const handleShapeChange = (shapeType: TopicShapeType | StrokeStyle | LineType | undefined) => {
-    const setValue = props.shapeModel.setValue;
-    if (setValue) {
-      setValue(shapeType as TopicShapeType | undefined);
-    }
+    props.shapeModel.setValue(shapeType as TopicShapeType | undefined);
   };
 
   const handleBorderStyleChange = (style: TopicShapeType | StrokeStyle | LineType | undefined) => {
-    const setValue = props.borderStyleModel.setValue;
-    if (setValue) {
-      setValue(style as StrokeStyle | undefined);
-    }
+    props.borderStyleModel.setValue(style as StrokeStyle | undefined);
   };
 
   const handleConnectionStyleChange = (
     lineType: TopicShapeType | StrokeStyle | LineType | undefined,
   ) => {
-    const setValue = props.connectionStyleModel.setValue;
-    if (setValue) {
-      setValue(lineType as LineType);
-    }
+    props.connectionStyleModel.setValue(lineType as LineType);
   };
 
   return (

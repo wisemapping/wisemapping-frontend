@@ -21,6 +21,8 @@ import type { RaphaelPaper } from './RootedTreeSet';
 import RootedTreeSet from './RootedTreeSet';
 import OriginalLayout from './OriginalLayout';
 import TreeLayout from './TreeLayout';
+import ListLayout from './ListLayout';
+import type NodeLayout from './NodeLayout';
 import ChangeEvent from './ChangeEvent';
 import type SizeType from '../SizeType';
 import type Node from './Node';
@@ -28,7 +30,7 @@ import type PositionType from '../PositionType';
 import type LayoutEventType from './LayoutEventType';
 import type { SorterPrediction } from './ChildrenSorterStrategy';
 
-import type { LayoutType, OrientationType } from './LayoutType';
+import { LAYOUT_ORIENTATION, type LayoutType, type OrientationType } from './LayoutType';
 
 /** The events of the layout manager: 'change' sends each node the layout moved. */
 type LayoutManagerEvents = Record<LayoutEventType, ChangeEvent>;
@@ -44,9 +46,7 @@ type NodeView = Omit<
   | 'setOrder'
   | 'resetPositionState'
   | 'resetOrderState'
-  | 'resetFreeState'
   | 'setSize'
-  | 'setFreeDisplacement'
   | 'setPosition'
   | 'setSorter'
   | '_children'
@@ -56,9 +56,8 @@ type NodeView = Omit<
 class LayoutManager extends EventDispispatcher<LayoutManagerEvents> {
   private _treeSet: RootedTreeSet;
 
-  private _mindmapLayout: OriginalLayout;
-
-  private _treeLayout: TreeLayout;
+  // Keyed by the union, so the compiler reports a layout type without a layout.
+  private _layouts: Record<LayoutType, NodeLayout>;
 
   private _layoutType: LayoutType;
 
@@ -82,8 +81,11 @@ class LayoutManager extends EventDispispatcher<LayoutManagerEvents> {
     $assert(rootSize, 'rootSize can not be null');
 
     this._treeSet = new RootedTreeSet();
-    this._mindmapLayout = new OriginalLayout(this._treeSet);
-    this._treeLayout = new TreeLayout(this._treeSet);
+    this._layouts = {
+      mindmap: new OriginalLayout(this._treeSet),
+      tree: new TreeLayout(this._treeSet),
+      list: new ListLayout(this._treeSet),
+    };
     this._layoutType = layoutType;
     this._rootNodeId = rootNodeId;
 
@@ -98,8 +100,8 @@ class LayoutManager extends EventDispispatcher<LayoutManagerEvents> {
     this._eventsById = new Map();
   }
 
-  private _getCurrentLayout(): OriginalLayout | TreeLayout {
-    return this._layoutType === 'mindmap' ? this._mindmapLayout : this._treeLayout;
+  private _getCurrentLayout(): NodeLayout {
+    return this._layouts[this._layoutType];
   }
 
   updateNodeSize(id: number, size: SizeType): void {
@@ -281,18 +283,31 @@ class LayoutManager extends EventDispispatcher<LayoutManagerEvents> {
     return this;
   }
 
-  setLayoutType(layoutType: LayoutType): void {
+  /** The order of every topic that has one, by id, to give back to setLayoutType. */
+  getOrders(): ReadonlyMap<number, number> {
+    const result = new Map<number, number>();
+    this._treeSet.traverse((node) => {
+      const order = node.getOrder();
+      if (order !== undefined) {
+        result.set(node.getId(), order);
+      }
+    });
+    return result;
+  }
+
+  /**
+   * Lays the map out with another layout.
+   * @param orders the orders the topics had in that layout (see getOrders), to go back to it. A
+   * layout renumbers the topics, so they can not be worked out from the current ones: the order
+   * of a main topic is also its side in a mind map.
+   */
+  setLayoutType(layoutType: LayoutType, orders?: ReadonlyMap<number, number>): void {
     if (this._layoutType !== layoutType) {
       this._layoutType = layoutType;
 
-      // Migrate node ordering when switching layouts
-      if (layoutType === 'tree') {
-        // Switching to tree: fix ordering gaps from BalancedSorter
-        this._treeLayout.migrateFromLayout();
-      } else if (layoutType === 'mindmap') {
-        // Switching to mindmap: redistribute for balanced sorter
-        this._mindmapLayout.migrateFromLayout(this._rootNodeId);
-      }
+      // The new layout sets its own sorters and orders on the nodes of the previous one.
+      this._getCurrentLayout().migrateFromLayout(this._rootNodeId);
+      orders?.forEach((order, id) => this._treeSet.find(id).setOrder(order));
 
       // Trigger re-layout with new layout type
       this.layout(true);
@@ -304,7 +319,7 @@ class LayoutManager extends EventDispispatcher<LayoutManagerEvents> {
   }
 
   getOrientation(): OrientationType {
-    return this._getCurrentLayout().getOrientation();
+    return LAYOUT_ORIENTATION[this._layoutType];
   }
 
   private _flushEvents() {

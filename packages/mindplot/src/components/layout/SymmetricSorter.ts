@@ -16,14 +16,20 @@
  *   limitations under the License.
  */
 import { $assert } from '../util/assert';
-import AbstractBasicSorter from './AbstractBasicSorter';
+import ContiguousSorter from './ContiguousSorter';
 import type { SorterPrediction } from './ChildrenSorterStrategy';
 import type RootedTreeSet from './RootedTreeSet';
 import type Node from './Node';
 import type PositionType from '../PositionType';
 import { sideOf } from '../util/side';
 
-class SymmetricSorter extends AbstractBasicSorter {
+/**
+ * The children of a topic that is not the central one, in a mind map: one under the other, on the
+ * side of the map their parent is on.
+ */
+class SymmetricSorter extends ContiguousSorter {
+  protected readonly name = 'SymmetricSorter';
+
   /**
    * Predict the order and position of a dragged node.
    */
@@ -137,101 +143,6 @@ class SymmetricSorter extends AbstractBasicSorter {
     return { order: 0, position: resultPosition };
   }
 
-  /**
-   * @param treeSet
-   * @param parent
-   * @param child
-   * @param order
-   * @note If order has gaps/holes, logs error and recovers by adjusting to valid value
-   */
-  insert(treeSet: RootedTreeSet, parent: Node, child: Node, order: number): void {
-    const children = this._getSortedChildren(treeSet, parent);
-
-    // Validate and fix order if invalid
-    let recovered = false;
-
-    // Check for invalid order values
-    if (!Number.isFinite(order) || order < 0) {
-      console.error(
-        '[SymmetricSorter] Invalid order value detected - attempting recovery.\n' +
-          `  Child ID: ${child.getId()}\n` +
-          `  Parent ID: ${parent.getId()}\n` +
-          `  Invalid order: ${order} (${typeof order})\n` +
-          `  Current children count: ${children.length}\n` +
-          `  Recovering by adjusting order to: ${children.length}`,
-      );
-      order = children.length;
-      recovered = true;
-    } else if (order > children.length) {
-      // Check for gaps/holes in sequence
-      console.error(
-        '[SymmetricSorter] Order discontinuity detected - attempting recovery.\n' +
-          `  Child ID: ${child.getId()}\n` +
-          `  Parent ID: ${parent.getId()}\n` +
-          `  Requested order: ${order}\n` +
-          `  Current children count: ${children.length}\n` +
-          `  Max valid order: ${children.length}\n` +
-          `  Existing children orders: [${children.map((c) => c.getOrder()).join(', ')}]\n` +
-          `  Recovering by adjusting order to: ${children.length}`,
-      );
-      order = children.length;
-      recovered = true;
-    }
-
-    // Check if existing children have discontinuous orders
-    if (!recovered && children.length > 0) {
-      const expectedOrders = children.map((_, idx) => idx);
-      const actualOrders = children.map((c) => c.getOrder());
-      const hasHoles = !expectedOrders.every((exp, idx) => exp === actualOrders[idx]);
-
-      if (hasHoles) {
-        console.error(
-          '[SymmetricSorter] Existing children have discontinuous orders - repairing.\n' +
-            `  Parent ID: ${parent.getId()}\n` +
-            `  Expected orders: [${expectedOrders.join(', ')}]\n` +
-            `  Actual orders: [${actualOrders.join(', ')}]\n` +
-            '  Repairing by reassigning sequential orders...',
-        );
-        // Fix existing children orders
-        children.forEach((c, idx) => c.setOrder(idx));
-      }
-    }
-
-    // Shift all the elements in one .
-    children.forEach((node, i) => {
-      if (i >= order) {
-        node.setOrder(i + 1);
-      }
-    });
-    child.setOrder(order);
-  }
-
-  /**
-   * @param treeSet
-   * @param node
-   * @throws will throw an error if the node is in the wrong position */
-  detach(treeSet: RootedTreeSet, node: Node) {
-    const parent = treeSet.getParent(node);
-    $assert(parent !== undefined, 'can not detach null parent');
-    const children = this._getSortedChildren(treeSet, parent);
-    const order = node.getOrder();
-    $assert(order !== undefined, 'Node must have an order to be detached');
-    // TypeScript doesn't understand $assert narrows the type, so we use non-null assertion
-    $assert(children[order] === node, 'Node seems not to be in the right position');
-
-    // Shift all the nodes ...
-    const nodeOrder = node.getOrder();
-    if (nodeOrder !== undefined) {
-      children.slice(nodeOrder + 1).forEach((child) => {
-        const childOrder = child.getOrder();
-        if (childOrder !== undefined) {
-          child.setOrder(childOrder - 1);
-        }
-      });
-    }
-    node.setOrder(0);
-  }
-
   computeOffsets(
     treeSet: RootedTreeSet,
     node: Node,
@@ -276,23 +187,9 @@ class SymmetricSorter extends AbstractBasicSorter {
 
   /**
    * @param treeSet
-   * @param node
-   * @throws will throw an error if order elements are missing
-   */
-  verify(treeSet: RootedTreeSet, node: Node) {
-    // Check that all is consistent ...
-    const children = this._getSortedChildren(treeSet, node);
-
-    children.forEach((child, i) => {
-      $assert(child.getOrder() === i, 'missing order elements');
-    });
-  }
-
-  /**
-   * @param treeSet
    * @param child
    * @return direction of the given child from its parent or from the root node, if isolated */
-  getChildDirection(treeSet: RootedTreeSet, child: Node): 1 | -1 {
+  override getChildDirection(treeSet: RootedTreeSet, child: Node): 1 | -1 {
     $assert(treeSet, 'treeSet can no be null.');
     const parent = treeSet.getParent(child);
     $assert(parent, 'This should not happen');

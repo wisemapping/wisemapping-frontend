@@ -663,6 +663,18 @@
       "value": "Choisir la disposition"
     }
   ],
+  "layout.list.description": [
+    {
+      "type": 0,
+      "value": "Un sujet par ligne, chaque branche en retrait sous son sujet. Idéal pour les notes, les listes de tâches et les longues branches."
+    }
+  ],
+  "layout.list.name": [
+    {
+      "type": 0,
+      "value": "Liste"
+    }
+  ],
   "layout.mindmap.description": [
     {
       "type": 0,
@@ -739,16 +751,78 @@
       "value": "A un lien"
     }
   ],
-  "outline-editor.has-note": [
+  "outline-editor.hint-enter": [
+    {
+      "type": 8,
+      "value": "key",
+      "children": [
+        {
+          "type": 0,
+          "value": "Enter"
+        }
+      ]
+    },
     {
       "type": 0,
-      "value": "A une note"
+      "value": " pour créer des sujets"
+    }
+  ],
+  "outline-editor.hint-outdent": [
+    {
+      "type": 8,
+      "value": "key",
+      "children": [
+        {
+          "type": 0,
+          "value": "Shift"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": " + "
+    },
+    {
+      "type": 8,
+      "value": "key",
+      "children": [
+        {
+          "type": 0,
+          "value": "Tab"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": " pour réduire le retrait"
+    }
+  ],
+  "outline-editor.hint-tab": [
+    {
+      "type": 8,
+      "value": "key",
+      "children": [
+        {
+          "type": 0,
+          "value": "Tab"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": " pour mettre en retrait"
     }
   ],
   "outline-editor.label": [
     {
       "type": 0,
       "value": "Plan de la carte"
+    }
+  ],
+  "outline-editor.open-note": [
+    {
+      "type": 0,
+      "value": "Ouvrir la note"
     }
   ],
   "outline-editor.placeholder": [

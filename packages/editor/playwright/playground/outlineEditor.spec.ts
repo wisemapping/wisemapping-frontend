@@ -114,7 +114,7 @@ test.describe('Outline', () => {
     await expect(row(page, 'Features')).toHaveAttribute('aria-level', '2');
     await expect(row(page, 'Styles')).toHaveAttribute('aria-level', '3');
     await expect(row(page, 'Fonts')).toHaveAttribute('aria-level', '4');
-    // The zoom toolbar acts on the canvas: it is not shown over the outline.
+    // The zoom controls act on the canvas: they are not shown over the outline.
     await expect(page.locator('[data-canvas-inset="bottom"]')).toHaveCount(0);
     await mapEditor.expectScreenshot('outline');
   });

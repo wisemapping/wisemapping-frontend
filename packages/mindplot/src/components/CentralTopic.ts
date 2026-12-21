@@ -18,6 +18,7 @@
 import { $assert } from './util/assert';
 import type PositionType from './PositionType';
 import Topic from './Topic';
+import layoutStrategyOf from './layout/strategy/layoutStrategyOf';
 import Shape from './util/Shape';
 
 class CentralTopic extends Topic {
@@ -35,23 +36,9 @@ class CentralTopic extends Topic {
     });
   }
 
-  workoutIncomingConnectionPoint(_sourcePosition: PositionType): PositionType {
+  workoutIncomingConnectionPoint(sourcePosition: PositionType): PositionType {
     // This is called on central topic (parent) to get connection point FROM children
-    const orientation = this.getOrientation();
-
-    if (orientation === 'vertical') {
-      // Tree layout: central topic receives connections from children at BOTTOM center
-      const pos = this.getPosition();
-      const size = this.getSize();
-      return {
-        x: pos.x,
-        y: pos.y + size.height / 2, // Bottom center
-      };
-    }
-
-    // Mindmap layout: center of the topic
-    // For central topic in mindmap, we don't offset based on source position
-    return this.getPosition();
+    return layoutStrategyOf(this.getOrientation()).parentConnectionPoint(this, sourcePosition);
   }
 
   override setCursor(type: string): void {

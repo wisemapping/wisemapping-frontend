@@ -24,7 +24,7 @@ import type NodeGraph from './NodeGraph';
 import type PositionType from './PositionType';
 import type Topic from './Topic';
 import type Canvas from './Canvas';
-import { sideOf } from './util/side';
+import layoutStrategyOf from './layout/strategy/layoutStrategyOf';
 
 class DragTopic {
   private _elem2d: Group;
@@ -36,6 +36,9 @@ class DragTopic {
   private _layoutManager: LayoutManager;
 
   private _position: PositionType;
+
+  // Where the mouse took the topic, for the layouts that drop it by its own edge.
+  private _grabPoint: PositionType | undefined;
 
   private _isInWorkspace: boolean;
 
@@ -64,35 +67,22 @@ class DragTopic {
     this._order = order;
   }
 
+  /** Tells where the mouse took the topic. */
+  setGrabPoint(mouse: PositionType): void {
+    this._grabPoint = mouse;
+  }
+
+  /** Moves the drag to the mouse, at (x, y). */
   setPosition(x: number, y: number): void {
+    // The orientation of the layout manager, to ensure we use the current layout.
+    const strategy = layoutStrategyOf(this._layoutManager.getOrientation());
+
     // Update drag shadow position ....
-    this._position = { x, y };
+    this._position = strategy.dropPosition({ x, y }, this._grabPoint, this.getDraggedTopic());
+    const corner = strategy.dragShadowPosition(this._position, this._draggedNode.getSize());
+    this._elem2d.setPosition(corner.x, corner.y);
 
-    // Elements are positioned in the center.
-    // All topic element must be positioned based on the innerShape.
-    const draggedNode = this._draggedNode;
-    const size = draggedNode.getSize();
-
-    // Position the drag shadow based on layout orientation
-    // Get orientation from LayoutManager to ensure we use current layout
-    const orientation = this._layoutManager.getOrientation();
-
-    let cx: number;
-    let cy: number;
-
-    if (orientation === 'vertical') {
-      // Tree layout: center horizontally, position vertically
-      cx = x - size.width / 2;
-      cy = y - size.height / 2;
-    } else {
-      // Mindmap layout: handle left/right positioning, center vertically
-      cx = x - (sideOf(x) === 1 ? 0 : size.width);
-      cy = Math.ceil(y - size.height / 2);
-    }
-
-    this._elem2d.setPosition(cx, cy);
-
-    // In case is not free, pivot must be drawn ...
+    // Over a parent, the pivot shows where it would go ...
     const parent = this.getConnectedToTopic();
     if (parent) {
       const predict = this._layoutManager.predict(
@@ -228,21 +218,10 @@ class DragTopic {
     const topicId = draggedTopic.getId();
     const position = this.getPosition();
 
-    if (!this.isFreeLayoutOn()) {
-      let order: number | undefined;
-      let parent: Topic | undefined;
-      const isDragConnected = this.isConnected();
-      if (isDragConnected) {
-        const targetTopic = this.getConnectedToTopic();
-        order = this._order;
-        parent = targetTopic;
-      }
-
-      // If the node is not connected, position based on the original drag topic position.
-      actionDispatcher.dragTopic(topicId, position, order, parent);
-    } else {
-      actionDispatcher.moveTopic(topicId, position);
-    }
+    // Dropped on a parent, at the order the pivot showed; left floating where it is otherwise.
+    const parent = this.getConnectedToTopic();
+    const order = parent ? this._order : undefined;
+    actionDispatcher.dragTopic(topicId, position, order, parent);
   }
 
   getConnectedToTopic(): Topic | undefined {
@@ -252,10 +231,6 @@ class DragTopic {
 
   isConnected(): boolean {
     return this.getConnectedToTopic() !== undefined;
-  }
-
-  isFreeLayoutOn(): false {
-    return false;
   }
 
   /**
