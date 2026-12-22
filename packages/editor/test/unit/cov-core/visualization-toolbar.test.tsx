@@ -114,6 +114,7 @@ const renderToolbar = (
   mode: EditorRenderMode = 'edition-owner',
   storage = createThemeStorage(),
   getDeepLink?: (nodeId: number) => string,
+  onPresent?: () => void,
 ) =>
   render(
     <Providers storage={storage}>
@@ -121,6 +122,7 @@ const renderToolbar = (
         model={model}
         capability={new Capability(mode, false)}
         getDeepLink={getDeepLink}
+        onPresent={onPresent}
       />
     </Providers>,
   );
@@ -392,6 +394,38 @@ describe('VisualizationToolbar copy link to node', () => {
 
     renderToolbar(model, 'edition-owner');
     expect(screen.queryByRole('button', { name: 'Copy Link to Node' })).not.toBeInTheDocument();
+  });
+});
+
+describe('VisualizationToolbar present', () => {
+  const MODES: EditorRenderMode[] = [
+    'edition-owner',
+    'edition-editor',
+    'edition-viewer',
+    'viewonly-public',
+    'viewonly-private',
+    'showcase',
+  ];
+
+  it.each(MODES)('presents the map in %s', (mode) => {
+    const { model } = createModel();
+    const onPresent = jest.fn();
+    renderToolbar(model, mode, createThemeStorage(), undefined, onPresent);
+
+    fireEvent.click(button('Present'));
+    expect(onPresent).toHaveBeenCalledTimes(1);
+  });
+
+  it('waits for the map to load', () => {
+    const { model } = createModel({ loaded: false });
+    renderToolbar(model, 'edition-owner', createThemeStorage(), undefined, jest.fn());
+    expect(button('Present')).toBeDisabled();
+  });
+
+  it('is not offered without a way to present', () => {
+    const { model } = createModel();
+    renderToolbar(model);
+    expect(screen.queryByRole('button', { name: 'Present' })).not.toBeInTheDocument();
   });
 });
 

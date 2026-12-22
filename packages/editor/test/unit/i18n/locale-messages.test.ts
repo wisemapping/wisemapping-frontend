@@ -35,6 +35,8 @@ const locales = fs
 // Messages a locale rightly writes as English does: names, loanwords and the URL placeholder.
 const SAME_AS_ENGLISH: Record<string, string[]> = {
   'link.placeholder': locales,
+  // A pattern of numbers, as the URL placeholder is.
+  'presentation.counter': locales,
   'appbar.logo-aria-label': ['de'],
   'canvas-style.tab-color': ['es'],
   'color-picker.color': ['es'],

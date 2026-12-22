@@ -33,6 +33,7 @@ import CenterFocusStrongOutlinedIcon from '@mui/icons-material/CenterFocusStrong
 import UnfoldLessIcon from '@mui/icons-material/UnfoldLess';
 import UnfoldMoreIcon from '@mui/icons-material/UnfoldMore';
 import SearchOutlinedIcon from '@mui/icons-material/SearchOutlined';
+import SlideshowOutlinedIcon from '@mui/icons-material/SlideshowOutlined';
 import { trackEditorInteraction } from '../../utils/analytics';
 import { handleExpandByLevel, buildExpandByLevelConfig } from './expand-by-level-icon';
 import { formatTooltip } from './utils';
@@ -68,6 +69,7 @@ export function buildVisualizationToolbarConfig(
   findInMap?: FindInMapState,
   getDeepLink?: (nodeId: number) => string,
   selectedTopicCount = 0,
+  onPresent?: () => void,
 ): (ActionConfig | undefined)[] {
   const zoomToFitLabel = intl.formatMessage({
     id: 'visualization-toolbar.tooltip-zoom-to-fit',
@@ -83,6 +85,10 @@ export function buildVisualizationToolbarConfig(
     capability.mode === 'viewonly-public' || capability.mode === 'viewonly-private';
 
   const nodesCollapsed = areNodesCollapsed(model);
+  const presentLabel = intl.formatMessage({
+    id: 'visualization-toolbar.tooltip-present',
+    defaultMessage: 'Present',
+  });
 
   return [
     {
@@ -197,8 +203,17 @@ export function buildVisualizationToolbarConfig(
     buildExpandByLevelConfig(model, intl, currentExpandLevel, setExpandLevel, () =>
       trackEditorInteraction('expand_by_level'),
     ),
-    // Separator between expand controls and keyboard shortcuts
+    // Separator between expand controls and presenting
     undefined,
+    {
+      icon: <SlideshowOutlinedIcon />,
+      tooltip: presentLabel,
+      ariaLabel: presentLabel,
+      'data-testid': 'present-button',
+      visible: onPresent !== undefined && !capability.isHidden('presentation'),
+      onClick: () => onPresent?.(),
+      disabled: () => !model?.isMapLoadded(),
+    } satisfies ButtonAction,
     buildKeyboardHelpConfig(capability, intl, 'map'),
     // Separator before theme toggle - only if theme toggle will be shown
     ...(isPublicOrEmbedded && toggleTheme ? [undefined] : []),
@@ -236,12 +251,15 @@ type VisualizationToolbarProps = {
   capability: Capability;
   /** Builds the URL that opens the map on a topic; without it, there is no copy-link button. */
   getDeepLink?: ((nodeId: number) => string) | undefined;
+  /** Presents the map; without it, there is no Present button. */
+  onPresent?: (() => void) | undefined;
 };
 
 const VisualizationToolbar = ({
   model,
   capability,
   getDeepLink,
+  onPresent,
 }: VisualizationToolbarProps): ReactElement => {
   const intl = useIntl();
   const selection = useSelection(model);
@@ -316,6 +334,7 @@ const VisualizationToolbar = ({
         { open: findInMapOpen, setOpen: setFindInMapOpen },
         getDeepLink,
         selection.topicCount,
+        onPresent,
       ),
     [
       model,
@@ -327,6 +346,7 @@ const VisualizationToolbar = ({
       findInMapOpen,
       getDeepLink,
       selection.topicCount,
+      onPresent,
     ],
   );
 

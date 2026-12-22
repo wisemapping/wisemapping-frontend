@@ -823,5 +823,47 @@
   },
   "view-switch.outline": {
     "defaultMessage": "Estrutura"
+  },
+  "presentation.controls": {
+    "defaultMessage": "Apresentação"
+  },
+  "presentation.counter": {
+    "defaultMessage": "{slide} / {count}"
+  },
+  "presentation.exit-fullscreen": {
+    "defaultMessage": "Sair da tela cheia"
+  },
+  "presentation.fullscreen": {
+    "defaultMessage": "Tela cheia"
+  },
+  "presentation.next": {
+    "defaultMessage": "Próximo slide"
+  },
+  "presentation.previous": {
+    "defaultMessage": "Slide anterior"
+  },
+  "presentation.stop": {
+    "defaultMessage": "Encerrar a apresentação (Esc)"
+  },
+  "shortcut-help-pane.category-presentation": {
+    "defaultMessage": "Apresentar"
+  },
+  "shortcut-help-pane.presentation-click": {
+    "defaultMessage": "Clique"
+  },
+  "shortcut-help-pane.presentation-first-last": {
+    "defaultMessage": "Primeiro ou último slide"
+  },
+  "shortcut-help-pane.presentation-next": {
+    "defaultMessage": "Próximo slide"
+  },
+  "shortcut-help-pane.presentation-previous": {
+    "defaultMessage": "Slide anterior"
+  },
+  "shortcut-help-pane.presentation-stop": {
+    "defaultMessage": "Encerrar a apresentação"
+  },
+  "visualization-toolbar.tooltip-present": {
+    "defaultMessage": "Apresentar"
   }
 }

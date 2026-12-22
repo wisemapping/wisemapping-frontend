@@ -823,5 +823,47 @@
   },
   "view-switch.outline": {
     "defaultMessage": "रूपरेखा"
+  },
+  "presentation.controls": {
+    "defaultMessage": "प्रस्तुति"
+  },
+  "presentation.counter": {
+    "defaultMessage": "{slide} / {count}"
+  },
+  "presentation.exit-fullscreen": {
+    "defaultMessage": "पूर्ण स्क्रीन से बाहर निकलें"
+  },
+  "presentation.fullscreen": {
+    "defaultMessage": "पूर्ण स्क्रीन"
+  },
+  "presentation.next": {
+    "defaultMessage": "अगली स्लाइड"
+  },
+  "presentation.previous": {
+    "defaultMessage": "पिछली स्लाइड"
+  },
+  "presentation.stop": {
+    "defaultMessage": "प्रस्तुति समाप्त करें (Esc)"
+  },
+  "shortcut-help-pane.category-presentation": {
+    "defaultMessage": "प्रस्तुत करें"
+  },
+  "shortcut-help-pane.presentation-click": {
+    "defaultMessage": "क्लिक"
+  },
+  "shortcut-help-pane.presentation-first-last": {
+    "defaultMessage": "पहली या अंतिम स्लाइड"
+  },
+  "shortcut-help-pane.presentation-next": {
+    "defaultMessage": "अगली स्लाइड"
+  },
+  "shortcut-help-pane.presentation-previous": {
+    "defaultMessage": "पिछली स्लाइड"
+  },
+  "shortcut-help-pane.presentation-stop": {
+    "defaultMessage": "प्रस्तुति समाप्त करें"
+  },
+  "visualization-toolbar.tooltip-present": {
+    "defaultMessage": "प्रस्तुत करें"
   }
 }

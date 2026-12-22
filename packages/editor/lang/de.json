@@ -823,5 +823,47 @@
   },
   "view-switch.outline": {
     "defaultMessage": "Gliederung"
+  },
+  "presentation.controls": {
+    "defaultMessage": "Präsentation"
+  },
+  "presentation.counter": {
+    "defaultMessage": "{slide} / {count}"
+  },
+  "presentation.exit-fullscreen": {
+    "defaultMessage": "Vollbild beenden"
+  },
+  "presentation.fullscreen": {
+    "defaultMessage": "Vollbild"
+  },
+  "presentation.next": {
+    "defaultMessage": "Nächste Folie"
+  },
+  "presentation.previous": {
+    "defaultMessage": "Vorherige Folie"
+  },
+  "presentation.stop": {
+    "defaultMessage": "Präsentation beenden (Esc)"
+  },
+  "shortcut-help-pane.category-presentation": {
+    "defaultMessage": "Präsentieren"
+  },
+  "shortcut-help-pane.presentation-click": {
+    "defaultMessage": "Klick"
+  },
+  "shortcut-help-pane.presentation-first-last": {
+    "defaultMessage": "Erste oder letzte Folie"
+  },
+  "shortcut-help-pane.presentation-next": {
+    "defaultMessage": "Nächste Folie"
+  },
+  "shortcut-help-pane.presentation-previous": {
+    "defaultMessage": "Vorherige Folie"
+  },
+  "shortcut-help-pane.presentation-stop": {
+    "defaultMessage": "Präsentation beenden"
+  },
+  "visualization-toolbar.tooltip-present": {
+    "defaultMessage": "Präsentieren"
   }
 }

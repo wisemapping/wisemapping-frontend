@@ -1,0 +1,26 @@
+<map name="presentation-onboarding" version="tango" theme="ocean" layout="tree">
+  <topic central="true" text="Onboarding a New Teammate" id="1"><eicon id="👋"/>
+    <topic position="220,-110" order="0" text="Before day one" id="2">
+      <topic position="380,-100" order="0" text="Laptop ready" id="3"/>
+      <topic position="380,-40" order="1" text="Accounts created" id="4"/>
+      <topic position="380,20" order="2" text="Welcome email" id="5"/>
+    </topic>
+    <topic position="220,-50" order="1" text="First week" id="6">
+      <topic position="380,-100" order="0" text="Meet the team" id="7"/>
+      <topic position="380,-40" order="1" text="Read the handbook" id="8"/>
+      <topic position="380,20" order="2" text="First small task" id="9">
+        <topic position="540,-90" order="0" text="Pick a starter issue" id="10"/>
+        <topic position="540,-30" order="1" text="Pair with a buddy" id="11"/>
+      </topic>
+    </topic>
+    <topic position="220,10" order="2" text="First month" id="12">
+      <topic position="380,-100" order="0" text="Ship a feature" id="13"/>
+      <topic position="380,-40" order="1" text="Shadow on-call" id="14"/>
+    </topic>
+    <topic position="220,70" order="3" text="Check-ins" id="15" shrink="true">
+      <topic position="380,-100" order="0" text="Day 30" id="16"/>
+      <topic position="380,-40" order="1" text="Day 60" id="17"/>
+      <topic position="380,20" order="2" text="Day 90" id="18"/>
+    </topic>
+  </topic>
+</map>

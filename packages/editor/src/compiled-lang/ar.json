@@ -849,6 +849,56 @@
       "value": "كيفية استخدام المخطط"
     }
   ],
+  "presentation.controls": [
+    {
+      "type": 0,
+      "value": "العرض التقديمي"
+    }
+  ],
+  "presentation.counter": [
+    {
+      "type": 1,
+      "value": "slide"
+    },
+    {
+      "type": 0,
+      "value": " / "
+    },
+    {
+      "type": 1,
+      "value": "count"
+    }
+  ],
+  "presentation.exit-fullscreen": [
+    {
+      "type": 0,
+      "value": "الخروج من وضع ملء الشاشة"
+    }
+  ],
+  "presentation.fullscreen": [
+    {
+      "type": 0,
+      "value": "ملء الشاشة"
+    }
+  ],
+  "presentation.next": [
+    {
+      "type": 0,
+      "value": "الشريحة التالية"
+    }
+  ],
+  "presentation.previous": [
+    {
+      "type": 0,
+      "value": "الشريحة السابقة"
+    }
+  ],
+  "presentation.stop": [
+    {
+      "type": 0,
+      "value": "إنهاء العرض التقديمي (Esc)"
+    }
+  ],
   "relationship-style-editor.color": [
     {
       "type": 0,
@@ -1039,6 +1089,12 @@
     {
       "type": 0,
       "value": "المخطط"
+    }
+  ],
+  "shortcut-help-pane.category-presentation": [
+    {
+      "type": 0,
+      "value": "تقديم"
     }
   ],
   "shortcut-help-pane.category-view": [
@@ -1279,6 +1335,36 @@
     {
       "type": 0,
       "value": "لصق كعنصر فرعي للموضوع المحدد"
+    }
+  ],
+  "shortcut-help-pane.presentation-click": [
+    {
+      "type": 0,
+      "value": "نقرة"
+    }
+  ],
+  "shortcut-help-pane.presentation-first-last": [
+    {
+      "type": 0,
+      "value": "الشريحة الأولى أو الأخيرة"
+    }
+  ],
+  "shortcut-help-pane.presentation-next": [
+    {
+      "type": 0,
+      "value": "الشريحة التالية"
+    }
+  ],
+  "shortcut-help-pane.presentation-previous": [
+    {
+      "type": 0,
+      "value": "الشريحة السابقة"
+    }
+  ],
+  "shortcut-help-pane.presentation-stop": [
+    {
+      "type": 0,
+      "value": "إنهاء العرض التقديمي"
     }
   ],
   "shortcut-help-pane.redo": [
@@ -1683,6 +1769,12 @@
     {
       "type": 0,
       "value": "اختصارات لوحة المفاتيح"
+    }
+  ],
+  "visualization-toolbar.tooltip-present": [
+    {
+      "type": 0,
+      "value": "تقديم"
     }
   ],
   "visualization-toolbar.tooltip-switch-to-dark": [

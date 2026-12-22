@@ -1,0 +1,25 @@
+<map name="presentation-research" version="tango" theme="sunrise" layout="list">
+  <topic central="true" text="Research Plan" id="1"><eicon id="🔍"/>
+    <topic position="220,-110" order="0" text="Question" id="2">
+      <topic position="380,-100" order="0" text="How do small teams plan their sprints?" id="3"/>
+    </topic>
+    <topic position="220,-50" order="1" text="Methods" id="4">
+      <topic position="380,-100" order="0" text="Interviews" id="5">
+        <topic position="540,-90" order="0" text="12 people" id="6"/>
+        <topic position="540,-30" order="1" text="45 minutes each" id="7"/>
+      </topic>
+      <topic position="380,-40" order="1" text="Survey" id="8"/>
+      <topic position="380,20" order="2" text="Diary study" id="9"/>
+    </topic>
+    <topic position="220,10" order="2" text="Schedule" id="10">
+      <topic position="380,-100" order="0" text="Recruit: week 1" id="11"/>
+      <topic position="380,-40" order="1" text="Interviews: weeks 2 and 3" id="12"/>
+      <topic position="380,20" order="2" text="Synthesis: week 4" id="13"/>
+    </topic>
+    <topic position="220,70" order="3" text="Deliverables" id="14">
+      <topic position="380,-100" order="0" text="Report" id="15"/>
+      <topic position="380,-40" order="1" text="Personas" id="16"/>
+      <topic position="380,20" order="2" text="Opportunity map" id="17"/>
+    </topic>
+  </topic>
+</map>

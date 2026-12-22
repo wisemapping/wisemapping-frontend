@@ -42,6 +42,8 @@ import EditorLoadingSkeleton from './editor-loading-skeleton';
 import { useDeepLinkFocus } from '../hooks/useDeepLinkFocus';
 import { useCanvasViewportInsets } from '../hooks/useCanvasViewportInsets';
 import { useOutlineView } from '../hooks/useOutlineView';
+import { usePresentation } from '../hooks/usePresentation';
+import PresentationControls from './presentation';
 import OutlineEditor from './outline-editor';
 import ViewSwitch from './outline-editor/view-switch';
 import OutlineVisualizationToolbar from './visualization-toolbar/outline-toolbar';
@@ -88,11 +90,20 @@ const EditorContent = ({
   // Zoom to fit keeps the map clear of the app bar and the floating toolbars.
   useCanvasViewportInsets(designer);
 
+  const loaded = Boolean(model?.isMapLoadded());
+
+  // The map as slides (the Present button, `?present=<topic id>`): only the map and the
+  // presenter's controls are shown then.
+  const presentation = usePresentation(
+    model,
+    initialSearchParams,
+    loaded && !capability.isHidden('presentation'),
+  );
+  const presenting = presentation.current !== undefined;
+
   // The mind map or its outline (`?view=outline`, Ctrl/Cmd+O, the switch at the bottom left).
   const outlineAvailable =
-    Boolean(model?.isMapLoadded()) &&
-    Boolean(options.enableAppBar) &&
-    !capability.isHidden('outline-view');
+    loaded && !presenting && Boolean(options.enableAppBar) && !capability.isHidden('outline-view');
   const [view, setView] = useOutlineView(initialSearchParams, outlineAvailable);
 
   // Get the current theme mode from the theme context
@@ -184,7 +195,7 @@ const EditorContent = ({
       <ThemeProvider theme={theme}>
         <CssBaseline />
         <IntlProvider locale={intlLocale.locale} messages={intlLocale.messages}>
-          {options.enableAppBar && (
+          {options.enableAppBar && !presenting && (
             <AppBar
               model={model}
               mapInfo={mapInfo}
@@ -194,15 +205,16 @@ const EditorContent = ({
             />
           )}
 
-          <WidgetPopover widgetManager={widgetBulder} designer={designer} />
+          {!presenting && <WidgetPopover widgetManager={widgetBulder} designer={designer} />}
 
-          {model && view === 'map' && (
+          {model && view === 'map' && !presenting && (
             <div className="no-print">
               <EditorToolbar model={model} capability={capability} />
               <VisualizationToolbar
                 model={model}
                 capability={capability}
                 getDeepLink={getDeepLink}
+                onPresent={presentation.start}
               />
             </div>
           )}
@@ -225,10 +237,11 @@ const EditorContent = ({
             </>
           )}
           {outlineAvailable && <ViewSwitch view={view} onChange={setView} />}
+          {presenting && <PresentationControls controls={presentation} />}
 
           <Notifier id="headerNotifier" />
 
-          {!options.enableAppBar && (
+          {!options.enableAppBar && !presenting && (
             <CreatorInfoPane mapInfo={mapInfo} showInfo={!options.hideCreatorInfo} />
           )}
 

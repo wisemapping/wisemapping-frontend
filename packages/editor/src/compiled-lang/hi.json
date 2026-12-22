@@ -849,6 +849,56 @@
       "value": "रूपरेखा का उपयोग कैसे करें"
     }
   ],
+  "presentation.controls": [
+    {
+      "type": 0,
+      "value": "प्रस्तुति"
+    }
+  ],
+  "presentation.counter": [
+    {
+      "type": 1,
+      "value": "slide"
+    },
+    {
+      "type": 0,
+      "value": " / "
+    },
+    {
+      "type": 1,
+      "value": "count"
+    }
+  ],
+  "presentation.exit-fullscreen": [
+    {
+      "type": 0,
+      "value": "पूर्ण स्क्रीन से बाहर निकलें"
+    }
+  ],
+  "presentation.fullscreen": [
+    {
+      "type": 0,
+      "value": "पूर्ण स्क्रीन"
+    }
+  ],
+  "presentation.next": [
+    {
+      "type": 0,
+      "value": "अगली स्लाइड"
+    }
+  ],
+  "presentation.previous": [
+    {
+      "type": 0,
+      "value": "पिछली स्लाइड"
+    }
+  ],
+  "presentation.stop": [
+    {
+      "type": 0,
+      "value": "प्रस्तुति समाप्त करें (Esc)"
+    }
+  ],
   "relationship-style-editor.color": [
     {
       "type": 0,
@@ -1039,6 +1089,12 @@
     {
       "type": 0,
       "value": "रूपरेखा"
+    }
+  ],
+  "shortcut-help-pane.category-presentation": [
+    {
+      "type": 0,
+      "value": "प्रस्तुत करें"
     }
   ],
   "shortcut-help-pane.category-view": [
@@ -1279,6 +1335,36 @@
     {
       "type": 0,
       "value": "चयनित विषय के अधीन पेस्ट करें"
+    }
+  ],
+  "shortcut-help-pane.presentation-click": [
+    {
+      "type": 0,
+      "value": "क्लिक"
+    }
+  ],
+  "shortcut-help-pane.presentation-first-last": [
+    {
+      "type": 0,
+      "value": "पहली या अंतिम स्लाइड"
+    }
+  ],
+  "shortcut-help-pane.presentation-next": [
+    {
+      "type": 0,
+      "value": "अगली स्लाइड"
+    }
+  ],
+  "shortcut-help-pane.presentation-previous": [
+    {
+      "type": 0,
+      "value": "पिछली स्लाइड"
+    }
+  ],
+  "shortcut-help-pane.presentation-stop": [
+    {
+      "type": 0,
+      "value": "प्रस्तुति समाप्त करें"
     }
   ],
   "shortcut-help-pane.redo": [
@@ -1683,6 +1769,12 @@
     {
       "type": 0,
       "value": "कीबोर्ड शॉर्टकट"
+    }
+  ],
+  "visualization-toolbar.tooltip-present": [
+    {
+      "type": 0,
+      "value": "प्रस्तुत करें"
     }
   ],
   "visualization-toolbar.tooltip-switch-to-dark": [

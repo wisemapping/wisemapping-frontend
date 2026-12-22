@@ -22,13 +22,14 @@ import TopicConfig from './TopicConfig';
 import type Topic from './Topic';
 import ColorUtil from './theme/ColorUtil';
 
-class ShirinkConnector {
-  private _isShrink: boolean;
+/** The width of the button's outline, and under the pointer. */
+const STROKE_WIDTH = 2;
+const HOVER_STROKE_WIDTH = 3;
 
+class ShirinkConnector {
   private _ellipse: Ellipse;
 
   constructor(topic: Topic) {
-    this._isShrink = false;
     const ellipse = new Ellipse({
       width: TopicConfig.CONNECTOR_WIDTH,
       height: TopicConfig.CONNECTOR_WIDTH,
@@ -57,11 +58,11 @@ class ShirinkConnector {
     });
 
     ellipse.addEvent('mouseover', () => {
-      ellipse.setStroke(this._isShrink ? 2 : 3, 'solid');
+      ellipse.setStroke(HOVER_STROKE_WIDTH, 'solid');
     });
 
     ellipse.addEvent('mouseout', () => {
-      ellipse.setStroke(this._isShrink ? 3 : 2, 'solid');
+      ellipse.setStroke(STROKE_WIDTH, 'solid');
     });
 
     ellipse.setCursor('default');
@@ -69,18 +70,22 @@ class ShirinkConnector {
     this.changeRender(model.areChildrenShrunken());
   }
 
-  changeRender(isShrink: boolean) {
-    const elipse = this._ellipse;
-    if (isShrink) {
-      elipse.setStroke(4, 'solid');
-    } else {
-      elipse.setStroke(3, 'solid');
-    }
-    this._isShrink = isShrink;
+  /**
+   * Shows that the branch is collapsed or open. The button is drawn the same either way, at the
+   * width a map loads with, so a branch looks the same however it got collapsed: on load, by a
+   * click, by a command or by a presentation.
+   */
+  changeRender(_isShrink: boolean) {
+    this._ellipse.setStroke(STROKE_WIDTH, 'solid');
+  }
+
+  /** The button's outline, as drawn. */
+  getStroke(): ReturnType<Ellipse['getStroke']> {
+    return this._ellipse.getStroke();
   }
 
   setColor(color: string) {
-    this._ellipse.setStroke(2, 'solid', color);
+    this._ellipse.setStroke(STROKE_WIDTH, 'solid', color);
     this._ellipse.setFill(ColorUtil.lightenColor(color, 100));
   }
 
