@@ -119,9 +119,11 @@ const PublishDialog = ({ mapId, onClose }: SimpleDialogProps): React.ReactElemen
   };
 
   const baseUrl = AppConfig.getUiBaseUrl();
+  // allowfullscreen: the embedded map can present in full screen.
   const embedCode = `<iframe 
   style="width:600px;height:400px;border:1px solid #ccc" 
-  src="${baseUrl}/c/maps/${mapId}/embed?zoom=1.0">
+  src="${baseUrl}/c/maps/${mapId}/embed?zoom=1.0" 
+  allowfullscreen>
 </iframe>`;
   const publicUrl = `${baseUrl}/c/maps/${mapId}/public`;
   return (
