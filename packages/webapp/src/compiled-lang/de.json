@@ -3007,6 +3007,12 @@
       "value": "KI-Copilot"
     }
   ],
+  "maps.copilot-deprecated": [
+    {
+      "type": 0,
+      "value": "Der KI-Copilot für ChatGPT wird nicht mehr unterstützt. Wir arbeiten an seinem Nachfolger, einer MCP-Integration, mit der du Maps aus deinem KI-Assistenten erstellen kannst. Bald verfügbar."
+    }
+  ],
   "maps.copilot-dialog.continue": [
     {
       "type": 0,

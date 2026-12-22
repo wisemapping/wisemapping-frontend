@@ -2995,6 +2995,12 @@
       "value": "Copilote IA"
     }
   ],
+  "maps.copilot-deprecated": [
+    {
+      "type": 0,
+      "value": "Le Copilote IA pour ChatGPT est obsolète. Nous travaillons à son remplacement, une intégration MCP pour créer des cartes depuis votre assistant IA, bientôt disponible."
+    }
+  ],
   "maps.copilot-dialog.continue": [
     {
       "type": 0,

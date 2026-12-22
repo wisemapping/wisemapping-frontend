@@ -2995,6 +2995,12 @@
       "value": "AI Copilot"
     }
   ],
+  "maps.copilot-deprecated": [
+    {
+      "type": 0,
+      "value": "AI Copilot for ChatGPT has been deprecated. We are working on its replacement, an MCP integration to create maps from your AI assistant, coming soon."
+    }
+  ],
   "maps.copilot-dialog.continue": [
     {
       "type": 0,

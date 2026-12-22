@@ -2999,6 +2999,12 @@
       "value": "Copilot IA"
     }
   ],
+  "maps.copilot-deprecated": [
+    {
+      "type": 0,
+      "value": "Il Copilota IA per ChatGPT è stato dismesso. Stiamo lavorando al suo sostituto, un'integrazione MCP per creare mappe dal tuo assistente IA, in arrivo a breve."
+    }
+  ],
   "maps.copilot-dialog.continue": [
     {
       "type": 0,

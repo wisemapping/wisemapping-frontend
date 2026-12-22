@@ -383,6 +383,9 @@
   "maps.copilot-button": {
     "defaultMessage": "Copiloto IA"
   },
+  "maps.copilot-deprecated": {
+    "defaultMessage": "O Copiloto de IA para ChatGPT foi descontinuado. Estamos trabalhando no seu substituto, uma integração MCP para criar mapas a partir do seu assistente de IA, que chegará em breve."
+  },
   "maps.copilot-tooltip": {
     "defaultMessage": "Inicie um mapa mental com o Copiloto IA"
   },

@@ -386,6 +386,9 @@
   "maps.copilot-button": {
     "defaultMessage": "مساعد الذكاء الاصطناعي"
   },
+  "maps.copilot-deprecated": {
+    "defaultMessage": "تم إيقاف المساعد الذكي (AI Copilot) لـ ChatGPT. نعمل على بديل له، وهو تكامل MCP لإنشاء الخرائط من مساعدك الذكي، وسيتوفر قريبًا."
+  },
   "maps.copilot-tooltip": {
     "defaultMessage": "ابدأ خريطة ذهنية بمساعد الذكاء الاصطناعي المدعوم بـ ChatGPT"
   },
