@@ -58,6 +58,7 @@ const ACTIONS: ActionType[] = [
   'layout',
   'rename',
   'outline-view',
+  'presentation',
 ];
 
 /** Actions the locked-map rule suppresses regardless of render mode. */
@@ -210,6 +211,24 @@ describe('Capability.isHidden', () => {
           if (unlocked.isHidden(action)) {
             expect(locked.isHidden(action)).toBe(true);
           }
+        });
+      });
+    });
+  });
+
+  describe('presentation', () => {
+    it.each([
+      ['desktop', DESKTOP_UA],
+      ['mobile', MOBILE_UA],
+    ])('presents in every mode on %s, on a locked map too', (_label, ua) => {
+      setUserAgent(ua);
+      MODES.forEach((mode) => {
+        [false, true].forEach((isLocked) => {
+          expect({
+            mode,
+            isLocked,
+            hidden: new Capability(mode, isLocked).isHidden('presentation'),
+          }).toEqual({ mode, isLocked, hidden: false });
         });
       });
     });

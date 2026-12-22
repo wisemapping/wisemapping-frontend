@@ -849,6 +849,56 @@
       "value": "Comment utiliser le plan"
     }
   ],
+  "presentation.controls": [
+    {
+      "type": 0,
+      "value": "Présentation"
+    }
+  ],
+  "presentation.counter": [
+    {
+      "type": 1,
+      "value": "slide"
+    },
+    {
+      "type": 0,
+      "value": " / "
+    },
+    {
+      "type": 1,
+      "value": "count"
+    }
+  ],
+  "presentation.exit-fullscreen": [
+    {
+      "type": 0,
+      "value": "Quitter le plein écran"
+    }
+  ],
+  "presentation.fullscreen": [
+    {
+      "type": 0,
+      "value": "Plein écran"
+    }
+  ],
+  "presentation.next": [
+    {
+      "type": 0,
+      "value": "Diapositive suivante"
+    }
+  ],
+  "presentation.previous": [
+    {
+      "type": 0,
+      "value": "Diapositive précédente"
+    }
+  ],
+  "presentation.stop": [
+    {
+      "type": 0,
+      "value": "Terminer la présentation (Échap)"
+    }
+  ],
   "relationship-style-editor.color": [
     {
       "type": 0,
@@ -1039,6 +1089,12 @@
     {
       "type": 0,
       "value": "Plan"
+    }
+  ],
+  "shortcut-help-pane.category-presentation": [
+    {
+      "type": 0,
+      "value": "Présenter"
     }
   ],
   "shortcut-help-pane.category-view": [
@@ -1279,6 +1335,36 @@
     {
       "type": 0,
       "value": "Coller comme enfant du nœud sélectionné"
+    }
+  ],
+  "shortcut-help-pane.presentation-click": [
+    {
+      "type": 0,
+      "value": "Clic"
+    }
+  ],
+  "shortcut-help-pane.presentation-first-last": [
+    {
+      "type": 0,
+      "value": "Première ou dernière diapositive"
+    }
+  ],
+  "shortcut-help-pane.presentation-next": [
+    {
+      "type": 0,
+      "value": "Diapositive suivante"
+    }
+  ],
+  "shortcut-help-pane.presentation-previous": [
+    {
+      "type": 0,
+      "value": "Diapositive précédente"
+    }
+  ],
+  "shortcut-help-pane.presentation-stop": [
+    {
+      "type": 0,
+      "value": "Terminer la présentation"
     }
   ],
   "shortcut-help-pane.redo": [
@@ -1683,6 +1769,12 @@
     {
       "type": 0,
       "value": "Raccourcis clavier"
+    }
+  ],
+  "visualization-toolbar.tooltip-present": [
+    {
+      "type": 0,
+      "value": "Présenter"
     }
   ],
   "visualization-toolbar.tooltip-switch-to-dark": [

@@ -849,6 +849,56 @@
       "value": "Come usare la struttura"
     }
   ],
+  "presentation.controls": [
+    {
+      "type": 0,
+      "value": "Presentazione"
+    }
+  ],
+  "presentation.counter": [
+    {
+      "type": 1,
+      "value": "slide"
+    },
+    {
+      "type": 0,
+      "value": " / "
+    },
+    {
+      "type": 1,
+      "value": "count"
+    }
+  ],
+  "presentation.exit-fullscreen": [
+    {
+      "type": 0,
+      "value": "Esci da schermo intero"
+    }
+  ],
+  "presentation.fullscreen": [
+    {
+      "type": 0,
+      "value": "Schermo intero"
+    }
+  ],
+  "presentation.next": [
+    {
+      "type": 0,
+      "value": "Diapositiva successiva"
+    }
+  ],
+  "presentation.previous": [
+    {
+      "type": 0,
+      "value": "Diapositiva precedente"
+    }
+  ],
+  "presentation.stop": [
+    {
+      "type": 0,
+      "value": "Termina la presentazione (Esc)"
+    }
+  ],
   "relationship-style-editor.color": [
     {
       "type": 0,
@@ -1039,6 +1089,12 @@
     {
       "type": 0,
       "value": "Struttura"
+    }
+  ],
+  "shortcut-help-pane.category-presentation": [
+    {
+      "type": 0,
+      "value": "Presenta"
     }
   ],
   "shortcut-help-pane.category-view": [
@@ -1279,6 +1335,36 @@
     {
       "type": 0,
       "value": "Incolla come figlio dell’argomento selezionato"
+    }
+  ],
+  "shortcut-help-pane.presentation-click": [
+    {
+      "type": 0,
+      "value": "Clic"
+    }
+  ],
+  "shortcut-help-pane.presentation-first-last": [
+    {
+      "type": 0,
+      "value": "Prima o ultima diapositiva"
+    }
+  ],
+  "shortcut-help-pane.presentation-next": [
+    {
+      "type": 0,
+      "value": "Diapositiva successiva"
+    }
+  ],
+  "shortcut-help-pane.presentation-previous": [
+    {
+      "type": 0,
+      "value": "Diapositiva precedente"
+    }
+  ],
+  "shortcut-help-pane.presentation-stop": [
+    {
+      "type": 0,
+      "value": "Termina la presentazione"
     }
   ],
   "shortcut-help-pane.redo": [
@@ -1683,6 +1769,12 @@
     {
       "type": 0,
       "value": "Scorciatoie da tastiera"
+    }
+  ],
+  "visualization-toolbar.tooltip-present": [
+    {
+      "type": 0,
+      "value": "Presenta"
     }
   ],
   "visualization-toolbar.tooltip-switch-to-dark": [

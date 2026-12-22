@@ -823,5 +823,47 @@
   },
   "view-switch.outline": {
     "defaultMessage": "アウトライン"
+  },
+  "presentation.controls": {
+    "defaultMessage": "プレゼンテーション"
+  },
+  "presentation.counter": {
+    "defaultMessage": "{slide} / {count}"
+  },
+  "presentation.exit-fullscreen": {
+    "defaultMessage": "全画面表示を終了"
+  },
+  "presentation.fullscreen": {
+    "defaultMessage": "全画面表示"
+  },
+  "presentation.next": {
+    "defaultMessage": "次のスライド"
+  },
+  "presentation.previous": {
+    "defaultMessage": "前のスライド"
+  },
+  "presentation.stop": {
+    "defaultMessage": "プレゼンテーションを終了 (Esc)"
+  },
+  "shortcut-help-pane.category-presentation": {
+    "defaultMessage": "プレゼンテーション"
+  },
+  "shortcut-help-pane.presentation-click": {
+    "defaultMessage": "クリック"
+  },
+  "shortcut-help-pane.presentation-first-last": {
+    "defaultMessage": "最初または最後のスライド"
+  },
+  "shortcut-help-pane.presentation-next": {
+    "defaultMessage": "次のスライド"
+  },
+  "shortcut-help-pane.presentation-previous": {
+    "defaultMessage": "前のスライド"
+  },
+  "shortcut-help-pane.presentation-stop": {
+    "defaultMessage": "プレゼンテーションを終了"
+  },
+  "visualization-toolbar.tooltip-present": {
+    "defaultMessage": "プレゼンテーション"
   }
 }

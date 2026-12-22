@@ -35,6 +35,7 @@ type ActionType =
   | 'theme'
   | 'layout'
   | 'rename'
-  | 'outline-view';
+  | 'outline-view'
+  | 'presentation';
 
 export default ActionType;

@@ -91,6 +91,13 @@ const MOUSE_CLICK_NOTE = {
   }),
 };
 
+const CLICK_NOTE = {
+  note: defineMessage({
+    id: 'shortcut-help-pane.presentation-click',
+    defaultMessage: 'Click',
+  }),
+};
+
 const WHEEL_NOTE = {
   note: defineMessage({
     id: 'shortcut-help-pane.pan-canvas-keys',
@@ -408,6 +415,47 @@ export const SHORTCUT_CATEGORIES: ShortcutCategory[] = [
         }),
         win: [{ keys: ['Ctrl', 'Shift', 'E'] }],
         mac: [{ keys: ['⌘', 'Shift', 'E'] }],
+      },
+    ],
+  },
+  {
+    key: 'presentation',
+    label: defineMessage({
+      id: 'shortcut-help-pane.category-presentation',
+      defaultMessage: 'Present',
+    }),
+    shortcuts: [
+      {
+        message: defineMessage({
+          id: 'shortcut-help-pane.presentation-next',
+          defaultMessage: 'Next slide',
+        }),
+        win: [{ keys: ['→'] }, { keys: ['Space'] }, { keys: ['Page Down'] }, { ...CLICK_NOTE }],
+        mac: [{ keys: ['→'] }, { keys: ['Space'] }, { keys: ['Page Down'] }, { ...CLICK_NOTE }],
+      },
+      {
+        message: defineMessage({
+          id: 'shortcut-help-pane.presentation-previous',
+          defaultMessage: 'Previous slide',
+        }),
+        win: [{ keys: ['←'] }, { keys: ['Shift', 'Space'] }, { keys: ['Page Up'] }],
+        mac: [{ keys: ['←'] }, { keys: ['Shift', 'Space'] }, { keys: ['Page Up'] }],
+      },
+      {
+        message: defineMessage({
+          id: 'shortcut-help-pane.presentation-first-last',
+          defaultMessage: 'First or last slide',
+        }),
+        win: [{ keys: ['Home'] }, { keys: ['End'] }],
+        mac: [{ keys: ['Home'] }, { keys: ['End'] }],
+      },
+      {
+        message: defineMessage({
+          id: 'shortcut-help-pane.presentation-stop',
+          defaultMessage: 'End the presentation',
+        }),
+        win: [{ keys: ['Esc'] }],
+        mac: [{ keys: ['Esc'] }],
       },
     ],
   },
