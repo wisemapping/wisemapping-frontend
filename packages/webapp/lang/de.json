@@ -332,6 +332,9 @@
   "maps.copilot-button": {
     "defaultMessage": "KI-Copilot"
   },
+  "maps.copilot-deprecated": {
+    "defaultMessage": "Der KI-Copilot für ChatGPT wird nicht mehr unterstützt. Wir arbeiten an seinem Nachfolger, einer MCP-Integration, mit der du Maps aus deinem KI-Assistenten erstellen kannst. Bald verfügbar."
+  },
   "maps.copilot-tooltip": {
     "defaultMessage": "Starte eine Mindmap mit dem KI-Copiloten mit ChatGPT-Unterstützung"
   },

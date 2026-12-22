@@ -332,6 +332,9 @@
   "maps.copilot-button": {
     "defaultMessage": "ИИ Копилот"
   },
+  "maps.copilot-deprecated": {
+    "defaultMessage": "ИИ-копилот для ChatGPT больше не поддерживается. Мы работаем над его заменой — интеграцией MCP для создания карт из вашего ИИ-ассистента. Она скоро появится."
+  },
   "maps.copilot-tooltip": {
     "defaultMessage": "Запустить майнд-карту с ИИ Копилотом"
   },

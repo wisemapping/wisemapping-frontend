@@ -383,6 +383,9 @@
   "maps.copilot-button": {
     "defaultMessage": "एआई को-पायलट"
   },
+  "maps.copilot-deprecated": {
+    "defaultMessage": "ChatGPT के लिए AI कोपायलट बंद कर दिया गया है। हम इसके विकल्प पर काम कर रहे हैं: एक MCP इंटीग्रेशन, जिससे आप अपने AI सहायक से मैप बना सकेंगे। यह जल्द आ रहा है।"
+  },
   "maps.copilot-tooltip": {
     "defaultMessage": "एआई को-पायलट के साथ माइंडमैप शुरू करें"
   },

@@ -152,39 +152,20 @@ describe('MapsPage', () => {
     expect(screen.getByTestId('dispatcher').textContent).toContain('import');
   });
 
-  test('the AI Copilot dialog opens the copilot in a new tab', async () => {
+  test('the AI Copilot is disabled, and says it was deprecated', async () => {
     const openSpy = jest.spyOn(window, 'open').mockImplementation(() => null);
     renderPage();
 
-    fireEvent.click(
-      screen.getByRole('button', { name: 'Start a mindmap with ChatGPT-powered AI Copilot' }),
-    );
-    const dialog = await screen.findByRole('dialog', { name: 'ChatGPT-powered Mindmap Copilot' });
-
-    fireEvent.click(within(dialog).getByRole('button', { name: 'Open Copilot' }));
-
-    expect(openSpy).toHaveBeenCalledWith(
-      expect.stringContaining('https://chatgpt.com/g/'),
-      '_blank',
-      'noopener,noreferrer',
-    );
-    await waitFor(() =>
-      expect(screen.queryByRole('dialog', { name: 'ChatGPT-powered Mindmap Copilot' })).toBeNull(),
-    );
-  });
-
-  test('the AI Copilot dialog can be dismissed without opening anything', async () => {
-    const openSpy = jest.spyOn(window, 'open').mockImplementation(() => null);
-    renderPage();
-
-    fireEvent.click(
-      screen.getByRole('button', { name: 'Start a mindmap with ChatGPT-powered AI Copilot' }),
-    );
-    const dialog = await screen.findByRole('dialog');
-    fireEvent.keyDown(dialog, { key: 'Escape' });
-
-    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+    const button = screen.getByRole('button', { name: 'AI Copilot' });
+    expect(button).toHaveProperty('disabled', true);
+    fireEvent.click(button);
+    expect(screen.queryByRole('dialog')).toBeNull();
     expect(openSpy).not.toHaveBeenCalled();
+
+    // The reason shows on hover, though the button is disabled.
+    fireEvent.mouseOver(screen.getByTestId('copilot-button'));
+    expect(await screen.findByText(/AI Copilot for ChatGPT has been deprecated/)).toBeTruthy();
+    expect(screen.getByRole('tooltip').textContent).toContain('MCP integration');
   });
 
   test('the desktop drawer toggle remembers its state', () => {

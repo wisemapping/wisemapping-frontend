@@ -2985,6 +2985,12 @@
       "value": "AI 副驾驶"
     }
   ],
+  "maps.copilot-deprecated": [
+    {
+      "type": 0,
+      "value": "ChatGPT 的 AI 助手已停用。我们正在开发它的替代方案：一个 MCP 集成，让你从 AI 助手创建思维导图，即将推出。"
+    }
+  ],
   "maps.copilot-dialog.continue": [
     {
       "type": 0,

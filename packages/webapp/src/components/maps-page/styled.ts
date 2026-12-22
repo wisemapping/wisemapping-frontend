@@ -209,6 +209,11 @@ export const ToolbarButton = styled(Button)(({ theme }) => ({
   [theme.breakpoints.down('sm')]: mobileAppbarButton,
 }));
 
+/** Wraps the AI Copilot button, so that its tooltip still shows while it is disabled. */
+export const CopilotButtonWrapper = styled('span')({
+  display: 'inline-flex',
+});
+
 /** The theme, language and account menus, at the right of the toolbar. */
 export const RightButtonGroup = styled('div')(({ theme }) => ({
   marginRight: 10,

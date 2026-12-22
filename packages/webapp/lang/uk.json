@@ -386,6 +386,9 @@
   "maps.copilot-button": {
     "defaultMessage": "ШІ Копілот"
   },
+  "maps.copilot-deprecated": {
+    "defaultMessage": "ШІ-копілот для ChatGPT більше не підтримується. Ми працюємо над його заміною — інтеграцією MCP для створення карт із вашого ШІ-асистента. Вона незабаром з’явиться."
+  },
   "maps.copilot-tooltip": {
     "defaultMessage": "Почніть карту розуму з ШІ Копілотом"
   },
