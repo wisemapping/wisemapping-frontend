@@ -265,9 +265,7 @@ class MindplotWebComponent extends HTMLElementBase {
       return Promise.resolve();
     }
     console.log('Saving...');
-    // Load map content ...
-    const mindmap = this.getDesigner().getMindmap();
-    const mindmapProp = this.getDesigner().getMindmapProperties();
+    const designer = this.getDesigner();
 
     // Display save message ..
     if (saveHistory) {
@@ -279,30 +277,39 @@ class MindplotWebComponent extends HTMLElementBase {
     // The map is serialized synchronously by save(), so this is the revision being sent.
     const savedRevision = this._revision;
     return new Promise<void>((resolve, reject) => {
-      persistenceManager.save(
-        mindmap,
-        mindmapProp,
-        saveHistory,
-        {
-          onSuccess: () => {
-            if (saveHistory) {
-              $notify($msg('SAVE_COMPLETE'));
-            }
-            // Changes made while the save was in flight are not included, keep them pending.
-            if (this._revision === savedRevision) {
-              this.setSaveRequired(false);
-            }
-            resolve();
+      const send = () =>
+        persistenceManager.save(
+          designer.getMindmap(),
+          designer.getMindmapProperties(),
+          saveHistory,
+          {
+            onSuccess: () => {
+              if (saveHistory) {
+                $notify($msg('SAVE_COMPLETE'));
+              }
+              // Changes made while the save was in flight are not included, keep them pending.
+              if (this._revision === savedRevision) {
+                this.setSaveRequired(false);
+              }
+              resolve();
+            },
+            onError: (error) => {
+              if (saveHistory) {
+                $notify(error.message);
+              }
+              reject(error);
+            },
           },
-          onError: (error) => {
-            if (saveHistory) {
-              $notify(error.message);
-            }
-            reject(error);
-          },
-        },
-        options,
-      );
+          options,
+        );
+      // A presentation collapses and zooms the map for its slides: the save, which serializes
+      // the map right here, writes it as the author left it.
+      const presentation = designer.getPresentation();
+      if (presentation) {
+        presentation.withOriginalState(send);
+      } else {
+        send();
+      }
     });
   }
 

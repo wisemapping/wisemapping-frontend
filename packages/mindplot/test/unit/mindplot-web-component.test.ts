@@ -53,6 +53,7 @@ describe('MindplotWebComponent', () => {
   let mindmap: { getId: () => string } | null;
   let persistence: { save: jest.Mock; unlockMap: jest.Mock };
   let dispose: jest.Mock;
+  let presentation: { withOriginalState: jest.Mock } | undefined;
 
   const fire = (type: string): void => {
     (handlers[type] || []).forEach((h) => h());
@@ -75,6 +76,7 @@ describe('MindplotWebComponent', () => {
     mindmap = { getId: () => '1' };
     persistence = { save: jest.fn(), unlockMap: jest.fn() };
     dispose = jest.fn();
+    presentation = undefined;
 
     (buildDesigner as jest.Mock).mockReset();
     (buildDesigner as jest.Mock).mockImplementation(() => ({
@@ -84,6 +86,7 @@ describe('MindplotWebComponent', () => {
       getMindmap: () => mindmap,
       findMindmap: () => mindmap ?? undefined,
       getMindmapProperties: () => ({}),
+      getPresentation: () => presentation,
       getKeyboard: () => undefined,
       dispose,
     }));
@@ -145,6 +148,21 @@ describe('MindplotWebComponent', () => {
       component.save(false, { urgent: true });
       const { calls } = persistence.save.mock;
       expect(calls[calls.length - 1][4]).toEqual({ urgent: true });
+    });
+
+    it('saves the map as the author left it while it is presented', () => {
+      const steps: string[] = [];
+      presentation = {
+        withOriginalState: jest.fn((fn: () => void) => {
+          steps.push('original state');
+          fn();
+          steps.push('slide state');
+        }),
+      };
+      persistence.save.mockImplementation(() => steps.push('serialized'));
+
+      component.save(false);
+      expect(steps).toEqual(['original state', 'serialized', 'slide state']);
     });
   });
 

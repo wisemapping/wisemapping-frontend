@@ -33,6 +33,9 @@ import DesignerKeyboard from './DesignerKeyboard';
 
 import ScreenManager from './ScreenManager';
 import Canvas from './Canvas';
+import type { ViewportType } from './Canvas';
+import Presentation from './presentation/Presentation';
+import type { PresentationOptions } from './presentation/Presentation';
 
 import DragConnector from './DragConnector';
 import DragManager from './DragManager';
@@ -95,6 +98,24 @@ export type FitTopicsOptions = ZoomToFitOptions & {
   minZoom?: number;
   /** Glide to the new view instead of jumping to it (Canvas.animateViewport). */
   animate?: boolean;
+};
+
+/**
+ * What the canvas shows and how it got there, to put back later (captureView, restoreView): the
+ * viewport, the zoom of the model, and the fit a container resize repeats, if any.
+ */
+export type DesignerView = {
+  readonly viewport: ViewportType;
+  readonly zoom: number;
+  readonly lastFit: LastFit | undefined;
+};
+
+/** A fit: what it framed, how, and the viewport it went to, to re-fit on a container resize. */
+type LastFit = {
+  topics: () => Topic[];
+  options: FitTopicsOptions;
+  zoom: number;
+  origin: PositionType;
 };
 
 /** The payload of 'featureEdit': open the link or note editor of a topic, or close it. */
@@ -167,16 +188,11 @@ class Designer extends EventDispispatcher<DesignerEvents> {
 
   private _viewportInsets: ViewportInsets | (() => ViewportInsets) = {};
 
-  // The last fit: what it framed, how, and the viewport it went to, to re-fit on a container
-  // resize ...
-  private _lastFit:
-    | {
-        topics: () => Topic[];
-        options: FitTopicsOptions;
-        zoom: number;
-        origin: PositionType;
-      }
-    | undefined;
+  // The presentation running on this designer, if any.
+  private _presentation: Presentation | undefined;
+
+  // The last fit, while the view is still the one it chose: a container resize repeats it.
+  private _lastFit: LastFit | undefined;
 
   constructor(options: DesignerOptions) {
     super();
@@ -1148,6 +1164,8 @@ class Designer extends EventDispispatcher<DesignerEvents> {
     if (this._disposed) {
       return Promise.resolve();
     }
+    // A presentation tours the map it started on.
+    this._presentation?.stop();
     this._mindmap = mindmap;
 
     // Update background style...
@@ -2226,6 +2244,7 @@ class Designer extends EventDispispatcher<DesignerEvents> {
     if (this._disposed) {
       return;
     }
+    this._presentation?.stop();
     this._disposed = true;
 
     // The text editor is appended to the page, outside the canvas ...
@@ -2272,6 +2291,44 @@ class Designer extends EventDispispatcher<DesignerEvents> {
 
   isDisposed(): boolean {
     return this._disposed;
+  }
+
+  /**
+   * Presents the map, slide by slide (see Presentation), ending the presentation already running,
+   * if any. The map must be loaded.
+   */
+  startPresentation(options?: PresentationOptions): Presentation {
+    this._presentation?.stop();
+    this._presentation = new Presentation(this, options);
+    return this._presentation;
+  }
+
+  /** The presentation running, if any. */
+  getPresentation(): Presentation | undefined {
+    return this._presentation;
+  }
+
+  /** Called by a presentation as it ends. */
+  presentationEnded(presentation: Presentation): void {
+    if (this._presentation === presentation) {
+      this._presentation = undefined;
+    }
+  }
+
+  /** What the canvas shows now, to put back with restoreView. */
+  captureView(): DesignerView {
+    return {
+      viewport: this._canvas.getViewportTarget(),
+      zoom: this.getModel().getZoom(),
+      lastFit: this._lastFit,
+    };
+  }
+
+  /** Shows a view captureView gave, at once, and repeats its fit on a resize, if it had one. */
+  restoreView(view: DesignerView): void {
+    this.getModel().setZoom(view.zoom);
+    this._canvas.setViewport(view.viewport);
+    this._lastFit = view.lastFit;
   }
 
   getWorkSpace(): Canvas {
