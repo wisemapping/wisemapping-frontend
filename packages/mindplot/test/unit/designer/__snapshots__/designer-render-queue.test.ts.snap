@@ -7,4 +7,4 @@ exports[`Map load render queue adds the queued elements, and what they add, to t
 }
 `;
 
-exports[`Map load render queue leaves the same canvas 1`] = `"761a77d5db22"`;
+exports[`Map load render queue leaves the same canvas 1`] = `"d4f2a57d84ee"`;
