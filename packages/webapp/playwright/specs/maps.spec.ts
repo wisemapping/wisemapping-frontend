@@ -47,6 +47,14 @@ test.describe('Maps list', () => {
     await expect(page.locator('#open-desktop-drawer')).toBeVisible();
   });
 
+  test('the AI Copilot is disabled, and its tooltip says it was deprecated', async ({ page }) => {
+    await expect(page.getByRole('button', { name: 'AI Copilot' })).toBeDisabled();
+    await page.getByTestId('copilot-button').hover();
+    await expect(page.getByRole('tooltip')).toContainText(
+      'AI Copilot for ChatGPT has been deprecated',
+    );
+  });
+
   test.describe('search', () => {
     test('filters the maps', async ({ page }) => {
       await search(page).fill('El Mapa');

@@ -3092,6 +3092,12 @@
       "value": "مساعد الذكاء الاصطناعي"
     }
   ],
+  "maps.copilot-deprecated": [
+    {
+      "type": 0,
+      "value": "تم إيقاف المساعد الذكي (AI Copilot) لـ ChatGPT. نعمل على بديل له، وهو تكامل MCP لإنشاء الخرائط من مساعدك الذكي، وسيتوفر قريبًا."
+    }
+  ],
   "maps.copilot-dialog.continue": [
     {
       "type": 0,

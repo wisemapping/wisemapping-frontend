@@ -18,6 +18,7 @@
 import React, { ErrorInfo, ReactElement, use, useEffect, useMemo } from 'react';
 import Toolbar from '@mui/material/Toolbar';
 import {
+  CopilotButtonWrapper,
   DesktopDrawer,
   DesktopDrawerToggle,
   HelpButtonBox,
@@ -74,6 +75,12 @@ import { readStorage, writeStorage, removeStorage } from '../../utils/storage';
 
 const CHATGPT_COPILOT_URL =
   'https://chatgpt.com/g/g-6908d77ed7988191bb7a62f29fcf0177-mind-map-copilot';
+
+/**
+ * The ChatGPT copilot is deprecated, until its replacement (an MCP integration) is out: its
+ * button stays, disabled, and says why. Set to true to offer it again.
+ */
+const COPILOT_AVAILABLE = false;
 
 export type Filter = GenericFilter | LabelFilter;
 
@@ -338,24 +345,36 @@ const MapsPage = (): ReactElement => {
 
             <Tooltip
               arrow={true}
-              title={intl.formatMessage({
-                id: 'maps.copilot-tooltip',
-                defaultMessage: 'Start a mindmap with ChatGPT-powered AI Copilot',
-              })}
+              title={
+                COPILOT_AVAILABLE
+                  ? intl.formatMessage({
+                      id: 'maps.copilot-tooltip',
+                      defaultMessage: 'Start a mindmap with ChatGPT-powered AI Copilot',
+                    })
+                  : intl.formatMessage({
+                      id: 'maps.copilot-deprecated',
+                      defaultMessage:
+                        'AI Copilot for ChatGPT has been deprecated. We are working on its replacement, an MCP integration to create maps from your AI assistant, coming soon.',
+                    })
+              }
             >
-              <ToolbarButton
-                color="primary"
-                size="medium"
-                variant="outlined"
-                type="button"
-                disableElevation={true}
-                startIcon={<SmartToyTwoTone />}
-                onClick={handleMindMapCopilotDialogOpen}
-              >
-                <span className="message">
-                  <FormattedMessage id="maps.copilot-button" defaultMessage="AI Copilot" />
-                </span>
-              </ToolbarButton>
+              {/* A disabled button gets no pointer events: the tooltip listens on its wrapper. */}
+              <CopilotButtonWrapper data-testid="copilot-button">
+                <ToolbarButton
+                  color="primary"
+                  size="medium"
+                  variant="outlined"
+                  type="button"
+                  disableElevation={true}
+                  disabled={!COPILOT_AVAILABLE}
+                  startIcon={<SmartToyTwoTone />}
+                  onClick={handleMindMapCopilotDialogOpen}
+                >
+                  <span className="message">
+                    <FormattedMessage id="maps.copilot-button" defaultMessage="AI Copilot" />
+                  </span>
+                </ToolbarButton>
+              </CopilotButtonWrapper>
             </Tooltip>
 
             <Tooltip

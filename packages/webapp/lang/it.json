@@ -383,6 +383,9 @@
   "maps.copilot-button": {
     "defaultMessage": "Copilot IA"
   },
+  "maps.copilot-deprecated": {
+    "defaultMessage": "Il Copilota IA per ChatGPT è stato dismesso. Stiamo lavorando al suo sostituto, un'integrazione MCP per creare mappe dal tuo assistente IA, in arrivo a breve."
+  },
   "maps.copilot-tooltip": {
     "defaultMessage": "Avvia una mappa mentale con Copilot IA"
   },

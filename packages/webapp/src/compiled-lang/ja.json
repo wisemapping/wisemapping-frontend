@@ -2969,6 +2969,12 @@
       "value": "AIコパイロット"
     }
   ],
+  "maps.copilot-deprecated": [
+    {
+      "type": 0,
+      "value": "ChatGPT 向け AI コパイロットは廃止されました。後継となる、AI アシスタントからマップを作成できる MCP 連携を準備中です。近日公開予定です。"
+    }
+  ],
   "maps.copilot-dialog.continue": [
     {
       "type": 0,

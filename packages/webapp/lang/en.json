@@ -1343,6 +1343,9 @@
   "maps.copilot-button": {
     "defaultMessage": "AI Copilot"
   },
+  "maps.copilot-deprecated": {
+    "defaultMessage": "AI Copilot for ChatGPT has been deprecated. We are working on its replacement, an MCP integration to create maps from your AI assistant, coming soon."
+  },
   "maps.copilot-dialog.continue": {
     "defaultMessage": "Open Copilot"
   },
