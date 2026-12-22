@@ -144,6 +144,8 @@ describe('PublishDialog', () => {
       await screen.findByText('Click the code below to copy it to your clipboard:')
     ).parentElement!.querySelector('textarea:not([aria-hidden])') as HTMLTextAreaElement;
     expect(textarea.value).toContain('src="http://localhost/c/maps/12/embed?zoom=1.0"');
+    // So that the map can be presented in full screen from the page it is embedded in.
+    expect(textarea.value).toMatch(/<iframe[^>]*\sallowfullscreen>/);
 
     fireEvent.click(textarea);
 

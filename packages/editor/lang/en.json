@@ -392,6 +392,27 @@
   "outline-help.title": {
     "defaultMessage": "How to use the outline"
   },
+  "presentation.controls": {
+    "defaultMessage": "Presentation"
+  },
+  "presentation.counter": {
+    "defaultMessage": "{slide} / {count}"
+  },
+  "presentation.exit-fullscreen": {
+    "defaultMessage": "Exit full screen"
+  },
+  "presentation.fullscreen": {
+    "defaultMessage": "Full screen"
+  },
+  "presentation.next": {
+    "defaultMessage": "Next slide"
+  },
+  "presentation.previous": {
+    "defaultMessage": "Previous slide"
+  },
+  "presentation.stop": {
+    "defaultMessage": "End presentation (Esc)"
+  },
   "relationship-style-editor.color": {
     "defaultMessage": "Relationship Color"
   },
@@ -487,6 +508,9 @@
   },
   "shortcut-help-pane.category-outline": {
     "defaultMessage": "Outline"
+  },
+  "shortcut-help-pane.category-presentation": {
+    "defaultMessage": "Present"
   },
   "shortcut-help-pane.category-view": {
     "defaultMessage": "View"
@@ -607,6 +631,21 @@
   },
   "shortcut-help-pane.paste-as-child": {
     "defaultMessage": "Paste as child of the selected topic"
+  },
+  "shortcut-help-pane.presentation-click": {
+    "defaultMessage": "Click"
+  },
+  "shortcut-help-pane.presentation-first-last": {
+    "defaultMessage": "First or last slide"
+  },
+  "shortcut-help-pane.presentation-next": {
+    "defaultMessage": "Next slide"
+  },
+  "shortcut-help-pane.presentation-previous": {
+    "defaultMessage": "Previous slide"
+  },
+  "shortcut-help-pane.presentation-stop": {
+    "defaultMessage": "End the presentation"
   },
   "shortcut-help-pane.redo": {
     "defaultMessage": "Redo edition"
@@ -805,6 +844,9 @@
   },
   "visualization-toolbar.tooltip-keyboard": {
     "defaultMessage": "Keyboard Shortcuts"
+  },
+  "visualization-toolbar.tooltip-present": {
+    "defaultMessage": "Present"
   },
   "visualization-toolbar.tooltip-switch-to-dark": {
     "defaultMessage": "Switch to dark mode"

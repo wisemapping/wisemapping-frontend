@@ -849,6 +849,56 @@
       "value": "Como usar a estrutura"
     }
   ],
+  "presentation.controls": [
+    {
+      "type": 0,
+      "value": "Apresentação"
+    }
+  ],
+  "presentation.counter": [
+    {
+      "type": 1,
+      "value": "slide"
+    },
+    {
+      "type": 0,
+      "value": " / "
+    },
+    {
+      "type": 1,
+      "value": "count"
+    }
+  ],
+  "presentation.exit-fullscreen": [
+    {
+      "type": 0,
+      "value": "Sair da tela cheia"
+    }
+  ],
+  "presentation.fullscreen": [
+    {
+      "type": 0,
+      "value": "Tela cheia"
+    }
+  ],
+  "presentation.next": [
+    {
+      "type": 0,
+      "value": "Próximo slide"
+    }
+  ],
+  "presentation.previous": [
+    {
+      "type": 0,
+      "value": "Slide anterior"
+    }
+  ],
+  "presentation.stop": [
+    {
+      "type": 0,
+      "value": "Encerrar a apresentação (Esc)"
+    }
+  ],
   "relationship-style-editor.color": [
     {
       "type": 0,
@@ -1039,6 +1089,12 @@
     {
       "type": 0,
       "value": "Estrutura"
+    }
+  ],
+  "shortcut-help-pane.category-presentation": [
+    {
+      "type": 0,
+      "value": "Apresentar"
     }
   ],
   "shortcut-help-pane.category-view": [
@@ -1279,6 +1335,36 @@
     {
       "type": 0,
       "value": "Colar como filho do tópico selecionado"
+    }
+  ],
+  "shortcut-help-pane.presentation-click": [
+    {
+      "type": 0,
+      "value": "Clique"
+    }
+  ],
+  "shortcut-help-pane.presentation-first-last": [
+    {
+      "type": 0,
+      "value": "Primeiro ou último slide"
+    }
+  ],
+  "shortcut-help-pane.presentation-next": [
+    {
+      "type": 0,
+      "value": "Próximo slide"
+    }
+  ],
+  "shortcut-help-pane.presentation-previous": [
+    {
+      "type": 0,
+      "value": "Slide anterior"
+    }
+  ],
+  "shortcut-help-pane.presentation-stop": [
+    {
+      "type": 0,
+      "value": "Encerrar a apresentação"
     }
   ],
   "shortcut-help-pane.redo": [
@@ -1683,6 +1769,12 @@
     {
       "type": 0,
       "value": "Atalhos de Teclado"
+    }
+  ],
+  "visualization-toolbar.tooltip-present": [
+    {
+      "type": 0,
+      "value": "Apresentar"
     }
   ],
   "visualization-toolbar.tooltip-switch-to-dark": [

@@ -823,5 +823,47 @@
   },
   "view-switch.outline": {
     "defaultMessage": "大纲"
+  },
+  "presentation.controls": {
+    "defaultMessage": "演示"
+  },
+  "presentation.counter": {
+    "defaultMessage": "{slide} / {count}"
+  },
+  "presentation.exit-fullscreen": {
+    "defaultMessage": "退出全屏"
+  },
+  "presentation.fullscreen": {
+    "defaultMessage": "全屏"
+  },
+  "presentation.next": {
+    "defaultMessage": "下一张幻灯片"
+  },
+  "presentation.previous": {
+    "defaultMessage": "上一张幻灯片"
+  },
+  "presentation.stop": {
+    "defaultMessage": "结束演示 (Esc)"
+  },
+  "shortcut-help-pane.category-presentation": {
+    "defaultMessage": "演示"
+  },
+  "shortcut-help-pane.presentation-click": {
+    "defaultMessage": "单击"
+  },
+  "shortcut-help-pane.presentation-first-last": {
+    "defaultMessage": "第一张或最后一张幻灯片"
+  },
+  "shortcut-help-pane.presentation-next": {
+    "defaultMessage": "下一张幻灯片"
+  },
+  "shortcut-help-pane.presentation-previous": {
+    "defaultMessage": "上一张幻灯片"
+  },
+  "shortcut-help-pane.presentation-stop": {
+    "defaultMessage": "结束演示"
+  },
+  "visualization-toolbar.tooltip-present": {
+    "defaultMessage": "演示"
   }
 }

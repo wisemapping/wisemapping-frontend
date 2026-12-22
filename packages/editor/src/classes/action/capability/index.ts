@@ -312,6 +312,8 @@ const ActionConfigByRenderMode: Record<ActionType, CapabilitySupport> = {
       ],
     },
   },
+  // Every mode presents: a talk is given from the editor, a shared link or an embedded map.
+  presentation: {},
   layout: {
     desktop: {
       hidden: ['showcase', 'viewonly-public', 'viewonly-private', 'edition-viewer', 'desktop'],

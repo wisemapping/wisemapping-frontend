@@ -823,5 +823,47 @@
   },
   "view-switch.outline": {
     "defaultMessage": "Esquema"
+  },
+  "presentation.controls": {
+    "defaultMessage": "Presentación"
+  },
+  "presentation.counter": {
+    "defaultMessage": "{slide} / {count}"
+  },
+  "presentation.exit-fullscreen": {
+    "defaultMessage": "Salir de pantalla completa"
+  },
+  "presentation.fullscreen": {
+    "defaultMessage": "Pantalla completa"
+  },
+  "presentation.next": {
+    "defaultMessage": "Diapositiva siguiente"
+  },
+  "presentation.previous": {
+    "defaultMessage": "Diapositiva anterior"
+  },
+  "presentation.stop": {
+    "defaultMessage": "Terminar la presentación (Esc)"
+  },
+  "shortcut-help-pane.category-presentation": {
+    "defaultMessage": "Presentar"
+  },
+  "shortcut-help-pane.presentation-click": {
+    "defaultMessage": "Clic"
+  },
+  "shortcut-help-pane.presentation-first-last": {
+    "defaultMessage": "Primera o última diapositiva"
+  },
+  "shortcut-help-pane.presentation-next": {
+    "defaultMessage": "Diapositiva siguiente"
+  },
+  "shortcut-help-pane.presentation-previous": {
+    "defaultMessage": "Diapositiva anterior"
+  },
+  "shortcut-help-pane.presentation-stop": {
+    "defaultMessage": "Terminar la presentación"
+  },
+  "visualization-toolbar.tooltip-present": {
+    "defaultMessage": "Presentar"
   }
 }

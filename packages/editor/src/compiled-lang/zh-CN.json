@@ -857,6 +857,56 @@
       "value": "如何使用大纲"
     }
   ],
+  "presentation.controls": [
+    {
+      "type": 0,
+      "value": "演示"
+    }
+  ],
+  "presentation.counter": [
+    {
+      "type": 1,
+      "value": "slide"
+    },
+    {
+      "type": 0,
+      "value": " / "
+    },
+    {
+      "type": 1,
+      "value": "count"
+    }
+  ],
+  "presentation.exit-fullscreen": [
+    {
+      "type": 0,
+      "value": "退出全屏"
+    }
+  ],
+  "presentation.fullscreen": [
+    {
+      "type": 0,
+      "value": "全屏"
+    }
+  ],
+  "presentation.next": [
+    {
+      "type": 0,
+      "value": "下一张幻灯片"
+    }
+  ],
+  "presentation.previous": [
+    {
+      "type": 0,
+      "value": "上一张幻灯片"
+    }
+  ],
+  "presentation.stop": [
+    {
+      "type": 0,
+      "value": "结束演示 (Esc)"
+    }
+  ],
   "relationship-style-editor.color": [
     {
       "type": 0,
@@ -1047,6 +1097,12 @@
     {
       "type": 0,
       "value": "大纲"
+    }
+  ],
+  "shortcut-help-pane.category-presentation": [
+    {
+      "type": 0,
+      "value": "演示"
     }
   ],
   "shortcut-help-pane.category-view": [
@@ -1287,6 +1343,36 @@
     {
       "type": 0,
       "value": "粘贴为所选主题的子节点"
+    }
+  ],
+  "shortcut-help-pane.presentation-click": [
+    {
+      "type": 0,
+      "value": "单击"
+    }
+  ],
+  "shortcut-help-pane.presentation-first-last": [
+    {
+      "type": 0,
+      "value": "第一张或最后一张幻灯片"
+    }
+  ],
+  "shortcut-help-pane.presentation-next": [
+    {
+      "type": 0,
+      "value": "下一张幻灯片"
+    }
+  ],
+  "shortcut-help-pane.presentation-previous": [
+    {
+      "type": 0,
+      "value": "上一张幻灯片"
+    }
+  ],
+  "shortcut-help-pane.presentation-stop": [
+    {
+      "type": 0,
+      "value": "结束演示"
     }
   ],
   "shortcut-help-pane.redo": [
@@ -1691,6 +1777,12 @@
     {
       "type": 0,
       "value": "键盘快捷键"
+    }
+  ],
+  "visualization-toolbar.tooltip-present": [
+    {
+      "type": 0,
+      "value": "演示"
     }
   ],
   "visualization-toolbar.tooltip-switch-to-dark": [

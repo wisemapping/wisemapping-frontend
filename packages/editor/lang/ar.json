@@ -823,5 +823,47 @@
   },
   "view-switch.outline": {
     "defaultMessage": "المخطط"
+  },
+  "presentation.controls": {
+    "defaultMessage": "العرض التقديمي"
+  },
+  "presentation.counter": {
+    "defaultMessage": "{slide} / {count}"
+  },
+  "presentation.exit-fullscreen": {
+    "defaultMessage": "الخروج من وضع ملء الشاشة"
+  },
+  "presentation.fullscreen": {
+    "defaultMessage": "ملء الشاشة"
+  },
+  "presentation.next": {
+    "defaultMessage": "الشريحة التالية"
+  },
+  "presentation.previous": {
+    "defaultMessage": "الشريحة السابقة"
+  },
+  "presentation.stop": {
+    "defaultMessage": "إنهاء العرض التقديمي (Esc)"
+  },
+  "shortcut-help-pane.category-presentation": {
+    "defaultMessage": "تقديم"
+  },
+  "shortcut-help-pane.presentation-click": {
+    "defaultMessage": "نقرة"
+  },
+  "shortcut-help-pane.presentation-first-last": {
+    "defaultMessage": "الشريحة الأولى أو الأخيرة"
+  },
+  "shortcut-help-pane.presentation-next": {
+    "defaultMessage": "الشريحة التالية"
+  },
+  "shortcut-help-pane.presentation-previous": {
+    "defaultMessage": "الشريحة السابقة"
+  },
+  "shortcut-help-pane.presentation-stop": {
+    "defaultMessage": "إنهاء العرض التقديمي"
+  },
+  "visualization-toolbar.tooltip-present": {
+    "defaultMessage": "تقديم"
   }
 }

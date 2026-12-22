@@ -823,5 +823,47 @@
   },
   "view-switch.outline": {
     "defaultMessage": "Структура"
+  },
+  "presentation.controls": {
+    "defaultMessage": "Презентація"
+  },
+  "presentation.counter": {
+    "defaultMessage": "{slide} / {count}"
+  },
+  "presentation.exit-fullscreen": {
+    "defaultMessage": "Вийти з повноекранного режиму"
+  },
+  "presentation.fullscreen": {
+    "defaultMessage": "Повноекранний режим"
+  },
+  "presentation.next": {
+    "defaultMessage": "Наступний слайд"
+  },
+  "presentation.previous": {
+    "defaultMessage": "Попередній слайд"
+  },
+  "presentation.stop": {
+    "defaultMessage": "Завершити презентацію (Esc)"
+  },
+  "shortcut-help-pane.category-presentation": {
+    "defaultMessage": "Показ"
+  },
+  "shortcut-help-pane.presentation-click": {
+    "defaultMessage": "Клацання"
+  },
+  "shortcut-help-pane.presentation-first-last": {
+    "defaultMessage": "Перший або останній слайд"
+  },
+  "shortcut-help-pane.presentation-next": {
+    "defaultMessage": "Наступний слайд"
+  },
+  "shortcut-help-pane.presentation-previous": {
+    "defaultMessage": "Попередній слайд"
+  },
+  "shortcut-help-pane.presentation-stop": {
+    "defaultMessage": "Завершити презентацію"
+  },
+  "visualization-toolbar.tooltip-present": {
+    "defaultMessage": "Показати презентацію"
   }
 }
