@@ -3347,6 +3347,28 @@
       "value": "खाता सिंक करें"
     }
   ],
+  "registration.callback.sync-not-active": [
+    {
+      "type": 0,
+      "value": "आपका "
+    },
+    {
+      "type": 1,
+      "value": "provider"
+    },
+    {
+      "type": 0,
+      "value": " खाता लिंक नहीं किया जा सका, क्योंकि इस ईमेल वाला WiseMapping खाता अभी सक्रिय नहीं है। यदि आपने पासवर्ड से पंजीकरण किया था, तो हमारे द्वारा ईमेल किया गया सक्रियण लिंक खोलें, फिर "
+    },
+    {
+      "type": 1,
+      "value": "provider"
+    },
+    {
+      "type": 0,
+      "value": " से दोबारा साइन इन करें।"
+    }
+  ],
   "registration.callback.waiting.description": [
     {
       "type": 0,

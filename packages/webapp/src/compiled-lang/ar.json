@@ -3444,6 +3444,28 @@
       "value": "مزامنة الحساب"
     }
   ],
+  "registration.callback.sync-not-active": [
+    {
+      "type": 0,
+      "value": "تعذّر ربط حسابك في "
+    },
+    {
+      "type": 1,
+      "value": "provider"
+    },
+    {
+      "type": 0,
+      "value": " لأن حساب WiseMapping المرتبط بهذا البريد الإلكتروني غير مُفعَّل بعد. إذا سجّلت بكلمة مرور، فافتح رابط التفعيل الذي أرسلناه إليك بالبريد الإلكتروني، ثم سجّل الدخول باستخدام "
+    },
+    {
+      "type": 1,
+      "value": "provider"
+    },
+    {
+      "type": 0,
+      "value": " مرة أخرى."
+    }
+  ],
   "registration.callback.waiting.description": [
     {
       "type": 0,

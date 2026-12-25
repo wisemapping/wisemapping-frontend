@@ -560,6 +560,9 @@
   "registration.callback.sync": {
     "defaultMessage": "Синхронизировать аккаунт"
   },
+  "registration.callback.sync-not-active": {
+    "defaultMessage": "Не удалось связать ваш аккаунт {provider}: аккаунт WiseMapping с этим адресом электронной почты ещё не активирован. Если вы регистрировались с паролем, откройте ссылку активации из нашего письма, а затем снова войдите через {provider}."
+  },
   "forgot.oauth.message": {
     "defaultMessage": "Вам не нужен пароль, пожалуйста, войдите с помощью Facebook или Google"
   },

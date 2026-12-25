@@ -518,6 +518,9 @@
   "registration.callback.sync": {
     "defaultMessage": "アカウントを同期"
   },
+  "registration.callback.sync-not-active": {
+    "defaultMessage": "このメールアドレスの WiseMapping アカウントがまだ有効になっていないため、{provider} アカウントをリンクできませんでした。パスワードで登録した場合は、メールでお送りした有効化リンクを開いてから、もう一度 {provider} でサインインしてください。"
+  },
   "registration.callback.waiting.description": {
     "defaultMessage": "身元を確認中です。お待ちください"
   },

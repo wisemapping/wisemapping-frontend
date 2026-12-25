@@ -518,6 +518,9 @@
   "registration.callback.sync": {
     "defaultMessage": "Sincronizar conta"
   },
+  "registration.callback.sync-not-active": {
+    "defaultMessage": "Não foi possível vincular sua conta {provider} porque a conta WiseMapping com este e-mail ainda não está ativa. Se você se cadastrou com uma senha, abra o link de ativação que enviamos por e-mail e entre novamente com {provider}."
+  },
   "registration.callback.waiting.description": {
     "defaultMessage": "Aguarde enquanto validamos sua identidade"
   },
