@@ -162,3 +162,74 @@ describe('AddTopicCommand with a missing parent', () => {
     expect(save()).toContain('text="Floating"');
   });
 });
+
+/**
+ * New Relic: "Could not find topic. Result: Filter Criteria:31". A branch pasted with its
+ * children, deleted, the delete undone and then the paste undone and redone, came back without
+ * its children: the delete had detached them from the models the paste kept, and its undo
+ * rebuilt the topics from models of its own. A later redo naming a child then threw.
+ */
+describe('AddTopicCommand redo of a branch deleted and restored since', () => {
+  const createBranch = (designer: Awaited<ReturnType<typeof buildDesigner>>['designer']) => {
+    const mindmap = designer.getMindmap();
+    const parent = mindmap.createNode('MainTopic');
+    parent.setText('Pasted');
+    parent.setPosition(350, 100);
+    parent.setOrder(1);
+    const child = mindmap.createNode('MainTopic');
+    child.setText('Pasted child');
+    child.setOrder(0);
+    parent.append(child);
+    return { parent, child };
+  };
+
+  it('brings the branch back with its children', async () => {
+    const { designer, save, topic } = await buildDesigner(MAP);
+    const { parent, child } = createBranch(designer);
+    designer.getActionDispatcher().addTopics([parent], [3]);
+    const after = save();
+
+    designer.getActionDispatcher().deleteEntities([parent.getId()], []);
+    designer.undo(); // the delete
+    designer.undo(); // the paste
+    designer.redo(); // the paste
+
+    expect(topic(child.getId()).getParent()?.getId()).toBe(parent.getId());
+    expect(save()).toEqual(after);
+  });
+
+  it('redoes a later change of a pasted child', async () => {
+    const { designer, save, topic } = await buildDesigner(MAP);
+    const { parent, child } = createBranch(designer);
+    const dispatcher = designer.getActionDispatcher();
+    dispatcher.addTopics([parent], [3]);
+    dispatcher.changeBackgroundColorToTopic([child.getId()], '#ff0000');
+    dispatcher.deleteEntities([parent.getId()], []);
+    const deleted = save();
+
+    designer.undo(); // the delete
+    designer.undo(); // the colour
+    designer.undo(); // the paste
+    designer.redo(); // the paste
+    designer.redo(); // the colour: threw "Could not find topic"
+    expect(topic(child.getId()).getModel().getBackgroundColor()).toBe('#ff0000');
+
+    designer.redo(); // the delete
+    expect(save()).toEqual(deleted);
+  });
+
+  it('brings a floating branch back with its children, as a clipboard paste adds it', async () => {
+    const { designer, save, topic } = await buildDesigner(MAP);
+    const { parent, child } = createBranch(designer);
+    designer.getActionDispatcher().addTopics([parent]);
+    const after = save();
+
+    designer.getActionDispatcher().deleteEntities([parent.getId()], []);
+    designer.undo(); // the delete
+    designer.undo(); // the paste
+    designer.redo(); // the paste
+
+    expect(topic(child.getId()).getParent()?.getId()).toBe(parent.getId());
+    expect(save()).toEqual(after);
+  });
+});

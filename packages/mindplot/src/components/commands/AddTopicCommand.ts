@@ -97,16 +97,13 @@ class AddTopicCommand extends Command {
   }
 
   undoExecute(commandContext: CommandContext) {
-    // Delete disconnected the nodes. Create a copy of the topics ...
+    // Copy each topic's model as it is on the canvas now, then remove the topic: redo adds the
+    // copies. Not this._models: a delete since then detached their children from them, and its
+    // undo rebuilt the topics from models of its own, so they would come back without children.
     const clonedModel: NodeModel[] = [];
-    this._models.forEach((model) => {
-      clonedModel.push(model.clone());
-    });
-
-    // Finally, remove the nodes ...
     this._models.forEach((model: NodeModel) => {
-      const topicId = model.getId();
-      const topic = commandContext.findTopic(topicId);
+      const topic = commandContext.findTopic(model.getId());
+      clonedModel.push(topic.getModel().clone());
       commandContext.deleteTopic(topic);
     });
 
