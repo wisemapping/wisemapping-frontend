@@ -518,6 +518,9 @@
   "registration.callback.sync": {
     "defaultMessage": "खाता सिंक करें"
   },
+  "registration.callback.sync-not-active": {
+    "defaultMessage": "आपका {provider} खाता लिंक नहीं किया जा सका, क्योंकि इस ईमेल वाला WiseMapping खाता अभी सक्रिय नहीं है। यदि आपने पासवर्ड से पंजीकरण किया था, तो हमारे द्वारा ईमेल किया गया सक्रियण लिंक खोलें, फिर {provider} से दोबारा साइन इन करें।"
+  },
   "registration.callback.waiting.description": {
     "defaultMessage": "कृपया प्रतीक्षा करें जब तक हम आपकी पहचान सत्यापित करते हैं"
   },

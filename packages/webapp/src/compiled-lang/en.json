@@ -3347,6 +3347,28 @@
       "value": "Sync account"
     }
   ],
+  "registration.callback.sync-not-active": [
+    {
+      "type": 0,
+      "value": "Your "
+    },
+    {
+      "type": 1,
+      "value": "provider"
+    },
+    {
+      "type": 0,
+      "value": " account could not be linked because the WiseMapping account with this email is not active yet. If you registered with a password, open the activation link we emailed you, then sign in with "
+    },
+    {
+      "type": 1,
+      "value": "provider"
+    },
+    {
+      "type": 0,
+      "value": " again."
+    }
+  ],
   "registration.callback.waiting.description": [
     {
       "type": 0,

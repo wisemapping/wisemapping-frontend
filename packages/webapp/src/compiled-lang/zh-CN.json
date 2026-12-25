@@ -3337,6 +3337,28 @@
       "value": "同步账户"
     }
   ],
+  "registration.callback.sync-not-active": [
+    {
+      "type": 0,
+      "value": "无法关联您的 "
+    },
+    {
+      "type": 1,
+      "value": "provider"
+    },
+    {
+      "type": 0,
+      "value": " 账户，因为使用此电子邮件的 WiseMapping 账户尚未激活。如果您是用密码注册的，请打开我们通过电子邮件发送给您的激活链接，然后再次使用 "
+    },
+    {
+      "type": 1,
+      "value": "provider"
+    },
+    {
+      "type": 0,
+      "value": " 登录。"
+    }
+  ],
   "registration.callback.waiting.description": [
     {
       "type": 0,

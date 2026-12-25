@@ -3411,6 +3411,28 @@
       "value": "Синхронизировать аккаунт"
     }
   ],
+  "registration.callback.sync-not-active": [
+    {
+      "type": 0,
+      "value": "Не удалось связать ваш аккаунт "
+    },
+    {
+      "type": 1,
+      "value": "provider"
+    },
+    {
+      "type": 0,
+      "value": ": аккаунт WiseMapping с этим адресом электронной почты ещё не активирован. Если вы регистрировались с паролем, откройте ссылку активации из нашего письма, а затем снова войдите через "
+    },
+    {
+      "type": 1,
+      "value": "provider"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
   "registration.callback.waiting.description": [
     {
       "type": 0,

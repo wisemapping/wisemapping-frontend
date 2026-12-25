@@ -1493,6 +1493,9 @@
   "registration.callback.sync": {
     "defaultMessage": "Sync account"
   },
+  "registration.callback.sync-not-active": {
+    "defaultMessage": "Your {provider} account could not be linked because the WiseMapping account with this email is not active yet. If you registered with a password, open the activation link we emailed you, then sign in with {provider} again."
+  },
   "registration.callback.waiting.description": {
     "defaultMessage": "Please wait while we validate your identity"
   },

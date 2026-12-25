@@ -293,24 +293,37 @@ const OAuthCallbackPage = (): React.ReactElement => {
         navigateAfterOAuth();
       })
       .catch((errorInfo: ErrorInfo) => {
-        setRequestError(errorInfo);
-
-        // Check for session expiry during pending oauth
-        let probableCause: string | undefined;
-        if (errorInfo.status === 401 && callback.syncCode === 'oauth_pending') {
-          probableCause =
-            'Session expired while waiting for OAuth confirmation. This can happen if the session cookie is lost or expired during the redirect.';
-          console.warn(probableCause);
-        }
+        // A 401 here is no expired session: the backend issued the token a moment ago. It signs in
+        // only an active account, and an account registered with a password stays inactive until
+        // its email is confirmed, so linking it always fails until then.
+        const notActive = errorInfo.status === 401;
+        setRequestError(
+          notActive
+            ? {
+                msg: intl.formatMessage(
+                  {
+                    id: 'registration.callback.sync-not-active',
+                    defaultMessage:
+                      'Your {provider} account could not be linked because the WiseMapping account with this email is not active yet. If you registered with a password, open the activation link we emailed you, then sign in with {provider} again.',
+                  },
+                  { provider: providerName },
+                ),
+              }
+            : errorInfo,
+        );
+        const probableCause = notActive
+          ? 'The backend refused the token it had just issued: the account is not activated or is suspended (only enabled accounts are signed in), or the token was signed with another JWT secret.'
+          : undefined;
 
         // Add detailed debug information for troubleshooting. The URL is left out: before it is
-        // scrubbed it carries the JWT, and the path is all the log needs.
+        // scrubbed it carries the JWT, and the path is all the log needs. So is the sync code: it
+        // is a secret, and whether there was one is all the log needs.
         const debugInfo = {
           errorInfo,
           probableCause,
           context: {
             email: callback.email,
-            syncCode: callback.syncCode || '(not provided)',
+            hasSyncCode: callback.syncCode !== undefined,
             redirectTarget,
             provider,
             path: window.location.pathname,

@@ -3347,6 +3347,28 @@
       "value": "Synchroniser le compte"
     }
   ],
+  "registration.callback.sync-not-active": [
+    {
+      "type": 0,
+      "value": "Votre compte "
+    },
+    {
+      "type": 1,
+      "value": "provider"
+    },
+    {
+      "type": 0,
+      "value": " n'a pas pu être associé, car le compte WiseMapping avec cet e-mail n'est pas encore actif. Si vous vous êtes inscrit avec un mot de passe, ouvrez le lien d'activation que nous vous avons envoyé par e-mail, puis reconnectez-vous avec "
+    },
+    {
+      "type": 1,
+      "value": "provider"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
   "registration.callback.waiting.description": [
     {
       "type": 0,

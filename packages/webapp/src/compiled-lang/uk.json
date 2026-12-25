@@ -3411,6 +3411,28 @@
       "value": "Синхронізувати акаунт"
     }
   ],
+  "registration.callback.sync-not-active": [
+    {
+      "type": 0,
+      "value": "Не вдалося зв’язати ваш обліковий запис "
+    },
+    {
+      "type": 1,
+      "value": "provider"
+    },
+    {
+      "type": 0,
+      "value": ": обліковий запис WiseMapping з цією електронною адресою ще не активовано. Якщо ви реєструвалися з паролем, відкрийте посилання для активації з нашого листа, а потім знову увійдіть через "
+    },
+    {
+      "type": 1,
+      "value": "provider"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
   "registration.callback.waiting.description": [
     {
       "type": 0,
