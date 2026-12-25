@@ -521,6 +521,9 @@
   "registration.callback.sync": {
     "defaultMessage": "Синхронізувати акаунт"
   },
+  "registration.callback.sync-not-active": {
+    "defaultMessage": "Не вдалося зв’язати ваш обліковий запис {provider}: обліковий запис WiseMapping з цією електронною адресою ще не активовано. Якщо ви реєструвалися з паролем, відкрийте посилання для активації з нашого листа, а потім знову увійдіть через {provider}."
+  },
   "registration.callback.waiting.description": {
     "defaultMessage": "Будь ласка, зачекайте, поки ми підтверджуємо вашу особистість"
   },

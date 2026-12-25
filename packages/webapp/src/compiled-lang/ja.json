@@ -3313,6 +3313,28 @@
       "value": "アカウントを同期"
     }
   ],
+  "registration.callback.sync-not-active": [
+    {
+      "type": 0,
+      "value": "このメールアドレスの WiseMapping アカウントがまだ有効になっていないため、"
+    },
+    {
+      "type": 1,
+      "value": "provider"
+    },
+    {
+      "type": 0,
+      "value": " アカウントをリンクできませんでした。パスワードで登録した場合は、メールでお送りした有効化リンクを開いてから、もう一度 "
+    },
+    {
+      "type": 1,
+      "value": "provider"
+    },
+    {
+      "type": 0,
+      "value": " でサインインしてください。"
+    }
+  ],
   "registration.callback.waiting.description": [
     {
       "type": 0,

@@ -230,28 +230,37 @@ describe('OAuthCallbackPage flows', () => {
       expect.stringContaining('Status: 409, Message: Sync refused'),
       expect.objectContaining({
         probableCause: undefined,
-        context: expect.objectContaining({ provider: 'google', syncCode: 'sync-1' }),
+        context: expect.objectContaining({ provider: 'google', hasSyncCode: true }),
       }),
     );
   });
 
-  test('an expired session while the sync was pending is explained in the log', async () => {
-    const warn = jest.spyOn(console, 'warn').mockImplementation(() => undefined);
-    const client = setup('/c/registration-google?code=g-code', {
-      email: 'ana@wisemapping.com',
-      oauthSync: false,
-      syncCode: 'oauth_pending',
-    });
-    client.confirmAccountSync.mockRejectedValue({ status: 401 });
+  test('the sync code, a secret, is not logged', async () => {
+    const client = setup('/c/registration-google?code=g-code&state=wisemapping', pending);
+    client.confirmAccountSync.mockRejectedValue({ msg: 'Sync refused', status: 409 });
 
     fireEvent.click(await screen.findByRole('button', { name: 'Sync account' }));
 
     await waitFor(() => expect(logCriticalError).toHaveBeenCalled());
-    expect(warn).toHaveBeenCalledWith(expect.stringContaining('Session expired'));
-    expect(defined(jest.mocked(logCriticalError).mock.calls[0])[0]).toContain(
-      'Status: 401, Message: none',
-    );
+    expect(JSON.stringify(jest.mocked(logCriticalError).mock.calls)).not.toContain('sync-1');
+  });
+
+  test('a link refused for an account not active yet says to activate it, not that the session expired', async () => {
+    const client = setup('/c/registration-google?code=g-code', pending);
+    client.confirmAccountSync.mockRejectedValue({
+      isAuth: true,
+      msg: 'Your current session has expired. Please, sign in and try again.',
+      status: 401,
+    });
+
+    fireEvent.click(await screen.findByRole('button', { name: 'Sync account' }));
+
+    expect(await screen.findByText(/not active yet/)).toBeTruthy();
+    expect(screen.getByText(/open the activation link we emailed you/)).toBeTruthy();
+    expect(screen.queryByText(/session has expired/)).toBeNull();
+    expect(defined(jest.mocked(logCriticalError).mock.calls[0])[0]).toContain('Status: 401');
     expect(defined(jest.mocked(logCriticalError).mock.calls[0])[1]).toMatchObject({
+      probableCause: expect.stringContaining('not activated or is suspended'),
       context: { redirectTarget: '/c/maps/', path: '/c/registration-google' },
     });
   });

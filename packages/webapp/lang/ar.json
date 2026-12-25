@@ -521,6 +521,9 @@
   "registration.callback.sync": {
     "defaultMessage": "مزامنة الحساب"
   },
+  "registration.callback.sync-not-active": {
+    "defaultMessage": "تعذّر ربط حسابك في {provider} لأن حساب WiseMapping المرتبط بهذا البريد الإلكتروني غير مُفعَّل بعد. إذا سجّلت بكلمة مرور، فافتح رابط التفعيل الذي أرسلناه إليك بالبريد الإلكتروني، ثم سجّل الدخول باستخدام {provider} مرة أخرى."
+  },
   "registration.callback.waiting.description": {
     "defaultMessage": "يرجى الانتظار بينما نتحقق من هويتك"
   },

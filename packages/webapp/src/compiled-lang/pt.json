@@ -3347,6 +3347,28 @@
       "value": "Sincronizar conta"
     }
   ],
+  "registration.callback.sync-not-active": [
+    {
+      "type": 0,
+      "value": "Não foi possível vincular sua conta "
+    },
+    {
+      "type": 1,
+      "value": "provider"
+    },
+    {
+      "type": 0,
+      "value": " porque a conta WiseMapping com este e-mail ainda não está ativa. Se você se cadastrou com uma senha, abra o link de ativação que enviamos por e-mail e entre novamente com "
+    },
+    {
+      "type": 1,
+      "value": "provider"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
   "registration.callback.waiting.description": [
     {
       "type": 0,

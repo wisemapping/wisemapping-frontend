@@ -593,6 +593,9 @@
   "registration.callback.sync": {
     "defaultMessage": "同步账号"
   },
+  "registration.callback.sync-not-active": {
+    "defaultMessage": "无法关联您的 {provider} 账号，因为使用此电子邮件的 WiseMapping 账号尚未激活。如果您是用密码注册的，请打开我们通过电子邮件发送给您的激活链接，然后再次使用 {provider} 登录。"
+  },
   "forgot.oauth.message": {
     "defaultMessage": "您不需要密码，请使用Facebook或Google登录"
   },

@@ -587,6 +587,9 @@
   "registration.callback.sync": {
     "defaultMessage": "Konto synchronisieren"
   },
+  "registration.callback.sync-not-active": {
+    "defaultMessage": "Dein {provider}-Konto konnte nicht verknüpft werden, weil das WiseMapping-Konto mit dieser E-Mail-Adresse noch nicht aktiviert ist. Wenn du dich mit einem Passwort registriert hast, öffne den Aktivierungslink aus unserer E-Mail und melde dich dann erneut mit {provider} an."
+  },
   "forgot.oauth.message": {
     "defaultMessage": "Du benötigst kein Passwort, bitte melde dich mit Facebook oder Google an"
   },
