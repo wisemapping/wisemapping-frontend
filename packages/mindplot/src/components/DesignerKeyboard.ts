@@ -155,6 +155,14 @@ class DesignerKeyboard extends Keyboard {
       }
     });
 
+    this.addShortcut('f6', () => {
+      designer.focusSelectedNode();
+    });
+
+    this.addShortcut('shift+f6', () => {
+      designer.exitFocusLevel();
+    });
+
     this.addShortcut(['insert', 'tab', 'meta+enter'], () => {
       designer.createChildForSelectedNode();
     });
@@ -342,8 +350,8 @@ class DesignerKeyboard extends Keyboard {
     const model = designer.getModel();
     const node = model.selectedTopic();
     if (!node) {
-      const centralTopic = model.getCentralTopic();
-      this._goToNode(designer, centralTopic);
+      const rootTopic = designer.getFocusMode?.()?.getRootTopic() ?? model.getCentralTopic();
+      this._goToNode(designer, rootTopic);
       return;
     }
 
