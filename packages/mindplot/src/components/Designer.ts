@@ -36,6 +36,7 @@ import Canvas from './Canvas';
 import type { ViewportType } from './Canvas';
 import Presentation from './presentation/Presentation';
 import type { PresentationOptions } from './presentation/Presentation';
+import FocusMode from './focus/FocusMode';
 
 import DragConnector from './DragConnector';
 import DragManager from './DragManager';
@@ -191,6 +192,9 @@ class Designer extends EventDispispatcher<DesignerEvents> {
   // The presentation running on this designer, if any.
   private _presentation: Presentation | undefined;
 
+  // Stack-based drill-down (focus) controller.
+  private _focusMode: FocusMode;
+
   // The last fit, while the view is still the one it chose: a container resize repeats it.
   private _lastFit: LastFit | undefined;
 
@@ -214,7 +218,11 @@ class Designer extends EventDispispatcher<DesignerEvents> {
     this._actionDispatcher = new StandaloneActionDispatcher(commandContext);
 
     const me = this;
+    this._focusMode = new FocusMode(this);
     this._actionDispatcher.addEvent('modelUpdate', (event) => {
+      if (me._focusMode.isActive()) {
+        me._focusMode.reconcileVisibility();
+      }
       me.fireEvent('modelUpdate', event);
     });
 
@@ -505,9 +513,33 @@ class Designer extends EventDispispatcher<DesignerEvents> {
     this._topicEventDispatcher.close(true);
   }
 
-  /** sets focus to all model entities, i.e. relationships and topics */
+  /** sets focus to all visible model entities within the active focus scope */
   selectAll(): void {
-    this._setFocusOfAll(true);
+    if (!this._focusMode?.isActive()) {
+      this._setFocusOfAll(true);
+      return;
+    }
+    this._batchSelection(() => {
+      this.getModel()
+        .getTopics()
+        .forEach((topic) => {
+          if (this._focusMode.isInScope(topic) && topic.isVisible()) {
+            topic.setOnFocus(true);
+          }
+        });
+      this.getModel()
+        .getRelationships()
+        .forEach((rel) => {
+          if (
+            this._focusMode.isInScope(rel.getSourceTopic()) &&
+            this._focusMode.isInScope(rel.getTargetTopic()) &&
+            rel.getSourceTopic().isVisible() &&
+            rel.getTargetTopic().isVisible()
+          ) {
+            rel.setOnFocus(true);
+          }
+        });
+    });
   }
 
   /** removes focus from all model entities, i.e. relationships and topics */
@@ -1072,9 +1104,8 @@ class Designer extends EventDispispatcher<DesignerEvents> {
       $notify($msg('ONLY_ONE_TOPIC_MUST_BE_SELECTED'));
       return;
     }
-    if (!topic.getOutgoingConnectedTopic()) {
-      // Central topic and isolated topics ....
-      // Central topic doesn't have siblings ...
+    if (!topic.getOutgoingConnectedTopic() || this._focusMode?.getRootId() === topic.getId()) {
+      // Central topic, isolated topics, and the active focus root don't have visible siblings ...
       this.createChildForSelectedNode();
     } else {
       const parentTopic = topic.getOutgoingConnectedTopic();
@@ -1166,6 +1197,7 @@ class Designer extends EventDispispatcher<DesignerEvents> {
     }
     // A presentation tours the map it started on.
     this._presentation?.stop();
+    this._focusMode?.reset();
     this._mindmap = mindmap;
 
     // Update background style...
@@ -1750,14 +1782,18 @@ class Designer extends EventDispispatcher<DesignerEvents> {
       $notify($msg('ENTITIES_COULD_NOT_BE_DELETED'));
       return;
     }
-    if (topics.length === 1 && topics[0]?.isCentralTopic()) {
+    const focusRootId = this._focusMode?.getRootId();
+    const isProtected = (topic: Topic): boolean =>
+      topic.isCentralTopic() || (focusRootId !== undefined && topic.getId() === focusRootId);
+
+    if (topics.length === 1 && topics[0] && isProtected(topics[0])) {
       $notify($msg('CENTRAL_TOPIC_CAN_NOT_BE_DELETED'));
       return;
     }
 
-    // If the central topic has been selected, I must filter ir
+    // If the central topic or active focus root has been selected, filter it out
     const topicIds = topics
-      .filter((topic) => !topic.isCentralTopic())
+      .filter((topic) => !isProtected(topic))
       .map((topic) => topic.getId());
 
     const relIds = relation.map((rel) => rel.getId());
@@ -2245,6 +2281,7 @@ class Designer extends EventDispispatcher<DesignerEvents> {
       return;
     }
     this._presentation?.stop();
+    this._focusMode?.reset();
     this._disposed = true;
 
     // The text editor is appended to the page, outside the canvas ...
@@ -2298,9 +2335,29 @@ class Designer extends EventDispispatcher<DesignerEvents> {
    * if any. The map must be loaded.
    */
   startPresentation(options?: PresentationOptions): Presentation {
+    this._focusMode?.reset();
     this._presentation?.stop();
     this._presentation = new Presentation(this, options);
     return this._presentation;
+  }
+
+  /** Enters focus (drill-down) mode on the currently selected topic. */
+  focusSelectedNode(): boolean {
+    const selected = this.getModel().selectedTopic();
+    if (!selected) {
+      return false;
+    }
+    return this._focusMode.enter(selected);
+  }
+
+  /** Exits one level of focus (drill-down) mode. */
+  exitFocusLevel(): boolean {
+    return this._focusMode.exitLevel();
+  }
+
+  /** Returns the focus (drill-down) mode controller for this designer. */
+  getFocusMode(): FocusMode {
+    return this._focusMode;
   }
 
   /** The presentation running, if any. */
