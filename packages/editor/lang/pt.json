@@ -71,6 +71,57 @@
   "editor-panel.font-family-mixed": {
     "defaultMessage": "Misto"
   },
+  "editor-tour.add-topics.description": {
+    "defaultMessage": "Com um tópico selecionado, pressione Tab para adicionar um tópico filho e Enter para adicionar um tópico irmão. Use as setas para navegar entre os tópicos e arraste um tópico para movê-lo."
+  },
+  "editor-tour.add-topics.title": {
+    "defaultMessage": "Adicione suas ideias"
+  },
+  "editor-tour.central-topic.description": {
+    "defaultMessage": "Todo mapa cresce a partir deste tópico. Selecione-o e comece a digitar para renomeá-lo, ou pressione F2 ou clique duas vezes para editar o texto."
+  },
+  "editor-tour.central-topic.title": {
+    "defaultMessage": "Sua ideia central"
+  },
+  "editor-tour.close": {
+    "defaultMessage": "Fechar o tour"
+  },
+  "editor-tour.done": {
+    "defaultMessage": "Concluir"
+  },
+  "editor-tour.formatting.description": {
+    "defaultMessage": "Altere a cor, a forma e a fonte dos tópicos selecionados e adicione ícones, imagens, notas, links e relacionamentos."
+  },
+  "editor-tour.formatting.title": {
+    "defaultMessage": "Estilize seus tópicos"
+  },
+  "editor-tour.next": {
+    "defaultMessage": "Próximo"
+  },
+  "editor-tour.previous": {
+    "defaultMessage": "Voltar"
+  },
+  "editor-tour.progress": {
+    "defaultMessage": "{current} de {total}"
+  },
+  "editor-tour.share.description": {
+    "defaultMessage": "Convide pessoas para ver ou editar seu mapa. Ao lado, você também pode imprimi-lo, exportá-lo e publicá-lo."
+  },
+  "editor-tour.share.title": {
+    "defaultMessage": "Compartilhe seu mapa"
+  },
+  "editor-tour.undo.description": {
+    "defaultMessage": "Suas alterações são salvas automaticamente. Desfaça e refaça qualquer alteração aqui, ou com {modifier}+Z e {modifier}+Shift+Z."
+  },
+  "editor-tour.undo.title": {
+    "defaultMessage": "Experimente à vontade"
+  },
+  "editor-tour.visualization.description": {
+    "defaultMessage": "Aplique zoom, procure um tópico, expanda ou recolha ramos e apresente seu mapa como slides. O botão do teclado lista todos os atalhos."
+  },
+  "editor-tour.visualization.title": {
+    "defaultMessage": "Navegue pelo seu mapa"
+  },
   "editor.edit-description-mobile": {
     "defaultMessage": "Funcionalidades limitadas de edição de mapa mental são suportadas em dispositivos móveis. Use um navegador desktop para funcionalidades completas do editor."
   },

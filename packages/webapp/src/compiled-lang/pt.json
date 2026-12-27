@@ -2603,6 +2603,12 @@
       "value": "Suporte"
     }
   ],
+  "help.take-tour": [
+    {
+      "type": 0,
+      "value": "Fazer o tour"
+    }
+  ],
   "history.no-changes": [
     {
       "type": 0,
@@ -2957,6 +2963,104 @@
     {
       "type": 0,
       "value": "Adicionar rótulo ao selecionado"
+    }
+  ],
+  "maps-tour.close": [
+    {
+      "type": 0,
+      "value": "Fechar o tour"
+    }
+  ],
+  "maps-tour.create.description": [
+    {
+      "type": 0,
+      "value": "Comece um novo mapa mental aqui. Dê um nome a ele e ele abrirá no editor."
+    }
+  ],
+  "maps-tour.create.title": [
+    {
+      "type": 0,
+      "value": "Crie um mapa"
+    }
+  ],
+  "maps-tour.done": [
+    {
+      "type": 0,
+      "value": "Concluir"
+    }
+  ],
+  "maps-tour.filters.description": [
+    {
+      "type": 0,
+      "value": "Mostre só os seus mapas, os favoritos, os compartilhados com você ou os públicos, e organize-os com rótulos."
+    }
+  ],
+  "maps-tour.filters.title": [
+    {
+      "type": 0,
+      "value": "Encontre seus mapas"
+    }
+  ],
+  "maps-tour.help.description": [
+    {
+      "type": 0,
+      "value": "Encontre suporte aqui e refaça este tour quando quiser."
+    }
+  ],
+  "maps-tour.help.title": [
+    {
+      "type": 0,
+      "value": "Precisa de ajuda?"
+    }
+  ],
+  "maps-tour.import.description": [
+    {
+      "type": 0,
+      "value": "Traga mapas feitos em outras ferramentas, como FreeMind, MindManager, XMind ou estruturas OPML."
+    }
+  ],
+  "maps-tour.import.title": [
+    {
+      "type": 0,
+      "value": "Importe seus mapas"
+    }
+  ],
+  "maps-tour.list.description": [
+    {
+      "type": 0,
+      "value": "Seus mapas aparecem aqui. Abra um para editá-lo, ou use o menu dele para compartilhar, duplicar, rotular ou exportar."
+    }
+  ],
+  "maps-tour.list.title": [
+    {
+      "type": 0,
+      "value": "Seus mapas"
+    }
+  ],
+  "maps-tour.next": [
+    {
+      "type": 0,
+      "value": "Próximo"
+    }
+  ],
+  "maps-tour.previous": [
+    {
+      "type": 0,
+      "value": "Voltar"
+    }
+  ],
+  "maps-tour.progress": [
+    {
+      "type": 1,
+      "value": "current"
+    },
+    {
+      "type": 0,
+      "value": " de "
+    },
+    {
+      "type": 1,
+      "value": "total"
     }
   ],
   "maps.auth-required-default-message": [

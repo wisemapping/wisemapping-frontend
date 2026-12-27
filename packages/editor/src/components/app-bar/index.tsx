@@ -388,6 +388,7 @@ const AppBar = ({
         <UndoAndRedo
           configuration={{
             icon: <UndoOutlinedIcon />,
+            'data-testid': 'app-bar-undo-button',
             tooltip: formatTooltip(
               intl.formatMessage({ id: 'appbar.tooltip-undo', defaultMessage: 'Undo' }),
               'Z',
@@ -565,6 +566,7 @@ const AppBar = ({
         >
           <Button
             variant="contained"
+            data-testid="app-bar-share-button"
             onClick={() => {
               trackAppBarAction('share');
               onAction('share');

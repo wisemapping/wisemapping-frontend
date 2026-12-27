@@ -335,6 +335,132 @@
       "value": "Стиль теми та з'єднань"
     }
   ],
+  "editor-tour.add-topics.description": [
+    {
+      "type": 0,
+      "value": "Вибравши тему, натисніть Tab, щоб додати дочірню тему, і Enter, щоб додати сестринську. Переходьте між темами стрілками, а щоб перемістити тему, перетягніть її."
+    }
+  ],
+  "editor-tour.add-topics.title": [
+    {
+      "type": 0,
+      "value": "Додавайте ідеї"
+    }
+  ],
+  "editor-tour.central-topic.description": [
+    {
+      "type": 0,
+      "value": "Кожна карта росте з цієї теми. Виберіть її та почніть друкувати, щоб перейменувати, або натисніть F2 чи двічі клацніть, щоб змінити текст."
+    }
+  ],
+  "editor-tour.central-topic.title": [
+    {
+      "type": 0,
+      "value": "Ваша центральна ідея"
+    }
+  ],
+  "editor-tour.close": [
+    {
+      "type": 0,
+      "value": "Закрити тур"
+    }
+  ],
+  "editor-tour.done": [
+    {
+      "type": 0,
+      "value": "Готово"
+    }
+  ],
+  "editor-tour.formatting.description": [
+    {
+      "type": 0,
+      "value": "Змінюйте колір, форму та шрифт вибраних тем, додавайте іконки, зображення, примітки, посилання та зв’язки."
+    }
+  ],
+  "editor-tour.formatting.title": [
+    {
+      "type": 0,
+      "value": "Оформлюйте теми"
+    }
+  ],
+  "editor-tour.next": [
+    {
+      "type": 0,
+      "value": "Далі"
+    }
+  ],
+  "editor-tour.previous": [
+    {
+      "type": 0,
+      "value": "Назад"
+    }
+  ],
+  "editor-tour.progress": [
+    {
+      "type": 1,
+      "value": "current"
+    },
+    {
+      "type": 0,
+      "value": " з "
+    },
+    {
+      "type": 1,
+      "value": "total"
+    }
+  ],
+  "editor-tour.share.description": [
+    {
+      "type": 0,
+      "value": "Запросіть інших переглядати або редагувати вашу карту. Поруч її також можна надрукувати, експортувати й опублікувати."
+    }
+  ],
+  "editor-tour.share.title": [
+    {
+      "type": 0,
+      "value": "Поділіться картою"
+    }
+  ],
+  "editor-tour.undo.description": [
+    {
+      "type": 0,
+      "value": "Зміни зберігаються автоматично. Скасовуйте та повторюйте будь-які зміни тут або за допомогою "
+    },
+    {
+      "type": 1,
+      "value": "modifier"
+    },
+    {
+      "type": 0,
+      "value": "+Z і "
+    },
+    {
+      "type": 1,
+      "value": "modifier"
+    },
+    {
+      "type": 0,
+      "value": "+Shift+Z."
+    }
+  ],
+  "editor-tour.undo.title": [
+    {
+      "type": 0,
+      "value": "Експериментуйте сміливо"
+    }
+  ],
+  "editor-tour.visualization.description": [
+    {
+      "type": 0,
+      "value": "Масштабуйте, шукайте теми, розгортайте та згортайте гілки й показуйте карту як презентацію. Кнопка з клавіатурою показує всі комбінації клавіш."
+    }
+  ],
+  "editor-tour.visualization.title": [
+    {
+      "type": 0,
+      "value": "Орієнтуйтеся на карті"
+    }
+  ],
   "editor.edit-description-mobile": [
     {
       "type": 0,

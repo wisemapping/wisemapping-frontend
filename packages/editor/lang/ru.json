@@ -1,4 +1,55 @@
 {
+  "editor-tour.add-topics.description": {
+    "defaultMessage": "Выбрав тему, нажмите Tab, чтобы добавить дочернюю тему, и Enter, чтобы добавить родственную. Перемещайтесь между темами стрелками, а чтобы переместить тему, перетащите её."
+  },
+  "editor-tour.add-topics.title": {
+    "defaultMessage": "Добавляйте идеи"
+  },
+  "editor-tour.central-topic.description": {
+    "defaultMessage": "Любая карта растёт из этой темы. Выберите её и начните печатать, чтобы переименовать, или нажмите F2 либо дважды щёлкните, чтобы изменить текст."
+  },
+  "editor-tour.central-topic.title": {
+    "defaultMessage": "Ваша центральная идея"
+  },
+  "editor-tour.close": {
+    "defaultMessage": "Закрыть тур"
+  },
+  "editor-tour.done": {
+    "defaultMessage": "Готово"
+  },
+  "editor-tour.formatting.description": {
+    "defaultMessage": "Меняйте цвет, форму и шрифт выбранных тем, добавляйте иконки, изображения, заметки, ссылки и связи."
+  },
+  "editor-tour.formatting.title": {
+    "defaultMessage": "Оформляйте темы"
+  },
+  "editor-tour.next": {
+    "defaultMessage": "Далее"
+  },
+  "editor-tour.previous": {
+    "defaultMessage": "Назад"
+  },
+  "editor-tour.progress": {
+    "defaultMessage": "{current} из {total}"
+  },
+  "editor-tour.share.description": {
+    "defaultMessage": "Пригласите других просматривать или редактировать вашу карту. Рядом её также можно распечатать, экспортировать и опубликовать."
+  },
+  "editor-tour.share.title": {
+    "defaultMessage": "Поделитесь картой"
+  },
+  "editor-tour.undo.description": {
+    "defaultMessage": "Изменения сохраняются автоматически. Отменяйте и повторяйте любые изменения здесь или с помощью {modifier}+Z и {modifier}+Shift+Z."
+  },
+  "editor-tour.undo.title": {
+    "defaultMessage": "Экспериментируйте смело"
+  },
+  "editor-tour.visualization.description": {
+    "defaultMessage": "Масштабируйте, ищите темы, разворачивайте и сворачивайте ветви и показывайте карту как презентацию. Кнопка с клавиатурой показывает все сочетания клавиш."
+  },
+  "editor-tour.visualization.title": {
+    "defaultMessage": "Ориентируйтесь на карте"
+  },
   "editor.try-welcome": {
     "defaultMessage": "Это демо-версия редактора, можно попробовать его в деле!"
   },

@@ -38,6 +38,15 @@ import { setAnalyticsUserEmail, clearAnalyticsUserId } from '../../../utils/anal
 import { appLogger as log } from '../../../utils/logger';
 import { describeHttpError } from '../http-error';
 
+/** A date the backend sends: ISO 8601 or milliseconds since the epoch; undefined for anything else. */
+export const parseBackendDate = (value: unknown): Date | undefined => {
+  if (typeof value !== 'string' && typeof value !== 'number') {
+    return undefined;
+  }
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? undefined : date;
+};
+
 export default class RestClient implements Client {
   private baseUrl: string;
   private axios: AxiosInstance;
@@ -393,6 +402,7 @@ export default class RestClient implements Client {
             locale: accountLocale,
             authenticationType: account.authenticationType,
             isAdmin: account.isAdmin === true,
+            creationDate: parseBackendDate(account.creationDate),
           });
         })
         .catch((error) => {

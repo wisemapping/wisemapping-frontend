@@ -335,6 +335,132 @@
       "value": "Style Topic & Connections"
     }
   ],
+  "editor-tour.add-topics.description": [
+    {
+      "type": 0,
+      "value": "With a topic selected, press Tab to add a child topic and Enter to add a sibling. Use the arrow keys to move between topics, and drag a topic to move it."
+    }
+  ],
+  "editor-tour.add-topics.title": [
+    {
+      "type": 0,
+      "value": "Add your ideas"
+    }
+  ],
+  "editor-tour.central-topic.description": [
+    {
+      "type": 0,
+      "value": "Every map grows from this topic. Select it and start typing to rename it, or press F2 or double-click to edit its text."
+    }
+  ],
+  "editor-tour.central-topic.title": [
+    {
+      "type": 0,
+      "value": "Your central idea"
+    }
+  ],
+  "editor-tour.close": [
+    {
+      "type": 0,
+      "value": "Close the tour"
+    }
+  ],
+  "editor-tour.done": [
+    {
+      "type": 0,
+      "value": "Done"
+    }
+  ],
+  "editor-tour.formatting.description": [
+    {
+      "type": 0,
+      "value": "Change the colour, shape and font of the selected topics, and add icons, images, notes, links and relationships."
+    }
+  ],
+  "editor-tour.formatting.title": [
+    {
+      "type": 0,
+      "value": "Style and enrich topics"
+    }
+  ],
+  "editor-tour.next": [
+    {
+      "type": 0,
+      "value": "Next"
+    }
+  ],
+  "editor-tour.previous": [
+    {
+      "type": 0,
+      "value": "Back"
+    }
+  ],
+  "editor-tour.progress": [
+    {
+      "type": 1,
+      "value": "current"
+    },
+    {
+      "type": 0,
+      "value": " of "
+    },
+    {
+      "type": 1,
+      "value": "total"
+    }
+  ],
+  "editor-tour.share.description": [
+    {
+      "type": 0,
+      "value": "Invite people to view or edit your map. Next to it, you can also print, export and publish it."
+    }
+  ],
+  "editor-tour.share.title": [
+    {
+      "type": 0,
+      "value": "Share your map"
+    }
+  ],
+  "editor-tour.undo.description": [
+    {
+      "type": 0,
+      "value": "Your changes are saved automatically. Undo and redo any change from here, or with "
+    },
+    {
+      "type": 1,
+      "value": "modifier"
+    },
+    {
+      "type": 0,
+      "value": "+Z and "
+    },
+    {
+      "type": 1,
+      "value": "modifier"
+    },
+    {
+      "type": 0,
+      "value": "+Shift+Z."
+    }
+  ],
+  "editor-tour.undo.title": [
+    {
+      "type": 0,
+      "value": "Try things out"
+    }
+  ],
+  "editor-tour.visualization.description": [
+    {
+      "type": 0,
+      "value": "Zoom, find a topic, expand or collapse branches, and present your map as slides. The keyboard button lists every shortcut."
+    }
+  ],
+  "editor-tour.visualization.title": [
+    {
+      "type": 0,
+      "value": "Find your way around"
+    }
+  ],
   "editor.edit-description-mobile": [
     {
       "type": 0,

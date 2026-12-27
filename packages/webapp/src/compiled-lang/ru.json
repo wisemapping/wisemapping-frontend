@@ -2667,6 +2667,12 @@
       "value": "Поддержка"
     }
   ],
+  "help.take-tour": [
+    {
+      "type": 0,
+      "value": "Пройти тур"
+    }
+  ],
   "history.no-changes": [
     {
       "type": 0,
@@ -3021,6 +3027,104 @@
     {
       "type": 0,
       "value": "Добавить метку выбранным"
+    }
+  ],
+  "maps-tour.close": [
+    {
+      "type": 0,
+      "value": "Закрыть тур"
+    }
+  ],
+  "maps-tour.create.description": [
+    {
+      "type": 0,
+      "value": "Начните здесь новую майнд-карту. Дайте ей название, и она откроется в редакторе."
+    }
+  ],
+  "maps-tour.create.title": [
+    {
+      "type": 0,
+      "value": "Создайте карту"
+    }
+  ],
+  "maps-tour.done": [
+    {
+      "type": 0,
+      "value": "Готово"
+    }
+  ],
+  "maps-tour.filters.description": [
+    {
+      "type": 0,
+      "value": "Показывайте только свои карты, отмеченные, доступные вам или публичные и упорядочивайте их с помощью меток."
+    }
+  ],
+  "maps-tour.filters.title": [
+    {
+      "type": 0,
+      "value": "Находите карты"
+    }
+  ],
+  "maps-tour.help.description": [
+    {
+      "type": 0,
+      "value": "Здесь можно обратиться в поддержку и снова пройти этот тур в любое время."
+    }
+  ],
+  "maps-tour.help.title": [
+    {
+      "type": 0,
+      "value": "Нужна помощь?"
+    }
+  ],
+  "maps-tour.import.description": [
+    {
+      "type": 0,
+      "value": "Перенесите карты из других программ, например FreeMind, MindManager, XMind или OPML."
+    }
+  ],
+  "maps-tour.import.title": [
+    {
+      "type": 0,
+      "value": "Импортируйте карты"
+    }
+  ],
+  "maps-tour.list.description": [
+    {
+      "type": 0,
+      "value": "Здесь собраны ваши карты. Откройте карту, чтобы редактировать её, или воспользуйтесь её меню, чтобы поделиться, клонировать, добавить метку или экспортировать."
+    }
+  ],
+  "maps-tour.list.title": [
+    {
+      "type": 0,
+      "value": "Ваши карты"
+    }
+  ],
+  "maps-tour.next": [
+    {
+      "type": 0,
+      "value": "Далее"
+    }
+  ],
+  "maps-tour.previous": [
+    {
+      "type": 0,
+      "value": "Назад"
+    }
+  ],
+  "maps-tour.progress": [
+    {
+      "type": 1,
+      "value": "current"
+    },
+    {
+      "type": 0,
+      "value": " из "
+    },
+    {
+      "type": 1,
+      "value": "total"
     }
   ],
   "maps.auth-required-default-message": [

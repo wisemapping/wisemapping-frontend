@@ -1,4 +1,55 @@
 {
+  "editor-tour.add-topics.description": {
+    "defaultMessage": "Un nœud étant sélectionné, appuyez sur Tab pour ajouter un nœud enfant et sur Entrée pour ajouter un nœud frère. Utilisez les flèches pour passer d’un nœud à l’autre, et faites glisser un nœud pour le déplacer."
+  },
+  "editor-tour.add-topics.title": {
+    "defaultMessage": "Ajoutez vos idées"
+  },
+  "editor-tour.central-topic.description": {
+    "defaultMessage": "Toute carte part de ce nœud. Sélectionnez-le et commencez à taper pour le renommer, ou appuyez sur F2 ou double-cliquez pour modifier son texte."
+  },
+  "editor-tour.central-topic.title": {
+    "defaultMessage": "Votre idée centrale"
+  },
+  "editor-tour.close": {
+    "defaultMessage": "Fermer la visite"
+  },
+  "editor-tour.done": {
+    "defaultMessage": "Terminé"
+  },
+  "editor-tour.formatting.description": {
+    "defaultMessage": "Modifiez la couleur, la forme et la police des nœuds sélectionnés, et ajoutez des icônes, des images, des notes, des liens et des relations."
+  },
+  "editor-tour.formatting.title": {
+    "defaultMessage": "Mettez en forme vos nœuds"
+  },
+  "editor-tour.next": {
+    "defaultMessage": "Suivant"
+  },
+  "editor-tour.previous": {
+    "defaultMessage": "Retour"
+  },
+  "editor-tour.progress": {
+    "defaultMessage": "{current} sur {total}"
+  },
+  "editor-tour.share.description": {
+    "defaultMessage": "Invitez d’autres personnes à consulter ou à modifier votre carte. À côté, vous pouvez aussi l’imprimer, l’exporter et la publier."
+  },
+  "editor-tour.share.title": {
+    "defaultMessage": "Partagez votre carte"
+  },
+  "editor-tour.undo.description": {
+    "defaultMessage": "Vos modifications sont enregistrées automatiquement. Annulez et rétablissez toute modification ici, ou avec {modifier}+Z et {modifier}+Maj+Z."
+  },
+  "editor-tour.undo.title": {
+    "defaultMessage": "Essayez sans crainte"
+  },
+  "editor-tour.visualization.description": {
+    "defaultMessage": "Zoomez, recherchez un nœud, développez ou réduisez les branches et présentez votre carte sous forme de diapositives. Le bouton clavier liste tous les raccourcis."
+  },
+  "editor-tour.visualization.title": {
+    "defaultMessage": "Repérez-vous dans la carte"
+  },
   "editor.try-welcome": {
     "defaultMessage": "Cet espace d'édition présente certaines des fonctionnalités de l'éditeur de cartes mentales !"
   },

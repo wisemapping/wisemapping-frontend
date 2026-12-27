@@ -47,6 +47,57 @@
   "appbar.tooltip-undo": {
     "defaultMessage": "撤销"
   },
+  "editor-tour.add-topics.description": {
+    "defaultMessage": "选中一个主题后，按 Tab 添加子主题，按 Enter 添加同级主题。使用方向键在主题之间移动，拖动主题即可移动它。"
+  },
+  "editor-tour.add-topics.title": {
+    "defaultMessage": "添加您的想法"
+  },
+  "editor-tour.central-topic.description": {
+    "defaultMessage": "每张导图都从这个主题展开。选中它并直接输入即可重命名，或按 F2 或双击来编辑文字。"
+  },
+  "editor-tour.central-topic.title": {
+    "defaultMessage": "您的中心想法"
+  },
+  "editor-tour.close": {
+    "defaultMessage": "关闭导览"
+  },
+  "editor-tour.done": {
+    "defaultMessage": "完成"
+  },
+  "editor-tour.formatting.description": {
+    "defaultMessage": "更改所选主题的颜色、形状和字体，并添加图标、图片、笔记、链接和关系。"
+  },
+  "editor-tour.formatting.title": {
+    "defaultMessage": "设置主题样式"
+  },
+  "editor-tour.next": {
+    "defaultMessage": "下一步"
+  },
+  "editor-tour.previous": {
+    "defaultMessage": "上一步"
+  },
+  "editor-tour.progress": {
+    "defaultMessage": "{current} / {total}"
+  },
+  "editor-tour.share.description": {
+    "defaultMessage": "邀请他人查看或编辑您的导图。旁边的按钮还可以打印、导出和发布导图。"
+  },
+  "editor-tour.share.title": {
+    "defaultMessage": "分享您的导图"
+  },
+  "editor-tour.undo.description": {
+    "defaultMessage": "您的更改会自动保存。可以在这里撤销和重做任何更改，也可以使用 {modifier}+Z 和 {modifier}+Shift+Z。"
+  },
+  "editor-tour.undo.title": {
+    "defaultMessage": "放心尝试"
+  },
+  "editor-tour.visualization.description": {
+    "defaultMessage": "缩放、查找主题、展开或折叠分支，并以幻灯片形式演示导图。键盘按钮列出了所有快捷键。"
+  },
+  "editor-tour.visualization.title": {
+    "defaultMessage": "浏览您的导图"
+  },
   "editor.try-welcome": {
     "defaultMessage": "这个编辑区域展示了一些思维导图编辑器的功能！"
   },

@@ -2603,6 +2603,12 @@
       "value": "सहायता"
     }
   ],
+  "help.take-tour": [
+    {
+      "type": 0,
+      "value": "टूर देखें"
+    }
+  ],
   "history.no-changes": [
     {
       "type": 0,
@@ -2957,6 +2963,104 @@
     {
       "type": 0,
       "value": "चयनित में लेबल जोड़ें"
+    }
+  ],
+  "maps-tour.close": [
+    {
+      "type": 0,
+      "value": "टूर बंद करें"
+    }
+  ],
+  "maps-tour.create.description": [
+    {
+      "type": 0,
+      "value": "यहाँ से नया माइंड मैप शुरू करें। इसे नाम दें, और यह एडिटर में खुल जाएगा।"
+    }
+  ],
+  "maps-tour.create.title": [
+    {
+      "type": 0,
+      "value": "मानचित्र बनाएँ"
+    }
+  ],
+  "maps-tour.done": [
+    {
+      "type": 0,
+      "value": "हो गया"
+    }
+  ],
+  "maps-tour.filters.description": [
+    {
+      "type": 0,
+      "value": "केवल अपने मानचित्र, पसंदीदा, आपके साथ साझा किए गए या सार्वजनिक मानचित्र दिखाएँ, और उन्हें लेबल से व्यवस्थित करें।"
+    }
+  ],
+  "maps-tour.filters.title": [
+    {
+      "type": 0,
+      "value": "अपने मानचित्र खोजें"
+    }
+  ],
+  "maps-tour.help.description": [
+    {
+      "type": 0,
+      "value": "यहाँ सहायता पाएँ, और जब चाहें यह टूर दोबारा देखें।"
+    }
+  ],
+  "maps-tour.help.title": [
+    {
+      "type": 0,
+      "value": "मदद चाहिए?"
+    }
+  ],
+  "maps-tour.import.description": [
+    {
+      "type": 0,
+      "value": "दूसरे टूल में बने मानचित्र लाएँ, जैसे FreeMind, MindManager, XMind या OPML आउटलाइन।"
+    }
+  ],
+  "maps-tour.import.title": [
+    {
+      "type": 0,
+      "value": "अपने मानचित्र आयात करें"
+    }
+  ],
+  "maps-tour.list.description": [
+    {
+      "type": 0,
+      "value": "आपके मानचित्र यहाँ दिखते हैं। संपादित करने के लिए किसी को खोलें, या साझा करने, डुप्लिकेट करने, लेबल लगाने या निर्यात करने के लिए उसका मेनू इस्तेमाल करें।"
+    }
+  ],
+  "maps-tour.list.title": [
+    {
+      "type": 0,
+      "value": "आपके मानचित्र"
+    }
+  ],
+  "maps-tour.next": [
+    {
+      "type": 0,
+      "value": "आगे"
+    }
+  ],
+  "maps-tour.previous": [
+    {
+      "type": 0,
+      "value": "पीछे"
+    }
+  ],
+  "maps-tour.progress": [
+    {
+      "type": 1,
+      "value": "total"
+    },
+    {
+      "type": 0,
+      "value": " में से "
+    },
+    {
+      "type": 1,
+      "value": "current"
     }
   ],
   "maps.auth-required-default-message": [

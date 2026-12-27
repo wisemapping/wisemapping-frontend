@@ -335,6 +335,132 @@
       "value": "تنسيق الموضوع والاتصالات"
     }
   ],
+  "editor-tour.add-topics.description": [
+    {
+      "type": 0,
+      "value": "مع تحديد موضوع، اضغط Tab لإضافة موضوع فرعي وEnter لإضافة موضوع شقيق. استخدم مفاتيح الأسهم للتنقل بين المواضيع، واسحب أي موضوع لنقله."
+    }
+  ],
+  "editor-tour.add-topics.title": [
+    {
+      "type": 0,
+      "value": "أضف أفكارك"
+    }
+  ],
+  "editor-tour.central-topic.description": [
+    {
+      "type": 0,
+      "value": "تنمو كل خريطة من هذا الموضوع. حدّده وابدأ الكتابة لإعادة تسميته، أو اضغط F2 أو انقر نقرًا مزدوجًا لتحرير نصه."
+    }
+  ],
+  "editor-tour.central-topic.title": [
+    {
+      "type": 0,
+      "value": "فكرتك المركزية"
+    }
+  ],
+  "editor-tour.close": [
+    {
+      "type": 0,
+      "value": "إغلاق الجولة"
+    }
+  ],
+  "editor-tour.done": [
+    {
+      "type": 0,
+      "value": "تم"
+    }
+  ],
+  "editor-tour.formatting.description": [
+    {
+      "type": 0,
+      "value": "غيّر لون المواضيع المحددة وشكلها وخطها، وأضف الأيقونات والصور والملاحظات والروابط والعلاقات."
+    }
+  ],
+  "editor-tour.formatting.title": [
+    {
+      "type": 0,
+      "value": "نسّق مواضيعك"
+    }
+  ],
+  "editor-tour.next": [
+    {
+      "type": 0,
+      "value": "التالي"
+    }
+  ],
+  "editor-tour.previous": [
+    {
+      "type": 0,
+      "value": "رجوع"
+    }
+  ],
+  "editor-tour.progress": [
+    {
+      "type": 1,
+      "value": "current"
+    },
+    {
+      "type": 0,
+      "value": " من "
+    },
+    {
+      "type": 1,
+      "value": "total"
+    }
+  ],
+  "editor-tour.share.description": [
+    {
+      "type": 0,
+      "value": "ادعُ الآخرين لعرض خريطتك أو تحريرها. وبجانبه يمكنك أيضًا طباعتها وتصديرها ونشرها."
+    }
+  ],
+  "editor-tour.share.title": [
+    {
+      "type": 0,
+      "value": "شارك خريطتك"
+    }
+  ],
+  "editor-tour.undo.description": [
+    {
+      "type": 0,
+      "value": "تُحفظ تغييراتك تلقائيًا. تراجع عن أي تغيير أو أعده من هنا، أو باستخدام "
+    },
+    {
+      "type": 1,
+      "value": "modifier"
+    },
+    {
+      "type": 0,
+      "value": "+Z و"
+    },
+    {
+      "type": 1,
+      "value": "modifier"
+    },
+    {
+      "type": 0,
+      "value": "+Shift+Z."
+    }
+  ],
+  "editor-tour.undo.title": [
+    {
+      "type": 0,
+      "value": "جرّب بلا قلق"
+    }
+  ],
+  "editor-tour.visualization.description": [
+    {
+      "type": 0,
+      "value": "كبّر وصغّر، وابحث عن موضوع، ووسّع الفروع أو اطوِها، واعرض خريطتك كشرائح. يعرض زر لوحة المفاتيح جميع الاختصارات."
+    }
+  ],
+  "editor-tour.visualization.title": [
+    {
+      "type": 0,
+      "value": "تنقّل في خريطتك"
+    }
+  ],
   "editor.edit-description-mobile": [
     {
       "type": 0,

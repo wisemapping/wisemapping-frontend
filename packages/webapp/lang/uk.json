@@ -239,6 +239,9 @@
   "help.support": {
     "defaultMessage": "Підтримка"
   },
+  "help.take-tour": {
+    "defaultMessage": "Пройти тур"
+  },
   "history.no-changes": {
     "defaultMessage": "Немає доступних змін"
   },
@@ -379,6 +382,51 @@
   },
   "map.tooltip-add": {
     "defaultMessage": "Додати мітку до вибраного"
+  },
+  "maps-tour.close": {
+    "defaultMessage": "Закрити тур"
+  },
+  "maps-tour.create.description": {
+    "defaultMessage": "Почніть тут нову карту розуму. Дайте їй назву, і вона відкриється в редакторі."
+  },
+  "maps-tour.create.title": {
+    "defaultMessage": "Створіть карту"
+  },
+  "maps-tour.done": {
+    "defaultMessage": "Готово"
+  },
+  "maps-tour.filters.description": {
+    "defaultMessage": "Показуйте лише свої карти, відмічені, спільні з вами або публічні та впорядковуйте їх за допомогою міток."
+  },
+  "maps-tour.filters.title": {
+    "defaultMessage": "Знаходьте карти"
+  },
+  "maps-tour.help.description": {
+    "defaultMessage": "Тут можна звернутися до підтримки й знову пройти цей тур будь-коли."
+  },
+  "maps-tour.help.title": {
+    "defaultMessage": "Потрібна допомога?"
+  },
+  "maps-tour.import.description": {
+    "defaultMessage": "Перенесіть карти з інших програм, як-от FreeMind, MindManager, XMind або OPML."
+  },
+  "maps-tour.import.title": {
+    "defaultMessage": "Імпортуйте карти"
+  },
+  "maps-tour.list.description": {
+    "defaultMessage": "Тут зібрано ваші карти. Відкрийте карту, щоб редагувати її, або скористайтеся її меню, щоб поділитися, дублювати, додати мітку чи експортувати."
+  },
+  "maps-tour.list.title": {
+    "defaultMessage": "Ваші карти"
+  },
+  "maps-tour.next": {
+    "defaultMessage": "Далі"
+  },
+  "maps-tour.previous": {
+    "defaultMessage": "Назад"
+  },
+  "maps-tour.progress": {
+    "defaultMessage": "{current} з {total}"
   },
   "maps.choose-file": {
     "defaultMessage": "Виберіть файл"

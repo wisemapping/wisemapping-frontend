@@ -1,4 +1,55 @@
 {
+  "editor-tour.add-topics.description": {
+    "defaultMessage": "Drücke bei einem ausgewählten Thema Tab, um ein Kinderthema hinzuzufügen, und Enter für ein Geschwisterthema. Mit den Pfeiltasten wechselst du zwischen Themen, und durch Ziehen verschiebst du ein Thema."
+  },
+  "editor-tour.add-topics.title": {
+    "defaultMessage": "Füge deine Ideen hinzu"
+  },
+  "editor-tour.central-topic.description": {
+    "defaultMessage": "Jede Mindmap wächst aus diesem Thema. Wähle es aus und tippe los, um es umzubenennen, oder drücke F2 bzw. doppelklicke, um seinen Text zu bearbeiten."
+  },
+  "editor-tour.central-topic.title": {
+    "defaultMessage": "Deine zentrale Idee"
+  },
+  "editor-tour.close": {
+    "defaultMessage": "Tour schließen"
+  },
+  "editor-tour.done": {
+    "defaultMessage": "Fertig"
+  },
+  "editor-tour.formatting.description": {
+    "defaultMessage": "Ändere Farbe, Form und Schrift der ausgewählten Themen und füge Symbole, Bilder, Notizen, Links und Beziehungen hinzu."
+  },
+  "editor-tour.formatting.title": {
+    "defaultMessage": "Gestalte deine Themen"
+  },
+  "editor-tour.next": {
+    "defaultMessage": "Weiter"
+  },
+  "editor-tour.previous": {
+    "defaultMessage": "Zurück"
+  },
+  "editor-tour.progress": {
+    "defaultMessage": "{current} von {total}"
+  },
+  "editor-tour.share.description": {
+    "defaultMessage": "Lade andere ein, deine Mindmap anzusehen oder zu bearbeiten. Daneben kannst du sie auch drucken, exportieren und veröffentlichen."
+  },
+  "editor-tour.share.title": {
+    "defaultMessage": "Teile deine Mindmap"
+  },
+  "editor-tour.undo.description": {
+    "defaultMessage": "Deine Änderungen werden automatisch gespeichert. Mach jede Änderung hier rückgängig oder wiederhole sie, auch mit {modifier}+Z und {modifier}+Umschalt+Z."
+  },
+  "editor-tour.undo.title": {
+    "defaultMessage": "Probier es einfach aus"
+  },
+  "editor-tour.visualization.description": {
+    "defaultMessage": "Zoome, suche ein Thema, klappe Zweige auf oder zu und präsentiere deine Mindmap als Folien. Die Tastatur-Schaltfläche zeigt alle Tastenkürzel."
+  },
+  "editor-tour.visualization.title": {
+    "defaultMessage": "Behalte den Überblick"
+  },
   "editor.try-welcome": {
     "defaultMessage": "Dieser Bereich zeigt einige Funktionen des Mindmap-Editors!"
   },
