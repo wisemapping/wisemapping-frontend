@@ -1013,6 +1013,88 @@
       "value": "地址无效"
     }
   ],
+  "link.kind-map": [
+    {
+      "type": 0,
+      "value": "思维导图"
+    }
+  ],
+  "link.kind-url": [
+    {
+      "type": 0,
+      "value": "网址"
+    }
+  ],
+  "link.kinds": [
+    {
+      "type": 0,
+      "value": "链接到"
+    }
+  ],
+  "link.maps-failed": [
+    {
+      "type": 0,
+      "value": "无法加载您的思维导图。请稍后重试。"
+    }
+  ],
+  "link.maps-list": [
+    {
+      "type": 0,
+      "value": "您的思维导图"
+    }
+  ],
+  "link.maps-loading": [
+    {
+      "type": 0,
+      "value": "正在加载您的思维导图"
+    }
+  ],
+  "link.maps-more": [
+    {
+      "type": 0,
+      "value": "显示 "
+    },
+    {
+      "type": 1,
+      "value": "count"
+    },
+    {
+      "type": 0,
+      "value": " / "
+    },
+    {
+      "type": 1,
+      "value": "total"
+    },
+    {
+      "type": 0,
+      "value": "。搜索以查找其余导图。"
+    }
+  ],
+  "link.maps-no-match": [
+    {
+      "type": 0,
+      "value": "没有标题匹配的思维导图。"
+    }
+  ],
+  "link.maps-none": [
+    {
+      "type": 0,
+      "value": "您没有其他可链接的思维导图。"
+    }
+  ],
+  "link.maps-search": [
+    {
+      "type": 0,
+      "value": "搜索您的思维导图"
+    }
+  ],
+  "link.open-map": [
+    {
+      "type": 0,
+      "value": "在新标签页中打开链接的思维导图"
+    }
+  ],
   "link.placeholder": [
     {
       "type": 0,
@@ -1067,6 +1149,12 @@
     {
       "type": 0,
       "value": "有链接"
+    }
+  ],
+  "outline-editor.has-map-link": [
+    {
+      "type": 0,
+      "value": "有指向思维导图的链接"
     }
   ],
   "outline-editor.hint-enter": [

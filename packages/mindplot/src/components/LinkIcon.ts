@@ -18,6 +18,7 @@
 import { $assert } from './util/assert';
 import ImageIcon from './ImageIcon';
 import LinksImage from '../../assets/icons/links.svg';
+import MapLinkImage from '../../assets/icons/map_link.svg';
 import type LinkModel from './model/LinkModel';
 import type Topic from './Topic';
 import type FeatureModel from './model/FeatureModel';
@@ -33,14 +34,21 @@ class LinkIcon extends ImageIcon {
     $assert(topic, 'topic can not be null');
     $assert(linkModel, 'linkModel can not be null');
 
-    super(LinkIcon.IMAGE_URL);
+    super(LinkIcon._imageOf(linkModel));
     this._linksModel = linkModel;
     this._topic = topic;
     this._readOnly = readOnly;
 
     this.getImageElement().setTestId('topic-link-icon');
 
+    // An edit, or its undo, can turn a link to a page into a link to a map, and back.
+    linkModel.setChangeListener(() => this.getImageElement().setHref(LinkIcon._imageOf(linkModel)));
+
     this._registerEvents();
+  }
+
+  private static _imageOf(linkModel: LinkModel): string {
+    return linkModel.isMapLink() ? LinkIcon.MAP_IMAGE_URL : LinkIcon.IMAGE_URL;
   }
 
   private _registerEvents() {
@@ -76,6 +84,8 @@ class LinkIcon extends ImageIcon {
   }
 
   static IMAGE_URL = LinksImage;
+
+  static MAP_IMAGE_URL = MapLinkImage;
 }
 
 export default LinkIcon;

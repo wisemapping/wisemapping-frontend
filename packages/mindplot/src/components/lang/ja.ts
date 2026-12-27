@@ -47,6 +47,7 @@ const JA: LocaleMessages = {
   PLUS_TOOLTIP_CREATE_CHILD: '子トピックを作成',
   PLUS_TOOLTIP_CREATE_SIBLING: '兄弟トピックを作成',
   LINK: 'リンク',
+  MAP_LINK: 'マインドマップ',
   NOTE: 'ノート',
   TASK_PRIORITY: '優先度',
   TASK_DUE: '期限',

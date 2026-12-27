@@ -21,6 +21,7 @@ import { useIntl } from 'react-intl';
 import Tooltip from '@mui/material/Tooltip';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import ChevronRightIcon from '@mui/icons-material/ChevronRight';
+import HubOutlinedIcon from '@mui/icons-material/HubOutlined';
 import LinkOutlinedIcon from '@mui/icons-material/LinkOutlined';
 import NoteAddOutlinedIcon from '@mui/icons-material/NoteAddOutlined';
 import StickyNote2OutlinedIcon from '@mui/icons-material/StickyNote2Outlined';
@@ -342,12 +343,21 @@ const OutlineRowView = ({ row, readOnly, actions }: OutlineRowViewProps): ReactE
           )}
           {row.linkUrl !== undefined && (
             <Tooltip title={row.linkUrl}>
-              <LinkOutlinedIcon
-                aria-label={intl.formatMessage({
-                  id: 'outline-editor.has-link',
-                  defaultMessage: 'Has a link',
-                })}
-              />
+              {row.linksToMap ? (
+                <HubOutlinedIcon
+                  aria-label={intl.formatMessage({
+                    id: 'outline-editor.has-map-link',
+                    defaultMessage: 'Has a link to a mind map',
+                  })}
+                />
+              ) : (
+                <LinkOutlinedIcon
+                  aria-label={intl.formatMessage({
+                    id: 'outline-editor.has-link',
+                    defaultMessage: 'Has a link',
+                  })}
+                />
+              )}
             </Tooltip>
           )}
           {hasNoteButton && (

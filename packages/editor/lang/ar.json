@@ -1018,5 +1018,41 @@
   },
   "collaboration.start-editing": {
     "defaultMessage": "بدء التحرير"
+  },
+  "link.kinds": {
+    "defaultMessage": "نوع الرابط"
+  },
+  "link.kind-url": {
+    "defaultMessage": "عنوان ويب"
+  },
+  "link.kind-map": {
+    "defaultMessage": "خريطة ذهنية"
+  },
+  "link.maps-loading": {
+    "defaultMessage": "جارٍ تحميل خرائطك الذهنية"
+  },
+  "link.maps-failed": {
+    "defaultMessage": "تعذّر تحميل خرائطك الذهنية. حاول مرة أخرى لاحقًا."
+  },
+  "link.maps-none": {
+    "defaultMessage": "ليست لديك خرائط ذهنية أخرى للربط بها."
+  },
+  "link.maps-no-match": {
+    "defaultMessage": "لا توجد خريطة ذهنية يحتوي عنوانها على ذلك."
+  },
+  "link.maps-list": {
+    "defaultMessage": "خرائطك الذهنية"
+  },
+  "link.maps-more": {
+    "defaultMessage": "يتم عرض {count} من {total}. ابحث للعثور على الباقي."
+  },
+  "link.maps-search": {
+    "defaultMessage": "ابحث في خرائطك الذهنية"
+  },
+  "link.open-map": {
+    "defaultMessage": "فتح الخريطة الذهنية المرتبطة في علامة تبويب جديدة"
+  },
+  "outline-editor.has-map-link": {
+    "defaultMessage": "يحتوي على رابط لخريطة ذهنية"
   }
 }

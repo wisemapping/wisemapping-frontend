@@ -50,6 +50,8 @@ import OutlineVisualizationToolbar from './visualization-toolbar/outline-toolbar
 import EditorTour from './editor-tour';
 import type { TourEnd } from './guided-tour';
 import type { Collaboration } from '../types/Collaboration';
+import type { MapLinks } from '../types/MapLinks';
+import { MapLinksContext } from '../contexts/MapLinksContext';
 import CursorLayer from './collaboration/CursorLayer';
 import Participants from './collaboration/Participants';
 import RoomNotice from './collaboration/RoomNotice';
@@ -86,6 +88,8 @@ type EditorProps = {
   onTourEnd?: ((end: TourEnd) => void) | undefined;
   /** The other people who have the map open: their avatars, their cursors and who edits. */
   collaboration?: Collaboration | undefined;
+  /** The other maps a topic can link to. When omitted, a topic links only to web addresses. */
+  mapLinks?: MapLinks | undefined;
 };
 
 const EditorContent = ({
@@ -324,7 +328,9 @@ const EditorContent = ({
 const Editor = (props: EditorProps): ReactElement => {
   return (
     <EditorThemeProvider themeVariantStorage={props.themeVariantStorage}>
-      <EditorContent {...props} />
+      <MapLinksContext value={props.mapLinks}>
+        <EditorContent {...props} />
+      </MapLinksContext>
     </EditorThemeProvider>
   );
 };

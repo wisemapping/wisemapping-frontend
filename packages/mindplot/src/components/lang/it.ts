@@ -51,6 +51,7 @@ const IT: LocaleMessages = {
   PLUS_TOOLTIP_CREATE_CHILD: 'Crea argomento figlio',
   PLUS_TOOLTIP_CREATE_SIBLING: 'Crea argomento fratello',
   LINK: 'Collegamento',
+  MAP_LINK: 'Mappa mentale',
   NOTE: 'Nota',
   TASK_PRIORITY: 'Priorità',
   TASK_DUE: 'Scadenza',

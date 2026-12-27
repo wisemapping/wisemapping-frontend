@@ -1018,5 +1018,41 @@
   },
   "collaboration.start-editing": {
     "defaultMessage": "Начать редактирование"
+  },
+  "link.kinds": {
+    "defaultMessage": "На что ссылаться"
+  },
+  "link.kind-url": {
+    "defaultMessage": "Веб-адрес"
+  },
+  "link.kind-map": {
+    "defaultMessage": "Интеллект-карта"
+  },
+  "link.maps-loading": {
+    "defaultMessage": "Загрузка ваших интеллект-карт"
+  },
+  "link.maps-failed": {
+    "defaultMessage": "Не удалось загрузить ваши интеллект-карты. Повторите попытку позже."
+  },
+  "link.maps-none": {
+    "defaultMessage": "У вас нет других интеллект-карт для ссылки."
+  },
+  "link.maps-no-match": {
+    "defaultMessage": "Нет интеллект-карт с таким текстом в названии."
+  },
+  "link.maps-list": {
+    "defaultMessage": "Ваши интеллект-карты"
+  },
+  "link.maps-more": {
+    "defaultMessage": "Показано {count} из {total}. Остальные можно найти поиском."
+  },
+  "link.maps-search": {
+    "defaultMessage": "Поиск по вашим интеллект-картам"
+  },
+  "link.open-map": {
+    "defaultMessage": "Открыть связанную интеллект-карту в новой вкладке"
+  },
+  "outline-editor.has-map-link": {
+    "defaultMessage": "Есть ссылка на интеллект-карту"
   }
 }
