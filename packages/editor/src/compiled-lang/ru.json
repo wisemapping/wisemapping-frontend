@@ -233,7 +233,7 @@
       "value": "Редактирует"
     }
   ],
-  "collaboration.is-editing": [
+  "collaboration.is-editing-view": [
     {
       "type": 0,
       "value": "Редактирует "
@@ -241,6 +241,32 @@
     {
       "type": 1,
       "value": "name"
+    },
+    {
+      "type": 0,
+      "value": ". Изменения появляются здесь по мере сохранения."
+    }
+  ],
+  "collaboration.is-editing-wait": [
+    {
+      "type": 0,
+      "value": "Редактирует "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": ". Одновременно редактировать может только один человек: вы сможете, когда "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " покинет карту."
     }
   ],
   "collaboration.joined": [
@@ -401,6 +427,24 @@
       },
       "offset": 0,
       "pluralType": "cardinal"
+    }
+  ],
+  "collaboration.left-wait": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " больше не здесь. Если "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " не вернётся, вы сможете редактировать через несколько секунд."
     }
   ],
   "collaboration.load-latest": [

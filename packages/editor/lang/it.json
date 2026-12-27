@@ -1004,8 +1004,14 @@
   "collaboration.nobody": {
     "defaultMessage": "Nessuno sta modificando"
   },
-  "collaboration.is-editing": {
-    "defaultMessage": "{name} sta modificando"
+  "collaboration.left-wait": {
+    "defaultMessage": "{name} è uscito/a. Se non torna, potrai modificare tra qualche secondo."
+  },
+  "collaboration.is-editing-wait": {
+    "defaultMessage": "{name} sta modificando. Può modificare solo una persona alla volta: potrai farlo quando {name} uscirà dalla mappa."
+  },
+  "collaboration.is-editing-view": {
+    "defaultMessage": "{name} sta modificando. Le modifiche appaiono qui man mano che vengono salvate."
   },
   "collaboration.start-editing": {
     "defaultMessage": "Inizia a modificare"

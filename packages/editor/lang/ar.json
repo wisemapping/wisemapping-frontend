@@ -1004,8 +1004,14 @@
   "collaboration.nobody": {
     "defaultMessage": "لا أحد يحرر"
   },
-  "collaboration.is-editing": {
-    "defaultMessage": "{name} يحرر الخريطة"
+  "collaboration.left-wait": {
+    "defaultMessage": "غادر {name}. إذا لم تحدث عودة، يمكنك التحرير خلال ثوانٍ قليلة."
+  },
+  "collaboration.is-editing-wait": {
+    "defaultMessage": "{name} يحرر الخريطة. يمكن لشخص واحد فقط التحرير في كل مرة، وستتمكن من التحرير بعد مغادرة {name}."
+  },
+  "collaboration.is-editing-view": {
+    "defaultMessage": "{name} يحرر الخريطة. تظهر التغييرات هنا عند حفظها."
   },
   "collaboration.start-editing": {
     "defaultMessage": "بدء التحرير"

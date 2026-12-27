@@ -1004,8 +1004,14 @@
   "collaboration.nobody": {
     "defaultMessage": "Никто не редактирует"
   },
-  "collaboration.is-editing": {
-    "defaultMessage": "Редактирует {name}"
+  "collaboration.left-wait": {
+    "defaultMessage": "{name} больше не здесь. Если {name} не вернётся, вы сможете редактировать через несколько секунд."
+  },
+  "collaboration.is-editing-wait": {
+    "defaultMessage": "Редактирует {name}. Одновременно редактировать может только один человек: вы сможете, когда {name} покинет карту."
+  },
+  "collaboration.is-editing-view": {
+    "defaultMessage": "Редактирует {name}. Изменения появляются здесь по мере сохранения."
   },
   "collaboration.start-editing": {
     "defaultMessage": "Начать редактирование"

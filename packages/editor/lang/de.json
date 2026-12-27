@@ -1004,8 +1004,14 @@
   "collaboration.nobody": {
     "defaultMessage": "Niemand bearbeitet die Karte"
   },
-  "collaboration.is-editing": {
-    "defaultMessage": "{name} bearbeitet die Karte"
+  "collaboration.left-wait": {
+    "defaultMessage": "{name} ist gegangen. Ohne Rückkehr kannst du die Karte in wenigen Sekunden bearbeiten."
+  },
+  "collaboration.is-editing-wait": {
+    "defaultMessage": "{name} bearbeitet die Karte. Es kann immer nur eine Person bearbeiten: Du kannst es, sobald {name} die Karte verlässt."
+  },
+  "collaboration.is-editing-view": {
+    "defaultMessage": "{name} bearbeitet die Karte. Die Änderungen erscheinen hier, sobald sie gespeichert sind."
   },
   "collaboration.start-editing": {
     "defaultMessage": "Bearbeitung starten"
