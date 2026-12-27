@@ -6,7 +6,7 @@
     "defaultMessage": "Ajoutez vos idées"
   },
   "editor-tour.central-topic.description": {
-    "defaultMessage": "Toute carte part de ce nœud. Sélectionnez-le et commencez à taper pour le renommer, ou appuyez sur F2 ou double-cliquez pour modifier son texte."
+    "defaultMessage": "Toute carte part de ce nœud. Sélectionnez-le et commencez à taper pour le renommer, ou double-cliquez pour modifier son texte."
   },
   "editor-tour.central-topic.title": {
     "defaultMessage": "Votre idée centrale"

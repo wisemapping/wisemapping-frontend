@@ -6,7 +6,7 @@
     "defaultMessage": "Agrega tus ideas"
   },
   "editor-tour.central-topic.description": {
-    "defaultMessage": "Todo mapa crece desde este tópico. Selecciónalo y empieza a escribir para cambiarle el nombre, o presiona F2 o haz doble clic para editar su texto."
+    "defaultMessage": "Todo mapa crece desde este tópico. Selecciónalo y empieza a escribir para cambiarle el nombre, o haz doble clic para editar su texto."
   },
   "editor-tour.central-topic.title": {
     "defaultMessage": "Tu idea central"

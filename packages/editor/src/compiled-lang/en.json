@@ -356,7 +356,7 @@
   "editor-tour.central-topic.description": [
     {
       "type": 0,
-      "value": "Every map grows from this topic. Select it and start typing to rename it, or press F2 or double-click to edit its text."
+      "value": "Every map grows from this topic. Select it and start typing to rename it, or double-click to edit its text."
     }
   ],
   "editor-tour.central-topic.title": [

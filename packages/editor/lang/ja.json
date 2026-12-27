@@ -75,7 +75,7 @@
     "defaultMessage": "アイデアを追加"
   },
   "editor-tour.central-topic.description": {
-    "defaultMessage": "すべてのマップはこのトピックから広がります。選択して入力すると名前を変更できます。F2 キーを押すかダブルクリックすると、テキストを編集できます。"
+    "defaultMessage": "すべてのマップはこのトピックから広がります。選択して入力すると名前を変更できます。ダブルクリックすると、テキストを編集できます。"
   },
   "editor-tour.central-topic.title": {
     "defaultMessage": "中心となるアイデア"
