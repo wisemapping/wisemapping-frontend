@@ -43,6 +43,7 @@ import { useEditor } from './hooks/useEditor';
 import type { EditorConfiguration, EditorOptions } from './hooks/useEditor';
 import type { PersistenceError, SizeType } from '@wisemapping/mindplot';
 import type { ThemeVariantStorage } from './types/ThemeVariantStorage';
+import type { TourEnd } from './components/guided-tour';
 
 export type {
   PersistenceError,
@@ -52,6 +53,7 @@ export type {
   SizeType,
   ThemeVariantStorage,
   EditorRenderMode,
+  TourEnd,
 };
 
 export {

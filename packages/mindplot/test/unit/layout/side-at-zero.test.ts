@@ -159,6 +159,7 @@ describe('DragConnector: dragging at x === 0', () => {
       getSize: () => ({ width, height: 30 }),
       areChildrenShrunken: () => false,
       isCollapsed: () => false,
+      isInHiddenBranch: () => false,
     }) as unknown as Topic;
 
   const candidatesAt = (x: number, topics: Topic[]): Topic[] => {

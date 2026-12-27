@@ -224,6 +224,9 @@
   "help.support": {
     "defaultMessage": "Unterstützung"
   },
+  "help.take-tour": {
+    "defaultMessage": "Tour starten"
+  },
   "history.no-changes": {
     "defaultMessage": "Es sind keine Änderungen verfügbar"
   },
@@ -325,6 +328,51 @@
   },
   "map.tooltip-add": {
     "defaultMessage": "Label zur Auswahl hinzufügen"
+  },
+  "maps-tour.close": {
+    "defaultMessage": "Tour schließen"
+  },
+  "maps-tour.create.description": {
+    "defaultMessage": "Starte hier eine neue Mindmap. Gib ihr einen Namen, und sie öffnet sich im Editor."
+  },
+  "maps-tour.create.title": {
+    "defaultMessage": "Erstelle eine Mindmap"
+  },
+  "maps-tour.done": {
+    "defaultMessage": "Fertig"
+  },
+  "maps-tour.filters.description": {
+    "defaultMessage": "Zeige nur deine eigenen Mindmaps, deine Favoriten, die mit dir geteilten oder die öffentlichen an, und ordne sie mit Labels."
+  },
+  "maps-tour.filters.title": {
+    "defaultMessage": "Finde deine Mindmaps"
+  },
+  "maps-tour.help.description": {
+    "defaultMessage": "Hier findest du Unterstützung, und du kannst diese Tour jederzeit wiederholen."
+  },
+  "maps-tour.help.title": {
+    "defaultMessage": "Brauchst du Hilfe?"
+  },
+  "maps-tour.import.description": {
+    "defaultMessage": "Hole Mindmaps aus anderen Programmen wie FreeMind, MindManager, XMind oder OPML-Gliederungen."
+  },
+  "maps-tour.import.title": {
+    "defaultMessage": "Importiere deine Mindmaps"
+  },
+  "maps-tour.list.description": {
+    "defaultMessage": "Hier sind deine Mindmaps aufgelistet. Öffne eine, um sie zu bearbeiten, oder nutze ihr Menü, um sie zu teilen, zu kopieren, mit einem Label zu versehen oder zu exportieren."
+  },
+  "maps-tour.list.title": {
+    "defaultMessage": "Deine Mindmaps"
+  },
+  "maps-tour.next": {
+    "defaultMessage": "Weiter"
+  },
+  "maps-tour.previous": {
+    "defaultMessage": "Zurück"
+  },
+  "maps-tour.progress": {
+    "defaultMessage": "{current} von {total}"
   },
   "maps.choose-file": {
     "defaultMessage": "Wähle eine Datei"

@@ -72,6 +72,8 @@ import { trackMindmapListAction, trackPageView } from '../../utils/analytics';
 import { ClientContext } from '../../classes/provider/client-context';
 import { SEOHead } from '../seo';
 import { readStorage, writeStorage, removeStorage } from '../../utils/storage';
+import { isTourPending, markTourDone, requestTours } from '../../classes/guided-tour';
+import MapsTour from './maps-tour';
 
 const CHATGPT_COPILOT_URL =
   'https://chatgpt.com/g/g-6908d77ed7988191bb7a62f29fcf0177-mind-map-copilot';
@@ -135,6 +137,17 @@ const MapsPage = (): ReactElement => {
     window.open(CHATGPT_COPILOT_URL, '_blank', 'noopener,noreferrer');
   };
   const account = useFetchAccount();
+  // Undefined until the user finishes or closes the tour, or asks for it again (the help menu).
+  const [tourOpen, setTourOpen] = React.useState<boolean>();
+  const showTour = tourOpen ?? isTourPending('maps', account);
+  const handleTourEnd = () => {
+    markTourDone('maps');
+    setTourOpen(false);
+  };
+  const handleTourRequest = () => {
+    requestTours();
+    setTourOpen(true);
+  };
   // Reload based on user preference ...
   const userLocale = AppI18n.getUserLocale(account?.locale);
 
@@ -391,6 +404,7 @@ const MapsPage = (): ReactElement => {
                 type="button"
                 disableElevation={true}
                 startIcon={<CloudUploadTwoTone />}
+                data-testid="import"
                 onClick={() => setActiveDialog('import')}
               >
                 <span className="message">
@@ -457,13 +471,14 @@ const MapsPage = (): ReactElement => {
         >
           {drawerItemsList}
         </MobileDrawer>
-        <DesktopDrawer variant="permanent" expanded={desktopDrawerOpen}>
+        <DesktopDrawer variant="permanent" expanded={desktopDrawerOpen} data-testid="maps-filters">
           {drawerItemsList}
         </DesktopDrawer>
         <PageContent role="main">
           <ToolbarSpacer />
           <section
             aria-label={intl.formatMessage({ id: 'common.maps-list', defaultMessage: 'Maps list' })}
+            data-testid="maps-list-section"
           >
             <MapsList filter={filter} />
           </section>
@@ -471,9 +486,10 @@ const MapsPage = (): ReactElement => {
 
         {/* Floating Help Button */}
         <HelpButtonBox>
-          <HelpMenu />
+          <HelpMenu onStartTour={handleTourRequest} />
         </HelpButtonBox>
       </PageRoot>
+      {showTour && <MapsTour onEnd={handleTourEnd} />}
       {label && labelToDelete !== undefined && (
         <LabelDeleteConfirm
           onClose={() => setLabelToDelete(undefined)}

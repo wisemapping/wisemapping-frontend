@@ -225,3 +225,17 @@ describe('HelpMenu', () => {
     await waitFor(() => expect(screen.queryByRole('menu')).toBeNull());
   });
 });
+
+describe('HelpMenu tour', () => {
+  test('offers the tour again when the page can start it', async () => {
+    const onStartTour = jest.fn();
+    renderWithProviders(<HelpMenu onStartTour={onStartTour} />);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Support' }));
+    const menu = await screen.findByRole('menu');
+    fireEvent.click(within(menu).getByRole('menuitem', { name: 'Take the tour' }));
+
+    expect(onStartTour).toHaveBeenCalledTimes(1);
+    await waitFor(() => expect(screen.queryByRole('menu')).toBeNull());
+  });
+});

@@ -17,10 +17,7 @@
  */
 
 /** The value of an own entry of an icon table: a table also inherits constructor, toString... */
-export const ownEntry = (
-  table: Readonly<Record<string, string>>,
-  key: string,
-): string | undefined =>
+export const ownEntry = <T>(table: Readonly<Record<string, T>>, key: string): T | undefined =>
   Object.prototype.hasOwnProperty.call(table, key) ? table[key] : undefined;
 
 /** 1 to 9 as keycap emoji (the digit, the emoji variation selector and U+20E3), 10 as 🔟. */

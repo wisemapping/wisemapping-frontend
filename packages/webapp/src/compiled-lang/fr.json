@@ -2603,6 +2603,12 @@
       "value": "Assistance"
     }
   ],
+  "help.take-tour": [
+    {
+      "type": 0,
+      "value": "Faire la visite"
+    }
+  ],
   "history.no-changes": [
     {
       "type": 0,
@@ -2957,6 +2963,104 @@
     {
       "type": 0,
       "value": "Ajouter une étiquette à la sélection"
+    }
+  ],
+  "maps-tour.close": [
+    {
+      "type": 0,
+      "value": "Fermer la visite"
+    }
+  ],
+  "maps-tour.create.description": [
+    {
+      "type": 0,
+      "value": "Commencez une nouvelle carte mentale ici. Donnez-lui un nom et elle s’ouvre dans l’éditeur."
+    }
+  ],
+  "maps-tour.create.title": [
+    {
+      "type": 0,
+      "value": "Créez une carte"
+    }
+  ],
+  "maps-tour.done": [
+    {
+      "type": 0,
+      "value": "Terminé"
+    }
+  ],
+  "maps-tour.filters.description": [
+    {
+      "type": 0,
+      "value": "Affichez uniquement vos cartes, vos favoris, celles partagées avec vous ou les cartes publiques, et organisez-les avec des étiquettes."
+    }
+  ],
+  "maps-tour.filters.title": [
+    {
+      "type": 0,
+      "value": "Retrouvez vos cartes"
+    }
+  ],
+  "maps-tour.help.description": [
+    {
+      "type": 0,
+      "value": "Trouvez de l’assistance ici, et refaites cette visite quand vous le souhaitez."
+    }
+  ],
+  "maps-tour.help.title": [
+    {
+      "type": 0,
+      "value": "Besoin d’aide ?"
+    }
+  ],
+  "maps-tour.import.description": [
+    {
+      "type": 0,
+      "value": "Récupérez des cartes créées avec d’autres outils, comme FreeMind, MindManager, XMind ou des plans OPML."
+    }
+  ],
+  "maps-tour.import.title": [
+    {
+      "type": 0,
+      "value": "Importez vos cartes"
+    }
+  ],
+  "maps-tour.list.description": [
+    {
+      "type": 0,
+      "value": "Vos cartes sont listées ici. Ouvrez-en une pour la modifier, ou utilisez son menu pour la partager, la dupliquer, l’étiqueter ou l’exporter."
+    }
+  ],
+  "maps-tour.list.title": [
+    {
+      "type": 0,
+      "value": "Vos cartes"
+    }
+  ],
+  "maps-tour.next": [
+    {
+      "type": 0,
+      "value": "Suivant"
+    }
+  ],
+  "maps-tour.previous": [
+    {
+      "type": 0,
+      "value": "Retour"
+    }
+  ],
+  "maps-tour.progress": [
+    {
+      "type": 1,
+      "value": "current"
+    },
+    {
+      "type": 0,
+      "value": " sur "
+    },
+    {
+      "type": 1,
+      "value": "total"
     }
   ],
   "maps.auth-required-default-message": [

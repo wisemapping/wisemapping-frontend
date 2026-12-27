@@ -239,6 +239,9 @@
   "help.support": {
     "defaultMessage": "الدعم"
   },
+  "help.take-tour": {
+    "defaultMessage": "ابدأ الجولة"
+  },
   "history.no-changes": {
     "defaultMessage": "لا توجد تغييرات متاحة"
   },
@@ -379,6 +382,51 @@
   },
   "map.tooltip-add": {
     "defaultMessage": "إضافة تسمية إلى المحدد"
+  },
+  "maps-tour.close": {
+    "defaultMessage": "إغلاق الجولة"
+  },
+  "maps-tour.create.description": {
+    "defaultMessage": "ابدأ خريطة ذهنية جديدة من هنا. امنحها اسمًا وستُفتح في المحرر."
+  },
+  "maps-tour.create.title": {
+    "defaultMessage": "أنشئ خريطة"
+  },
+  "maps-tour.done": {
+    "defaultMessage": "تم"
+  },
+  "maps-tour.filters.description": {
+    "defaultMessage": "اعرض خرائطك فقط، أو المميزة بنجمة، أو المشاركة معك، أو العامة، ونظّمها باستخدام التسميات."
+  },
+  "maps-tour.filters.title": {
+    "defaultMessage": "اعثر على خرائطك"
+  },
+  "maps-tour.help.description": {
+    "defaultMessage": "احصل على الدعم من هنا، وأعد هذه الجولة متى شئت."
+  },
+  "maps-tour.help.title": {
+    "defaultMessage": "هل تحتاج إلى مساعدة؟"
+  },
+  "maps-tour.import.description": {
+    "defaultMessage": "اجلب خرائط أُنشئت بأدوات أخرى، مثل FreeMind وMindManager وXMind أو مخططات OPML."
+  },
+  "maps-tour.import.title": {
+    "defaultMessage": "استورد خرائطك"
+  },
+  "maps-tour.list.description": {
+    "defaultMessage": "تظهر خرائطك هنا. افتح إحداها لتحريرها، أو استخدم قائمتها لمشاركتها أو تكرارها أو إضافة تسمية إليها أو تصديرها."
+  },
+  "maps-tour.list.title": {
+    "defaultMessage": "خرائطك"
+  },
+  "maps-tour.next": {
+    "defaultMessage": "التالي"
+  },
+  "maps-tour.previous": {
+    "defaultMessage": "رجوع"
+  },
+  "maps-tour.progress": {
+    "defaultMessage": "{current} من {total}"
   },
   "maps.choose-file": {
     "defaultMessage": "اختر ملفًا"

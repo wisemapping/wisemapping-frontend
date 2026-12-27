@@ -28,7 +28,8 @@
  * - **Topics**: attached topics keep their hierarchy; detached topics become floating topics at
  *   their XMind position.
  * - **Markers** (`markers[].markerId`, `<marker-refs><marker-ref marker-id>`): icons, through
- *   XMIND_MARKER_SVG_ICONS (task progress, flags, pie chart) or else XMIND_MARKER_EMOJIS.
+ *   XMIND_MARKER_SVG_ICONS (flags, pie chart) or else XMIND_MARKER_EMOJIS. The progress markers
+ *   (XMIND_MARKER_PROGRESS) make the topic a task, which takes its priority marker.
  * - **Notes** (`notes.plain.content`, `<notes><plain>`): a plain text note.
  * - **Labels** (`labels`, `<labels><label>`): added to the note as `🏷️ label`.
  * - **Links** (`href`, `xlink:href`): links, but not to a topic (`xmind:`) or attachment (`xap:`).
@@ -63,6 +64,7 @@ import Mindmap from '../model/Mindmap';
 import type NodeModel from '../model/NodeModel';
 import NoteModel from '../model/NoteModel';
 import FeatureModelFactory from '../model/FeatureModelFactory';
+import { addPriority, addTask } from '../model/taskProgress';
 import { decodeUtf8, tryDecodeUtf8 } from './support/Utf8Decoder';
 import toWiseMappingXml from './support/MindmapXml';
 import TopicIdSequence from './support/TopicIdSequence';
@@ -289,21 +291,24 @@ export const XMIND_MARKER_EMOJIS: Readonly<Record<string, string>> = {
   'other-bomb': '💣',
 };
 
+/** The XMind progress markers, in eighths, and the progress of the task they are imported as. */
+export const XMIND_MARKER_PROGRESS: Readonly<Record<string, number>> = {
+  'task-start': 0,
+  'task-oct': 12.5,
+  'task-quarter': 25,
+  'task-3oct': 37.5,
+  'task-half': 50,
+  'task-5oct': 62.5,
+  'task-3quar': 75,
+  'task-7oct': 87.5,
+  'task-done': 100,
+};
+
 /**
- * The XMind markers imported as a WiseMapping SVG icon: the task progress, as the task icons
- * MindManager's TaskPercentage is imported as, at the quarter at or below it, so that only a done
- * task looks done; the colored flags, as FreeMind's are; and the pie chart, which has no emoji.
+ * The XMind markers imported as a WiseMapping SVG icon: the colored flags, as FreeMind's are; and
+ * the pie chart, which has no emoji.
  */
 export const XMIND_MARKER_SVG_ICONS: Readonly<Record<string, string>> = {
-  'task-start': 'task_0',
-  'task-oct': 'task_0',
-  'task-quarter': 'task_25',
-  'task-3oct': 'task_25',
-  'task-half': 'task_50',
-  'task-5oct': 'task_50',
-  'task-3quar': 'task_75',
-  'task-7oct': 'task_75',
-  'task-done': 'task_100',
   'flag-orange': 'flag_orange',
   'flag-yellow': 'flag_yellow',
   'flag-green': 'flag_green',
@@ -651,7 +656,24 @@ class XMindImporter extends Importer {
     return topic;
   }
 
+  /** The markers of a topic: the progress first, as the priority goes to the task it makes. */
+  private addMarkers(topic: NodeModel, markerIds: string[]): void {
+    const isProgress = (id: string) =>
+      ownEntry(XMIND_MARKER_PROGRESS, id.toLowerCase()) !== undefined;
+    markerIds.filter(isProgress).forEach((id) => this.addIcon(topic, id));
+    markerIds.filter((id) => !isProgress(id)).forEach((id) => this.addIcon(topic, id));
+  }
+
   private addIcon(topic: NodeModel, xmindIconId: string): void {
+    const progress = ownEntry(XMIND_MARKER_PROGRESS, xmindIconId.toLowerCase());
+    if (progress !== undefined) {
+      addTask(topic, progress);
+      return;
+    }
+    const priority = /^priority-(\d)$/i.exec(xmindIconId)?.[1];
+    if (priority !== undefined && addPriority(topic, Number(priority))) {
+      return;
+    }
     const svgIcon = ownEntry(XMIND_MARKER_SVG_ICONS, xmindIconId.toLowerCase());
     if (svgIcon) {
       topic.addFeature(FeatureModelFactory.createModel('icon', { id: svgIcon }));
@@ -760,12 +782,10 @@ class XMindImporter extends Importer {
     // Add icons if present (from markers)
     const markerRefs = XMindImporter.childElement(xmlTopic, 'marker-refs');
     const markers = markerRefs ? XMindImporter.childElements(markerRefs, 'marker-ref') : [];
-    markers.forEach((marker) => {
-      const markerId = marker.getAttribute('marker-id');
-      if (markerId) {
-        this.addIcon(topic, markerId);
-      }
-    });
+    this.addMarkers(
+      topic,
+      markers.map((marker) => marker.getAttribute('marker-id') ?? '').filter(Boolean),
+    );
 
     // Handle notes and markers (combine into one WiseMapping note)
     const noteContent = this.buildXMLNoteContent(xmlTopic);
@@ -869,11 +889,10 @@ class XMindImporter extends Importer {
     }
 
     // The markers are the icons of a topic.
-    jsonTopic.markers?.forEach((marker) => {
-      if (marker.markerId) {
-        this.addIcon(topic, marker.markerId);
-      }
-    });
+    this.addMarkers(
+      topic,
+      (jsonTopic.markers ?? []).map((marker) => marker.markerId ?? '').filter(Boolean),
+    );
 
     // Add notes if present (combine XMind notes and labels into one WiseMapping note)
     const noteContent = this.buildNoteContent(jsonTopic);

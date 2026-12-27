@@ -30,7 +30,17 @@ jest.mock('@wisemapping/editor', () => {
   }
   return {
     __esModule: true,
-    default: () => <div data-testid="editor" />,
+    default: ({
+      showTour,
+      onTourEnd,
+    }: {
+      showTour?: boolean;
+      onTourEnd?: (end: string) => void;
+    }) => (
+      <div data-testid="editor">
+        {showTour && <button onClick={() => onTourEnd?.('completed')}>editor-tour</button>}
+      </div>
+    ),
     EditorLoadingSkeleton: () => <div data-testid="editor-skeleton" />,
     useEditor: ({ mapInfo, options }: { mapInfo: unknown; options: unknown }) => {
       const [model] = ReactInMock.useState(undefined);
@@ -70,6 +80,7 @@ jest.mock('../../../src/classes/app-config', () => ({
 
 import EditorPage from '../../../src/components/editor-page';
 import Client from '../../../src/classes/client';
+import type { PageModeType } from '../../../src/components/editor-page/loader';
 import { renderWithProviders } from '../helpers/render';
 
 const client = {
@@ -77,12 +88,12 @@ const client = {
 } as unknown as Client;
 
 // Renders the page and returns a function that renders it again, inside the same providers.
-const renderPage = (): (() => void) => {
+const renderPage = (pageMode: PageModeType = 'edit'): (() => void) => {
   let rerenderPage = (): void => undefined;
   const Page = (): React.ReactElement => {
     const [, forceRender] = React.useReducer((renders: number) => renders + 1, 0);
     rerenderPage = () => act(() => forceRender());
-    return <EditorPage mapId={1} pageMode="edit" />;
+    return <EditorPage mapId={1} pageMode={pageMode} />;
   };
   renderWithProviders(<Page />, { client });
   return () => rerenderPage();
@@ -114,5 +125,30 @@ describe('EditorPage', () => {
     rerender();
 
     expect(screen.getByTestId('editor')).toBeTruthy();
+  });
+});
+
+describe('EditorPage tour', () => {
+  beforeEach(() => localStorage.clear());
+
+  test('shows the editor tour when it is asked for, and not again once it ends', () => {
+    localStorage.setItem('guidedTour.editor', 'requested');
+    renderPage();
+
+    act(() => screen.getByRole('button', { name: 'editor-tour' }).click());
+
+    expect(screen.queryByRole('button', { name: 'editor-tour' })).toBeNull();
+    expect(localStorage.getItem('guidedTour.editor')).toBe('done');
+  });
+
+  test('does not show it before the account says the user is new', () => {
+    renderPage();
+    expect(screen.queryByRole('button', { name: 'editor-tour' })).toBeNull();
+  });
+
+  test('does not show it on the try page', () => {
+    localStorage.setItem('guidedTour.editor', 'requested');
+    renderPage('try');
+    expect(screen.queryByRole('button', { name: 'editor-tour' })).toBeNull();
   });
 });

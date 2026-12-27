@@ -195,6 +195,15 @@ class TextPeer extends ElementPeer<SVGTextElement> {
     this.attr('fill', color);
   }
 
+  /** Draws a line through the text, or no longer. */
+  setStrikethrough(value: boolean): void {
+    if (value) {
+      this.attr('text-decoration', 'line-through');
+    } else {
+      this._native.removeAttribute('text-decoration');
+    }
+  }
+
   getColor(): string | undefined {
     return this._native.getAttribute('fill') ?? undefined;
   }

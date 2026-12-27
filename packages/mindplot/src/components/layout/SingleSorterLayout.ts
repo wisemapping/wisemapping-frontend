@@ -98,7 +98,7 @@ abstract class SingleSorterLayout extends AbstractLayout {
    * moved.
    */
   private layoutChildren(node: Node, pass: LayoutPass): void {
-    const children = this._treeSet.getChildren(node);
+    const children = this._treeSet.getShownChildren(node);
     if (children.length === 0) {
       return;
     }

@@ -68,9 +68,9 @@ class SymmetricSorter extends ContiguousSorter {
     }
 
     // By order, top to bottom. A copy: the children array is in whatever order a layout last left.
-    const parentChildren = [...graph.getChildren(parent)].sort(
-      (a, b) => (a.getOrder() ?? 0) - (b.getOrder() ?? 0),
-    );
+    const parentChildren = graph
+      .getShownChildren(parent)
+      .sort((a, b) => (a.getOrder() ?? 0) - (b.getOrder() ?? 0));
     const first = parentChildren[0];
     const last = parentChildren[parentChildren.length - 1];
     if (!first || !last) {
@@ -148,7 +148,7 @@ class SymmetricSorter extends ContiguousSorter {
     node: Node,
     extentById?: Map<number, number>,
   ): Map<number, PositionType> {
-    const children = this._getSortedChildren(treeSet, node);
+    const children = this._getShownSortedChildren(treeSet, node);
 
     // Compute heights ...
     const sizeById = children

@@ -68,6 +68,63 @@
   "editor-panel.tooltip-topic-font-style": {
     "defaultMessage": "フォントスタイル"
   },
+  "editor-tour.add-topics.description": {
+    "defaultMessage": "トピックを選択した状態で Tab キーを押すと子トピックを、Enter キーを押すと兄弟トピックを追加できます。矢印キーでトピック間を移動し、ドラッグでトピックを移動できます。"
+  },
+  "editor-tour.add-topics.title": {
+    "defaultMessage": "アイデアを追加"
+  },
+  "editor-tour.central-topic.description": {
+    "defaultMessage": "すべてのマップはこのトピックから広がります。選択して入力すると名前を変更できます。F2 キーを押すかダブルクリックすると、テキストを編集できます。"
+  },
+  "editor-tour.central-topic.title": {
+    "defaultMessage": "中心となるアイデア"
+  },
+  "editor-tour.close": {
+    "defaultMessage": "ツアーを閉じる"
+  },
+  "editor-tour.done": {
+    "defaultMessage": "完了"
+  },
+  "editor-tour.export.description": {
+    "defaultMessage": "マップを画像や PDF、テキストや Markdown のドキュメント、または他のマインドマップツールで開ける形式でダウンロードできます。"
+  },
+  "editor-tour.export.title": {
+    "defaultMessage": "マップをエクスポート"
+  },
+  "editor-tour.formatting.description": {
+    "defaultMessage": "選択したトピックの色、形、フォントを変更し、アイコン、画像、ノート、リンク、関係を追加できます。"
+  },
+  "editor-tour.formatting.title": {
+    "defaultMessage": "トピックのスタイル"
+  },
+  "editor-tour.layout.description": {
+    "defaultMessage": "マップをマインドマップ、ツリー、リストのいずれかで表示できます。いつでも切り替えられ、トピックはそのまま残ります。"
+  },
+  "editor-tour.layout.title": {
+    "defaultMessage": "レイアウトを選ぶ"
+  },
+  "editor-tour.next": {
+    "defaultMessage": "次へ"
+  },
+  "editor-tour.previous": {
+    "defaultMessage": "戻る"
+  },
+  "editor-tour.progress": {
+    "defaultMessage": "{current} / {total}"
+  },
+  "editor-tour.share.description": {
+    "defaultMessage": "他のユーザーを招待して、マップを閲覧または編集してもらえます。隣のボタンから印刷や Web への公開もできます。"
+  },
+  "editor-tour.share.title": {
+    "defaultMessage": "マップを共有"
+  },
+  "editor-tour.visualization.description": {
+    "defaultMessage": "ズーム、トピックの検索、ブランチの展開や折りたたみ、スライドとしてのプレゼンテーションができます。キーボードボタンからすべてのショートカットを確認できます。"
+  },
+  "editor-tour.visualization.title": {
+    "defaultMessage": "マップを見渡す"
+  },
   "editor.edit-description-mobile": {
     "defaultMessage": "モバイルデバイスでは限定的なマインドマップ編集機能がサポートされています。完全なエディター機能にはデスクトップブラウザを使用してください。"
   },
@@ -328,6 +385,9 @@
   },
   "editor-panel.tooltip-relationship-style": {
     "defaultMessage": "関係スタイル"
+  },
+  "editor-panel.tooltip-task": {
+    "defaultMessage": "タスク"
   },
   "editor-panel.tooltip-unified-styling": {
     "defaultMessage": "トピックと接続のスタイル"
@@ -722,8 +782,29 @@
   "shortcut-help-pane.zoom-wheel": {
     "defaultMessage": "ホイールで拡大・縮小"
   },
+  "task-editor.close": {
+    "defaultMessage": "閉じる"
+  },
+  "task-editor.derived": {
+    "defaultMessage": "進捗はサブトピックから計算されます。"
+  },
+  "task-editor.due-date": {
+    "defaultMessage": "期限"
+  },
+  "task-editor.is-task": {
+    "defaultMessage": "タスク"
+  },
+  "task-editor.priority": {
+    "defaultMessage": "優先度"
+  },
+  "task-editor.priority-value": {
+    "defaultMessage": "優先度 {value}"
+  },
   "visualization-toolbar.tooltip-find-in-map": {
     "defaultMessage": "マップ内を検索"
+  },
+  "visualization-toolbar.tooltip-hide-completed": {
+    "defaultMessage": "完了したトピックを隠す"
   },
   "find-in-map.placeholder": {
     "defaultMessage": "トピックを検索..."
@@ -755,6 +836,9 @@
   "outline-editor.collapse": {
     "defaultMessage": "折りたたむ"
   },
+  "outline-editor.due": {
+    "defaultMessage": "期限: {date}"
+  },
   "outline-editor.expand": {
     "defaultMessage": "展開"
   },
@@ -778,6 +862,9 @@
   },
   "outline-editor.open-note": {
     "defaultMessage": "ノートを開く"
+  },
+  "outline-editor.overdue": {
+    "defaultMessage": "期限切れ: {date}"
   },
   "outline-editor.placeholder": {
     "defaultMessage": "トピックを入力"
@@ -865,5 +952,11 @@
   },
   "visualization-toolbar.tooltip-present": {
     "defaultMessage": "プレゼンテーション"
+  },
+  "visualization-toolbar.tooltip-show-completed": {
+    "defaultMessage": "完了したトピックを表示"
+  },
+  "shortcut-help-pane.toggle-task": {
+    "defaultMessage": "トピックをタスクにする／解除する"
   }
 }

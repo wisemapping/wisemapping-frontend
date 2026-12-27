@@ -206,6 +206,11 @@ class RootedTreeSet {
     return node._children;
   }
 
+  /** The children the layout places: not the hidden ones (see Node.isHidden). */
+  getShownChildren(node: Node): Node[] {
+    return this.getChildren(node).filter((child) => !child.isHidden());
+  }
+
   /**
    * @param node
    * @throws will throw an error if node is null or undefined
@@ -264,7 +269,7 @@ class RootedTreeSet {
   }
 
   private _hasSinglePathToSingleLeaf(node: Node): boolean {
-    const children = this.getChildren(node);
+    const children = this.getShownChildren(node);
     const [onlyChild] = children;
 
     if (children.length === 1 && onlyChild) {

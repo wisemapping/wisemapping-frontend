@@ -323,6 +323,12 @@
       "value": "نمط العلاقة"
     }
   ],
+  "editor-panel.tooltip-task": [
+    {
+      "type": 0,
+      "value": "مهمة"
+    }
+  ],
   "editor-panel.tooltip-topic-font-style": [
     {
       "type": 0,
@@ -333,6 +339,128 @@
     {
       "type": 0,
       "value": "تنسيق الموضوع والاتصالات"
+    }
+  ],
+  "editor-tour.add-topics.description": [
+    {
+      "type": 0,
+      "value": "مع تحديد موضوع، اضغط Tab لإضافة موضوع فرعي وEnter لإضافة موضوع شقيق. استخدم مفاتيح الأسهم للتنقل بين المواضيع، واسحب أي موضوع لنقله."
+    }
+  ],
+  "editor-tour.add-topics.title": [
+    {
+      "type": 0,
+      "value": "أضف أفكارك"
+    }
+  ],
+  "editor-tour.central-topic.description": [
+    {
+      "type": 0,
+      "value": "تنمو كل خريطة من هذا الموضوع. حدّده وابدأ الكتابة لإعادة تسميته، أو اضغط F2 أو انقر نقرًا مزدوجًا لتحرير نصه."
+    }
+  ],
+  "editor-tour.central-topic.title": [
+    {
+      "type": 0,
+      "value": "فكرتك المركزية"
+    }
+  ],
+  "editor-tour.close": [
+    {
+      "type": 0,
+      "value": "إغلاق الجولة"
+    }
+  ],
+  "editor-tour.done": [
+    {
+      "type": 0,
+      "value": "تم"
+    }
+  ],
+  "editor-tour.export.description": [
+    {
+      "type": 0,
+      "value": "نزّل خريطتك كصورة أو ملف PDF، أو كمستند نصي أو Markdown، أو بتنسيق تفتحه أدوات الخرائط الذهنية الأخرى."
+    }
+  ],
+  "editor-tour.export.title": [
+    {
+      "type": 0,
+      "value": "صدّر خريطتك"
+    }
+  ],
+  "editor-tour.formatting.description": [
+    {
+      "type": 0,
+      "value": "غيّر لون المواضيع المحددة وشكلها وخطها، وأضف الأيقونات والصور والملاحظات والروابط والعلاقات."
+    }
+  ],
+  "editor-tour.formatting.title": [
+    {
+      "type": 0,
+      "value": "نسّق مواضيعك"
+    }
+  ],
+  "editor-tour.layout.description": [
+    {
+      "type": 0,
+      "value": "اعرض خريطتك كخريطة ذهنية أو شجرة أو قائمة. يمكنك التبديل في أي وقت، وتبقى مواضيعك كما هي."
+    }
+  ],
+  "editor-tour.layout.title": [
+    {
+      "type": 0,
+      "value": "اختر تخطيطًا"
+    }
+  ],
+  "editor-tour.next": [
+    {
+      "type": 0,
+      "value": "التالي"
+    }
+  ],
+  "editor-tour.previous": [
+    {
+      "type": 0,
+      "value": "رجوع"
+    }
+  ],
+  "editor-tour.progress": [
+    {
+      "type": 1,
+      "value": "current"
+    },
+    {
+      "type": 0,
+      "value": " من "
+    },
+    {
+      "type": 1,
+      "value": "total"
+    }
+  ],
+  "editor-tour.share.description": [
+    {
+      "type": 0,
+      "value": "ادعُ الآخرين لعرض خريطتك أو تحريرها. وبجانبه يمكنك أيضًا طباعتها ونشرها على الويب."
+    }
+  ],
+  "editor-tour.share.title": [
+    {
+      "type": 0,
+      "value": "شارك خريطتك"
+    }
+  ],
+  "editor-tour.visualization.description": [
+    {
+      "type": 0,
+      "value": "كبّر وصغّر، وابحث عن موضوع، ووسّع الفروع أو اطوِها، واعرض خريطتك كشرائح. يعرض زر لوحة المفاتيح جميع الاختصارات."
+    }
+  ],
+  "editor-tour.visualization.title": [
+    {
+      "type": 0,
+      "value": "تنقّل في خريطتك"
     }
   ],
   "editor.edit-description-mobile": [
@@ -733,6 +861,16 @@
       "value": "طي"
     }
   ],
+  "outline-editor.due": [
+    {
+      "type": 0,
+      "value": "تاريخ الاستحقاق: "
+    },
+    {
+      "type": 1,
+      "value": "date"
+    }
+  ],
   "outline-editor.expand": [
     {
       "type": 0,
@@ -823,6 +961,16 @@
     {
       "type": 0,
       "value": "فتح الملاحظة"
+    }
+  ],
+  "outline-editor.overdue": [
+    {
+      "type": 0,
+      "value": "متأخرة: "
+    },
+    {
+      "type": 1,
+      "value": "date"
     }
   ],
   "outline-editor.placeholder": [
@@ -1397,6 +1545,12 @@
       "value": "نقرة الفأرة"
     }
   ],
+  "shortcut-help-pane.toggle-task": [
+    {
+      "type": 0,
+      "value": "جعل الموضوع مهمة أو إلغاء ذلك"
+    }
+  ],
   "shortcut-help-pane.undo": [
     {
       "type": 0,
@@ -1425,6 +1579,46 @@
     {
       "type": 0,
       "value": "التكبير والتصغير بعجلة الفأرة"
+    }
+  ],
+  "task-editor.close": [
+    {
+      "type": 0,
+      "value": "إغلاق"
+    }
+  ],
+  "task-editor.derived": [
+    {
+      "type": 0,
+      "value": "يُحسب تقدمه من مواضيعه الفرعية."
+    }
+  ],
+  "task-editor.due-date": [
+    {
+      "type": 0,
+      "value": "تاريخ الاستحقاق"
+    }
+  ],
+  "task-editor.is-task": [
+    {
+      "type": 0,
+      "value": "مهمة"
+    }
+  ],
+  "task-editor.priority": [
+    {
+      "type": 0,
+      "value": "الأولوية"
+    }
+  ],
+  "task-editor.priority-value": [
+    {
+      "type": 0,
+      "value": "الأولوية "
+    },
+    {
+      "type": 1,
+      "value": "value"
     }
   ],
   "theme-editor.accept": [
@@ -1765,6 +1959,12 @@
       "value": "البحث في الخريطة"
     }
   ],
+  "visualization-toolbar.tooltip-hide-completed": [
+    {
+      "type": 0,
+      "value": "إخفاء المواضيع المكتملة"
+    }
+  ],
   "visualization-toolbar.tooltip-keyboard": [
     {
       "type": 0,
@@ -1775,6 +1975,12 @@
     {
       "type": 0,
       "value": "تقديم"
+    }
+  ],
+  "visualization-toolbar.tooltip-show-completed": [
+    {
+      "type": 0,
+      "value": "إظهار المواضيع المكتملة"
     }
   ],
   "visualization-toolbar.tooltip-switch-to-dark": [

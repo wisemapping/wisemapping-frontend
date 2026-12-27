@@ -44,25 +44,37 @@ class DesignerActionRunner {
     $assert(command, 'command can not be null');
     command.execute(this._context);
     this._undoManager.enqueue(command);
+    this._context.designer.refreshTaskIcons();
     this.fireChangeEvent();
     this._context.designer.getLayoutEventBus().fireEvent('forceLayout');
   }
 
   undo(): void {
+    // The text being typed in a topic goes on the map first, as a step of its own, which this
+    // undo then takes back. Left open, the editor commits it from inside the undo (removing the
+    // topic closes its editor), on top of the stack and naming a topic the undo just removed.
+    this._context.designer.commitTextEdit();
+
     // Nothing changed: do not report an update, it would mark the map dirty and autosave ...
     if (!this._undoManager.canUndo()) {
       return;
     }
     this._undoManager.execUndo(this._context);
+    this._context.designer.refreshTaskIcons();
     this.fireChangeEvent();
     this._context.designer.getLayoutEventBus().fireEvent('forceLayout');
   }
 
   redo(): void {
+    // As undo: the text typed is committed before the redo, not from inside it. Text that
+    // changed is a new step, so nothing is left to redo; an editor opened and left alone is not.
+    this._context.designer.commitTextEdit();
+
     if (!this._undoManager.canRedo()) {
       return;
     }
     this._undoManager.execRedo(this._context);
+    this._context.designer.refreshTaskIcons();
     this.fireChangeEvent();
     this._context.designer.getLayoutEventBus().fireEvent('forceLayout');
   }

@@ -26,12 +26,18 @@ import FavoriteOutlined from '@mui/icons-material/FavoriteOutlined';
 import FeedbackOutlined from '@mui/icons-material/FeedbackOutlined';
 import EmojiPeopleOutlined from '@mui/icons-material/EmailOutlined';
 import EmailOutlined from '@mui/icons-material/EmailOutlined';
+import TourOutlined from '@mui/icons-material/TourOutlined';
 import MenuItem from '@mui/material/MenuItem';
 import ListItemIcon from '@mui/material/ListItemIcon';
 import Tooltip from '@mui/material/Tooltip';
 import { HelpFab, HelpMenuList } from './styled';
 
-const HelpMenu = (): React.ReactElement => {
+type HelpMenuProps = {
+  /** Starts the guided tour again (the maps list's now, the editor's on the next map). */
+  onStartTour?: (() => void) | undefined;
+};
+
+const HelpMenu = ({ onStartTour }: HelpMenuProps): React.ReactElement => {
   const [anchorEl, setAnchorEl] = React.useState<HTMLElement>();
   const open = Boolean(anchorEl);
   const intl = useIntl();
@@ -50,7 +56,12 @@ const HelpMenu = (): React.ReactElement => {
         arrow={true}
         title={intl.formatMessage({ id: 'help.support', defaultMessage: 'Support' })}
       >
-        <HelpFab color="primary" aria-haspopup="true" onClick={handleMenu}>
+        <HelpFab
+          color="primary"
+          aria-haspopup="true"
+          onClick={handleMenu}
+          data-testid="help-button"
+        >
           <Help sx={{ fontSize: '18px' }} />
         </HelpFab>
       </Tooltip>
@@ -69,6 +80,20 @@ const HelpMenu = (): React.ReactElement => {
           horizontal: 'right',
         }}
       >
+        {onStartTour && (
+          <MenuItem
+            onClick={() => {
+              handleClose();
+              onStartTour();
+            }}
+          >
+            <ListItemIcon>
+              <TourOutlined fontSize="small" />
+            </ListItemIcon>
+            <FormattedMessage id="help.take-tour" defaultMessage="Take the tour" />
+          </MenuItem>
+        )}
+
         <MenuItem
           component="a"
           href="https://www.wisemapping.com/termsofuse.html"

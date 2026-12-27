@@ -1,4 +1,61 @@
 {
+  "editor-tour.add-topics.description": {
+    "defaultMessage": "Выбрав тему, нажмите Tab, чтобы добавить дочернюю тему, и Enter, чтобы добавить родственную. Перемещайтесь между темами стрелками, а чтобы переместить тему, перетащите её."
+  },
+  "editor-tour.add-topics.title": {
+    "defaultMessage": "Добавляйте идеи"
+  },
+  "editor-tour.central-topic.description": {
+    "defaultMessage": "Любая карта растёт из этой темы. Выберите её и начните печатать, чтобы переименовать, или нажмите F2 либо дважды щёлкните, чтобы изменить текст."
+  },
+  "editor-tour.central-topic.title": {
+    "defaultMessage": "Ваша центральная идея"
+  },
+  "editor-tour.close": {
+    "defaultMessage": "Закрыть тур"
+  },
+  "editor-tour.done": {
+    "defaultMessage": "Готово"
+  },
+  "editor-tour.export.description": {
+    "defaultMessage": "Скачайте карту как изображение или PDF, как текстовый документ или Markdown либо в формате других программ для интеллект-карт."
+  },
+  "editor-tour.export.title": {
+    "defaultMessage": "Экспортируйте карту"
+  },
+  "editor-tour.formatting.description": {
+    "defaultMessage": "Меняйте цвет, форму и шрифт выбранных тем, добавляйте иконки, изображения, заметки, ссылки и связи."
+  },
+  "editor-tour.formatting.title": {
+    "defaultMessage": "Оформляйте темы"
+  },
+  "editor-tour.layout.description": {
+    "defaultMessage": "Покажите карту как интеллект-карту, дерево или список. Макет можно сменить в любой момент — темы останутся прежними."
+  },
+  "editor-tour.layout.title": {
+    "defaultMessage": "Выберите макет"
+  },
+  "editor-tour.next": {
+    "defaultMessage": "Далее"
+  },
+  "editor-tour.previous": {
+    "defaultMessage": "Назад"
+  },
+  "editor-tour.progress": {
+    "defaultMessage": "{current} из {total}"
+  },
+  "editor-tour.share.description": {
+    "defaultMessage": "Пригласите других просматривать или редактировать вашу карту. Рядом её также можно распечатать и опубликовать в интернете."
+  },
+  "editor-tour.share.title": {
+    "defaultMessage": "Поделитесь картой"
+  },
+  "editor-tour.visualization.description": {
+    "defaultMessage": "Масштабируйте, ищите темы, разворачивайте и сворачивайте ветви и показывайте карту как презентацию. Кнопка с клавиатурой показывает все сочетания клавиш."
+  },
+  "editor-tour.visualization.title": {
+    "defaultMessage": "Ориентируйтесь на карте"
+  },
   "editor.try-welcome": {
     "defaultMessage": "Это демо-версия редактора, можно попробовать его в деле!"
   },
@@ -325,6 +382,9 @@
   },
   "editor-panel.tooltip-relationship-style": {
     "defaultMessage": "Стиль связи"
+  },
+  "editor-panel.tooltip-task": {
+    "defaultMessage": "Задача"
   },
   "editor-panel.tooltip-unified-styling": {
     "defaultMessage": "Стиль темы и соединений"
@@ -722,8 +782,29 @@
   "shortcut-help-pane.zoom-wheel": {
     "defaultMessage": "Масштабирование колесом мыши"
   },
+  "task-editor.close": {
+    "defaultMessage": "Закрыть"
+  },
+  "task-editor.derived": {
+    "defaultMessage": "Прогресс рассчитывается по подтемам."
+  },
+  "task-editor.due-date": {
+    "defaultMessage": "Срок"
+  },
+  "task-editor.is-task": {
+    "defaultMessage": "Задача"
+  },
+  "task-editor.priority": {
+    "defaultMessage": "Приоритет"
+  },
+  "task-editor.priority-value": {
+    "defaultMessage": "Приоритет {value}"
+  },
   "visualization-toolbar.tooltip-find-in-map": {
     "defaultMessage": "Поиск на карте"
+  },
+  "visualization-toolbar.tooltip-hide-completed": {
+    "defaultMessage": "Скрыть завершённые темы"
   },
   "find-in-map.placeholder": {
     "defaultMessage": "Найти тему..."
@@ -755,6 +836,9 @@
   "outline-editor.collapse": {
     "defaultMessage": "Свернуть"
   },
+  "outline-editor.due": {
+    "defaultMessage": "Срок: {date}"
+  },
   "outline-editor.expand": {
     "defaultMessage": "Развернуть"
   },
@@ -778,6 +862,9 @@
   },
   "outline-editor.open-note": {
     "defaultMessage": "Открыть заметку"
+  },
+  "outline-editor.overdue": {
+    "defaultMessage": "Просрочено: {date}"
   },
   "outline-editor.placeholder": {
     "defaultMessage": "Введите тему"
@@ -865,5 +952,11 @@
   },
   "visualization-toolbar.tooltip-present": {
     "defaultMessage": "Показать презентацию"
+  },
+  "visualization-toolbar.tooltip-show-completed": {
+    "defaultMessage": "Показать завершённые темы"
+  },
+  "shortcut-help-pane.toggle-task": {
+    "defaultMessage": "Сделать тему задачей или отменить это"
   }
 }

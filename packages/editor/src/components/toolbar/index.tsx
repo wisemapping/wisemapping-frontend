@@ -278,6 +278,8 @@ const defaultPosition: ToolbarPosition = {
 type ToolbarProps = {
   configurations: (ActionConfig | undefined)[];
   position?: ToolbarPosition;
+  /** Names the bar, for the tests and the guided tour. */
+  'data-testid'?: string;
 };
 // const getOrientationProps = (orientation: 'horizontal' | 'vertical'): [top:number, number, ]
 /**
@@ -285,7 +287,11 @@ type ToolbarProps = {
  * @param props.configurations the configurations array
  * @returns toolbar wich contains a button/submenu for each configuration in the array
  */
-const Toolbar = ({ configurations, position }: ToolbarProps): ReactElement => {
+const Toolbar = ({
+  configurations,
+  position,
+  'data-testid': testId,
+}: ToolbarProps): ReactElement => {
   const pos: ToolbarPosition = position || defaultPosition;
   const theme = useTheme();
   const containerRef = useRef<HTMLDivElement>(null);
@@ -355,6 +361,7 @@ const Toolbar = ({ configurations, position }: ToolbarProps): ReactElement => {
         zIndex: pos.zIndex ?? EDITOR_Z_INDEX.formattingToolbar,
       }}
       role="menu"
+      data-testid={testId}
       data-canvas-inset={pos.canvasInset}
       aria-orientation={pos.vertical ? 'vertical' : 'horizontal'}
     >

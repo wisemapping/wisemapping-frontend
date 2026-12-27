@@ -68,6 +68,63 @@
   "editor-panel.tooltip-topic-font-style": {
     "defaultMessage": "फ़ॉन्ट शैली"
   },
+  "editor-tour.add-topics.description": {
+    "defaultMessage": "कोई विषय चुना होने पर, चाइल्ड विषय जोड़ने के लिए Tab और सिबलिंग विषय जोड़ने के लिए Enter दबाएँ। विषयों के बीच जाने के लिए तीर कुंजियों का उपयोग करें, और किसी विषय को खिसकाने के लिए उसे ड्रैग करें।"
+  },
+  "editor-tour.add-topics.title": {
+    "defaultMessage": "अपने विचार जोड़ें"
+  },
+  "editor-tour.central-topic.description": {
+    "defaultMessage": "हर मैप इसी विषय से आगे बढ़ता है। इसका नाम बदलने के लिए इसे चुनें और टाइप करना शुरू करें, या इसका टेक्स्ट संपादित करने के लिए F2 दबाएँ या डबल-क्लिक करें।"
+  },
+  "editor-tour.central-topic.title": {
+    "defaultMessage": "आपका केंद्रीय विचार"
+  },
+  "editor-tour.close": {
+    "defaultMessage": "टूर बंद करें"
+  },
+  "editor-tour.done": {
+    "defaultMessage": "हो गया"
+  },
+  "editor-tour.export.description": {
+    "defaultMessage": "अपने मैप को इमेज या PDF, टेक्स्ट या Markdown दस्तावेज़, या ऐसे फ़ॉर्मैट में डाउनलोड करें जिसे दूसरे माइंड-मैपिंग टूल खोल सकें।"
+  },
+  "editor-tour.export.title": {
+    "defaultMessage": "अपना मैप निर्यात करें"
+  },
+  "editor-tour.formatting.description": {
+    "defaultMessage": "चुने गए विषयों का रंग, आकार और फ़ॉन्ट बदलें, और आइकन, चित्र, नोट, लिंक और संबंध जोड़ें।"
+  },
+  "editor-tour.formatting.title": {
+    "defaultMessage": "विषयों को सजाएँ"
+  },
+  "editor-tour.layout.description": {
+    "defaultMessage": "अपने मैप को माइंडमैप, पेड़ या सूची के रूप में दिखाएँ। आप इसे कभी भी बदल सकते हैं, और आपके विषय वैसे ही रहते हैं।"
+  },
+  "editor-tour.layout.title": {
+    "defaultMessage": "लेआउट चुनें"
+  },
+  "editor-tour.next": {
+    "defaultMessage": "आगे"
+  },
+  "editor-tour.previous": {
+    "defaultMessage": "पीछे"
+  },
+  "editor-tour.progress": {
+    "defaultMessage": "{total} में से {current}"
+  },
+  "editor-tour.share.description": {
+    "defaultMessage": "दूसरों को अपना मैप देखने या संपादित करने के लिए आमंत्रित करें। इसके पास से आप इसे प्रिंट और वेब पर प्रकाशित भी कर सकते हैं।"
+  },
+  "editor-tour.share.title": {
+    "defaultMessage": "अपना मैप साझा करें"
+  },
+  "editor-tour.visualization.description": {
+    "defaultMessage": "ज़ूम करें, कोई विषय खोजें, शाखाओं को खोलें या समेटें, और अपने मैप को स्लाइड की तरह प्रस्तुत करें। कीबोर्ड बटन सभी शॉर्टकट दिखाता है।"
+  },
+  "editor-tour.visualization.title": {
+    "defaultMessage": "अपने मैप में घूमें"
+  },
   "editor.edit-description-mobile": {
     "defaultMessage": "मोबाइल उपकरणों पर सीमित संपादन क्षमताएं समर्थित हैं। पूर्ण क्षमताओं के लिए डेस्कटॉप ब्राउज़र का उपयोग करें।"
   },
@@ -328,6 +385,9 @@
   },
   "editor-panel.tooltip-relationship-style": {
     "defaultMessage": "संबंध शैली"
+  },
+  "editor-panel.tooltip-task": {
+    "defaultMessage": "कार्य"
   },
   "editor-panel.tooltip-unified-styling": {
     "defaultMessage": "विषय और कनेक्शन शैली"
@@ -722,8 +782,29 @@
   "shortcut-help-pane.zoom-wheel": {
     "defaultMessage": "व्हील से ज़ूम इन/आउट करें"
   },
+  "task-editor.close": {
+    "defaultMessage": "बंद करें"
+  },
+  "task-editor.derived": {
+    "defaultMessage": "इसकी प्रगति इसके उपविषयों से निकाली जाती है।"
+  },
+  "task-editor.due-date": {
+    "defaultMessage": "नियत तिथि"
+  },
+  "task-editor.is-task": {
+    "defaultMessage": "कार्य"
+  },
+  "task-editor.priority": {
+    "defaultMessage": "प्राथमिकता"
+  },
+  "task-editor.priority-value": {
+    "defaultMessage": "प्राथमिकता {value}"
+  },
   "visualization-toolbar.tooltip-find-in-map": {
     "defaultMessage": "मैप में खोजें"
+  },
+  "visualization-toolbar.tooltip-hide-completed": {
+    "defaultMessage": "पूर्ण विषय छिपाएँ"
   },
   "find-in-map.placeholder": {
     "defaultMessage": "विषय खोजें..."
@@ -755,6 +836,9 @@
   "outline-editor.collapse": {
     "defaultMessage": "संक्षिप्त करें"
   },
+  "outline-editor.due": {
+    "defaultMessage": "नियत तिथि: {date}"
+  },
   "outline-editor.expand": {
     "defaultMessage": "विस्तार करें"
   },
@@ -778,6 +862,9 @@
   },
   "outline-editor.open-note": {
     "defaultMessage": "नोट खोलें"
+  },
+  "outline-editor.overdue": {
+    "defaultMessage": "समय सीमा पार: {date}"
   },
   "outline-editor.placeholder": {
     "defaultMessage": "विषय लिखें"
@@ -865,5 +952,11 @@
   },
   "visualization-toolbar.tooltip-present": {
     "defaultMessage": "प्रस्तुत करें"
+  },
+  "visualization-toolbar.tooltip-show-completed": {
+    "defaultMessage": "पूर्ण विषय दिखाएँ"
+  },
+  "shortcut-help-pane.toggle-task": {
+    "defaultMessage": "विषय को कार्य बनाएँ, या कार्य हटाएँ"
   }
 }

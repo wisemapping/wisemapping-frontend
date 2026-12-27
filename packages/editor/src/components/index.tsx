@@ -47,6 +47,8 @@ import PresentationControls from './presentation';
 import OutlineEditor from './outline-editor';
 import ViewSwitch from './outline-editor/view-switch';
 import OutlineVisualizationToolbar from './visualization-toolbar/outline-toolbar';
+import EditorTour from './editor-tour';
+import type { TourEnd } from './guided-tour';
 
 const EMBED_READY_ATTRIBUTE = 'data-wisemapping-embed-loaded';
 
@@ -69,6 +71,14 @@ type EditorProps = {
    * affordance is hidden.
    */
   getDeepLink?: ((nodeId: number) => string) | undefined;
+  /**
+   * Walks the user through the editor once the map has loaded: the host decides when (a new
+   * user's first map). Shown only to someone who can edit the map, on the map view of a
+   * desktop browser.
+   */
+  showTour?: boolean | undefined;
+  /** Runs once, when the user finishes or closes the tour. */
+  onTourEnd?: ((end: TourEnd) => void) | undefined;
 };
 
 const EditorContent = ({
@@ -78,6 +88,8 @@ const EditorContent = ({
   themeVariantStorage,
   initialSearchParams,
   getDeepLink,
+  showTour,
+  onTourEnd,
 }: EditorProps): ReactElement => {
   // We can access editor instance and other configuration from editor props
   const { model, mindplotRef, mapInfo, capability, options } = config;
@@ -105,6 +117,15 @@ const EditorContent = ({
   const outlineAvailable =
     loaded && !presenting && Boolean(options.enableAppBar) && !capability.isHidden('outline-view');
   const [view, setView] = useOutlineView(initialSearchParams, outlineAvailable);
+
+  const tourAvailable =
+    Boolean(showTour) &&
+    loaded &&
+    view === 'map' &&
+    !presenting &&
+    Boolean(options.enableAppBar) &&
+    (capability.mode === 'edition-owner' || capability.mode === 'edition-editor') &&
+    !capability.isMobile;
 
   // Get the current theme mode from the theme context
   const mode = internalMode;
@@ -232,12 +253,15 @@ const EditorContent = ({
               <OutlineEditor model={model} showHelp={capability.mode === 'showcase'} />
               <div className="no-print">
                 <EditorToolbar model={model} capability={capability} view="outline" />
-                <OutlineVisualizationToolbar capability={capability} />
+                <OutlineVisualizationToolbar model={model} capability={capability} />
               </div>
             </>
           )}
           {outlineAvailable && <ViewSwitch view={view} onChange={setView} />}
           {presenting && <PresentationControls controls={presentation} />}
+          {tourAvailable && designer && (
+            <EditorTour designer={designer} onEnd={(end) => onTourEnd?.(end)} />
+          )}
 
           <Notifier id="headerNotifier" />
 

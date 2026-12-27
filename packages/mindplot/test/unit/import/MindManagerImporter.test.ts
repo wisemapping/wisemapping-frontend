@@ -880,7 +880,7 @@ describe('MindManagerImporter default colors of the StyleGroup (BL5-138)', () =>
 });
 
 describe('MindManagerImporter task progress (BL5-139)', () => {
-  test('imports the TaskPercentage as the closest task progress icon', async () => {
+  test('imports the TaskPercentage as the exact progress of a task', async () => {
     const percentages = ['0', '25', '50', '75', '100', '60', '90', '150'];
     const mindManager = schemaMap(
       percentages
@@ -896,31 +896,27 @@ describe('MindManagerImporter task progress (BL5-139)', () => {
     expect(
       percentages.map((percentage) =>
         findByText(mindmap, `T${percentage}`)
-          .findFeatureByType('icon')
-          .map((icon) => icon.getAttribute('id')),
+          .findFeatureByType('task')
+          .map((task) => task.getProgress()),
       ),
-    ).toEqual([
-      ['task_0'],
-      ['task_25'],
-      ['task_50'],
-      ['task_75'],
-      ['task_100'],
-      ['task_50'],
-      ['task_100'],
-      ['task_100'],
-    ]);
-    // The priority is still imported.
-    expect(findByText(mindmap, 'T0').findFeatureByType('eicon')).toHaveLength(1);
+    ).toEqual([[0], [25], [50], [75], [100], [60], [90], [100]]);
+    // The priority is the one of the task, not an icon.
+    const topic = findByText(mindmap, 'T0');
+    expect(topic.findFeatureByType('task').map((task) => task.getPriority())).toEqual([2]);
+    expect(topic.findFeatureByType('eicon')).toEqual([]);
   });
 
-  test('a task without a percentage has no progress icon', async () => {
+  test('a task without a percentage has no progress', async () => {
     const mindManager = schemaMap(
       '<ap:Topic OId="t"><ap:Text PlainText="T"/><ap:Task TaskPercentage="" TaskPriority="urn:mindjet:Prio1"/></ap:Topic>',
     );
 
     const mindmap = loadMindmap(await new MindManagerImporter(mindManager).import('test'));
 
-    expect(findByText(mindmap, 'T').findFeatureByType('icon')).toEqual([]);
+    const topic = findByText(mindmap, 'T');
+    expect(topic.findFeatureByType('task')).toEqual([]);
+    // The priority of a topic that is not a task is an icon.
+    expect(topic.findFeatureByType('eicon').map((icon) => icon.getIconType())).toEqual(['🔴']);
   });
 });
 

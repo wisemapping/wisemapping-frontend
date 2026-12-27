@@ -77,6 +77,63 @@
   "editor-panel.font-family-mixed": {
     "defaultMessage": "مختلط"
   },
+  "editor-tour.add-topics.description": {
+    "defaultMessage": "مع تحديد موضوع، اضغط Tab لإضافة موضوع فرعي وEnter لإضافة موضوع شقيق. استخدم مفاتيح الأسهم للتنقل بين المواضيع، واسحب أي موضوع لنقله."
+  },
+  "editor-tour.add-topics.title": {
+    "defaultMessage": "أضف أفكارك"
+  },
+  "editor-tour.central-topic.description": {
+    "defaultMessage": "تنمو كل خريطة من هذا الموضوع. حدّده وابدأ الكتابة لإعادة تسميته، أو اضغط F2 أو انقر نقرًا مزدوجًا لتحرير نصه."
+  },
+  "editor-tour.central-topic.title": {
+    "defaultMessage": "فكرتك المركزية"
+  },
+  "editor-tour.close": {
+    "defaultMessage": "إغلاق الجولة"
+  },
+  "editor-tour.done": {
+    "defaultMessage": "تم"
+  },
+  "editor-tour.export.description": {
+    "defaultMessage": "نزّل خريطتك كصورة أو ملف PDF، أو كمستند نصي أو Markdown، أو بتنسيق تفتحه أدوات الخرائط الذهنية الأخرى."
+  },
+  "editor-tour.export.title": {
+    "defaultMessage": "صدّر خريطتك"
+  },
+  "editor-tour.formatting.description": {
+    "defaultMessage": "غيّر لون المواضيع المحددة وشكلها وخطها، وأضف الأيقونات والصور والملاحظات والروابط والعلاقات."
+  },
+  "editor-tour.formatting.title": {
+    "defaultMessage": "نسّق مواضيعك"
+  },
+  "editor-tour.layout.description": {
+    "defaultMessage": "اعرض خريطتك كخريطة ذهنية أو شجرة أو قائمة. يمكنك التبديل في أي وقت، وتبقى مواضيعك كما هي."
+  },
+  "editor-tour.layout.title": {
+    "defaultMessage": "اختر تخطيطًا"
+  },
+  "editor-tour.next": {
+    "defaultMessage": "التالي"
+  },
+  "editor-tour.previous": {
+    "defaultMessage": "رجوع"
+  },
+  "editor-tour.progress": {
+    "defaultMessage": "{current} من {total}"
+  },
+  "editor-tour.share.description": {
+    "defaultMessage": "ادعُ الآخرين لعرض خريطتك أو تحريرها. وبجانبه يمكنك أيضًا طباعتها ونشرها على الويب."
+  },
+  "editor-tour.share.title": {
+    "defaultMessage": "شارك خريطتك"
+  },
+  "editor-tour.visualization.description": {
+    "defaultMessage": "كبّر وصغّر، وابحث عن موضوع، ووسّع الفروع أو اطوِها، واعرض خريطتك كشرائح. يعرض زر لوحة المفاتيح جميع الاختصارات."
+  },
+  "editor-tour.visualization.title": {
+    "defaultMessage": "تنقّل في خريطتك"
+  },
   "editor.edit-description-mobile": {
     "defaultMessage": "تتوفر إمكانيات تعديل محدودة للخرائط الذهنية على الأجهزة المحمولة. استخدم متصفح سطح المكتب للحصول على كامل إمكانيات المحرر."
   },
@@ -334,6 +391,9 @@
   },
   "editor-panel.tooltip-relationship-style": {
     "defaultMessage": "نمط العلاقة"
+  },
+  "editor-panel.tooltip-task": {
+    "defaultMessage": "مهمة"
   },
   "editor-panel.tooltip-unified-styling": {
     "defaultMessage": "تنسيق الموضوع والاتصالات"
@@ -722,8 +782,29 @@
   "shortcut-help-pane.zoom-wheel": {
     "defaultMessage": "التكبير والتصغير بعجلة الفأرة"
   },
+  "task-editor.close": {
+    "defaultMessage": "إغلاق"
+  },
+  "task-editor.derived": {
+    "defaultMessage": "يُحسب تقدمه من مواضيعه الفرعية."
+  },
+  "task-editor.due-date": {
+    "defaultMessage": "تاريخ الاستحقاق"
+  },
+  "task-editor.is-task": {
+    "defaultMessage": "مهمة"
+  },
+  "task-editor.priority": {
+    "defaultMessage": "الأولوية"
+  },
+  "task-editor.priority-value": {
+    "defaultMessage": "الأولوية {value}"
+  },
   "visualization-toolbar.tooltip-find-in-map": {
     "defaultMessage": "البحث في الخريطة"
+  },
+  "visualization-toolbar.tooltip-hide-completed": {
+    "defaultMessage": "إخفاء المواضيع المكتملة"
   },
   "find-in-map.placeholder": {
     "defaultMessage": "البحث عن موضوع..."
@@ -755,6 +836,9 @@
   "outline-editor.collapse": {
     "defaultMessage": "طي"
   },
+  "outline-editor.due": {
+    "defaultMessage": "تاريخ الاستحقاق: {date}"
+  },
   "outline-editor.expand": {
     "defaultMessage": "توسيع"
   },
@@ -778,6 +862,9 @@
   },
   "outline-editor.open-note": {
     "defaultMessage": "فتح الملاحظة"
+  },
+  "outline-editor.overdue": {
+    "defaultMessage": "متأخرة: {date}"
   },
   "outline-editor.placeholder": {
     "defaultMessage": "اكتب موضوعًا"
@@ -865,5 +952,11 @@
   },
   "visualization-toolbar.tooltip-present": {
     "defaultMessage": "تقديم"
+  },
+  "visualization-toolbar.tooltip-show-completed": {
+    "defaultMessage": "إظهار المواضيع المكتملة"
+  },
+  "shortcut-help-pane.toggle-task": {
+    "defaultMessage": "جعل الموضوع مهمة أو إلغاء ذلك"
   }
 }

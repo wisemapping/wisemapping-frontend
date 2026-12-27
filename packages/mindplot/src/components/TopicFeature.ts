@@ -20,6 +20,7 @@ import EmojiCharIcon from './EmojiCharIcon';
 import SvgImageIcon from './SvgImageIcon';
 import LinkIcon from './LinkIcon';
 import NoteIcon from './NoteIcon';
+import TaskIcon from './TaskIcon';
 import type FeatureModel from './model/FeatureModel';
 import type FeatureType from './model/FeatureType';
 import type { FeatureByType } from './model/FeatureType';
@@ -43,6 +44,8 @@ const ICON_BUILDERS: IconBuilders = {
   eicon: (topic, model, readOnly) => new EmojiCharIcon(topic, model, readOnly),
   link: (topic, model, readOnly) => new LinkIcon(topic, model, readOnly),
   note: (topic, model, readOnly) => new NoteIcon(topic, model, readOnly),
+  task: (topic, model, readOnly) =>
+    new TaskIcon(topic, model, { progress: model.getProgress(), derived: false }, readOnly),
 };
 
 const createIconOfType = <T extends FeatureType>(

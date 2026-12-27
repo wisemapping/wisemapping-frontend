@@ -71,6 +71,63 @@
   "editor-panel.font-family-mixed": {
     "defaultMessage": "Misto"
   },
+  "editor-tour.add-topics.description": {
+    "defaultMessage": "Com um tópico selecionado, pressione Tab para adicionar um tópico filho e Enter para adicionar um tópico irmão. Use as setas para navegar entre os tópicos e arraste um tópico para movê-lo."
+  },
+  "editor-tour.add-topics.title": {
+    "defaultMessage": "Adicione suas ideias"
+  },
+  "editor-tour.central-topic.description": {
+    "defaultMessage": "Todo mapa cresce a partir deste tópico. Selecione-o e comece a digitar para renomeá-lo, ou pressione F2 ou clique duas vezes para editar o texto."
+  },
+  "editor-tour.central-topic.title": {
+    "defaultMessage": "Sua ideia central"
+  },
+  "editor-tour.close": {
+    "defaultMessage": "Fechar o tour"
+  },
+  "editor-tour.done": {
+    "defaultMessage": "Concluir"
+  },
+  "editor-tour.export.description": {
+    "defaultMessage": "Baixe seu mapa como imagem ou PDF, como documento de texto ou Markdown, ou em um formato que outras ferramentas de mapas mentais abrem."
+  },
+  "editor-tour.export.title": {
+    "defaultMessage": "Exporte seu mapa"
+  },
+  "editor-tour.formatting.description": {
+    "defaultMessage": "Altere a cor, a forma e a fonte dos tópicos selecionados e adicione ícones, imagens, notas, links e relacionamentos."
+  },
+  "editor-tour.formatting.title": {
+    "defaultMessage": "Estilize seus tópicos"
+  },
+  "editor-tour.layout.description": {
+    "defaultMessage": "Mostre seu mapa como mapa mental, árvore ou lista. Você pode trocar a qualquer momento, e seus tópicos continuam como estão."
+  },
+  "editor-tour.layout.title": {
+    "defaultMessage": "Escolha um layout"
+  },
+  "editor-tour.next": {
+    "defaultMessage": "Próximo"
+  },
+  "editor-tour.previous": {
+    "defaultMessage": "Voltar"
+  },
+  "editor-tour.progress": {
+    "defaultMessage": "{current} de {total}"
+  },
+  "editor-tour.share.description": {
+    "defaultMessage": "Convide pessoas para ver ou editar seu mapa. Ao lado, você também pode imprimi-lo e publicá-lo na web."
+  },
+  "editor-tour.share.title": {
+    "defaultMessage": "Compartilhe seu mapa"
+  },
+  "editor-tour.visualization.description": {
+    "defaultMessage": "Aplique zoom, procure um tópico, expanda ou recolha ramos e apresente seu mapa como slides. O botão do teclado lista todos os atalhos."
+  },
+  "editor-tour.visualization.title": {
+    "defaultMessage": "Navegue pelo seu mapa"
+  },
   "editor.edit-description-mobile": {
     "defaultMessage": "Funcionalidades limitadas de edição de mapa mental são suportadas em dispositivos móveis. Use um navegador desktop para funcionalidades completas do editor."
   },
@@ -325,6 +382,9 @@
   },
   "editor-panel.tooltip-relationship-style": {
     "defaultMessage": "Estilo de relacionamento"
+  },
+  "editor-panel.tooltip-task": {
+    "defaultMessage": "Tarefa"
   },
   "editor-panel.tooltip-unified-styling": {
     "defaultMessage": "Estilo de tópico e conexões"
@@ -722,8 +782,29 @@
   "shortcut-help-pane.zoom-wheel": {
     "defaultMessage": "Ampliar ou reduzir com a roda"
   },
+  "task-editor.close": {
+    "defaultMessage": "Fechar"
+  },
+  "task-editor.derived": {
+    "defaultMessage": "O progresso é calculado a partir dos subtópicos."
+  },
+  "task-editor.due-date": {
+    "defaultMessage": "Prazo"
+  },
+  "task-editor.is-task": {
+    "defaultMessage": "Tarefa"
+  },
+  "task-editor.priority": {
+    "defaultMessage": "Prioridade"
+  },
+  "task-editor.priority-value": {
+    "defaultMessage": "Prioridade {value}"
+  },
   "visualization-toolbar.tooltip-find-in-map": {
     "defaultMessage": "Procurar no mapa"
+  },
+  "visualization-toolbar.tooltip-hide-completed": {
+    "defaultMessage": "Ocultar tópicos concluídos"
   },
   "find-in-map.placeholder": {
     "defaultMessage": "Procurar tópico..."
@@ -755,6 +836,9 @@
   "outline-editor.collapse": {
     "defaultMessage": "Recolher"
   },
+  "outline-editor.due": {
+    "defaultMessage": "Prazo: {date}"
+  },
   "outline-editor.expand": {
     "defaultMessage": "Expandir"
   },
@@ -778,6 +862,9 @@
   },
   "outline-editor.open-note": {
     "defaultMessage": "Abrir a nota"
+  },
+  "outline-editor.overdue": {
+    "defaultMessage": "Atrasada: {date}"
   },
   "outline-editor.placeholder": {
     "defaultMessage": "Digite um tópico"
@@ -865,5 +952,11 @@
   },
   "visualization-toolbar.tooltip-present": {
     "defaultMessage": "Apresentar"
+  },
+  "visualization-toolbar.tooltip-show-completed": {
+    "defaultMessage": "Mostrar tópicos concluídos"
+  },
+  "shortcut-help-pane.toggle-task": {
+    "defaultMessage": "Tornar o tópico uma tarefa, ou desfazer"
   }
 }

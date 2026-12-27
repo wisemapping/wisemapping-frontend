@@ -21,10 +21,18 @@
  */
 import { act, fireEvent, render, screen } from '@testing-library/react';
 
-jest.mock('@wisemapping/mindplot', () => ({ isMacPlatform: () => false }));
+jest.mock('@wisemapping/mindplot', () => ({
+  isMacPlatform: () => false,
+  longDueDate: (due: string, locale: string) => `${due} in ${locale}`,
+  shortDueDate: (due: string) => due.slice(5),
+}));
 jest.mock('react-intl', () => ({
   useIntl: () => ({
-    formatMessage: ({ defaultMessage }: { defaultMessage?: string }) => defaultMessage ?? '',
+    locale: 'en',
+    formatMessage: (
+      { defaultMessage }: { defaultMessage?: string },
+      values: Record<string, unknown> = {},
+    ) => (defaultMessage ?? '').replace(/\{(\w+)\}/g, (_match, key: string) => String(values[key])),
   }),
   FormattedMessage: ({ defaultMessage }: { defaultMessage?: string }) => defaultMessage ?? '',
 }));
@@ -250,6 +258,38 @@ describe('an outline row, edited', () => {
     show({ text: '', imageEmoji: '🚀', hasFeatures: true });
     expect(screen.getByText('🚀')).toBeTruthy();
     expect(screen.queryByLabelText('Has an image')).toBeNull();
+  });
+
+  const task = {
+    iconUrl: '/icons/task_25.svg',
+    percentage: '33%',
+    priority: undefined,
+    dueDate: undefined,
+    overdue: false,
+    done: false,
+  };
+
+  it('shows the progress of a task, with its percentage as text', () => {
+    const { field } = show({ text: 'Plan', task });
+    expect(screen.getByRole('img', { name: '33%' }).getAttribute('src')).toBe('/icons/task_25.svg');
+    expect(screen.queryByTitle(/Priority|Due/)).toBeNull();
+    expect(getComputedStyle(field).textDecoration).not.toContain('line-through');
+  });
+
+  it('shows its priority and the day it is due', () => {
+    show({ text: 'Plan', task: { ...task, priority: 2, dueDate: '2026-12-28' } });
+    expect(screen.getByTitle('Priority 2').textContent).toBe('2');
+    expect(screen.getByTitle('Due: 2026-12-28 in en').textContent).toBe('12-28');
+  });
+
+  it('tells a task that is overdue', () => {
+    show({ text: 'Plan', task: { ...task, dueDate: '2026-12-01', overdue: true } });
+    expect(screen.getByTitle('Overdue: 2026-12-01 in en')).toBeTruthy();
+  });
+
+  it('strikes a finished topic through', () => {
+    const { field } = show({ text: 'Plan', task: { ...task, done: true } });
+    expect(getComputedStyle(field).textDecoration).toContain('line-through');
   });
 
   it('marks a topic with a picture', () => {

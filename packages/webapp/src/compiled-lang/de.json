@@ -2611,6 +2611,12 @@
       "value": "Unterstützung"
     }
   ],
+  "help.take-tour": [
+    {
+      "type": 0,
+      "value": "Tour starten"
+    }
+  ],
   "history.no-changes": [
     {
       "type": 0,
@@ -2969,6 +2975,104 @@
     {
       "type": 0,
       "value": "Label zur Auswahl hinzufügen"
+    }
+  ],
+  "maps-tour.close": [
+    {
+      "type": 0,
+      "value": "Tour schließen"
+    }
+  ],
+  "maps-tour.create.description": [
+    {
+      "type": 0,
+      "value": "Starte hier eine neue Mindmap. Gib ihr einen Namen, und sie öffnet sich im Editor."
+    }
+  ],
+  "maps-tour.create.title": [
+    {
+      "type": 0,
+      "value": "Erstelle eine Mindmap"
+    }
+  ],
+  "maps-tour.done": [
+    {
+      "type": 0,
+      "value": "Fertig"
+    }
+  ],
+  "maps-tour.filters.description": [
+    {
+      "type": 0,
+      "value": "Zeige nur deine eigenen Mindmaps, deine Favoriten, die mit dir geteilten oder die öffentlichen an, und ordne sie mit Labels."
+    }
+  ],
+  "maps-tour.filters.title": [
+    {
+      "type": 0,
+      "value": "Finde deine Mindmaps"
+    }
+  ],
+  "maps-tour.help.description": [
+    {
+      "type": 0,
+      "value": "Hier findest du Unterstützung, und du kannst diese Tour jederzeit wiederholen."
+    }
+  ],
+  "maps-tour.help.title": [
+    {
+      "type": 0,
+      "value": "Brauchst du Hilfe?"
+    }
+  ],
+  "maps-tour.import.description": [
+    {
+      "type": 0,
+      "value": "Hole Mindmaps aus anderen Programmen wie FreeMind, MindManager, XMind oder OPML-Gliederungen."
+    }
+  ],
+  "maps-tour.import.title": [
+    {
+      "type": 0,
+      "value": "Importiere deine Mindmaps"
+    }
+  ],
+  "maps-tour.list.description": [
+    {
+      "type": 0,
+      "value": "Hier sind deine Mindmaps aufgelistet. Öffne eine, um sie zu bearbeiten, oder nutze ihr Menü, um sie zu teilen, zu kopieren, mit einem Label zu versehen oder zu exportieren."
+    }
+  ],
+  "maps-tour.list.title": [
+    {
+      "type": 0,
+      "value": "Deine Mindmaps"
+    }
+  ],
+  "maps-tour.next": [
+    {
+      "type": 0,
+      "value": "Weiter"
+    }
+  ],
+  "maps-tour.previous": [
+    {
+      "type": 0,
+      "value": "Zurück"
+    }
+  ],
+  "maps-tour.progress": [
+    {
+      "type": 1,
+      "value": "current"
+    },
+    {
+      "type": 0,
+      "value": " von "
+    },
+    {
+      "type": 1,
+      "value": "total"
     }
   ],
   "maps.auth-required-default-message": [

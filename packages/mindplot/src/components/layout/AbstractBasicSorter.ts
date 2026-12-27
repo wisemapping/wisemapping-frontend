@@ -65,7 +65,7 @@ abstract class AbstractBasicSorter extends ChildrenSorterStrategy {
     const height = node.getSize().height + this.getVerticalPadding() * 2;
 
     let result: number;
-    const children = treeSet.getChildren(node);
+    const children = treeSet.getShownChildren(node);
     if (children.length === 0 || node.areChildrenShrunken()) {
       result = height;
     } else {
@@ -87,6 +87,11 @@ abstract class AbstractBasicSorter extends ChildrenSorterStrategy {
     // Sort by order, using nullish coalescing to treat undefined as 0
     result.sort((a, b) => (a.getOrder() ?? 0) - (b.getOrder() ?? 0));
     return result;
+  }
+
+  /** The children the layout places, by order. */
+  protected _getShownSortedChildren(treeSet: RootedTreeSet, node: Node): Node[] {
+    return this._getSortedChildren(treeSet, node).filter((child) => !child.isHidden());
   }
 
   /**

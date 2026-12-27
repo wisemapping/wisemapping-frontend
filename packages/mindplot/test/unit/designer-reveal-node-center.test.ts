@@ -76,6 +76,7 @@ const buildTopic = (position: { x: number; y: number }): Topic =>
   ({
     getId: () => 7,
     getParent: () => undefined,
+    isInHiddenBranch: () => false,
     getPosition: () => position,
     getSize: () => ({ width: 100, height: 40 }),
     setOnFocus: jest.fn(),

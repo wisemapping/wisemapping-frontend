@@ -47,7 +47,9 @@ export const orderedSiblings = (topic: Topic): Topic[] => {
 const moveSiblings = (topic: Topic, parent: Topic): Topic[] =>
   layoutStrategyOf(parent.getOrientation())
     .childrenBySide(parent)
-    .find((side) => side.includes(topic)) ?? [];
+    .find((side) => side.includes(topic))
+    // It moves past the ones that are shown: past a hidden one, nothing would seem to happen.
+    ?.filter((sibling) => !sibling.isInHiddenBranch()) ?? [];
 
 /**
  * Resolves a requested move into a concrete target, or undefined when the move is

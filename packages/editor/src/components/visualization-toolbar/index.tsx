@@ -38,7 +38,9 @@ import { trackEditorInteraction } from '../../utils/analytics';
 import { handleExpandByLevel, buildExpandByLevelConfig } from './expand-by-level-icon';
 import { formatTooltip } from './utils';
 import { buildCopyNodeLinkConfig } from './copy-node-link';
+import { buildHideCompletedConfig } from './hide-completed';
 import { buildKeyboardHelpConfig } from './keyboard-help';
+import { useCompletedTopics, type CompletedTopics } from '../../hooks/useCompletedTopics';
 import { useSelection } from '../../hooks/useSelection';
 import { EDITOR_LAYOUT, EDITOR_Z_INDEX } from '../../theme/layout';
 import ZoomDisplay from './zoom-display';
@@ -70,6 +72,7 @@ export function buildVisualizationToolbarConfig(
   getDeepLink?: (nodeId: number) => string,
   selectedTopicCount = 0,
   onPresent?: () => void,
+  completed: CompletedTopics = { any: false, hidden: false },
 ): (ActionConfig | undefined)[] {
   const zoomToFitLabel = intl.formatMessage({
     id: 'visualization-toolbar.tooltip-zoom-to-fit',
@@ -203,6 +206,7 @@ export function buildVisualizationToolbarConfig(
     buildExpandByLevelConfig(model, intl, currentExpandLevel, setExpandLevel, () =>
       trackEditorInteraction('expand_by_level'),
     ),
+    buildHideCompletedConfig(model, intl, completed),
     // Separator between expand controls and presenting
     undefined,
     {
@@ -263,6 +267,7 @@ const VisualizationToolbar = ({
 }: VisualizationToolbarProps): ReactElement => {
   const intl = useIntl();
   const selection = useSelection(model);
+  const completed = useCompletedTopics(model);
   const [expandLevel, setExpandLevel] = useState(0);
   const [findInMapOpen, setFindInMapOpen] = useState(false);
   const { mode, toggleMode } = useTheme();
@@ -335,6 +340,7 @@ const VisualizationToolbar = ({
         getDeepLink,
         selection.topicCount,
         onPresent,
+        completed,
       ),
     [
       model,
@@ -347,6 +353,7 @@ const VisualizationToolbar = ({
       getDeepLink,
       selection.topicCount,
       onPresent,
+      completed,
     ],
   );
 
@@ -357,6 +364,7 @@ const VisualizationToolbar = ({
   return (
     <Toolbar
       configurations={config}
+      data-testid="visualization-toolbar"
       position={{
         position: {
           right: isPublicOrEmbedded

@@ -494,6 +494,7 @@ const AppBar = ({
     },
     {
       icon: <AccountTreeIcon />,
+      'data-testid': 'app-bar-layout-button',
       tooltip: intl.formatMessage({
         id: 'appbar.tooltip-change-layout',
         defaultMessage: 'Change Layout',
@@ -527,6 +528,7 @@ const AppBar = ({
     },
     {
       icon: <FileDownloadOutlinedIcon />,
+      'data-testid': 'app-bar-export-button',
       onClick: () => {
         trackAppBarAction('export');
         onAction('export');
@@ -565,6 +567,7 @@ const AppBar = ({
         >
           <Button
             variant="contained"
+            data-testid="app-bar-share-button"
             onClick={() => {
               trackAppBarAction('share');
               onAction('share');

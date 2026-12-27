@@ -2603,6 +2603,12 @@
       "value": "Support"
     }
   ],
+  "help.take-tour": [
+    {
+      "type": 0,
+      "value": "Take the tour"
+    }
+  ],
   "history.no-changes": [
     {
       "type": 0,
@@ -2957,6 +2963,104 @@
     {
       "type": 0,
       "value": "Add label to selected"
+    }
+  ],
+  "maps-tour.close": [
+    {
+      "type": 0,
+      "value": "Close the tour"
+    }
+  ],
+  "maps-tour.create.description": [
+    {
+      "type": 0,
+      "value": "Start a new mind map here. Give it a name, and it opens in the editor."
+    }
+  ],
+  "maps-tour.create.title": [
+    {
+      "type": 0,
+      "value": "Create a map"
+    }
+  ],
+  "maps-tour.done": [
+    {
+      "type": 0,
+      "value": "Done"
+    }
+  ],
+  "maps-tour.filters.description": [
+    {
+      "type": 0,
+      "value": "Show only your own maps, your starred ones, those shared with you or the public ones, and organise them with labels."
+    }
+  ],
+  "maps-tour.filters.title": [
+    {
+      "type": 0,
+      "value": "Find your maps"
+    }
+  ],
+  "maps-tour.help.description": [
+    {
+      "type": 0,
+      "value": "Find support here, and take this tour again whenever you like."
+    }
+  ],
+  "maps-tour.help.title": [
+    {
+      "type": 0,
+      "value": "Need help?"
+    }
+  ],
+  "maps-tour.import.description": [
+    {
+      "type": 0,
+      "value": "Bring in maps made with other tools, such as FreeMind, MindManager, XMind or OPML outlines."
+    }
+  ],
+  "maps-tour.import.title": [
+    {
+      "type": 0,
+      "value": "Import your maps"
+    }
+  ],
+  "maps-tour.list.description": [
+    {
+      "type": 0,
+      "value": "Your maps are listed here. Open one to edit it, or use its menu to share, duplicate, label or export it."
+    }
+  ],
+  "maps-tour.list.title": [
+    {
+      "type": 0,
+      "value": "Your maps"
+    }
+  ],
+  "maps-tour.next": [
+    {
+      "type": 0,
+      "value": "Next"
+    }
+  ],
+  "maps-tour.previous": [
+    {
+      "type": 0,
+      "value": "Back"
+    }
+  ],
+  "maps-tour.progress": [
+    {
+      "type": 1,
+      "value": "current"
+    },
+    {
+      "type": 0,
+      "value": " of "
+    },
+    {
+      "type": 1,
+      "value": "total"
     }
   ],
   "maps.auth-required-default-message": [

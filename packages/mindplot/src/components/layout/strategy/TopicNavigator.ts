@@ -27,6 +27,10 @@ type Axis = 'x' | 'y';
 /** How far apart two topics are, at most, across an arrow for it to go from one to the other. */
 const ALIGNMENT_TOLERANCE = 30;
 
+/** The arrows do not go to a topic in a collapsed or hidden branch: it is not on the canvas. */
+const isOnCanvas = (topic: Topic): boolean =>
+  getCollapsedAncestorIds(topic).length === 0 && !topic.isInHiddenBranch();
+
 /**
  * The moves of the selection a layout builds its arrow keys from (LayoutStrategy.moveSelection).
  * Each one selects a topic and answers true, or false when there is none to go to.
@@ -52,7 +56,7 @@ class TopicNavigator {
     if (!parent) {
       return false;
     }
-    const siblings = parent.getChildren();
+    const siblings = parent.getShownChildren();
     let target = node;
     let dist: number | undefined;
     const nodeValue = axis === 'x' ? node.getPosition().x : node.getPosition().y;
@@ -111,7 +115,7 @@ class TopicNavigator {
 
   /** Selects the child of the central topic on that side closest to its height, else any child. */
   goToSideChild(node: Topic, side: 'LEFT' | 'RIGHT'): boolean {
-    const children = node.getChildren();
+    const children = node.getShownChildren();
     const [firstChild] = children;
     if (!firstChild) {
       return false;
@@ -152,7 +156,7 @@ class TopicNavigator {
    * on, among those on `preferredSide` of the map if it has any there.
    */
   goToChild(node: Topic, axis: Axis, preferredSide?: 'LEFT' | 'RIGHT'): boolean {
-    let candidates = node.getChildren();
+    let candidates = node.getShownChildren();
     if (preferredSide) {
       // x === 0 is the right half, as in MindmapStrategy.moveSelection; it used to count on both.
       const wanted = preferredSide === 'RIGHT' ? 1 : -1;
@@ -194,7 +198,7 @@ class TopicNavigator {
 
   /** Opens the branch of `node` if it is collapsed. False when it has no children to show. */
   expandChildren(node: Topic): boolean {
-    if (node.getChildren().length === 0) {
+    if (node.getShownChildren().length === 0) {
       return false;
     }
     if (node.areChildrenShrunken()) {
@@ -228,8 +232,7 @@ class TopicNavigator {
     let minAlignmentDistance: number | undefined;
 
     topics.forEach((candidate) => {
-      // A topic inside a collapsed branch is not on screen: the arrows do not go there.
-      if (candidate === node || getCollapsedAncestorIds(candidate).length > 0) {
+      if (candidate === node || !isOnCanvas(candidate)) {
         return;
       }
       const targetPos = candidate.getPosition();
@@ -278,8 +281,7 @@ class TopicNavigator {
     let minDistance = Number.POSITIVE_INFINITY;
 
     topics.forEach((candidate) => {
-      // A topic inside a collapsed branch is not on screen: the arrows do not go there.
-      if (candidate === node || getCollapsedAncestorIds(candidate).length > 0) {
+      if (candidate === node || !isOnCanvas(candidate)) {
         return;
       }
 

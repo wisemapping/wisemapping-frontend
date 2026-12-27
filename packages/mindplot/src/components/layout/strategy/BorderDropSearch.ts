@@ -58,7 +58,12 @@ abstract class BorderDropSearch implements DropSearch {
   constructor(topics: Topic[], draggedBranch: ReadonlySet<number>) {
     const candidates: Candidate[] = [];
     topics.forEach((topic, index) => {
-      if (draggedBranch.has(topic.getId()) || topic.areChildrenShrunken() || topic.isCollapsed()) {
+      if (
+        draggedBranch.has(topic.getId()) ||
+        topic.areChildrenShrunken() ||
+        topic.isCollapsed() ||
+        topic.isInHiddenBranch()
+      ) {
         return;
       }
       const { x, y } = topic.getPosition();

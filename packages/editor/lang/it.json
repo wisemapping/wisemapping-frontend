@@ -68,6 +68,63 @@
   "editor-panel.tooltip-topic-font-style": {
     "defaultMessage": "Stile del carattere"
   },
+  "editor-tour.add-topics.description": {
+    "defaultMessage": "Con un argomento selezionato, premi Tab per aggiungere un argomento figlio e Invio per aggiungere un argomento fratello. Usa le frecce per spostarti tra gli argomenti e trascina un argomento per spostarlo."
+  },
+  "editor-tour.add-topics.title": {
+    "defaultMessage": "Aggiungi le tue idee"
+  },
+  "editor-tour.central-topic.description": {
+    "defaultMessage": "Ogni mappa nasce da questo argomento. Selezionalo e inizia a scrivere per rinominarlo, oppure premi F2 o fai doppio clic per modificarne il testo."
+  },
+  "editor-tour.central-topic.title": {
+    "defaultMessage": "La tua idea centrale"
+  },
+  "editor-tour.close": {
+    "defaultMessage": "Chiudi il tour"
+  },
+  "editor-tour.done": {
+    "defaultMessage": "Fine"
+  },
+  "editor-tour.export.description": {
+    "defaultMessage": "Scarica la tua mappa come immagine o PDF, come documento di testo o Markdown, o in un formato che altri strumenti di mappe mentali sanno aprire."
+  },
+  "editor-tour.export.title": {
+    "defaultMessage": "Esporta la tua mappa"
+  },
+  "editor-tour.formatting.description": {
+    "defaultMessage": "Cambia colore, forma e carattere degli argomenti selezionati e aggiungi icone, immagini, note, collegamenti e relazioni."
+  },
+  "editor-tour.formatting.title": {
+    "defaultMessage": "Dai stile ai tuoi argomenti"
+  },
+  "editor-tour.layout.description": {
+    "defaultMessage": "Mostra la tua mappa come mappa mentale, albero o elenco. Puoi cambiarlo in qualsiasi momento e i tuoi argomenti restano come sono."
+  },
+  "editor-tour.layout.title": {
+    "defaultMessage": "Scegli un layout"
+  },
+  "editor-tour.next": {
+    "defaultMessage": "Avanti"
+  },
+  "editor-tour.previous": {
+    "defaultMessage": "Indietro"
+  },
+  "editor-tour.progress": {
+    "defaultMessage": "{current} di {total}"
+  },
+  "editor-tour.share.description": {
+    "defaultMessage": "Invita altre persone a visualizzare o modificare la tua mappa. Accanto puoi anche stamparla e pubblicarla sul web."
+  },
+  "editor-tour.share.title": {
+    "defaultMessage": "Condividi la tua mappa"
+  },
+  "editor-tour.visualization.description": {
+    "defaultMessage": "Ingrandisci, cerca un argomento, espandi o comprimi i rami e presenta la mappa come diapositive. Il pulsante della tastiera elenca tutte le scorciatoie."
+  },
+  "editor-tour.visualization.title": {
+    "defaultMessage": "Orientati nella mappa"
+  },
   "editor.edit-description-mobile": {
     "defaultMessage": "Le capacità di modifica delle mappe mentali sono limitate sui dispositivi mobili. Usa un browser desktop per le funzionalità complete dell'editor."
   },
@@ -328,6 +385,9 @@
   },
   "editor-panel.tooltip-relationship-style": {
     "defaultMessage": "Stile relazione"
+  },
+  "editor-panel.tooltip-task": {
+    "defaultMessage": "Attività"
   },
   "editor-panel.tooltip-unified-styling": {
     "defaultMessage": "Stile tema e connessioni"
@@ -722,8 +782,29 @@
   "shortcut-help-pane.zoom-wheel": {
     "defaultMessage": "Zoom avanti/indietro con la rotellina"
   },
+  "task-editor.close": {
+    "defaultMessage": "Chiudi"
+  },
+  "task-editor.derived": {
+    "defaultMessage": "Il progresso è calcolato dai suoi sottoargomenti."
+  },
+  "task-editor.due-date": {
+    "defaultMessage": "Scadenza"
+  },
+  "task-editor.is-task": {
+    "defaultMessage": "Attività"
+  },
+  "task-editor.priority": {
+    "defaultMessage": "Priorità"
+  },
+  "task-editor.priority-value": {
+    "defaultMessage": "Priorità {value}"
+  },
   "visualization-toolbar.tooltip-find-in-map": {
     "defaultMessage": "Cerca nella mappa"
+  },
+  "visualization-toolbar.tooltip-hide-completed": {
+    "defaultMessage": "Nascondi argomenti completati"
   },
   "find-in-map.placeholder": {
     "defaultMessage": "Cerca argomento..."
@@ -755,6 +836,9 @@
   "outline-editor.collapse": {
     "defaultMessage": "Comprimi"
   },
+  "outline-editor.due": {
+    "defaultMessage": "Scadenza: {date}"
+  },
   "outline-editor.expand": {
     "defaultMessage": "Espandi"
   },
@@ -778,6 +862,9 @@
   },
   "outline-editor.open-note": {
     "defaultMessage": "Apri la nota"
+  },
+  "outline-editor.overdue": {
+    "defaultMessage": "Scaduta: {date}"
   },
   "outline-editor.placeholder": {
     "defaultMessage": "Scrivi un argomento"
@@ -865,5 +952,11 @@
   },
   "visualization-toolbar.tooltip-present": {
     "defaultMessage": "Presenta"
+  },
+  "visualization-toolbar.tooltip-show-completed": {
+    "defaultMessage": "Mostra argomenti completati"
+  },
+  "shortcut-help-pane.toggle-task": {
+    "defaultMessage": "Rendi l'argomento un'attività, o annulla"
   }
 }

@@ -29,7 +29,7 @@ import FreeplaneExporter from '../../../src/components/export/FreeplaneExporter'
 import TextExporterFactory from '../../../src/components/export/TextExporterFactory';
 import FreeplaneImporter, {
   FREEPLANE_ICON_EMOJIS,
-  FREEPLANE_SVG_ICONS,
+  FREEPLANE_PROGRESS_ICONS,
 } from '../../../src/components/import/FreeplaneImporter';
 import TextImporterFactory from '../../../src/components/import/TextImporterFactory';
 import XMLSerializerFactory from '../../../src/components/persistence/XMLSerializerFactory';
@@ -222,7 +222,7 @@ describe('FreeplaneExporter', () => {
     internet_warning: 'messagebox_warning',
   };
 
-  test.each([...Object.keys(FREEPLANE_ICON_EMOJIS), ...Object.keys(FREEPLANE_SVG_ICONS)])(
+  test.each([...Object.keys(FREEPLANE_ICON_EMOJIS), ...Object.keys(FREEPLANE_PROGRESS_ICONS)])(
     'the Freeplane icon %p is exported back as a Freeplane builtin (BL5-241)',
     async (builtin) => {
       const freeplane = `<map version="freeplane 1.9.13"><node TEXT="Central" ID="ID_1"><node TEXT="A" ID="ID_2"><icon BUILTIN="${builtin}"/></node></node></map>`;
@@ -234,8 +234,8 @@ describe('FreeplaneExporter', () => {
         return topicByText(doc, 'A');
       };
       const iconsOf = (topic: Element): string[] =>
-        Array.from(topic.querySelectorAll(':scope > icon, :scope > eicon')).map(
-          (icon) => `${icon.tagName}:${icon.getAttribute('id')}`,
+        Array.from(topic.querySelectorAll(':scope > icon, :scope > eicon, :scope > task')).map(
+          (icon) => `${icon.tagName}:${icon.getAttribute('id') ?? icon.getAttribute('progress')}`,
         );
 
       const imported = await importXml(freeplane);

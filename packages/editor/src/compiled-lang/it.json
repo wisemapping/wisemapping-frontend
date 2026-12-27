@@ -323,6 +323,12 @@
       "value": "Stile relazione"
     }
   ],
+  "editor-panel.tooltip-task": [
+    {
+      "type": 0,
+      "value": "Attività"
+    }
+  ],
   "editor-panel.tooltip-topic-font-style": [
     {
       "type": 0,
@@ -333,6 +339,128 @@
     {
       "type": 0,
       "value": "Stile tema e connessioni"
+    }
+  ],
+  "editor-tour.add-topics.description": [
+    {
+      "type": 0,
+      "value": "Con un argomento selezionato, premi Tab per aggiungere un argomento figlio e Invio per aggiungere un argomento fratello. Usa le frecce per spostarti tra gli argomenti e trascina un argomento per spostarlo."
+    }
+  ],
+  "editor-tour.add-topics.title": [
+    {
+      "type": 0,
+      "value": "Aggiungi le tue idee"
+    }
+  ],
+  "editor-tour.central-topic.description": [
+    {
+      "type": 0,
+      "value": "Ogni mappa nasce da questo argomento. Selezionalo e inizia a scrivere per rinominarlo, oppure premi F2 o fai doppio clic per modificarne il testo."
+    }
+  ],
+  "editor-tour.central-topic.title": [
+    {
+      "type": 0,
+      "value": "La tua idea centrale"
+    }
+  ],
+  "editor-tour.close": [
+    {
+      "type": 0,
+      "value": "Chiudi il tour"
+    }
+  ],
+  "editor-tour.done": [
+    {
+      "type": 0,
+      "value": "Fine"
+    }
+  ],
+  "editor-tour.export.description": [
+    {
+      "type": 0,
+      "value": "Scarica la tua mappa come immagine o PDF, come documento di testo o Markdown, o in un formato che altri strumenti di mappe mentali sanno aprire."
+    }
+  ],
+  "editor-tour.export.title": [
+    {
+      "type": 0,
+      "value": "Esporta la tua mappa"
+    }
+  ],
+  "editor-tour.formatting.description": [
+    {
+      "type": 0,
+      "value": "Cambia colore, forma e carattere degli argomenti selezionati e aggiungi icone, immagini, note, collegamenti e relazioni."
+    }
+  ],
+  "editor-tour.formatting.title": [
+    {
+      "type": 0,
+      "value": "Dai stile ai tuoi argomenti"
+    }
+  ],
+  "editor-tour.layout.description": [
+    {
+      "type": 0,
+      "value": "Mostra la tua mappa come mappa mentale, albero o elenco. Puoi cambiarlo in qualsiasi momento e i tuoi argomenti restano come sono."
+    }
+  ],
+  "editor-tour.layout.title": [
+    {
+      "type": 0,
+      "value": "Scegli un layout"
+    }
+  ],
+  "editor-tour.next": [
+    {
+      "type": 0,
+      "value": "Avanti"
+    }
+  ],
+  "editor-tour.previous": [
+    {
+      "type": 0,
+      "value": "Indietro"
+    }
+  ],
+  "editor-tour.progress": [
+    {
+      "type": 1,
+      "value": "current"
+    },
+    {
+      "type": 0,
+      "value": " di "
+    },
+    {
+      "type": 1,
+      "value": "total"
+    }
+  ],
+  "editor-tour.share.description": [
+    {
+      "type": 0,
+      "value": "Invita altre persone a visualizzare o modificare la tua mappa. Accanto puoi anche stamparla e pubblicarla sul web."
+    }
+  ],
+  "editor-tour.share.title": [
+    {
+      "type": 0,
+      "value": "Condividi la tua mappa"
+    }
+  ],
+  "editor-tour.visualization.description": [
+    {
+      "type": 0,
+      "value": "Ingrandisci, cerca un argomento, espandi o comprimi i rami e presenta la mappa come diapositive. Il pulsante della tastiera elenca tutte le scorciatoie."
+    }
+  ],
+  "editor-tour.visualization.title": [
+    {
+      "type": 0,
+      "value": "Orientati nella mappa"
     }
   ],
   "editor.edit-description-mobile": [
@@ -733,6 +861,16 @@
       "value": "Comprimi"
     }
   ],
+  "outline-editor.due": [
+    {
+      "type": 0,
+      "value": "Scadenza: "
+    },
+    {
+      "type": 1,
+      "value": "date"
+    }
+  ],
   "outline-editor.expand": [
     {
       "type": 0,
@@ -823,6 +961,16 @@
     {
       "type": 0,
       "value": "Apri la nota"
+    }
+  ],
+  "outline-editor.overdue": [
+    {
+      "type": 0,
+      "value": "Scaduta: "
+    },
+    {
+      "type": 1,
+      "value": "date"
     }
   ],
   "outline-editor.placeholder": [
@@ -1397,6 +1545,12 @@
       "value": "Clic del mouse"
     }
   ],
+  "shortcut-help-pane.toggle-task": [
+    {
+      "type": 0,
+      "value": "Rendi l'argomento un'attività, o annulla"
+    }
+  ],
   "shortcut-help-pane.undo": [
     {
       "type": 0,
@@ -1425,6 +1579,46 @@
     {
       "type": 0,
       "value": "Zoom avanti/indietro con la rotellina"
+    }
+  ],
+  "task-editor.close": [
+    {
+      "type": 0,
+      "value": "Chiudi"
+    }
+  ],
+  "task-editor.derived": [
+    {
+      "type": 0,
+      "value": "Il progresso è calcolato dai suoi sottoargomenti."
+    }
+  ],
+  "task-editor.due-date": [
+    {
+      "type": 0,
+      "value": "Scadenza"
+    }
+  ],
+  "task-editor.is-task": [
+    {
+      "type": 0,
+      "value": "Attività"
+    }
+  ],
+  "task-editor.priority": [
+    {
+      "type": 0,
+      "value": "Priorità"
+    }
+  ],
+  "task-editor.priority-value": [
+    {
+      "type": 0,
+      "value": "Priorità "
+    },
+    {
+      "type": 1,
+      "value": "value"
     }
   ],
   "theme-editor.accept": [
@@ -1765,6 +1959,12 @@
       "value": "Cerca nella mappa"
     }
   ],
+  "visualization-toolbar.tooltip-hide-completed": [
+    {
+      "type": 0,
+      "value": "Nascondi argomenti completati"
+    }
+  ],
   "visualization-toolbar.tooltip-keyboard": [
     {
       "type": 0,
@@ -1775,6 +1975,12 @@
     {
       "type": 0,
       "value": "Presenta"
+    }
+  ],
+  "visualization-toolbar.tooltip-show-completed": [
+    {
+      "type": 0,
+      "value": "Mostra argomenti completati"
     }
   ],
   "visualization-toolbar.tooltip-switch-to-dark": [

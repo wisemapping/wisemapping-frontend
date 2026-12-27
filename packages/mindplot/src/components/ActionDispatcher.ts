@@ -15,6 +15,7 @@
  *   See the License for the specific language governing permissions and
  *   limitations under the License.
  */
+import type { TaskChange } from './model/TaskModel';
 import { $assert } from './util/assert';
 import type CommandContext from './CommandContext';
 import type { CanvasStyleType } from './model/CanvasStyleType';
@@ -88,6 +89,8 @@ export interface ActionDispatcherCommands {
   ) => void;
   changeFeatureToTopic: (topicId: number, featureId: number, attributes: FeatureAttributes) => void;
   removeFeatureFromTopic: (topicId: number, featureId: number) => void;
+  /** Changes the topics' tasks, making them tasks first; undefined makes them no longer tasks. */
+  changeTaskToTopic: (topicsIds: number[], change: TaskChange | undefined) => void;
 }
 
 /** A dispatcher with its commands: what a designer builds, and what getInstance returns. */

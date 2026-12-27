@@ -2607,6 +2607,12 @@
       "value": "Supporto"
     }
   ],
+  "help.take-tour": [
+    {
+      "type": 0,
+      "value": "Fai il tour"
+    }
+  ],
   "history.no-changes": [
     {
       "type": 0,
@@ -2961,6 +2967,104 @@
     {
       "type": 0,
       "value": "Aggiungi etichetta ai selezionati"
+    }
+  ],
+  "maps-tour.close": [
+    {
+      "type": 0,
+      "value": "Chiudi il tour"
+    }
+  ],
+  "maps-tour.create.description": [
+    {
+      "type": 0,
+      "value": "Inizia qui una nuova mappa mentale. Dalle un nome e si aprirà nell’editor."
+    }
+  ],
+  "maps-tour.create.title": [
+    {
+      "type": 0,
+      "value": "Crea una mappa"
+    }
+  ],
+  "maps-tour.done": [
+    {
+      "type": 0,
+      "value": "Fine"
+    }
+  ],
+  "maps-tour.filters.description": [
+    {
+      "type": 0,
+      "value": "Mostra solo le tue mappe, le preferite, quelle condivise con te o quelle pubbliche, e organizzale con le etichette."
+    }
+  ],
+  "maps-tour.filters.title": [
+    {
+      "type": 0,
+      "value": "Trova le tue mappe"
+    }
+  ],
+  "maps-tour.help.description": [
+    {
+      "type": 0,
+      "value": "Qui trovi supporto, e puoi rifare questo tour quando vuoi."
+    }
+  ],
+  "maps-tour.help.title": [
+    {
+      "type": 0,
+      "value": "Hai bisogno di aiuto?"
+    }
+  ],
+  "maps-tour.import.description": [
+    {
+      "type": 0,
+      "value": "Porta qui le mappe create con altri strumenti, come FreeMind, MindManager, XMind o schemi OPML."
+    }
+  ],
+  "maps-tour.import.title": [
+    {
+      "type": 0,
+      "value": "Importa le tue mappe"
+    }
+  ],
+  "maps-tour.list.description": [
+    {
+      "type": 0,
+      "value": "Qui trovi le tue mappe. Aprine una per modificarla, oppure usa il suo menu per condividerla, duplicarla, etichettarla o esportarla."
+    }
+  ],
+  "maps-tour.list.title": [
+    {
+      "type": 0,
+      "value": "Le tue mappe"
+    }
+  ],
+  "maps-tour.next": [
+    {
+      "type": 0,
+      "value": "Avanti"
+    }
+  ],
+  "maps-tour.previous": [
+    {
+      "type": 0,
+      "value": "Indietro"
+    }
+  ],
+  "maps-tour.progress": [
+    {
+      "type": 1,
+      "value": "current"
+    },
+    {
+      "type": 0,
+      "value": " di "
+    },
+    {
+      "type": 1,
+      "value": "total"
     }
   ],
   "maps.auth-required-default-message": [

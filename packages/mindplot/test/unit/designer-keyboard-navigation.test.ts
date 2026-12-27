@@ -67,6 +67,8 @@ const asTopic = (fake: Fake): any => ({
   __fake: fake,
   getPosition: () => ({ x: fake.x, y: fake.y }),
   getChildren: () => fake.children.map(asTopic),
+  getShownChildren: () => fake.children.map(asTopic),
+  isInHiddenBranch: () => false,
   getParent: () => (fake.parent ? asTopic(fake.parent) : undefined),
   isCentralTopic: () => fake.central,
   getOrientation: () => 'horizontal',

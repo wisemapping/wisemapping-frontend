@@ -85,6 +85,9 @@ class EventBusDispatcher {
     this._on('topicDisconect', this._topicDisconect.bind(this));
     this._on('topicConnected', this._topicConnected.bind(this));
     this._on('childShrinked', this._childShrinked.bind(this));
+    this._on('topicHidden', ({ node, hidden }) =>
+      this.getLayoutManager().updateHiddenState(node.getId(), hidden),
+    );
     this._on('forceLayout', this._forceLayout.bind(this));
   }
 
