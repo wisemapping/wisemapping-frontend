@@ -17,6 +17,7 @@
  */
 import Mindmap from '../../../src/components/model/Mindmap';
 import type NodeModel from '../../../src/components/model/NodeModel';
+import SvgImageIcon from '../../../src/components/SvgImageIcon';
 import TaskModel from '../../../src/components/model/TaskModel';
 import {
   addTask,
@@ -25,6 +26,7 @@ import {
   taskIconId,
   taskPercentage,
   taskProgressOf,
+  taskQuarterOf,
   taskStepOf,
 } from '../../../src/components/model/taskProgress';
 
@@ -95,21 +97,28 @@ describe('taskProgressOf', () => {
 
 describe('the steps of a task', () => {
   it.each([
-    [0, 0, 25, '0%'],
-    [0.4, 25, 50, '1%'],
-    [13, 25, 50, '13%'],
-    [33.33, 25, 50, '33%'],
-    [50, 50, 75, '50%'],
-    [60, 50, 75, '60%'],
-    [90, 75, 100, '90%'],
-    [99.6, 75, 100, '99%'],
-    [100, 100, 0, '100%'],
-  ])('%p is drawn as %p, goes on to %p and reads %p', (progress, step, next, label) => {
-    expect(taskStepOf(progress)).toBe(step);
-    expect(taskIconId(progress)).toBe(`task_${step}`);
-    expect(nextTaskStep(progress)).toBe(next);
-    expect(taskPercentage(progress)).toBe(label);
-  });
+    [0, 0, 0, 25, '0%'],
+    [0.4, 10, 25, 25, '1%'],
+    [13, 10, 25, 25, '13%'],
+    [23, 25, 25, 25, '23%'],
+    [25, 25, 25, 50, '25%'],
+    [33.33, 30, 25, 50, '33%'],
+    [45, 50, 50, 50, '45%'],
+    [50, 50, 50, 75, '50%'],
+    [65, 70, 75, 75, '65%'],
+    [90, 90, 75, 100, '90%'],
+    [99.6, 90, 75, 100, '99%'],
+    [100, 100, 100, 0, '100%'],
+  ])(
+    '%p is drawn as %p, is near the quarter %p, goes on to %p and reads %p',
+    (progress, step, quarter, next, label) => {
+      expect(taskStepOf(progress)).toBe(step);
+      expect(taskQuarterOf(progress)).toBe(quarter);
+      expect(taskIconId(progress)).toBe(`task_${step}`);
+      expect(nextTaskStep(progress)).toBe(next);
+      expect(taskPercentage(progress)).toBe(label);
+    },
+  );
 });
 
 describe('progressOfIcon', () => {
@@ -130,3 +139,12 @@ describe('progressOfIcon', () => {
     },
   );
 });
+
+it.each([0, 10, 20, 25, 30, 40, 50, 60, 70, 75, 80, 90, 100])(
+  'has an icon for %p%, which stands for it',
+  (progress) => {
+    expect(taskIconId(progress)).toBe(`task_${progress}`);
+    expect(progressOfIcon(`task_${progress}`)).toBe(progress);
+    expect(SvgImageIcon.getImageUrl(`task_${progress}`)).toContain(`task_${progress}`);
+  },
+);

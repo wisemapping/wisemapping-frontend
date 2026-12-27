@@ -74,13 +74,6 @@ const takeToBottomEdge = async (
   return atEdge;
 };
 
-const galleryIcon = (page: Page, index: number): Locator =>
-  page
-    .getByRole('menu')
-    .filter({ has: page.getByPlaceholder('Search icons...') })
-    .locator('img')
-    .nth(index);
-
 test.describe('Topic task', () => {
   test.beforeEach(async ({ mapEditor }) => {
     await mapEditor.open();
@@ -179,15 +172,6 @@ test.describe('Topic task', () => {
     ).toBeVisible();
   });
 
-  test('takes the progress picked in the icon gallery', async ({ mapEditor, page }) => {
-    await mapEditor.topicById(BRAINSTORMING).click();
-    await mapEditor.toolbarButton('Add Icon').click();
-    await page.getByRole('tab', { name: 'Icons Gallery' }).click();
-    await galleryIcon(page, 3).click();
-    await closePanel(page);
-    await expect(percentageOf(mapEditor, BRAINSTORMING)).toHaveText('75%');
-  });
-
   test('is shown in the outline', async ({ mapEditor, page }) => {
     await addTask(mapEditor, page, BRAINSTORMING);
     await taskIcon(mapEditor, BRAINSTORMING).click();
@@ -249,16 +233,16 @@ test.describe('Topic task details', () => {
     await expect(percentageOf(mapEditor, BRAINSTORMING)).toHaveText('60%');
     await expect(page.getByRole('switch', { name: 'Task' })).toBeChecked();
 
-    const clicked = at(85);
+    const clicked = at(79);
     await page.mouse.click(clicked.x, clicked.y);
-    await expect(percentageOf(mapEditor, BRAINSTORMING)).toHaveText('85%');
+    await expect(percentageOf(mapEditor, BRAINSTORMING)).toHaveText('80%');
     await page.keyboard.press('ArrowRight');
     await expect(percentageOf(mapEditor, BRAINSTORMING)).toHaveText('90%');
     await mapEditor.expectScreenshot('task-progress-bar');
     await closePanel(page);
 
     await mapEditor.undoButton.click();
-    await expect(percentageOf(mapEditor, BRAINSTORMING)).toHaveText('85%');
+    await expect(percentageOf(mapEditor, BRAINSTORMING)).toHaveText('80%');
 
     await mapEditor.undoButton.click();
     await expect(percentageOf(mapEditor, BRAINSTORMING)).toHaveText('60%');

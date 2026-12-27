@@ -24,7 +24,7 @@ import ContentType from '../ContentType';
 import FreemindExporter from './FreemindExporter';
 import type { FreemindArrowlink, FreemindNode } from './freemind/FreemindModel';
 import { FREEPLANE_ICON_EMOJIS } from '../import/FreeplaneImporter';
-import { taskProgressOf, taskStepOf } from '../model/taskProgress';
+import { taskProgressOf, taskQuarterOf } from '../model/taskProgress';
 
 // The same emoji can be written with or without the emoji variation selector (U+FE0F).
 const withoutVariationSelector = (emoji: string): string => emoji.replace(/️/g, '');
@@ -147,7 +147,7 @@ class FreeplaneExporter extends FreemindExporter {
   /** The Freeplane progress icon (0%, 25% ... 100%) of the progress the topic shows. */
   protected override progressBuiltin(mindmapTopic: INodeModel): string | undefined {
     const shown = taskProgressOf(mindmapTopic);
-    return shown && `${taskStepOf(shown.progress)}%`;
+    return shown && `${taskQuarterOf(shown.progress)}%`;
   }
 
   protected override buildArrowlink(
