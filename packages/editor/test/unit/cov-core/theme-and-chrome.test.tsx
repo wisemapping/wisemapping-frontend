@@ -242,35 +242,32 @@ describe('WarningDialog', () => {
   const capability = (mode: string, isMobile: boolean): Capability =>
     ({ mode, isMobile }) as unknown as Capability;
 
-  it('shows nothing on a desktop editor without a message', () => {
+  it('shows nothing on a desktop editor', () => {
     const { container } = render(
       <Providers>
-        <WarningDialog capability={capability('edition-owner', false)} message="" />
+        <WarningDialog capability={capability('edition-owner', false)} />
       </Providers>,
     );
     expect(container).toBeEmptyDOMElement();
   });
 
-  it('shows the lock message and closes on request', () => {
+  it('closes on request', () => {
     render(
       <Providers>
-        <WarningDialog
-          capability={capability('edition-owner', false)}
-          message="Locked by someone else"
-        />
+        <WarningDialog capability={capability('showcase', false)} />
       </Providers>,
     );
-    expect(screen.getByText('Locked by someone else')).toBeInTheDocument();
+    expect(screen.getByText(/showcases some of the mindmap editor/)).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: 'Close' }));
 
-    expect(screen.queryByText('Locked by someone else')).not.toBeInTheDocument();
+    expect(screen.queryByText(/showcases some of the mindmap editor/)).not.toBeInTheDocument();
   });
 
   it('warns mobile editors about the limited capabilities', () => {
     render(
       <Providers>
-        <WarningDialog capability={capability('edition-editor', true)} message="" />
+        <WarningDialog capability={capability('edition-editor', true)} />
       </Providers>,
     );
     expect(screen.getByText(/Limited mindmap edition capabilities/)).toBeInTheDocument();
@@ -279,7 +276,7 @@ describe('WarningDialog', () => {
   it('welcomes desktop visitors of the showcase', () => {
     render(
       <Providers>
-        <WarningDialog capability={capability('showcase', false)} message="" />
+        <WarningDialog capability={capability('showcase', false)} />
       </Providers>,
     );
     expect(
@@ -290,7 +287,7 @@ describe('WarningDialog', () => {
   it('welcomes mobile visitors of the showcase and mentions the limits', () => {
     render(
       <Providers>
-        <WarningDialog capability={capability('showcase', true)} message="" />
+        <WarningDialog capability={capability('showcase', true)} />
       </Providers>,
     );
     expect(screen.getByText(/Limited mindmap edition capabilties/)).toBeInTheDocument();
@@ -299,7 +296,7 @@ describe('WarningDialog', () => {
   it.each(['viewonly-public', 'viewonly-private'])('shows no mobile warning in %s mode', (mode) => {
     const { container } = render(
       <Providers>
-        <WarningDialog capability={capability(mode, true)} message="" />
+        <WarningDialog capability={capability(mode, true)} />
       </Providers>,
     );
     expect(container).toBeEmptyDOMElement();

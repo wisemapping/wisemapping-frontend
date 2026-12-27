@@ -86,8 +86,6 @@ const createMapInfo = (overrides: Partial<Record<keyof MapInfo, unknown>> = {}) 
     updateStarred: jest.fn(() => Promise.resolve()),
     updateTitle: jest.fn(() => Promise.resolve()),
     getCreatorFullName: () => 'Ada',
-    isLocked: () => false,
-    getLockedMessage: () => '',
     getZoom: () => 1,
     getId: () => '1',
     ...overrides,
@@ -103,14 +101,13 @@ const renderAppBar = (
     model?: Editor | undefined;
     mapInfo?: MapInfo;
     accountConfig?: React.ReactElement;
-    locked?: boolean;
     storage?: ReturnType<typeof createThemeStorage>;
   } = {},
 ) => {
   const onAction = jest.fn();
   const model = 'model' in props ? props.model : createModel().model;
   const mapInfo = props.mapInfo ?? createMapInfo();
-  const capability = new Capability(props.mode ?? 'edition-owner', props.locked ?? false);
+  const capability = new Capability(props.mode ?? 'edition-owner');
   const storage = props.storage ?? createThemeStorage();
   const view = render(
     <Providers storage={storage}>
@@ -279,13 +276,6 @@ describe('AppBar per capability', () => {
     fireEvent.click(signUp);
     error.mockRestore();
     expect(trackAppBarAction).toHaveBeenCalledWith('sign_up');
-  });
-
-  it('hides saving and publishing on a locked map', () => {
-    renderAppBar({ mode: 'edition-owner', locked: true });
-    expect(queryButton('Save (Ctrl+S)')).not.toBeInTheDocument();
-    expect(queryButton('Publish')).not.toBeInTheDocument();
-    expect(queryButton('Undo (Ctrl+Z)')).not.toBeInTheDocument();
   });
 
   it('disables map actions until there is a loaded map', () => {
@@ -477,7 +467,7 @@ describe('AppBar title', () => {
         <AppBar
           model={model}
           mapInfo={mapInfo}
-          capability={new Capability('edition-editor', false)}
+          capability={new Capability('edition-editor')}
           onAction={jest.fn()}
         />
       </Providers>,
@@ -495,7 +485,7 @@ describe('AppBar title', () => {
         <AppBar
           model={undefined}
           mapInfo={createMapInfo({ getTitle: () => 'Other Map' })}
-          capability={new Capability('edition-owner', false)}
+          capability={new Capability('edition-owner')}
           onAction={jest.fn()}
         />
       </Providers>,

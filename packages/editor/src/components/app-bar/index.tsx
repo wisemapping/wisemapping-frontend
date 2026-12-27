@@ -70,6 +70,8 @@ interface AppBarProps {
   capability: Capability;
   onAction: (type: ToolbarActionType) => void;
   accountConfig?: React.ReactElement | undefined;
+  /** The other people on the map, when it is shared with them. */
+  participants?: React.ReactElement | undefined;
 }
 
 const appBarDivisor = {
@@ -90,6 +92,7 @@ const AppBar = ({
   capability,
   onAction,
   accountConfig,
+  participants,
 }: AppBarProps): ReactElement => {
   const [isStarred, setIsStarred] = useState<undefined | boolean>(undefined);
   const [isEditingTitle, setIsEditingTitle] = useState<boolean>(false);
@@ -556,6 +559,10 @@ const AppBar = ({
         trackAppBarAction('theme_toggle');
         toggleMode();
       },
+    },
+    {
+      render: () => participants,
+      visible: participants !== undefined,
     },
     {
       render: () => (

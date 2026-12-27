@@ -227,6 +227,150 @@
       "value": "グリッド色"
     }
   ],
+  "collaboration.editing": [
+    {
+      "type": 0,
+      "value": "編集中"
+    }
+  ],
+  "collaboration.is-editing": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " さんが編集中です"
+    }
+  ],
+  "collaboration.joined": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " さんが参加しました"
+    }
+  ],
+  "collaboration.joined-together": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " 人が参加しました"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "collaboration.left": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " さんが退出しました"
+    }
+  ],
+  "collaboration.left-together": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " 人が退出しました"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "collaboration.load-latest": [
+    {
+      "type": 0,
+      "value": "最新バージョンを読み込む"
+    }
+  ],
+  "collaboration.nobody": [
+    {
+      "type": 0,
+      "value": "編集中の人はいません"
+    }
+  ],
+  "collaboration.outdated": [
+    {
+      "type": 0,
+      "value": "他の人がマップを変更しました。最後の変更は保存されていません。"
+    }
+  ],
+  "collaboration.outdated-by": [
+    {
+      "type": 0,
+      "value": "現在 "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " さんが編集しています。最後の変更は保存されていません。"
+    }
+  ],
+  "collaboration.people": [
+    {
+      "type": 0,
+      "value": "このマップを開いている人"
+    }
+  ],
+  "collaboration.show-everybody": [
+    {
+      "type": 0,
+      "value": "全員を表示"
+    }
+  ],
+  "collaboration.start-editing": [
+    {
+      "type": 0,
+      "value": "編集を開始"
+    }
+  ],
+  "collaboration.viewing": [
+    {
+      "type": 0,
+      "value": "閲覧中"
+    }
+  ],
+  "collaboration.you": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "（自分）"
+    }
+  ],
   "color-picker.color": [
     {
       "type": 0,

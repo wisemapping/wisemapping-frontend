@@ -22,12 +22,19 @@ import DesignerOptionsBuilder from './DesignerOptionsBuilder';
 import type EditorRenderMode from './EditorRenderMode';
 import type { SaveOptions } from './PersistenceManager';
 import type PersistenceManager from './PersistenceManager';
+import type Mindmap from './model/Mindmap';
 import type WidgetBuilder from './WidgetBuilder';
 import mindplotStyles from './styles/mindplot-styles';
 import { $notify } from './model/ToolbarNotifier';
 import { $msg } from './Messages';
 import LocalStorageManager from './LocalStorageManager';
 import ThemeFactory from './theme/ThemeFactory';
+
+/**
+ * How refreshMap() ended: the map shows the saved version; the version could not be downloaded, and
+ * the map is as it was; or it could not be applied, and the map has to be loaded again.
+ */
+export type RefreshResult = 'updated' | 'unreachable' | 'failed';
 
 // Without a DOM (a server render or a worker importing mindplot) there is no HTMLElement to
 // extend: the class then extends Object, and is never registered or instantiated.
@@ -54,6 +61,10 @@ class MindplotWebComponent extends HTMLElementBase {
   private _revision: number;
 
   private _isLoaded: boolean;
+
+  private _savingDisabled: boolean;
+
+  private _lastSaveTime: number | undefined;
 
   private loadMaterialIconsFont(): void {
     // Check if Material Icons font is already loaded
@@ -140,6 +151,7 @@ class MindplotWebComponent extends HTMLElementBase {
     this._shadowRoot.appendChild(wrapper);
     this._isLoaded = false;
     this._saveRequired = false;
+    this._savingDisabled = false;
     this._revision = 0;
   }
 
@@ -211,7 +223,7 @@ class MindplotWebComponent extends HTMLElementBase {
   /**
    * Disposes the designer once the element has left the page. A move (removed and inserted
    * again in the same task) keeps it. The designer and its persistence stay reachable, so that
-   * pending changes can still be saved and the map unlocked.
+   * pending changes can still be saved.
    */
   disconnectedCallback(): void {
     queueMicrotask(() => {
@@ -248,6 +260,11 @@ class MindplotWebComponent extends HTMLElementBase {
     return this._saveRequired;
   }
 
+  /** When a save of this component last succeeded, in milliseconds since the epoch. */
+  getLastSaveTime(): number | undefined {
+    return this._lastSaveTime;
+  }
+
   loadMap(id: string): Promise<void> {
     this._isLoaded = false;
     this.setSaveRequired(false);
@@ -258,10 +275,39 @@ class MindplotWebComponent extends HTMLElementBase {
   }
 
   /**
+   * Shows the version of the map that is saved now, somebody else's, updating only what differs
+   * (see Designer.applyRemoteChanges). There is nothing to save after it.
+   */
+  async refreshMap(id: string): Promise<RefreshResult> {
+    let next: Mindmap;
+    try {
+      next = await this.getPersistence().load(id);
+    } catch (error) {
+      console.warn('The saved version of the map could not be loaded:', error);
+      return 'unreachable';
+    }
+
+    const saveRequired = this.getSaveRequired();
+    try {
+      await this.getDesigner().applyRemoteChanges(next);
+    } catch (error) {
+      console.error('The map could not be updated with its saved version:', error);
+      return 'failed';
+    }
+    this.setSaveRequired(saveRequired);
+    return 'updated';
+  }
+
+  /** From now on nothing is saved: the map changed elsewhere, and this copy would overwrite it. */
+  disableSaving(): void {
+    this._savingDisabled = true;
+  }
+
+  /**
    * @param options.urgent a flush (e.g. when leaving the editor): skips the save rate limit.
    */
   save(saveHistory: boolean, options?: SaveOptions): Promise<void> {
-    if (!saveHistory && !this.getSaveRequired()) {
+    if (this._savingDisabled || (!saveHistory && !this.getSaveRequired())) {
       return Promise.resolve();
     }
     console.log('Saving...');
@@ -284,6 +330,7 @@ class MindplotWebComponent extends HTMLElementBase {
           saveHistory,
           {
             onSuccess: () => {
+              this._lastSaveTime = Date.now();
               if (saveHistory) {
                 $notify($msg('SAVE_COMPLETE'));
               }
@@ -311,18 +358,6 @@ class MindplotWebComponent extends HTMLElementBase {
         send();
       }
     });
-  }
-
-  unlockMap(): Promise<void> {
-    const mindmap = this._designer?.findMindmap();
-    const persistenceManager = this.getPersistence();
-
-    // If the map could not be loaded, partial map load could happen.
-    const mapId = mindmap?.getId();
-    if (mapId) {
-      return Promise.resolve(persistenceManager.unlockMap(mapId));
-    }
-    return Promise.resolve();
   }
 }
 

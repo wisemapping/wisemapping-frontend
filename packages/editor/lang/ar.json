@@ -961,5 +961,50 @@
   },
   "shortcut-help-pane.toggle-task": {
     "defaultMessage": "جعل الموضوع مهمة أو إلغاء ذلك"
+  },
+  "collaboration.joined": {
+    "defaultMessage": "انضم {name}"
+  },
+  "collaboration.left": {
+    "defaultMessage": "غادر {name}"
+  },
+  "collaboration.joined-together": {
+    "defaultMessage": "{count, plural, two {انضم شخصان} one {انضم شخص واحد} few {انضم # أشخاص} many {انضم # شخصًا} other {انضم # شخص}}"
+  },
+  "collaboration.left-together": {
+    "defaultMessage": "{count, plural, two {غادر شخصان} one {غادر شخص واحد} few {غادر # أشخاص} many {غادر # شخصًا} other {غادر # شخص}}"
+  },
+  "collaboration.you": {
+    "defaultMessage": "{name} (أنت)"
+  },
+  "collaboration.editing": {
+    "defaultMessage": "يحرر"
+  },
+  "collaboration.viewing": {
+    "defaultMessage": "يشاهد"
+  },
+  "collaboration.people": {
+    "defaultMessage": "الأشخاص على هذه الخريطة"
+  },
+  "collaboration.show-everybody": {
+    "defaultMessage": "عرض الجميع"
+  },
+  "collaboration.outdated-by": {
+    "defaultMessage": "{name} يحرر الخريطة الآن. لم يتم حفظ تغييراتك الأخيرة."
+  },
+  "collaboration.outdated": {
+    "defaultMessage": "غيّر شخص آخر الخريطة. لم يتم حفظ تغييراتك الأخيرة."
+  },
+  "collaboration.load-latest": {
+    "defaultMessage": "تحميل أحدث إصدار"
+  },
+  "collaboration.nobody": {
+    "defaultMessage": "لا أحد يحرر"
+  },
+  "collaboration.is-editing": {
+    "defaultMessage": "{name} يحرر الخريطة"
+  },
+  "collaboration.start-editing": {
+    "defaultMessage": "بدء التحرير"
   }
 }

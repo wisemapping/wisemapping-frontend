@@ -961,5 +961,50 @@
   },
   "shortcut-help-pane.toggle-task": {
     "defaultMessage": "トピックをタスクにする／解除する"
+  },
+  "collaboration.joined": {
+    "defaultMessage": "{name} さんが参加しました"
+  },
+  "collaboration.left": {
+    "defaultMessage": "{name} さんが退出しました"
+  },
+  "collaboration.joined-together": {
+    "defaultMessage": "{count, plural, other {# 人が参加しました}}"
+  },
+  "collaboration.left-together": {
+    "defaultMessage": "{count, plural, other {# 人が退出しました}}"
+  },
+  "collaboration.you": {
+    "defaultMessage": "{name}（自分）"
+  },
+  "collaboration.editing": {
+    "defaultMessage": "編集中"
+  },
+  "collaboration.viewing": {
+    "defaultMessage": "閲覧中"
+  },
+  "collaboration.people": {
+    "defaultMessage": "このマップを開いている人"
+  },
+  "collaboration.show-everybody": {
+    "defaultMessage": "全員を表示"
+  },
+  "collaboration.outdated-by": {
+    "defaultMessage": "現在 {name} さんが編集しています。最後の変更は保存されていません。"
+  },
+  "collaboration.outdated": {
+    "defaultMessage": "他の人がマップを変更しました。最後の変更は保存されていません。"
+  },
+  "collaboration.load-latest": {
+    "defaultMessage": "最新バージョンを読み込む"
+  },
+  "collaboration.nobody": {
+    "defaultMessage": "編集中の人はいません"
+  },
+  "collaboration.is-editing": {
+    "defaultMessage": "{name} さんが編集中です"
+  },
+  "collaboration.start-editing": {
+    "defaultMessage": "編集を開始"
   }
 }

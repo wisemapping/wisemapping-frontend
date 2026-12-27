@@ -71,10 +71,9 @@ export const useEditor = ({
   const widgetBuilderRef = useRef<WidgetBuilder>(new DefaultWidgetBuilder());
 
   // Memoize capability to avoid recreating on every render
-  // Since options and mapInfo are required props, capability will always be defined
   const capability = useMemo(() => {
-    return new Capability(options.mode, mapInfo.isLocked());
-  }, [options.mode, mapInfo]);
+    return new Capability(options.mode);
+  }, [options.mode]);
 
   // Wrap persistence manager with BootstrapPersistenceManager if bootstrapXML is provided
   // BootstrapPersistenceManager requires XML to be mandatory

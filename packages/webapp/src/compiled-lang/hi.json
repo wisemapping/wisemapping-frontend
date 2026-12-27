@@ -923,18 +923,6 @@
       "value": "सभी"
     }
   ],
-  "admin.lock-status": [
-    {
-      "type": 0,
-      "value": "लॉक स्थिति"
-    }
-  ],
-  "admin.locked": [
-    {
-      "type": 0,
-      "value": "लॉक"
-    }
-  ],
   "admin.maps.clean-tooltip": [
     {
       "type": 0,
@@ -1033,30 +1021,6 @@
     {
       "type": 0,
       "value": "स्पैम"
-    }
-  ],
-  "admin.maps.locked-by": [
-    {
-      "type": 1,
-      "value": "user"
-    },
-    {
-      "type": 0,
-      "value": " द्वारा लॉक किया गया"
-    }
-  ],
-  "admin.maps.locked-tooltip": [
-    {
-      "type": 0,
-      "value": "वर्तमान में "
-    },
-    {
-      "type": 1,
-      "value": "user"
-    },
-    {
-      "type": 0,
-      "value": " द्वारा संपादित किया जा रहा है"
     }
   ],
   "admin.maps.mark-as-not-spam": [
@@ -1277,18 +1241,6 @@
     {
       "type": 0,
       "value": "शीर्षक"
-    }
-  ],
-  "admin.maps.unknown-user": [
-    {
-      "type": 0,
-      "value": "अज्ञात उपयोगकर्ता"
-    }
-  ],
-  "admin.maps.unlocked-tooltip": [
-    {
-      "type": 0,
-      "value": "वर्तमान में संपादित नहीं किया जा रहा है"
     }
   ],
   "admin.maps.view-xml": [
@@ -1835,12 +1787,6 @@
     {
       "type": 0,
       "value": "सिस्टम जानकारी"
-    }
-  ],
-  "admin.unlocked": [
-    {
-      "type": 0,
-      "value": "अनलॉक"
     }
   ],
   "admin.unsuspend-user": [

@@ -1,0 +1,389 @@
+/*
+ *    Copyright [2007-2025] [wisemapping]
+ *
+ *   Licensed under WiseMapping Public License, Version 1.0 (the "License").
+ *   It is basically the Apache License, Version 2.0 (the "License") plus the
+ *   "powered by wisemapping" text requirement on every single page;
+ *   you may not use this file except in compliance with the License.
+ *   You may obtain a copy of the license at
+ *
+ *       https://github.com/wisemapping/wisemapping-open-source/blob/main/LICENSE.md
+ *
+ *   Unless required by applicable law or agreed to in writing, software
+ *   distributed under the License is distributed on an "AS IS" BASIS,
+ *   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ *   See the License for the specific language governing permissions and
+ *   limitations under the License.
+ */
+
+import type {
+  Collaboration,
+  DesignerView,
+  ParticipantCursor,
+  PositionType,
+} from '@wisemapping/editor';
+import type { ConnectToRoom, Joined, Presence, RoomConnection, RoomCursor } from './room';
+import { MapRefresher, type FollowedMap } from './MapRefresher';
+
+/** How long to wait for the room before the map is opened without it. */
+export const JOIN_TIMEOUT_MS = 3000;
+
+/** The longest that leaving the page waits for the last save and for the server. */
+export const LEAVE_TIMEOUT_MS = 3000;
+
+/** Alone on the map nobody sees the cursor: it only tells the server that the editor is active. */
+export const ALONE_CURSOR_MS = 60000;
+
+/** What the session asks of the editor of the map (its model). */
+export type EditedMap = FollowedMap & {
+  hasUnsavedChanges: () => boolean;
+  getLastSaveTime: () => number | undefined;
+  abandonChanges: () => void;
+  flushPendingChangesOnce: () => Promise<void>;
+  getDesigner: () => { captureView: () => DesignerView };
+};
+
+/**
+ * The map as it is open on the page. A canvas is built either to edit or to view, so changing from
+ * one to the other opens the map again: a new `generation`.
+ */
+export type MapCopy = {
+  generation: number;
+  editing: boolean;
+  /** Whether the map that came with the page can be used, or has to be downloaded again. */
+  reusesLoadedMap: boolean;
+  /** Somebody else changed the map: what this copy has is not saved any more. */
+  outdated: boolean;
+  /** What part of the map was seen before opening it again. */
+  view: DesignerView | undefined;
+};
+
+export type SessionState = {
+  /** Undefined while the room is being entered. */
+  copy: MapCopy | undefined;
+  /** Undefined without a room. */
+  collaboration: Collaboration | undefined;
+};
+
+type SessionOptions = {
+  mapId: number;
+  /** Whether the role of the user on the map lets them edit it: used while there is no room. */
+  canEdit: boolean;
+  /** The `lastModificationTime` of the map that came with the page. */
+  loadedVersion: string | undefined;
+  connect: ConnectToRoom;
+};
+
+/**
+ * A map open next to other people: decides whether this page edits it or views it.
+ *
+ * Only one account edits at a time, the one the server says. The rest see the map change with each
+ * of its saves. The server checks every save, so this only decides what the page offers.
+ */
+export class MapSession {
+  private readonly options: SessionOptions;
+
+  private connection: RoomConnection | undefined;
+
+  private joinTimer: number | undefined;
+
+  private joined: Joined | undefined;
+
+  private presence: Presence | undefined;
+
+  private copy: MapCopy | undefined;
+
+  /** The version of the map being edited. */
+  private version: string | undefined;
+
+  private disconnectedAt: number | undefined;
+
+  private model: EditedMap | undefined;
+
+  /** The last model there was: the page may drop it before the session stops. */
+  private lastModel: EditedMap | undefined;
+
+  private refresher: MapRefresher | undefined;
+
+  private state: SessionState = { copy: undefined, collaboration: undefined };
+
+  private leaving: Promise<void> | undefined;
+
+  private readonly listeners = new Set<() => void>();
+
+  private readonly cursorListeners = new Set<(cursor: ParticipantCursor) => void>();
+
+  /** The cursors shown: they are hidden when the connection is lost. */
+  private readonly cursors = new Map<string, RoomCursor>();
+
+  private lastCursor: { position: PositionType | undefined; at: number } | undefined;
+
+  private cursorSentAt = 0;
+
+  constructor(options: SessionOptions) {
+    this.options = options;
+    this.version = options.loadedVersion;
+  }
+
+  subscribe = (listener: () => void): (() => void) => {
+    this.listeners.add(listener);
+    return () => {
+      this.listeners.delete(listener);
+    };
+  };
+
+  getState = (): SessionState => this.state;
+
+  start(): void {
+    this.joinTimer = window.setTimeout(this.openWithoutRoom, JOIN_TIMEOUT_MS);
+    this.connection = this.options.connect(this.options.mapId, {
+      joined: (joined) => this.onJoined(joined),
+      presence: (presence) => this.onPresence(presence),
+      saved: (version) => this.onSaved(version),
+      cursor: (cursor) => this.onCursor(cursor),
+      disconnected: () => this.onDisconnected(),
+      closed: () => this.onClosed(),
+    });
+  }
+
+  /**
+   * The page is left: the pending changes are saved, and then the map is free for the rest.
+   * Resolves once it is done, or after a while: it never keeps the user on the page.
+   */
+  stop(): Promise<void> {
+    this.leaving ??= this.leave();
+    return Promise.race([
+      this.leaving,
+      new Promise<void>((resolve) => {
+        window.setTimeout(resolve, LEAVE_TIMEOUT_MS);
+      }),
+    ]);
+  }
+
+  private async leave(): Promise<void> {
+    window.clearTimeout(this.joinTimer);
+    this.refresher?.stop();
+    await this.lastModel?.flushPendingChangesOnce();
+    await this.connection?.leave();
+  }
+
+  /** The editor of the current copy, once built; undefined as it goes away. */
+  setModel(model: EditedMap | undefined): void {
+    if (model === this.model) {
+      return;
+    }
+    this.model = model;
+    this.lastModel = model ?? this.lastModel;
+    this.refresher?.stop();
+    this.refresher =
+      model && this.copy && !this.copy.editing
+        ? new MapRefresher(model, String(this.options.mapId), () => this.open(false))
+        : undefined;
+  }
+
+  /** The current copy has loaded its map. */
+  mapLoaded(): void {
+    this.refresher?.loaded();
+  }
+
+  private readonly startEditing = (): void => this.connection?.claim();
+
+  private readonly loadLatest = (): void => this.open(this.isEditor());
+
+  private readonly sendCursor = (position: PositionType | undefined): void => {
+    const now = Date.now();
+    this.lastCursor = { position, at: now };
+    const alone = (this.presence?.people.length ?? 0) < 2;
+    if (alone && (position === undefined || now - this.cursorSentAt < ALONE_CURSOR_MS)) {
+      return;
+    }
+    this.cursorSentAt = now;
+    this.connection?.moveCursor(position);
+  };
+
+  private readonly subscribeCursors = (
+    listener: (cursor: ParticipantCursor) => void,
+  ): (() => void) => {
+    this.cursorListeners.add(listener);
+    this.cursors.forEach((cursor) => listener(cursor));
+    return () => {
+      this.cursorListeners.delete(listener);
+    };
+  };
+
+  private onJoined(joined: Joined): void {
+    window.clearTimeout(this.joinTimer);
+    const isBack = this.joined !== undefined || this.copy !== undefined;
+    this.joined = joined;
+    // The answer is newer than any presence of the previous connection, whatever its version.
+    this.presence = joined.presence;
+    const editing = this.isEditor();
+    const version = joined.lastModificationTime;
+
+    if (!this.copy) {
+      // With others there, somebody may be saving right now: the map is downloaded once in the room.
+      const alone = joined.presence.people.length < 2;
+      this.open(editing, alone && version !== undefined && version === this.version);
+      this.version = version;
+      return;
+    }
+
+    if (isBack && this.copy.editing && !this.copy.outdated && editing) {
+      // Back as the editor. The map may have been edited by somebody else in the meantime.
+      const lastSave = this.model?.getLastSaveTime();
+      const savedMeanwhile =
+        lastSave !== undefined &&
+        this.disconnectedAt !== undefined &&
+        lastSave >= this.disconnectedAt;
+      if (version !== this.version && !savedMeanwhile) {
+        this.version = version;
+        this.giveUpCopy(true);
+        return;
+      }
+    }
+    this.version = version;
+    this.disconnectedAt = undefined;
+    this.refresher?.request();
+    this.follow();
+  }
+
+  private onPresence(presence: Presence): void {
+    // Before the answer to entering, it does not tell which of the people is the user.
+    if (!this.joined || !this.presence || presence.version <= this.presence.version) {
+      return;
+    }
+    const known = this.presence.people.map(({ id }) => id);
+    this.presence = presence;
+    this.follow();
+
+    // Whoever comes sees the pointer where it is, without waiting for it to move.
+    const { lastCursor } = this;
+    if (
+      lastCursor?.position &&
+      Date.now() - lastCursor.at < ALONE_CURSOR_MS &&
+      presence.people.some(({ id }) => !known.includes(id))
+    ) {
+      this.connection?.moveCursor(lastCursor.position);
+    }
+  }
+
+  private onSaved(version: string | undefined): void {
+    this.version = version;
+    this.refresher?.request();
+  }
+
+  private onCursor(cursor: RoomCursor): void {
+    if (cursor.cursorId === this.joined?.cursorId) {
+      return;
+    }
+    if (cursor.position) {
+      this.cursors.set(cursor.cursorId, cursor);
+    } else {
+      this.cursors.delete(cursor.cursorId);
+    }
+    this.cursorListeners.forEach((listener) => listener(cursor));
+  }
+
+  private onDisconnected(): void {
+    this.disconnectedAt ??= Date.now();
+    this.hideCursors();
+  }
+
+  private onClosed(): void {
+    window.clearTimeout(this.joinTimer);
+    this.hideCursors();
+    this.joined = undefined;
+    this.presence = undefined;
+    if (this.copy) {
+      this.changed();
+    } else {
+      this.openWithoutRoom();
+    }
+  }
+
+  private hideCursors(): void {
+    [...this.cursors.values()].forEach((cursor) => {
+      this.onCursor({ ...cursor, position: undefined });
+    });
+  }
+
+  /** As before there were rooms. The map is downloaded: the one of the page may be minutes old. */
+  private readonly openWithoutRoom = (): void => {
+    if (!this.copy) {
+      this.open(this.options.canEdit);
+    }
+  };
+
+  private me() {
+    return this.presence?.people.find(({ id }) => id === this.joined?.personId);
+  }
+
+  /** Whether the server says that the user is who edits the map. */
+  private isEditor(): boolean {
+    return this.me()?.editing ?? false;
+  }
+
+  /** Edits or views the map as the presence says. */
+  private follow(): void {
+    const { copy } = this;
+    if (copy && !copy.outdated && this.me() && copy.editing !== this.isEditor()) {
+      if (copy.editing) {
+        this.giveUpCopy(false);
+      } else {
+        this.open(true);
+      }
+      return;
+    }
+    this.changed();
+  }
+
+  /**
+   * The copy edited is not the map any more. With nothing pending it is opened again; otherwise it
+   * stays, for the user to keep what is not saved, and nothing of it is saved from now on.
+   */
+  private giveUpCopy(editing: boolean): void {
+    if (this.copy && this.model?.hasUnsavedChanges()) {
+      this.model.abandonChanges();
+      this.copy = { ...this.copy, outdated: true };
+      this.changed();
+    } else {
+      this.open(editing);
+    }
+  }
+
+  private open(editing: boolean, reusesLoadedMap = false): void {
+    const { copy, model } = this;
+    this.copy = {
+      generation: (copy?.generation ?? 0) + 1,
+      editing,
+      reusesLoadedMap,
+      outdated: false,
+      view: model?.isMapLoadded() ? model.getDesigner().captureView() : copy?.view,
+    };
+    this.changed();
+  }
+
+  private changed(): void {
+    this.state = { copy: this.copy, collaboration: this.describe() };
+    this.listeners.forEach((listener) => listener());
+  }
+
+  private describe(): Collaboration | undefined {
+    const { presence, joined, copy } = this;
+    if (!presence || !joined || !copy) {
+      return undefined;
+    }
+    const canStart = presence.seat === 'FREE' && !copy.editing && this.me()?.canEdit;
+    return {
+      people: presence.people,
+      me: joined.personId,
+      status: copy.outdated ? 'outdated' : copy.editing ? 'editing' : 'viewing',
+      seat: presence.seat === 'FREE' ? 'free' : presence.seat === 'HELD' ? 'held' : 'leaving',
+      editorName: presence.editor,
+      startEditing: canStart ? this.startEditing : undefined,
+      loadLatest: this.loadLatest,
+      sendCursor: this.sendCursor,
+      subscribeCursors: this.subscribeCursors,
+    };
+  }
+}

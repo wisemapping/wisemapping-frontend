@@ -160,6 +160,10 @@ export default defineConfig(({ mode }) => {
         '/api': {
           target: 'http://localhost:8080',
           changeOrigin: true,
+          // The live room of a map (/api/ws) is a WebSocket. The API only accepts one from its own
+          // origin, or from those it is configured with.
+          ws: true,
+          rewriteWsOrigin: true,
         },
       },
     },

@@ -41,6 +41,8 @@ export type SaveEvents = {
 export type SaveOptions = {
   // A flush (e.g. when leaving the editor): sent as soon as no other save is in flight.
   urgent?: boolean;
+  // Other people follow the map as it is edited: sent at most a second after the previous save.
+  live?: boolean;
 };
 
 abstract class PersistenceManager {
@@ -112,8 +114,6 @@ abstract class PersistenceManager {
     events?: SaveEvents,
     options?: SaveOptions,
   ): void;
-
-  abstract unlockMap(mapId: string): void | Promise<void>;
 
   static loadFromDom(mapId: string, mapDom: Document) {
     $assert(mapId, 'mapId can not be null');

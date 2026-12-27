@@ -51,7 +51,7 @@ describe('MindplotWebComponent', () => {
   let component: MindplotWebComponent;
   let handlers: Record<string, Array<() => void>>;
   let mindmap: { getId: () => string } | null;
-  let persistence: { save: jest.Mock; unlockMap: jest.Mock };
+  let persistence: { save: jest.Mock };
   let dispose: jest.Mock;
   let presentation: { withOriginalState: jest.Mock } | undefined;
 
@@ -74,7 +74,7 @@ describe('MindplotWebComponent', () => {
   beforeEach(() => {
     handlers = {};
     mindmap = { getId: () => '1' };
-    persistence = { save: jest.fn(), unlockMap: jest.fn() };
+    persistence = { save: jest.fn() };
     dispose = jest.fn();
     presentation = undefined;
 
@@ -99,6 +99,52 @@ describe('MindplotWebComponent', () => {
     jest.restoreAllMocks();
   });
 
+  describe('a map that somebody else edits', () => {
+    let load: jest.Mock;
+    let applyRemoteChanges: jest.Mock;
+
+    beforeEach(() => {
+      build('edition-viewer');
+      fire('loadSuccess');
+      load = jest.fn().mockResolvedValue('next');
+      Object.assign(persistence, { load });
+      applyRemoteChanges = jest.fn().mockImplementation(async () => fire('modelUpdate'));
+      Object.assign(component.getDesigner(), { applyRemoteChanges });
+    });
+
+    it('shows the saved version, and has nothing to save after it', async () => {
+      await expect(component.refreshMap('1')).resolves.toBe('updated');
+
+      expect(load).toHaveBeenCalledWith('1');
+      expect(applyRemoteChanges).toHaveBeenCalledWith('next');
+      expect(component.getSaveRequired()).toBe(false);
+    });
+
+    it('stays as it is when the saved version can not be downloaded', async () => {
+      jest.spyOn(console, 'warn').mockImplementation(() => undefined);
+      load.mockRejectedValue(new Error('offline'));
+
+      await expect(component.refreshMap('1')).resolves.toBe('unreachable');
+      expect(applyRemoteChanges).not.toHaveBeenCalled();
+    });
+
+    it('tells when the saved version can not be applied', async () => {
+      jest.spyOn(console, 'error').mockImplementation(() => undefined);
+      applyRemoteChanges.mockRejectedValue(new Error('unexpected'));
+
+      await expect(component.refreshMap('1')).resolves.toBe('failed');
+    });
+
+    it('saves nothing once saving is disabled, not even on request', async () => {
+      fire('modelUpdate');
+      component.disableSaving();
+
+      await component.save(false);
+      await component.save(true);
+      expect(persistence.save).not.toHaveBeenCalled();
+    });
+  });
+
   describe('save (D4)', () => {
     const startSave = (): { promise: Promise<void>; events: SaveEvents } => {
       const promise = component.save(false);
@@ -115,8 +161,10 @@ describe('MindplotWebComponent', () => {
 
     it('clears the dirty flag when nothing changed during the save', async () => {
       const { promise, events } = startSave();
+      expect(component.getLastSaveTime()).toBeUndefined();
       events.onSuccess();
       await promise;
+      expect(component.getLastSaveTime()).toEqual(expect.any(Number));
 
       expect(component.getSaveRequired()).toBe(false);
     });
@@ -179,43 +227,6 @@ describe('MindplotWebComponent', () => {
     });
   });
 
-  describe('unlockMap (B-UNLOCK)', () => {
-    it('does not throw when the map could not be loaded', () => {
-      build('edition-owner');
-      mindmap = null;
-
-      expect(() => component.unlockMap()).not.toThrow();
-      expect(persistence.unlockMap).not.toHaveBeenCalled();
-    });
-
-    it('unlocks a loaded map', () => {
-      build('edition-owner');
-
-      component.unlockMap();
-      expect(persistence.unlockMap).toHaveBeenCalledWith('1');
-    });
-
-    it('returns the unlock request so a caller can wait for it (B-FIREFORGET)', async () => {
-      build('edition-owner');
-      let settle: () => void = () => undefined;
-      persistence.unlockMap.mockReturnValue(
-        new Promise<void>((resolve) => {
-          settle = resolve;
-        }),
-      );
-
-      let done = false;
-      const result = component.unlockMap().then(() => {
-        done = true;
-      });
-      await Promise.resolve();
-      expect(done).toBe(false);
-      settle();
-      await result;
-      expect(done).toBe(true);
-    });
-  });
-
   describe('default persistence (BL5-27)', () => {
     it('falls back to a LocalStorageManager when no persistence is given', () => {
       component.setAttribute('mode', 'edition-owner');
@@ -228,14 +239,12 @@ describe('MindplotWebComponent', () => {
   });
 
   describe('persistence (BL5-36)', () => {
-    it('saves and unlocks through the persistence it was built with', () => {
+    it('saves through the persistence it was built with', () => {
       build('edition-owner');
 
       component.save(true);
-      component.unlockMap();
 
       expect(persistence.save).toHaveBeenCalledTimes(1);
-      expect(persistence.unlockMap).toHaveBeenCalledWith('1');
     });
 
     it('loads through the persistence it was built with', async () => {
@@ -255,7 +264,7 @@ describe('MindplotWebComponent', () => {
       expect(loadMap).toHaveBeenCalled();
     });
 
-    it('still unlocks the map once the element leaves the page', async () => {
+    it('still saves the map once the element leaves the page', async () => {
       build('edition-owner');
       document.body.appendChild(component);
 
@@ -264,9 +273,9 @@ describe('MindplotWebComponent', () => {
         setTimeout(resolve, 0);
       });
 
-      // Pending changes can still be saved and the map unlocked ...
-      component.unlockMap();
-      expect(persistence.unlockMap).toHaveBeenCalledWith('1');
+      // Pending changes can still be saved ...
+      component.save(true);
+      expect(persistence.save).toHaveBeenCalledTimes(1);
     });
   });
 

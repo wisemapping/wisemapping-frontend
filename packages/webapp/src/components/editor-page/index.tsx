@@ -15,7 +15,7 @@
  *   See the License for the specific language governing permissions and
  *   limitations under the License.
  */
-import React, { useCallback, use, useEffect, useState, Suspense, useRef } from 'react';
+import React, { useCallback, use, useEffect, useMemo, useState, Suspense, useRef } from 'react';
 import Editor, { useEditor, EditorLoadingSkeleton } from '@wisemapping/editor';
 import type { EditorOptions } from '@wisemapping/editor';
 
@@ -49,6 +49,7 @@ import type { EditorConfiguration } from '@wisemapping/editor';
 import { createThemeVariantStorage } from '../../services/createThemeVariantStorage';
 import type { ActionType } from '../maps-page/action-chooser';
 import { isTourPending, markTourDone } from '../../classes/guided-tour';
+import SharedEditorPage, { type SharedMap } from './SharedEditorPage';
 
 const buildPersistenceManagerForEditor = (
   mode: EditorRenderMode,
@@ -67,7 +68,6 @@ const buildPersistenceManagerForEditor = (
       result = new RESTPersistenceManager({
         documentUrl: `${baseUrl}/api/restful/maps/{id}/document`,
         revertUrl: `${baseUrl}/api/restful/maps/{id}/history/latest`,
-        lockUrl: `${baseUrl}/api/restful/maps/{id}/lock`,
         jwt: token,
       });
     } else {
@@ -110,6 +110,18 @@ const EditorPage = (props: EditorPropsType): React.ReactElement => {
   if (navigation.state === 'loading' || !editorMetadata) {
     return <EditorLoadingSkeleton />;
   }
+  // Whoever the map is shared with edits it, or views it, next to the rest. A visitor of a public
+  // map does not see them, nor do the pages that only show the map.
+  const { editorMode } = editorMetadata;
+  if (AppConfig.isRestClient() && !props.hid && editorMode.startsWith('edition-')) {
+    return (
+      <SharedEditorPage key={props.mapId} mapId={props.mapId} editorMetadata={editorMetadata}>
+        {(metadata, shared) => (
+          <LoadedEditorPage {...props} editorMetadata={metadata} shared={shared} />
+        )}
+      </SharedEditorPage>
+    );
+  }
   return <LoadedEditorPage {...props} editorMetadata={editorMetadata} />;
 };
 
@@ -119,10 +131,15 @@ const LoadedEditorPage = ({
   zoom,
   hid,
   editorMetadata,
-}: EditorPropsType & { editorMetadata: EditorMetadata }): React.ReactElement => {
+  shared,
+}: EditorPropsType & {
+  editorMetadata: EditorMetadata;
+  shared?: SharedMap;
+}): React.ReactElement => {
   const [activeDialog, setActiveDialog] = useState<ActionType>();
   const [sessionExpired, setSessionExpired] = useState<boolean>(false);
-  const mapInfoRef = useRef<MapInfoImpl | undefined>(undefined);
+  const ownMapInfoRef = useRef<MapInfoImpl | undefined>(undefined);
+  const mapInfoRef = shared?.mapInfoRef ?? ownMapInfoRef;
 
   const account = useFetchAccount();
   // The editor's tour, for a new user's first map: undefined until it is finished or closed.
@@ -202,15 +219,11 @@ const LoadedEditorPage = ({
       client,
       editorMetadata.mapMetadata.title,
       editorMetadata.mapMetadata.creatorFullName,
-      editorMetadata.mapMetadata.isLocked,
-      editorMetadata.mapMetadata.isLockedBy,
       editorMetadata.zoom,
       editorMetadata.mapMetadata.starred,
     );
   } else {
     existingMapInfo.updateMetadata({
-      locked: editorMetadata.mapMetadata.isLocked,
-      lockedMsg: editorMetadata.mapMetadata.isLockedBy,
       zoom: editorMetadata.zoom,
       starred: editorMetadata.mapMetadata.starred,
       creatorFullName: editorMetadata.mapMetadata.creatorFullName,
@@ -223,6 +236,45 @@ const LoadedEditorPage = ({
     options: editorOptions,
     persistenceManager: persistence,
   });
+
+  // The session follows the map through its model, and an opened again map shows what it did.
+  const { model } = editorConfig;
+  const session = shared?.session;
+  const [viewToRestore] = useState(shared?.copy.view);
+  useEffect(() => {
+    if (!session || !model) {
+      return undefined;
+    }
+    const designer = model.getDesigner();
+    const onLoaded = () => {
+      if (viewToRestore) {
+        designer.restoreView(viewToRestore);
+      }
+      session.mapLoaded();
+    };
+    session.setModel(model);
+    designer.addEvent('loadSuccess', onLoaded);
+    return () => {
+      designer.removeEvent('loadSuccess', onLoaded);
+      session.setModel(undefined);
+    };
+  }, [session, model, viewToRestore]);
+
+  // An opened again map keeps the view of the address (the outline, a slide), which the editor
+  // updates on its own.
+  const handleAction = async (action: ActionType): Promise<void> => {
+    // The list of maps is another page load: the map is freed for the rest before it.
+    if (action === 'back') {
+      await session?.stop();
+    }
+    setActiveDialog(action);
+  };
+
+  const opensAgain = (shared?.copy.generation ?? 1) > 1;
+  const initialSearchParams = useMemo(
+    () => (opensAgain ? new URLSearchParams(window.location.search) : searchParams),
+    [opensAgain, searchParams],
+  );
 
   const mapTitle = mapInfo.getTitle();
   useEffect(() => {
@@ -254,10 +306,11 @@ const LoadedEditorPage = ({
       <SessionExpiredDialog open={sessionExpired} />
       <Editor
         config={editorConfig}
-        onAction={setActiveDialog}
+        onAction={handleAction}
         theme={theme}
         themeVariantStorage={createThemeVariantStorage()}
-        initialSearchParams={searchParams}
+        initialSearchParams={initialSearchParams}
+        collaboration={shared?.collaboration}
         getDeepLink={getDeepLink}
         showTour={showTour}
         onTourEnd={handleTourEnd}

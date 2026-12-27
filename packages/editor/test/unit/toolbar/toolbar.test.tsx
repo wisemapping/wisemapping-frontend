@@ -301,8 +301,6 @@ describe('AppBar', () => {
     getTitle: () => 'Develop Map Title',
     updateTitle: () => Promise.resolve(),
     getCreatorFullName: () => 'The Creator',
-    isLocked: () => false,
-    getLockedMessage: () => '',
     getZoom: () => 1,
     getId: () => 'welcome',
   };
@@ -331,35 +329,28 @@ describe('AppBar', () => {
   };
 
   it('renders a menubar for an owner', async () => {
-    await renderAppBar(new Capability('edition-owner', false));
+    await renderAppBar(new Capability('edition-owner'));
     expect(screen.getByRole('menubar')).toBeDefined();
   });
 
   it('shows the back button, which every mode gets', async () => {
-    await renderAppBar(new Capability('edition-owner', false));
+    await renderAppBar(new Capability('edition-owner'));
     expect(screen.getByTestId('app-bar-back-button')).toBeDefined();
   });
 
   it('gives an owner more controls than a public viewer', async () => {
-    await renderAppBar(new Capability('edition-owner', false));
+    await renderAppBar(new Capability('edition-owner'));
     const ownerButtons = screen.getAllByRole('button').length;
     cleanup();
 
-    await renderAppBar(new Capability('viewonly-public', false));
+    await renderAppBar(new Capability('viewonly-public'));
     const viewerButtons = screen.getAllByRole('button').length;
 
     expect(ownerButtons).toBeGreaterThan(viewerButtons);
   });
 
   it('still renders for a public viewer', async () => {
-    await renderAppBar(new Capability('viewonly-public', false));
-    expect(screen.getByRole('menubar')).toBeDefined();
-  });
-
-  it('renders for a locked map without throwing', async () => {
-    // A locked map hides save/undo/redo via Capability; this is the regression
-    // guard for the declarative HIDDEN_WHEN_LOCKED set replacing the old chain.
-    await renderAppBar(new Capability('edition-owner', true));
+    await renderAppBar(new Capability('viewonly-public'));
     expect(screen.getByRole('menubar')).toBeDefined();
   });
 });

@@ -26,6 +26,7 @@ type PendingSave = {
   data: { id: string; xml: string; properties: string };
   saveHistory: boolean;
   urgent: boolean;
+  live: boolean;
   events: SaveEvents[];
 };
 
@@ -34,24 +35,15 @@ class RESTPersistenceManager extends PersistenceManager {
 
   private revertUrl: string;
 
-  private lockUrl: string;
-
   private jwt: string | undefined;
 
-  constructor(options: {
-    documentUrl: string;
-    revertUrl: string;
-    lockUrl: string;
-    jwt?: string | undefined;
-  }) {
+  constructor(options: { documentUrl: string; revertUrl: string; jwt?: string | undefined }) {
     $assert(options.documentUrl, 'documentUrl can not be null');
     $assert(options.revertUrl, 'revertUrl can not be null');
-    $assert(options.lockUrl, 'lockUrl can not be null');
     super();
 
     this.documentUrl = options.documentUrl;
     this.revertUrl = options.revertUrl;
-    this.lockUrl = options.lockUrl;
     this.jwt = options.jwt;
   }
 
@@ -64,11 +56,14 @@ class RESTPersistenceManager extends PersistenceManager {
   // MIN_SAVE_INTERVAL_MS. Saves requested in between are coalesced per map into a single
   // pending save of the latest payload; every caller is notified when that save completes.
   // An urgent save (a flush, e.g. when leaving the editor) skips the interval, but still never
-  // overlaps the request in flight.
+  // overlaps the request in flight. A live save, which other people are waiting to see, has a
+  // shorter interval.
   private static readonly MIN_SAVE_INTERVAL_MS = 10000;
 
-  // Browsers cap the bodies of all the in flight keepalive requests at 64 KB. Leave some room for
-  // the unlock request; larger saves are sent as regular requests.
+  private static readonly MIN_LIVE_SAVE_INTERVAL_MS = 1000;
+
+  // Browsers cap the bodies of all the in flight keepalive requests at 64 KB. Leave some
+  // room for other requests; larger saves are sent as regular requests.
   private static readonly KEEPALIVE_MAX_BODY_BYTES = 60 * 1024;
 
   private _saveInFlight = false;
@@ -90,24 +85,26 @@ class RESTPersistenceManager extends PersistenceManager {
     if (!next) {
       return;
     }
+    const interval = next.live
+      ? RESTPersistenceManager.MIN_LIVE_SAVE_INTERVAL_MS
+      : RESTPersistenceManager.MIN_SAVE_INTERVAL_MS;
     const wait =
       next.urgent || this._lastSaveStartedAt === undefined
         ? 0
-        : this._lastSaveStartedAt + RESTPersistenceManager.MIN_SAVE_INTERVAL_MS - Date.now();
-    if (wait > 0) {
-      if (!this._saveTimer) {
-        this._saveTimer = setTimeout(() => {
-          this._saveTimer = undefined;
-          this._scheduleNextSave();
-        }, wait);
-      }
-      return;
-    }
-
+        : this._lastSaveStartedAt + interval - Date.now();
+    // The save waited for may be due sooner now: a live or an urgent one was requested meanwhile.
     if (this._saveTimer) {
       clearTimeout(this._saveTimer);
       this._saveTimer = undefined;
     }
+    if (wait > 0) {
+      this._saveTimer = setTimeout(() => {
+        this._saveTimer = undefined;
+        this._scheduleNextSave();
+      }, wait);
+      return;
+    }
+
     this._pendingSaves.delete(next.mapId);
     this._sendSave(next);
   }
@@ -175,6 +172,7 @@ class RESTPersistenceManager extends PersistenceManager {
     options?: SaveOptions,
   ): void {
     const urgent = Boolean(options?.urgent);
+    const live = Boolean(options?.live);
     const data = {
       id: mapId,
       xml: new XMLSerializer().serializeToString(mapXml),
@@ -186,6 +184,7 @@ class RESTPersistenceManager extends PersistenceManager {
       pending.data = data;
       pending.saveHistory = pending.saveHistory || saveHistory;
       pending.urgent = pending.urgent || urgent;
+      pending.live = pending.live || live;
       if (events) {
         pending.events.push(events);
       }
@@ -195,6 +194,7 @@ class RESTPersistenceManager extends PersistenceManager {
         data,
         saveHistory,
         urgent,
+        live,
         events: events ? [events] : [],
       });
     }
@@ -208,20 +208,6 @@ class RESTPersistenceManager extends PersistenceManager {
       fetch(this.revertUrl.replace('{id}', mapId), {
         method: 'POST',
         headers,
-      }),
-    );
-  }
-
-  unlockMap(mapId: string): Promise<void> {
-    const headers = this._buildHttpHeader('text/plain; charset=utf-8');
-    return RESTPersistenceManager._settle(
-      'Unlock',
-      fetch(this.lockUrl.replace('{id}', mapId), {
-        method: 'PUT',
-        headers,
-        body: 'false',
-        // Usually sent while leaving the editor: keepalive lets it outlive the page.
-        keepalive: true,
       }),
     );
   }

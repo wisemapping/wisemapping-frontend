@@ -961,5 +961,50 @@
   },
   "shortcut-help-pane.toggle-task": {
     "defaultMessage": "Transformer le nœud en tâche, ou annuler"
+  },
+  "collaboration.joined": {
+    "defaultMessage": "{name} a rejoint la carte"
+  },
+  "collaboration.left": {
+    "defaultMessage": "{name} a quitté la carte"
+  },
+  "collaboration.joined-together": {
+    "defaultMessage": "{count, plural, one {# personne a rejoint la carte} other {# personnes ont rejoint la carte}}"
+  },
+  "collaboration.left-together": {
+    "defaultMessage": "{count, plural, one {# personne a quitté la carte} other {# personnes ont quitté la carte}}"
+  },
+  "collaboration.you": {
+    "defaultMessage": "{name} (vous)"
+  },
+  "collaboration.editing": {
+    "defaultMessage": "Modifie"
+  },
+  "collaboration.viewing": {
+    "defaultMessage": "Consulte"
+  },
+  "collaboration.people": {
+    "defaultMessage": "Personnes sur cette carte"
+  },
+  "collaboration.show-everybody": {
+    "defaultMessage": "Afficher tout le monde"
+  },
+  "collaboration.outdated-by": {
+    "defaultMessage": "{name} modifie la carte. Vos dernières modifications n’ont pas été enregistrées."
+  },
+  "collaboration.outdated": {
+    "defaultMessage": "Quelqu’un d’autre a modifié la carte. Vos dernières modifications n’ont pas été enregistrées."
+  },
+  "collaboration.load-latest": {
+    "defaultMessage": "Charger la dernière version"
+  },
+  "collaboration.nobody": {
+    "defaultMessage": "Personne ne modifie la carte"
+  },
+  "collaboration.is-editing": {
+    "defaultMessage": "{name} modifie la carte"
+  },
+  "collaboration.start-editing": {
+    "defaultMessage": "Commencer à modifier"
   }
 }

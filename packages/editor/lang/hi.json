@@ -961,5 +961,50 @@
   },
   "shortcut-help-pane.toggle-task": {
     "defaultMessage": "विषय को कार्य बनाएँ, या कार्य हटाएँ"
+  },
+  "collaboration.joined": {
+    "defaultMessage": "{name} शामिल हुए"
+  },
+  "collaboration.left": {
+    "defaultMessage": "{name} चले गए"
+  },
+  "collaboration.joined-together": {
+    "defaultMessage": "{count, plural, one {# व्यक्ति शामिल हुआ} other {# लोग शामिल हुए}}"
+  },
+  "collaboration.left-together": {
+    "defaultMessage": "{count, plural, one {# व्यक्ति चला गया} other {# लोग चले गए}}"
+  },
+  "collaboration.you": {
+    "defaultMessage": "{name} (आप)"
+  },
+  "collaboration.editing": {
+    "defaultMessage": "संपादन कर रहे हैं"
+  },
+  "collaboration.viewing": {
+    "defaultMessage": "देख रहे हैं"
+  },
+  "collaboration.people": {
+    "defaultMessage": "इस मानचित्र पर लोग"
+  },
+  "collaboration.show-everybody": {
+    "defaultMessage": "सभी को दिखाएँ"
+  },
+  "collaboration.outdated-by": {
+    "defaultMessage": "{name} अभी संपादन कर रहे हैं। आपके अंतिम परिवर्तन सहेजे नहीं गए।"
+  },
+  "collaboration.outdated": {
+    "defaultMessage": "किसी और ने मानचित्र बदल दिया है। आपके अंतिम परिवर्तन सहेजे नहीं गए।"
+  },
+  "collaboration.load-latest": {
+    "defaultMessage": "नवीनतम संस्करण लोड करें"
+  },
+  "collaboration.nobody": {
+    "defaultMessage": "कोई संपादन नहीं कर रहा है"
+  },
+  "collaboration.is-editing": {
+    "defaultMessage": "{name} संपादन कर रहे हैं"
+  },
+  "collaboration.start-editing": {
+    "defaultMessage": "संपादन शुरू करें"
   }
 }

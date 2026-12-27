@@ -247,7 +247,6 @@ class MockClient implements Client {
       title: 'my map',
       creatorFullName: 'The Map Creator',
       id: id,
-      isLocked: false,
       jsonProps: '{ "zoom": 0.8 }',
       role: 'owner',
     };

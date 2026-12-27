@@ -81,7 +81,11 @@ export const sameFeature = (a: FeatureModel, b: FeatureModel): boolean =>
   a.getType() === b.getType() && isEqual(a.getAttributes(), b.getAttributes());
 
 const sameFeatures = (a: FeatureModel[], b: FeatureModel[]): boolean =>
-  a.length === b.length && a.every((feature, i) => sameFeature(feature, b[i]!));
+  a.length === b.length &&
+  a.every((feature, i) => {
+    const other = b[i];
+    return other !== undefined && sameFeature(feature, other);
+  });
 
 export const childrenByOrder = (node: NodeModel): NodeModel[] =>
   [...node.getChildren()].sort((a, b) => (a.getOrder() ?? 0) - (b.getOrder() ?? 0));
@@ -92,8 +96,8 @@ const sameChildren = (live: NodeModel, next: NodeModel): boolean => {
   return (
     before.length === after.length &&
     before.every((child, i) => {
-      const other = after[i]!;
-      return child.getId() === other.getId() && child.getOrder() === other.getOrder();
+      const other = after[i];
+      return child.getId() === other?.getId() && child.getOrder() === other.getOrder();
     })
   );
 };
@@ -183,8 +187,11 @@ export const diffMindmaps = (live: Mindmap, next: Mindmap): MindmapDiff => {
   live.getBranches().forEach(visitLive);
 
   staying.forEach((id) => {
-    const before = liveNodes.get(id)!;
-    const after = nextNodes.get(id)!;
+    const before = liveNodes.get(id);
+    const after = nextNodes.get(id);
+    if (!before || !after) {
+      return;
+    }
 
     const keys = changedKeys(before, after);
     const features = !sameFeatures(before.getFeatures(), after.getFeatures());

@@ -21,11 +21,12 @@ import type { PersistenceErrorCallback, SaveEvents, SaveOptions } from '@wisemap
 
 /**
  * A PersistenceManager wrapper that uses bootstrap XML instead of fetching from server.
- * The XML is mandatory when using this manager.
+ * The XML is mandatory when using this manager. It is what the page was opened with: only the
+ * first load uses it, and a later one (somebody else saved the map) reads the server.
  */
 class BootstrapPersistenceManager extends PersistenceManager {
   private wrappedManager: PersistenceManager;
-  private bootstrapXML: string;
+  private bootstrapXML: string | undefined;
 
   constructor(wrappedManager: PersistenceManager, bootstrapXML: string) {
     super();
@@ -36,10 +37,14 @@ class BootstrapPersistenceManager extends PersistenceManager {
     this.bootstrapXML = bootstrapXML;
   }
 
-  async loadMapDom(): Promise<Document> {
-    // Bootstrap XML is mandatory - use it instead of fetching from server
+  async loadMapDom(mapId: string): Promise<Document> {
+    const xml = this.bootstrapXML;
+    if (xml === undefined) {
+      return this.wrappedManager.loadMapDom(mapId);
+    }
+    this.bootstrapXML = undefined;
     const parser = new DOMParser();
-    const xmlDoc = parser.parseFromString(this.bootstrapXML, 'text/xml');
+    const xmlDoc = parser.parseFromString(xml, 'text/xml');
 
     // Check for parsing errors
     const parserError = xmlDoc.querySelector('parsererror');
@@ -63,10 +68,6 @@ class BootstrapPersistenceManager extends PersistenceManager {
     options?: SaveOptions,
   ): void {
     this.wrappedManager.saveMapXml(mapId, mapXml, pref, saveHistory, events, options);
-  }
-
-  unlockMap(mapId: string): void {
-    this.wrappedManager.unlockMap(mapId);
   }
 
   override addErrorHandler(callback: PersistenceErrorCallback): void {

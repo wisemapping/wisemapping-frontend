@@ -227,6 +227,246 @@
       "value": "لون الشبكة"
     }
   ],
+  "collaboration.editing": [
+    {
+      "type": 0,
+      "value": "يحرر"
+    }
+  ],
+  "collaboration.is-editing": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " يحرر الخريطة"
+    }
+  ],
+  "collaboration.joined": [
+    {
+      "type": 0,
+      "value": "انضم "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    }
+  ],
+  "collaboration.joined-together": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "two": {
+          "value": [
+            {
+              "type": 0,
+              "value": "انضم شخصان"
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "انضم شخص واحد"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 0,
+              "value": "انضم "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " أشخاص"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "انضم "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " شخصًا"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "انضم "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " شخص"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "collaboration.left": [
+    {
+      "type": 0,
+      "value": "غادر "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    }
+  ],
+  "collaboration.left-together": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "two": {
+          "value": [
+            {
+              "type": 0,
+              "value": "غادر شخصان"
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "غادر شخص واحد"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 0,
+              "value": "غادر "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " أشخاص"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "غادر "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " شخصًا"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "غادر "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " شخص"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "collaboration.load-latest": [
+    {
+      "type": 0,
+      "value": "تحميل أحدث إصدار"
+    }
+  ],
+  "collaboration.nobody": [
+    {
+      "type": 0,
+      "value": "لا أحد يحرر"
+    }
+  ],
+  "collaboration.outdated": [
+    {
+      "type": 0,
+      "value": "غيّر شخص آخر الخريطة. لم يتم حفظ تغييراتك الأخيرة."
+    }
+  ],
+  "collaboration.outdated-by": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " يحرر الخريطة الآن. لم يتم حفظ تغييراتك الأخيرة."
+    }
+  ],
+  "collaboration.people": [
+    {
+      "type": 0,
+      "value": "الأشخاص على هذه الخريطة"
+    }
+  ],
+  "collaboration.show-everybody": [
+    {
+      "type": 0,
+      "value": "عرض الجميع"
+    }
+  ],
+  "collaboration.start-editing": [
+    {
+      "type": 0,
+      "value": "بدء التحرير"
+    }
+  ],
+  "collaboration.viewing": [
+    {
+      "type": 0,
+      "value": "يشاهد"
+    }
+  ],
+  "collaboration.you": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " (أنت)"
+    }
+  ],
   "color-picker.color": [
     {
       "type": 0,

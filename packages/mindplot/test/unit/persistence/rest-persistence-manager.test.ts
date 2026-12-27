@@ -91,7 +91,6 @@ describe('RESTPersistenceManager', () => {
     manager = new RESTPersistenceManager({
       documentUrl: '/maps/{id}/document',
       revertUrl: '/maps/{id}/revert',
-      lockUrl: '/maps/{id}/lock',
     });
   });
 
@@ -170,6 +169,23 @@ describe('RESTPersistenceManager', () => {
       expect(fetchMock).toHaveBeenCalledTimes(2);
     });
 
+    it('sends a live save a second after the previous one, even if another was waiting', async () => {
+      const save = (text: string, live: boolean) =>
+        manager.saveMapXml('1', buildDoc(text), '{}', false, undefined, { live });
+      save('first', false);
+      pending[0]!.resolve(buildResponse(204));
+      await flushPromises();
+
+      save('second', false);
+      jest.advanceTimersByTime(500);
+      save('third', true);
+      jest.advanceTimersByTime(499);
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+      jest.advanceTimersByTime(1);
+      expect(fetchMock).toHaveBeenCalledTimes(2);
+      expect(sentXml(fetchMock.mock.calls[1])).toContain('third');
+    });
+
     it('settles every coalesced caller with the error of the failed save', async () => {
       const first = buildEvents();
       const second = buildEvents();
@@ -196,24 +212,6 @@ describe('RESTPersistenceManager', () => {
 
   describe('unload and flush (B-FIREFORGET)', () => {
     const requestInit = (index: number): RequestInit => fetchMock.mock.calls[index][1];
-
-    it('sends the unlock with keepalive and settles without throwing when the server fails', async () => {
-      const result = manager.unlockMap('1');
-      expect(fetchMock).toHaveBeenCalledTimes(1);
-      expect(fetchMock.mock.calls[0][0]).toBe('/maps/1/lock');
-      expect(requestInit(0).keepalive).toBe(true);
-
-      pending[0]!.resolve(buildResponse(500));
-      await expect(result).resolves.toBeUndefined();
-      expect(console.error).toHaveBeenCalled();
-    });
-
-    it('handles a network failure of the unlock', async () => {
-      const result = manager.unlockMap('1');
-      pending[0]!.reject(new Error('network down'));
-      await expect(result).resolves.toBeUndefined();
-      expect(console.error).toHaveBeenCalled();
-    });
 
     it('handles the result of discardChanges', async () => {
       const result = manager.discardChanges('1');
@@ -312,14 +310,14 @@ describe('RESTPersistenceManager', () => {
       const error = await saveAndFail(
         buildResponse(
           400,
-          JSON.stringify({ globalSeverity: 'WARNING', globalErrors: ['Map is locked'] }),
+          JSON.stringify({ globalSeverity: 'WARNING', globalErrors: ['Map is invalid'] }),
           'application/json; charset=utf-8',
         ),
       );
       expect(error).toEqual({
         severity: 'WARNING',
         errorType: 'expected',
-        message: 'Map is locked',
+        message: 'Map is invalid',
       });
     });
 

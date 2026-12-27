@@ -40,7 +40,7 @@ const buildMap = async (): Promise<Map> => {
   component.setAttribute('mode', 'edition-owner');
   wrapper.appendChild(component);
 
-  const persistence = { save: jest.fn(), unlockMap: jest.fn() } as unknown as PersistenceManager;
+  const persistence = { save: jest.fn() } as unknown as PersistenceManager;
   const designer = component.buildDesigner(persistence, new StubWidgetManager());
   const xml = new DOMParser().parseFromString(SAMPLE_MAP, 'text/xml');
   await designer.loadMap(XMLSerializerFactory.createFromDocument(xml).loadFromDom(xml, 'sample'));

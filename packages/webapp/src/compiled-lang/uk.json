@@ -923,18 +923,6 @@
       "value": "Усі"
     }
   ],
-  "admin.lock-status": [
-    {
-      "type": 0,
-      "value": "Статус блокування"
-    }
-  ],
-  "admin.locked": [
-    {
-      "type": 0,
-      "value": "Заблоковано"
-    }
-  ],
   "admin.maps.clean-tooltip": [
     {
       "type": 0,
@@ -1063,26 +1051,6 @@
     {
       "type": 0,
       "value": "Спам"
-    }
-  ],
-  "admin.maps.locked-by": [
-    {
-      "type": 0,
-      "value": "Заблоковано користувачем "
-    },
-    {
-      "type": 1,
-      "value": "user"
-    }
-  ],
-  "admin.maps.locked-tooltip": [
-    {
-      "type": 0,
-      "value": "Зараз редагується користувачем "
-    },
-    {
-      "type": 1,
-      "value": "user"
     }
   ],
   "admin.maps.mark-as-not-spam": [
@@ -1303,18 +1271,6 @@
     {
       "type": 0,
       "value": "Назва"
-    }
-  ],
-  "admin.maps.unknown-user": [
-    {
-      "type": 0,
-      "value": "невідомий користувач"
-    }
-  ],
-  "admin.maps.unlocked-tooltip": [
-    {
-      "type": 0,
-      "value": "Зараз ніхто не редагує"
     }
   ],
   "admin.maps.view-xml": [
@@ -1861,12 +1817,6 @@
     {
       "type": 0,
       "value": "Системна інформація"
-    }
-  ],
-  "admin.unlocked": [
-    {
-      "type": 0,
-      "value": "Не заблоковано"
     }
   ],
   "admin.unsuspend-user": [

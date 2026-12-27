@@ -961,5 +961,50 @@
   },
   "shortcut-help-pane.toggle-task": {
     "defaultMessage": "将主题设为任务，或取消任务"
+  },
+  "collaboration.joined": {
+    "defaultMessage": "{name} 已加入"
+  },
+  "collaboration.left": {
+    "defaultMessage": "{name} 已离开"
+  },
+  "collaboration.joined-together": {
+    "defaultMessage": "{count, plural, other {# 人已加入}}"
+  },
+  "collaboration.left-together": {
+    "defaultMessage": "{count, plural, other {# 人已离开}}"
+  },
+  "collaboration.you": {
+    "defaultMessage": "{name}（您）"
+  },
+  "collaboration.editing": {
+    "defaultMessage": "正在编辑"
+  },
+  "collaboration.viewing": {
+    "defaultMessage": "正在查看"
+  },
+  "collaboration.people": {
+    "defaultMessage": "此导图中的人员"
+  },
+  "collaboration.show-everybody": {
+    "defaultMessage": "显示所有人"
+  },
+  "collaboration.outdated-by": {
+    "defaultMessage": "{name} 正在编辑。您最近的更改未保存。"
+  },
+  "collaboration.outdated": {
+    "defaultMessage": "其他人更改了导图。您最近的更改未保存。"
+  },
+  "collaboration.load-latest": {
+    "defaultMessage": "加载最新版本"
+  },
+  "collaboration.nobody": {
+    "defaultMessage": "没有人在编辑"
+  },
+  "collaboration.is-editing": {
+    "defaultMessage": "{name} 正在编辑"
+  },
+  "collaboration.start-editing": {
+    "defaultMessage": "开始编辑"
   }
 }

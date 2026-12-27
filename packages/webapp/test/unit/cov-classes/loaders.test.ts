@@ -34,7 +34,6 @@ const metadata = (overrides: Partial<MapMetadata> = {}): MapMetadata => ({
   id: 5,
   title: 'My map',
   creatorFullName: 'Ana',
-  isLocked: false,
   jsonProps: '{ "zoom": 1.2 }',
   role: 'editor',
   ...overrides,
@@ -229,26 +228,10 @@ describe('editor page loader', () => {
     expect(fetchMapMetadata).toHaveBeenCalledTimes(1);
   });
 
-  it('opens a locked map read-only', async () => {
-    stubClient(jest.fn().mockResolvedValue(metadata({ isLocked: true })));
-
-    const response = await runLoader('edit', '5');
-
-    await expect(response.json()).resolves.toMatchObject({ editorMode: 'viewonly-private' });
-  });
-
   it('opens a map read-only for a user who is no collaborator', async () => {
     // A public map opened at /edit by someone it is not shared with: the backend says role
     // "none". An editable canvas would save to a read-only store and silently drop every edit.
     stubClient(jest.fn().mockResolvedValue(metadata({ role: 'none' })));
-
-    const response = await runLoader('edit', '5');
-
-    await expect(response.json()).resolves.toMatchObject({ editorMode: 'viewonly-public' });
-  });
-
-  it('opens a locked map of somebody else read-only through the public view', async () => {
-    stubClient(jest.fn().mockResolvedValue(metadata({ role: 'none', isLocked: true })));
 
     const response = await runLoader('edit', '5');
 

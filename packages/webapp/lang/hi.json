@@ -809,9 +809,6 @@
   "common.login-form": {
     "defaultMessage": "लॉगिन फॉर्म"
   },
-  "admin.lock-status": {
-    "defaultMessage": "लॉक स्थिति"
-  },
   "common.emails": {
     "defaultMessage": "ईमेल"
   },
@@ -959,9 +956,6 @@
   "common.open-drawer": {
     "defaultMessage": "मेनू खोलें"
   },
-  "admin.locked": {
-    "defaultMessage": "लॉक"
-  },
   "admin.maps.clean-tooltip": {
     "defaultMessage": "स्पैम के रूप में चिह्नित नहीं"
   },
@@ -994,12 +988,6 @@
   },
   "admin.maps.filter.spam": {
     "defaultMessage": "स्पैम"
-  },
-  "admin.maps.locked-by": {
-    "defaultMessage": "{user} द्वारा लॉक किया गया"
-  },
-  "admin.maps.locked-tooltip": {
-    "defaultMessage": "वर्तमान में {user} द्वारा संपादित किया जा रहा है"
   },
   "admin.maps.mark-as-not-spam": {
     "defaultMessage": "गैर-स्पैम के रूप में चिह्नित करें"
@@ -1097,12 +1085,6 @@
   "admin.maps.title": {
     "defaultMessage": "शीर्षक"
   },
-  "admin.maps.unknown-user": {
-    "defaultMessage": "अज्ञात उपयोगकर्ता"
-  },
-  "admin.maps.unlocked-tooltip": {
-    "defaultMessage": "वर्तमान में संपादित नहीं किया जा रहा है"
-  },
   "admin.maps.view-xml": {
     "defaultMessage": "XML देखें"
   },
@@ -1150,9 +1132,6 @@
   },
   "admin.system.title": {
     "defaultMessage": "सिस्टम जानकारी"
-  },
-  "admin.unlocked": {
-    "defaultMessage": "अनलॉक"
   },
   "admin.system.refresh": {
     "defaultMessage": "ताज़ा करें"

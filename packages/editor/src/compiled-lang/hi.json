@@ -227,6 +227,168 @@
       "value": "ग्रिड रंग"
     }
   ],
+  "collaboration.editing": [
+    {
+      "type": 0,
+      "value": "संपादन कर रहे हैं"
+    }
+  ],
+  "collaboration.is-editing": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " संपादन कर रहे हैं"
+    }
+  ],
+  "collaboration.joined": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " शामिल हुए"
+    }
+  ],
+  "collaboration.joined-together": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " व्यक्ति शामिल हुआ"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " लोग शामिल हुए"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "collaboration.left": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " चले गए"
+    }
+  ],
+  "collaboration.left-together": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " व्यक्ति चला गया"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " लोग चले गए"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "collaboration.load-latest": [
+    {
+      "type": 0,
+      "value": "नवीनतम संस्करण लोड करें"
+    }
+  ],
+  "collaboration.nobody": [
+    {
+      "type": 0,
+      "value": "कोई संपादन नहीं कर रहा है"
+    }
+  ],
+  "collaboration.outdated": [
+    {
+      "type": 0,
+      "value": "किसी और ने मानचित्र बदल दिया है। आपके अंतिम परिवर्तन सहेजे नहीं गए।"
+    }
+  ],
+  "collaboration.outdated-by": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " अभी संपादन कर रहे हैं। आपके अंतिम परिवर्तन सहेजे नहीं गए।"
+    }
+  ],
+  "collaboration.people": [
+    {
+      "type": 0,
+      "value": "इस मानचित्र पर लोग"
+    }
+  ],
+  "collaboration.show-everybody": [
+    {
+      "type": 0,
+      "value": "सभी को दिखाएँ"
+    }
+  ],
+  "collaboration.start-editing": [
+    {
+      "type": 0,
+      "value": "संपादन शुरू करें"
+    }
+  ],
+  "collaboration.viewing": [
+    {
+      "type": 0,
+      "value": "देख रहे हैं"
+    }
+  ],
+  "collaboration.you": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " (आप)"
+    }
+  ],
   "color-picker.color": [
     {
       "type": 0,

@@ -113,6 +113,51 @@
   "canvas-style.tab-grid": {
     "defaultMessage": "Grid Color"
   },
+  "collaboration.editing": {
+    "defaultMessage": "Editing"
+  },
+  "collaboration.is-editing": {
+    "defaultMessage": "{name} is editing"
+  },
+  "collaboration.joined": {
+    "defaultMessage": "{name} joined"
+  },
+  "collaboration.joined-together": {
+    "defaultMessage": "{count, plural, one {# person joined} other {# people joined}}"
+  },
+  "collaboration.left": {
+    "defaultMessage": "{name} left"
+  },
+  "collaboration.left-together": {
+    "defaultMessage": "{count, plural, one {# person left} other {# people left}}"
+  },
+  "collaboration.load-latest": {
+    "defaultMessage": "Load latest version"
+  },
+  "collaboration.nobody": {
+    "defaultMessage": "Nobody is editing"
+  },
+  "collaboration.outdated": {
+    "defaultMessage": "Somebody else changed the map. Your last changes were not saved."
+  },
+  "collaboration.outdated-by": {
+    "defaultMessage": "{name} is editing now. Your last changes were not saved."
+  },
+  "collaboration.people": {
+    "defaultMessage": "People on this map"
+  },
+  "collaboration.show-everybody": {
+    "defaultMessage": "Show everybody"
+  },
+  "collaboration.start-editing": {
+    "defaultMessage": "Start editing"
+  },
+  "collaboration.viewing": {
+    "defaultMessage": "Viewing"
+  },
+  "collaboration.you": {
+    "defaultMessage": "{name} (you)"
+  },
   "color-picker.color": {
     "defaultMessage": "Color"
   },

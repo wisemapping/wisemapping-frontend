@@ -24,10 +24,9 @@ import Capability from '../../classes/action/capability';
 
 export type FooterPropsType = {
   capability: Capability;
-  message: string;
 };
 
-const WarningDialog = ({ capability, message }: FooterPropsType): React.ReactElement => {
+const WarningDialog = ({ capability }: FooterPropsType): React.ReactElement => {
   const intl = useIntl();
 
   // Memoize formatted messages to avoid calling intl.formatMessage on every render
@@ -75,7 +74,7 @@ const WarningDialog = ({ capability, message }: FooterPropsType): React.ReactEle
     return { msgExt: msgExtValue, msg: msgValue };
   }, [capability.mode, capability.isMobile, intl]);
 
-  const [open, setOpen] = useState<boolean>(Boolean(msgExt || message).valueOf());
+  const [open, setOpen] = useState<boolean>(Boolean(msgExt));
   return (
     <>
       {open && (
@@ -98,7 +97,6 @@ const WarningDialog = ({ capability, message }: FooterPropsType): React.ReactEle
               </button>
             </CloseButton>
             {msgExt && <p>{`${msg} ${msgExt}`}</p>}
-            {message && <p>{message}</p>}
           </InfoDialogContent>
         </InfoDialog>
       )}

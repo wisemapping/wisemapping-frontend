@@ -961,5 +961,50 @@
   },
   "shortcut-help-pane.toggle-task": {
     "defaultMessage": "Tornar o tópico uma tarefa, ou desfazer"
+  },
+  "collaboration.joined": {
+    "defaultMessage": "{name} entrou"
+  },
+  "collaboration.left": {
+    "defaultMessage": "{name} saiu"
+  },
+  "collaboration.joined-together": {
+    "defaultMessage": "{count, plural, one {# pessoa entrou} other {# pessoas entraram}}"
+  },
+  "collaboration.left-together": {
+    "defaultMessage": "{count, plural, one {# pessoa saiu} other {# pessoas saíram}}"
+  },
+  "collaboration.you": {
+    "defaultMessage": "{name} (você)"
+  },
+  "collaboration.editing": {
+    "defaultMessage": "Editando"
+  },
+  "collaboration.viewing": {
+    "defaultMessage": "Visualizando"
+  },
+  "collaboration.people": {
+    "defaultMessage": "Pessoas neste mapa"
+  },
+  "collaboration.show-everybody": {
+    "defaultMessage": "Mostrar todos"
+  },
+  "collaboration.outdated-by": {
+    "defaultMessage": "{name} está editando agora. Suas últimas alterações não foram salvas."
+  },
+  "collaboration.outdated": {
+    "defaultMessage": "Outra pessoa alterou o mapa. Suas últimas alterações não foram salvas."
+  },
+  "collaboration.load-latest": {
+    "defaultMessage": "Carregar a versão mais recente"
+  },
+  "collaboration.nobody": {
+    "defaultMessage": "Ninguém está editando"
+  },
+  "collaboration.is-editing": {
+    "defaultMessage": "{name} está editando"
+  },
+  "collaboration.start-editing": {
+    "defaultMessage": "Começar a editar"
   }
 }

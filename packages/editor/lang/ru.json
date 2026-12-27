@@ -961,5 +961,50 @@
   },
   "shortcut-help-pane.toggle-task": {
     "defaultMessage": "Сделать тему задачей или отменить это"
+  },
+  "collaboration.joined": {
+    "defaultMessage": "{name} теперь здесь"
+  },
+  "collaboration.left": {
+    "defaultMessage": "{name} больше не здесь"
+  },
+  "collaboration.joined-together": {
+    "defaultMessage": "{count, plural, one {Присоединился # человек} few {Присоединились # человека} many {Присоединились # человек} other {Присоединились # человека}}"
+  },
+  "collaboration.left-together": {
+    "defaultMessage": "{count, plural, one {Вышел # человек} few {Вышли # человека} many {Вышли # человек} other {Вышли # человека}}"
+  },
+  "collaboration.you": {
+    "defaultMessage": "{name} (вы)"
+  },
+  "collaboration.editing": {
+    "defaultMessage": "Редактирует"
+  },
+  "collaboration.viewing": {
+    "defaultMessage": "Просматривает"
+  },
+  "collaboration.people": {
+    "defaultMessage": "Люди на этой карте"
+  },
+  "collaboration.show-everybody": {
+    "defaultMessage": "Показать всех"
+  },
+  "collaboration.outdated-by": {
+    "defaultMessage": "Сейчас редактирует {name}. Ваши последние изменения не сохранены."
+  },
+  "collaboration.outdated": {
+    "defaultMessage": "Карту изменил кто-то другой. Ваши последние изменения не сохранены."
+  },
+  "collaboration.load-latest": {
+    "defaultMessage": "Загрузить последнюю версию"
+  },
+  "collaboration.nobody": {
+    "defaultMessage": "Никто не редактирует"
+  },
+  "collaboration.is-editing": {
+    "defaultMessage": "Редактирует {name}"
+  },
+  "collaboration.start-editing": {
+    "defaultMessage": "Начать редактирование"
   }
 }

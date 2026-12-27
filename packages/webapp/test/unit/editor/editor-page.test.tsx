@@ -62,8 +62,6 @@ jest.mock('react-router', () => ({
     mapMetadata: {
       title: 'My map',
       creatorFullName: 'Jane Doe',
-      isLocked: false,
-      isLockedBy: undefined,
       starred: false,
     },
   }),

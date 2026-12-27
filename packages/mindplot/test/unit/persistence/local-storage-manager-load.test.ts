@@ -122,7 +122,6 @@ describe('LocalStorageManager discarding changes', () => {
     localStorage.setItem('m1-xml', STORED_XML);
     const manager = new LocalStorageManager('/{id}', false, undefined);
     manager.discardChanges('m1');
-    manager.unlockMap();
     expect(localStorage.getItem('m1-xml')).toBe(STORED_XML);
   });
 });

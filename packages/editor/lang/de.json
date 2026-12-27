@@ -961,5 +961,50 @@
   },
   "shortcut-help-pane.toggle-task": {
     "defaultMessage": "Thema zur Aufgabe machen oder Aufgabe entfernen"
+  },
+  "collaboration.joined": {
+    "defaultMessage": "{name} ist beigetreten"
+  },
+  "collaboration.left": {
+    "defaultMessage": "{name} ist gegangen"
+  },
+  "collaboration.joined-together": {
+    "defaultMessage": "{count, plural, one {# Person ist beigetreten} other {# Personen sind beigetreten}}"
+  },
+  "collaboration.left-together": {
+    "defaultMessage": "{count, plural, one {# Person ist gegangen} other {# Personen sind gegangen}}"
+  },
+  "collaboration.you": {
+    "defaultMessage": "{name} (du)"
+  },
+  "collaboration.editing": {
+    "defaultMessage": "Bearbeitet"
+  },
+  "collaboration.viewing": {
+    "defaultMessage": "Sieht zu"
+  },
+  "collaboration.people": {
+    "defaultMessage": "Personen auf dieser Karte"
+  },
+  "collaboration.show-everybody": {
+    "defaultMessage": "Alle anzeigen"
+  },
+  "collaboration.outdated-by": {
+    "defaultMessage": "{name} bearbeitet die Karte jetzt. Deine letzten Änderungen wurden nicht gespeichert."
+  },
+  "collaboration.outdated": {
+    "defaultMessage": "Jemand anderes hat die Karte geändert. Deine letzten Änderungen wurden nicht gespeichert."
+  },
+  "collaboration.load-latest": {
+    "defaultMessage": "Neueste Version laden"
+  },
+  "collaboration.nobody": {
+    "defaultMessage": "Niemand bearbeitet die Karte"
+  },
+  "collaboration.is-editing": {
+    "defaultMessage": "{name} bearbeitet die Karte"
+  },
+  "collaboration.start-editing": {
+    "defaultMessage": "Bearbeitung starten"
   }
 }

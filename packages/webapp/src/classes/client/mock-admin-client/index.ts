@@ -213,7 +213,6 @@ class MockAdminClient implements AdminClientInterface {
       lastModificationById: 1,
       lastModificationTime: '2023-01-15T14:30:00Z',
       public: true,
-      isLocked: false,
       starred: true,
       labels: ['Sample', 'Demo'],
       spam: false,
@@ -231,7 +230,6 @@ class MockAdminClient implements AdminClientInterface {
       lastModificationById: 2,
       lastModificationTime: '2023-03-01T09:15:00Z',
       public: false,
-      isLocked: false,
       starred: false,
       labels: ['Project', 'Private'],
       spam: false,
@@ -240,7 +238,7 @@ class MockAdminClient implements AdminClientInterface {
     },
     {
       id: 3,
-      title: 'Locked Research Map',
+      title: 'Research Map',
       description: 'Research findings that are currently being edited',
       createdBy: 'john.doe@example.com',
       createdById: 3,
@@ -249,8 +247,6 @@ class MockAdminClient implements AdminClientInterface {
       lastModificationById: 3,
       lastModificationTime: '2023-04-10T16:45:00Z',
       public: false,
-      isLocked: true,
-      isLockedBy: 'john.doe@example.com',
       starred: false,
       labels: ['Research', 'Work-in-Progress'],
       spam: false,
@@ -268,7 +264,6 @@ class MockAdminClient implements AdminClientInterface {
       lastModificationById: 1,
       lastModificationTime: '2023-04-25T12:20:00Z',
       public: true,
-      isLocked: false,
       starred: true,
       labels: ['Knowledge', 'Public', 'Reference'],
       spam: false,
@@ -286,7 +281,6 @@ class MockAdminClient implements AdminClientInterface {
       lastModificationById: 5,
       lastModificationTime: '2023-05-01T12:00:00Z',
       public: true,
-      isLocked: false,
       starred: false,
       labels: [],
       spam: true,
@@ -307,7 +301,6 @@ class MockAdminClient implements AdminClientInterface {
       lastModificationById: 6,
       lastModificationTime: '2023-06-15T14:20:00Z',
       public: false,
-      isLocked: false,
       starred: false,
       labels: ['Marketing', 'Strategy'],
       spam: false,
@@ -325,7 +318,6 @@ class MockAdminClient implements AdminClientInterface {
       lastModificationById: 7,
       lastModificationTime: '2023-06-25T16:45:00Z',
       public: false,
-      isLocked: false,
       starred: true,
       labels: ['Product', 'Roadmap', 'Planning'],
       spam: false,
@@ -343,8 +335,6 @@ class MockAdminClient implements AdminClientInterface {
       lastModificationById: 8,
       lastModificationTime: '2023-07-10T13:30:00Z',
       public: false,
-      isLocked: true,
-      isLockedBy: 'hr@wisemapping.com',
       starred: false,
       labels: ['HR', 'Organization', 'Team'],
       spam: false,
@@ -362,7 +352,6 @@ class MockAdminClient implements AdminClientInterface {
       lastModificationById: 9,
       lastModificationTime: '2023-07-20T12:00:00Z',
       public: false,
-      isLocked: false,
       starred: true,
       labels: ['Finance', 'Budget', 'Planning'],
       spam: false,
@@ -380,7 +369,6 @@ class MockAdminClient implements AdminClientInterface {
       lastModificationById: 10,
       lastModificationTime: '2023-08-15T09:30:00Z',
       public: true,
-      isLocked: false,
       starred: false,
       labels: ['Customer', 'Feedback', 'Analysis'],
       spam: false,
@@ -398,7 +386,6 @@ class MockAdminClient implements AdminClientInterface {
       lastModificationById: 11,
       lastModificationTime: '2023-08-25T11:45:00Z',
       public: false,
-      isLocked: false,
       starred: true,
       labels: ['Technical', 'Architecture', 'System'],
       spam: false,
@@ -416,7 +403,6 @@ class MockAdminClient implements AdminClientInterface {
       lastModificationById: 12,
       lastModificationTime: '2023-09-01T12:00:00Z',
       public: true,
-      isLocked: false,
       starred: false,
       labels: [],
       spam: true,
@@ -577,10 +563,6 @@ class MockAdminClient implements AdminClientInterface {
       filteredMaps = filteredMaps.filter((map) => map.public === params.filterPublic);
     }
 
-    if (params?.filterLocked !== undefined) {
-      filteredMaps = filteredMaps.filter((map) => map.isLocked === params.filterLocked);
-    }
-
     if (params?.filterSpam !== undefined) {
       filteredMaps = filteredMaps.filter((map) => map.spam === params.filterSpam);
     }
@@ -702,7 +684,6 @@ class MockAdminClient implements AdminClientInterface {
   <last-modification-by>${map.lastModificationBy}</last-modification-by>
   <last-modification-time>${map.lastModificationTime}</last-modification-time>
   <is-public>${map.public}</is-public>
-  <is-locked>${map.isLocked}</is-locked>
   <labels>
     ${map.labels.map((label) => `<label>${label}</label>`).join('\n    ')}
   </labels>

@@ -63,7 +63,7 @@ describe('MockClient maps', () => {
 
   it('fetchMapMetadata returns metadata, with a map document when asked', async () => {
     const plain = await client.fetchMapMetadata(5);
-    expect(plain).toMatchObject({ id: 5, isLocked: false, role: 'owner' });
+    expect(plain).toMatchObject({ id: 5, role: 'owner' });
     expect(plain.xml).toBeUndefined();
 
     const withXml = await client.fetchMapMetadata(5, true);

@@ -923,18 +923,6 @@
       "value": "الكل"
     }
   ],
-  "admin.lock-status": [
-    {
-      "type": 0,
-      "value": "حالة القفل"
-    }
-  ],
-  "admin.locked": [
-    {
-      "type": 0,
-      "value": "مقفل"
-    }
-  ],
   "admin.maps.clean-tooltip": [
     {
       "type": 0,
@@ -1079,30 +1067,6 @@
     {
       "type": 0,
       "value": "غير مرغوب فيه"
-    }
-  ],
-  "admin.maps.locked-by": [
-    {
-      "type": 0,
-      "value": "مقفلة بواسطة "
-    },
-    {
-      "type": 1,
-      "value": "user"
-    }
-  ],
-  "admin.maps.locked-tooltip": [
-    {
-      "type": 0,
-      "value": "يعدّلها "
-    },
-    {
-      "type": 1,
-      "value": "user"
-    },
-    {
-      "type": 0,
-      "value": " حاليًا"
     }
   ],
   "admin.maps.mark-as-not-spam": [
@@ -1323,18 +1287,6 @@
     {
       "type": 0,
       "value": "العنوان"
-    }
-  ],
-  "admin.maps.unknown-user": [
-    {
-      "type": 0,
-      "value": "مستخدم غير معروف"
-    }
-  ],
-  "admin.maps.unlocked-tooltip": [
-    {
-      "type": 0,
-      "value": "لا يعدّلها أحد حاليًا"
     }
   ],
   "admin.maps.view-xml": [
@@ -1881,12 +1833,6 @@
     {
       "type": 0,
       "value": "معلومات النظام"
-    }
-  ],
-  "admin.unlocked": [
-    {
-      "type": 0,
-      "value": "غير مقفل"
     }
   ],
   "admin.unsuspend-user": [

@@ -227,6 +227,248 @@
       "value": "Колір сітки"
     }
   ],
+  "collaboration.editing": [
+    {
+      "type": 0,
+      "value": "Редагує"
+    }
+  ],
+  "collaboration.is-editing": [
+    {
+      "type": 0,
+      "value": "Редагує "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    }
+  ],
+  "collaboration.joined": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " тепер тут"
+    }
+  ],
+  "collaboration.joined-together": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Приєдналася "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " людина"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Приєдналися "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " людини"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Приєдналися "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " людей"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Приєдналися "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " людини"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "collaboration.left": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " вже не тут"
+    }
+  ],
+  "collaboration.left-together": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Вийшла "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " людина"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Вийшли "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " людини"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Вийшли "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " людей"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Вийшли "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " людини"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "collaboration.load-latest": [
+    {
+      "type": 0,
+      "value": "Завантажити останню версію"
+    }
+  ],
+  "collaboration.nobody": [
+    {
+      "type": 0,
+      "value": "Ніхто не редагує"
+    }
+  ],
+  "collaboration.outdated": [
+    {
+      "type": 0,
+      "value": "Карту змінив хтось інший. Ваші останні зміни не збережено."
+    }
+  ],
+  "collaboration.outdated-by": [
+    {
+      "type": 0,
+      "value": "Зараз редагує "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": ". Ваші останні зміни не збережено."
+    }
+  ],
+  "collaboration.people": [
+    {
+      "type": 0,
+      "value": "Люди на цій карті"
+    }
+  ],
+  "collaboration.show-everybody": [
+    {
+      "type": 0,
+      "value": "Показати всіх"
+    }
+  ],
+  "collaboration.start-editing": [
+    {
+      "type": 0,
+      "value": "Почати редагування"
+    }
+  ],
+  "collaboration.viewing": [
+    {
+      "type": 0,
+      "value": "Переглядає"
+    }
+  ],
+  "collaboration.you": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " (ви)"
+    }
+  ],
   "color-picker.color": [
     {
       "type": 0,

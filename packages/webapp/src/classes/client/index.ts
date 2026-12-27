@@ -65,8 +65,6 @@ export type MapMetadata = {
   id: number;
   title: string;
   creatorFullName: string;
-  isLocked: boolean;
-  isLockedBy?: string;
   jsonProps: string;
   role: Role; // User's role for this map (owner, editor, viewer, or none)
   // Extended fields to match MapInfo
