@@ -152,8 +152,18 @@ describe('RoomNotice', () => {
 
   it('names the editor, with no button while they edit', () => {
     show({});
-    expect(screen.getByRole('status')).toHaveTextContent('Ana Diaz is editing');
+    expect(screen.getByRole('status')).toHaveTextContent(
+      'Ana Diaz is editing. Only one person can edit at a time, so you can edit once they leave.',
+    );
     expect(screen.queryByRole('button')).not.toBeInTheDocument();
+  });
+
+  it('never tells somebody who can only view the map that they will edit it', () => {
+    const [ana, me] = collaborationOf({}).people;
+    show({ people: [ana!, { ...me!, canEdit: false }] });
+    expect(screen.getByRole('status')).toHaveTextContent(
+      /^Ana Diaz is editing. Their changes appear here as they are saved.$/,
+    );
   });
 
   it('offers to edit a free map to those who can', () => {
@@ -170,7 +180,15 @@ describe('RoomNotice', () => {
 
   it('says that the editor left while they may come back', () => {
     show({ seat: 'leaving' });
-    expect(screen.getByRole('status')).toHaveTextContent('Ana Diaz left');
+    expect(screen.getByRole('status')).toHaveTextContent(
+      "Ana Diaz left. If they don't come back, you can edit in a few seconds.",
+    );
+  });
+
+  it('only says that the editor left to somebody who can only view the map', () => {
+    const [ana, me] = collaborationOf({}).people;
+    show({ seat: 'leaving', people: [ana!, { ...me!, canEdit: false }] });
+    expect(screen.getByRole('status')).toHaveTextContent(/^Ana Diaz left$/);
   });
 
   it('does not name the user as who changed the map, once they are the editor again', () => {

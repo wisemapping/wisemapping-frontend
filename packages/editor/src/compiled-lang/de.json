@@ -233,14 +233,32 @@
       "value": "Bearbeitet"
     }
   ],
-  "collaboration.is-editing": [
+  "collaboration.is-editing-view": [
     {
       "type": 1,
       "value": "name"
     },
     {
       "type": 0,
-      "value": " bearbeitet die Karte"
+      "value": " bearbeitet die Karte. Die Änderungen erscheinen hier, sobald sie gespeichert sind."
+    }
+  ],
+  "collaboration.is-editing-wait": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " bearbeitet die Karte. Es kann immer nur eine Person bearbeiten: Du kannst es, sobald "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " die Karte verlässt."
     }
   ],
   "collaboration.joined": [
@@ -325,6 +343,16 @@
       },
       "offset": 0,
       "pluralType": "cardinal"
+    }
+  ],
+  "collaboration.left-wait": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " ist gegangen. Ohne Rückkehr kannst du die Karte in wenigen Sekunden bearbeiten."
     }
   ],
   "collaboration.load-latest": [

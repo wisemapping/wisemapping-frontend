@@ -233,14 +233,32 @@
       "value": "編集中"
     }
   ],
-  "collaboration.is-editing": [
+  "collaboration.is-editing-view": [
     {
       "type": 1,
       "value": "name"
     },
     {
       "type": 0,
-      "value": " さんが編集中です"
+      "value": " さんが編集中です。変更は保存されるとここに表示されます。"
+    }
+  ],
+  "collaboration.is-editing-wait": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " さんが編集中です。同時に編集できるのは 1 人だけです。"
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " さんが退出すると編集できます。"
     }
   ],
   "collaboration.joined": [
@@ -303,6 +321,16 @@
       },
       "offset": 0,
       "pluralType": "cardinal"
+    }
+  ],
+  "collaboration.left-wait": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " さんが退出しました。戻らない場合は、数秒後に編集できます。"
     }
   ],
   "collaboration.load-latest": [

@@ -233,14 +233,32 @@
       "value": "Sta modificando"
     }
   ],
-  "collaboration.is-editing": [
+  "collaboration.is-editing-view": [
     {
       "type": 1,
       "value": "name"
     },
     {
       "type": 0,
-      "value": " sta modificando"
+      "value": " sta modificando. Le modifiche appaiono qui man mano che vengono salvate."
+    }
+  ],
+  "collaboration.is-editing-wait": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " sta modificando. Può modificare solo una persona alla volta: potrai farlo quando "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " uscirà dalla mappa."
     }
   ],
   "collaboration.joined": [
@@ -325,6 +343,16 @@
       },
       "offset": 0,
       "pluralType": "cardinal"
+    }
+  ],
+  "collaboration.left-wait": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " è uscito/a. Se non torna, potrai modificare tra qualche secondo."
     }
   ],
   "collaboration.load-latest": [

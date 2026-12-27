@@ -217,6 +217,8 @@ export const Notice = styled(Paper)(({ theme }) => ({
   display: 'flex',
   alignItems: 'center',
   gap: theme.spacing(1.5),
+  // Centred from the middle of the page, it would otherwise wrap at half its width.
+  width: 'max-content',
   maxWidth: `calc(100vw - ${theme.spacing(4)})`,
   padding: theme.spacing(0.75, 2),
   ...theme.typography.body2,

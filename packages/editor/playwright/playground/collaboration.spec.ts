@@ -44,7 +44,7 @@ test.describe('Several people on a map', () => {
     const people = page.getByRole('group', { name: 'People on this map' });
     await expect(people.getByRole('button')).toHaveCount(3);
     await expect(people.getByRole('button', { name: 'Ana Diaz, Editing' })).toBeVisible();
-    await expect(page.getByTestId('collaboration-notice')).toHaveText('Ana Diaz is editing');
+    await expect(page.getByTestId('collaboration-notice')).toContainText('Ana Diaz is editing.');
 
     await pointAnaAtCentralTopic(page);
     const cursor = page.getByTestId('collaboration-cursor');

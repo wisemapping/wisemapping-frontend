@@ -116,8 +116,11 @@
   "collaboration.editing": {
     "defaultMessage": "Editing"
   },
-  "collaboration.is-editing": {
-    "defaultMessage": "{name} is editing"
+  "collaboration.is-editing-view": {
+    "defaultMessage": "{name} is editing. Their changes appear here as they are saved."
+  },
+  "collaboration.is-editing-wait": {
+    "defaultMessage": "{name} is editing. Only one person can edit at a time, so you can edit once they leave."
   },
   "collaboration.joined": {
     "defaultMessage": "{name} joined"
@@ -130,6 +133,9 @@
   },
   "collaboration.left-together": {
     "defaultMessage": "{count, plural, one {# person left} other {# people left}}"
+  },
+  "collaboration.left-wait": {
+    "defaultMessage": "{name} left. If they don't come back, you can edit in a few seconds."
   },
   "collaboration.load-latest": {
     "defaultMessage": "Load latest version"
