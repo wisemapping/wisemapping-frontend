@@ -18,8 +18,11 @@
 import AppConfig from '../classes/app-config';
 
 /** Absolute URL that opens a map in the editor: what a topic linked to a map holds. */
-const getMapUrl = (mapId: number | string): string =>
-  `${AppConfig.getUiBaseUrl()}/c/maps/${mapId}/edit`;
+const getMapUrl = (mapId: number | string): string => {
+  // A server that was not told its address sends none: it is the one this page was loaded from.
+  const base = AppConfig.getUiBaseUrl() || window.location.origin;
+  return `${base.replace(/\/+$/, '')}/c/maps/${mapId}/edit`;
+};
 
 /**
  * Absolute URL that opens a map in the editor with a single node revealed and

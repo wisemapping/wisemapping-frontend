@@ -21,6 +21,7 @@ import { useIntl } from 'react-intl';
 import IconButton from '@mui/material/IconButton';
 import Link from '@mui/material/Link';
 import OpenInNewOutlinedIcon from '@mui/icons-material/OpenInNewOutlined';
+import { mapIdOfUrl } from '@wisemapping/mindplot';
 import type NodeProperty from '../../../../classes/model/node-property';
 import Input from '../../input';
 import SaveAndDelete from '../save-and-delete';
@@ -34,7 +35,8 @@ const checkURL = (url: string): boolean => {
   const regex =
     // eslint-disable-next-line no-useless-escape
     /[-a-zA-Z0-9@:%._\+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b([-a-zA-Z0-9()@:%_\+.~#?&//=]*)/gi;
-  return regex.test(url);
+  // A map can be on a host with no dot, as localhost or a server in the intranet.
+  return regex.test(url) || mapIdOfUrl(url) !== undefined;
 };
 
 /** Links the topic to the web address typed. */
