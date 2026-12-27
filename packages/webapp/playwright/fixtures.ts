@@ -142,13 +142,31 @@ export class PageConsole {
  * `test.use({ signedIn: false })` (the login and registration pages redirect a signed-in user).
  * It gets the `app` helpers, and the `pageConsole` that fails it on errors and unexpected warnings.
  */
-export const test = base.extend<{ signedIn: boolean; app: App; pageConsole: PageConsole }>({
+export const test = base.extend<{
+  signedIn: boolean;
+  tourSeen: boolean;
+  app: App;
+  pageConsole: PageConsole;
+}>({
   signedIn: [true, { option: true }],
-  context: async ({ context, signedIn, baseURL }, use) => {
+  // The guided tours start on a browser's first visit, over the page: a test sees them only
+  // with `test.use({ tourSeen: false })`.
+  tourSeen: [true, { option: true }],
+  context: async ({ context, signedIn, tourSeen, baseURL }, use) => {
     if (signedIn) {
       await context.addCookies([
         { name: 'jwt-auth-token', value: 'mock-test-token', url: baseURL! },
       ]);
+    }
+    if (tourSeen) {
+      // Before each page loads; a tour asked for again (the help menu) is left as it is.
+      await context.addInitScript(() => {
+        for (const key of ['guidedTour.maps', 'guidedTour.editor']) {
+          if (localStorage.getItem(key) === null) {
+            localStorage.setItem(key, 'done');
+          }
+        }
+      });
     }
     await use(context);
   },

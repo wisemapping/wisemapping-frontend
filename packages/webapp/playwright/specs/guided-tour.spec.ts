@@ -18,27 +18,19 @@
 import type { Page } from '@playwright/test';
 import { expect, test } from '../fixtures';
 
-// The mock account is years old, so no tour starts on its own: the help menu asks for both.
 const popover = (page: Page) => page.locator('.driver-popover');
 const popoverTitle = (page: Page) => popover(page).locator('.driver-popover-title');
 
-test.describe('Guided tour', () => {
-  test.beforeEach(async ({ app, page }) => {
-    await page.goto('/c/maps');
-    await app.waitForPage();
-  });
+test.describe('Guided tour, the first time', () => {
+  // The mock account is new, and nothing marks the tours seen.
+  test.use({ tourSeen: false });
 
-  test('does not start on its own for an account of long ago', async ({ page }) => {
-    await expect(page.locator('tbody tr')).toHaveCount(10);
-    await expect(popover(page)).toHaveCount(0);
-  });
-
-  test('the help menu walks through the maps list, then the editor on the next map', async ({
+  test('walks a new user through the maps list, then the editor on the first map', async ({
     app,
     page,
   }) => {
-    await page.getByTestId('help-button').click();
-    await page.getByRole('menuitem', { name: 'Take the tour' }).click();
+    await page.goto('/c/maps');
+    await app.waitForPage();
 
     await expect(popoverTitle(page)).toHaveText('Create a map');
     await expect(popover(page)).toContainText('1 of 5');
@@ -69,9 +61,28 @@ test.describe('Guided tour', () => {
     await page.keyboard.press('Tab');
     await expect(topics).toHaveCount(before + 1);
 
-    // Not again once seen.
+    // Not again once seen, on either page.
     await page.reload();
     await app.waitForEditor();
+    await expect(popover(page)).toHaveCount(0);
+    await page.goto('/c/maps');
+    await expect(page.locator('tbody tr')).toHaveCount(10);
+    await expect(popover(page)).toHaveCount(0);
+  });
+});
+
+test.describe('Guided tour, once seen', () => {
+  test('does not start on its own, and the help menu shows it again', async ({ app, page }) => {
+    await page.goto('/c/maps');
+    await app.waitForPage();
+    await expect(page.locator('tbody tr')).toHaveCount(10);
+    await expect(popover(page)).toHaveCount(0);
+
+    await page.getByTestId('help-button').click();
+    await page.getByRole('menuitem', { name: 'Take the tour' }).click();
+
+    await expect(popoverTitle(page)).toHaveText('Create a map');
+    await popover(page).getByRole('button', { name: 'Close the tour' }).click();
     await expect(popover(page)).toHaveCount(0);
   });
 });
