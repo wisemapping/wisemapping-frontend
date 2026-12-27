@@ -1004,6 +1004,9 @@
   "collaboration.nobody": {
     "defaultMessage": "Niemand bearbeitet die Karte"
   },
+  "collaboration.left-wait": {
+    "defaultMessage": "{name} ist gegangen. Ohne Rückkehr kannst du die Karte in wenigen Sekunden bearbeiten."
+  },
   "collaboration.is-editing-wait": {
     "defaultMessage": "{name} bearbeitet die Karte. Es kann immer nur eine Person bearbeiten: Du kannst es, sobald {name} die Karte verlässt."
   },

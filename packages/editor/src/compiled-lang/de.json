@@ -345,6 +345,16 @@
       "pluralType": "cardinal"
     }
   ],
+  "collaboration.left-wait": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " ist gegangen. Ohne Rückkehr kannst du die Karte in wenigen Sekunden bearbeiten."
+    }
+  ],
   "collaboration.load-latest": [
     {
       "type": 0,

@@ -429,6 +429,24 @@
       "pluralType": "cardinal"
     }
   ],
+  "collaboration.left-wait": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " больше не здесь. Если "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " не вернётся, вы сможете редактировать через несколько секунд."
+    }
+  ],
   "collaboration.load-latest": [
     {
       "type": 0,

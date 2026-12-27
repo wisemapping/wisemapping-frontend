@@ -423,6 +423,20 @@
       "pluralType": "cardinal"
     }
   ],
+  "collaboration.left-wait": [
+    {
+      "type": 0,
+      "value": "غادر "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": ". إذا لم تحدث عودة، يمكنك التحرير خلال ثوانٍ قليلة."
+    }
+  ],
   "collaboration.load-latest": [
     {
       "type": 0,

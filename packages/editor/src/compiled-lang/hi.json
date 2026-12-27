@@ -337,6 +337,16 @@
       "pluralType": "cardinal"
     }
   ],
+  "collaboration.left-wait": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " चले गए। यदि वे वापस नहीं आते, तो आप कुछ सेकंड में संपादन कर सकेंगे।"
+    }
+  ],
   "collaboration.load-latest": [
     {
       "type": 0,

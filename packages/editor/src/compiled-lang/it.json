@@ -345,6 +345,16 @@
       "pluralType": "cardinal"
     }
   ],
+  "collaboration.left-wait": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " è uscito/a. Se non torna, potrai modificare tra qualche secondo."
+    }
+  ],
   "collaboration.load-latest": [
     {
       "type": 0,

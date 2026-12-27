@@ -1004,6 +1004,9 @@
   "collaboration.nobody": {
     "defaultMessage": "Nessuno sta modificando"
   },
+  "collaboration.left-wait": {
+    "defaultMessage": "{name} è uscito/a. Se non torna, potrai modificare tra qualche secondo."
+  },
   "collaboration.is-editing-wait": {
     "defaultMessage": "{name} sta modificando. Può modificare solo una persona alla volta: potrai farlo quando {name} uscirà dalla mappa."
   },

@@ -323,6 +323,16 @@
       "pluralType": "cardinal"
     }
   ],
+  "collaboration.left-wait": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " さんが退出しました。戻らない場合は、数秒後に編集できます。"
+    }
+  ],
   "collaboration.load-latest": [
     {
       "type": 0,

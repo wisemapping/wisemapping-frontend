@@ -1004,6 +1004,9 @@
   "collaboration.nobody": {
     "defaultMessage": "Personne ne modifie la carte"
   },
+  "collaboration.left-wait": {
+    "defaultMessage": "{name} a quitté la carte. Sans retour de sa part, vous pourrez la modifier dans quelques secondes."
+  },
   "collaboration.is-editing-wait": {
     "defaultMessage": "{name} modifie la carte. Une seule personne peut la modifier à la fois : ce sera possible pour vous après son départ."
   },

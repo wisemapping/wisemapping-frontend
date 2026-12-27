@@ -337,6 +337,16 @@
       "pluralType": "cardinal"
     }
   ],
+  "collaboration.left-wait": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " a quitté la carte. Sans retour de sa part, vous pourrez la modifier dans quelques secondes."
+    }
+  ],
   "collaboration.load-latest": [
     {
       "type": 0,

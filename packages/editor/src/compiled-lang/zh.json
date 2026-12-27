@@ -315,6 +315,16 @@
       "pluralType": "cardinal"
     }
   ],
+  "collaboration.left-wait": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " 已离开。如果对方没有回来，您几秒后即可编辑。"
+    }
+  ],
   "collaboration.load-latest": [
     {
       "type": 0,

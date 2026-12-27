@@ -100,7 +100,19 @@ const RoomNotice = ({
               { name },
             ))}
       {seat === 'leaving' &&
-        intl.formatMessage({ id: 'collaboration.left', defaultMessage: '{name} left' }, { name })}
+        (canEdit
+          ? intl.formatMessage(
+              {
+                id: 'collaboration.left-wait',
+                defaultMessage:
+                  "{name} left. If they don't come back, you can edit in a few seconds.",
+              },
+              { name },
+            )
+          : intl.formatMessage(
+              { id: 'collaboration.left', defaultMessage: '{name} left' },
+              { name },
+            ))}
       {startEditing && (
         <Button size="small" variant="contained" onClick={startEditing}>
           {intl.formatMessage({

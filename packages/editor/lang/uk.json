@@ -1004,6 +1004,9 @@
   "collaboration.nobody": {
     "defaultMessage": "Ніхто не редагує"
   },
+  "collaboration.left-wait": {
+    "defaultMessage": "{name} вже не тут. Якщо {name} не повернеться, ви зможете редагувати за кілька секунд."
+  },
   "collaboration.is-editing-wait": {
     "defaultMessage": "Редагує {name}. Одночасно редагувати може лише одна людина: ви зможете, коли {name} залишить карту."
   },

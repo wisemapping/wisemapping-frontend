@@ -180,7 +180,15 @@ describe('RoomNotice', () => {
 
   it('says that the editor left while they may come back', () => {
     show({ seat: 'leaving' });
-    expect(screen.getByRole('status')).toHaveTextContent('Ana Diaz left');
+    expect(screen.getByRole('status')).toHaveTextContent(
+      "Ana Diaz left. If they don't come back, you can edit in a few seconds.",
+    );
+  });
+
+  it('only says that the editor left to somebody who can only view the map', () => {
+    const [ana, me] = collaborationOf({}).people;
+    show({ seat: 'leaving', people: [ana!, { ...me!, canEdit: false }] });
+    expect(screen.getByRole('status')).toHaveTextContent(/^Ana Diaz left$/);
   });
 
   it('does not name the user as who changed the map, once they are the editor again', () => {
