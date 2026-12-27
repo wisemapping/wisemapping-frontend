@@ -356,7 +356,7 @@
   "editor-tour.central-topic.description": [
     {
       "type": 0,
-      "value": "每张导图都从这个主题展开。选中它并直接输入即可重命名，或按 F2 或双击来编辑文字。"
+      "value": "每张导图都从这个主题展开。选中它并直接输入即可重命名，或双击来编辑文字。"
     }
   ],
   "editor-tour.central-topic.title": [
