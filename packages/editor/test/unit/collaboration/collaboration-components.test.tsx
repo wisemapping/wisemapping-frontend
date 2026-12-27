@@ -173,6 +173,11 @@ describe('RoomNotice', () => {
     expect(screen.getByRole('status')).toHaveTextContent('Ana Diaz left');
   });
 
+  it('does not name the user as who changed the map, once they are the editor again', () => {
+    show({ status: 'outdated', me: 'ana' });
+    expect(screen.getByRole('status')).toHaveTextContent('Somebody else changed the map.');
+  });
+
   it('says why the changes of an editor made viewer were not saved', () => {
     const [ana, me] = collaborationOf({}).people;
     show({ status: 'outdated', people: [ana!, { ...me!, canEdit: false }] });

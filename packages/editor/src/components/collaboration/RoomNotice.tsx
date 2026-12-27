@@ -33,8 +33,10 @@ const RoomNotice = ({
   const intl = useIntl();
 
   if (status === 'outdated') {
-    const canEdit = people.find(({ id }) => id === me)?.canEdit ?? true;
-    const takenBy = seat === 'held' && canEdit ? editorName : undefined;
+    const user = people.find(({ id }) => id === me);
+    const canEdit = user?.canEdit ?? true;
+    // Back after a cut, the user may be the editor again: it was somebody else before.
+    const takenBy = seat === 'held' && canEdit && !user?.editing ? editorName : undefined;
     return (
       <Notice role="status" elevation={3} className="no-print" data-testid="collaboration-notice">
         {!canEdit &&
