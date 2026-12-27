@@ -22,10 +22,40 @@ import {
   DesignerModel,
   WidgetBuilder,
 } from '@wisemapping/mindplot';
-import type { DesignerEvents, FeatureEditEvent } from '@wisemapping/mindplot';
+import type {
+  DesignerEvents,
+  FeatureEditEvent,
+  PersistenceError,
+  RefreshResult,
+} from '@wisemapping/mindplot';
 import Capability from '../../action/capability';
 import { trackEditorInteraction } from '../../../utils/analytics';
 import debounce from 'lodash/debounce';
+
+/** Without changes for this long, the autosave saves the map. */
+const AUTOSAVE_MS = 15000;
+
+/** The longest a change waits for the autosave, while the user keeps editing. */
+const AUTOSAVE_MAX_MS = 30000;
+
+/**
+ * The same while other people follow the map: a change is saved as soon as it is done. The short
+ * wait puts together the updates of a single action.
+ */
+const LIVE_SAVE_MS = 250;
+const LIVE_SAVE_MAX_MS = 1000;
+
+/** How long to wait to send again a live save that failed. */
+const LIVE_RETRY_MS = 5000;
+
+/** Why sending the same save again is no use: its user has to do something first. */
+const FINAL_ERRORS: readonly unknown[] = [
+  'auth',
+  'forbidden',
+  'conflict',
+] satisfies PersistenceError['errorType'][];
+
+type AutoSave = { designer: Designer; onChange: () => void; cancel: () => void };
 
 class Editor {
   private component: MindplotWebComponent;
@@ -35,7 +65,15 @@ class Editor {
   private beforeUnloadHandler: (() => void) | undefined;
 
   // The debounced autosave and the designer it listens on, released by dispose() ...
-  private autoSave: { designer: Designer; save: (() => void) & { cancel: () => void } } | undefined;
+  private autoSave: AutoSave | undefined;
+
+  // Whether other people follow the map as it is edited: see setLiveSaving.
+  private liveSaving = false;
+
+  // The live save being sent, and whether the map changed again meanwhile.
+  private liveSave: 'none' | 'sending' | 'sending-outdated' = 'none';
+
+  private liveRetryTimer: number | undefined;
 
   // The designer loadMindmap built, disposed by dispose() ...
   private designer: Designer | undefined;
@@ -185,63 +223,72 @@ class Editor {
         // Register unload save ...
         this.removeBeforeUnloadHandler();
         this.beforeUnloadHandler = () => {
-          this.flushPendingChangesOnce(true).catch((error) => {
+          this.flushPendingChangesOnce().catch((error) => {
             console.error('Save failed on beforeunload:', error);
           });
         };
         window.addEventListener('beforeunload', this.beforeUnloadHandler);
 
         // Debounced autosave triggered by model updates
-        // Waits 15 seconds after the last change before saving
+        // Waits 15 seconds after the last change before saving, but never more than 30 since the
+        // first one: somebody who keeps typing is saved too, and whoever views the map sees it.
         this.removeAutoSave();
-        const debouncedAutoSave = debounce(() => {
-          this.commitPendingEdits();
-          component.save(false).catch((error) => {
-            console.error('Autosave failed:', error);
-          });
-        }, 15000);
+        const save = debounce(
+          () => {
+            this.commitPendingEdits();
+            component.save(false).catch((error) => {
+              console.error('Autosave failed:', error);
+            });
+          },
+          AUTOSAVE_MS,
+          { maxWait: AUTOSAVE_MAX_MS },
+        );
+        const saveLive = debounce(() => this.saveLive(), LIVE_SAVE_MS, {
+          maxWait: LIVE_SAVE_MAX_MS,
+        });
 
         // Trigger autosave on model updates
-        designer.addEvent('modelUpdate', debouncedAutoSave);
-        this.autoSave = { designer, save: debouncedAutoSave };
+        const onChange = () => (this.liveSaving ? saveLive() : save());
+        designer.addEvent('modelUpdate', onChange);
+        this.autoSave = {
+          designer,
+          onChange,
+          cancel: () => {
+            save.cancel();
+            saveLive.cancel();
+            window.clearTimeout(this.liveRetryTimer);
+          },
+        };
+        // Somebody came while the map loaded.
+        if (this.liveSaving) {
+          saveLive();
+        }
       }
     }
   }
 
   /**
-   * Saves the pending changes and unlocks the map.
-   * @param unloading the page is unloading: the save response would arrive after the page is gone,
-   * so the unlock is sent right away instead of after the save.
+   * Saves the pending changes, for an editor about to close or a page about to unload. Never
+   * rejects: a failure is logged, so that the caller goes on closing.
    */
-  async flushPendingChanges(unloading = false): Promise<void> {
-    // If the map is not loaded, there is no need to flush or unlock
+  async flushPendingChanges(): Promise<void> {
+    // If the map is not loaded, there is nothing to flush
     if (!this.isMapLoadded()) {
       return;
     }
 
-    let unlocked = false;
     try {
       this.commitPendingEdits();
       this.commitMapTextEdit();
-      const saved = this.component.save(false, { urgent: true });
-      if (unloading) {
-        this.unlockMap();
-        unlocked = true;
-      }
-      await saved;
+      await this.component.save(false, { urgent: true });
     } catch (error) {
       console.error('Save failed while leaving editor:', error);
-      // We don't rethrow here to ensure unlocking happens (if possible) and cleanup continues
-    } finally {
-      if (!unlocked) {
-        this.unlockMap();
-      }
     }
   }
 
-  flushPendingChangesOnce(unloading = false): Promise<void> {
+  flushPendingChangesOnce(): Promise<void> {
     if (!this.pendingFlushPromise) {
-      this.pendingFlushPromise = this.flushPendingChanges(unloading).finally(() => {
+      this.pendingFlushPromise = this.flushPendingChanges().finally(() => {
         this.pendingFlushPromise = undefined;
       });
     }
@@ -260,9 +307,91 @@ class Editor {
   }
 
   /**
+   * Whether other people have the map open: each change is then saved as soon as it is done, for
+   * them to see it, starting with what is not saved yet.
+   */
+  setLiveSaving(live: boolean): void {
+    if (this.liveSaving === live) {
+      return;
+    }
+    this.liveSaving = live;
+    if (live) {
+      this.saveLive();
+    }
+  }
+
+  /**
+   * One save at a time. Those asked for while it is sent are dropped, and a single one follows with
+   * the map as it is then: a slow connection falls behind by one save, not by a queue of them.
+   */
+  private saveLive(): void {
+    // Not loaded yet, stopped, or a map that is not saved at all.
+    if (!this.autoSave) {
+      return;
+    }
+    if (this.liveSave !== 'none') {
+      this.liveSave = 'sending-outdated';
+      return;
+    }
+    this.liveSave = 'sending';
+    window.clearTimeout(this.liveRetryTimer);
+    this.commitPendingEdits();
+    this.component
+      .save(false, { live: true })
+      .then(
+        () => true,
+        (error: Partial<PersistenceError>) => {
+          console.error('Autosave failed:', error);
+          if (this.autoSave && !FINAL_ERRORS.includes(error.errorType)) {
+            this.liveRetryTimer = window.setTimeout(() => this.saveLive(), LIVE_RETRY_MS);
+          }
+          return false;
+        },
+      )
+      .then((saved) => {
+        const outdated = this.liveSave === 'sending-outdated';
+        this.liveSave = 'none';
+        // After one that failed, its retry sends the changes too.
+        if (outdated && saved) {
+          this.saveLive();
+        }
+      });
+  }
+
+  /** Whether something on the map, or still being typed, is not saved yet. */
+  hasUnsavedChanges(): boolean {
+    if (!this.isMapLoadded()) {
+      return false;
+    }
+    this.commitPendingEdits();
+    this.commitMapTextEdit();
+    return this.component.getSaveRequired();
+  }
+
+  /** The version of the map last loaded or saved, when the server tells it. */
+  getMapVersion(): string | undefined {
+    return this.component.getMapVersion();
+  }
+
+  /**
+   * Stops saving without saving the pending changes: somebody else changed the map meanwhile, and
+   * this copy would overwrite theirs. It can still be edited and exported.
+   */
+  abandonChanges(): void {
+    this.removeAutoSave();
+    this.removeBeforeUnloadHandler();
+    this.component.disableSaving();
+  }
+
+  /** Shows the version of the map saved by somebody else (see MindplotWebComponent). */
+  refreshMap(mapId: string): Promise<RefreshResult> {
+    return this.component.refreshMap(mapId);
+  }
+
+  /**
    * Releases the listeners added by registerEvents and disposes the designer. A pending autosave
    * is dropped, not run: the caller flushes the pending changes before disposing. The designer
-   * keeps its map, so a flush still in flight can save and unlock it.
+   * keeps its map, so a flush still in flight can save it.
    */
   dispose(): void {
     this.removeBeforeUnloadHandler();
@@ -282,8 +411,8 @@ class Editor {
 
   private removeAutoSave(): void {
     if (this.autoSave) {
-      this.autoSave.save.cancel();
-      this.autoSave.designer.removeEvent('modelUpdate', this.autoSave.save);
+      this.autoSave.cancel();
+      this.autoSave.designer.removeEvent('modelUpdate', this.autoSave.onChange);
       this.autoSave = undefined;
     }
   }
@@ -292,14 +421,6 @@ class Editor {
     if (this.beforeUnloadHandler) {
       window.removeEventListener('beforeunload', this.beforeUnloadHandler);
       this.beforeUnloadHandler = undefined;
-    }
-  }
-
-  private unlockMap(): void {
-    try {
-      this.component.unlockMap();
-    } catch (e) {
-      console.warn('Failed to unlock map:', e);
     }
   }
 }

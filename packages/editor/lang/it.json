@@ -961,5 +961,53 @@
   },
   "shortcut-help-pane.toggle-task": {
     "defaultMessage": "Rendi l'argomento un'attività, o annulla"
+  },
+  "collaboration.joined": {
+    "defaultMessage": "{name} è entrato/a"
+  },
+  "collaboration.left": {
+    "defaultMessage": "{name} è uscito/a"
+  },
+  "collaboration.joined-together": {
+    "defaultMessage": "{count, plural, one {# persona è entrata} other {# persone sono entrate}}"
+  },
+  "collaboration.left-together": {
+    "defaultMessage": "{count, plural, one {# persona è uscita} other {# persone sono uscite}}"
+  },
+  "collaboration.you": {
+    "defaultMessage": "{name} (tu)"
+  },
+  "collaboration.editing": {
+    "defaultMessage": "Sta modificando"
+  },
+  "collaboration.viewing": {
+    "defaultMessage": "Sta guardando"
+  },
+  "collaboration.people": {
+    "defaultMessage": "Persone su questa mappa"
+  },
+  "collaboration.show-everybody": {
+    "defaultMessage": "Mostra tutti"
+  },
+  "collaboration.outdated-by": {
+    "defaultMessage": "{name} sta modificando la mappa. Le tue ultime modifiche non sono state salvate."
+  },
+  "collaboration.outdated-viewer": {
+    "defaultMessage": "Ora puoi solo visualizzare questa mappa. Le tue ultime modifiche non sono state salvate."
+  },
+  "collaboration.outdated": {
+    "defaultMessage": "Qualcun altro ha modificato la mappa. Le tue ultime modifiche non sono state salvate."
+  },
+  "collaboration.load-latest": {
+    "defaultMessage": "Carica l’ultima versione"
+  },
+  "collaboration.nobody": {
+    "defaultMessage": "Nessuno sta modificando"
+  },
+  "collaboration.is-editing": {
+    "defaultMessage": "{name} sta modificando"
+  },
+  "collaboration.start-editing": {
+    "defaultMessage": "Inizia a modificare"
   }
 }

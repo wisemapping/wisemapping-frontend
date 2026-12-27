@@ -809,9 +809,6 @@
   "common.login-form": {
     "defaultMessage": "ログインフォーム"
   },
-  "admin.lock-status": {
-    "defaultMessage": "ロック状態"
-  },
   "common.emails": {
     "defaultMessage": "メール"
   },
@@ -959,9 +956,6 @@
   "common.open-drawer": {
     "defaultMessage": "メニューを開く"
   },
-  "admin.locked": {
-    "defaultMessage": "ロック"
-  },
   "admin.maps.clean-tooltip": {
     "defaultMessage": "スパムとしてマークされていません"
   },
@@ -994,12 +988,6 @@
   },
   "admin.maps.filter.spam": {
     "defaultMessage": "スパム"
-  },
-  "admin.maps.locked-by": {
-    "defaultMessage": "{user} がロック中"
-  },
-  "admin.maps.locked-tooltip": {
-    "defaultMessage": "現在 {user} が編集中です"
   },
   "admin.maps.mark-as-not-spam": {
     "defaultMessage": "非スパムとしてマーク"
@@ -1097,12 +1085,6 @@
   "admin.maps.title": {
     "defaultMessage": "タイトル"
   },
-  "admin.maps.unknown-user": {
-    "defaultMessage": "不明なユーザー"
-  },
-  "admin.maps.unlocked-tooltip": {
-    "defaultMessage": "現在編集されていません"
-  },
   "admin.maps.view-xml": {
     "defaultMessage": "XMLを表示"
   },
@@ -1150,9 +1132,6 @@
   },
   "admin.system.title": {
     "defaultMessage": "システム情報"
-  },
-  "admin.unlocked": {
-    "defaultMessage": "ロック解除"
   },
   "admin.system.refresh": {
     "defaultMessage": "更新"

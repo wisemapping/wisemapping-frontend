@@ -37,7 +37,6 @@ export interface MapFormData {
   title: string;
   description: string;
   public: boolean;
-  isLocked: boolean;
 }
 
 // Shared, so that the memoised fields keep the same props from one key to the next.
@@ -82,8 +81,8 @@ const EditMapDialog = ({
     [],
   );
 
-  // The visibility and lock selects do not take part in typing.
-  const selects = useMemo(
+  // The visibility select does not take part in typing.
+  const visibilitySelect = useMemo(
     () => (
       <Box
         sx={{
@@ -113,32 +112,9 @@ const EditMapDialog = ({
             </MenuItem>
           </Select>
         </FormControl>
-
-        <FormControl fullWidth>
-          <InputLabel>
-            <FormattedMessage id="admin.lock-status" defaultMessage="Lock Status" />
-          </InputLabel>
-          <Select
-            value={formData.isLocked ? 'locked' : 'unlocked'}
-            label={intl.formatMessage({
-              id: 'admin.lock-status',
-              defaultMessage: 'Lock Status',
-            })}
-            onChange={(e) =>
-              setFormData((current) => ({ ...current, isLocked: e.target.value === 'locked' }))
-            }
-          >
-            <MenuItem value="unlocked">
-              <FormattedMessage id="admin.unlocked" defaultMessage="Unlocked" />
-            </MenuItem>
-            <MenuItem value="locked">
-              <FormattedMessage id="admin.locked" defaultMessage="Locked" />
-            </MenuItem>
-          </Select>
-        </FormControl>
       </Box>
     ),
-    [formData.public, formData.isLocked, intl],
+    [formData.public, intl],
   );
 
   const handleSave = async () => {
@@ -210,7 +186,7 @@ const EditMapDialog = ({
           sx={fieldSx}
         />
 
-        {selects}
+        {visibilitySelect}
       </DialogContent>
       <DialogActions>
         <Button onClick={onClose}>

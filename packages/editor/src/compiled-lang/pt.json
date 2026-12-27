@@ -227,6 +227,174 @@
       "value": "Cor da grade"
     }
   ],
+  "collaboration.editing": [
+    {
+      "type": 0,
+      "value": "Editando"
+    }
+  ],
+  "collaboration.is-editing": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " está editando"
+    }
+  ],
+  "collaboration.joined": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " entrou"
+    }
+  ],
+  "collaboration.joined-together": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " pessoa entrou"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " pessoas entraram"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "collaboration.left": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " saiu"
+    }
+  ],
+  "collaboration.left-together": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " pessoa saiu"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " pessoas saíram"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "collaboration.load-latest": [
+    {
+      "type": 0,
+      "value": "Carregar a versão mais recente"
+    }
+  ],
+  "collaboration.nobody": [
+    {
+      "type": 0,
+      "value": "Ninguém está editando"
+    }
+  ],
+  "collaboration.outdated": [
+    {
+      "type": 0,
+      "value": "Outra pessoa alterou o mapa. Suas últimas alterações não foram salvas."
+    }
+  ],
+  "collaboration.outdated-by": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " está editando agora. Suas últimas alterações não foram salvas."
+    }
+  ],
+  "collaboration.outdated-viewer": [
+    {
+      "type": 0,
+      "value": "Agora você só pode visualizar este mapa. Suas últimas alterações não foram salvas."
+    }
+  ],
+  "collaboration.people": [
+    {
+      "type": 0,
+      "value": "Pessoas neste mapa"
+    }
+  ],
+  "collaboration.show-everybody": [
+    {
+      "type": 0,
+      "value": "Mostrar todos"
+    }
+  ],
+  "collaboration.start-editing": [
+    {
+      "type": 0,
+      "value": "Começar a editar"
+    }
+  ],
+  "collaboration.viewing": [
+    {
+      "type": 0,
+      "value": "Visualizando"
+    }
+  ],
+  "collaboration.you": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " (você)"
+    }
+  ],
   "color-picker.color": [
     {
       "type": 0,

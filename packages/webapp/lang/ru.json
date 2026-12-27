@@ -791,9 +791,6 @@
   "accountinfo.deleteaccount": {
     "defaultMessage": "Удалить аккаунт"
   },
-  "admin.lock-status": {
-    "defaultMessage": "Статус блокировки"
-  },
   "common.emails": {
     "defaultMessage": "Электронные письма"
   },
@@ -959,9 +956,6 @@
   "common.open-drawer": {
     "defaultMessage": "Открыть меню"
   },
-  "admin.locked": {
-    "defaultMessage": "Заблокирован"
-  },
   "admin.maps.clean-tooltip": {
     "defaultMessage": "Не помечена как спам"
   },
@@ -994,12 +988,6 @@
   },
   "admin.maps.filter.spam": {
     "defaultMessage": "Спам"
-  },
-  "admin.maps.locked-by": {
-    "defaultMessage": "Заблокирована пользователем {user}"
-  },
-  "admin.maps.locked-tooltip": {
-    "defaultMessage": "Сейчас редактируется пользователем {user}"
   },
   "admin.maps.mark-as-not-spam": {
     "defaultMessage": "Пометить как не спам"
@@ -1097,12 +1085,6 @@
   "admin.maps.title": {
     "defaultMessage": "Название"
   },
-  "admin.maps.unknown-user": {
-    "defaultMessage": "неизвестный пользователь"
-  },
-  "admin.maps.unlocked-tooltip": {
-    "defaultMessage": "Сейчас никем не редактируется"
-  },
   "admin.maps.view-xml": {
     "defaultMessage": "Просмотр XML"
   },
@@ -1150,9 +1132,6 @@
   },
   "admin.system.title": {
     "defaultMessage": "Системная информация"
-  },
-  "admin.unlocked": {
-    "defaultMessage": "Не заблокирован"
   },
   "admin.system.refresh": {
     "defaultMessage": "Обновить"

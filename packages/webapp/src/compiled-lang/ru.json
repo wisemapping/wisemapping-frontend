@@ -923,18 +923,6 @@
       "value": "Все"
     }
   ],
-  "admin.lock-status": [
-    {
-      "type": 0,
-      "value": "Статус блокировки"
-    }
-  ],
-  "admin.locked": [
-    {
-      "type": 0,
-      "value": "Заблокирован"
-    }
-  ],
   "admin.maps.clean-tooltip": [
     {
       "type": 0,
@@ -1063,26 +1051,6 @@
     {
       "type": 0,
       "value": "Спам"
-    }
-  ],
-  "admin.maps.locked-by": [
-    {
-      "type": 0,
-      "value": "Заблокирована пользователем "
-    },
-    {
-      "type": 1,
-      "value": "user"
-    }
-  ],
-  "admin.maps.locked-tooltip": [
-    {
-      "type": 0,
-      "value": "Сейчас редактируется пользователем "
-    },
-    {
-      "type": 1,
-      "value": "user"
     }
   ],
   "admin.maps.mark-as-not-spam": [
@@ -1303,18 +1271,6 @@
     {
       "type": 0,
       "value": "Название"
-    }
-  ],
-  "admin.maps.unknown-user": [
-    {
-      "type": 0,
-      "value": "неизвестный пользователь"
-    }
-  ],
-  "admin.maps.unlocked-tooltip": [
-    {
-      "type": 0,
-      "value": "Сейчас никем не редактируется"
     }
   ],
   "admin.maps.view-xml": [
@@ -1861,12 +1817,6 @@
     {
       "type": 0,
       "value": "Системная информация"
-    }
-  ],
-  "admin.unlocked": [
-    {
-      "type": 0,
-      "value": "Не заблокирован"
     }
   ],
   "admin.unsuspend-user": [

@@ -26,6 +26,7 @@ type PendingSave = {
   data: { id: string; xml: string; properties: string };
   saveHistory: boolean;
   urgent: boolean;
+  live: boolean;
   events: SaveEvents[];
 };
 
@@ -34,25 +35,39 @@ class RESTPersistenceManager extends PersistenceManager {
 
   private revertUrl: string;
 
-  private lockUrl: string;
-
   private jwt: string | undefined;
 
+  // The version this copy of the map comes from, sent with each save: the server refuses one that
+  // would undo what somebody else saved after it.
+  private _mapVersion: string | undefined;
+
+  /** @param options.mapVersion the version of a map that is not loaded through this manager. */
   constructor(options: {
     documentUrl: string;
     revertUrl: string;
-    lockUrl: string;
     jwt?: string | undefined;
+    mapVersion?: string | undefined;
   }) {
     $assert(options.documentUrl, 'documentUrl can not be null');
     $assert(options.revertUrl, 'revertUrl can not be null');
-    $assert(options.lockUrl, 'lockUrl can not be null');
     super();
 
     this.documentUrl = options.documentUrl;
     this.revertUrl = options.revertUrl;
-    this.lockUrl = options.lockUrl;
     this.jwt = options.jwt;
+    this._mapVersion = options.mapVersion;
+  }
+
+  override getMapVersion(): string | undefined {
+    return this._mapVersion;
+  }
+
+  override discardPendingSaves(): void {
+    clearTimeout(this._saveTimer);
+    this._saveTimer = undefined;
+    const discarded = [...this._pendingSaves.values()];
+    this._pendingSaves.clear();
+    discarded.forEach(({ events }) => events.forEach((e) => e.onDiscarded?.()));
   }
 
   private _handleError(error: PersistenceError, events: SaveEvents[]): void {
@@ -64,16 +79,21 @@ class RESTPersistenceManager extends PersistenceManager {
   // MIN_SAVE_INTERVAL_MS. Saves requested in between are coalesced per map into a single
   // pending save of the latest payload; every caller is notified when that save completes.
   // An urgent save (a flush, e.g. when leaving the editor) skips the interval, but still never
-  // overlaps the request in flight.
+  // overlaps the request in flight. A live save, which other people are waiting to see, has a
+  // shorter interval.
   private static readonly MIN_SAVE_INTERVAL_MS = 10000;
 
-  // Browsers cap the bodies of all the in flight keepalive requests at 64 KB. Leave some room for
-  // the unlock request; larger saves are sent as regular requests.
+  private static readonly MIN_LIVE_SAVE_INTERVAL_MS = 1000;
+
+  // Browsers cap the bodies of all the in flight keepalive requests at 64 KB. Leave some
+  // room for other requests; larger saves are sent as regular requests.
   private static readonly KEEPALIVE_MAX_BODY_BYTES = 60 * 1024;
 
   private _saveInFlight = false;
 
   private _lastSaveStartedAt: number | undefined;
+
+  private _lastSaveWasLive = false;
 
   private _saveTimer: ReturnType<typeof setTimeout> | undefined;
 
@@ -90,24 +110,28 @@ class RESTPersistenceManager extends PersistenceManager {
     if (!next) {
       return;
     }
+    // Any save may follow a live one soon: those are sent all the time.
+    const interval =
+      next.live || this._lastSaveWasLive
+        ? RESTPersistenceManager.MIN_LIVE_SAVE_INTERVAL_MS
+        : RESTPersistenceManager.MIN_SAVE_INTERVAL_MS;
     const wait =
       next.urgent || this._lastSaveStartedAt === undefined
         ? 0
-        : this._lastSaveStartedAt + RESTPersistenceManager.MIN_SAVE_INTERVAL_MS - Date.now();
-    if (wait > 0) {
-      if (!this._saveTimer) {
-        this._saveTimer = setTimeout(() => {
-          this._saveTimer = undefined;
-          this._scheduleNextSave();
-        }, wait);
-      }
-      return;
-    }
-
+        : this._lastSaveStartedAt + interval - Date.now();
+    // The save waited for may be due sooner now: a live or an urgent one was requested meanwhile.
     if (this._saveTimer) {
       clearTimeout(this._saveTimer);
       this._saveTimer = undefined;
     }
+    if (wait > 0) {
+      this._saveTimer = setTimeout(() => {
+        this._saveTimer = undefined;
+        this._scheduleNextSave();
+      }, wait);
+      return;
+    }
+
     this._pendingSaves.delete(next.mapId);
     this._sendSave(next);
   }
@@ -116,8 +140,10 @@ class RESTPersistenceManager extends PersistenceManager {
     this._saveInFlight = true;
     this._lastSaveStartedAt = Date.now();
 
-    const { mapId, data, saveHistory, urgent, events } = pending;
-    const query = `minor=${!saveHistory}`;
+    const { mapId, data, saveHistory, urgent, live, events } = pending;
+    this._lastSaveWasLive = live;
+    const base = this._mapVersion ? `&base=${encodeURIComponent(this._mapVersion)}` : '';
+    const query = `minor=${!saveHistory}${base}`;
     const headers = this._buildHttpHeader('application/json; charset=utf-8', 'application/json');
     // Blob helps to reduce the memory on large payload.
     const body = new Blob([JSON.stringify(data)], { type: 'text/plain' });
@@ -130,17 +156,23 @@ class RESTPersistenceManager extends PersistenceManager {
     })
       .then(async (response: Response): Promise<PersistenceError | undefined> => {
         if (response.ok) {
+          this._mapVersion = RESTPersistenceManager._versionOf(response);
           return undefined;
         }
         switch (response.status) {
           case 401:
-          case 403:
-            console.warn(`Saving error: ${response.status} - session expired`);
+            console.warn('Saving error: 401 - session expired');
             return {
               severity: 'FATAL',
               errorType: 'auth',
               message: $msg('SESSION_EXPIRED'),
             };
+          case 403:
+            console.warn('Saving error: 403 - not allowed');
+            return { ...(await this._buildError(response)), errorType: 'forbidden' };
+          case 409:
+            console.warn('Saving error: 409 - somebody else edits or changed the map');
+            return { ...(await this._buildError(response)), errorType: 'conflict' };
           default: {
             console.error(`Saving error: ${response.status}`);
             return this._buildError(response);
@@ -175,6 +207,7 @@ class RESTPersistenceManager extends PersistenceManager {
     options?: SaveOptions,
   ): void {
     const urgent = Boolean(options?.urgent);
+    const live = Boolean(options?.live);
     const data = {
       id: mapId,
       xml: new XMLSerializer().serializeToString(mapXml),
@@ -186,6 +219,7 @@ class RESTPersistenceManager extends PersistenceManager {
       pending.data = data;
       pending.saveHistory = pending.saveHistory || saveHistory;
       pending.urgent = pending.urgent || urgent;
+      pending.live = pending.live || live;
       if (events) {
         pending.events.push(events);
       }
@@ -195,6 +229,7 @@ class RESTPersistenceManager extends PersistenceManager {
         data,
         saveHistory,
         urgent,
+        live,
         events: events ? [events] : [],
       });
     }
@@ -212,18 +247,8 @@ class RESTPersistenceManager extends PersistenceManager {
     );
   }
 
-  unlockMap(mapId: string): Promise<void> {
-    const headers = this._buildHttpHeader('text/plain; charset=utf-8');
-    return RESTPersistenceManager._settle(
-      'Unlock',
-      fetch(this.lockUrl.replace('{id}', mapId), {
-        method: 'PUT',
-        headers,
-        body: 'false',
-        // Usually sent while leaving the editor: keepalive lets it outlive the page.
-        keepalive: true,
-      }),
-    );
+  private static _versionOf(response: Response): string | undefined {
+    return response.headers.get('X-Map-Version') ?? undefined;
   }
 
   // Best effort requests: failures are logged, the returned promise never rejects.
@@ -284,6 +309,7 @@ class RESTPersistenceManager extends PersistenceManager {
           console.error(`load error: ${response.status}`);
           throw new Error(`load error: ${response.status}, ${response.statusText}`);
         }
+        this._mapVersion = RESTPersistenceManager._versionOf(response);
         return response.text();
       })
       .then((xmlStr) => AjaxUtils.parseXML(xmlStr));

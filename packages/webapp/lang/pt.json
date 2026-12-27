@@ -809,9 +809,6 @@
   "common.login-form": {
     "defaultMessage": "Formulário de login"
   },
-  "admin.lock-status": {
-    "defaultMessage": "Status de bloqueio"
-  },
   "common.emails": {
     "defaultMessage": "E-mails"
   },
@@ -959,9 +956,6 @@
   "common.open-drawer": {
     "defaultMessage": "Abrir menu"
   },
-  "admin.locked": {
-    "defaultMessage": "Bloqueado"
-  },
   "admin.maps.clean-tooltip": {
     "defaultMessage": "Não marcado como spam"
   },
@@ -994,12 +988,6 @@
   },
   "admin.maps.filter.spam": {
     "defaultMessage": "Spam"
-  },
-  "admin.maps.locked-by": {
-    "defaultMessage": "Bloqueado por {user}"
-  },
-  "admin.maps.locked-tooltip": {
-    "defaultMessage": "Sendo editado por {user} no momento"
   },
   "admin.maps.mark-as-not-spam": {
     "defaultMessage": "Marcar como não spam"
@@ -1097,12 +1085,6 @@
   "admin.maps.title": {
     "defaultMessage": "Título"
   },
-  "admin.maps.unknown-user": {
-    "defaultMessage": "usuário desconhecido"
-  },
-  "admin.maps.unlocked-tooltip": {
-    "defaultMessage": "Não está sendo editado no momento"
-  },
   "admin.maps.view-xml": {
     "defaultMessage": "Ver XML"
   },
@@ -1150,9 +1132,6 @@
   },
   "admin.system.title": {
     "defaultMessage": "Informações do sistema"
-  },
-  "admin.unlocked": {
-    "defaultMessage": "Desbloqueado"
   },
   "admin.system.refresh": {
     "defaultMessage": "Atualizar"

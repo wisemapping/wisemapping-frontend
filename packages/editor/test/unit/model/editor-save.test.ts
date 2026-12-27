@@ -49,7 +49,6 @@ const buildComponent = () => {
   const component = {
     save: jest.fn(() => Promise.resolve()),
     isLoaded: jest.fn(() => true),
-    unlockMap: jest.fn(),
     getDesigner: () => designer,
   };
   const fire = (type: string) => (handlers[type] || []).forEach((h) => h());
@@ -83,6 +82,28 @@ describe('Editor save', () => {
 
     expect(component.save).toHaveBeenCalledTimes(1);
     expect(component.save).toHaveBeenCalledWith(false);
+  });
+
+  it('autosaves within 30 s while the edits never pause', () => {
+    jest.useFakeTimers();
+    const { component, fire } = buildComponent();
+    const editor = new Editor(component as unknown as MindplotWebComponent);
+    const capability = { isHidden: () => false } as unknown as Capability;
+
+    editor.registerEvents(jest.fn(), capability, {} as WidgetBuilder);
+    // An edit every 10 s: the 15 s without changes that the autosave waits for never come.
+    fire('modelUpdate');
+    jest.advanceTimersByTime(10000);
+    fire('modelUpdate');
+    jest.advanceTimersByTime(10000);
+    fire('modelUpdate');
+    jest.advanceTimersByTime(9999);
+    expect(component.save).not.toHaveBeenCalled();
+
+    jest.advanceTimersByTime(1);
+    expect(component.save).toHaveBeenCalledTimes(1);
+    expect(component.save).toHaveBeenCalledWith(false);
+    editor.dispose();
   });
 
   it('cancels a pending autosave when disposed (BL4-57)', () => {
@@ -121,7 +142,6 @@ describe('Editor save', () => {
 
     expect(component.save).toHaveBeenCalledTimes(1);
     expect(component.save).toHaveBeenCalledWith(false, { urgent: true });
-    expect(component.unlockMap).toHaveBeenCalled();
   });
 });
 
@@ -135,7 +155,7 @@ describe('Editor flush when leaving', () => {
     expect(component.save).toHaveBeenCalledWith(false, { urgent: true });
   });
 
-  it('unlocks only after the save completes while the page stays open', async () => {
+  it('settles only after the save completes', async () => {
     const { component } = buildComponent();
     let resolveSave: () => void = () => undefined;
     component.save.mockImplementation(
@@ -146,19 +166,21 @@ describe('Editor flush when leaving', () => {
     );
     const editor = new Editor(component as unknown as MindplotWebComponent);
 
-    const flushed = editor.flushPendingChanges();
+    let settled = false;
+    const flushed = editor.flushPendingChanges().then(() => {
+      settled = true;
+    });
     await Promise.resolve();
-    expect(component.unlockMap).not.toHaveBeenCalled();
+    expect(component.save).toHaveBeenCalledTimes(1);
+    expect(settled).toBe(false);
 
     resolveSave();
     await flushed;
-    expect(component.unlockMap).toHaveBeenCalledTimes(1);
+    expect(settled).toBe(true);
   });
 
-  it('unlocks right away on beforeunload, without waiting for the save response', () => {
+  it('saves right away on beforeunload', () => {
     const { component } = buildComponent();
-    // The page is gone before the response arrives.
-    component.save.mockImplementation(() => new Promise<void>(() => undefined));
     const editor = new Editor(component as unknown as MindplotWebComponent);
     const capability = { isHidden: () => false } as unknown as Capability;
     editor.registerEvents(jest.fn(), capability, {} as WidgetBuilder);
@@ -166,7 +188,6 @@ describe('Editor flush when leaving', () => {
     window.dispatchEvent(new Event('beforeunload'));
 
     expect(component.save).toHaveBeenCalledWith(false, { urgent: true });
-    expect(component.unlockMap).toHaveBeenCalledTimes(1);
     editor.dispose();
   });
 
@@ -180,7 +201,6 @@ describe('Editor flush when leaving', () => {
     window.dispatchEvent(new Event('beforeunload'));
 
     expect(component.save).not.toHaveBeenCalled();
-    expect(component.unlockMap).not.toHaveBeenCalled();
   });
 
   it('keeps a single beforeunload listener when events are registered again', () => {

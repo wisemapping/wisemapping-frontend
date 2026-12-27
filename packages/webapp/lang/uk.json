@@ -812,9 +812,6 @@
   "common.login-form": {
     "defaultMessage": "Форма входу"
   },
-  "admin.lock-status": {
-    "defaultMessage": "Статус блокування"
-  },
   "common.emails": {
     "defaultMessage": "Електронні листи"
   },
@@ -959,9 +956,6 @@
   "common.open-drawer": {
     "defaultMessage": "Відкрити меню"
   },
-  "admin.locked": {
-    "defaultMessage": "Заблоковано"
-  },
   "admin.maps.clean-tooltip": {
     "defaultMessage": "Не позначено як спам"
   },
@@ -994,12 +988,6 @@
   },
   "admin.maps.filter.spam": {
     "defaultMessage": "Спам"
-  },
-  "admin.maps.locked-by": {
-    "defaultMessage": "Заблоковано користувачем {user}"
-  },
-  "admin.maps.locked-tooltip": {
-    "defaultMessage": "Зараз редагується користувачем {user}"
   },
   "admin.maps.mark-as-not-spam": {
     "defaultMessage": "Позначити як не спам"
@@ -1097,12 +1085,6 @@
   "admin.maps.title": {
     "defaultMessage": "Назва"
   },
-  "admin.maps.unknown-user": {
-    "defaultMessage": "невідомий користувач"
-  },
-  "admin.maps.unlocked-tooltip": {
-    "defaultMessage": "Зараз ніхто не редагує"
-  },
   "admin.maps.view-xml": {
     "defaultMessage": "Переглянути XML"
   },
@@ -1150,9 +1132,6 @@
   },
   "admin.system.title": {
     "defaultMessage": "Системна інформація"
-  },
-  "admin.unlocked": {
-    "defaultMessage": "Не заблоковано"
   },
   "admin.system.refresh": {
     "defaultMessage": "Оновити"

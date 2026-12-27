@@ -815,9 +815,6 @@
   "admin.public": {
     "defaultMessage": "عام"
   },
-  "admin.locked": {
-    "defaultMessage": "مقفل"
-  },
   "admin.maps.clean-tooltip": {
     "defaultMessage": "غير مميزة كمحتوى غير مرغوب فيه"
   },
@@ -850,12 +847,6 @@
   },
   "admin.maps.filter.spam": {
     "defaultMessage": "غير مرغوب فيه"
-  },
-  "admin.maps.locked-by": {
-    "defaultMessage": "مقفلة بواسطة {user}"
-  },
-  "admin.maps.locked-tooltip": {
-    "defaultMessage": "يعدّلها {user} حاليًا"
   },
   "admin.maps.mark-as-not-spam": {
     "defaultMessage": "إلغاء تمييزها كمحتوى غير مرغوب فيه"
@@ -953,12 +944,6 @@
   "admin.maps.title": {
     "defaultMessage": "العنوان"
   },
-  "admin.maps.unknown-user": {
-    "defaultMessage": "مستخدم غير معروف"
-  },
-  "admin.maps.unlocked-tooltip": {
-    "defaultMessage": "لا يعدّلها أحد حاليًا"
-  },
   "admin.maps.view-xml": {
     "defaultMessage": "عرض XML"
   },
@@ -994,9 +979,6 @@
   },
   "admin.public-access": {
     "defaultMessage": "الوصول العام"
-  },
-  "admin.lock-status": {
-    "defaultMessage": "حالة القفل"
   },
   "admin.view-xml": {
     "defaultMessage": "عرض XML"
@@ -1150,9 +1132,6 @@
   },
   "admin.system.title": {
     "defaultMessage": "معلومات النظام"
-  },
-  "admin.unlocked": {
-    "defaultMessage": "غير مقفل"
   },
   "admin.system.refresh": {
     "defaultMessage": "تحديث"

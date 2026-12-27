@@ -923,18 +923,6 @@
       "value": "全部"
     }
   ],
-  "admin.lock-status": [
-    {
-      "type": 0,
-      "value": "锁定状态"
-    }
-  ],
-  "admin.locked": [
-    {
-      "type": 0,
-      "value": "已锁定"
-    }
-  ],
   "admin.maps.clean-tooltip": [
     {
       "type": 0,
@@ -1018,34 +1006,6 @@
     {
       "type": 0,
       "value": "垃圾内容"
-    }
-  ],
-  "admin.maps.locked-by": [
-    {
-      "type": 0,
-      "value": "已被 "
-    },
-    {
-      "type": 1,
-      "value": "user"
-    },
-    {
-      "type": 0,
-      "value": " 锁定"
-    }
-  ],
-  "admin.maps.locked-tooltip": [
-    {
-      "type": 0,
-      "value": "当前正由 "
-    },
-    {
-      "type": 1,
-      "value": "user"
-    },
-    {
-      "type": 0,
-      "value": " 编辑"
     }
   ],
   "admin.maps.mark-as-not-spam": [
@@ -1270,18 +1230,6 @@
     {
       "type": 0,
       "value": "标题"
-    }
-  ],
-  "admin.maps.unknown-user": [
-    {
-      "type": 0,
-      "value": "未知用户"
-    }
-  ],
-  "admin.maps.unlocked-tooltip": [
-    {
-      "type": 0,
-      "value": "当前未在编辑"
     }
   ],
   "admin.maps.view-xml": [
@@ -1828,12 +1776,6 @@
     {
       "type": 0,
       "value": "系统信息"
-    }
-  ],
-  "admin.unlocked": [
-    {
-      "type": 0,
-      "value": "未锁定"
     }
   ],
   "admin.unsuspend-user": [

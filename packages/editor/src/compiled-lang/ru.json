@@ -227,6 +227,254 @@
       "value": "Цвет сетки"
     }
   ],
+  "collaboration.editing": [
+    {
+      "type": 0,
+      "value": "Редактирует"
+    }
+  ],
+  "collaboration.is-editing": [
+    {
+      "type": 0,
+      "value": "Редактирует "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    }
+  ],
+  "collaboration.joined": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " теперь здесь"
+    }
+  ],
+  "collaboration.joined-together": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Присоединился "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " человек"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Присоединились "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " человека"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Присоединились "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " человек"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Присоединились "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " человека"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "collaboration.left": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " больше не здесь"
+    }
+  ],
+  "collaboration.left-together": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Вышел "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " человек"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Вышли "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " человека"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Вышли "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " человек"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Вышли "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " человека"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "collaboration.load-latest": [
+    {
+      "type": 0,
+      "value": "Загрузить последнюю версию"
+    }
+  ],
+  "collaboration.nobody": [
+    {
+      "type": 0,
+      "value": "Никто не редактирует"
+    }
+  ],
+  "collaboration.outdated": [
+    {
+      "type": 0,
+      "value": "Карту изменил кто-то другой. Ваши последние изменения не сохранены."
+    }
+  ],
+  "collaboration.outdated-by": [
+    {
+      "type": 0,
+      "value": "Сейчас редактирует "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": ". Ваши последние изменения не сохранены."
+    }
+  ],
+  "collaboration.outdated-viewer": [
+    {
+      "type": 0,
+      "value": "Теперь вы можете только просматривать эту карту. Ваши последние изменения не сохранены."
+    }
+  ],
+  "collaboration.people": [
+    {
+      "type": 0,
+      "value": "Люди на этой карте"
+    }
+  ],
+  "collaboration.show-everybody": [
+    {
+      "type": 0,
+      "value": "Показать всех"
+    }
+  ],
+  "collaboration.start-editing": [
+    {
+      "type": 0,
+      "value": "Начать редактирование"
+    }
+  ],
+  "collaboration.viewing": [
+    {
+      "type": 0,
+      "value": "Просматривает"
+    }
+  ],
+  "collaboration.you": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " (вы)"
+    }
+  ],
   "color-picker.color": [
     {
       "type": 0,

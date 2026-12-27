@@ -173,7 +173,7 @@ describe('panel analytics', () => {
     ['Background', 'open_canvas_style_editor'],
   ])('counts the %s panel once as it opens, however often it renders', (tooltip, tracked) => {
     const { model, fire, state } = createModel({ topics: 1, relationships: 1 });
-    const capability = new Capability('edition-owner', false);
+    const capability = new Capability('edition-owner');
     const ui = () => (
       <Providers>
         <EditorToolbar model={model} capability={capability} />
@@ -283,7 +283,7 @@ describe('EditorToolbar', () => {
   const renderToolbar = (model: Editor | undefined, mode: EditorRenderMode = 'edition-owner') =>
     render(
       <Providers>
-        <EditorToolbar model={model} capability={new Capability(mode, false)} />
+        <EditorToolbar model={model} capability={new Capability(mode)} />
       </Providers>,
     );
 

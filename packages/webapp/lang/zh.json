@@ -806,9 +806,6 @@
   "common.login-form": {
     "defaultMessage": "登录表单"
   },
-  "admin.lock-status": {
-    "defaultMessage": "锁定状态"
-  },
   "common.emails": {
     "defaultMessage": "电子邮件"
   },
@@ -959,9 +956,6 @@
   "common.open-drawer": {
     "defaultMessage": "打开菜单"
   },
-  "admin.locked": {
-    "defaultMessage": "已锁定"
-  },
   "admin.maps.clean-tooltip": {
     "defaultMessage": "未标记为垃圾内容"
   },
@@ -994,12 +988,6 @@
   },
   "admin.maps.filter.spam": {
     "defaultMessage": "垃圾内容"
-  },
-  "admin.maps.locked-by": {
-    "defaultMessage": "已被 {user} 锁定"
-  },
-  "admin.maps.locked-tooltip": {
-    "defaultMessage": "当前正由 {user} 编辑"
   },
   "admin.maps.mark-as-not-spam": {
     "defaultMessage": "标记为非垃圾内容"
@@ -1097,12 +1085,6 @@
   "admin.maps.title": {
     "defaultMessage": "标题"
   },
-  "admin.maps.unknown-user": {
-    "defaultMessage": "未知用户"
-  },
-  "admin.maps.unlocked-tooltip": {
-    "defaultMessage": "当前未在编辑"
-  },
   "admin.maps.view-xml": {
     "defaultMessage": "查看 XML"
   },
@@ -1150,9 +1132,6 @@
   },
   "admin.system.title": {
     "defaultMessage": "系统信息"
-  },
-  "admin.unlocked": {
-    "defaultMessage": "未锁定"
   },
   "admin.system.refresh": {
     "defaultMessage": "刷新"

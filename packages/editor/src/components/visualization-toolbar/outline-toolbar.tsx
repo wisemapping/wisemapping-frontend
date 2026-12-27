@@ -47,7 +47,7 @@ const OutlineVisualizationToolbar = ({
     ],
     [model, capability, intl, completed],
   );
-  // No bar without a button: a read-only or locked map has no keyboard help.
+  // No bar without a button: a read-only map has no keyboard help.
   if (capability.isHidden('keyboard-shortcuts') && !completed.any && !completed.hidden) {
     return null;
   }

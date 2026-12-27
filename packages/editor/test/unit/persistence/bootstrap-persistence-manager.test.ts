@@ -29,6 +29,17 @@ jest.mock('@wisemapping/mindplot', () => ({
 const BOOTSTRAP_XML = '<map version="tango"><topic central="true" id="1"/></map>';
 
 describe('BootstrapPersistenceManager', () => {
+  it('gives the version, and drops the waiting saves, of the wrapped manager', () => {
+    const wrapped = { getMapVersion: () => 'v1', discardPendingSaves: jest.fn() };
+    const manager = new BootstrapPersistenceManager(
+      wrapped as unknown as PersistenceManager,
+      BOOTSTRAP_XML,
+    );
+    expect(manager.getMapVersion()).toBe('v1');
+    manager.discardPendingSaves();
+    expect(wrapped.discardPendingSaves).toHaveBeenCalled();
+  });
+
   it('forwards the save events and options to the wrapped manager', () => {
     const wrapped = { saveMapXml: jest.fn() };
     const manager: PersistenceManager = new BootstrapPersistenceManager(

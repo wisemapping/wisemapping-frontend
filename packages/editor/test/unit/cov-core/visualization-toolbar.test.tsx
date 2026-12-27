@@ -136,7 +136,7 @@ const renderToolbar = (
     <Providers storage={storage}>
       <VisualizationToolbar
         model={model}
-        capability={new Capability(mode, false)}
+        capability={new Capability(mode)}
         getDeepLink={getDeepLink}
         onPresent={onPresent}
       />
@@ -378,14 +378,10 @@ describe('hiding the completed topics', () => {
 });
 
 describe('OutlineVisualizationToolbar', () => {
-  const renderOutlineToolbar = (
-    mode: EditorRenderMode,
-    locked = false,
-    { model } = createModel(),
-  ) =>
+  const renderOutlineToolbar = (mode: EditorRenderMode, { model } = createModel()) =>
     render(
       <Providers storage={createThemeStorage()}>
-        <OutlineVisualizationToolbar model={model} capability={new Capability(mode, locked)} />
+        <OutlineVisualizationToolbar model={model} capability={new Capability(mode)} />
       </Providers>,
     );
 
@@ -402,17 +398,14 @@ describe('OutlineVisualizationToolbar', () => {
 
   it('hides the completed topics, on a read-only map too', () => {
     const fake = createModel({ completed: 2 });
-    renderOutlineToolbar('viewonly-public', false, fake);
+    renderOutlineToolbar('viewonly-public', fake);
     expect(screen.getAllByRole('button')).toEqual([button('Hide Completed Topics')]);
     fireEvent.click(button('Hide Completed Topics'));
     expect(fake.designer.setCompletedHidden).toHaveBeenCalledWith(true);
   });
 
-  it.each([
-    ['a read-only map', 'viewonly-public', false],
-    ['a locked map', 'edition-owner', true],
-  ] as const)('shows no bar on %s', (_name, mode, locked) => {
-    renderOutlineToolbar(mode, locked);
+  it('shows no bar on a read-only map', () => {
+    renderOutlineToolbar('viewonly-public');
     expect(screen.queryByRole('menu')).toBeNull();
   });
 });
@@ -487,7 +480,7 @@ describe('buildVisualizationToolbarConfig', () => {
 
   it('describes the theme toggle by the mode it switches to', () => {
     const { model } = createModel();
-    const capability = new Capability('viewonly-private', false);
+    const capability = new Capability('viewonly-private');
     const toggle = jest.fn();
 
     const dark = buildVisualizationToolbarConfig(
@@ -517,7 +510,7 @@ describe('buildVisualizationToolbarConfig', () => {
     const { model } = createModel();
     const config = buildVisualizationToolbarConfig(
       model,
-      new Capability('viewonly-public', false),
+      new Capability('viewonly-public'),
       intl,
       0,
       jest.fn(),
@@ -529,7 +522,7 @@ describe('buildVisualizationToolbarConfig', () => {
     const { model, designer } = createModel();
     const config = buildVisualizationToolbarConfig(
       model,
-      new Capability('edition-owner', false),
+      new Capability('edition-owner'),
       intl,
       1,
       jest.fn(),
@@ -553,7 +546,7 @@ describe('buildVisualizationToolbarConfig', () => {
     const { model } = createModel();
     const config = buildVisualizationToolbarConfig(
       model,
-      new Capability('edition-owner', false),
+      new Capability('edition-owner'),
       intl,
       0,
       jest.fn(),
@@ -571,7 +564,7 @@ describe('buildVisualizationToolbarConfig', () => {
     const { model } = createModel();
     const config = buildVisualizationToolbarConfig(
       model,
-      new Capability('edition-owner', false),
+      new Capability('edition-owner'),
       intl,
       2,
       jest.fn(),
@@ -584,7 +577,7 @@ describe('buildVisualizationToolbarConfig', () => {
     const setLevel = jest.fn();
     const config = buildVisualizationToolbarConfig(
       model,
-      new Capability('edition-owner', false),
+      new Capability('edition-owner'),
       intl,
       0,
       setLevel,
@@ -604,7 +597,7 @@ describe('buildVisualizationToolbarConfig', () => {
     designer.getModel = () => ({ ...fullModel, getTopics: () => [topic(0, undefined)] });
     const config = buildVisualizationToolbarConfig(
       model,
-      new Capability('edition-owner', false),
+      new Capability('edition-owner'),
       intl,
       0,
       jest.fn(),

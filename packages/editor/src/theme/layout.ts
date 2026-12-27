@@ -64,6 +64,8 @@ export const EDITOR_LAYOUT = {
  * 1100. Toolbars now declare their layer.
  */
 export const EDITOR_Z_INDEX = {
+  /** The pointers of the other people on the map: over the canvas, under everything else. */
+  remoteCursors: 900,
   /** Full-surface loading skeleton, and the zoom toolbar it mimics. */
   canvasChrome: 1000,
   /** Formatting toolbar: above the zoom toolbar when they overlap. */

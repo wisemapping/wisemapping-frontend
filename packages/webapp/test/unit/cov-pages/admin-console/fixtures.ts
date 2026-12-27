@@ -47,7 +47,6 @@ export const makeAdminMap = (overrides: Partial<AdminMap> & { id: number }): Adm
   lastModificationById: 50,
   lastModificationTime: '2026-02-02T00:00:00Z',
   public: false,
-  isLocked: false,
   starred: false,
   labels: [],
   collaboratorCount: 0,

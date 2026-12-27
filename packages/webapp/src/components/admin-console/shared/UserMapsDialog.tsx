@@ -59,7 +59,6 @@ interface UserMapsDialogProps {
   onToggleSpam?: (mapId: number, currentSpamStatus: boolean) => void;
   onDeleteMap?: (mapId: number, mapTitle: string) => void;
   getPublicChip?: (isPublic: boolean) => ReactElement;
-  getLockedChip?: (isLocked: boolean, lockedBy?: string) => ReactElement;
   getSuspendedUserChip?: (isSuspended: boolean) => ReactElement | null;
   formatDate: (dateString: string) => string;
   updateSpamStatusLoading?: boolean;
@@ -80,7 +79,6 @@ const UserMapsDialog = ({
   onToggleSpam,
   onDeleteMap,
   getPublicChip,
-  getLockedChip,
   getSuspendedUserChip,
   formatDate,
   updateSpamStatusLoading = false,
@@ -259,7 +257,6 @@ const UserMapsDialog = ({
                           }}
                         >
                           {getPublicChip && getPublicChip(map.public)}
-                          {getLockedChip && getLockedChip(map.isLocked, map.isLockedBy)}
                           {getSuspendedUserChip &&
                             getSuspendedUserChip(map.creatorSuspended || false)}
                           {!getPublicChip && (
