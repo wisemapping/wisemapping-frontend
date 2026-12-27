@@ -371,6 +371,18 @@
       "value": "हो गया"
     }
   ],
+  "editor-tour.export.description": [
+    {
+      "type": 0,
+      "value": "अपने मैप को इमेज या PDF, टेक्स्ट या Markdown दस्तावेज़, या ऐसे फ़ॉर्मैट में डाउनलोड करें जिसे दूसरे माइंड-मैपिंग टूल खोल सकें।"
+    }
+  ],
+  "editor-tour.export.title": [
+    {
+      "type": 0,
+      "value": "अपना मैप निर्यात करें"
+    }
+  ],
   "editor-tour.formatting.description": [
     {
       "type": 0,
@@ -381,6 +393,18 @@
     {
       "type": 0,
       "value": "विषयों को सजाएँ"
+    }
+  ],
+  "editor-tour.layout.description": [
+    {
+      "type": 0,
+      "value": "अपने मैप को माइंडमैप, पेड़ या सूची के रूप में दिखाएँ। आप इसे कभी भी बदल सकते हैं, और आपके विषय वैसे ही रहते हैं।"
+    }
+  ],
+  "editor-tour.layout.title": [
+    {
+      "type": 0,
+      "value": "लेआउट चुनें"
     }
   ],
   "editor-tour.next": [
@@ -412,41 +436,13 @@
   "editor-tour.share.description": [
     {
       "type": 0,
-      "value": "दूसरों को अपना मैप देखने या संपादित करने के लिए आमंत्रित करें। इसके पास से आप इसे प्रिंट, निर्यात और प्रकाशित भी कर सकते हैं।"
+      "value": "दूसरों को अपना मैप देखने या संपादित करने के लिए आमंत्रित करें। इसके पास से आप इसे प्रिंट और वेब पर प्रकाशित भी कर सकते हैं।"
     }
   ],
   "editor-tour.share.title": [
     {
       "type": 0,
       "value": "अपना मैप साझा करें"
-    }
-  ],
-  "editor-tour.undo.description": [
-    {
-      "type": 0,
-      "value": "आपके बदलाव अपने-आप सहेजे जाते हैं। किसी भी बदलाव को यहाँ से, या "
-    },
-    {
-      "type": 1,
-      "value": "modifier"
-    },
-    {
-      "type": 0,
-      "value": "+Z और "
-    },
-    {
-      "type": 1,
-      "value": "modifier"
-    },
-    {
-      "type": 0,
-      "value": "+Shift+Z से पूर्ववत करें और फिर से करें।"
-    }
-  ],
-  "editor-tour.undo.title": [
-    {
-      "type": 0,
-      "value": "बेझिझक आज़माएँ"
     }
   ],
   "editor-tour.visualization.description": [

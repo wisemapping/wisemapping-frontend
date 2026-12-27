@@ -371,6 +371,18 @@
       "value": "Fine"
     }
   ],
+  "editor-tour.export.description": [
+    {
+      "type": 0,
+      "value": "Scarica la tua mappa come immagine o PDF, come documento di testo o Markdown, o in un formato che altri strumenti di mappe mentali sanno aprire."
+    }
+  ],
+  "editor-tour.export.title": [
+    {
+      "type": 0,
+      "value": "Esporta la tua mappa"
+    }
+  ],
   "editor-tour.formatting.description": [
     {
       "type": 0,
@@ -381,6 +393,18 @@
     {
       "type": 0,
       "value": "Dai stile ai tuoi argomenti"
+    }
+  ],
+  "editor-tour.layout.description": [
+    {
+      "type": 0,
+      "value": "Mostra la tua mappa come mappa mentale, albero o elenco. Puoi cambiarlo in qualsiasi momento e i tuoi argomenti restano come sono."
+    }
+  ],
+  "editor-tour.layout.title": [
+    {
+      "type": 0,
+      "value": "Scegli un layout"
     }
   ],
   "editor-tour.next": [
@@ -412,41 +436,13 @@
   "editor-tour.share.description": [
     {
       "type": 0,
-      "value": "Invita altre persone a visualizzare o modificare la tua mappa. Accanto puoi anche stamparla, esportarla e pubblicarla."
+      "value": "Invita altre persone a visualizzare o modificare la tua mappa. Accanto puoi anche stamparla e pubblicarla sul web."
     }
   ],
   "editor-tour.share.title": [
     {
       "type": 0,
       "value": "Condividi la tua mappa"
-    }
-  ],
-  "editor-tour.undo.description": [
-    {
-      "type": 0,
-      "value": "Le modifiche vengono salvate automaticamente. Annulla e ripeti qualsiasi modifica da qui, oppure con "
-    },
-    {
-      "type": 1,
-      "value": "modifier"
-    },
-    {
-      "type": 0,
-      "value": "+Z e "
-    },
-    {
-      "type": 1,
-      "value": "modifier"
-    },
-    {
-      "type": 0,
-      "value": "+Maiusc+Z."
-    }
-  ],
-  "editor-tour.undo.title": [
-    {
-      "type": 0,
-      "value": "Prova senza timori"
     }
   ],
   "editor-tour.visualization.description": [

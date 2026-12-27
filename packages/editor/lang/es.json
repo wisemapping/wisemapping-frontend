@@ -17,11 +17,23 @@
   "editor-tour.done": {
     "defaultMessage": "Listo"
   },
+  "editor-tour.export.description": {
+    "defaultMessage": "Descarga tu mapa como imagen o PDF, como documento de texto o Markdown, o en un formato que abren otras herramientas de mapas mentales."
+  },
+  "editor-tour.export.title": {
+    "defaultMessage": "Exporta tu mapa"
+  },
   "editor-tour.formatting.description": {
     "defaultMessage": "Cambia el color, la forma y la fuente de los tópicos seleccionados, y agrega iconos, imágenes, notas, enlaces y relaciones."
   },
   "editor-tour.formatting.title": {
     "defaultMessage": "Da estilo a tus tópicos"
+  },
+  "editor-tour.layout.description": {
+    "defaultMessage": "Muestra tu mapa como mapa mental, árbol o lista. Puedes cambiarlo cuando quieras y tus tópicos se mantienen igual."
+  },
+  "editor-tour.layout.title": {
+    "defaultMessage": "Elige un diseño"
   },
   "editor-tour.next": {
     "defaultMessage": "Siguiente"
@@ -33,16 +45,10 @@
     "defaultMessage": "{current} de {total}"
   },
   "editor-tour.share.description": {
-    "defaultMessage": "Invita a otras personas a ver o editar tu mapa. Junto a este botón también puedes imprimirlo, exportarlo y publicarlo."
+    "defaultMessage": "Invita a otras personas a ver o editar tu mapa. Junto a este botón también puedes imprimirlo y publicarlo en la web."
   },
   "editor-tour.share.title": {
     "defaultMessage": "Comparte tu mapa"
-  },
-  "editor-tour.undo.description": {
-    "defaultMessage": "Tus cambios se guardan automáticamente. Deshaz y rehaz cualquier cambio desde aquí, o con {modifier}+Z y {modifier}+Shift+Z."
-  },
-  "editor-tour.undo.title": {
-    "defaultMessage": "Prueba sin miedo"
   },
   "editor-tour.visualization.description": {
     "defaultMessage": "Haz zoom, busca un tópico, expande o contrae ramas y presenta tu mapa como diapositivas. El botón del teclado muestra todos los atajos."

@@ -371,6 +371,18 @@
       "value": "Done"
     }
   ],
+  "editor-tour.export.description": [
+    {
+      "type": 0,
+      "value": "Download your map as an image or a PDF, as a text or Markdown document, or in a format other mind-mapping tools open."
+    }
+  ],
+  "editor-tour.export.title": [
+    {
+      "type": 0,
+      "value": "Export your map"
+    }
+  ],
   "editor-tour.formatting.description": [
     {
       "type": 0,
@@ -381,6 +393,18 @@
     {
       "type": 0,
       "value": "Style and enrich topics"
+    }
+  ],
+  "editor-tour.layout.description": [
+    {
+      "type": 0,
+      "value": "Show your map as a mind map, a tree or a list. You can switch at any time, and your topics stay as they are."
+    }
+  ],
+  "editor-tour.layout.title": [
+    {
+      "type": 0,
+      "value": "Choose a layout"
     }
   ],
   "editor-tour.next": [
@@ -412,41 +436,13 @@
   "editor-tour.share.description": [
     {
       "type": 0,
-      "value": "Invite people to view or edit your map. Next to it, you can also print, export and publish it."
+      "value": "Invite people to view or edit your map. Next to it, you can also print it and publish it on the web."
     }
   ],
   "editor-tour.share.title": [
     {
       "type": 0,
       "value": "Share your map"
-    }
-  ],
-  "editor-tour.undo.description": [
-    {
-      "type": 0,
-      "value": "Your changes are saved automatically. Undo and redo any change from here, or with "
-    },
-    {
-      "type": 1,
-      "value": "modifier"
-    },
-    {
-      "type": 0,
-      "value": "+Z and "
-    },
-    {
-      "type": 1,
-      "value": "modifier"
-    },
-    {
-      "type": 0,
-      "value": "+Shift+Z."
-    }
-  ],
-  "editor-tour.undo.title": [
-    {
-      "type": 0,
-      "value": "Try things out"
     }
   ],
   "editor-tour.visualization.description": [

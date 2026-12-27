@@ -86,11 +86,23 @@
   "editor-tour.done": {
     "defaultMessage": "完了"
   },
+  "editor-tour.export.description": {
+    "defaultMessage": "マップを画像や PDF、テキストや Markdown のドキュメント、または他のマインドマップツールで開ける形式でダウンロードできます。"
+  },
+  "editor-tour.export.title": {
+    "defaultMessage": "マップをエクスポート"
+  },
   "editor-tour.formatting.description": {
     "defaultMessage": "選択したトピックの色、形、フォントを変更し、アイコン、画像、ノート、リンク、関係を追加できます。"
   },
   "editor-tour.formatting.title": {
     "defaultMessage": "トピックのスタイル"
+  },
+  "editor-tour.layout.description": {
+    "defaultMessage": "マップをマインドマップ、ツリー、リストのいずれかで表示できます。いつでも切り替えられ、トピックはそのまま残ります。"
+  },
+  "editor-tour.layout.title": {
+    "defaultMessage": "レイアウトを選ぶ"
   },
   "editor-tour.next": {
     "defaultMessage": "次へ"
@@ -102,16 +114,10 @@
     "defaultMessage": "{current} / {total}"
   },
   "editor-tour.share.description": {
-    "defaultMessage": "他のユーザーを招待して、マップを閲覧または編集してもらえます。隣のボタンから印刷、エクスポート、公開もできます。"
+    "defaultMessage": "他のユーザーを招待して、マップを閲覧または編集してもらえます。隣のボタンから印刷や Web への公開もできます。"
   },
   "editor-tour.share.title": {
     "defaultMessage": "マップを共有"
-  },
-  "editor-tour.undo.description": {
-    "defaultMessage": "変更は自動的に保存されます。ここから、または {modifier}+Z と {modifier}+Shift+Z で、どんな変更も元に戻したりやり直したりできます。"
-  },
-  "editor-tour.undo.title": {
-    "defaultMessage": "気軽に試してみましょう"
   },
   "editor-tour.visualization.description": {
     "defaultMessage": "ズーム、トピックの検索、ブランチの展開や折りたたみ、スライドとしてのプレゼンテーションができます。キーボードボタンからすべてのショートカットを確認できます。"

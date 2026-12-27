@@ -45,7 +45,7 @@ test.describe('Guided tour, the first time', () => {
     await app.waitForEditor();
 
     await expect(popoverTitle(page)).toHaveText('Your central idea');
-    await expect(popover(page)).toContainText('1 of 6');
+    await expect(popover(page)).toContainText('1 of 7');
     // The arrow keys move the tour, not the map's selection: driver.js takes them once the
     // popover has faded in.
     await expect(popover(page)).toHaveCSS('opacity', '1');

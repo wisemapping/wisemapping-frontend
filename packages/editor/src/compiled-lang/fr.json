@@ -371,6 +371,18 @@
       "value": "Terminé"
     }
   ],
+  "editor-tour.export.description": [
+    {
+      "type": 0,
+      "value": "Téléchargez votre carte en image ou en PDF, en document texte ou Markdown, ou dans un format lu par d’autres outils de cartes mentales."
+    }
+  ],
+  "editor-tour.export.title": [
+    {
+      "type": 0,
+      "value": "Exportez votre carte"
+    }
+  ],
   "editor-tour.formatting.description": [
     {
       "type": 0,
@@ -381,6 +393,18 @@
     {
       "type": 0,
       "value": "Mettez en forme vos nœuds"
+    }
+  ],
+  "editor-tour.layout.description": [
+    {
+      "type": 0,
+      "value": "Affichez votre carte sous forme de carte mentale, d’arbre ou de liste. Vous pouvez en changer à tout moment, vos nœuds restent tels quels."
+    }
+  ],
+  "editor-tour.layout.title": [
+    {
+      "type": 0,
+      "value": "Choisissez une disposition"
     }
   ],
   "editor-tour.next": [
@@ -412,41 +436,13 @@
   "editor-tour.share.description": [
     {
       "type": 0,
-      "value": "Invitez d’autres personnes à consulter ou à modifier votre carte. À côté, vous pouvez aussi l’imprimer, l’exporter et la publier."
+      "value": "Invitez d’autres personnes à consulter ou à modifier votre carte. À côté, vous pouvez aussi l’imprimer et la publier sur le web."
     }
   ],
   "editor-tour.share.title": [
     {
       "type": 0,
       "value": "Partagez votre carte"
-    }
-  ],
-  "editor-tour.undo.description": [
-    {
-      "type": 0,
-      "value": "Vos modifications sont enregistrées automatiquement. Annulez et rétablissez toute modification ici, ou avec "
-    },
-    {
-      "type": 1,
-      "value": "modifier"
-    },
-    {
-      "type": 0,
-      "value": "+Z et "
-    },
-    {
-      "type": 1,
-      "value": "modifier"
-    },
-    {
-      "type": 0,
-      "value": "+Maj+Z."
-    }
-  ],
-  "editor-tour.undo.title": [
-    {
-      "type": 0,
-      "value": "Essayez sans crainte"
     }
   ],
   "editor-tour.visualization.description": [

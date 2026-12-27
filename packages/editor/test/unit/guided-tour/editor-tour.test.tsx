@@ -32,13 +32,11 @@ import type { TourEnd } from '../../../src/components/guided-tour';
 
 const pause = jest.fn();
 const resume = jest.fn();
-let mac = false;
 jest.mock('@wisemapping/mindplot', () => ({
   DesignerKeyboard: {
     pause: () => pause(),
     resume: () => resume(),
   },
-  isMacPlatform: () => mac,
 }));
 
 jest.mock('../../../src/components/guided-tour', () => ({
@@ -91,16 +89,16 @@ const renderTour = (onEnd: (end: TourEnd) => void = jest.fn()) =>
 
 afterEach(() => {
   jest.clearAllMocks();
-  mac = false;
   document.body.innerHTML = '';
 });
 
 describe('the editor tour steps', () => {
-  it('points at the central topic, the toolbars, undo and share', () => {
+  it('points at the central topic, the toolbars, layout, export and share', () => {
     const ids = [
       'editor-toolbar',
+      'app-bar-layout-button',
       'visualization-toolbar',
-      'app-bar-undo-button',
+      'app-bar-export-button',
       'app-bar-share-button',
     ];
     const controls = ids.map((id) => {
@@ -117,23 +115,16 @@ describe('the editor tour steps', () => {
       'Your central idea',
       'Add your ideas',
       'Style and enrich topics',
+      'Choose a layout',
       'Find your way around',
-      'Try things out',
+      'Export your map',
       'Share your map',
     ]);
   });
 
   it('finds nothing for a control this mode hides', () => {
     const steps = buildEditorTourSteps(designer, intl);
-    expect(steps[5]?.element?.()).toBeUndefined();
-  });
-
-  it.each([
-    [false, 'Ctrl+Z and Ctrl+Shift+Z'],
-    [true, '⌘+Z and ⌘+Shift+Z'],
-  ])('names the undo keys of the platform (mac: %s)', (isMac, keys) => {
-    mac = isMac;
-    expect(buildEditorTourSteps(designer, intl)[4]?.description).toContain(keys);
+    expect(steps[6]?.element?.()).toBeUndefined();
   });
 
   it('labels the buttons, keeping the progress placeholders for driver.js', () => {

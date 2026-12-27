@@ -371,6 +371,18 @@
       "value": "Готово"
     }
   ],
+  "editor-tour.export.description": [
+    {
+      "type": 0,
+      "value": "Завантажте карту як зображення або PDF, як текстовий документ чи Markdown або у форматі інших програм для карт розуму."
+    }
+  ],
+  "editor-tour.export.title": [
+    {
+      "type": 0,
+      "value": "Експортуйте карту"
+    }
+  ],
   "editor-tour.formatting.description": [
     {
       "type": 0,
@@ -381,6 +393,18 @@
     {
       "type": 0,
       "value": "Оформлюйте теми"
+    }
+  ],
+  "editor-tour.layout.description": [
+    {
+      "type": 0,
+      "value": "Покажіть карту як карту розуму, дерево або список. Макет можна змінити будь-коли — теми залишаться такими ж."
+    }
+  ],
+  "editor-tour.layout.title": [
+    {
+      "type": 0,
+      "value": "Виберіть макет"
     }
   ],
   "editor-tour.next": [
@@ -412,41 +436,13 @@
   "editor-tour.share.description": [
     {
       "type": 0,
-      "value": "Запросіть інших переглядати або редагувати вашу карту. Поруч її також можна надрукувати, експортувати й опублікувати."
+      "value": "Запросіть інших переглядати або редагувати вашу карту. Поруч її також можна надрукувати й опублікувати в інтернеті."
     }
   ],
   "editor-tour.share.title": [
     {
       "type": 0,
       "value": "Поділіться картою"
-    }
-  ],
-  "editor-tour.undo.description": [
-    {
-      "type": 0,
-      "value": "Зміни зберігаються автоматично. Скасовуйте та повторюйте будь-які зміни тут або за допомогою "
-    },
-    {
-      "type": 1,
-      "value": "modifier"
-    },
-    {
-      "type": 0,
-      "value": "+Z і "
-    },
-    {
-      "type": 1,
-      "value": "modifier"
-    },
-    {
-      "type": 0,
-      "value": "+Shift+Z."
-    }
-  ],
-  "editor-tour.undo.title": [
-    {
-      "type": 0,
-      "value": "Експериментуйте сміливо"
     }
   ],
   "editor-tour.visualization.description": [

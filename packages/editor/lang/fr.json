@@ -17,11 +17,23 @@
   "editor-tour.done": {
     "defaultMessage": "Terminé"
   },
+  "editor-tour.export.description": {
+    "defaultMessage": "Téléchargez votre carte en image ou en PDF, en document texte ou Markdown, ou dans un format lu par d’autres outils de cartes mentales."
+  },
+  "editor-tour.export.title": {
+    "defaultMessage": "Exportez votre carte"
+  },
   "editor-tour.formatting.description": {
     "defaultMessage": "Modifiez la couleur, la forme et la police des nœuds sélectionnés, et ajoutez des icônes, des images, des notes, des liens et des relations."
   },
   "editor-tour.formatting.title": {
     "defaultMessage": "Mettez en forme vos nœuds"
+  },
+  "editor-tour.layout.description": {
+    "defaultMessage": "Affichez votre carte sous forme de carte mentale, d’arbre ou de liste. Vous pouvez en changer à tout moment, vos nœuds restent tels quels."
+  },
+  "editor-tour.layout.title": {
+    "defaultMessage": "Choisissez une disposition"
   },
   "editor-tour.next": {
     "defaultMessage": "Suivant"
@@ -33,16 +45,10 @@
     "defaultMessage": "{current} sur {total}"
   },
   "editor-tour.share.description": {
-    "defaultMessage": "Invitez d’autres personnes à consulter ou à modifier votre carte. À côté, vous pouvez aussi l’imprimer, l’exporter et la publier."
+    "defaultMessage": "Invitez d’autres personnes à consulter ou à modifier votre carte. À côté, vous pouvez aussi l’imprimer et la publier sur le web."
   },
   "editor-tour.share.title": {
     "defaultMessage": "Partagez votre carte"
-  },
-  "editor-tour.undo.description": {
-    "defaultMessage": "Vos modifications sont enregistrées automatiquement. Annulez et rétablissez toute modification ici, ou avec {modifier}+Z et {modifier}+Maj+Z."
-  },
-  "editor-tour.undo.title": {
-    "defaultMessage": "Essayez sans crainte"
   },
   "editor-tour.visualization.description": {
     "defaultMessage": "Zoomez, recherchez un nœud, développez ou réduisez les branches et présentez votre carte sous forme de diapositives. Le bouton clavier liste tous les raccourcis."

@@ -371,6 +371,18 @@
       "value": "Listo"
     }
   ],
+  "editor-tour.export.description": [
+    {
+      "type": 0,
+      "value": "Descarga tu mapa como imagen o PDF, como documento de texto o Markdown, o en un formato que abren otras herramientas de mapas mentales."
+    }
+  ],
+  "editor-tour.export.title": [
+    {
+      "type": 0,
+      "value": "Exporta tu mapa"
+    }
+  ],
   "editor-tour.formatting.description": [
     {
       "type": 0,
@@ -381,6 +393,18 @@
     {
       "type": 0,
       "value": "Da estilo a tus tópicos"
+    }
+  ],
+  "editor-tour.layout.description": [
+    {
+      "type": 0,
+      "value": "Muestra tu mapa como mapa mental, árbol o lista. Puedes cambiarlo cuando quieras y tus tópicos se mantienen igual."
+    }
+  ],
+  "editor-tour.layout.title": [
+    {
+      "type": 0,
+      "value": "Elige un diseño"
     }
   ],
   "editor-tour.next": [
@@ -412,41 +436,13 @@
   "editor-tour.share.description": [
     {
       "type": 0,
-      "value": "Invita a otras personas a ver o editar tu mapa. Junto a este botón también puedes imprimirlo, exportarlo y publicarlo."
+      "value": "Invita a otras personas a ver o editar tu mapa. Junto a este botón también puedes imprimirlo y publicarlo en la web."
     }
   ],
   "editor-tour.share.title": [
     {
       "type": 0,
       "value": "Comparte tu mapa"
-    }
-  ],
-  "editor-tour.undo.description": [
-    {
-      "type": 0,
-      "value": "Tus cambios se guardan automáticamente. Deshaz y rehaz cualquier cambio desde aquí, o con "
-    },
-    {
-      "type": 1,
-      "value": "modifier"
-    },
-    {
-      "type": 0,
-      "value": "+Z y "
-    },
-    {
-      "type": 1,
-      "value": "modifier"
-    },
-    {
-      "type": 0,
-      "value": "+Shift+Z."
-    }
-  ],
-  "editor-tour.undo.title": [
-    {
-      "type": 0,
-      "value": "Prueba sin miedo"
     }
   ],
   "editor-tour.visualization.description": [

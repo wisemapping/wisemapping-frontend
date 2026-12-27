@@ -86,11 +86,23 @@
   "editor-tour.done": {
     "defaultMessage": "हो गया"
   },
+  "editor-tour.export.description": {
+    "defaultMessage": "अपने मैप को इमेज या PDF, टेक्स्ट या Markdown दस्तावेज़, या ऐसे फ़ॉर्मैट में डाउनलोड करें जिसे दूसरे माइंड-मैपिंग टूल खोल सकें।"
+  },
+  "editor-tour.export.title": {
+    "defaultMessage": "अपना मैप निर्यात करें"
+  },
   "editor-tour.formatting.description": {
     "defaultMessage": "चुने गए विषयों का रंग, आकार और फ़ॉन्ट बदलें, और आइकन, चित्र, नोट, लिंक और संबंध जोड़ें।"
   },
   "editor-tour.formatting.title": {
     "defaultMessage": "विषयों को सजाएँ"
+  },
+  "editor-tour.layout.description": {
+    "defaultMessage": "अपने मैप को माइंडमैप, पेड़ या सूची के रूप में दिखाएँ। आप इसे कभी भी बदल सकते हैं, और आपके विषय वैसे ही रहते हैं।"
+  },
+  "editor-tour.layout.title": {
+    "defaultMessage": "लेआउट चुनें"
   },
   "editor-tour.next": {
     "defaultMessage": "आगे"
@@ -102,16 +114,10 @@
     "defaultMessage": "{total} में से {current}"
   },
   "editor-tour.share.description": {
-    "defaultMessage": "दूसरों को अपना मैप देखने या संपादित करने के लिए आमंत्रित करें। इसके पास से आप इसे प्रिंट, निर्यात और प्रकाशित भी कर सकते हैं।"
+    "defaultMessage": "दूसरों को अपना मैप देखने या संपादित करने के लिए आमंत्रित करें। इसके पास से आप इसे प्रिंट और वेब पर प्रकाशित भी कर सकते हैं।"
   },
   "editor-tour.share.title": {
     "defaultMessage": "अपना मैप साझा करें"
-  },
-  "editor-tour.undo.description": {
-    "defaultMessage": "आपके बदलाव अपने-आप सहेजे जाते हैं। किसी भी बदलाव को यहाँ से, या {modifier}+Z और {modifier}+Shift+Z से पूर्ववत करें और फिर से करें।"
-  },
-  "editor-tour.undo.title": {
-    "defaultMessage": "बेझिझक आज़माएँ"
   },
   "editor-tour.visualization.description": {
     "defaultMessage": "ज़ूम करें, कोई विषय खोजें, शाखाओं को खोलें या समेटें, और अपने मैप को स्लाइड की तरह प्रस्तुत करें। कीबोर्ड बटन सभी शॉर्टकट दिखाता है।"

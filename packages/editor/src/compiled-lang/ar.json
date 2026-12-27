@@ -371,6 +371,18 @@
       "value": "تم"
     }
   ],
+  "editor-tour.export.description": [
+    {
+      "type": 0,
+      "value": "نزّل خريطتك كصورة أو ملف PDF، أو كمستند نصي أو Markdown، أو بتنسيق تفتحه أدوات الخرائط الذهنية الأخرى."
+    }
+  ],
+  "editor-tour.export.title": [
+    {
+      "type": 0,
+      "value": "صدّر خريطتك"
+    }
+  ],
   "editor-tour.formatting.description": [
     {
       "type": 0,
@@ -381,6 +393,18 @@
     {
       "type": 0,
       "value": "نسّق مواضيعك"
+    }
+  ],
+  "editor-tour.layout.description": [
+    {
+      "type": 0,
+      "value": "اعرض خريطتك كخريطة ذهنية أو شجرة أو قائمة. يمكنك التبديل في أي وقت، وتبقى مواضيعك كما هي."
+    }
+  ],
+  "editor-tour.layout.title": [
+    {
+      "type": 0,
+      "value": "اختر تخطيطًا"
     }
   ],
   "editor-tour.next": [
@@ -412,41 +436,13 @@
   "editor-tour.share.description": [
     {
       "type": 0,
-      "value": "ادعُ الآخرين لعرض خريطتك أو تحريرها. وبجانبه يمكنك أيضًا طباعتها وتصديرها ونشرها."
+      "value": "ادعُ الآخرين لعرض خريطتك أو تحريرها. وبجانبه يمكنك أيضًا طباعتها ونشرها على الويب."
     }
   ],
   "editor-tour.share.title": [
     {
       "type": 0,
       "value": "شارك خريطتك"
-    }
-  ],
-  "editor-tour.undo.description": [
-    {
-      "type": 0,
-      "value": "تُحفظ تغييراتك تلقائيًا. تراجع عن أي تغيير أو أعده من هنا، أو باستخدام "
-    },
-    {
-      "type": 1,
-      "value": "modifier"
-    },
-    {
-      "type": 0,
-      "value": "+Z و"
-    },
-    {
-      "type": 1,
-      "value": "modifier"
-    },
-    {
-      "type": 0,
-      "value": "+Shift+Z."
-    }
-  ],
-  "editor-tour.undo.title": [
-    {
-      "type": 0,
-      "value": "جرّب بلا قلق"
     }
   ],
   "editor-tour.visualization.description": [

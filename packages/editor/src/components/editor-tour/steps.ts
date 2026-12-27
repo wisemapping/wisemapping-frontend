@@ -16,7 +16,6 @@
  *   limitations under the License.
  */
 import type { IntlShape } from 'react-intl';
-import { isMacPlatform } from '@wisemapping/mindplot';
 import type { Designer } from '@wisemapping/mindplot';
 import type { TourLabels, TourStep } from '../guided-tour';
 
@@ -44,89 +43,96 @@ export const buildEditorTourLabels = (intl: IntlShape): TourLabels => ({
  * them. The words do not depend on the layout (no "children go to the right"), and a step whose
  * control this mode hides (Share for an editor, say) is left out when the tour starts.
  */
-export const buildEditorTourSteps = (designer: Designer, intl: IntlShape): TourStep[] => {
-  const modifier = isMacPlatform() ? '⌘' : 'Ctrl';
-  return [
-    {
-      element: centralTopicOf(designer),
-      side: 'bottom',
-      title: intl.formatMessage({
-        id: 'editor-tour.central-topic.title',
-        defaultMessage: 'Your central idea',
-      }),
-      description: intl.formatMessage({
-        id: 'editor-tour.central-topic.description',
-        defaultMessage:
-          'Every map grows from this topic. Select it and start typing to rename it, or press F2 or double-click to edit its text.',
-      }),
-    },
-    {
-      element: centralTopicOf(designer),
-      side: 'bottom',
-      title: intl.formatMessage({
-        id: 'editor-tour.add-topics.title',
-        defaultMessage: 'Add your ideas',
-      }),
-      description: intl.formatMessage({
-        id: 'editor-tour.add-topics.description',
-        defaultMessage:
-          'With a topic selected, press Tab to add a child topic and Enter to add a sibling. Use the arrow keys to move between topics, and drag a topic to move it.',
-      }),
-    },
-    {
-      element: byTestId('editor-toolbar'),
-      side: 'left',
-      title: intl.formatMessage({
-        id: 'editor-tour.formatting.title',
-        defaultMessage: 'Style and enrich topics',
-      }),
-      description: intl.formatMessage({
-        id: 'editor-tour.formatting.description',
-        defaultMessage:
-          'Change the colour, shape and font of the selected topics, and add icons, images, notes, links and relationships.',
-      }),
-    },
-    {
-      element: byTestId('visualization-toolbar'),
-      title: intl.formatMessage({
-        id: 'editor-tour.visualization.title',
-        defaultMessage: 'Find your way around',
-      }),
-      description: intl.formatMessage({
-        id: 'editor-tour.visualization.description',
-        defaultMessage:
-          'Zoom, find a topic, expand or collapse branches, and present your map as slides. The keyboard button lists every shortcut.',
-      }),
-    },
-    {
-      element: byTestId('app-bar-undo-button'),
-      side: 'bottom',
-      title: intl.formatMessage({
-        id: 'editor-tour.undo.title',
-        defaultMessage: 'Try things out',
-      }),
-      description: intl.formatMessage(
-        {
-          id: 'editor-tour.undo.description',
-          defaultMessage:
-            'Your changes are saved automatically. Undo and redo any change from here, or with {modifier}+Z and {modifier}+Shift+Z.',
-        },
-        { modifier },
-      ),
-    },
-    {
-      element: byTestId('app-bar-share-button'),
-      side: 'bottom',
-      align: 'end',
-      title: intl.formatMessage({
-        id: 'editor-tour.share.title',
-        defaultMessage: 'Share your map',
-      }),
-      description: intl.formatMessage({
-        id: 'editor-tour.share.description',
-        defaultMessage:
-          'Invite people to view or edit your map. Next to it, you can also print, export and publish it.',
-      }),
-    },
-  ];
-};
+export const buildEditorTourSteps = (designer: Designer, intl: IntlShape): TourStep[] => [
+  {
+    element: centralTopicOf(designer),
+    side: 'bottom',
+    title: intl.formatMessage({
+      id: 'editor-tour.central-topic.title',
+      defaultMessage: 'Your central idea',
+    }),
+    description: intl.formatMessage({
+      id: 'editor-tour.central-topic.description',
+      defaultMessage:
+        'Every map grows from this topic. Select it and start typing to rename it, or press F2 or double-click to edit its text.',
+    }),
+  },
+  {
+    element: centralTopicOf(designer),
+    side: 'bottom',
+    title: intl.formatMessage({
+      id: 'editor-tour.add-topics.title',
+      defaultMessage: 'Add your ideas',
+    }),
+    description: intl.formatMessage({
+      id: 'editor-tour.add-topics.description',
+      defaultMessage:
+        'With a topic selected, press Tab to add a child topic and Enter to add a sibling. Use the arrow keys to move between topics, and drag a topic to move it.',
+    }),
+  },
+  {
+    element: byTestId('editor-toolbar'),
+    side: 'left',
+    title: intl.formatMessage({
+      id: 'editor-tour.formatting.title',
+      defaultMessage: 'Style and enrich topics',
+    }),
+    description: intl.formatMessage({
+      id: 'editor-tour.formatting.description',
+      defaultMessage:
+        'Change the colour, shape and font of the selected topics, and add icons, images, notes, links and relationships.',
+    }),
+  },
+  {
+    element: byTestId('app-bar-layout-button'),
+    side: 'bottom',
+    title: intl.formatMessage({
+      id: 'editor-tour.layout.title',
+      defaultMessage: 'Choose a layout',
+    }),
+    description: intl.formatMessage({
+      id: 'editor-tour.layout.description',
+      defaultMessage:
+        'Show your map as a mind map, a tree or a list. You can switch at any time, and your topics stay as they are.',
+    }),
+  },
+  {
+    element: byTestId('visualization-toolbar'),
+    title: intl.formatMessage({
+      id: 'editor-tour.visualization.title',
+      defaultMessage: 'Find your way around',
+    }),
+    description: intl.formatMessage({
+      id: 'editor-tour.visualization.description',
+      defaultMessage:
+        'Zoom, find a topic, expand or collapse branches, and present your map as slides. The keyboard button lists every shortcut.',
+    }),
+  },
+  {
+    element: byTestId('app-bar-export-button'),
+    side: 'bottom',
+    title: intl.formatMessage({
+      id: 'editor-tour.export.title',
+      defaultMessage: 'Export your map',
+    }),
+    description: intl.formatMessage({
+      id: 'editor-tour.export.description',
+      defaultMessage:
+        'Download your map as an image or a PDF, as a text or Markdown document, or in a format other mind-mapping tools open.',
+    }),
+  },
+  {
+    element: byTestId('app-bar-share-button'),
+    side: 'bottom',
+    align: 'end',
+    title: intl.formatMessage({
+      id: 'editor-tour.share.title',
+      defaultMessage: 'Share your map',
+    }),
+    description: intl.formatMessage({
+      id: 'editor-tour.share.description',
+      defaultMessage:
+        'Invite people to view or edit your map. Next to it, you can also print it and publish it on the web.',
+    }),
+  },
+];

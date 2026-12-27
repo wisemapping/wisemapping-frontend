@@ -371,6 +371,18 @@
       "value": "完成"
     }
   ],
+  "editor-tour.export.description": [
+    {
+      "type": 0,
+      "value": "将导图下载为图片或 PDF、文本或 Markdown 文档，或其他思维导图工具可以打开的格式。"
+    }
+  ],
+  "editor-tour.export.title": [
+    {
+      "type": 0,
+      "value": "导出您的导图"
+    }
+  ],
   "editor-tour.formatting.description": [
     {
       "type": 0,
@@ -381,6 +393,18 @@
     {
       "type": 0,
       "value": "设置主题样式"
+    }
+  ],
+  "editor-tour.layout.description": [
+    {
+      "type": 0,
+      "value": "将导图显示为心智图、树形或列表。您可以随时切换，主题保持不变。"
+    }
+  ],
+  "editor-tour.layout.title": [
+    {
+      "type": 0,
+      "value": "选择布局"
     }
   ],
   "editor-tour.next": [
@@ -412,41 +436,13 @@
   "editor-tour.share.description": [
     {
       "type": 0,
-      "value": "邀请他人查看或编辑您的导图。旁边的按钮还可以打印、导出和发布导图。"
+      "value": "邀请他人查看或编辑您的导图。旁边的按钮还可以打印导图并将其发布到网上。"
     }
   ],
   "editor-tour.share.title": [
     {
       "type": 0,
       "value": "分享您的导图"
-    }
-  ],
-  "editor-tour.undo.description": [
-    {
-      "type": 0,
-      "value": "您的更改会自动保存。可以在这里撤销和重做任何更改，也可以使用 "
-    },
-    {
-      "type": 1,
-      "value": "modifier"
-    },
-    {
-      "type": 0,
-      "value": "+Z 和 "
-    },
-    {
-      "type": 1,
-      "value": "modifier"
-    },
-    {
-      "type": 0,
-      "value": "+Shift+Z。"
-    }
-  ],
-  "editor-tour.undo.title": [
-    {
-      "type": 0,
-      "value": "放心尝试"
     }
   ],
   "editor-tour.visualization.description": [

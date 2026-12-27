@@ -95,11 +95,23 @@
   "editor-tour.done": {
     "defaultMessage": "تم"
   },
+  "editor-tour.export.description": {
+    "defaultMessage": "نزّل خريطتك كصورة أو ملف PDF، أو كمستند نصي أو Markdown، أو بتنسيق تفتحه أدوات الخرائط الذهنية الأخرى."
+  },
+  "editor-tour.export.title": {
+    "defaultMessage": "صدّر خريطتك"
+  },
   "editor-tour.formatting.description": {
     "defaultMessage": "غيّر لون المواضيع المحددة وشكلها وخطها، وأضف الأيقونات والصور والملاحظات والروابط والعلاقات."
   },
   "editor-tour.formatting.title": {
     "defaultMessage": "نسّق مواضيعك"
+  },
+  "editor-tour.layout.description": {
+    "defaultMessage": "اعرض خريطتك كخريطة ذهنية أو شجرة أو قائمة. يمكنك التبديل في أي وقت، وتبقى مواضيعك كما هي."
+  },
+  "editor-tour.layout.title": {
+    "defaultMessage": "اختر تخطيطًا"
   },
   "editor-tour.next": {
     "defaultMessage": "التالي"
@@ -111,16 +123,10 @@
     "defaultMessage": "{current} من {total}"
   },
   "editor-tour.share.description": {
-    "defaultMessage": "ادعُ الآخرين لعرض خريطتك أو تحريرها. وبجانبه يمكنك أيضًا طباعتها وتصديرها ونشرها."
+    "defaultMessage": "ادعُ الآخرين لعرض خريطتك أو تحريرها. وبجانبه يمكنك أيضًا طباعتها ونشرها على الويب."
   },
   "editor-tour.share.title": {
     "defaultMessage": "شارك خريطتك"
-  },
-  "editor-tour.undo.description": {
-    "defaultMessage": "تُحفظ تغييراتك تلقائيًا. تراجع عن أي تغيير أو أعده من هنا، أو باستخدام {modifier}+Z و{modifier}+Shift+Z."
-  },
-  "editor-tour.undo.title": {
-    "defaultMessage": "جرّب بلا قلق"
   },
   "editor-tour.visualization.description": {
     "defaultMessage": "كبّر وصغّر، وابحث عن موضوع، ووسّع الفروع أو اطوِها، واعرض خريطتك كشرائح. يعرض زر لوحة المفاتيح جميع الاختصارات."

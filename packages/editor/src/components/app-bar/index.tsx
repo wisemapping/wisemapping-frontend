@@ -388,7 +388,6 @@ const AppBar = ({
         <UndoAndRedo
           configuration={{
             icon: <UndoOutlinedIcon />,
-            'data-testid': 'app-bar-undo-button',
             tooltip: formatTooltip(
               intl.formatMessage({ id: 'appbar.tooltip-undo', defaultMessage: 'Undo' }),
               'Z',
@@ -495,6 +494,7 @@ const AppBar = ({
     },
     {
       icon: <AccountTreeIcon />,
+      'data-testid': 'app-bar-layout-button',
       tooltip: intl.formatMessage({
         id: 'appbar.tooltip-change-layout',
         defaultMessage: 'Change Layout',
@@ -528,6 +528,7 @@ const AppBar = ({
     },
     {
       icon: <FileDownloadOutlinedIcon />,
+      'data-testid': 'app-bar-export-button',
       onClick: () => {
         trackAppBarAction('export');
         onAction('export');

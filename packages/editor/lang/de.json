@@ -17,11 +17,23 @@
   "editor-tour.done": {
     "defaultMessage": "Fertig"
   },
+  "editor-tour.export.description": {
+    "defaultMessage": "Lade deine Mindmap als Bild oder PDF, als Text- oder Markdown-Dokument oder in einem Format für andere Mindmap-Programme herunter."
+  },
+  "editor-tour.export.title": {
+    "defaultMessage": "Exportiere deine Mindmap"
+  },
   "editor-tour.formatting.description": {
     "defaultMessage": "Ändere Farbe, Form und Schrift der ausgewählten Themen und füge Symbole, Bilder, Notizen, Links und Beziehungen hinzu."
   },
   "editor-tour.formatting.title": {
     "defaultMessage": "Gestalte deine Themen"
+  },
+  "editor-tour.layout.description": {
+    "defaultMessage": "Zeige deine Mindmap als Mindmap, Baum oder Liste. Du kannst jederzeit wechseln, deine Themen bleiben dabei, wie sie sind."
+  },
+  "editor-tour.layout.title": {
+    "defaultMessage": "Wähle ein Layout"
   },
   "editor-tour.next": {
     "defaultMessage": "Weiter"
@@ -33,16 +45,10 @@
     "defaultMessage": "{current} von {total}"
   },
   "editor-tour.share.description": {
-    "defaultMessage": "Lade andere ein, deine Mindmap anzusehen oder zu bearbeiten. Daneben kannst du sie auch drucken, exportieren und veröffentlichen."
+    "defaultMessage": "Lade andere ein, deine Mindmap anzusehen oder zu bearbeiten. Daneben kannst du sie auch drucken und im Web veröffentlichen."
   },
   "editor-tour.share.title": {
     "defaultMessage": "Teile deine Mindmap"
-  },
-  "editor-tour.undo.description": {
-    "defaultMessage": "Deine Änderungen werden automatisch gespeichert. Mach jede Änderung hier rückgängig oder wiederhole sie, auch mit {modifier}+Z und {modifier}+Umschalt+Z."
-  },
-  "editor-tour.undo.title": {
-    "defaultMessage": "Probier es einfach aus"
   },
   "editor-tour.visualization.description": {
     "defaultMessage": "Zoome, suche ein Thema, klappe Zweige auf oder zu und präsentiere deine Mindmap als Folien. Die Tastatur-Schaltfläche zeigt alle Tastenkürzel."

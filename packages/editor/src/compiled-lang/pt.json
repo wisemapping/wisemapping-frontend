@@ -371,6 +371,18 @@
       "value": "Concluir"
     }
   ],
+  "editor-tour.export.description": [
+    {
+      "type": 0,
+      "value": "Baixe seu mapa como imagem ou PDF, como documento de texto ou Markdown, ou em um formato que outras ferramentas de mapas mentais abrem."
+    }
+  ],
+  "editor-tour.export.title": [
+    {
+      "type": 0,
+      "value": "Exporte seu mapa"
+    }
+  ],
   "editor-tour.formatting.description": [
     {
       "type": 0,
@@ -381,6 +393,18 @@
     {
       "type": 0,
       "value": "Estilize seus tópicos"
+    }
+  ],
+  "editor-tour.layout.description": [
+    {
+      "type": 0,
+      "value": "Mostre seu mapa como mapa mental, árvore ou lista. Você pode trocar a qualquer momento, e seus tópicos continuam como estão."
+    }
+  ],
+  "editor-tour.layout.title": [
+    {
+      "type": 0,
+      "value": "Escolha um layout"
     }
   ],
   "editor-tour.next": [
@@ -412,41 +436,13 @@
   "editor-tour.share.description": [
     {
       "type": 0,
-      "value": "Convide pessoas para ver ou editar seu mapa. Ao lado, você também pode imprimi-lo, exportá-lo e publicá-lo."
+      "value": "Convide pessoas para ver ou editar seu mapa. Ao lado, você também pode imprimi-lo e publicá-lo na web."
     }
   ],
   "editor-tour.share.title": [
     {
       "type": 0,
       "value": "Compartilhe seu mapa"
-    }
-  ],
-  "editor-tour.undo.description": [
-    {
-      "type": 0,
-      "value": "Suas alterações são salvas automaticamente. Desfaça e refaça qualquer alteração aqui, ou com "
-    },
-    {
-      "type": 1,
-      "value": "modifier"
-    },
-    {
-      "type": 0,
-      "value": "+Z e "
-    },
-    {
-      "type": 1,
-      "value": "modifier"
-    },
-    {
-      "type": 0,
-      "value": "+Shift+Z."
-    }
-  ],
-  "editor-tour.undo.title": [
-    {
-      "type": 0,
-      "value": "Experimente à vontade"
     }
   ],
   "editor-tour.visualization.description": [

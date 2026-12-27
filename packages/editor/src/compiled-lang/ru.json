@@ -371,6 +371,18 @@
       "value": "Готово"
     }
   ],
+  "editor-tour.export.description": [
+    {
+      "type": 0,
+      "value": "Скачайте карту как изображение или PDF, как текстовый документ или Markdown либо в формате других программ для интеллект-карт."
+    }
+  ],
+  "editor-tour.export.title": [
+    {
+      "type": 0,
+      "value": "Экспортируйте карту"
+    }
+  ],
   "editor-tour.formatting.description": [
     {
       "type": 0,
@@ -381,6 +393,18 @@
     {
       "type": 0,
       "value": "Оформляйте темы"
+    }
+  ],
+  "editor-tour.layout.description": [
+    {
+      "type": 0,
+      "value": "Покажите карту как интеллект-карту, дерево или список. Макет можно сменить в любой момент — темы останутся прежними."
+    }
+  ],
+  "editor-tour.layout.title": [
+    {
+      "type": 0,
+      "value": "Выберите макет"
     }
   ],
   "editor-tour.next": [
@@ -412,41 +436,13 @@
   "editor-tour.share.description": [
     {
       "type": 0,
-      "value": "Пригласите других просматривать или редактировать вашу карту. Рядом её также можно распечатать, экспортировать и опубликовать."
+      "value": "Пригласите других просматривать или редактировать вашу карту. Рядом её также можно распечатать и опубликовать в интернете."
     }
   ],
   "editor-tour.share.title": [
     {
       "type": 0,
       "value": "Поделитесь картой"
-    }
-  ],
-  "editor-tour.undo.description": [
-    {
-      "type": 0,
-      "value": "Изменения сохраняются автоматически. Отменяйте и повторяйте любые изменения здесь или с помощью "
-    },
-    {
-      "type": 1,
-      "value": "modifier"
-    },
-    {
-      "type": 0,
-      "value": "+Z и "
-    },
-    {
-      "type": 1,
-      "value": "modifier"
-    },
-    {
-      "type": 0,
-      "value": "+Shift+Z."
-    }
-  ],
-  "editor-tour.undo.title": [
-    {
-      "type": 0,
-      "value": "Экспериментируйте смело"
     }
   ],
   "editor-tour.visualization.description": [

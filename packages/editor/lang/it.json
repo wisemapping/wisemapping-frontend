@@ -86,11 +86,23 @@
   "editor-tour.done": {
     "defaultMessage": "Fine"
   },
+  "editor-tour.export.description": {
+    "defaultMessage": "Scarica la tua mappa come immagine o PDF, come documento di testo o Markdown, o in un formato che altri strumenti di mappe mentali sanno aprire."
+  },
+  "editor-tour.export.title": {
+    "defaultMessage": "Esporta la tua mappa"
+  },
   "editor-tour.formatting.description": {
     "defaultMessage": "Cambia colore, forma e carattere degli argomenti selezionati e aggiungi icone, immagini, note, collegamenti e relazioni."
   },
   "editor-tour.formatting.title": {
     "defaultMessage": "Dai stile ai tuoi argomenti"
+  },
+  "editor-tour.layout.description": {
+    "defaultMessage": "Mostra la tua mappa come mappa mentale, albero o elenco. Puoi cambiarlo in qualsiasi momento e i tuoi argomenti restano come sono."
+  },
+  "editor-tour.layout.title": {
+    "defaultMessage": "Scegli un layout"
   },
   "editor-tour.next": {
     "defaultMessage": "Avanti"
@@ -102,16 +114,10 @@
     "defaultMessage": "{current} di {total}"
   },
   "editor-tour.share.description": {
-    "defaultMessage": "Invita altre persone a visualizzare o modificare la tua mappa. Accanto puoi anche stamparla, esportarla e pubblicarla."
+    "defaultMessage": "Invita altre persone a visualizzare o modificare la tua mappa. Accanto puoi anche stamparla e pubblicarla sul web."
   },
   "editor-tour.share.title": {
     "defaultMessage": "Condividi la tua mappa"
-  },
-  "editor-tour.undo.description": {
-    "defaultMessage": "Le modifiche vengono salvate automaticamente. Annulla e ripeti qualsiasi modifica da qui, oppure con {modifier}+Z e {modifier}+Maiusc+Z."
-  },
-  "editor-tour.undo.title": {
-    "defaultMessage": "Prova senza timori"
   },
   "editor-tour.visualization.description": {
     "defaultMessage": "Ingrandisci, cerca un argomento, espandi o comprimi i rami e presenta la mappa come diapositive. Il pulsante della tastiera elenca tutte le scorciatoie."
