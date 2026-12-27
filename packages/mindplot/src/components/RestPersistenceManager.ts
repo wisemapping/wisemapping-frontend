@@ -30,6 +30,9 @@ type PendingSave = {
   events: SaveEvents[];
 };
 
+/** The version of the map: the one loaded or saved in an answer, the one edited in a save. */
+const MAP_VERSION_HEADER = 'X-Map-Version';
+
 class RESTPersistenceManager extends PersistenceManager {
   private documentUrl: string;
 
@@ -142,9 +145,13 @@ class RESTPersistenceManager extends PersistenceManager {
 
     const { mapId, data, saveHistory, urgent, live, events } = pending;
     this._lastSaveWasLive = live;
-    const base = this._mapVersion ? `&base=${encodeURIComponent(this._mapVersion)}` : '';
-    const query = `minor=${!saveHistory}${base}`;
+    const query = `minor=${!saveHistory}`;
     const headers = this._buildHttpHeader('application/json; charset=utf-8', 'application/json');
+    if (this._mapVersion) {
+      // Not in the URL: with one that never changes, a browser asks an API on another origin for
+      // permission (a CORS preflight) once, and not before each save.
+      headers[MAP_VERSION_HEADER] = this._mapVersion;
+    }
     // Blob helps to reduce the memory on large payload.
     const body = new Blob([JSON.stringify(data)], { type: 'text/plain' });
     fetch(`${this.documentUrl.replace('{id}', mapId)}?${query}`, {
@@ -248,7 +255,7 @@ class RESTPersistenceManager extends PersistenceManager {
   }
 
   private static _versionOf(response: Response): string | undefined {
-    return response.headers.get('X-Map-Version') ?? undefined;
+    return response.headers.get(MAP_VERSION_HEADER) ?? undefined;
   }
 
   // Best effort requests: failures are logged, the returned promise never rejects.
