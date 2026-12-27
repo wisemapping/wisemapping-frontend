@@ -74,13 +74,6 @@ const takeToBottomEdge = async (
   return atEdge;
 };
 
-const galleryIcon = (page: Page, index: number): Locator =>
-  page
-    .getByRole('menu')
-    .filter({ has: page.getByPlaceholder('Search icons...') })
-    .locator('img')
-    .nth(index);
-
 test.describe('Topic task', () => {
   test.beforeEach(async ({ mapEditor }) => {
     await mapEditor.open();
@@ -177,15 +170,6 @@ test.describe('Topic task', () => {
     await expect(
       page.getByText('The progress of this topic is worked out from its subtopics.'),
     ).toBeVisible();
-  });
-
-  test('takes the progress picked in the icon gallery', async ({ mapEditor, page }) => {
-    await mapEditor.topicById(BRAINSTORMING).click();
-    await mapEditor.toolbarButton('Add Icon').click();
-    await page.getByRole('tab', { name: 'Icons Gallery' }).click();
-    await galleryIcon(page, 9).click();
-    await closePanel(page);
-    await expect(percentageOf(mapEditor, BRAINSTORMING)).toHaveText('75%');
   });
 
   test('is shown in the outline', async ({ mapEditor, page }) => {

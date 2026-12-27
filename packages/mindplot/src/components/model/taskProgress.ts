@@ -108,7 +108,7 @@ export const taskIconId = (progress: number): string => `task_${taskStepOf(progr
 /**
  * The progress an icon id stands for, undefined when it is another icon. Before tasks existed the
  * progress was an icon like any other (task_0 ... task_100, or a name drawn as one of them): the
- * saved maps still have them, and the icon gallery still offers them.
+ * saved maps still have them.
  */
 export const progressOfIcon = (iconId: string): number | undefined => {
   const progress = /^task_(\d+)$/.exec(mapIconNameToAsset(iconId.toLowerCase()))?.[1];
