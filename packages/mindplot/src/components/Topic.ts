@@ -30,8 +30,11 @@ import type { NodeOption } from './NodeGraph';
 import NodeGraph from './NodeGraph';
 import TopicFeatureFactory from './TopicFeature';
 import TaskIcon from './TaskIcon';
-import TaskModel from './model/TaskModel';
-import { taskProgressOf, type TaskProgressCache } from './model/taskProgress';
+import TaskBadge from './TaskBadge';
+import TaskModel, { DONE, type TaskState } from './model/TaskModel';
+import { shownTaskOf, taskProgressOf, type TaskProgressCache } from './model/taskProgress';
+import { longDueDate, shortDueDate } from './model/taskDueDate';
+import { $msg } from './Messages';
 import type { LineType } from './TopicConnection';
 import TopicConnection from './TopicConnection';
 import IconGroup from './IconGroup';
@@ -75,6 +78,7 @@ type AppliedTextValues = {
   style?: FontStyleType;
   family?: string;
   text?: string;
+  strikethrough?: boolean;
 };
 
 type TopicCornerCoordinates = {
@@ -110,6 +114,17 @@ abstract class Topic extends NodeGraph {
 
   // The progress shown: of the topic's task, or worked out from the subtopics.
   private _taskIcon: TaskIcon | undefined;
+
+  // Its priority and the day it is due, next to the progress.
+  private _taskBadges: TaskBadge[] = [];
+
+  // What the task icons were drawn for: they are drawn again when it changes.
+  private _taskIconsKey = '';
+
+  private _taskCompleted = false;
+
+  // Hidden with its branch by the designer, which hides the finished topics.
+  private _hiddenAsCompleted = false;
 
   private _connector!: ShirinkConnector;
 
@@ -446,39 +461,69 @@ abstract class Topic extends NodeGraph {
     }
   }
 
-  /** Brings the task icon of the group up to date. Returns whether one was added or removed. */
+  /**
+   * Brings the task icons of the group up to date. Returns whether the topic has to be drawn again:
+   * the icons are not the same ones, or its text is no longer struck through, or now is.
+   */
   private syncTaskIcon(iconGroup: IconGroup, cache?: TaskProgressCache): boolean {
-    const shown = taskProgressOf(this.getModel(), cache);
+    const shown = shownTaskOf(this.getModel(), cache);
     const [task] = this.getModel().findFeatureByType('task');
-    const current = this._taskIcon;
 
-    const isCurrent =
-      current?.isDerived() === shown?.derived &&
-      (shown?.derived || current?.getModel().getId() === task?.getId());
-    if (isCurrent) {
-      if (current && shown) {
-        current.setProgress(shown.progress);
+    // The central topic is the title of the map: it is not struck through, nor hidden.
+    const completed = shown?.progress === DONE && !this.isCentralTopic();
+    const completedChanged = completed !== this._taskCompleted;
+    this._taskCompleted = completed;
+
+    const key = shown
+      ? [shown.derived, task?.getId(), shown.priority, shown.dueDate, shown.overdue].join()
+      : '';
+    if (key === this._taskIconsKey) {
+      if (shown) {
+        this._taskIcon?.setProgress(shown.progress);
       }
-      return false;
+      return completedChanged;
     }
+    this._taskIconsKey = key;
 
-    if (current) {
-      iconGroup.removeIconByModel(current.getModel());
-    }
+    [this._taskIcon, ...this._taskBadges].forEach((icon) => icon && iconGroup.removeIcon(icon));
     this._taskIcon = undefined;
+    this._taskBadges = [];
     if (shown) {
       // A derived progress is not the topic's own: its icon gets a model that is not in the topic.
       const model = !shown.derived && task ? task : new TaskModel();
       this._taskIcon = new TaskIcon(this, model, shown, this.isReadOnly());
       iconGroup.addIcon(this._taskIcon, !shown.derived && !this.isReadOnly());
+
+      if (task && shown.priority !== undefined) {
+        const title = `${$msg('TASK_PRIORITY')}: ${shown.priority}`;
+        this._taskBadges.push(TaskBadge.forPriority(task, shown.priority, title));
+      }
+      if (task && shown.dueDate !== undefined) {
+        const locale = this.getDesigner()?.getLocale() ?? 'en';
+        const label = $msg(shown.overdue ? 'TASK_OVERDUE' : 'TASK_DUE');
+        this._taskBadges.push(
+          TaskBadge.forDueDate(
+            task,
+            shortDueDate(shown.dueDate, locale),
+            `${label}: ${longDueDate(shown.dueDate, locale)}`,
+            shown.overdue,
+          ),
+        );
+      }
+      this._taskBadges.forEach((badge) => iconGroup.addIcon(badge, false));
     }
     return true;
   }
 
-  /** The progress of the topic's own task, undefined when it is not one. */
-  getTaskProgress(): number | undefined {
+  /** The topic's own task, undefined when it is not one. */
+  getTask(): TaskState | undefined {
     const [task] = this.getModel().findFeatureByType('task');
-    return task?.getProgress();
+    return task?.getState();
+  }
+
+  /** Whether the topic shows as finished: its task, or all the tasks under it, are done. */
+  isTaskCompleted(): boolean {
+    return this._taskCompleted;
   }
 
   /** Whether the progress shown is worked out from the subtopics, so it can not be set. */
@@ -486,19 +531,18 @@ abstract class Topic extends NodeGraph {
     return taskProgressOf(this.getModel())?.derived ?? false;
   }
 
-  /** Makes the topic a task with this progress, or no longer a task when it is undefined. */
-  setTaskProgress(progress: number | undefined): void {
-    const model = this.getModel();
-    const [task] = model.findFeatureByType('task');
-    if (progress === undefined) {
-      if (task) {
-        this.removeFeature(task);
-      }
-    } else if (task) {
-      task.setProgress(progress);
+  /** Makes the topic this task, or no longer a task when it is undefined. */
+  setTask(state: TaskState | undefined): void {
+    const [task] = this.getModel().findFeatureByType('task');
+    if (task && state) {
+      task.setState(state);
       this.refreshTaskIcon();
-    } else {
-      this.addFeature(new TaskModel({ progress: String(progress) }));
+    } else if (task) {
+      this.removeFeature(task);
+    } else if (state) {
+      const added = new TaskModel();
+      added.setState(state);
+      this.addFeature(added);
     }
   }
 
@@ -875,30 +919,47 @@ abstract class Topic extends NodeGraph {
     return result;
   }
 
+  /** Unselects the topic and all its branch: they are about to leave the canvas. */
+  private unselectBranch(): void {
+    if (this.isOnFocus()) {
+      this.setOnFocus(false);
+    }
+    this.getChildren().forEach((child) => child.unselectBranch());
+  }
+
+  /** The children that are not hidden as finished. A collapsed topic has them too. */
+  getShownChildren(): Topic[] {
+    return this.getChildren().filter((child) => !child._hiddenAsCompleted);
+  }
+
+  /** Whether the topic, or one it hangs from, is hidden as finished. */
+  isInHiddenBranch(): boolean {
+    return this._hiddenAsCompleted || (this.getParent()?.isInHiddenBranch() ?? false);
+  }
+
+  /**
+   * Hides the topic with its branch, or shows it again. It is only a way to see the map: the model
+   * does not change. The caller lays the map out.
+   */
+  setHiddenAsCompleted(hidden: boolean): void {
+    if (this._hiddenAsCompleted === hidden) {
+      return;
+    }
+    this._hiddenAsCompleted = hidden;
+    if (hidden) {
+      this.unselectBranch();
+    }
+    this.setVisibility(!hidden && !this.isCollapsed() && !this.isInHiddenBranch());
+    this.getLayoutEventBus().fireEvent('topicHidden', { node: this.getModel(), hidden });
+  }
+
   setChildrenShrunken(value: boolean): void {
     // Update Model ...
     const model = this.getModel();
     model.setChildrenShrunken(value);
 
-    // When collapsing, unselect any selected descendant topics
     if (value) {
-      const getAllDescendants = (topic: Topic): Topic[] => {
-        const descendants: Topic[] = [];
-        const children = topic.getChildren();
-        children.forEach((child) => {
-          descendants.push(child);
-          descendants.push(...getAllDescendants(child));
-        });
-        return descendants;
-      };
-
-      const descendants = getAllDescendants(this);
-      descendants.forEach((descendant) => {
-        if (descendant.isOnFocus()) {
-          // Unselect the topic - this will fire topicUnselected event
-          descendant.setOnFocus(false);
-        }
-      });
+      this.getChildren().forEach((child) => child.unselectBranch());
     }
 
     // Change render base on the state.
@@ -913,7 +974,7 @@ abstract class Topic extends NodeGraph {
     // Do some fancy animation ....
     const elements = this.flatten2DElements(this);
     elements.forEach((elem) => {
-      elem.setVisibility(!value, 250);
+      elem.setVisibility(!value && !this.isInHiddenBranch(), 250);
     });
 
     this.getLayoutEventBus().fireEvent('childShrinked', model);
@@ -1088,7 +1149,8 @@ abstract class Topic extends NodeGraph {
     current.setVisibility(value);
   }
 
-  setVisibility(value: boolean, fade = 0): void {
+  setVisibility(visible: boolean, fade = 0): void {
+    const value = visible && !this.isInHiddenBranch();
     this.setTopicVisibility(value, fade);
 
     // Hide all children...
@@ -1129,7 +1191,9 @@ abstract class Topic extends NodeGraph {
       relationship.setVisibility(
         value &&
           (!targetParent || !targetParent.areChildrenShrunken()) &&
-          (!sourceParent || !sourceParent.areChildrenShrunken()),
+          (!sourceParent || !sourceParent.areChildrenShrunken()) &&
+          !sourceTopic.isInHiddenBranch() &&
+          !targetTopic.isInHiddenBranch(),
         fade,
       );
     });
@@ -1181,7 +1245,7 @@ abstract class Topic extends NodeGraph {
       child.setVisibility(visibility, fade);
 
       const outgoingLine = child.getOutgoingLine();
-      outgoingLine?.setVisibility(visibility);
+      outgoingLine?.setVisibility(visibility && !child._hiddenAsCompleted);
     });
   }
 
@@ -1484,6 +1548,7 @@ abstract class Topic extends NodeGraph {
         style: fontStyle,
         family: fontFamily,
         text,
+        strikethrough: this._taskCompleted,
       });
 
       // Update outer shape style ...
@@ -1678,19 +1743,28 @@ abstract class Topic extends NodeGraph {
     if (applied.text !== values.text) {
       textShape.setText(values.text);
     }
+    if ((applied.strikethrough ?? false) !== values.strikethrough) {
+      textShape.setStrikethrough(values.strikethrough);
+    }
     this._appliedText = { ...values };
   }
 
   private flatten2DElements(topic: Topic): (Topic | Relationship | TopicConnection)[] {
     const result: (Topic | Relationship | TopicConnection)[] = [];
-    const children = topic.getChildren();
+    const children = topic.getShownChildren();
     children.forEach((child) => {
       result.push(child);
       const line = child.getOutgoingLine();
       if (line) {
         result.push(line);
       }
-      const relationships = child.getRelationships();
+      const relationships = child
+        .getRelationships()
+        .filter(
+          (relationship) =>
+            !relationship.getSourceTopic().isInHiddenBranch() &&
+            !relationship.getTargetTopic().isInHiddenBranch(),
+        );
       result.push(...relationships);
 
       if (!child.areChildrenShrunken()) {

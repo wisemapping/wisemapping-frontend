@@ -68,9 +68,9 @@ class BalancedSorter extends AbstractBasicSorter {
 
     const direction = sideOfOrder(order);
 
-    // Exclude the dragged node (if set)
+    // Exclude the dragged node (if set), and the ones that are not on the canvas
     const children = this._getChildrenForOrder(parent, graph, order).filter(
-      (child) => child !== node,
+      (child) => child !== node && !child.isHidden(),
     );
 
     // No children?
@@ -188,7 +188,7 @@ class BalancedSorter extends AbstractBasicSorter {
     $assert(treeSet, 'treeSet can no be null.');
     $assert(node, 'node can no be null.');
 
-    const children = this._getSortedChildren(treeSet, node);
+    const children = this._getShownSortedChildren(treeSet, node);
 
     // Compute heights ...
     const heights = children

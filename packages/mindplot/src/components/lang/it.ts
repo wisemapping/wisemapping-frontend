@@ -52,6 +52,9 @@ const IT: LocaleMessages = {
   PLUS_TOOLTIP_CREATE_SIBLING: 'Crea argomento fratello',
   LINK: 'Collegamento',
   NOTE: 'Nota',
+  TASK_PRIORITY: 'Priorità',
+  TASK_DUE: 'Scadenza',
+  TASK_OVERDUE: 'Scaduta',
   TASK_PROGRESS_IS_DERIVED:
     "L'avanzamento di questo argomento è calcolato dai suoi sottoargomenti.",
 };

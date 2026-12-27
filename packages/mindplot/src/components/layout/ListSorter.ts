@@ -37,11 +37,14 @@ class ListSorter extends ContiguousSorter {
     position: PositionType | undefined,
   ): SorterPrediction {
     const siblings = this._getSortedChildren(treeSet, parent).filter((child) => child !== node);
+    const shown = siblings.filter((child) => !child.isHidden());
 
     // A topic being added goes last.
     if (!node) {
-      const order = siblings.length;
-      return { order, position: this._dropMark(treeSet, parent, siblings[order - 1]) };
+      return {
+        order: siblings.length,
+        position: this._dropMark(treeSet, parent, shown[shown.length - 1]),
+      };
     }
 
     // If position not provided, keep current position
@@ -51,8 +54,10 @@ class ListSorter extends ContiguousSorter {
 
     // A topic being dragged goes after the siblings whose centre is above it. Once it is detached
     // they are renumbered 0..n-1, so the index among them is the order to insert it at.
-    const order = siblings.filter((child) => child.getPosition().y < position.y).length;
-    return { order, position: this._dropMark(treeSet, parent, siblings[order - 1]) };
+    const above = shown.filter((child) => child.getPosition().y < position.y);
+    const previous = above[above.length - 1];
+    const order = previous ? siblings.indexOf(previous) + 1 : 0;
+    return { order, position: this._dropMark(treeSet, parent, previous) };
   }
 
   /**
@@ -83,7 +88,7 @@ class ListSorter extends ContiguousSorter {
     let rowTop = height / 2 + LIST_ROW_PADDING;
 
     const result = new Map<number, PositionType>();
-    this._getSortedChildren(treeSet, node).forEach((child) => {
+    this._getShownSortedChildren(treeSet, node).forEach((child) => {
       const size = child.getSize();
       result.set(child.getId(), {
         x: left + size.width / 2,
@@ -102,7 +107,7 @@ class ListSorter extends ContiguousSorter {
   ): number {
     let result = node.getSize().height + LIST_ROW_PADDING * 2;
     if (!node.areChildrenShrunken()) {
-      treeSet.getChildren(node).forEach((child) => {
+      treeSet.getShownChildren(node).forEach((child) => {
         result += this._computeChildrenHeight(treeSet, child, heightCache);
       });
     }

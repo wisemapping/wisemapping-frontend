@@ -54,10 +54,11 @@ class TreeSorter extends ContiguousSorter {
     // Node is being dragged - determine order based on horizontal position.
     // Once the node is detached its remaining siblings are renumbered 0..n-1 in this
     // sorted order, so an index into this array is also the order to insert at.
-    const parentChildren = graph
+    const siblings = graph
       .getChildren(parent)
       .filter((child) => child !== node)
       .sort((a, b) => (a.getOrder() ?? 0) - (b.getOrder() ?? 0));
+    const parentChildren = siblings.filter((child) => !child.isHidden());
 
     const firstChild = parentChildren[0];
     if (!firstChild) {
@@ -69,10 +70,10 @@ class TreeSorter extends ContiguousSorter {
     }
 
     // Find position in order based on X coordinate
-    let order = 0;
+    let index = 0;
     parentChildren.forEach((child, i) => {
       if (position.x > child.getPosition().x) {
-        order = i + 1;
+        index = i + 1;
       }
     });
 
@@ -81,21 +82,22 @@ class TreeSorter extends ContiguousSorter {
       parent.getPosition().y + parent.getSize().height + TreeSorter.INTERNODE_VERTICAL_PADDING;
 
     // Calculate X position - between siblings or at edges
-    // order is in [0, parentChildren.length]: no child before it, no child after it, or both.
-    const prevChild = parentChildren[order - 1];
-    const nextChild = parentChildren[order];
+    // index is in [0, parentChildren.length]: no child before it, no child after it, or both.
+    const prevChild = parentChildren[index - 1];
+    const nextChild = parentChildren[index];
     let xPos: number;
     if (!prevChild) {
       // Before first child: half a gap left of it, as between two children
       xPos = firstChild.getPosition().x - this._halfSiblingGapX(parentChildren, 0);
     } else if (!nextChild) {
       // After last child: half a gap right of it
-      xPos = prevChild.getPosition().x + this._halfSiblingGapX(parentChildren, order - 1);
+      xPos = prevChild.getPosition().x + this._halfSiblingGapX(parentChildren, index - 1);
     } else {
       // Between two children
       xPos = (prevChild.getPosition().x + nextChild.getPosition().x) / 2;
     }
 
+    const order = prevChild ? siblings.indexOf(prevChild) + 1 : 0;
     return { order, position: { x: xPos, y: yPos } };
   }
 
@@ -122,7 +124,7 @@ class TreeSorter extends ContiguousSorter {
     node: Node,
     extentById?: Map<number, number>,
   ): Map<number, PositionType> {
-    const children = this._getSortedChildren(treeSet, node);
+    const children = this._getShownSortedChildren(treeSet, node);
 
     // Calculate total width needed for all children
     const childrenWidths = children.map((child) => ({
@@ -178,7 +180,7 @@ class TreeSorter extends ContiguousSorter {
     const nodeWidth = node.getSize().width + TreeSorter.INTERNODE_HORIZONTAL_PADDING * 2;
 
     let result: number;
-    const children = treeSet.getChildren(node);
+    const children = treeSet.getShownChildren(node);
 
     if (children.length === 0 || node.areChildrenShrunken()) {
       result = nodeWidth;

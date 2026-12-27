@@ -63,7 +63,7 @@ import type { DesignerOptions } from './DesignerOptionsBuilder';
 import type DragTopic from './DragTopic';
 import type CentralTopic from './CentralTopic';
 import type FeatureType from './model/FeatureType';
-import { NOT_STARTED } from './model/TaskModel';
+import { NOT_STARTED, type TaskChange } from './model/TaskModel';
 import { progressOfIcon, type TaskProgressCache } from './model/taskProgress';
 import type WidgetBuilder from './WidgetBuilder';
 import type { TopicShapeType } from './model/INodeModel';
@@ -130,10 +130,15 @@ export type DesignerEvents = {
   onfocus: void;
   onblur: void;
   loadSuccess: void;
+  /** The finished topics are hidden, or shown again (setCompletedHidden). */
+  completedHidden: { hidden: boolean };
 };
 
 /** A topic and its children, as a pasted outline describes them. */
 export type TopicBranch = { text: string; children: TopicBranch[] };
+
+/** How long the second click of a double click may take, in ms. */
+const DOUBLE_CLICK_TIME = 300;
 
 class Designer extends EventDispispatcher<DesignerEvents> {
   private _mindmap: Mindmap | undefined;
@@ -177,6 +182,10 @@ class Designer extends EventDispispatcher<DesignerEvents> {
 
   // Abandons the pan that waits for the mouse button to be released (see _panOnRelease) ...
   private _cancelPanOnRelease: (() => void) | undefined;
+
+  private _completedHidden = false;
+
+  private _hideCompletedAfterPresentation = false;
 
   private _autoPanOnFocusListener: ((nodeModel: NodeModel) => void) | undefined;
 
@@ -536,7 +545,9 @@ class Designer extends EventDispispatcher<DesignerEvents> {
       this.getModel()
         .getEntities()
         .forEach((object) => {
-          if (object !== except) {
+          // Selecting all leaves out what is not on the canvas because it is finished.
+          const hidden = focus && 'isInHiddenBranch' in object && object.isInHiddenBranch();
+          if (object !== except && !hidden) {
             object.setOnFocus(focus);
           }
         });
@@ -573,26 +584,59 @@ class Designer extends EventDispispatcher<DesignerEvents> {
   }
 
   /**
-   * Pans to `topic` when the mouse button is released, if it is still selected by then. A drag
-   * abandons it: the topic is left where the user drops it.
+   * Pans to `topic` when the mouse button is released and no second click follows, if it is still
+   * selected by then: a map that moves between the two clicks of a double click takes the topic
+   * from under the second one. A drag abandons it: the topic is left where the user drops it.
    */
   private _panOnRelease(topic: Topic): void {
     this._cancelPanOnRelease?.();
 
-    const onRelease = () => {
+    let timer: number | undefined;
+    const pan = () => {
       this._cancelPanOnRelease?.();
       if (topic.isOnFocus() && this.getModel().getTopics().includes(topic)) {
         this.ensureNodeVisible(topic);
       }
     };
+    const onRelease = () => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(pan, DOUBLE_CLICK_TIME);
+    };
+    const onPress = (event: Event) => {
+      const pressed = event.composedPath();
+      if (!pressed.includes(this.getContainer())) {
+        // On a toolbar: it does not move with the map, and what it does is to the topic.
+        pan();
+        return;
+      }
+      this._cancelPanOnRelease?.();
+      if (pressed.includes(topic.get2DElement().getNode())) {
+        this._panOnRelease(topic);
+      }
+    };
+    // What comes next, the text editor of a double click or of a key, opens over the topic: it is
+    // panned to first.
+    const onKeyDown = () => {
+      if (timer !== undefined) {
+        pan();
+      }
+    };
+
     this._cancelPanOnRelease = () => {
+      window.clearTimeout(timer);
       window.removeEventListener('mouseup', onRelease);
-      window.removeEventListener('blur', onRelease);
+      window.removeEventListener('mousedown', onPress, true);
+      window.removeEventListener('dblclick', pan, true);
+      window.removeEventListener('keydown', onKeyDown, true);
+      window.removeEventListener('blur', pan);
       this._cancelPanOnRelease = undefined;
     };
     window.addEventListener('mouseup', onRelease);
+    window.addEventListener('mousedown', onPress, true);
+    window.addEventListener('dblclick', pan, true);
+    window.addEventListener('keydown', onKeyDown, true);
     // The release may never reach the page if the window loses focus ...
-    window.addEventListener('blur', onRelease);
+    window.addEventListener('blur', pan);
   }
 
   /**
@@ -1203,6 +1247,7 @@ class Designer extends EventDispispatcher<DesignerEvents> {
     }
     // A presentation tours the map it started on.
     this._presentation?.stop();
+    this._completedHidden = false;
     this._mindmap = mindmap;
 
     // Update background style...
@@ -1963,15 +2008,32 @@ class Designer extends EventDispispatcher<DesignerEvents> {
    * progress is worked out from their subtopics are left alone.
    */
   toggleTask(): void {
-    const isTask = (topic: Topic) => topic.getTaskProgress() !== undefined;
-    this.changeTaskProgress((topics) =>
+    const isTask = (topic: Topic) => topic.getTask() !== undefined;
+    this._changeTaskProgress((topics) =>
       topics.every(isTask)
         ? { topics, progress: undefined }
         : { topics: topics.filter((topic) => !isTask(topic)), progress: NOT_STARTED },
     );
   }
 
-  private changeTaskProgress(
+  /**
+   * Gives a priority or a due date to the selected topics, or clears it when it is undefined. The
+   * ones that are not tasks become one, not started. A topic whose progress is worked out from its
+   * subtopics can have them too: its own progress is not shown.
+   */
+  changeTask(change: Omit<TaskChange, 'progress'>): void {
+    const clears = Object.values(change).every((value) => value === undefined);
+    const topicsIds = this.getModel()
+      .filterSelectedTopics()
+      // Nothing to clear: clearing must not make a topic a task.
+      .filter((topic) => !clears || topic.getTask() !== undefined)
+      .map((topic) => topic.getId());
+    if (topicsIds.length > 0) {
+      this._actionDispatcher.changeTaskToTopic(topicsIds, change);
+    }
+  }
+
+  private _changeTaskProgress(
     change: (topics: Topic[]) => { topics: Topic[]; progress: number | undefined },
   ): void {
     const selected = this.getModel().filterSelectedTopics();
@@ -1984,9 +2046,9 @@ class Designer extends EventDispispatcher<DesignerEvents> {
       return;
     }
     const { topics, progress } = change(editable);
-    this._actionDispatcher.changeTaskProgressToTopic(
+    this._actionDispatcher.changeTaskToTopic(
       topics.map((topic) => topic.getId()),
-      progress,
+      progress === undefined ? undefined : { progress },
     );
   }
 
@@ -1996,13 +2058,56 @@ class Designer extends EventDispispatcher<DesignerEvents> {
     this.getModel()
       .getTopics()
       .forEach((topic) => topic.refreshTaskIcon(cache));
+    this._hideCompleted();
+  }
+
+  /** Hides the finished topics if they are to be hidden, and shows the others. */
+  private _hideCompleted(): void {
+    this.getModel()
+      .getTopics()
+      .forEach((topic) =>
+        topic.setHiddenAsCompleted(this._completedHidden && topic.isTaskCompleted()),
+      );
+  }
+
+  /** Whether the finished topics are hidden. */
+  isCompletedHidden(): boolean {
+    return this._completedHidden;
+  }
+
+  /**
+   * Hides the finished topics with their branches, or shows them again. It is a way to see the map,
+   * not a change of it: it is neither saved nor undone.
+   */
+  setCompletedHidden(hidden: boolean): void {
+    if (this._completedHidden === hidden) {
+      return;
+    }
+    this._completedHidden = hidden;
+    this._batchSelection(() => this._hideCompleted());
+    this._layoutEventBus.fireEvent('forceLayout');
+    this.fireEvent('completedHidden', { hidden });
+  }
+
+  /** How many topics show as finished. */
+  countCompletedTopics(): number {
+    return this.getModel()
+      .getTopics()
+      .filter((topic) => topic.isTaskCompleted()).length;
+  }
+
+  /** A hidden topic the user goes to has to be seen: the finished topics are shown again. */
+  private _showIfHidden(node: Topic): void {
+    if (node.isInHiddenBranch()) {
+      this.setCompletedHidden(false);
+    }
   }
 
   addIconType(type: 'image' | 'emoji', iconType: string): void {
     // The gallery offers the progress icons: they are the progress of a task.
     const progress = type === 'image' ? progressOfIcon(iconType) : undefined;
     if (progress !== undefined) {
-      this.changeTaskProgress((topics) => ({ topics, progress }));
+      this._changeTaskProgress((topics) => ({ topics, progress }));
       return;
     }
 
@@ -2040,6 +2145,7 @@ class Designer extends EventDispispatcher<DesignerEvents> {
    * where there is no previous viewport worth preserving.
    */
   goToNode(node: Topic, center = false): void {
+    this._showIfHidden(node);
     this._batchSelection(() => this._selectOnly(node));
     this._panToNode(node, center);
   }
@@ -2075,6 +2181,7 @@ class Designer extends EventDispispatcher<DesignerEvents> {
    * keyboard-navigation call sites keep their minimal-pan behaviour.
    */
   revealNode(node: Topic, center = false): void {
+    this._showIfHidden(node);
     const collapsedAncestorIds = getCollapsedAncestorIds(node);
     if (collapsedAncestorIds.length > 0) {
       this.getActionDispatcher().shrinkBranch(collapsedAncestorIds, false);
@@ -2374,6 +2481,11 @@ class Designer extends EventDispispatcher<DesignerEvents> {
     ActionDispatcher.clearInstance(this._actionDispatcher);
   }
 
+  /** The language of the user, as the host gave it. */
+  getLocale(): string {
+    return this._options.locale ?? 'en';
+  }
+
   isDisposed(): boolean {
     return this._disposed;
   }
@@ -2384,6 +2496,9 @@ class Designer extends EventDispispatcher<DesignerEvents> {
    */
   startPresentation(options?: PresentationOptions): Presentation {
     this._presentation?.stop();
+    // Its slides are the whole map: the finished topics are hidden again when it ends.
+    this._hideCompletedAfterPresentation = this._completedHidden;
+    this.setCompletedHidden(false);
     this._presentation = new Presentation(this, options);
     return this._presentation;
   }
@@ -2397,6 +2512,7 @@ class Designer extends EventDispispatcher<DesignerEvents> {
   presentationEnded(presentation: Presentation): void {
     if (this._presentation === presentation) {
       this._presentation = undefined;
+      this.setCompletedHidden(this._hideCompletedAfterPresentation);
     }
   }
 

@@ -49,6 +49,9 @@ const RU: LocaleMessages = {
   PLUS_TOOLTIP_CREATE_SIBLING: 'Создать родственный элемент',
   LINK: 'Ссылка',
   NOTE: 'Заметка',
+  TASK_PRIORITY: 'Приоритет',
+  TASK_DUE: 'Срок',
+  TASK_OVERDUE: 'Просрочено',
   TASK_PROGRESS_IS_DERIVED: 'Прогресс этой темы рассчитывается по её подтемам.',
 };
 

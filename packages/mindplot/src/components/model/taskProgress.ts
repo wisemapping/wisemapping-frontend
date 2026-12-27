@@ -17,7 +17,8 @@
  */
 import type INodeModel from './INodeModel';
 import type NodeModel from './NodeModel';
-import TaskModel, { DONE, NOT_STARTED } from './TaskModel';
+import TaskModel, { DONE, NOT_STARTED, PRIORITIES } from './TaskModel';
+import { isPast } from './taskDueDate';
 import { mapIconNameToAsset } from '../IconMapping';
 
 /** The progress a topic shows, from 0 to 100. */
@@ -99,6 +100,45 @@ export const taskIconId = (progress: number): string => `task_${taskStepOf(progr
 export const progressOfIcon = (iconId: string): number | undefined => {
   const progress = /^task_(\d+)$/.exec(mapIconNameToAsset(iconId.toLowerCase()))?.[1];
   return progress === undefined || !STEPS.includes(Number(progress)) ? undefined : Number(progress);
+};
+
+/** What a topic shows of its task: its progress, and the priority and the due date it was given. */
+export type ShownTask = TaskProgress & {
+  priority: number | undefined;
+  dueDate: string | undefined;
+  /** Due on a day that is over, and not finished. */
+  overdue: boolean;
+};
+
+export const shownTaskOf = (
+  topic: INodeModel,
+  cache?: TaskProgressCache,
+): ShownTask | undefined => {
+  const shown = taskProgressOf(topic, cache);
+  if (!shown) {
+    return undefined;
+  }
+  const task = topic.getFeatures().find((feature) => feature.isOfType('task'));
+  const dueDate = task?.getDueDate();
+  return {
+    ...shown,
+    priority: task?.getPriority(),
+    dueDate,
+    overdue: dueDate !== undefined && shown.progress < DONE && isPast(dueDate),
+  };
+};
+
+/**
+ * Gives a priority (1 to 9) to a topic being loaded, if it is a task without one. Returns whether it was: a
+ * priority alone does not make a topic a task, which would count in the progress of its parents.
+ */
+export const addPriority = (topic: NodeModel, priority: number): boolean => {
+  const [task] = topic.findFeatureByType('task');
+  if (!task || task.getPriority() !== undefined || !PRIORITIES.includes(priority)) {
+    return false;
+  }
+  task.applyAttribute('priority', priority);
+  return true;
 };
 
 /** Makes a topic being loaded a task. It keeps the first progress when it is already one. */

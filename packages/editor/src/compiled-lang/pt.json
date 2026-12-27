@@ -323,10 +323,10 @@
       "value": "Estilo de relacionamento"
     }
   ],
-  "editor-panel.tooltip-toggle-task": [
+  "editor-panel.tooltip-task": [
     {
       "type": 0,
-      "value": "Adicionar ou remover tarefa"
+      "value": "Tarefa"
     }
   ],
   "editor-panel.tooltip-topic-font-style": [
@@ -739,6 +739,16 @@
       "value": "Recolher"
     }
   ],
+  "outline-editor.due": [
+    {
+      "type": 0,
+      "value": "Prazo: "
+    },
+    {
+      "type": 1,
+      "value": "date"
+    }
+  ],
   "outline-editor.expand": [
     {
       "type": 0,
@@ -829,6 +839,16 @@
     {
       "type": 0,
       "value": "Abrir a nota"
+    }
+  ],
+  "outline-editor.overdue": [
+    {
+      "type": 0,
+      "value": "Atrasada: "
+    },
+    {
+      "type": 1,
+      "value": "date"
     }
   ],
   "outline-editor.placeholder": [
@@ -1439,6 +1459,46 @@
       "value": "Ampliar ou reduzir com a roda"
     }
   ],
+  "task-editor.close": [
+    {
+      "type": 0,
+      "value": "Fechar"
+    }
+  ],
+  "task-editor.derived": [
+    {
+      "type": 0,
+      "value": "O progresso é calculado a partir dos subtópicos."
+    }
+  ],
+  "task-editor.due-date": [
+    {
+      "type": 0,
+      "value": "Prazo"
+    }
+  ],
+  "task-editor.is-task": [
+    {
+      "type": 0,
+      "value": "Tarefa"
+    }
+  ],
+  "task-editor.priority": [
+    {
+      "type": 0,
+      "value": "Prioridade"
+    }
+  ],
+  "task-editor.priority-value": [
+    {
+      "type": 0,
+      "value": "Prioridade "
+    },
+    {
+      "type": 1,
+      "value": "value"
+    }
+  ],
   "theme-editor.accept": [
     {
       "type": 0,
@@ -1777,6 +1837,12 @@
       "value": "Procurar no mapa"
     }
   ],
+  "visualization-toolbar.tooltip-hide-completed": [
+    {
+      "type": 0,
+      "value": "Ocultar tópicos concluídos"
+    }
+  ],
   "visualization-toolbar.tooltip-keyboard": [
     {
       "type": 0,
@@ -1787,6 +1853,12 @@
     {
       "type": 0,
       "value": "Apresentar"
+    }
+  ],
+  "visualization-toolbar.tooltip-show-completed": [
+    {
+      "type": 0,
+      "value": "Mostrar tópicos concluídos"
     }
   ],
   "visualization-toolbar.tooltip-switch-to-dark": [

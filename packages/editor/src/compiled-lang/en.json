@@ -323,10 +323,10 @@
       "value": "Relationship Style"
     }
   ],
-  "editor-panel.tooltip-toggle-task": [
+  "editor-panel.tooltip-task": [
     {
       "type": 0,
-      "value": "Add or Remove Task"
+      "value": "Task"
     }
   ],
   "editor-panel.tooltip-topic-font-style": [
@@ -739,6 +739,16 @@
       "value": "Collapse"
     }
   ],
+  "outline-editor.due": [
+    {
+      "type": 0,
+      "value": "Due: "
+    },
+    {
+      "type": 1,
+      "value": "date"
+    }
+  ],
   "outline-editor.expand": [
     {
       "type": 0,
@@ -829,6 +839,16 @@
     {
       "type": 0,
       "value": "Open the note"
+    }
+  ],
+  "outline-editor.overdue": [
+    {
+      "type": 0,
+      "value": "Overdue: "
+    },
+    {
+      "type": 1,
+      "value": "date"
     }
   ],
   "outline-editor.placeholder": [
@@ -1439,6 +1459,46 @@
       "value": "Zoom in/out with the wheel"
     }
   ],
+  "task-editor.close": [
+    {
+      "type": 0,
+      "value": "Close"
+    }
+  ],
+  "task-editor.derived": [
+    {
+      "type": 0,
+      "value": "Its progress is worked out from its subtopics."
+    }
+  ],
+  "task-editor.due-date": [
+    {
+      "type": 0,
+      "value": "Due date"
+    }
+  ],
+  "task-editor.is-task": [
+    {
+      "type": 0,
+      "value": "Task"
+    }
+  ],
+  "task-editor.priority": [
+    {
+      "type": 0,
+      "value": "Priority"
+    }
+  ],
+  "task-editor.priority-value": [
+    {
+      "type": 0,
+      "value": "Priority "
+    },
+    {
+      "type": 1,
+      "value": "value"
+    }
+  ],
   "theme-editor.accept": [
     {
       "type": 0,
@@ -1777,6 +1837,12 @@
       "value": "Find in Map"
     }
   ],
+  "visualization-toolbar.tooltip-hide-completed": [
+    {
+      "type": 0,
+      "value": "Hide Completed Topics"
+    }
+  ],
   "visualization-toolbar.tooltip-keyboard": [
     {
       "type": 0,
@@ -1787,6 +1853,12 @@
     {
       "type": 0,
       "value": "Present"
+    }
+  ],
+  "visualization-toolbar.tooltip-show-completed": [
+    {
+      "type": 0,
+      "value": "Show Completed Topics"
     }
   ],
   "visualization-toolbar.tooltip-switch-to-dark": [

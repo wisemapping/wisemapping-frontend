@@ -85,7 +85,9 @@ class TaskIcon extends ImageIcon {
   }
 
   private changeProgress(progress: number | undefined): void {
-    this._topic.getActionDispatcher().changeTaskProgressToTopic([this._topic.getId()], progress);
+    this._topic
+      .getActionDispatcher()
+      .changeTaskToTopic([this._topic.getId()], progress === undefined ? undefined : { progress });
   }
 }
 

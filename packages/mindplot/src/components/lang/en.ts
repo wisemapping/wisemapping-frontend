@@ -47,6 +47,9 @@ const EN = {
   PLUS_TOOLTIP_CREATE_SIBLING: 'Create sibling topic',
   LINK: 'Link',
   NOTE: 'Note',
+  TASK_PRIORITY: 'Priority',
+  TASK_DUE: 'Due',
+  TASK_OVERDUE: 'Overdue',
   TASK_PROGRESS_IS_DERIVED: 'The progress of this topic is worked out from its subtopics.',
 };
 

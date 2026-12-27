@@ -117,9 +117,11 @@ describe('XMindImporter (JSON format) content', () => {
     const mindmap = await importSheet();
 
     const attached = findByText(mindmap, 'Attached');
-    expect(iconsOf(attached)).toEqual(['🔴']);
-    // The progress marker makes the topic a task.
-    expect(attached.findFeatureByType('task').map((task) => task.getProgress())).toEqual([100]);
+    // The progress marker makes the topic a task, which takes the priority: it is not an icon.
+    expect(iconsOf(attached)).toEqual([]);
+    expect(attached.findFeatureByType('task').map((task) => task.getAttributes())).toEqual([
+      { progress: '100', priority: '1' },
+    ]);
   });
 
   // The topic of xmind-sdk-js (src/common/model.ts) has markers and labels, but no icons.
@@ -199,8 +201,10 @@ describe('XMindImporter (XML format) content', () => {
     const root = findByText(loadMindmap(await new XMindImporter(xmind).import('test')), 'Root');
 
     expect(noteOf(root)).toBe('The note');
-    expect(iconsOf(root)).toEqual(['🔴']);
-    expect(root.findFeatureByType('task').map((task) => task.getProgress())).toEqual([100]);
+    expect(iconsOf(root)).toEqual([]);
+    expect(root.findFeatureByType('task').map((task) => task.getAttributes())).toEqual([
+      { progress: '100', priority: '1' },
+    ]);
   });
 
   // XMind 8 writes the labels of a topic as <labels><label>text</label></labels>.

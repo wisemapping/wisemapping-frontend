@@ -323,10 +323,10 @@
       "value": "Style de relation"
     }
   ],
-  "editor-panel.tooltip-toggle-task": [
+  "editor-panel.tooltip-task": [
     {
       "type": 0,
-      "value": "Ajouter ou retirer la tâche"
+      "value": "Tâche"
     }
   ],
   "editor-panel.tooltip-topic-font-style": [
@@ -739,6 +739,16 @@
       "value": "Réduire"
     }
   ],
+  "outline-editor.due": [
+    {
+      "type": 0,
+      "value": "Échéance : "
+    },
+    {
+      "type": 1,
+      "value": "date"
+    }
+  ],
   "outline-editor.expand": [
     {
       "type": 0,
@@ -829,6 +839,16 @@
     {
       "type": 0,
       "value": "Ouvrir la note"
+    }
+  ],
+  "outline-editor.overdue": [
+    {
+      "type": 0,
+      "value": "En retard : "
+    },
+    {
+      "type": 1,
+      "value": "date"
     }
   ],
   "outline-editor.placeholder": [
@@ -1439,6 +1459,46 @@
       "value": "Zoomer ou dézoomer avec la molette"
     }
   ],
+  "task-editor.close": [
+    {
+      "type": 0,
+      "value": "Fermer"
+    }
+  ],
+  "task-editor.derived": [
+    {
+      "type": 0,
+      "value": "Sa progression est calculée à partir de ses sous-sujets."
+    }
+  ],
+  "task-editor.due-date": [
+    {
+      "type": 0,
+      "value": "Échéance"
+    }
+  ],
+  "task-editor.is-task": [
+    {
+      "type": 0,
+      "value": "Tâche"
+    }
+  ],
+  "task-editor.priority": [
+    {
+      "type": 0,
+      "value": "Priorité"
+    }
+  ],
+  "task-editor.priority-value": [
+    {
+      "type": 0,
+      "value": "Priorité "
+    },
+    {
+      "type": 1,
+      "value": "value"
+    }
+  ],
   "theme-editor.accept": [
     {
       "type": 0,
@@ -1777,6 +1837,12 @@
       "value": "Rechercher dans la carte"
     }
   ],
+  "visualization-toolbar.tooltip-hide-completed": [
+    {
+      "type": 0,
+      "value": "Masquer les sujets terminés"
+    }
+  ],
   "visualization-toolbar.tooltip-keyboard": [
     {
       "type": 0,
@@ -1787,6 +1853,12 @@
     {
       "type": 0,
       "value": "Présenter"
+    }
+  ],
+  "visualization-toolbar.tooltip-show-completed": [
+    {
+      "type": 0,
+      "value": "Afficher les sujets terminés"
     }
   ],
   "visualization-toolbar.tooltip-switch-to-dark": [

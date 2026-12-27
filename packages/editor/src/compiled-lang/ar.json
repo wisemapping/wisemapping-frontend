@@ -323,10 +323,10 @@
       "value": "نمط العلاقة"
     }
   ],
-  "editor-panel.tooltip-toggle-task": [
+  "editor-panel.tooltip-task": [
     {
       "type": 0,
-      "value": "إضافة مهمة أو إزالتها"
+      "value": "مهمة"
     }
   ],
   "editor-panel.tooltip-topic-font-style": [
@@ -739,6 +739,16 @@
       "value": "طي"
     }
   ],
+  "outline-editor.due": [
+    {
+      "type": 0,
+      "value": "تاريخ الاستحقاق: "
+    },
+    {
+      "type": 1,
+      "value": "date"
+    }
+  ],
   "outline-editor.expand": [
     {
       "type": 0,
@@ -829,6 +839,16 @@
     {
       "type": 0,
       "value": "فتح الملاحظة"
+    }
+  ],
+  "outline-editor.overdue": [
+    {
+      "type": 0,
+      "value": "متأخرة: "
+    },
+    {
+      "type": 1,
+      "value": "date"
     }
   ],
   "outline-editor.placeholder": [
@@ -1439,6 +1459,46 @@
       "value": "التكبير والتصغير بعجلة الفأرة"
     }
   ],
+  "task-editor.close": [
+    {
+      "type": 0,
+      "value": "إغلاق"
+    }
+  ],
+  "task-editor.derived": [
+    {
+      "type": 0,
+      "value": "يُحسب تقدمه من مواضيعه الفرعية."
+    }
+  ],
+  "task-editor.due-date": [
+    {
+      "type": 0,
+      "value": "تاريخ الاستحقاق"
+    }
+  ],
+  "task-editor.is-task": [
+    {
+      "type": 0,
+      "value": "مهمة"
+    }
+  ],
+  "task-editor.priority": [
+    {
+      "type": 0,
+      "value": "الأولوية"
+    }
+  ],
+  "task-editor.priority-value": [
+    {
+      "type": 0,
+      "value": "الأولوية "
+    },
+    {
+      "type": 1,
+      "value": "value"
+    }
+  ],
   "theme-editor.accept": [
     {
       "type": 0,
@@ -1777,6 +1837,12 @@
       "value": "البحث في الخريطة"
     }
   ],
+  "visualization-toolbar.tooltip-hide-completed": [
+    {
+      "type": 0,
+      "value": "إخفاء المواضيع المكتملة"
+    }
+  ],
   "visualization-toolbar.tooltip-keyboard": [
     {
       "type": 0,
@@ -1787,6 +1853,12 @@
     {
       "type": 0,
       "value": "تقديم"
+    }
+  ],
+  "visualization-toolbar.tooltip-show-completed": [
+    {
+      "type": 0,
+      "value": "إظهار المواضيع المكتملة"
     }
   ],
   "visualization-toolbar.tooltip-switch-to-dark": [

@@ -25,7 +25,7 @@ import LinkOutlinedIcon from '@mui/icons-material/LinkOutlined';
 import NoteAddOutlinedIcon from '@mui/icons-material/NoteAddOutlined';
 import StickyNote2OutlinedIcon from '@mui/icons-material/StickyNote2Outlined';
 import ImageOutlinedIcon from '@mui/icons-material/ImageOutlined';
-import { isMacPlatform } from '@wisemapping/mindplot';
+import { isMacPlatform, longDueDate, shortDueDate } from '@wisemapping/mindplot';
 import type { TopicMove } from '@wisemapping/mindplot';
 import KeyHints from './key-hints';
 import type { OutlineRow } from './outline-rows';
@@ -36,6 +36,7 @@ import {
   RowMarkers,
   RowNoteButton,
   RowRoot,
+  RowTaskLabel,
   RowText,
   RowToggle,
   RowToggleSpace,
@@ -255,6 +256,34 @@ const OutlineRowView = ({ row, readOnly, actions }: OutlineRowViewProps): ReactE
           {row.task && (
             <img src={row.task.iconUrl} alt={row.task.percentage} title={row.task.percentage} />
           )}
+          {row.task?.priority !== undefined && (
+            <RowTaskLabel
+              title={intl.formatMessage(
+                { id: 'task-editor.priority-value', defaultMessage: 'Priority {value}' },
+                { value: row.task.priority },
+              )}
+            >
+              {row.task.priority}
+            </RowTaskLabel>
+          )}
+          {row.task?.dueDate !== undefined && (
+            <RowTaskLabel
+              overdue={row.task.overdue}
+              title={
+                row.task.overdue
+                  ? intl.formatMessage(
+                      { id: 'outline-editor.overdue', defaultMessage: 'Overdue: {date}' },
+                      { date: longDueDate(row.task.dueDate, intl.locale) },
+                    )
+                  : intl.formatMessage(
+                      { id: 'outline-editor.due', defaultMessage: 'Due: {date}' },
+                      { date: longDueDate(row.task.dueDate, intl.locale) },
+                    )
+              }
+            >
+              {shortDueDate(row.task.dueDate, intl.locale)}
+            </RowTaskLabel>
+          )}
           {row.imageEmoji !== undefined && <span>{row.imageEmoji}</span>}
           {row.iconUrls.map((url) => (
             <img key={url} src={url} alt="" />
@@ -268,6 +297,7 @@ const OutlineRowView = ({ row, readOnly, actions }: OutlineRowViewProps): ReactE
         heading={heading}
         bold={row.bold}
         italic={row.italic}
+        done={row.task?.done ?? false}
         multiline
         fullWidth
         value={value}

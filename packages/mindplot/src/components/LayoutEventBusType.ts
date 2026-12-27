@@ -26,6 +26,8 @@ export type LayoutEvents = {
   topicMoved: { node: NodeModel; position: PositionType };
   forceLayout: void;
   childShrinked: NodeModel;
+  /** A finished topic is hidden with its branch, or shown again: it takes no room when hidden. */
+  topicHidden: { node: NodeModel; hidden: boolean };
   topicConnected: { parentNode: NodeModel; childNode: NodeModel };
   topicAdded: NodeModel;
   topicRemoved: NodeModel;

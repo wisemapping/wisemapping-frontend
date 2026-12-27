@@ -18,10 +18,11 @@
 
 import type { Designer, Topic } from '@wisemapping/mindplot';
 import {
+  DONE,
+  shownTaskOf,
   SvgImageIcon,
   taskIconId,
   taskPercentage,
-  taskProgressOf,
   type TaskProgressCache,
 } from '@wisemapping/mindplot';
 
@@ -40,7 +41,18 @@ export type OutlineRow = {
   bold: boolean;
   italic: boolean;
   /** The progress of a task, or the one worked out from the task subtopics, as the map shows it. */
-  task?: { iconUrl: string; percentage: string } | undefined;
+  task?:
+    | {
+        iconUrl: string;
+        percentage: string;
+        priority: number | undefined;
+        /** The day it is due, YYYY-MM-DD. */
+        dueDate: string | undefined;
+        overdue: boolean;
+        /** Finished, so struck through; the heading, the central topic, is not. */
+        done: boolean;
+      }
+    | undefined;
   iconUrls: string[];
   emojis: string[];
   linkUrl?: string | undefined;
@@ -56,6 +68,9 @@ export type OutlineRow = {
   hasFeatures: boolean;
 };
 
+/** Not hidden with the finished topics. */
+const isShown = (topic: Topic): boolean => !topic.isInHiddenBranch();
+
 const describe = (
   topic: Topic,
   level: number,
@@ -63,7 +78,7 @@ const describe = (
   progressCache: TaskProgressCache,
 ): OutlineRow => {
   const model = topic.getModel();
-  const progress = taskProgressOf(model, progressCache)?.progress;
+  const task = shownTaskOf(model, progressCache);
   const iconUrls: string[] = [];
   const emojis: string[] = [];
   let linkUrl: string | undefined;
@@ -89,17 +104,18 @@ const describe = (
     text: model.getText() ?? '',
     level,
     isRoot: !topic.getParent(),
-    hasChildren: topic.getChildren().length > 0,
+    hasChildren: topic.getChildren().some(isShown),
     collapsed,
     bold: model.getFontWeight() === 'bold' || model.getFontWeight() === '600',
     italic: model.getFontStyle() === 'italic',
-    task:
-      progress === undefined
-        ? undefined
-        : {
-            iconUrl: SvgImageIcon.getImageUrl(taskIconId(progress)),
-            percentage: taskPercentage(progress),
-          },
+    task: task && {
+      iconUrl: SvgImageIcon.getImageUrl(taskIconId(task.progress)),
+      percentage: taskPercentage(task.progress),
+      priority: task.priority,
+      dueDate: task.dueDate,
+      overdue: task.overdue,
+      done: task.progress === DONE && !topic.isCentralTopic(),
+    },
     iconUrls,
     emojis,
     linkUrl,
@@ -113,8 +129,9 @@ const describe = (
 /**
  * The rows of the outline of the map in `designer`: the central topic first, then its branch,
  * depth first; then each floating topic with its branch. The children of a collapsed topic are
- * not listed. `collapsedOverride` replaces the map's collapsed state of a topic (a read-only
- * map, whose branches the outline opens and closes for itself).
+ * not listed, nor the finished topics when the designer hides them. `collapsedOverride` replaces
+ * the map's collapsed state of a topic (a read-only map, whose branches the outline opens and
+ * closes for itself).
  */
 export const buildOutlineRows = (
   designer: Designer,
@@ -128,17 +145,20 @@ export const buildOutlineRows = (
   const visit = (topic: Topic, level: number) => {
     const collapsed =
       !topic.isCentralTopic() &&
-      topic.getChildren().length > 0 &&
+      topic.getChildren().some(isShown) &&
       (collapsedOverride.get(topic.getId()) ?? topic.areChildrenShrunken());
     rows.push(describe(topic, level, collapsed, progressCache));
     if (!collapsed) {
-      topic.getChildrenInReadingOrder().forEach((child) => visit(child, level + 1));
+      topic
+        .getChildrenInReadingOrder()
+        .filter(isShown)
+        .forEach((child) => visit(child, level + 1));
     }
   };
   const roots = designer
     .getModel()
     .getTopics()
-    .filter((topic) => !topic.getParent());
+    .filter((topic) => !topic.getParent() && isShown(topic));
   const central = roots.filter((topic) => topic.isCentralTopic());
   const floating = roots
     .filter((topic) => !topic.isCentralTopic())

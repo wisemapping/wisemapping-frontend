@@ -50,6 +50,9 @@ const PT: LocaleMessages = {
   PLUS_TOOLTIP_CREATE_SIBLING: 'Criar tópico irmão',
   LINK: 'Link',
   NOTE: 'Nota',
+  TASK_PRIORITY: 'Prioridade',
+  TASK_DUE: 'Prazo',
+  TASK_OVERDUE: 'Atrasada',
   TASK_PROGRESS_IS_DERIVED: 'O progresso deste tópico é calculado a partir dos seus subtópicos.',
 };
 

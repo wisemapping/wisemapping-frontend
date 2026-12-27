@@ -21,8 +21,17 @@ import type { Designer, Topic } from '@wisemapping/mindplot';
 jest.mock('@wisemapping/mindplot', () => ({
   SvgImageIcon: { getImageUrl: (id: string) => `/icons/${id}.svg` },
   // The progress of a task is mindplot's to work out: here it is the one the stub is given.
-  taskProgressOf: (model: { progress?: number }) =>
-    model.progress === undefined ? undefined : { progress: model.progress, derived: false },
+  shownTaskOf: (model: { progress?: number }) =>
+    model.progress === undefined
+      ? undefined
+      : {
+          progress: model.progress,
+          derived: false,
+          priority: 2,
+          dueDate: '2026-12-01',
+          overdue: true,
+        },
+  DONE: 100,
   taskIconId: (progress: number) => `task_${progress}`,
   taskPercentage: (progress: number) => `${progress}%`,
 }));
@@ -43,6 +52,7 @@ type StubOptions = {
   fontWeight?: string;
   fontStyle?: string;
   progress?: number;
+  hidden?: boolean;
 };
 
 /** A topic as the outline reads it; `children` are attached to it. */
@@ -57,6 +67,7 @@ const topic = (id: number, options: StubOptions = {}, children: Topic[] = []): T
     getChildrenInReadingOrder: () =>
       [...children].sort((a, b) => (a.getOrder() ?? 0) - (b.getOrder() ?? 0)),
     areChildrenShrunken: () => options.collapsed === true,
+    isInHiddenBranch: () => options.hidden === true,
     getModel: () => ({
       progress: options.progress,
       getText: () => ('text' in options ? options.text : `T${id}`),
@@ -209,7 +220,34 @@ describe('buildOutlineRows', () => {
       topic(2, { order: 2 }),
     ]);
     const [, task, plain] = buildOutlineRows(designerOf(central));
-    expect(task).toMatchObject({ task: { iconUrl: '/icons/task_50.svg', percentage: '50%' } });
+    expect(task!.task).toEqual({
+      iconUrl: '/icons/task_50.svg',
+      percentage: '50%',
+      priority: 2,
+      dueDate: '2026-12-01',
+      overdue: true,
+      done: false,
+    });
     expect(plain!.task).toBeUndefined();
+  });
+
+  it('strikes finished topics through, not the central one', () => {
+    const central = topic(0, { central: true, progress: 100 }, [
+      topic(1, { order: 1, progress: 100 }),
+    ]);
+    expect(buildOutlineRows(designerOf(central)).map((row) => row.task?.done)).toEqual([
+      false,
+      true,
+    ]);
+  });
+
+  it('leaves out the topics hidden as completed, and a parent with no other has no children', () => {
+    const central = topic(0, { central: true }, [
+      topic(1, { order: 1 }, [topic(2, { hidden: true })]),
+      topic(3, { order: 2, hidden: true }),
+    ]);
+    const rows = buildOutlineRows(designerOf(central));
+    expect(rows.map((row) => row.text)).toEqual(['T0', 'T1']);
+    expect(rows[1]!.hasChildren).toBe(false);
   });
 });

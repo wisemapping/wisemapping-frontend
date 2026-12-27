@@ -329,6 +329,9 @@
   "editor-panel.tooltip-relationship-style": {
     "defaultMessage": "Stile relazione"
   },
+  "editor-panel.tooltip-task": {
+    "defaultMessage": "Attività"
+  },
   "editor-panel.tooltip-unified-styling": {
     "defaultMessage": "Stile tema e connessioni"
   },
@@ -722,8 +725,29 @@
   "shortcut-help-pane.zoom-wheel": {
     "defaultMessage": "Zoom avanti/indietro con la rotellina"
   },
+  "task-editor.close": {
+    "defaultMessage": "Chiudi"
+  },
+  "task-editor.derived": {
+    "defaultMessage": "Il progresso è calcolato dai suoi sottoargomenti."
+  },
+  "task-editor.due-date": {
+    "defaultMessage": "Scadenza"
+  },
+  "task-editor.is-task": {
+    "defaultMessage": "Attività"
+  },
+  "task-editor.priority": {
+    "defaultMessage": "Priorità"
+  },
+  "task-editor.priority-value": {
+    "defaultMessage": "Priorità {value}"
+  },
   "visualization-toolbar.tooltip-find-in-map": {
     "defaultMessage": "Cerca nella mappa"
+  },
+  "visualization-toolbar.tooltip-hide-completed": {
+    "defaultMessage": "Nascondi argomenti completati"
   },
   "find-in-map.placeholder": {
     "defaultMessage": "Cerca argomento..."
@@ -755,6 +779,9 @@
   "outline-editor.collapse": {
     "defaultMessage": "Comprimi"
   },
+  "outline-editor.due": {
+    "defaultMessage": "Scadenza: {date}"
+  },
   "outline-editor.expand": {
     "defaultMessage": "Espandi"
   },
@@ -778,6 +805,9 @@
   },
   "outline-editor.open-note": {
     "defaultMessage": "Apri la nota"
+  },
+  "outline-editor.overdue": {
+    "defaultMessage": "Scaduta: {date}"
   },
   "outline-editor.placeholder": {
     "defaultMessage": "Scrivi un argomento"
@@ -866,8 +896,8 @@
   "visualization-toolbar.tooltip-present": {
     "defaultMessage": "Presenta"
   },
-  "editor-panel.tooltip-toggle-task": {
-    "defaultMessage": "Aggiungi o rimuovi attività"
+  "visualization-toolbar.tooltip-show-completed": {
+    "defaultMessage": "Mostra argomenti completati"
   },
   "shortcut-help-pane.toggle-task": {
     "defaultMessage": "Rendi l'argomento un'attività, o annulla"

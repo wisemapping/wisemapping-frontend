@@ -323,10 +323,10 @@
       "value": "Стиль зв'язку"
     }
   ],
-  "editor-panel.tooltip-toggle-task": [
+  "editor-panel.tooltip-task": [
     {
       "type": 0,
-      "value": "Додати або прибрати завдання"
+      "value": "Завдання"
     }
   ],
   "editor-panel.tooltip-topic-font-style": [
@@ -739,6 +739,16 @@
       "value": "Згорнути"
     }
   ],
+  "outline-editor.due": [
+    {
+      "type": 0,
+      "value": "Термін: "
+    },
+    {
+      "type": 1,
+      "value": "date"
+    }
+  ],
   "outline-editor.expand": [
     {
       "type": 0,
@@ -829,6 +839,16 @@
     {
       "type": 0,
       "value": "Відкрити нотатку"
+    }
+  ],
+  "outline-editor.overdue": [
+    {
+      "type": 0,
+      "value": "Прострочено: "
+    },
+    {
+      "type": 1,
+      "value": "date"
     }
   ],
   "outline-editor.placeholder": [
@@ -1439,6 +1459,46 @@
       "value": "Масштабування коліщатком"
     }
   ],
+  "task-editor.close": [
+    {
+      "type": 0,
+      "value": "Закрити"
+    }
+  ],
+  "task-editor.derived": [
+    {
+      "type": 0,
+      "value": "Прогрес обчислюється за підтемами."
+    }
+  ],
+  "task-editor.due-date": [
+    {
+      "type": 0,
+      "value": "Термін"
+    }
+  ],
+  "task-editor.is-task": [
+    {
+      "type": 0,
+      "value": "Завдання"
+    }
+  ],
+  "task-editor.priority": [
+    {
+      "type": 0,
+      "value": "Пріоритет"
+    }
+  ],
+  "task-editor.priority-value": [
+    {
+      "type": 0,
+      "value": "Пріоритет "
+    },
+    {
+      "type": 1,
+      "value": "value"
+    }
+  ],
   "theme-editor.accept": [
     {
       "type": 0,
@@ -1777,6 +1837,12 @@
       "value": "Пошук на карті"
     }
   ],
+  "visualization-toolbar.tooltip-hide-completed": [
+    {
+      "type": 0,
+      "value": "Приховати завершені теми"
+    }
+  ],
   "visualization-toolbar.tooltip-keyboard": [
     {
       "type": 0,
@@ -1787,6 +1853,12 @@
     {
       "type": 0,
       "value": "Показати презентацію"
+    }
+  ],
+  "visualization-toolbar.tooltip-show-completed": [
+    {
+      "type": 0,
+      "value": "Показати завершені теми"
     }
   ],
   "visualization-toolbar.tooltip-switch-to-dark": [

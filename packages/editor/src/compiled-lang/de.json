@@ -323,10 +323,10 @@
       "value": "Beziehungsstil"
     }
   ],
-  "editor-panel.tooltip-toggle-task": [
+  "editor-panel.tooltip-task": [
     {
       "type": 0,
-      "value": "Aufgabe hinzufügen oder entfernen"
+      "value": "Aufgabe"
     }
   ],
   "editor-panel.tooltip-topic-font-style": [
@@ -739,6 +739,16 @@
       "value": "Einklappen"
     }
   ],
+  "outline-editor.due": [
+    {
+      "type": 0,
+      "value": "Fällig: "
+    },
+    {
+      "type": 1,
+      "value": "date"
+    }
+  ],
   "outline-editor.expand": [
     {
       "type": 0,
@@ -829,6 +839,16 @@
     {
       "type": 0,
       "value": "Notiz öffnen"
+    }
+  ],
+  "outline-editor.overdue": [
+    {
+      "type": 0,
+      "value": "Überfällig: "
+    },
+    {
+      "type": 1,
+      "value": "date"
     }
   ],
   "outline-editor.placeholder": [
@@ -1439,6 +1459,46 @@
       "value": "Mit dem Mausrad vergrößern/verkleinern"
     }
   ],
+  "task-editor.close": [
+    {
+      "type": 0,
+      "value": "Schließen"
+    }
+  ],
+  "task-editor.derived": [
+    {
+      "type": 0,
+      "value": "Der Fortschritt wird aus den Unterthemen berechnet."
+    }
+  ],
+  "task-editor.due-date": [
+    {
+      "type": 0,
+      "value": "Fälligkeitsdatum"
+    }
+  ],
+  "task-editor.is-task": [
+    {
+      "type": 0,
+      "value": "Aufgabe"
+    }
+  ],
+  "task-editor.priority": [
+    {
+      "type": 0,
+      "value": "Priorität"
+    }
+  ],
+  "task-editor.priority-value": [
+    {
+      "type": 0,
+      "value": "Priorität "
+    },
+    {
+      "type": 1,
+      "value": "value"
+    }
+  ],
   "theme-editor.accept": [
     {
       "type": 0,
@@ -1777,6 +1837,12 @@
       "value": "In der Mindmap suchen"
     }
   ],
+  "visualization-toolbar.tooltip-hide-completed": [
+    {
+      "type": 0,
+      "value": "Erledigte Themen ausblenden"
+    }
+  ],
   "visualization-toolbar.tooltip-keyboard": [
     {
       "type": 0,
@@ -1787,6 +1853,12 @@
     {
       "type": 0,
       "value": "Präsentieren"
+    }
+  ],
+  "visualization-toolbar.tooltip-show-completed": [
+    {
+      "type": 0,
+      "value": "Erledigte Themen anzeigen"
     }
   ],
   "visualization-toolbar.tooltip-switch-to-dark": [

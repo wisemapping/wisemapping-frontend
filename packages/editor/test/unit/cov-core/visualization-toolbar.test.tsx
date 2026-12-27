@@ -66,13 +66,19 @@ const topic = (id: number, parent: FakeTopic | undefined, shrunken = false): Fak
 });
 
 const createModel = (
-  options: { loaded?: boolean; collapsed?: boolean; maxDepth?: number } = {},
+  options: { loaded?: boolean; collapsed?: boolean; maxDepth?: number; completed?: number } = {},
 ) => {
   const central = topic(0, undefined, true);
   const first = topic(1, central, options.collapsed ?? false);
   const second = topic(2, first);
   const third = topic(3, second);
-  const state = { loaded: options.loaded ?? true };
+  const state = {
+    loaded: options.loaded ?? true,
+    completed: options.completed ?? 0,
+    completedHidden: false,
+  };
+  const listeners: Record<string, Set<() => void>> = {};
+  const fire = (event: string) => listeners[event]?.forEach((listener) => listener());
   const mindmap = { getMaxDepth: () => options.maxDepth ?? 3 };
   const designer = {
     zoomToFit: jest.fn(),
@@ -94,8 +100,18 @@ const createModel = (
       }),
     }),
     getActionDispatcher: () => ({ shrinkBranch: dispatcher.shrinkBranch }),
-    addEvent: jest.fn(),
-    removeEvent: jest.fn(),
+    addEvent: jest.fn((event: string, listener: () => void) => {
+      (listeners[event] ??= new Set()).add(listener);
+    }),
+    removeEvent: jest.fn((event: string, listener: () => void) => {
+      listeners[event]?.delete(listener);
+    }),
+    countCompletedTopics: () => state.completed,
+    isCompletedHidden: () => state.completedHidden,
+    setCompletedHidden: jest.fn((hidden: boolean) => {
+      state.completedHidden = hidden;
+      fire('completedHidden');
+    }),
     getWorkSpace: () => ({
       getZoom: () => 1,
       getScreenManager: () => ({ addEvent: jest.fn(), removeEvent: jest.fn() }),
@@ -106,7 +122,7 @@ const createModel = (
     isMapLoadded: () => state.loaded,
     getDesigner: () => designer,
   } as unknown as Editor;
-  return { model, designer, dispatcher, state, mindmap };
+  return { model, designer, dispatcher, state, mindmap, fire };
 };
 
 const renderToolbar = (
@@ -338,11 +354,38 @@ describe('VisualizationToolbar per mode', () => {
   });
 });
 
+describe('hiding the completed topics', () => {
+  it('is offered once the map has one, and shows them again', () => {
+    const { model, designer, state, fire } = createModel();
+    renderToolbar(model, 'edition-owner');
+    expect(screen.queryByRole('button', { name: 'Hide Completed Topics' })).toBeNull();
+
+    state.completed = 1;
+    act(() => fire('modelUpdate'));
+    fireEvent.click(button('Hide Completed Topics'));
+
+    expect(designer.setCompletedHidden).toHaveBeenLastCalledWith(true);
+    expect(trackEditorInteraction).toHaveBeenLastCalledWith('hide_completed');
+    // Still there with none left, or the hidden view could not be left.
+    state.completed = 0;
+    act(() => fire('modelUpdate'));
+    fireEvent.click(button('Show Completed Topics'));
+
+    expect(designer.setCompletedHidden).toHaveBeenLastCalledWith(false);
+    expect(trackEditorInteraction).toHaveBeenLastCalledWith('show_completed');
+    expect(screen.queryByRole('button', { name: /Completed Topics/ })).toBeNull();
+  });
+});
+
 describe('OutlineVisualizationToolbar', () => {
-  const renderOutlineToolbar = (mode: EditorRenderMode, locked = false) =>
+  const renderOutlineToolbar = (
+    mode: EditorRenderMode,
+    locked = false,
+    { model } = createModel(),
+  ) =>
     render(
       <Providers storage={createThemeStorage()}>
-        <OutlineVisualizationToolbar capability={new Capability(mode, locked)} />
+        <OutlineVisualizationToolbar model={model} capability={new Capability(mode, locked)} />
       </Providers>,
     );
 
@@ -355,6 +398,14 @@ describe('OutlineVisualizationToolbar', () => {
     expect(screen.getByRole('heading', { name: 'Outline' })).toBeInTheDocument();
     expect(screen.queryByRole('tab')).toBeNull();
     expect(trackEditorInteraction).toHaveBeenCalledWith('keyboard_shortcuts');
+  });
+
+  it('hides the completed topics, on a read-only map too', () => {
+    const fake = createModel({ completed: 2 });
+    renderOutlineToolbar('viewonly-public', false, fake);
+    expect(screen.getAllByRole('button')).toEqual([button('Hide Completed Topics')]);
+    fireEvent.click(button('Hide Completed Topics'));
+    expect(fake.designer.setCompletedHidden).toHaveBeenCalledWith(true);
   });
 
   it.each([

@@ -69,7 +69,7 @@ describe('buildEditorPanelConfig disabled state', () => {
     'Add Note',
     'Add Icon',
     'Add Topic Image',
-    'Add or Remove Task',
+    'Task',
   ];
 
   it.each(TOPIC_SCOPED)('disables %s with no topic selected', (tooltip) => {
@@ -132,18 +132,10 @@ describe('buildEditorPanelConfig disabled state', () => {
 });
 
 describe('the task button', () => {
-  it("toggles the task of the selected topics, on the map's keys", () => {
-    const toggleTask = jest.fn();
-    const taskModel = {
-      getDesigner: () => ({ ...model.getDesigner(), toggleTask }),
-    } as unknown as Editor;
-
-    const button = buildEditorPanelConfig(taskModel, intl, selection(1, 0)).find((entry) =>
-      entry.tooltip?.includes('Task'),
-    );
-    expect(button?.tooltip).toMatch(/^Add or Remove Task \(.+\+Shift\+9\)$/);
-    button?.onClick?.({} as React.MouseEvent<HTMLElement>);
-    expect(toggleTask).toHaveBeenCalledTimes(1);
+  it("opens the task panel, with the map's keys for the task alone", () => {
+    const button = build(1).find((entry) => entry.tooltip?.startsWith('Task'));
+    expect(button?.tooltip).toMatch(/^Task \(.+\+Shift\+9\)$/);
+    expect(button?.options).toHaveLength(1);
   });
 });
 
@@ -158,7 +150,7 @@ describe('buildOutlinePanelConfig', () => {
       'Add Icon',
       'Add Topic Image',
       // No Ctrl+Shift+9: the map's keys are paused in the outline.
-      'Add or Remove Task',
+      'Task',
       expect.stringMatching(/^Add Note \(.+\+K\)$/),
       // No Ctrl+L: the map's keys are paused in the outline.
       'Add Link',

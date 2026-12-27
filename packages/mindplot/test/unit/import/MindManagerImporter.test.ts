@@ -900,8 +900,10 @@ describe('MindManagerImporter task progress (BL5-139)', () => {
           .map((task) => task.getProgress()),
       ),
     ).toEqual([[0], [25], [50], [75], [100], [60], [90], [100]]);
-    // The priority is still imported.
-    expect(findByText(mindmap, 'T0').findFeatureByType('eicon')).toHaveLength(1);
+    // The priority is the one of the task, not an icon.
+    const topic = findByText(mindmap, 'T0');
+    expect(topic.findFeatureByType('task').map((task) => task.getPriority())).toEqual([2]);
+    expect(topic.findFeatureByType('eicon')).toEqual([]);
   });
 
   test('a task without a percentage has no progress', async () => {
@@ -911,7 +913,10 @@ describe('MindManagerImporter task progress (BL5-139)', () => {
 
     const mindmap = loadMindmap(await new MindManagerImporter(mindManager).import('test'));
 
-    expect(findByText(mindmap, 'T').findFeatureByType('task')).toEqual([]);
+    const topic = findByText(mindmap, 'T');
+    expect(topic.findFeatureByType('task')).toEqual([]);
+    // The priority of a topic that is not a task is an icon.
+    expect(topic.findFeatureByType('eicon').map((icon) => icon.getIconType())).toEqual(['🔴']);
   });
 });
 

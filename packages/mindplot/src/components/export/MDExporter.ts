@@ -230,6 +230,14 @@ class MDExporter extends Exporter {
     return taskProgressOf(node)?.progress === DONE ? ' [x]' : ' [ ]';
   }
 
+  /** The priority and the due date of a task, as they are read in a plain text: P1 📅 2026-12-27. */
+  private static taskDetails(node: INodeModel): string {
+    const task = node.getFeatures().find((feature) => feature.isOfType('task'));
+    const priority = task?.getPriority();
+    const dueDate = task?.getDueDate();
+    return `${priority === undefined ? '' : ` P${priority}`}${dueDate === undefined ? '' : ` 📅 ${dueDate}`}`;
+  }
+
   // Topics without text are skipped, unless they hold something to export (children, icons, links or notes) ...
   private isExportable(node: INodeModel): boolean {
     return (
@@ -258,7 +266,7 @@ class MDExporter extends Exporter {
         }
 
         const nodeText = this.nodeText(node);
-        result = `${result}${prefix}-${MDExporter.checkbox(node)}${iconStr}${MDExporter.escape(nodeText)}`;
+        result = `${result}${prefix}-${MDExporter.checkbox(node)}${iconStr}${MDExporter.escape(nodeText)}${MDExporter.taskDetails(node)}`;
         node.getFeatures().forEach((f) => {
           // Dump all features ...
           if (f.isOfType('link')) {

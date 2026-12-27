@@ -620,4 +620,12 @@ describe('Text native position (DomUtils.getPosition, W-NATIVEPOS)', () => {
     bodyRect.mockRestore();
     workspace._getHtmlContainer().remove();
   });
+
+  it('draws a line through the text, and removes it', () => {
+    const text = new Text();
+    text.setStrikethrough(true);
+    expect(text.getNode().getAttribute('text-decoration')).toBe('line-through');
+    text.setStrikethrough(false);
+    expect(text.getNode().hasAttribute('text-decoration')).toBe(false);
+  });
 });

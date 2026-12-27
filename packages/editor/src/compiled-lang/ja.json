@@ -323,10 +323,10 @@
       "value": "関係スタイル"
     }
   ],
-  "editor-panel.tooltip-toggle-task": [
+  "editor-panel.tooltip-task": [
     {
       "type": 0,
-      "value": "タスクを追加または解除"
+      "value": "タスク"
     }
   ],
   "editor-panel.tooltip-topic-font-style": [
@@ -739,6 +739,16 @@
       "value": "折りたたむ"
     }
   ],
+  "outline-editor.due": [
+    {
+      "type": 0,
+      "value": "期限: "
+    },
+    {
+      "type": 1,
+      "value": "date"
+    }
+  ],
   "outline-editor.expand": [
     {
       "type": 0,
@@ -829,6 +839,16 @@
     {
       "type": 0,
       "value": "ノートを開く"
+    }
+  ],
+  "outline-editor.overdue": [
+    {
+      "type": 0,
+      "value": "期限切れ: "
+    },
+    {
+      "type": 1,
+      "value": "date"
     }
   ],
   "outline-editor.placeholder": [
@@ -1439,6 +1459,46 @@
       "value": "ホイールで拡大・縮小"
     }
   ],
+  "task-editor.close": [
+    {
+      "type": 0,
+      "value": "閉じる"
+    }
+  ],
+  "task-editor.derived": [
+    {
+      "type": 0,
+      "value": "進捗はサブトピックから計算されます。"
+    }
+  ],
+  "task-editor.due-date": [
+    {
+      "type": 0,
+      "value": "期限"
+    }
+  ],
+  "task-editor.is-task": [
+    {
+      "type": 0,
+      "value": "タスク"
+    }
+  ],
+  "task-editor.priority": [
+    {
+      "type": 0,
+      "value": "優先度"
+    }
+  ],
+  "task-editor.priority-value": [
+    {
+      "type": 0,
+      "value": "優先度 "
+    },
+    {
+      "type": 1,
+      "value": "value"
+    }
+  ],
   "theme-editor.accept": [
     {
       "type": 0,
@@ -1777,6 +1837,12 @@
       "value": "マップ内を検索"
     }
   ],
+  "visualization-toolbar.tooltip-hide-completed": [
+    {
+      "type": 0,
+      "value": "完了したトピックを隠す"
+    }
+  ],
   "visualization-toolbar.tooltip-keyboard": [
     {
       "type": 0,
@@ -1787,6 +1853,12 @@
     {
       "type": 0,
       "value": "プレゼンテーション"
+    }
+  ],
+  "visualization-toolbar.tooltip-show-completed": [
+    {
+      "type": 0,
+      "value": "完了したトピックを表示"
     }
   ],
   "visualization-toolbar.tooltip-switch-to-dark": [

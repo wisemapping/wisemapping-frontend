@@ -161,8 +161,8 @@
   "editor-panel.tooltip-relationship-style": {
     "defaultMessage": "Relationship Style"
   },
-  "editor-panel.tooltip-toggle-task": {
-    "defaultMessage": "Add or Remove Task"
+  "editor-panel.tooltip-task": {
+    "defaultMessage": "Task"
   },
   "editor-panel.tooltip-topic-font-style": {
     "defaultMessage": "Font Style"
@@ -359,6 +359,9 @@
   "outline-editor.collapse": {
     "defaultMessage": "Collapse"
   },
+  "outline-editor.due": {
+    "defaultMessage": "Due: {date}"
+  },
   "outline-editor.expand": {
     "defaultMessage": "Expand"
   },
@@ -382,6 +385,9 @@
   },
   "outline-editor.open-note": {
     "defaultMessage": "Open the note"
+  },
+  "outline-editor.overdue": {
+    "defaultMessage": "Overdue: {date}"
   },
   "outline-editor.placeholder": {
     "defaultMessage": "Type a topic"
@@ -683,6 +689,24 @@
   "shortcut-help-pane.zoom-wheel": {
     "defaultMessage": "Zoom in/out with the wheel"
   },
+  "task-editor.close": {
+    "defaultMessage": "Close"
+  },
+  "task-editor.derived": {
+    "defaultMessage": "Its progress is worked out from its subtopics."
+  },
+  "task-editor.due-date": {
+    "defaultMessage": "Due date"
+  },
+  "task-editor.is-task": {
+    "defaultMessage": "Task"
+  },
+  "task-editor.priority": {
+    "defaultMessage": "Priority"
+  },
+  "task-editor.priority-value": {
+    "defaultMessage": "Priority {value}"
+  },
   "theme-editor.accept": {
     "defaultMessage": "Apply Theme"
   },
@@ -848,11 +872,17 @@
   "visualization-toolbar.tooltip-find-in-map": {
     "defaultMessage": "Find in Map"
   },
+  "visualization-toolbar.tooltip-hide-completed": {
+    "defaultMessage": "Hide Completed Topics"
+  },
   "visualization-toolbar.tooltip-keyboard": {
     "defaultMessage": "Keyboard Shortcuts"
   },
   "visualization-toolbar.tooltip-present": {
     "defaultMessage": "Present"
+  },
+  "visualization-toolbar.tooltip-show-completed": {
+    "defaultMessage": "Show Completed Topics"
   },
   "visualization-toolbar.tooltip-switch-to-dark": {
     "defaultMessage": "Switch to dark mode"

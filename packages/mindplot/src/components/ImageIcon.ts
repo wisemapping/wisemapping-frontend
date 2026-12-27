@@ -59,6 +59,11 @@ abstract class ImageIcon implements Icon {
     return this._image.getSize();
   }
 
+  /** How wide it is in its group. */
+  getWidth(): number {
+    return ImageIcon.SIZE;
+  }
+
   getPosition(): PositionType {
     return this._image.getPosition();
   }

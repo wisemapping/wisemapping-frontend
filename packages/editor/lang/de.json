@@ -329,6 +329,9 @@
   "editor-panel.tooltip-relationship-style": {
     "defaultMessage": "Beziehungsstil"
   },
+  "editor-panel.tooltip-task": {
+    "defaultMessage": "Aufgabe"
+  },
   "editor-panel.tooltip-unified-styling": {
     "defaultMessage": "Thema- und Verbindungsstil"
   },
@@ -722,8 +725,29 @@
   "shortcut-help-pane.zoom-wheel": {
     "defaultMessage": "Mit dem Mausrad vergrößern/verkleinern"
   },
+  "task-editor.close": {
+    "defaultMessage": "Schließen"
+  },
+  "task-editor.derived": {
+    "defaultMessage": "Der Fortschritt wird aus den Unterthemen berechnet."
+  },
+  "task-editor.due-date": {
+    "defaultMessage": "Fälligkeitsdatum"
+  },
+  "task-editor.is-task": {
+    "defaultMessage": "Aufgabe"
+  },
+  "task-editor.priority": {
+    "defaultMessage": "Priorität"
+  },
+  "task-editor.priority-value": {
+    "defaultMessage": "Priorität {value}"
+  },
   "visualization-toolbar.tooltip-find-in-map": {
     "defaultMessage": "In der Mindmap suchen"
+  },
+  "visualization-toolbar.tooltip-hide-completed": {
+    "defaultMessage": "Erledigte Themen ausblenden"
   },
   "find-in-map.placeholder": {
     "defaultMessage": "Thema suchen..."
@@ -755,6 +779,9 @@
   "outline-editor.collapse": {
     "defaultMessage": "Einklappen"
   },
+  "outline-editor.due": {
+    "defaultMessage": "Fällig: {date}"
+  },
   "outline-editor.expand": {
     "defaultMessage": "Erweitern"
   },
@@ -778,6 +805,9 @@
   },
   "outline-editor.open-note": {
     "defaultMessage": "Notiz öffnen"
+  },
+  "outline-editor.overdue": {
+    "defaultMessage": "Überfällig: {date}"
   },
   "outline-editor.placeholder": {
     "defaultMessage": "Thema eingeben"
@@ -866,8 +896,8 @@
   "visualization-toolbar.tooltip-present": {
     "defaultMessage": "Präsentieren"
   },
-  "editor-panel.tooltip-toggle-task": {
-    "defaultMessage": "Aufgabe hinzufügen oder entfernen"
+  "visualization-toolbar.tooltip-show-completed": {
+    "defaultMessage": "Erledigte Themen anzeigen"
   },
   "shortcut-help-pane.toggle-task": {
     "defaultMessage": "Thema zur Aufgabe machen oder Aufgabe entfernen"

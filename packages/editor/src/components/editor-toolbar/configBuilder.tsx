@@ -31,6 +31,7 @@ import type { ButtonAction, MenuAction } from '../../classes/action/action-confi
 import buildNodeProperties from '../../classes/model/node-properties';
 import TopicLinkEditor from '../action-widget/pane/topic-link-editor';
 import RichTextNoteEditor from '../action-widget/pane/rich-text-note-editor';
+import TaskEditor from '../action-widget/pane/task-editor';
 import TopicImagePicker from '../action-widget/pane/topic-image-picker';
 import TopicStyleEditor from '../action-widget/pane/topic-style-editor';
 import TopicFontEditor from '../action-widget/pane/topic-font-editor';
@@ -186,21 +187,18 @@ const buildPanelConfigs = (model: Editor, intl: IntlShape, selection: SelectionS
     ),
   );
 
-  const toggleTaskConfiguration: ButtonAction = {
-    icon: <TaskAltIcon />,
-    tooltip: formatTooltip(
-      intl.formatMessage({
-        id: 'editor-panel.tooltip-toggle-task',
-        defaultMessage: 'Add or Remove Task',
-      }),
-      'Shift+9',
-    ),
-    onClick: () => {
-      trackEditorPanelAction('toggle_task');
-      model.getDesigner().toggleTask();
+  const editTaskConfiguration = panel(
+    {
+      icon: <TaskAltIcon />,
+      tooltip: formatTooltip(
+        intl.formatMessage({ id: 'editor-panel.tooltip-task', defaultMessage: 'Task' }),
+        'Shift+9',
+      ),
+      disabled: noTopicSelected,
     },
-    disabled: noTopicSelected,
-  };
+    'open_task_editor',
+    (closeModal) => <TaskEditor designer={model.getDesigner()} closeModal={closeModal} />,
+  );
 
   const editNoteConfiguration = panel(
     {
@@ -252,7 +250,7 @@ const buildPanelConfigs = (model: Editor, intl: IntlShape, selection: SelectionS
     fontFormatToolbarConfiguration,
     editIconConfiguration,
     editTopicImageConfiguration,
-    toggleTaskConfiguration,
+    editTaskConfiguration,
     editNoteConfiguration,
     editLinkUrlConfiguration,
     addRelationConfiguration,
@@ -272,7 +270,7 @@ export function buildEditorPanelConfig(
     configs.fontFormatToolbarConfiguration,
     configs.editIconConfiguration,
     configs.editTopicImageConfiguration,
-    configs.toggleTaskConfiguration,
+    configs.editTaskConfiguration,
     configs.editNoteConfiguration,
     configs.editLinkUrlConfiguration,
     configs.addRelationConfiguration,
@@ -299,10 +297,10 @@ export function buildOutlinePanelConfig(
     configs.editTopicImageConfiguration,
     // The task and the link go without their keys: those are the map's, paused in the outline.
     {
-      ...configs.toggleTaskConfiguration,
+      ...configs.editTaskConfiguration,
       tooltip: intl.formatMessage({
-        id: 'editor-panel.tooltip-toggle-task',
-        defaultMessage: 'Add or Remove Task',
+        id: 'editor-panel.tooltip-task',
+        defaultMessage: 'Task',
       }),
     },
     configs.editNoteConfiguration,

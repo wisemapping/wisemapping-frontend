@@ -335,6 +335,9 @@
   "editor-panel.tooltip-relationship-style": {
     "defaultMessage": "نمط العلاقة"
   },
+  "editor-panel.tooltip-task": {
+    "defaultMessage": "مهمة"
+  },
   "editor-panel.tooltip-unified-styling": {
     "defaultMessage": "تنسيق الموضوع والاتصالات"
   },
@@ -722,8 +725,29 @@
   "shortcut-help-pane.zoom-wheel": {
     "defaultMessage": "التكبير والتصغير بعجلة الفأرة"
   },
+  "task-editor.close": {
+    "defaultMessage": "إغلاق"
+  },
+  "task-editor.derived": {
+    "defaultMessage": "يُحسب تقدمه من مواضيعه الفرعية."
+  },
+  "task-editor.due-date": {
+    "defaultMessage": "تاريخ الاستحقاق"
+  },
+  "task-editor.is-task": {
+    "defaultMessage": "مهمة"
+  },
+  "task-editor.priority": {
+    "defaultMessage": "الأولوية"
+  },
+  "task-editor.priority-value": {
+    "defaultMessage": "الأولوية {value}"
+  },
   "visualization-toolbar.tooltip-find-in-map": {
     "defaultMessage": "البحث في الخريطة"
+  },
+  "visualization-toolbar.tooltip-hide-completed": {
+    "defaultMessage": "إخفاء المواضيع المكتملة"
   },
   "find-in-map.placeholder": {
     "defaultMessage": "البحث عن موضوع..."
@@ -755,6 +779,9 @@
   "outline-editor.collapse": {
     "defaultMessage": "طي"
   },
+  "outline-editor.due": {
+    "defaultMessage": "تاريخ الاستحقاق: {date}"
+  },
   "outline-editor.expand": {
     "defaultMessage": "توسيع"
   },
@@ -778,6 +805,9 @@
   },
   "outline-editor.open-note": {
     "defaultMessage": "فتح الملاحظة"
+  },
+  "outline-editor.overdue": {
+    "defaultMessage": "متأخرة: {date}"
   },
   "outline-editor.placeholder": {
     "defaultMessage": "اكتب موضوعًا"
@@ -866,8 +896,8 @@
   "visualization-toolbar.tooltip-present": {
     "defaultMessage": "تقديم"
   },
-  "editor-panel.tooltip-toggle-task": {
-    "defaultMessage": "إضافة مهمة أو إزالتها"
+  "visualization-toolbar.tooltip-show-completed": {
+    "defaultMessage": "إظهار المواضيع المكتملة"
   },
   "shortcut-help-pane.toggle-task": {
     "defaultMessage": "جعل الموضوع مهمة أو إلغاء ذلك"

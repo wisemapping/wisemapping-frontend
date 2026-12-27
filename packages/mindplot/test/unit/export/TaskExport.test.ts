@@ -19,6 +19,7 @@ import Mindmap from '../../../src/components/model/Mindmap';
 import type NodeModel from '../../../src/components/model/NodeModel';
 import EmojiIconModel from '../../../src/components/model/EmojiIconModel';
 import { addTask } from '../../../src/components/model/taskProgress';
+import FreeplaneImporter from '../../../src/components/import/FreeplaneImporter';
 import TextExporterFactory from '../../../src/components/export/TextExporterFactory';
 
 /**
@@ -93,6 +94,20 @@ describe('the export of tasks', () => {
       ]),
     );
     expect(icons.filter(([text]) => text === 'Release')).toEqual([]);
+  });
+
+  it('writes their priority and due date', async () => {
+    const mindmap = buildMindmap();
+    const [draft] = mindmap.getBranches()[0]!.getChildren().slice(-1);
+    draft!.findFeatureByType('task')[0]!.setAttributes({ priority: 2, due: '2026-12-27' });
+    const markdown = await TextExporterFactory.create('md', mindmap).export();
+    expect(markdown).toContain('- [ ] 😀 Draft P2 📅 2026-12-27\n');
+
+    // As the priority icon of Freeplane, which comes back as the priority of the task.
+    const xml = await TextExporterFactory.create('mmx', mindmap).export();
+    expect(xml).toContain('BUILTIN="full-2"');
+    const imported = await new FreeplaneImporter(xml).import('tasks');
+    expect(imported).toContain('<task progress="50" priority="2"/>');
   });
 
   it('leaves them out of FreeMind, which has no progress icons', async () => {

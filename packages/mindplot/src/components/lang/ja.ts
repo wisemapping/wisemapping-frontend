@@ -48,6 +48,9 @@ const JA: LocaleMessages = {
   PLUS_TOOLTIP_CREATE_SIBLING: '兄弟トピックを作成',
   LINK: 'リンク',
   NOTE: 'ノート',
+  TASK_PRIORITY: '優先度',
+  TASK_DUE: '期限',
+  TASK_OVERDUE: '期限切れ',
   TASK_PROGRESS_IS_DERIVED: 'このトピックの進捗はサブトピックから計算されます。',
 };
 

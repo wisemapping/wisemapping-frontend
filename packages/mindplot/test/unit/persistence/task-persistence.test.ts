@@ -49,6 +49,27 @@ describe('the task of a saved topic', () => {
   });
 });
 
+describe('the priority and the due date of a saved task', () => {
+  it('are kept', () => {
+    const mindmap = load('<task progress="60" priority="2" due="2026-12-28"/>');
+    expect(features(mindmap)).toEqual([
+      ['task', { progress: '60', priority: '2', due: '2026-12-28' }],
+    ]);
+    const saved = save(mindmap);
+    expect(saved).toContain('progress="60"');
+    expect(saved).toContain('priority="2"');
+    expect(saved).toContain('due="2026-12-28"');
+  });
+
+  it('are ignored when they are not valid, and the task stays', () => {
+    const warn = jest.spyOn(console, 'warn').mockImplementation(() => undefined);
+    const mindmap = load('<task progress="60" priority="12" due="2026-02-30"/>');
+    expect(features(mindmap)).toEqual([['task', { progress: '60' }]]);
+    expect(warn).toHaveBeenCalledTimes(2);
+    warn.mockRestore();
+  });
+});
+
 describe('the progress icons of the maps saved before tasks existed', () => {
   it.each(['tango', 'pela'])('become a task (%s)', (version) => {
     const mindmap = load('<icon id="flag_blue"/><icon id="task_75"/>', version);

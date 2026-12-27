@@ -38,7 +38,7 @@ XMind markers are imported with two tables of `XMindImporter.ts`, keyed by the m
 - **`XMIND_MARKER_SVG_ICONS`**: the markers imported as a WiseMapping SVG icon (`<icon>`):
   - the colored flags, as the `flag_*` icons (dark green and dark blue as green and blue);
   - the pie chart (`c_symbol_pie_chart`), as `chart_pie`.
-- **`XMIND_MARKER_PROGRESS`**: the progress markers (`task-start` ... `task-done`), in eighths. They make the topic a task (`<task progress="50">`).
+- **`XMIND_MARKER_PROGRESS`**: the progress markers (`task-start` ... `task-done`), in eighths. They make the topic a task (`<task progress="50">`), and its priority marker is then the priority of the task (`priority="1"`), not an emoji.
 - **`XMIND_MARKER_EMOJIS`**: the emoji of every other marker (`<eicon>`): priorities, smileys, task, flags, stars, half stars, people, arrows, symbols (with the `c_symbol_` and `c_simbol-` ids of XMind Zen), months, weekdays and the other markers. The priorities use the colors MindManager's are imported as.
 
 All 158 marker ids are mapped but `c_symbol_apostrophe`, which has no emoji: it, and any id that is not an XMind marker, imports as a light bulb (💡).

@@ -24,7 +24,7 @@ import Mindmap from '../model/Mindmap';
 import type NodeModel from '../model/NodeModel';
 import NoteModel from '../model/NoteModel';
 import FeatureModelFactory from '../model/FeatureModelFactory';
-import { addTask } from '../model/taskProgress';
+import { addPriority, addTask } from '../model/taskProgress';
 import { StrokeStyle } from '../model/RelationshipModel';
 import type { TopicShapeType } from '../model/INodeModel';
 import type INodeModel from '../model/INodeModel';
@@ -48,6 +48,8 @@ interface MindManagerTopic {
   icons: string[];
   // The TaskPercentage: the topic is a task.
   progress?: number | undefined;
+  // The TaskPriority (Prio1): of the task, or an icon when the topic is not one.
+  priority?: string | undefined;
   fillColor?: string | undefined;
   lineColor?: string | undefined;
   shape?: TopicShapeType | undefined;
@@ -349,7 +351,14 @@ class MindManagerImporter extends Importer {
       node.setBorderColor(borderColor);
     }
 
-    topic.icons.forEach((icon) => {
+    if (topic.progress !== undefined) {
+      addTask(node, topic.progress);
+    }
+    const { priority } = topic;
+    const ofTask =
+      priority !== undefined && addPriority(node, Number(priority.replace(/^Prio/, '')));
+    const icons = priority === undefined || ofTask ? topic.icons : [...topic.icons, priority];
+    icons.forEach((icon) => {
       const emojiIcon = MindManagerImporter.mapMindManagerIconToEmojiIcon(icon);
       if (emojiIcon) {
         node.addFeature(FeatureModelFactory.createModel('eicon', { id: emojiIcon }));
@@ -357,9 +366,6 @@ class MindManagerImporter extends Importer {
         console.warn(`MindManager icon '${icon}' has no emoji: it is not imported.`);
       }
     });
-    if (topic.progress !== undefined) {
-      addTask(node, topic.progress);
-    }
 
     if (topic.notesHtml) {
       const note = new NoteModel({ text: topic.notesHtml });
@@ -654,10 +660,8 @@ class MindManagerImporter extends Importer {
       }
     });
     const task = this.findChildByTagName(topicElement, 'Task');
-    const priority = task?.getAttribute('TaskPriority');
-    if (priority) {
-      topic.icons.push(priority.replace(MINDJET_URN, ''));
-    }
+    topic.priority =
+      MindManagerImporter.attr(task, 'TaskPriority')?.replace(MINDJET_URN, '') || undefined;
     topic.progress = MindManagerImporter.progressOf(
       MindManagerImporter.attr(task, 'TaskPercentage'),
     );

@@ -329,6 +329,9 @@
   "editor-panel.tooltip-relationship-style": {
     "defaultMessage": "関係スタイル"
   },
+  "editor-panel.tooltip-task": {
+    "defaultMessage": "タスク"
+  },
   "editor-panel.tooltip-unified-styling": {
     "defaultMessage": "トピックと接続のスタイル"
   },
@@ -722,8 +725,29 @@
   "shortcut-help-pane.zoom-wheel": {
     "defaultMessage": "ホイールで拡大・縮小"
   },
+  "task-editor.close": {
+    "defaultMessage": "閉じる"
+  },
+  "task-editor.derived": {
+    "defaultMessage": "進捗はサブトピックから計算されます。"
+  },
+  "task-editor.due-date": {
+    "defaultMessage": "期限"
+  },
+  "task-editor.is-task": {
+    "defaultMessage": "タスク"
+  },
+  "task-editor.priority": {
+    "defaultMessage": "優先度"
+  },
+  "task-editor.priority-value": {
+    "defaultMessage": "優先度 {value}"
+  },
   "visualization-toolbar.tooltip-find-in-map": {
     "defaultMessage": "マップ内を検索"
+  },
+  "visualization-toolbar.tooltip-hide-completed": {
+    "defaultMessage": "完了したトピックを隠す"
   },
   "find-in-map.placeholder": {
     "defaultMessage": "トピックを検索..."
@@ -755,6 +779,9 @@
   "outline-editor.collapse": {
     "defaultMessage": "折りたたむ"
   },
+  "outline-editor.due": {
+    "defaultMessage": "期限: {date}"
+  },
   "outline-editor.expand": {
     "defaultMessage": "展開"
   },
@@ -778,6 +805,9 @@
   },
   "outline-editor.open-note": {
     "defaultMessage": "ノートを開く"
+  },
+  "outline-editor.overdue": {
+    "defaultMessage": "期限切れ: {date}"
   },
   "outline-editor.placeholder": {
     "defaultMessage": "トピックを入力"
@@ -866,8 +896,8 @@
   "visualization-toolbar.tooltip-present": {
     "defaultMessage": "プレゼンテーション"
   },
-  "editor-panel.tooltip-toggle-task": {
-    "defaultMessage": "タスクを追加または解除"
+  "visualization-toolbar.tooltip-show-completed": {
+    "defaultMessage": "完了したトピックを表示"
   },
   "shortcut-help-pane.toggle-task": {
     "defaultMessage": "トピックをタスクにする／解除する"

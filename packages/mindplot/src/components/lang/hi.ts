@@ -48,6 +48,9 @@ const HI: LocaleMessages = {
   PLUS_TOOLTIP_CREATE_SIBLING: 'सहोदर विषय बनाएं',
   LINK: 'लिंक',
   NOTE: 'नोट',
+  TASK_PRIORITY: 'प्राथमिकता',
+  TASK_DUE: 'नियत तिथि',
+  TASK_OVERDUE: 'समय सीमा पार',
   TASK_PROGRESS_IS_DERIVED: 'इस विषय की प्रगति इसके उपविषयों से निकाली जाती है।',
 };
 

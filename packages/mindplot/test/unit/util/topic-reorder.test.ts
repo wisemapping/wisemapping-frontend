@@ -36,6 +36,7 @@ type Stub = {
   getOrder(): number | undefined;
   getParent(): Topic | undefined;
   getChildren(): Topic[];
+  isInHiddenBranch(): boolean;
   isCentralTopic(): boolean;
   getOrientation(): OrientationType;
 };
@@ -61,6 +62,7 @@ const node = (
     getOrder: () => self.order,
     getParent: () => self.parent as unknown as Topic | undefined,
     getChildren: () => self.children as unknown as Topic[],
+    isInHiddenBranch: () => false,
     isCentralTopic: () => self.central,
     getOrientation: () => LAYOUT_ORIENTATION[self.layout],
   };

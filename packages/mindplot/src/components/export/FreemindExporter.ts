@@ -282,14 +282,21 @@ class FreemindExporter extends Exporter {
         );
       }
 
-      if (feature.isOfType('icon') || feature.isOfType('eicon') || feature.isOfType('task')) {
-        const builtin = feature.isOfType('task')
-          ? this.progressBuiltin(mindmapTopic)
-          : this.iconBuiltin(feature);
+      const builtins: (string | undefined)[] = [];
+      if (feature.isOfType('icon') || feature.isOfType('eicon')) {
+        builtins.push(this.iconBuiltin(feature));
+      } else if (feature.isOfType('task')) {
+        const priority = feature.getPriority();
+        builtins.push(
+          this.progressBuiltin(mindmapTopic),
+          priority === undefined ? undefined : `full-${priority}`,
+        );
+      }
+      builtins.forEach((builtin) => {
         if (builtin) {
           freemindNode.children.push({ kind: 'icon', BUILTIN: builtin });
         }
-      }
+      });
     });
   }
 

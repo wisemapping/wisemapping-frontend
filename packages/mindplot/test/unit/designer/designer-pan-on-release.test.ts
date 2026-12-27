@@ -26,7 +26,8 @@ jest.mock('../../../src/components/export/PDFExporter', () => ({
 
 /*
  * Selecting a topic pans the map to it. On a click, the map must not move while the button is
- * pressed: the icon that was pressed would leave the pointer, and its click would be lost.
+ * pressed, nor between the two clicks of a double click: what was pressed would leave the pointer,
+ * and the click, or the second one, would be lost.
  */
 
 const groupOf = (topic: Topic): SVGElement =>
@@ -39,33 +40,100 @@ afterEach(() => {
   document.dispatchEvent(new MouseEvent('mouseup', { bubbles: true }));
   harnesses.splice(0).forEach((harness) => harness.designer.dispose());
   jest.restoreAllMocks();
+  jest.useRealTimers();
 });
 
 const open = async () => {
   const harness = await buildDesigner();
   harnesses.push(harness);
   harness.designer.deselectAll();
+  jest.useFakeTimers();
   const ensureVisible = jest.spyOn(harness.designer.getWorkSpace(), 'ensureVisible');
   const press = (id: number, init: MouseEventInit = {}) =>
     groupOf(harness.topic(id)).dispatchEvent(
       new MouseEvent('mousedown', { bubbles: true, ...init }),
     );
   const release = () => document.dispatchEvent(new MouseEvent('mouseup', { bubbles: true }));
-  return { ...harness, ensureVisible, press, release };
+  // Longer than the second click of a double click may take.
+  const wait = () => jest.advanceTimersByTime(500);
+  const fire = (id: number, type: string) =>
+    groupOf(harness.topic(id)).dispatchEvent(
+      new MouseEvent(type, { bubbles: true, composed: true }),
+    );
+  return { ...harness, ensureVisible, press, release, wait, fire };
 };
 
 describe('Designer pan to a clicked topic', () => {
   it('waits for the button to be released, and pans once', async () => {
-    const { ensureVisible, press, release, topic } = await open();
+    const { ensureVisible, press, release, topic, wait } = await open();
 
     press(3);
+    wait();
     expect(topic(3).isOnFocus()).toBe(true);
     expect(ensureVisible).not.toHaveBeenCalled();
 
     release();
+    expect(ensureVisible).not.toHaveBeenCalled();
+    wait();
     expect(ensureVisible).toHaveBeenCalledTimes(1);
 
     release();
+    wait();
+    expect(ensureVisible).toHaveBeenCalledTimes(1);
+  });
+
+  it('pans between the second click of a double click and what it opens', async () => {
+    const { ensureVisible, press, release, wait, fire } = await open();
+    press(3);
+    release();
+    press(3);
+    release();
+    expect(ensureVisible).not.toHaveBeenCalled();
+
+    fire(3, 'dblclick');
+    expect(ensureVisible).toHaveBeenCalledTimes(1);
+    wait();
+    expect(ensureVisible).toHaveBeenCalledTimes(1);
+  });
+
+  it('waits again when the topic is pressed again', async () => {
+    const { ensureVisible, press, release, wait } = await open();
+    press(3);
+    release();
+    press(3);
+    wait();
+    expect(ensureVisible).not.toHaveBeenCalled();
+    release();
+    wait();
+    expect(ensureVisible).toHaveBeenCalledTimes(1);
+  });
+
+  it('does not take back a pan the user starts on the background', async () => {
+    const { designer, ensureVisible, press, release, wait } = await open();
+    press(3);
+    release();
+    designer.getContainer().dispatchEvent(new MouseEvent('mousedown', { bubbles: true }));
+    release();
+    wait();
+    expect(ensureVisible).not.toHaveBeenCalled();
+  });
+
+  it('pans at once when a toolbar is pressed next', async () => {
+    const { ensureVisible, press, release, wait } = await open();
+    press(3);
+    release();
+    document.body.dispatchEvent(new MouseEvent('mousedown', { bubbles: true }));
+    expect(ensureVisible).toHaveBeenCalledTimes(1);
+    release();
+    wait();
+    expect(ensureVisible).toHaveBeenCalledTimes(1);
+  });
+
+  it('pans before a key does something with the topic', async () => {
+    const { ensureVisible, press, release } = await open();
+    press(3);
+    release();
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'F2', bubbles: true }));
     expect(ensureVisible).toHaveBeenCalledTimes(1);
   });
 
@@ -89,35 +157,39 @@ describe('Designer pan to a clicked topic', () => {
   });
 
   it('does not pan after a drag', async () => {
-    const { ensureVisible, press, release } = await open();
+    const { ensureVisible, press, release, wait } = await open();
     press(3);
     document.dispatchEvent(
       new MouseEvent('mousemove', { bubbles: true, clientX: 300, clientY: 200 }),
     );
     ensureVisible.mockClear();
     release();
+    wait();
     expect(ensureVisible).not.toHaveBeenCalled();
   });
 
   it('does not pan to a topic unselected or deleted before the release', async () => {
-    const { designer, ensureVisible, press, release, topic } = await open();
+    const { designer, ensureVisible, press, release, topic, wait } = await open();
     press(3);
     topic(3).setOnFocus(false);
     release();
+    wait();
     expect(ensureVisible).not.toHaveBeenCalled();
 
     press(5);
     designer.deleteTopics([topic(5)]);
     ensureVisible.mockClear();
     release();
+    wait();
     expect(ensureVisible).not.toHaveBeenCalled();
   });
 
   it('does not pan once the designer is disposed', async () => {
-    const { designer, ensureVisible, press, release } = await open();
+    const { designer, ensureVisible, press, release, wait } = await open();
     press(3);
     designer.dispose();
     release();
+    wait();
     expect(ensureVisible).not.toHaveBeenCalled();
   });
 });

@@ -22,7 +22,7 @@ import Mindmap from '../model/Mindmap';
 import type NodeModel from '../model/NodeModel';
 import NoteModel from '../model/NoteModel';
 import FeatureModelFactory from '../model/FeatureModelFactory';
-import { addTask } from '../model/taskProgress';
+import { addPriority, addTask } from '../model/taskProgress';
 import { StrokeStyle } from '../model/RelationshipModel';
 import ContentType from '../ContentType';
 import HtmlSanitizer from '../security/HtmlSanitizer';
@@ -252,12 +252,19 @@ class FreeplaneImporter extends Importer {
   // The icons, notes and links of a node, the central one included.
   private addFeatures(topic: NodeModel, freeplaneNode: Element): void {
     const icons = freeplaneNode.querySelectorAll(':scope > icon');
-    icons.forEach((icon) => {
-      const builtin = icon.getAttribute('BUILTIN');
-      const progress = builtin ? ownEntry(FREEPLANE_PROGRESS_ICONS, builtin) : undefined;
-      if (progress !== undefined) {
-        addTask(topic, progress);
-      } else if (builtin) {
+    const builtins = [...icons].map((icon) => icon.getAttribute('BUILTIN') ?? '').filter(Boolean);
+    const progressOf = (builtin: string) => ownEntry(FREEPLANE_PROGRESS_ICONS, builtin);
+    // The progress first: a priority icon (full-1 ... full-9) is then the one of the task.
+    const progress = builtins.map(progressOf).find((value) => value !== undefined);
+    if (progress !== undefined) {
+      addTask(topic, progress);
+    }
+    builtins.forEach((builtin) => {
+      const priority = /^full-(\d)$/.exec(builtin)?.[1];
+      const ofTask =
+        progressOf(builtin) !== undefined ||
+        (priority !== undefined && addPriority(topic, Number(priority)));
+      if (!ofTask) {
         const wiseIcon = this.toWiseIcon(builtin);
         topic.addFeature(FeatureModelFactory.createModel(wiseIcon.type, { id: wiseIcon.id }));
       }

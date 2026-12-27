@@ -42,7 +42,7 @@ type Caret = number | 'end';
 
 /**
  * The rows of the outline, drawn again whenever the map changes: every command, undo and redo,
- * and a map loaded.
+ * a map loaded, and the finished topics hidden or shown.
  */
 const useOutlineRows = (
   designer: Designer,
@@ -58,9 +58,11 @@ const useOutlineRows = (
         };
         designer.addEvent('modelUpdate', changed);
         designer.addEvent('loadSuccess', changed);
+        designer.addEvent('completedHidden', changed);
         return () => {
           designer.removeEvent('modelUpdate', changed);
           designer.removeEvent('loadSuccess', changed);
+          designer.removeEvent('completedHidden', changed);
         };
       },
       getSnapshot: () => rows,

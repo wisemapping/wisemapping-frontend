@@ -323,10 +323,10 @@
       "value": "संबंध शैली"
     }
   ],
-  "editor-panel.tooltip-toggle-task": [
+  "editor-panel.tooltip-task": [
     {
       "type": 0,
-      "value": "कार्य जोड़ें या हटाएँ"
+      "value": "कार्य"
     }
   ],
   "editor-panel.tooltip-topic-font-style": [
@@ -739,6 +739,16 @@
       "value": "संक्षिप्त करें"
     }
   ],
+  "outline-editor.due": [
+    {
+      "type": 0,
+      "value": "नियत तिथि: "
+    },
+    {
+      "type": 1,
+      "value": "date"
+    }
+  ],
   "outline-editor.expand": [
     {
       "type": 0,
@@ -829,6 +839,16 @@
     {
       "type": 0,
       "value": "नोट खोलें"
+    }
+  ],
+  "outline-editor.overdue": [
+    {
+      "type": 0,
+      "value": "समय सीमा पार: "
+    },
+    {
+      "type": 1,
+      "value": "date"
     }
   ],
   "outline-editor.placeholder": [
@@ -1439,6 +1459,46 @@
       "value": "व्हील से ज़ूम इन/आउट करें"
     }
   ],
+  "task-editor.close": [
+    {
+      "type": 0,
+      "value": "बंद करें"
+    }
+  ],
+  "task-editor.derived": [
+    {
+      "type": 0,
+      "value": "इसकी प्रगति इसके उपविषयों से निकाली जाती है।"
+    }
+  ],
+  "task-editor.due-date": [
+    {
+      "type": 0,
+      "value": "नियत तिथि"
+    }
+  ],
+  "task-editor.is-task": [
+    {
+      "type": 0,
+      "value": "कार्य"
+    }
+  ],
+  "task-editor.priority": [
+    {
+      "type": 0,
+      "value": "प्राथमिकता"
+    }
+  ],
+  "task-editor.priority-value": [
+    {
+      "type": 0,
+      "value": "प्राथमिकता "
+    },
+    {
+      "type": 1,
+      "value": "value"
+    }
+  ],
   "theme-editor.accept": [
     {
       "type": 0,
@@ -1777,6 +1837,12 @@
       "value": "मैप में खोजें"
     }
   ],
+  "visualization-toolbar.tooltip-hide-completed": [
+    {
+      "type": 0,
+      "value": "पूर्ण विषय छिपाएँ"
+    }
+  ],
   "visualization-toolbar.tooltip-keyboard": [
     {
       "type": 0,
@@ -1787,6 +1853,12 @@
     {
       "type": 0,
       "value": "प्रस्तुत करें"
+    }
+  ],
+  "visualization-toolbar.tooltip-show-completed": [
+    {
+      "type": 0,
+      "value": "पूर्ण विषय दिखाएँ"
     }
   ],
   "visualization-toolbar.tooltip-switch-to-dark": [
