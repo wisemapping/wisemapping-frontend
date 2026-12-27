@@ -33,6 +33,7 @@ export const collaborationOf = (more: Partial<Collaboration> = {}): Collaboratio
   status: 'viewing',
   seat: 'held',
   editorName: 'Ana Diaz',
+  becameEditor: false,
   startEditing: undefined,
   loadLatest: jest.fn(),
   sendCursor: jest.fn(),

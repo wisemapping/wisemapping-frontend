@@ -227,6 +227,12 @@
       "value": "Colore griglia"
     }
   ],
+  "collaboration.became-editor": [
+    {
+      "type": 0,
+      "value": "Nessun altro sta modificando: ora puoi modificare questa mappa."
+    }
+  ],
   "collaboration.editing": [
     {
       "type": 0,

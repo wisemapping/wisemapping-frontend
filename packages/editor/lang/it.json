@@ -1001,6 +1001,9 @@
   "collaboration.load-latest": {
     "defaultMessage": "Carica l’ultima versione"
   },
+  "collaboration.became-editor": {
+    "defaultMessage": "Nessun altro sta modificando: ora puoi modificare questa mappa."
+  },
   "collaboration.nobody": {
     "defaultMessage": "Nessuno sta modificando"
   },

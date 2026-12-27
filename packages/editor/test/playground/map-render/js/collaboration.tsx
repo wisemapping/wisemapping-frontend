@@ -46,6 +46,7 @@ class PretendRoom {
     status: 'viewing',
     seat: 'held',
     editorName: 'Ana Diaz',
+    becameEditor: false,
     startEditing: undefined,
     loadLatest: () => undefined,
     sendCursor: () => undefined,

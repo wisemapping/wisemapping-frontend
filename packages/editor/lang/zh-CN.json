@@ -1001,6 +1001,9 @@
   "collaboration.load-latest": {
     "defaultMessage": "加载最新版本"
   },
+  "collaboration.became-editor": {
+    "defaultMessage": "没有其他人在编辑，您现在可以编辑此脑图。"
+  },
   "collaboration.nobody": {
     "defaultMessage": "没有人在编辑"
   },

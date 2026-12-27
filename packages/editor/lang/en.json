@@ -113,6 +113,9 @@
   "canvas-style.tab-grid": {
     "defaultMessage": "Grid Color"
   },
+  "collaboration.became-editor": {
+    "defaultMessage": "Nobody else is editing, so you can edit this map now."
+  },
   "collaboration.editing": {
     "defaultMessage": "Editing"
   },

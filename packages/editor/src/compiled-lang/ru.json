@@ -227,6 +227,12 @@
       "value": "Цвет сетки"
     }
   ],
+  "collaboration.became-editor": [
+    {
+      "type": 0,
+      "value": "Больше никто не редактирует: теперь вы можете редактировать эту карту."
+    }
+  ],
   "collaboration.editing": [
     {
       "type": 0,

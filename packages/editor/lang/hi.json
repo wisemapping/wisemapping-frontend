@@ -1001,6 +1001,9 @@
   "collaboration.load-latest": {
     "defaultMessage": "नवीनतम संस्करण लोड करें"
   },
+  "collaboration.became-editor": {
+    "defaultMessage": "कोई और संपादन नहीं कर रहा है, इसलिए अब आप इस मैप को संपादित कर सकते हैं।"
+  },
   "collaboration.nobody": {
     "defaultMessage": "कोई संपादन नहीं कर रहा है"
   },
