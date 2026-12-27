@@ -52,6 +52,7 @@ const FR: LocaleMessages = {
   PLUS_TOOLTIP_CREATE_SIBLING: 'Créer un noeud frère',
   LINK: 'Lien',
   NOTE: 'Note',
+  TASK_PROGRESS_IS_DERIVED: 'La progression de ce sujet est calculée à partir de ses sous-sujets.',
 };
 
 export default FR;

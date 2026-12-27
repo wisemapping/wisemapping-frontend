@@ -323,6 +323,12 @@
       "value": "関係スタイル"
     }
   ],
+  "editor-panel.tooltip-toggle-task": [
+    {
+      "type": 0,
+      "value": "タスクを追加または解除"
+    }
+  ],
   "editor-panel.tooltip-topic-font-style": [
     {
       "type": 0,
@@ -1395,6 +1401,12 @@
     {
       "type": 0,
       "value": "マウスクリック"
+    }
+  ],
+  "shortcut-help-pane.toggle-task": [
+    {
+      "type": 0,
+      "value": "トピックをタスクにする／解除する"
     }
   ],
   "shortcut-help-pane.undo": [

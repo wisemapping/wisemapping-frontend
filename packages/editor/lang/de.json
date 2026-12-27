@@ -865,5 +865,11 @@
   },
   "visualization-toolbar.tooltip-present": {
     "defaultMessage": "Präsentieren"
+  },
+  "editor-panel.tooltip-toggle-task": {
+    "defaultMessage": "Aufgabe hinzufügen oder entfernen"
+  },
+  "shortcut-help-pane.toggle-task": {
+    "defaultMessage": "Thema zur Aufgabe machen oder Aufgabe entfernen"
   }
 }

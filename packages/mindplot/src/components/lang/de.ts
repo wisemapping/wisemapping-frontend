@@ -53,6 +53,7 @@ const DE: LocaleMessages = {
   PLUS_TOOLTIP_CREATE_SIBLING: 'Geschwister-Thema erstellen',
   LINK: 'Verknüpfung',
   NOTE: 'Notiz',
+  TASK_PROGRESS_IS_DERIVED: 'Der Fortschritt dieses Themas wird aus seinen Unterthemen berechnet.',
 };
 
 export default DE;

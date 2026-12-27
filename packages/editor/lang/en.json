@@ -161,6 +161,9 @@
   "editor-panel.tooltip-relationship-style": {
     "defaultMessage": "Relationship Style"
   },
+  "editor-panel.tooltip-toggle-task": {
+    "defaultMessage": "Add or Remove Task"
+  },
   "editor-panel.tooltip-topic-font-style": {
     "defaultMessage": "Font Style"
   },
@@ -661,6 +664,9 @@
   },
   "shortcut-help-pane.select-topics-keys": {
     "defaultMessage": "Mouse click"
+  },
+  "shortcut-help-pane.toggle-task": {
+    "defaultMessage": "Make the topic a task, or no longer one"
   },
   "shortcut-help-pane.undo": {
     "defaultMessage": "Undo edition"

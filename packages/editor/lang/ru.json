@@ -865,5 +865,11 @@
   },
   "visualization-toolbar.tooltip-present": {
     "defaultMessage": "Показать презентацию"
+  },
+  "editor-panel.tooltip-toggle-task": {
+    "defaultMessage": "Добавить или убрать задачу"
+  },
+  "shortcut-help-pane.toggle-task": {
+    "defaultMessage": "Сделать тему задачей или отменить это"
   }
 }

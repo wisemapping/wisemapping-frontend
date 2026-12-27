@@ -88,6 +88,8 @@ export interface ActionDispatcherCommands {
   ) => void;
   changeFeatureToTopic: (topicId: number, featureId: number, attributes: FeatureAttributes) => void;
   removeFeatureFromTopic: (topicId: number, featureId: number) => void;
+  /** Sets the progress of the topics' tasks; undefined makes them no longer tasks. */
+  changeTaskProgressToTopic: (topicsIds: number[], progress: number | undefined) => void;
 }
 
 /** A dispatcher with its commands: what a designer builds, and what getInstance returns. */

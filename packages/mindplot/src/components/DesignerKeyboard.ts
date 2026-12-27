@@ -183,6 +183,11 @@ class DesignerKeyboard extends Keyboard {
       designer.addNote();
     });
 
+    // The checklist keys of Google Docs.
+    this.addShortcut(['ctrl+shift+9', 'meta+shift+9'], () => {
+      designer.toggleTask();
+    });
+
     this.addShortcut(['ctrl+v', 'meta+v'], () => {
       designer.pasteClipboard();
     });

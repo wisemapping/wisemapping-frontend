@@ -414,6 +414,18 @@ class StandaloneActionDispatcher extends ActionDispatcher implements ActionDispa
     this.execute(command);
   }
 
+  /** */
+  changeTaskProgressToTopic(topicsIds: number[], progress: number | undefined) {
+    const commandFunc = (topic: Topic, value: number | undefined) => {
+      const result = topic.getTaskProgress();
+      topic.setTaskProgress(value);
+      return result;
+    };
+
+    const command = new GenericFunctionCommand(commandFunc, topicsIds, progress);
+    this.execute(command);
+  }
+
   changeCanvasStyle(style: CanvasStyleType | undefined): void {
     const command = new ChangeCanvasStyleCommand(style);
     this.execute(command);

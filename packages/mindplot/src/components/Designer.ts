@@ -63,6 +63,8 @@ import type { DesignerOptions } from './DesignerOptionsBuilder';
 import type DragTopic from './DragTopic';
 import type CentralTopic from './CentralTopic';
 import type FeatureType from './model/FeatureType';
+import { NOT_STARTED } from './model/TaskModel';
+import { progressOfIcon, type TaskProgressCache } from './model/taskProgress';
 import type WidgetBuilder from './WidgetBuilder';
 import type { TopicShapeType } from './model/INodeModel';
 import type { LineType } from './ConnectionLine';
@@ -1921,7 +1923,54 @@ class Designer extends EventDispispatcher<DesignerEvents> {
     }
   }
 
+  /**
+   * Makes the selected topics tasks, or no longer tasks when they all are. The topics whose
+   * progress is worked out from their subtopics are left alone.
+   */
+  toggleTask(): void {
+    const isTask = (topic: Topic) => topic.getTaskProgress() !== undefined;
+    this.changeTaskProgress((topics) =>
+      topics.every(isTask)
+        ? { topics, progress: undefined }
+        : { topics: topics.filter((topic) => !isTask(topic)), progress: NOT_STARTED },
+    );
+  }
+
+  private changeTaskProgress(
+    change: (topics: Topic[]) => { topics: Topic[]; progress: number | undefined },
+  ): void {
+    const selected = this.getModel().filterSelectedTopics();
+    if (selected.length === 0) {
+      return;
+    }
+    const editable = selected.filter((topic) => !topic.isTaskProgressDerived());
+    if (editable.length === 0) {
+      $notify($msg('TASK_PROGRESS_IS_DERIVED'));
+      return;
+    }
+    const { topics, progress } = change(editable);
+    this._actionDispatcher.changeTaskProgressToTopic(
+      topics.map((topic) => topic.getId()),
+      progress,
+    );
+  }
+
+  /** Brings the progress shown by every topic up to date, after a change of the map. */
+  refreshTaskIcons(): void {
+    const cache: TaskProgressCache = new Map();
+    this.getModel()
+      .getTopics()
+      .forEach((topic) => topic.refreshTaskIcon(cache));
+  }
+
   addIconType(type: 'image' | 'emoji', iconType: string): void {
+    // The gallery offers the progress icons: they are the progress of a task.
+    const progress = type === 'image' ? progressOfIcon(iconType) : undefined;
+    if (progress !== undefined) {
+      this.changeTaskProgress((topics) => ({ topics, progress }));
+      return;
+    }
+
     const topicsIds = this.getModel().filterTopicsIds();
     const featureType: FeatureType = type === 'emoji' ? 'eicon' : 'icon';
 

@@ -23,7 +23,8 @@ import type FeatureModel from '../model/FeatureModel';
 import ContentType from '../ContentType';
 import FreemindExporter from './FreemindExporter';
 import type { FreemindArrowlink, FreemindNode } from './freemind/FreemindModel';
-import { FREEPLANE_ICON_EMOJIS, FREEPLANE_SVG_ICONS } from '../import/FreeplaneImporter';
+import { FREEPLANE_ICON_EMOJIS } from '../import/FreeplaneImporter';
+import { taskProgressOf, taskStepOf } from '../model/taskProgress';
 
 // The same emoji can be written with or without the emoji variation selector (U+FE0F).
 const withoutVariationSelector = (emoji: string): string => emoji.replace(/️/g, '');
@@ -59,9 +60,6 @@ class FreeplaneExporter extends FreemindExporter {
   // The inverse of the Freeplane importer tables. Several builtins (the revision icons) share an
   // emoji: the first one listed is the one exported.
   private static readonly EMOJI_BUILTINS = inverse(FREEPLANE_ICON_EMOJIS, withoutVariationSelector);
-
-  // task_0 ... task_100 as the Freeplane progress icons, 0% ... 100%.
-  private static readonly SVG_BUILTINS = inverse(FREEPLANE_SVG_ICONS, (id) => id);
 
   // mmx is only the id of the format: Freeplane maps are .mm files, as FreeMind ones.
   override extension(): string {
@@ -129,12 +127,6 @@ class FreeplaneExporter extends FreemindExporter {
    * without the emoji variation selector.
    */
   protected override iconBuiltin(feature: FeatureModel): string | undefined {
-    if (feature.isOfType('icon')) {
-      const progress = FreeplaneExporter.SVG_BUILTINS.get(feature.getIconType());
-      if (progress) {
-        return progress;
-      }
-    }
     const builtin = super.iconBuiltin(feature);
     if (builtin || !feature.isOfType('eicon')) {
       return builtin;
@@ -150,6 +142,12 @@ class FreeplaneExporter extends FreemindExporter {
       .filter((codePoint) => codePoint !== 0xfe0f)
       .map((codePoint) => codePoint.toString(16).toUpperCase());
     return codePoints.length > 0 ? `emoji-${codePoints.join('-')}` : undefined;
+  }
+
+  /** The Freeplane progress icon (0%, 25% ... 100%) of the progress the topic shows. */
+  protected override progressBuiltin(mindmapTopic: INodeModel): string | undefined {
+    const shown = taskProgressOf(mindmapTopic);
+    return shown && `${taskStepOf(shown.progress)}%`;
   }
 
   protected override buildArrowlink(

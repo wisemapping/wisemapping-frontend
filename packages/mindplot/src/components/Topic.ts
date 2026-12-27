@@ -29,6 +29,9 @@ import { markObjectTouch } from './util/objectTouch';
 import type { NodeOption } from './NodeGraph';
 import NodeGraph from './NodeGraph';
 import TopicFeatureFactory from './TopicFeature';
+import TaskIcon from './TaskIcon';
+import TaskModel from './model/TaskModel';
+import { taskProgressOf, type TaskProgressCache } from './model/taskProgress';
 import type { LineType } from './TopicConnection';
 import TopicConnection from './TopicConnection';
 import IconGroup from './IconGroup';
@@ -104,6 +107,9 @@ abstract class Topic extends NodeGraph {
   private _imageSVGFeature: ImageSVGFeature;
 
   private _iconsGroup!: IconGroup;
+
+  // The progress shown: of the topic's task, or worked out from the subtopics.
+  private _taskIcon: TaskIcon | undefined;
 
   private _connector!: ShirinkConnector;
 
@@ -395,17 +401,15 @@ abstract class Topic extends NodeGraph {
     const padding = theme.getInnerPadding(this);
     result.setPosition(padding, padding);
 
-    // Load topic features ...
-    const featuresModel = model.getFeatures();
-
-    featuresModel.forEach((f) => {
-      const icon = TopicFeatureFactory.createIcon(this, f, this.isReadOnly());
-
-      const type = f.getType();
-      const addRemoveAction =
-        type === 'eicon' || type === 'icon' || type === 'note' || type === 'link';
-      result.addIcon(icon, addRemoveAction && !this.isReadOnly());
-    });
+    // Load topic features. The task is drawn apart: its progress can come from the subtopics ...
+    model
+      .getFeatures()
+      .filter((feature) => !feature.isOfType('task'))
+      .forEach((feature) => {
+        const icon = TopicFeatureFactory.createIcon(this, feature, this.isReadOnly());
+        result.addIcon(icon, !this.isReadOnly());
+      });
+    this.syncTaskIcon(result);
 
     return result;
   }
@@ -418,17 +422,84 @@ abstract class Topic extends NodeGraph {
     const model = this.getModel();
     model.addFeature(featureModel);
 
-    const result: Icon = TopicFeatureFactory.createIcon(this, featureModel, this.isReadOnly());
-    const featureType = featureModel.getType();
-    const canRemove =
-      featureType === 'icon' ||
-      featureType === 'eicon' ||
-      featureType === 'note' ||
-      featureType === 'link';
-    iconGroup.addIcon(result, canRemove && !this.isReadOnly());
+    let result: Icon | undefined;
+    if (featureModel.isOfType('task')) {
+      this.syncTaskIcon(iconGroup);
+      result = this._taskIcon;
+    } else {
+      result = TopicFeatureFactory.createIcon(this, featureModel, this.isReadOnly());
+      iconGroup.addIcon(result, !this.isReadOnly());
+    }
+    $assert(result, 'The feature has no icon');
 
     this.redraw(this.getThemeVariant(), false);
     return result;
+  }
+
+  /**
+   * Shows the progress of the topic as it is now, after a change of its task or of its subtopics.
+   * `cache` keeps what was worked out for the other topics of the same refresh.
+   */
+  refreshTaskIcon(cache?: TaskProgressCache): void {
+    if (this.syncTaskIcon(this.getOrBuildIconGroup(), cache)) {
+      this.redraw(this.getThemeVariant(), false);
+    }
+  }
+
+  /** Brings the task icon of the group up to date. Returns whether one was added or removed. */
+  private syncTaskIcon(iconGroup: IconGroup, cache?: TaskProgressCache): boolean {
+    const shown = taskProgressOf(this.getModel(), cache);
+    const [task] = this.getModel().findFeatureByType('task');
+    const current = this._taskIcon;
+
+    const isCurrent =
+      current?.isDerived() === shown?.derived &&
+      (shown?.derived || current?.getModel().getId() === task?.getId());
+    if (isCurrent) {
+      if (current && shown) {
+        current.setProgress(shown.progress);
+      }
+      return false;
+    }
+
+    if (current) {
+      iconGroup.removeIconByModel(current.getModel());
+    }
+    this._taskIcon = undefined;
+    if (shown) {
+      // A derived progress is not the topic's own: its icon gets a model that is not in the topic.
+      const model = !shown.derived && task ? task : new TaskModel();
+      this._taskIcon = new TaskIcon(this, model, shown, this.isReadOnly());
+      iconGroup.addIcon(this._taskIcon, !shown.derived && !this.isReadOnly());
+    }
+    return true;
+  }
+
+  /** The progress of the topic's own task, undefined when it is not one. */
+  getTaskProgress(): number | undefined {
+    const [task] = this.getModel().findFeatureByType('task');
+    return task?.getProgress();
+  }
+
+  /** Whether the progress shown is worked out from the subtopics, so it can not be set. */
+  isTaskProgressDerived(): boolean {
+    return taskProgressOf(this.getModel())?.derived ?? false;
+  }
+
+  /** Makes the topic a task with this progress, or no longer a task when it is undefined. */
+  setTaskProgress(progress: number | undefined): void {
+    const model = this.getModel();
+    const [task] = model.findFeatureByType('task');
+    if (progress === undefined) {
+      if (task) {
+        this.removeFeature(task);
+      }
+    } else if (task) {
+      task.setProgress(progress);
+      this.refreshTaskIcon();
+    } else {
+      this.addFeature(new TaskModel({ progress: String(progress) }));
+    }
   }
 
   findFeatureById(id: number) {
@@ -445,7 +516,9 @@ abstract class Topic extends NodeGraph {
 
     // Removing the icon from UI
     const iconGroup = this.getIconGroup();
-    if (iconGroup) {
+    if (iconGroup && featureModel.isOfType('task')) {
+      this.syncTaskIcon(iconGroup);
+    } else if (iconGroup) {
       iconGroup.removeIconByModel(featureModel);
     }
     this.redraw(this.getThemeVariant(), false);

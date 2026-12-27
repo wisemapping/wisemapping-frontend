@@ -247,8 +247,14 @@ const OutlineRowView = ({ row, readOnly, actions }: OutlineRowViewProps): ReactE
         !heading && <RowToggleSpace />
       )}
       {!heading && <Bullet />}
-      {(row.iconUrls.length > 0 || row.emojis.length > 0 || row.imageEmoji !== undefined) && (
+      {(row.task !== undefined ||
+        row.iconUrls.length > 0 ||
+        row.emojis.length > 0 ||
+        row.imageEmoji !== undefined) && (
         <RowDecorations>
+          {row.task && (
+            <img src={row.task.iconUrl} alt={row.task.percentage} title={row.task.percentage} />
+          )}
           {row.imageEmoji !== undefined && <span>{row.imageEmoji}</span>}
           {row.iconUrls.map((url) => (
             <img key={url} src={url} alt="" />

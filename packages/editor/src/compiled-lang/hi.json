@@ -323,6 +323,12 @@
       "value": "संबंध शैली"
     }
   ],
+  "editor-panel.tooltip-toggle-task": [
+    {
+      "type": 0,
+      "value": "कार्य जोड़ें या हटाएँ"
+    }
+  ],
   "editor-panel.tooltip-topic-font-style": [
     {
       "type": 0,
@@ -1395,6 +1401,12 @@
     {
       "type": 0,
       "value": "माउस क्लिक"
+    }
+  ],
+  "shortcut-help-pane.toggle-task": [
+    {
+      "type": 0,
+      "value": "विषय को कार्य बनाएँ, या कार्य हटाएँ"
     }
   ],
   "shortcut-help-pane.undo": [

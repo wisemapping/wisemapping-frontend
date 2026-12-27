@@ -323,6 +323,12 @@
       "value": "Stile relazione"
     }
   ],
+  "editor-panel.tooltip-toggle-task": [
+    {
+      "type": 0,
+      "value": "Aggiungi o rimuovi attività"
+    }
+  ],
   "editor-panel.tooltip-topic-font-style": [
     {
       "type": 0,
@@ -1395,6 +1401,12 @@
     {
       "type": 0,
       "value": "Clic del mouse"
+    }
+  ],
+  "shortcut-help-pane.toggle-task": [
+    {
+      "type": 0,
+      "value": "Rendi l'argomento un'attività, o annulla"
     }
   ],
   "shortcut-help-pane.undo": [

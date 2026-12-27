@@ -17,7 +17,13 @@
  */
 
 import type { Designer, Topic } from '@wisemapping/mindplot';
-import { SvgImageIcon } from '@wisemapping/mindplot';
+import {
+  SvgImageIcon,
+  taskIconId,
+  taskPercentage,
+  taskProgressOf,
+  type TaskProgressCache,
+} from '@wisemapping/mindplot';
 
 /** One line of the outline: a topic, at its depth, as the outline draws it. */
 export type OutlineRow = {
@@ -33,6 +39,8 @@ export type OutlineRow = {
   /** The font the topic was given on the map, bold or italic, shown on its row. */
   bold: boolean;
   italic: boolean;
+  /** The progress of a task, or the one worked out from the task subtopics, as the map shows it. */
+  task?: { iconUrl: string; percentage: string } | undefined;
   iconUrls: string[];
   emojis: string[];
   linkUrl?: string | undefined;
@@ -48,8 +56,14 @@ export type OutlineRow = {
   hasFeatures: boolean;
 };
 
-const describe = (topic: Topic, level: number, collapsed: boolean): OutlineRow => {
+const describe = (
+  topic: Topic,
+  level: number,
+  collapsed: boolean,
+  progressCache: TaskProgressCache,
+): OutlineRow => {
   const model = topic.getModel();
+  const progress = taskProgressOf(model, progressCache)?.progress;
   const iconUrls: string[] = [];
   const emojis: string[] = [];
   let linkUrl: string | undefined;
@@ -79,6 +93,13 @@ const describe = (topic: Topic, level: number, collapsed: boolean): OutlineRow =
     collapsed,
     bold: model.getFontWeight() === 'bold' || model.getFontWeight() === '600',
     italic: model.getFontStyle() === 'italic',
+    task:
+      progress === undefined
+        ? undefined
+        : {
+            iconUrl: SvgImageIcon.getImageUrl(taskIconId(progress)),
+            percentage: taskPercentage(progress),
+          },
     iconUrls,
     emojis,
     linkUrl,
@@ -103,12 +124,13 @@ export const buildOutlineRows = (
     return [];
   }
   const rows: OutlineRow[] = [];
+  const progressCache: TaskProgressCache = new Map();
   const visit = (topic: Topic, level: number) => {
     const collapsed =
       !topic.isCentralTopic() &&
       topic.getChildren().length > 0 &&
       (collapsedOverride.get(topic.getId()) ?? topic.areChildrenShrunken());
-    rows.push(describe(topic, level, collapsed));
+    rows.push(describe(topic, level, collapsed, progressCache));
     if (!collapsed) {
       topic.getChildrenInReadingOrder().forEach((child) => visit(child, level + 1));
     }

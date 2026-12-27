@@ -865,5 +865,11 @@
   },
   "visualization-toolbar.tooltip-present": {
     "defaultMessage": "Presenta"
+  },
+  "editor-panel.tooltip-toggle-task": {
+    "defaultMessage": "Aggiungi o rimuovi attività"
+  },
+  "shortcut-help-pane.toggle-task": {
+    "defaultMessage": "Rendi l'argomento un'attività, o annulla"
   }
 }

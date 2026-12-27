@@ -323,6 +323,12 @@
       "value": "Beziehungsstil"
     }
   ],
+  "editor-panel.tooltip-toggle-task": [
+    {
+      "type": 0,
+      "value": "Aufgabe hinzufügen oder entfernen"
+    }
+  ],
   "editor-panel.tooltip-topic-font-style": [
     {
       "type": 0,
@@ -1395,6 +1401,12 @@
     {
       "type": 0,
       "value": "Mausklick"
+    }
+  ],
+  "shortcut-help-pane.toggle-task": [
+    {
+      "type": 0,
+      "value": "Thema zur Aufgabe machen oder Aufgabe entfernen"
     }
   ],
   "shortcut-help-pane.undo": [

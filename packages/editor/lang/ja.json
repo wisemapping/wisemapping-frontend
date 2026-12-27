@@ -865,5 +865,11 @@
   },
   "visualization-toolbar.tooltip-present": {
     "defaultMessage": "プレゼンテーション"
+  },
+  "editor-panel.tooltip-toggle-task": {
+    "defaultMessage": "タスクを追加または解除"
+  },
+  "shortcut-help-pane.toggle-task": {
+    "defaultMessage": "トピックをタスクにする／解除する"
   }
 }

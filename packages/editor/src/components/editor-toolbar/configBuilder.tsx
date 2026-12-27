@@ -22,6 +22,7 @@ import NoteOutlinedIcon from '@mui/icons-material/NoteOutlined';
 import LinkOutlinedIcon from '@mui/icons-material/LinkOutlined';
 import SentimentSatisfiedAltIcon from '@mui/icons-material/SentimentSatisfiedAlt';
 import ImageOutlinedIcon from '@mui/icons-material/ImageOutlined';
+import TaskAltIcon from '@mui/icons-material/TaskAlt';
 import TextureIcon from '@mui/icons-material/Texture';
 
 import type { ReactElement } from 'react';
@@ -185,6 +186,22 @@ const buildPanelConfigs = (model: Editor, intl: IntlShape, selection: SelectionS
     ),
   );
 
+  const toggleTaskConfiguration: ButtonAction = {
+    icon: <TaskAltIcon />,
+    tooltip: formatTooltip(
+      intl.formatMessage({
+        id: 'editor-panel.tooltip-toggle-task',
+        defaultMessage: 'Add or Remove Task',
+      }),
+      'Shift+9',
+    ),
+    onClick: () => {
+      trackEditorPanelAction('toggle_task');
+      model.getDesigner().toggleTask();
+    },
+    disabled: noTopicSelected,
+  };
+
   const editNoteConfiguration = panel(
     {
       icon: <NoteOutlinedIcon />,
@@ -235,6 +252,7 @@ const buildPanelConfigs = (model: Editor, intl: IntlShape, selection: SelectionS
     fontFormatToolbarConfiguration,
     editIconConfiguration,
     editTopicImageConfiguration,
+    toggleTaskConfiguration,
     editNoteConfiguration,
     editLinkUrlConfiguration,
     addRelationConfiguration,
@@ -254,6 +272,7 @@ export function buildEditorPanelConfig(
     configs.fontFormatToolbarConfiguration,
     configs.editIconConfiguration,
     configs.editTopicImageConfiguration,
+    configs.toggleTaskConfiguration,
     configs.editNoteConfiguration,
     configs.editLinkUrlConfiguration,
     configs.addRelationConfiguration,
@@ -264,7 +283,7 @@ export function buildEditorPanelConfig(
 
 /**
  * The outline's toolbar: the tools for the topic of the row being typed (its style, font, icons,
- * image, note and link). Relationships and the background are left out: a list does not show
+ * image, task, note and link). Relationships and the background are left out: a list does not show
  * them, and a relationship is drawn between topics on the canvas.
  */
 export function buildOutlinePanelConfig(
@@ -278,8 +297,15 @@ export function buildOutlinePanelConfig(
     configs.fontFormatToolbarConfiguration,
     configs.editIconConfiguration,
     configs.editTopicImageConfiguration,
+    // The task and the link go without their keys: those are the map's, paused in the outline.
+    {
+      ...configs.toggleTaskConfiguration,
+      tooltip: intl.formatMessage({
+        id: 'editor-panel.tooltip-toggle-task',
+        defaultMessage: 'Add or Remove Task',
+      }),
+    },
     configs.editNoteConfiguration,
-    // Without its key (Ctrl/Cmd+L): that is the map's, paused in the outline.
     {
       ...configs.editLinkUrlConfiguration,
       tooltip: intl.formatMessage({

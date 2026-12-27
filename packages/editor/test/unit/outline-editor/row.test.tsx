@@ -252,6 +252,11 @@ describe('an outline row, edited', () => {
     expect(screen.queryByLabelText('Has an image')).toBeNull();
   });
 
+  it('shows the progress of a task, with its percentage as text', () => {
+    show({ text: 'Plan', task: { iconUrl: '/icons/task_25.svg', percentage: '33%' } });
+    expect(screen.getByRole('img', { name: '33%' }).getAttribute('src')).toBe('/icons/task_25.svg');
+  });
+
   it('marks a topic with a picture', () => {
     show({ text: '', hasImage: true, hasFeatures: true });
     expect(screen.getByLabelText('Has an image')).toBeTruthy();

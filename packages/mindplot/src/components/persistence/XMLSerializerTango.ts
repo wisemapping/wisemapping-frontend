@@ -28,6 +28,7 @@ import type XMLMindmapSerializer from './XMLMindmapSerializer';
 import ModelCodeName from './ModelCodeName';
 import type FeatureModel from '../model/FeatureModel';
 import { legacyIconEmoji } from '../import/support/LegacyIconMap';
+import { addTask, progressOfIcon } from '../model/taskProgress';
 import {
   isBackgroundPatternType,
   isFontStyleType,
@@ -680,8 +681,19 @@ class XMLSerializerTango implements XMLMindmapSerializer {
             attributes['text'] = textAttr;
           }
 
-          // Create a new element ....
+          // The progress of a task, saved as an icon before tasks existed. One per topic ...
           const featureType = elem.tagName;
+          const iconProgress =
+            featureType === 'icon' ? progressOfIcon(attributes['id'] ?? '') : undefined;
+          if (iconProgress !== undefined) {
+            addTask(topic, iconProgress);
+            return;
+          }
+          if (featureType === 'task' && topic.findFeatureByType('task').length > 0) {
+            return;
+          }
+
+          // Create a new element ....
           let feature: FeatureModel = FeatureModelFactory.createModel(featureType, attributes);
 
           // Migrate icons to emoji ...

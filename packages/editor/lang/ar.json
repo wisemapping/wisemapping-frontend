@@ -865,5 +865,11 @@
   },
   "visualization-toolbar.tooltip-present": {
     "defaultMessage": "تقديم"
+  },
+  "editor-panel.tooltip-toggle-task": {
+    "defaultMessage": "إضافة مهمة أو إزالتها"
+  },
+  "shortcut-help-pane.toggle-task": {
+    "defaultMessage": "جعل الموضوع مهمة أو إلغاء ذلك"
   }
 }

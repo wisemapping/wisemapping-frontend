@@ -118,10 +118,8 @@ describe('XMindImporter (JSON format) content', () => {
 
     const attached = findByText(mindmap, 'Attached');
     expect(iconsOf(attached)).toEqual(['🔴']);
-    // The task progress is a WiseMapping task icon.
-    expect(attached.findFeatureByType('icon').map((icon) => icon.getIconType())).toEqual([
-      'task_100',
-    ]);
+    // The progress marker makes the topic a task.
+    expect(attached.findFeatureByType('task').map((task) => task.getProgress())).toEqual([100]);
   });
 
   // The topic of xmind-sdk-js (src/common/model.ts) has markers and labels, but no icons.
@@ -202,7 +200,7 @@ describe('XMindImporter (XML format) content', () => {
 
     expect(noteOf(root)).toBe('The note');
     expect(iconsOf(root)).toEqual(['🔴']);
-    expect(root.findFeatureByType('icon').map((icon) => icon.getIconType())).toEqual(['task_100']);
+    expect(root.findFeatureByType('task').map((task) => task.getProgress())).toEqual([100]);
   });
 
   // XMind 8 writes the labels of a topic as <labels><label>text</label></labels>.

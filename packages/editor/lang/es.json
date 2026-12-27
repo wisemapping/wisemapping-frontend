@@ -865,5 +865,11 @@
   },
   "visualization-toolbar.tooltip-present": {
     "defaultMessage": "Presentar"
+  },
+  "editor-panel.tooltip-toggle-task": {
+    "defaultMessage": "Agregar o Quitar Tarea"
+  },
+  "shortcut-help-pane.toggle-task": {
+    "defaultMessage": "Convertir el tópico en tarea, o que deje de serlo"
   }
 }

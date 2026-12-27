@@ -346,6 +346,14 @@ export const SHORTCUT_CATEGORIES: ShortcutCategory[] = [
         win: [{ keys: ['Ctrl', 'L'] }],
         mac: [{ keys: ['⌘', 'L'] }],
       },
+      {
+        message: defineMessage({
+          id: 'shortcut-help-pane.toggle-task',
+          defaultMessage: 'Make the topic a task, or no longer one',
+        }),
+        win: [{ keys: ['Ctrl', 'Shift', '9'] }],
+        mac: [{ keys: ['⌘', '⇧', '9'] }],
+      },
     ],
   },
   {

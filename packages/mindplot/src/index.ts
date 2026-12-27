@@ -115,6 +115,8 @@ export { ContentType } from './components/ContentType';
 export { default as HtmlSanitizer } from './components/security/HtmlSanitizer';
 export { default as INodeModel } from './components/model/INodeModel';
 export { default as SvgIconModel } from './components/model/SvgIconModel';
+export { taskIconId, taskPercentage, taskProgressOf } from './components/model/taskProgress';
+export type { TaskProgress, TaskProgressCache } from './components/model/taskProgress';
 export { GALLERY_ICON_NAMES } from './components/GalleryIconData';
 export { default as Relationship } from './components/Relationship';
 export type { default as ThemeType } from './components/model/ThemeType';

@@ -323,6 +323,12 @@
       "value": "Стиль связи"
     }
   ],
+  "editor-panel.tooltip-toggle-task": [
+    {
+      "type": 0,
+      "value": "Добавить или убрать задачу"
+    }
+  ],
   "editor-panel.tooltip-topic-font-style": [
     {
       "type": 0,
@@ -1395,6 +1401,12 @@
     {
       "type": 0,
       "value": "Клик мыши"
+    }
+  ],
+  "shortcut-help-pane.toggle-task": [
+    {
+      "type": 0,
+      "value": "Сделать тему задачей или отменить это"
     }
   ],
   "shortcut-help-pane.undo": [

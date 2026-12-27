@@ -22,6 +22,7 @@ import Mindmap from '../model/Mindmap';
 import type NodeModel from '../model/NodeModel';
 import NoteModel from '../model/NoteModel';
 import FeatureModelFactory from '../model/FeatureModelFactory';
+import { addTask } from '../model/taskProgress';
 import { StrokeStyle } from '../model/RelationshipModel';
 import ContentType from '../ContentType';
 import HtmlSanitizer from '../security/HtmlSanitizer';
@@ -73,13 +74,13 @@ export const FREEPLANE_ICON_EMOJIS: Readonly<Record<string, string>> = {
   narrative: '💬',
 };
 
-/** The Freeplane progress icons, imported as the WiseMapping task icons, as MindManager's are. */
-export const FREEPLANE_SVG_ICONS: Readonly<Record<string, string>> = {
-  '0%': 'task_0',
-  '25%': 'task_25',
-  '50%': 'task_50',
-  '75%': 'task_75',
-  '100%': 'task_100',
+/** The Freeplane progress icons and the progress of the task they are imported as. */
+export const FREEPLANE_PROGRESS_ICONS: Readonly<Record<string, number>> = {
+  '0%': 0,
+  '25%': 25,
+  '50%': 50,
+  '75%': 75,
+  '100%': 100,
 };
 
 class FreeplaneImporter extends Importer {
@@ -253,7 +254,10 @@ class FreeplaneImporter extends Importer {
     const icons = freeplaneNode.querySelectorAll(':scope > icon');
     icons.forEach((icon) => {
       const builtin = icon.getAttribute('BUILTIN');
-      if (builtin) {
+      const progress = builtin ? ownEntry(FREEPLANE_PROGRESS_ICONS, builtin) : undefined;
+      if (progress !== undefined) {
+        addTask(topic, progress);
+      } else if (builtin) {
         const wiseIcon = this.toWiseIcon(builtin);
         topic.addFeature(FeatureModelFactory.createModel(wiseIcon.type, { id: wiseIcon.id }));
       }
@@ -311,10 +315,6 @@ class FreeplaneImporter extends Importer {
     const emoji = FreeplaneImporter.emojiOf(builtin);
     if (emoji) {
       return { type: 'eicon', id: emoji };
-    }
-    const svgId = ownEntry(FREEPLANE_SVG_ICONS, builtin);
-    if (svgId) {
-      return { type: 'icon', id: svgId };
     }
     return (
       FreemindIconConverter.toWiseIcon(builtin) || {

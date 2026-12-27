@@ -865,5 +865,11 @@
   },
   "visualization-toolbar.tooltip-present": {
     "defaultMessage": "Présenter"
+  },
+  "editor-panel.tooltip-toggle-task": {
+    "defaultMessage": "Ajouter ou retirer la tâche"
+  },
+  "shortcut-help-pane.toggle-task": {
+    "defaultMessage": "Transformer le nœud en tâche, ou annuler"
   }
 }

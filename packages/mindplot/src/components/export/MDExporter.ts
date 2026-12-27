@@ -21,6 +21,8 @@ import type NoteModel from '../model/NoteModel';
 import Exporter from './Exporter';
 import ContentType from '../ContentType';
 import { BLOCK_TAGS, htmlToPlainText } from '../import/support/HtmlText';
+import { DONE } from '../model/TaskModel';
+import { taskProgressOf } from '../model/taskProgress';
 
 class MDExporter extends Exporter {
   private mindmap: Mindmap;
@@ -220,6 +222,14 @@ class MDExporter extends Exporter {
     });
   }
 
+  // The task list item of GitHub Flavored Markdown: checked when the task is done.
+  private static checkbox(node: INodeModel): string {
+    if (!node.getFeatures().some((feature) => feature.isOfType('task'))) {
+      return '';
+    }
+    return taskProgressOf(node)?.progress === DONE ? ' [x]' : ' [ ]';
+  }
+
   // Topics without text are skipped, unless they hold something to export (children, icons, links or notes) ...
   private isExportable(node: INodeModel): boolean {
     return (
@@ -228,7 +238,7 @@ class MDExporter extends Exporter {
         .getFeatures()
         .some(
           (f) =>
-            ['eicon', 'link'].includes(f.getType()) ||
+            ['eicon', 'link', 'task'].includes(f.getType()) ||
             (f.isOfType('note') && this.noteText(f) !== ''),
         ) ||
       node.getChildren().some((n) => this.isExportable(n))
@@ -248,7 +258,7 @@ class MDExporter extends Exporter {
         }
 
         const nodeText = this.nodeText(node);
-        result = `${result}${prefix}-${iconStr}${MDExporter.escape(nodeText)}`;
+        result = `${result}${prefix}-${MDExporter.checkbox(node)}${iconStr}${MDExporter.escape(nodeText)}`;
         node.getFeatures().forEach((f) => {
           // Dump all features ...
           if (f.isOfType('link')) {

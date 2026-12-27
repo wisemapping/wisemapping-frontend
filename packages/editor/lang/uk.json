@@ -865,5 +865,11 @@
   },
   "visualization-toolbar.tooltip-present": {
     "defaultMessage": "Показати презентацію"
+  },
+  "editor-panel.tooltip-toggle-task": {
+    "defaultMessage": "Додати або прибрати завдання"
+  },
+  "shortcut-help-pane.toggle-task": {
+    "defaultMessage": "Зробити тему завданням або скасувати це"
   }
 }

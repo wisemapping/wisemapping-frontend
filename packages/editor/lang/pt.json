@@ -865,5 +865,11 @@
   },
   "visualization-toolbar.tooltip-present": {
     "defaultMessage": "Apresentar"
+  },
+  "editor-panel.tooltip-toggle-task": {
+    "defaultMessage": "Adicionar ou remover tarefa"
+  },
+  "shortcut-help-pane.toggle-task": {
+    "defaultMessage": "Tornar o tópico uma tarefa, ou desfazer"
   }
 }

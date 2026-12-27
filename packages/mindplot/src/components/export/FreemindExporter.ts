@@ -282,8 +282,10 @@ class FreemindExporter extends Exporter {
         );
       }
 
-      if (feature.isOfType('icon') || feature.isOfType('eicon')) {
-        const builtin = this.iconBuiltin(feature);
+      if (feature.isOfType('icon') || feature.isOfType('eicon') || feature.isOfType('task')) {
+        const builtin = feature.isOfType('task')
+          ? this.progressBuiltin(mindmapTopic)
+          : this.iconBuiltin(feature);
         if (builtin) {
           freemindNode.children.push({ kind: 'icon', BUILTIN: builtin });
         }
@@ -302,6 +304,11 @@ class FreemindExporter extends Exporter {
     if (feature.isOfType('eicon')) {
       return FreemindIconConverter.toFreemindIcon(feature.getIconType());
     }
+    return undefined;
+  }
+
+  /** The builtin icon of the progress of a task. FreeMind has none, so it is not exported. */
+  protected progressBuiltin(_mindmapTopic: INodeModel): string | undefined {
     return undefined;
   }
 

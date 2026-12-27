@@ -323,6 +323,12 @@
       "value": "Estilo de relación"
     }
   ],
+  "editor-panel.tooltip-toggle-task": [
+    {
+      "type": 0,
+      "value": "Agregar o Quitar Tarea"
+    }
+  ],
   "editor-panel.tooltip-topic-font-style": [
     {
       "type": 0,
@@ -1395,6 +1401,12 @@
     {
       "type": 0,
       "value": "Click del mouse"
+    }
+  ],
+  "shortcut-help-pane.toggle-task": [
+    {
+      "type": 0,
+      "value": "Convertir el tópico en tarea, o que deje de serlo"
     }
   ],
   "shortcut-help-pane.undo": [

@@ -323,6 +323,12 @@
       "value": "Relationship Style"
     }
   ],
+  "editor-panel.tooltip-toggle-task": [
+    {
+      "type": 0,
+      "value": "Add or Remove Task"
+    }
+  ],
   "editor-panel.tooltip-topic-font-style": [
     {
       "type": 0,
@@ -1395,6 +1401,12 @@
     {
       "type": 0,
       "value": "Mouse click"
+    }
+  ],
+  "shortcut-help-pane.toggle-task": [
+    {
+      "type": 0,
+      "value": "Make the topic a task, or no longer one"
     }
   ],
   "shortcut-help-pane.undo": [

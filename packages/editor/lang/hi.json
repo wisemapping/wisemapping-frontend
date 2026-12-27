@@ -865,5 +865,11 @@
   },
   "visualization-toolbar.tooltip-present": {
     "defaultMessage": "प्रस्तुत करें"
+  },
+  "editor-panel.tooltip-toggle-task": {
+    "defaultMessage": "कार्य जोड़ें या हटाएँ"
+  },
+  "shortcut-help-pane.toggle-task": {
+    "defaultMessage": "विषय को कार्य बनाएँ, या कार्य हटाएँ"
   }
 }

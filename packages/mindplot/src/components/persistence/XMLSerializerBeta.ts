@@ -18,6 +18,7 @@ import { $assert } from '../util/assert';
 import ModelCodeName from './ModelCodeName';
 import Mindmap from '../model/Mindmap';
 import FeatureModelFactory from '../model/FeatureModelFactory';
+import { addTask, progressOfIcon } from '../model/taskProgress';
 import type NodeModel from '../model/NodeModel';
 import type XMLMindmapSerializer from './XMLMindmapSerializer';
 import emojiToIconMap from './iconToEmoji.json';
@@ -192,8 +193,11 @@ class XMLSerializerBeta implements XMLMindmapSerializer {
           const childTopic = this._deserializeNode(child, mindmap);
           childTopic.connectTo(topic);
         } else if (child.tagName === 'icon') {
-          const icon = this._deserializeIcon(child);
-          if (icon) {
+          const progress = progressOfIcon(child.getAttribute('id') ?? '');
+          const icon = progress === undefined ? this._deserializeIcon(child) : undefined;
+          if (progress !== undefined) {
+            addTask(topic, progress);
+          } else if (icon) {
             topic.addFeature(icon);
           }
         } else if (child.tagName === 'link') {

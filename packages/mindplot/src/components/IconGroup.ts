@@ -28,11 +28,13 @@ import type Designer from './Designer';
 import type FeatureType from './model/FeatureType';
 
 const ORDER_BY_TYPE: Record<FeatureType, number> = {
+  // The progress of a task comes first, as a checkbox does in a list.
+  task: 0,
   // Emoji icons come from the same icon picker as image icons, so they share their slot
-  icon: 0,
-  eicon: 0,
-  note: 1,
-  link: 2,
+  icon: 1,
+  eicon: 1,
+  note: 2,
+  link: 3,
 };
 
 class IconGroup {

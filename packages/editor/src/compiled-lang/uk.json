@@ -323,6 +323,12 @@
       "value": "Стиль зв'язку"
     }
   ],
+  "editor-panel.tooltip-toggle-task": [
+    {
+      "type": 0,
+      "value": "Додати або прибрати завдання"
+    }
+  ],
   "editor-panel.tooltip-topic-font-style": [
     {
       "type": 0,
@@ -1395,6 +1401,12 @@
     {
       "type": 0,
       "value": "Натискання мишею"
+    }
+  ],
+  "shortcut-help-pane.toggle-task": [
+    {
+      "type": 0,
+      "value": "Зробити тему завданням або скасувати це"
     }
   ],
   "shortcut-help-pane.undo": [

@@ -865,5 +865,11 @@
   },
   "visualization-toolbar.tooltip-present": {
     "defaultMessage": "演示"
+  },
+  "editor-panel.tooltip-toggle-task": {
+    "defaultMessage": "添加或移除任务"
+  },
+  "shortcut-help-pane.toggle-task": {
+    "defaultMessage": "将主题设为任务，或取消任务"
   }
 }

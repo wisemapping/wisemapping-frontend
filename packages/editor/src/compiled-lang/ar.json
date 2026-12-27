@@ -323,6 +323,12 @@
       "value": "نمط العلاقة"
     }
   ],
+  "editor-panel.tooltip-toggle-task": [
+    {
+      "type": 0,
+      "value": "إضافة مهمة أو إزالتها"
+    }
+  ],
   "editor-panel.tooltip-topic-font-style": [
     {
       "type": 0,
@@ -1395,6 +1401,12 @@
     {
       "type": 0,
       "value": "نقرة الفأرة"
+    }
+  ],
+  "shortcut-help-pane.toggle-task": [
+    {
+      "type": 0,
+      "value": "جعل الموضوع مهمة أو إلغاء ذلك"
     }
   ],
   "shortcut-help-pane.undo": [

@@ -45,6 +45,7 @@ const ZH: LocaleMessages = {
   PLUS_TOOLTIP_CREATE_SIBLING: '创建同级主题',
   LINK: '链接',
   NOTE: '笔记',
+  TASK_PROGRESS_IS_DERIVED: '此主题的进度由其子主题计算得出。',
 };
 
 export default ZH;

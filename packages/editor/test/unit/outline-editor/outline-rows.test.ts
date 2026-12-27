@@ -20,6 +20,11 @@ import type { Designer, Topic } from '@wisemapping/mindplot';
 
 jest.mock('@wisemapping/mindplot', () => ({
   SvgImageIcon: { getImageUrl: (id: string) => `/icons/${id}.svg` },
+  // The progress of a task is mindplot's to work out: here it is the one the stub is given.
+  taskProgressOf: (model: { progress?: number }) =>
+    model.progress === undefined ? undefined : { progress: model.progress, derived: false },
+  taskIconId: (progress: number) => `task_${progress}`,
+  taskPercentage: (progress: number) => `${progress}%`,
 }));
 
 import { buildOutlineRows } from '../../../src/components/outline-editor/outline-rows';
@@ -37,6 +42,7 @@ type StubOptions = {
   galleryIcon?: string;
   fontWeight?: string;
   fontStyle?: string;
+  progress?: number;
 };
 
 /** A topic as the outline reads it; `children` are attached to it. */
@@ -52,6 +58,7 @@ const topic = (id: number, options: StubOptions = {}, children: Topic[] = []): T
       [...children].sort((a, b) => (a.getOrder() ?? 0) - (b.getOrder() ?? 0)),
     areChildrenShrunken: () => options.collapsed === true,
     getModel: () => ({
+      progress: options.progress,
       getText: () => ('text' in options ? options.text : `T${id}`),
       getImageEmojiChar: () => options.imageEmoji,
       getImageUrl: () => options.imageUrl,
@@ -194,5 +201,15 @@ describe('buildOutlineRows', () => {
   it('answers no row before a map is loaded', () => {
     const designer = { findMindmap: () => undefined } as unknown as Designer;
     expect(buildOutlineRows(designer)).toEqual([]);
+  });
+
+  it('shows the progress of a task', () => {
+    const central = topic(0, { central: true }, [
+      topic(1, { order: 1, progress: 50 }),
+      topic(2, { order: 2 }),
+    ]);
+    const [, task, plain] = buildOutlineRows(designerOf(central));
+    expect(task).toMatchObject({ task: { iconUrl: '/icons/task_50.svg', percentage: '50%' } });
+    expect(plain!.task).toBeUndefined();
   });
 });

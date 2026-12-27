@@ -323,6 +323,12 @@
       "value": "关系样式"
     }
   ],
+  "editor-panel.tooltip-toggle-task": [
+    {
+      "type": 0,
+      "value": "添加或移除任务"
+    }
+  ],
   "editor-panel.tooltip-topic-font-style": [
     {
       "type": 0,
@@ -1403,6 +1409,12 @@
     {
       "type": 0,
       "value": "鼠标点击"
+    }
+  ],
+  "shortcut-help-pane.toggle-task": [
+    {
+      "type": 0,
+      "value": "将主题设为任务，或取消任务"
     }
   ],
   "shortcut-help-pane.undo": [
