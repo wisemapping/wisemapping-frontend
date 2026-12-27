@@ -40,6 +40,7 @@ import type { PresentationOptions } from './presentation/Presentation';
 import DragConnector from './DragConnector';
 import DragManager from './DragManager';
 import RelationshipPivot from './RelationshipPivot';
+import RemoteChanges from './RemoteChanges';
 import Relationship from './Relationship';
 
 import TopicEventDispatcher from './TopicEventDispatcher';
@@ -204,6 +205,13 @@ class Designer extends EventDispispatcher<DesignerEvents> {
 
   // The presentation running on this designer, if any.
   private _presentation: Presentation | undefined;
+
+  // Follows the map as somebody else edits it, once it is loaded (see applyRemoteChanges).
+  private _remoteChanges: RemoteChanges | undefined;
+
+  // The last version that arrived during a presentation, applied when it ends.
+  private _pendingRemote:
+    { next: Mindmap; resolve: () => void; reject: (error: unknown) => void } | undefined;
 
   // The last fit, while the view is still the one it chose: a container resize repeats it.
   private _lastFit: LastFit | undefined;
@@ -1281,6 +1289,7 @@ class Designer extends EventDispispatcher<DesignerEvents> {
     });
 
     this._eventBussDispatcher.setLayoutManager(layoutManager);
+    this._remoteChanges = new RemoteChanges(this, this._eventBussDispatcher, mindmap);
 
     // Building node graph. The render queue adds the topics to the canvas, which connects each
     // one to the layout: lay the map out once, when they all are, not once per connection ...
@@ -1339,6 +1348,36 @@ class Designer extends EventDispispatcher<DesignerEvents> {
       this._layoutEventBus.fireEvent('forceLayout');
       this.fireEvent('loadSuccess');
     });
+  }
+
+  /**
+   * Updates the map to a version somebody else saved, changing only the topics that differ. The
+   * view, the selection and what this person collapsed stay. For a read-only map: the changes made
+   * here would be lost. During a presentation it waits for its end, and only the last version
+   * counts.
+   * @return resolves once the version, or a later one, is on the canvas. Rejects if it could not be
+   * applied: the map has to be loaded again then.
+   */
+  applyRemoteChanges(next: Mindmap): Promise<void> {
+    if (this._disposed) {
+      return Promise.resolve();
+    }
+    if (this._presentation) {
+      return new Promise((resolve, reject) => {
+        this._pendingRemote?.resolve();
+        this._pendingRemote = { next, resolve, reject };
+      });
+    }
+    try {
+      if (!this._remoteChanges) {
+        throw new Error('No map is loaded in the designer.');
+      }
+      this._remoteChanges.apply(next);
+      this.fireEvent('modelUpdate', { undoSteps: 0, redoSteps: 0 });
+      return Promise.resolve();
+    } catch (error) {
+      return Promise.reject(error);
+    }
   }
 
   /**
@@ -1426,6 +1465,14 @@ class Designer extends EventDispispatcher<DesignerEvents> {
       .getTopics()
       .filter((topic) => !topic.getParent())
       .forEach((root) => Designer.redrawTree(root, variant));
+  }
+
+  /**
+   * Redraws a topic and its branch, collapsed or not.
+   * @internal
+   */
+  redrawBranch(topic: Topic): void {
+    Designer.redrawTree(topic, this.getThemeVariant());
   }
 
   /**
@@ -1791,6 +1838,14 @@ class Designer extends EventDispispatcher<DesignerEvents> {
         this.goToNode(parent);
       }
     }
+  }
+
+  /**
+   * Takes a topic and its branch off the map, leaving the view where it is.
+   * @internal
+   */
+  removeBranch(node: Topic): void {
+    this._removeTopicTree(node);
   }
 
   private _removeTopicTree(node: Topic): void {
@@ -2433,7 +2488,7 @@ class Designer extends EventDispispatcher<DesignerEvents> {
    * progress, the canvas listeners on the window and the container, the canvas SVG, and the
    * ActionDispatcher instance if it still points at this designer.
    *
-   * The PersistenceManager instance is kept: MindplotWebComponent saves and unlocks the map
+   * The PersistenceManager instance is kept: MindplotWebComponent saves the map
    * through it after the designer is disposed.
    *
    * The model is left intact, so that the map can still be read and saved (the editor flushes
@@ -2521,6 +2576,12 @@ class Designer extends EventDispispatcher<DesignerEvents> {
     if (this._presentation === presentation) {
       this._presentation = undefined;
       this.setCompletedHidden(this._hideCompletedAfterPresentation);
+
+      const pending = this._pendingRemote;
+      this._pendingRemote = undefined;
+      if (pending) {
+        this.applyRemoteChanges(pending.next).then(pending.resolve, pending.reject);
+      }
     }
   }
 
