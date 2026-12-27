@@ -121,9 +121,10 @@ export const RowTaskLabel = styled('span', {
 })<{ overdue?: boolean }>(({ theme, overdue }) => ({
   ...theme.typography.caption,
   padding: theme.spacing(0, 0.5),
-  border: '1px solid currentColor',
   borderRadius: theme.shape.borderRadius,
-  color: overdue ? theme.palette.error.main : theme.palette.text.secondary,
+  // Solid, as on the map.
+  backgroundColor: overdue ? theme.palette.error.main : theme.palette.text.primary,
+  color: overdue ? theme.palette.error.contrastText : theme.palette.background.paper,
   whiteSpace: 'nowrap',
 }));
 

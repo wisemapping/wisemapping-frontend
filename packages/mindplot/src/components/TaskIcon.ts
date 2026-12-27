@@ -25,14 +25,13 @@ const SVG_NAMESPACE = 'http://www.w3.org/2000/svg';
 
 /**
  * The progress of a topic. A click moves its task to the next step. When the progress is worked out
- * from the subtopics it is read only: it has no click and no delete widget.
+ * from the subtopics it is read only: it has no click. It has no delete widget either way: the Task
+ * panel removes a task.
  */
 class TaskIcon extends ImageIcon {
   private _topic: Topic;
 
   private _model: TaskModel;
-
-  private _derived: boolean;
 
   private _progress: number;
 
@@ -47,7 +46,6 @@ class TaskIcon extends ImageIcon {
     super(SvgImageIcon.getImageUrl(taskIconId(progress)));
     this._topic = topic;
     this._model = model;
-    this._derived = derived;
     this._progress = progress;
 
     const image = this.getImageElement();
@@ -71,23 +69,13 @@ class TaskIcon extends ImageIcon {
     this._title.textContent = taskPercentage(progress);
   }
 
-  isDerived(): boolean {
-    return this._derived;
-  }
-
   /** The task of the topic; for a derived progress, one that is not in the topic. */
   getModel(): TaskModel {
     return this._model;
   }
 
-  override remove(): void {
-    this.changeProgress(undefined);
-  }
-
-  private changeProgress(progress: number | undefined): void {
-    this._topic
-      .getActionDispatcher()
-      .changeTaskToTopic([this._topic.getId()], progress === undefined ? undefined : { progress });
+  private changeProgress(progress: number): void {
+    this._topic.getActionDispatcher().changeTaskToTopic([this._topic.getId()], { progress });
   }
 }
 

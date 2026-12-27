@@ -2167,7 +2167,7 @@ class Designer extends EventDispispatcher<DesignerEvents> {
   }
 
   addIconType(type: 'image' | 'emoji', iconType: string): void {
-    // The gallery offers the progress icons: they are the progress of a task.
+    // The icons of the progress of a task are not ones to add: they are its progress.
     const progress = type === 'image' ? progressOfIcon(iconType) : undefined;
     if (progress !== undefined) {
       this.setTaskProgress(progress);
