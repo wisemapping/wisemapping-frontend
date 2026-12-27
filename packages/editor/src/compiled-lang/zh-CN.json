@@ -233,14 +233,24 @@
       "value": "正在编辑"
     }
   ],
-  "collaboration.is-editing": [
+  "collaboration.is-editing-view": [
     {
       "type": 1,
       "value": "name"
     },
     {
       "type": 0,
-      "value": " 正在编辑"
+      "value": " 正在编辑。更改保存后会显示在这里。"
+    }
+  ],
+  "collaboration.is-editing-wait": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " 正在编辑。同一时间只能有一人编辑，对方离开后您即可编辑。"
     }
   ],
   "collaboration.joined": [

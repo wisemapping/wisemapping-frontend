@@ -233,7 +233,7 @@
       "value": "Редагує"
     }
   ],
-  "collaboration.is-editing": [
+  "collaboration.is-editing-view": [
     {
       "type": 0,
       "value": "Редагує "
@@ -241,6 +241,32 @@
     {
       "type": 1,
       "value": "name"
+    },
+    {
+      "type": 0,
+      "value": ". Зміни з’являються тут у міру збереження."
+    }
+  ],
+  "collaboration.is-editing-wait": [
+    {
+      "type": 0,
+      "value": "Редагує "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": ". Одночасно редагувати може лише одна людина: ви зможете, коли "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " залишить карту."
     }
   ],
   "collaboration.joined": [

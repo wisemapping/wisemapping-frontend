@@ -233,14 +233,32 @@
       "value": "يحرر"
     }
   ],
-  "collaboration.is-editing": [
+  "collaboration.is-editing-view": [
     {
       "type": 1,
       "value": "name"
     },
     {
       "type": 0,
-      "value": " يحرر الخريطة"
+      "value": " يحرر الخريطة. تظهر التغييرات هنا عند حفظها."
+    }
+  ],
+  "collaboration.is-editing-wait": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " يحرر الخريطة. يمكن لشخص واحد فقط التحرير في كل مرة، وستتمكن من التحرير بعد مغادرة "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "."
     }
   ],
   "collaboration.joined": [

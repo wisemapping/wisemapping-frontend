@@ -1004,8 +1004,11 @@
   "collaboration.nobody": {
     "defaultMessage": "没有人在编辑"
   },
-  "collaboration.is-editing": {
-    "defaultMessage": "{name} 正在编辑"
+  "collaboration.is-editing-wait": {
+    "defaultMessage": "{name} 正在编辑。同一时间只能有一人编辑，对方离开后您即可编辑。"
+  },
+  "collaboration.is-editing-view": {
+    "defaultMessage": "{name} 正在编辑。更改保存后会显示在这里。"
   },
   "collaboration.start-editing": {
     "defaultMessage": "开始编辑"

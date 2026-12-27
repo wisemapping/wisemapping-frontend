@@ -233,14 +233,24 @@
       "value": "Editing"
     }
   ],
-  "collaboration.is-editing": [
+  "collaboration.is-editing-view": [
     {
       "type": 1,
       "value": "name"
     },
     {
       "type": 0,
-      "value": " is editing"
+      "value": " is editing. Their changes appear here as they are saved."
+    }
+  ],
+  "collaboration.is-editing-wait": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " is editing. Only one person can edit at a time, so you can edit once they leave."
     }
   ],
   "collaboration.joined": [

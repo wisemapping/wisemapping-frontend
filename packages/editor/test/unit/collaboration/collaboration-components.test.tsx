@@ -152,8 +152,18 @@ describe('RoomNotice', () => {
 
   it('names the editor, with no button while they edit', () => {
     show({});
-    expect(screen.getByRole('status')).toHaveTextContent('Ana Diaz is editing');
+    expect(screen.getByRole('status')).toHaveTextContent(
+      'Ana Diaz is editing. Only one person can edit at a time, so you can edit once they leave.',
+    );
     expect(screen.queryByRole('button')).not.toBeInTheDocument();
+  });
+
+  it('never tells somebody who can only view the map that they will edit it', () => {
+    const [ana, me] = collaborationOf({}).people;
+    show({ people: [ana!, { ...me!, canEdit: false }] });
+    expect(screen.getByRole('status')).toHaveTextContent(
+      /^Ana Diaz is editing. Their changes appear here as they are saved.$/,
+    );
   });
 
   it('offers to edit a free map to those who can', () => {

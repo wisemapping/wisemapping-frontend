@@ -233,14 +233,24 @@
       "value": "संपादन कर रहे हैं"
     }
   ],
-  "collaboration.is-editing": [
+  "collaboration.is-editing-view": [
     {
       "type": 1,
       "value": "name"
     },
     {
       "type": 0,
-      "value": " संपादन कर रहे हैं"
+      "value": " संपादन कर रहे हैं। परिवर्तन सहेजे जाने पर यहाँ दिखाई देते हैं।"
+    }
+  ],
+  "collaboration.is-editing-wait": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " संपादन कर रहे हैं। एक समय में केवल एक व्यक्ति संपादन कर सकता है: उनके मैप छोड़ने के बाद आप संपादन कर सकेंगे।"
     }
   ],
   "collaboration.joined": [

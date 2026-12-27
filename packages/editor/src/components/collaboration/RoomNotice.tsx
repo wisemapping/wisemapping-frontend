@@ -77,15 +77,28 @@ const RoomNotice = ({
   }
 
   const name = editorName ?? '';
+  const canEdit = people.find(({ id }) => id === me)?.canEdit ?? false;
   return (
     <Notice role="status" elevation={3} className="no-print" data-testid="collaboration-notice">
       {seat === 'free' &&
         intl.formatMessage({ id: 'collaboration.nobody', defaultMessage: 'Nobody is editing' })}
       {seat === 'held' &&
-        intl.formatMessage(
-          { id: 'collaboration.is-editing', defaultMessage: '{name} is editing' },
-          { name },
-        )}
+        (canEdit
+          ? intl.formatMessage(
+              {
+                id: 'collaboration.is-editing-wait',
+                defaultMessage:
+                  '{name} is editing. Only one person can edit at a time, so you can edit once they leave.',
+              },
+              { name },
+            )
+          : intl.formatMessage(
+              {
+                id: 'collaboration.is-editing-view',
+                defaultMessage: '{name} is editing. Their changes appear here as they are saved.',
+              },
+              { name },
+            ))}
       {seat === 'leaving' &&
         intl.formatMessage({ id: 'collaboration.left', defaultMessage: '{name} left' }, { name })}
       {startEditing && (

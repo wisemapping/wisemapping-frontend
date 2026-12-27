@@ -233,14 +233,24 @@
       "value": "Modifie"
     }
   ],
-  "collaboration.is-editing": [
+  "collaboration.is-editing-view": [
     {
       "type": 1,
       "value": "name"
     },
     {
       "type": 0,
-      "value": " modifie la carte"
+      "value": " modifie la carte. Ses modifications apparaissent ici dès leur enregistrement."
+    }
+  ],
+  "collaboration.is-editing-wait": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " modifie la carte. Une seule personne peut la modifier à la fois : ce sera possible pour vous après son départ."
     }
   ],
   "collaboration.joined": [

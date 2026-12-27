@@ -233,14 +233,32 @@
       "value": "Editando"
     }
   ],
-  "collaboration.is-editing": [
+  "collaboration.is-editing-view": [
     {
       "type": 1,
       "value": "name"
     },
     {
       "type": 0,
-      "value": " está editando"
+      "value": " está editando. As alterações aparecem aqui à medida que são salvas."
+    }
+  ],
+  "collaboration.is-editing-wait": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " está editando. Só uma pessoa pode editar por vez: você poderá editar quando "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " sair do mapa."
     }
   ],
   "collaboration.joined": [

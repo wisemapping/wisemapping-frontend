@@ -1004,8 +1004,11 @@
   "collaboration.nobody": {
     "defaultMessage": "Personne ne modifie la carte"
   },
-  "collaboration.is-editing": {
-    "defaultMessage": "{name} modifie la carte"
+  "collaboration.is-editing-wait": {
+    "defaultMessage": "{name} modifie la carte. Une seule personne peut la modifier à la fois : ce sera possible pour vous après son départ."
+  },
+  "collaboration.is-editing-view": {
+    "defaultMessage": "{name} modifie la carte. Ses modifications apparaissent ici dès leur enregistrement."
   },
   "collaboration.start-editing": {
     "defaultMessage": "Commencer à modifier"
