@@ -79,7 +79,7 @@ describe('saving while other people are on the map', () => {
     await finish();
 
     change();
-    jest.advanceTimersByTime(250);
+    jest.advanceTimersByTime(50);
     expect(component.save).toHaveBeenCalledTimes(2);
   });
 
@@ -113,7 +113,7 @@ describe('saving while other people are on the map', () => {
     // A change meanwhile is sent at once, in place of the retry.
     await finish(new Error('offline'));
     change();
-    jest.advanceTimersByTime(250);
+    jest.advanceTimersByTime(50);
     expect(component.save).toHaveBeenCalledTimes(3);
     await finish();
     jest.advanceTimersByTime(60000);

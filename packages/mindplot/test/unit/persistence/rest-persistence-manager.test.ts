@@ -216,6 +216,8 @@ describe('RESTPersistenceManager', () => {
       return response;
     };
     const sentUrl = (index: number): string => fetchMock.mock.calls[index][0];
+    const sentVersion = (index: number): string | undefined =>
+      fetchMock.mock.calls[index][1].headers['X-Map-Version'];
 
     it('sends with each save the version it comes from', async () => {
       const loaded = manager.loadMapDom('1');
@@ -224,12 +226,15 @@ describe('RESTPersistenceManager', () => {
       expect(manager.getMapVersion()).toBe('v1');
 
       manager.saveMapXml('1', buildDoc('a'), '{}', false);
-      expect(sentUrl(1)).toBe('/maps/1/document?minor=true&base=v1');
+      expect(sentVersion(1)).toBe('v1');
       // Requested before the answer, and sent with the version of it.
       manager.saveMapXml('1', buildDoc('b'), '{}', false, undefined, { urgent: true });
       pending[1]!.resolve(withVersion(buildResponse(204), 'v2'));
       await flushPromises();
-      expect(sentUrl(2)).toBe('/maps/1/document?minor=true&base=v2');
+      expect(sentVersion(2)).toBe('v2');
+      // The same URL each time, or the browser would ask for permission before every save.
+      expect(sentUrl(1)).toBe('/maps/1/document?minor=true');
+      expect(sentUrl(2)).toBe(sentUrl(1));
     });
 
     it('starts from the version of a map that came with the page', () => {
@@ -239,12 +244,12 @@ describe('RESTPersistenceManager', () => {
         mapVersion: 'v7',
       });
       manager.saveMapXml('1', buildDoc('a'), '{}', false);
-      expect(sentUrl(0)).toBe('/d?minor=true&base=v7');
+      expect(sentVersion(0)).toBe('v7');
     });
 
     it('sends none to a server that does not tell them', () => {
       manager.saveMapXml('1', buildDoc('a'), '{}', false);
-      expect(sentUrl(0)).toBe('/maps/1/document?minor=true');
+      expect(sentVersion(0)).toBeUndefined();
     });
 
     it.each([
