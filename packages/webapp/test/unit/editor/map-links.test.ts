@@ -20,9 +20,10 @@ import type Client from '../../../src/classes/client';
 import type { MapInfo } from '../../../src/classes/client';
 import queryClient from '../../../src/queryClient';
 
+let mockBaseUrl = 'https://app.example.org';
 jest.mock('../../../src/classes/app-config', () => ({
   __esModule: true,
-  default: { getUiBaseUrl: () => 'https://app.example.org' },
+  default: { getUiBaseUrl: () => mockBaseUrl },
 }));
 
 const map = (id: number, lastModificationTime: string): MapInfo =>
@@ -57,6 +58,15 @@ describe('buildMapLinks', () => {
       status: 500,
     });
     expect(fetchAllMaps).toHaveBeenCalledTimes(1);
+  });
+
+  test.each([
+    ['', `${window.location.origin}/c/maps/7/edit`],
+    ['https://app.example.org/', 'https://app.example.org/c/maps/7/edit'],
+  ])('builds an absolute url when the server says its address is "%s"', (baseUrl, url) => {
+    mockBaseUrl = baseUrl;
+    expect(buildMapLinks(1, clientWith(jest.fn())).urlOf(7)).toBe(url);
+    mockBaseUrl = 'https://app.example.org';
   });
 
   test('opens a map in the editor', () => {

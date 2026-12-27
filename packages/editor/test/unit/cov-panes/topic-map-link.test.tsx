@@ -67,12 +67,39 @@ describe('TopicLinkEditor with maps to link to', () => {
     expect(screen.queryByRole('tab')).toBeNull();
   });
 
+  it('has no close button in a frame that has its own', () => {
+    renderPane(
+      <TopicLinkEditor
+        closeModal={jest.fn()}
+        urlModel={property<string | undefined>('')}
+        hideClose
+      />,
+    );
+    expect(screen.queryByTestId('CloseIcon')).toBeNull();
+  });
+
   it('links to the map clicked', async () => {
     const { urlModel, closeModal } = open();
     showMaps();
     fireEvent.click(await screen.findByRole('button', { name: /Marketing plan/ }));
     expect(urlModel.setValue).toHaveBeenCalledWith(urlOf(2));
     expect(closeModal).toHaveBeenCalledTimes(1);
+  });
+
+  it('changes a web address into a map', async () => {
+    const { urlModel } = open('https://a.com');
+    showMaps();
+    fireEvent.click(await screen.findByRole('button', { name: /Marketing plan/ }));
+    expect(urlModel.setValue).toHaveBeenCalledWith(urlOf(2));
+  });
+
+  it('takes the url of a map on a host with no dot', () => {
+    const { urlModel } = open();
+    const url = 'http://localhost:3000/c/maps/5/edit';
+    fireEvent.change(screen.getByLabelText('URL'), { target: { value: url } });
+    expect(screen.queryByText('Address is not valid')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Accept' }));
+    expect(urlModel.setValue).toHaveBeenCalledWith(url);
   });
 
   it('searches by title, and Enter takes the only match', async () => {

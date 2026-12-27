@@ -56,6 +56,8 @@ import {
 type RichTextNoteEditorProps = {
   closeModal: () => void;
   noteModel: NodeProperty<string | undefined>;
+  /** The panel is in a frame that has its own close button. */
+  hideClose?: boolean;
 };
 
 const MAX_CHARACTERS = 10000;
@@ -107,7 +109,11 @@ const CharacterCounter = ({
 /**
  * Rich text note editor using contentEditable for React 19 compatibility
  */
-const RichTextNoteEditor = ({ closeModal, noteModel }: RichTextNoteEditorProps): ReactElement => {
+const RichTextNoteEditor = ({
+  closeModal,
+  noteModel,
+  hideClose = false,
+}: RichTextNoteEditorProps): ReactElement => {
   const initialValue = noteModel.getValue() || '';
   const editorRef = useRef<HTMLDivElement>(null);
   const [iconPickerAnchor, setIconPickerAnchor] = useState<HTMLButtonElement>();
@@ -329,9 +335,11 @@ const RichTextNoteEditor = ({ closeModal, noteModel }: RichTextNoteEditorProps):
 
   return (
     <NoteEditorFrame>
-      <CloseNoteButton onClick={closeModal}>
-        <CloseIcon />
-      </CloseNoteButton>
+      {!hideClose && (
+        <CloseNoteButton onClick={closeModal}>
+          <CloseIcon />
+        </CloseNoteButton>
+      )}
       {/* Toolbar */}
       <ToolbarFrame>
         {/* Single Row - All Options */}
