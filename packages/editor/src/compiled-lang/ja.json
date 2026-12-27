@@ -1017,6 +1017,84 @@
       "value": "アドレスが無効です"
     }
   ],
+  "link.kind-map": [
+    {
+      "type": 0,
+      "value": "マインドマップ"
+    }
+  ],
+  "link.kind-url": [
+    {
+      "type": 0,
+      "value": "ウェブアドレス"
+    }
+  ],
+  "link.kinds": [
+    {
+      "type": 0,
+      "value": "リンク先の種類"
+    }
+  ],
+  "link.maps-failed": [
+    {
+      "type": 0,
+      "value": "マインドマップを読み込めませんでした。後でもう一度お試しください。"
+    }
+  ],
+  "link.maps-list": [
+    {
+      "type": 0,
+      "value": "あなたのマインドマップ"
+    }
+  ],
+  "link.maps-loading": [
+    {
+      "type": 0,
+      "value": "マインドマップを読み込み中"
+    }
+  ],
+  "link.maps-more": [
+    {
+      "type": 1,
+      "value": "total"
+    },
+    {
+      "type": 0,
+      "value": " 件中 "
+    },
+    {
+      "type": 1,
+      "value": "count"
+    },
+    {
+      "type": 0,
+      "value": " 件を表示しています。残りは検索してください。"
+    }
+  ],
+  "link.maps-no-match": [
+    {
+      "type": 0,
+      "value": "タイトルに一致するマインドマップがありません。"
+    }
+  ],
+  "link.maps-none": [
+    {
+      "type": 0,
+      "value": "リンクできる他のマインドマップがありません。"
+    }
+  ],
+  "link.maps-search": [
+    {
+      "type": 0,
+      "value": "マインドマップを検索"
+    }
+  ],
+  "link.open-map": [
+    {
+      "type": 0,
+      "value": "リンク先のマインドマップを新しいタブで開く"
+    }
+  ],
   "link.placeholder": [
     {
       "type": 0,
@@ -1071,6 +1149,12 @@
     {
       "type": 0,
       "value": "リンクあり"
+    }
+  ],
+  "outline-editor.has-map-link": [
+    {
+      "type": 0,
+      "value": "マインドマップへのリンクあり"
     }
   ],
   "outline-editor.hint-enter": [

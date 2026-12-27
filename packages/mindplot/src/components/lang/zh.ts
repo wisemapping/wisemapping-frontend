@@ -44,6 +44,7 @@ const ZH: LocaleMessages = {
   PLUS_TOOLTIP_CREATE_CHILD: '创建子主题',
   PLUS_TOOLTIP_CREATE_SIBLING: '创建同级主题',
   LINK: '链接',
+  MAP_LINK: '思维导图',
   NOTE: '笔记',
   TASK_PRIORITY: '优先级',
   TASK_DUE: '截止日期',

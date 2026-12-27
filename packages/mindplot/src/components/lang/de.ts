@@ -52,6 +52,7 @@ const DE: LocaleMessages = {
   PLUS_TOOLTIP_CREATE_CHILD: 'Kind-Thema erstellen',
   PLUS_TOOLTIP_CREATE_SIBLING: 'Geschwister-Thema erstellen',
   LINK: 'Verknüpfung',
+  MAP_LINK: 'Mindmap',
   NOTE: 'Notiz',
   TASK_PRIORITY: 'Priorität',
   TASK_DUE: 'Fällig',

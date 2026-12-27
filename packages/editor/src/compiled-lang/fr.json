@@ -1027,6 +1027,84 @@
       "value": "Adresse invalide"
     }
   ],
+  "link.kind-map": [
+    {
+      "type": 0,
+      "value": "Carte mentale"
+    }
+  ],
+  "link.kind-url": [
+    {
+      "type": 0,
+      "value": "Adresse web"
+    }
+  ],
+  "link.kinds": [
+    {
+      "type": 0,
+      "value": "Type de lien"
+    }
+  ],
+  "link.maps-failed": [
+    {
+      "type": 0,
+      "value": "Impossible de charger vos cartes mentales. Réessayez plus tard."
+    }
+  ],
+  "link.maps-list": [
+    {
+      "type": 0,
+      "value": "Vos cartes mentales"
+    }
+  ],
+  "link.maps-loading": [
+    {
+      "type": 0,
+      "value": "Chargement de vos cartes mentales"
+    }
+  ],
+  "link.maps-more": [
+    {
+      "type": 1,
+      "value": "count"
+    },
+    {
+      "type": 0,
+      "value": " sur "
+    },
+    {
+      "type": 1,
+      "value": "total"
+    },
+    {
+      "type": 0,
+      "value": " affichées. Recherchez pour trouver les autres."
+    }
+  ],
+  "link.maps-no-match": [
+    {
+      "type": 0,
+      "value": "Aucune carte mentale ne contient cela dans son titre."
+    }
+  ],
+  "link.maps-none": [
+    {
+      "type": 0,
+      "value": "Vous n’avez pas d’autre carte mentale à lier."
+    }
+  ],
+  "link.maps-search": [
+    {
+      "type": 0,
+      "value": "Rechercher dans vos cartes mentales"
+    }
+  ],
+  "link.open-map": [
+    {
+      "type": 0,
+      "value": "Ouvrir la carte mentale liée dans un nouvel onglet"
+    }
+  ],
   "link.placeholder": [
     {
       "type": 0,
@@ -1081,6 +1159,12 @@
     {
       "type": 0,
       "value": "A un lien"
+    }
+  ],
+  "outline-editor.has-map-link": [
+    {
+      "type": 0,
+      "value": "A un lien vers une carte mentale"
     }
   ],
   "outline-editor.hint-enter": [

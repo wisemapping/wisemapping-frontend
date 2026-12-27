@@ -47,6 +47,7 @@ const HI: LocaleMessages = {
   PLUS_TOOLTIP_CREATE_CHILD: 'बच्चा विषय बनाएं',
   PLUS_TOOLTIP_CREATE_SIBLING: 'सहोदर विषय बनाएं',
   LINK: 'लिंक',
+  MAP_LINK: 'माइंड मैप',
   NOTE: 'नोट',
   TASK_PRIORITY: 'प्राथमिकता',
   TASK_DUE: 'नियत तिथि',

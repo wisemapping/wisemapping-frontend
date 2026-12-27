@@ -51,6 +51,7 @@ const FR: LocaleMessages = {
   PLUS_TOOLTIP_CREATE_CHILD: 'Créer un noeud enfant',
   PLUS_TOOLTIP_CREATE_SIBLING: 'Créer un noeud frère',
   LINK: 'Lien',
+  MAP_LINK: 'Carte mentale',
   NOTE: 'Note',
   TASK_PRIORITY: 'Priorité',
   TASK_DUE: 'Échéance',
