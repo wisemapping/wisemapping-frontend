@@ -800,6 +800,9 @@
   "task-editor.priority-value": {
     "defaultMessage": "優先度 {value}"
   },
+  "task-editor.progress": {
+    "defaultMessage": "進捗"
+  },
   "visualization-toolbar.tooltip-find-in-map": {
     "defaultMessage": "マップ内を検索"
   },

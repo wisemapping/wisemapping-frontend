@@ -1629,6 +1629,12 @@
       "value": "value"
     }
   ],
+  "task-editor.progress": [
+    {
+      "type": 0,
+      "value": "进度"
+    }
+  ],
   "theme-editor.accept": [
     {
       "type": 0,

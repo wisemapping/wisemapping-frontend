@@ -16,6 +16,7 @@
  *   limitations under the License.
  */
 import Box from '@mui/material/Box';
+import Slider from '@mui/material/Slider';
 import ToggleButton from '@mui/material/ToggleButton';
 import { styled } from '@mui/material/styles';
 
@@ -29,6 +30,21 @@ export const TaskPanel = styled(Box)(({ theme }) => ({
   backgroundColor: theme.palette.background.paper,
   border: `1px solid ${theme.palette.divider}`,
   borderRadius: theme.shape.borderRadius,
+}));
+
+/** The progress as a bar, which is dragged or clicked. */
+export const ProgressBar = styled(Slider)(({ theme }) => ({
+  height: theme.spacing(1),
+  '& .MuiSlider-thumb': {
+    width: theme.spacing(2),
+    height: theme.spacing(2),
+  },
+}));
+
+/** Room for the thumb at both ends of the bar. */
+export const SliderFrame = styled(Box)(({ theme }) => ({
+  display: 'flex',
+  padding: theme.spacing(0, 1),
 }));
 
 export const PriorityButton = styled(ToggleButton)(({ theme }) => ({

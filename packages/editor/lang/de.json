@@ -800,6 +800,9 @@
   "task-editor.priority-value": {
     "defaultMessage": "Priorität {value}"
   },
+  "task-editor.progress": {
+    "defaultMessage": "Fortschritt"
+  },
   "visualization-toolbar.tooltip-find-in-map": {
     "defaultMessage": "In der Mindmap suchen"
   },

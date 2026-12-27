@@ -19,17 +19,24 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import type { Designer } from '@wisemapping/mindplot';
 import TaskEditor from './index';
 
-type Task = { priority?: number; dueDate?: string };
+type Task = { progress?: number; priority?: number; dueDate?: string };
 
 /** A designer with one topic selected. */
 const designerWith = (task: Task | undefined, derived = false): Designer =>
   ({
     getModel: () => ({
-      filterSelectedTopics: () => [{ getTask: () => task, isTaskProgressDerived: () => derived }],
+      filterSelectedTopics: () => [
+        {
+          getTask: () => task,
+          isTaskProgressDerived: () => derived,
+          getShownTaskProgress: () => task?.progress,
+        },
+      ],
     }),
     addEvent: () => undefined,
     removeEvent: () => undefined,
     toggleTask: () => undefined,
+    setTaskProgress: () => undefined,
     changeTask: () => undefined,
   }) as unknown as Designer;
 
@@ -52,9 +59,9 @@ export const NotATask: Story = {
 };
 
 export const WithPriorityAndDueDate: Story = {
-  args: { designer: designerWith({ priority: 2, dueDate: '2026-12-28' }) },
+  args: { designer: designerWith({ progress: 60, priority: 2, dueDate: '2026-12-28' }) },
 };
 
 export const ProgressFromSubtopics: Story = {
-  args: { designer: designerWith({}, true) },
+  args: { designer: designerWith({ progress: 100 / 3 }, true) },
 };

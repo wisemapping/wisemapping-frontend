@@ -151,6 +151,30 @@ describe('the tasks of a map', () => {
   });
 });
 
+describe('Designer.setTaskProgress', () => {
+  it('gives any percentage to the selected topics, tasks or not, in one step', async () => {
+    const harness = await buildDesigner(buildMap({ 2: task(50) }));
+    const before = harness.save();
+    select(harness, 2, 3);
+
+    harness.designer.setTaskProgress(65);
+    expect(shown(harness, [1, 2, 3])).toEqual(['65%', '65%', '65%']);
+    expect(harness.topic(1).getShownTaskProgress()).toBe(65);
+
+    harness.designer.undo();
+    expect(harness.save()).toBe(before);
+    expect(harness.topic(3).getShownTaskProgress()).toBeUndefined();
+  });
+
+  it('leaves the topics worked out from their subtopics alone', async () => {
+    const harness = await buildDesigner(buildMap({ 2: task(50) }));
+    select(harness, 1, 2);
+    harness.designer.setTaskProgress(80);
+    expect(harness.topic(1).getTask()).toBeUndefined();
+    expect(shown(harness, [1, 2])).toEqual(['80%', '80%']);
+  });
+});
+
 describe('Designer.toggleTask', () => {
   it('makes the selected topics tasks, then no longer tasks, in one step each', async () => {
     const harness = await buildDesigner(buildMap({ 2: task(50) }));

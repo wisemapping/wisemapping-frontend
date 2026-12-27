@@ -1621,6 +1621,12 @@
       "value": "value"
     }
   ],
+  "task-editor.progress": [
+    {
+      "type": 0,
+      "value": "Progresso"
+    }
+  ],
   "theme-editor.accept": [
     {
       "type": 0,
