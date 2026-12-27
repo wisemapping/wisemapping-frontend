@@ -33,9 +33,6 @@ import { useSelectedTasks } from './useSelectedTasks';
 /** A year being typed goes through 0002, 0020 and 0202: only a whole one is a date to keep. */
 const isWholeDate = (value: string): boolean => value >= '1900';
 
-/** The steps a click on the progress goes through. */
-const PROGRESS_MARKS = [0, 25, 50, 75, 100].map((value) => ({ value }));
-
 type TaskEditorProps = {
   designer: Designer;
   closeModal: () => void;
@@ -110,8 +107,8 @@ const TaskEditor = ({ designer, closeModal }: TaskEditorProps): ReactElement => 
         </Stack>
         <SliderFrame>
           <ProgressBar
-            step={5}
-            marks={PROGRESS_MARKS}
+            step={10}
+            marks
             value={shownProgress ?? 0}
             disabled={isDerived}
             aria-label={progressLabel}

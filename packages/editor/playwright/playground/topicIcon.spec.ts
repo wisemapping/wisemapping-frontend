@@ -27,8 +27,7 @@ const galleryImages = (page: Page) =>
     .filter({ has: page.getByPlaceholder('Search icons...') })
     .locator('img');
 
-/** A gallery icon after the five of a task's progress, which set the progress of the topic. */
-const ordinaryIcon = (page: Page) => galleryImages(page).nth(5);
+const firstIcon = (page: Page) => galleryImages(page).first();
 
 /** Selects a topic and opens the Add Icon panel, on its Emojis tab. */
 const openIconPicker = async (mapEditor: MapEditor, page: Page, topicId: number) => {
@@ -79,7 +78,7 @@ test.describe('Topic icon', () => {
       sources.filter((src) => !src || src.includes('undefined') || src.includes('../assets/')),
     ).toEqual([]);
     await expect(topicIcons(mapEditor, 3)).toHaveCount(0);
-    await ordinaryIcon(page).click();
+    await firstIcon(page).click();
     await expect(topicIcons(mapEditor, 3)).toHaveCount(1);
     // The panel stays open over the topic: close it to show the icon.
     await page.keyboard.press('Escape');
@@ -105,7 +104,7 @@ test.describe('Topic icon', () => {
     await page.keyboard.press('Escape');
     await openIconPicker(mapEditor, page, 3);
     await openGallery(page);
-    await ordinaryIcon(page).click();
+    await firstIcon(page).click();
     await expect(topicIcons(mapEditor, 3)).toHaveCount(1);
     // The panel stays open over the topic: close it to show the icon.
     await page.keyboard.press('Escape');

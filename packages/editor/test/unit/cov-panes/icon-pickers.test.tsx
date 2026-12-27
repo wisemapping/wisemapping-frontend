@@ -21,6 +21,7 @@
  */
 import { fireEvent, screen } from '@testing-library/react';
 import IconPicker from '../../../src/components/action-widget/pane/icon-picker';
+import iconGroups from '../../../src/components/action-widget/pane/icon-picker/image-icon-tab/iconGroups.json';
 import IconImageTab from '../../../src/components/action-widget/pane/icon-picker/image-icon-tab';
 import TopicIconEditor from '../../../src/components/action-widget/pane/topic-icon-editor';
 import { property, renderPane } from './helpers';
@@ -83,7 +84,10 @@ describe('IconImageTab (image gallery)', () => {
   });
 
   it('keeps the most recent icon first, without duplicates, and at most 16 of them', () => {
-    const stored = Array.from({ length: 16 }, (_, i) => `old_${i}`);
+    const stored = iconGroups
+      .flatMap((group) => group.icons)
+      .filter((icon) => !icon.startsWith('flag_'))
+      .slice(0, 16);
     localStorage.setItem(RECENTLY_USED_KEY, JSON.stringify(['flag_green', ...stored]));
     const iconModel = property<string | undefined>(undefined);
     renderPane(<IconImageTab iconModel={iconModel} />);
@@ -96,7 +100,7 @@ describe('IconImageTab (image gallery)', () => {
 
     const recent = JSON.parse(localStorage.getItem(RECENTLY_USED_KEY) as string) as string[];
     expect(recent).toHaveLength(16);
-    expect(recent.slice(0, 3)).toEqual(['flag_pink', 'flag_green', 'old_0']);
+    expect(recent.slice(0, 3)).toEqual(['flag_pink', 'flag_green', stored[0]]);
   });
 
   it('filters the gallery ignoring case, spaces, dashes and underscores', () => {
@@ -111,6 +115,16 @@ describe('IconImageTab (image gallery)', () => {
 
     search('flag');
     expect(iconImages()).toHaveLength(6);
+  });
+
+  it('does not offer the progress of a task, not even one used before', () => {
+    localStorage.setItem(RECENTLY_USED_KEY, JSON.stringify(['task_50', 'flag_blue']));
+    renderPane(<IconImageTab iconModel={property<string | undefined>(undefined)} />);
+
+    expect(screen.getByText('Frequently Used')).toBeTruthy();
+    expect(iconImages().filter((img) => img.src.includes('task_'))).toEqual([]);
+    search('task');
+    expect(screen.getByText('No icons found')).toBeTruthy();
   });
 
   it('hides the frequently-used row while searching', () => {
