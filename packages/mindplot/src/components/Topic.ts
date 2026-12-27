@@ -492,7 +492,8 @@ abstract class Topic extends NodeGraph {
       // A derived progress is not the topic's own: its icon gets a model that is not in the topic.
       const model = !shown.derived && task ? task : new TaskModel();
       this._taskIcon = new TaskIcon(this, model, shown, this.isReadOnly());
-      iconGroup.addIcon(this._taskIcon, !shown.derived && !this.isReadOnly());
+      // Without the trash of the other icons: the Task panel is what makes it no longer a task.
+      iconGroup.addIcon(this._taskIcon, false);
 
       if (task && shown.priority !== undefined) {
         const title = `${$msg('TASK_PRIORITY')}: ${shown.priority}`;
