@@ -227,6 +227,12 @@
       "value": "Cor da grade"
     }
   ],
+  "collaboration.became-editor": [
+    {
+      "type": 0,
+      "value": "Ninguém mais está editando: agora você pode editar este mapa."
+    }
+  ],
   "collaboration.editing": [
     {
       "type": 0,

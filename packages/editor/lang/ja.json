@@ -1001,6 +1001,9 @@
   "collaboration.load-latest": {
     "defaultMessage": "最新バージョンを読み込む"
   },
+  "collaboration.became-editor": {
+    "defaultMessage": "ほかに編集中の人はいないため、このマップを編集できるようになりました。"
+  },
   "collaboration.nobody": {
     "defaultMessage": "編集中の人はいません"
   },

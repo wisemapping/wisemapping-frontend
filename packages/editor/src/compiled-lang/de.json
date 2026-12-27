@@ -227,6 +227,12 @@
       "value": "Rasterfarbe"
     }
   ],
+  "collaboration.became-editor": [
+    {
+      "type": 0,
+      "value": "Niemand sonst bearbeitet die Karte: Du kannst sie jetzt bearbeiten."
+    }
+  ],
   "collaboration.editing": [
     {
       "type": 0,

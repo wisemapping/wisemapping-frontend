@@ -42,7 +42,7 @@ const AUTOSAVE_MAX_MS = 30000;
  * The same while other people follow the map: a change is saved as soon as it is done. The short
  * wait puts together the updates of a single action.
  */
-const LIVE_SAVE_MS = 250;
+const LIVE_SAVE_MS = 50;
 const LIVE_SAVE_MAX_MS = 1000;
 
 /** How long to wait to send again a live save that failed. */

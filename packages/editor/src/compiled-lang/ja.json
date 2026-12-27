@@ -227,6 +227,12 @@
       "value": "グリッド色"
     }
   ],
+  "collaboration.became-editor": [
+    {
+      "type": 0,
+      "value": "ほかに編集中の人はいないため、このマップを編集できるようになりました。"
+    }
+  ],
   "collaboration.editing": [
     {
       "type": 0,

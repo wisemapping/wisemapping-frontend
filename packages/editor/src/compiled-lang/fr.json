@@ -227,6 +227,12 @@
       "value": "Couleur de grille"
     }
   ],
+  "collaboration.became-editor": [
+    {
+      "type": 0,
+      "value": "Personne d’autre ne modifie la carte : vous pouvez la modifier maintenant."
+    }
+  ],
   "collaboration.editing": [
     {
       "type": 0,

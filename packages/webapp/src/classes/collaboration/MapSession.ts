@@ -34,6 +34,9 @@ export const LEAVE_TIMEOUT_MS = 3000;
 /** Alone on the map nobody sees the cursor: it only tells the server that the editor is active. */
 export const ALONE_CURSOR_MS = 60000;
 
+/** How long the user is told that they are the editor now. */
+export const BECAME_EDITOR_MS = 8000;
+
 /** What the session asks of the editor of the map (its model). */
 export type EditedMap = FollowedMap & {
   hasUnsavedChanges: () => boolean;
@@ -115,6 +118,12 @@ export class MapSession {
 
   private cursorSentAt = 0;
 
+  /** The user pressed the button to edit: they need not be told that they are the editor. */
+  private askedToEdit = false;
+
+  /** Runs while the user is told that they are the editor now. */
+  private becameEditorTimer: number | undefined;
+
   constructor(options: SessionOptions) {
     this.options = options;
   }
@@ -156,6 +165,7 @@ export class MapSession {
 
   private async leave(): Promise<void> {
     window.clearTimeout(this.joinTimer);
+    window.clearTimeout(this.becameEditorTimer);
     this.refresher?.stop();
     await this.lastModel?.flushPendingChangesOnce();
     await this.connection?.leave();
@@ -180,9 +190,15 @@ export class MapSession {
     this.refresher?.loaded();
   }
 
-  private readonly startEditing = (): void => this.connection?.claim();
+  private readonly startEditing = (): void => {
+    this.askedToEdit = true;
+    this.connection?.claim();
+  };
 
-  private readonly loadLatest = (): void => this.open(this.isEditor());
+  private readonly loadLatest = (): void => {
+    this.open(this.isEditor());
+    this.takeSeatIfOnlyOne();
+  };
 
   private readonly sendCursor = (position: PositionType | undefined): void => {
     const now = Date.now();
@@ -228,6 +244,8 @@ export class MapSession {
       return;
     }
     this.refresher?.request();
+    // What was asked before the cut may never have arrived.
+    this.askedToEdit = false;
     this.follow();
   }
 
@@ -250,6 +268,10 @@ export class MapSession {
     const known = this.presence.people.map(({ id }) => id);
     this.presence = presence;
     this.follow();
+    if (presence.seat !== 'FREE') {
+      // Answered: the user has the seat, or somebody else was faster.
+      this.askedToEdit = false;
+    }
 
     // Whoever comes sees the pointer where it is, without waiting for it to move.
     const { lastCursor } = this;
@@ -319,11 +341,43 @@ export class MapSession {
       if (copy.editing) {
         this.giveUpCopy(false);
       } else {
+        if (!this.askedToEdit) {
+          this.tellBecameEditor();
+        }
         this.open(true);
       }
       return;
     }
+    this.takeSeatIfOnlyOne();
     this.changed();
+  }
+
+  /** Whether nobody edits the map, and the user is the only one there who can. */
+  private isOnlyCandidate(): boolean {
+    const { presence, copy } = this;
+    return (
+      presence?.seat === 'FREE' &&
+      copy !== undefined &&
+      !copy.editing &&
+      !copy.outdated &&
+      this.me()?.canEdit === true &&
+      presence.people.filter(({ canEdit }) => canEdit).length === 1
+    );
+  }
+
+  /** With nobody to choose among, the user is not asked. The server decides, as with the button. */
+  private takeSeatIfOnlyOne(): void {
+    if (this.isOnlyCandidate()) {
+      this.connection?.claim();
+    }
+  }
+
+  private tellBecameEditor(): void {
+    window.clearTimeout(this.becameEditorTimer);
+    this.becameEditorTimer = window.setTimeout(() => {
+      this.becameEditorTimer = undefined;
+      this.changed();
+    }, BECAME_EDITOR_MS);
   }
 
   /**
@@ -362,13 +416,19 @@ export class MapSession {
     if (!presence || !joined || !copy) {
       return undefined;
     }
-    const canStart = presence.seat === 'FREE' && !copy.editing && this.me()?.canEdit;
+    const canStart =
+      presence.seat === 'FREE' &&
+      !copy.editing &&
+      this.me()?.canEdit &&
+      // The seat is already being asked for.
+      !this.isOnlyCandidate();
     return {
       people: presence.people,
       me: joined.personId,
       status: copy.outdated ? 'outdated' : copy.editing ? 'editing' : 'viewing',
       seat: presence.seat === 'FREE' ? 'free' : presence.seat === 'HELD' ? 'held' : 'leaving',
       editorName: presence.editor,
+      becameEditor: copy.editing && this.becameEditorTimer !== undefined,
       startEditing: canStart ? this.startEditing : undefined,
       loadLatest: this.loadLatest,
       sendCursor: this.sendCursor,

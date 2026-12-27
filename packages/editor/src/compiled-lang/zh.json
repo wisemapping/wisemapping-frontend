@@ -227,6 +227,12 @@
       "value": "网格颜色"
     }
   ],
+  "collaboration.became-editor": [
+    {
+      "type": 0,
+      "value": "没有其他人在编辑，您现在可以编辑此脑图。"
+    }
+  ],
   "collaboration.editing": [
     {
       "type": 0,

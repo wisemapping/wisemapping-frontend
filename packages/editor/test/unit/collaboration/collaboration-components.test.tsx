@@ -150,6 +150,14 @@ describe('RoomNotice', () => {
     expect(screen.queryByRole('status')).not.toBeInTheDocument();
   });
 
+  it('tells the user that they have become the editor', () => {
+    show({ status: 'editing', becameEditor: true });
+    expect(screen.getByRole('status')).toHaveTextContent(
+      'Nobody else is editing, so you can edit this map now.',
+    );
+    expect(screen.queryByRole('button')).not.toBeInTheDocument();
+  });
+
   it('names the editor, with no button while they edit', () => {
     show({});
     expect(screen.getByRole('status')).toHaveTextContent(

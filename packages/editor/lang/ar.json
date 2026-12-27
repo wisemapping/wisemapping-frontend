@@ -1001,6 +1001,9 @@
   "collaboration.load-latest": {
     "defaultMessage": "تحميل أحدث إصدار"
   },
+  "collaboration.became-editor": {
+    "defaultMessage": "لا أحد غيرك يحرر، لذا يمكنك الآن تحرير هذه الخريطة."
+  },
   "collaboration.nobody": {
     "defaultMessage": "لا أحد يحرر"
   },
