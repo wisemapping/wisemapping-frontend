@@ -413,12 +413,6 @@
   "admin.filter.all": {
     "defaultMessage": "All"
   },
-  "admin.lock-status": {
-    "defaultMessage": "Lock Status"
-  },
-  "admin.locked": {
-    "defaultMessage": "Locked"
-  },
   "admin.maps.clean-tooltip": {
     "defaultMessage": "Not marked as spam"
   },
@@ -451,12 +445,6 @@
   },
   "admin.maps.filter.spam": {
     "defaultMessage": "Spam"
-  },
-  "admin.maps.locked-by": {
-    "defaultMessage": "Locked by {user}"
-  },
-  "admin.maps.locked-tooltip": {
-    "defaultMessage": "Currently being edited by {user}"
   },
   "admin.maps.mark-as-not-spam": {
     "defaultMessage": "Mark as not spam"
@@ -553,12 +541,6 @@
   },
   "admin.maps.title": {
     "defaultMessage": "Title"
-  },
-  "admin.maps.unknown-user": {
-    "defaultMessage": "unknown user"
-  },
-  "admin.maps.unlocked-tooltip": {
-    "defaultMessage": "Not currently being edited"
   },
   "admin.maps.view-xml": {
     "defaultMessage": "View XML"
@@ -820,9 +802,6 @@
   },
   "admin.system.title": {
     "defaultMessage": "System Information"
-  },
-  "admin.unlocked": {
-    "defaultMessage": "Unlocked"
   },
   "admin.unsuspend-user": {
     "defaultMessage": "Unsuspend user"

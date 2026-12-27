@@ -961,5 +961,53 @@
   },
   "shortcut-help-pane.toggle-task": {
     "defaultMessage": "Зробити тему завданням або скасувати це"
+  },
+  "collaboration.joined": {
+    "defaultMessage": "{name} тепер тут"
+  },
+  "collaboration.left": {
+    "defaultMessage": "{name} вже не тут"
+  },
+  "collaboration.joined-together": {
+    "defaultMessage": "{count, plural, one {Приєдналася # людина} few {Приєдналися # людини} many {Приєдналися # людей} other {Приєдналися # людини}}"
+  },
+  "collaboration.left-together": {
+    "defaultMessage": "{count, plural, one {Вийшла # людина} few {Вийшли # людини} many {Вийшли # людей} other {Вийшли # людини}}"
+  },
+  "collaboration.you": {
+    "defaultMessage": "{name} (ви)"
+  },
+  "collaboration.editing": {
+    "defaultMessage": "Редагує"
+  },
+  "collaboration.viewing": {
+    "defaultMessage": "Переглядає"
+  },
+  "collaboration.people": {
+    "defaultMessage": "Люди на цій карті"
+  },
+  "collaboration.show-everybody": {
+    "defaultMessage": "Показати всіх"
+  },
+  "collaboration.outdated-by": {
+    "defaultMessage": "Зараз редагує {name}. Ваші останні зміни не збережено."
+  },
+  "collaboration.outdated-viewer": {
+    "defaultMessage": "Тепер ви можете лише переглядати цю карту. Ваші останні зміни не збережено."
+  },
+  "collaboration.outdated": {
+    "defaultMessage": "Карту змінив хтось інший. Ваші останні зміни не збережено."
+  },
+  "collaboration.load-latest": {
+    "defaultMessage": "Завантажити останню версію"
+  },
+  "collaboration.nobody": {
+    "defaultMessage": "Ніхто не редагує"
+  },
+  "collaboration.is-editing": {
+    "defaultMessage": "Редагує {name}"
+  },
+  "collaboration.start-editing": {
+    "defaultMessage": "Почати редагування"
   }
 }

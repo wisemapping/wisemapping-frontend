@@ -45,7 +45,7 @@ const options: EditorOptions = {
   saveOnLoad: false,
 };
 
-const mapInfo = new MapInfoImpl('welcome', 'Develop Map Title', 'The Creator', false);
+const mapInfo = new MapInfoImpl('welcome', 'Develop Map Title', 'The Creator');
 const themeVariantStorage = createMockThemeVariantStorage();
 
 const Playground = () => {

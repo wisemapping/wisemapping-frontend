@@ -923,18 +923,6 @@
       "value": "Tous"
     }
   ],
-  "admin.lock-status": [
-    {
-      "type": 0,
-      "value": "Statut de verrouillage"
-    }
-  ],
-  "admin.locked": [
-    {
-      "type": 0,
-      "value": "Verrouillé"
-    }
-  ],
   "admin.maps.clean-tooltip": [
     {
       "type": 0,
@@ -1033,26 +1021,6 @@
     {
       "type": 0,
       "value": "Spam"
-    }
-  ],
-  "admin.maps.locked-by": [
-    {
-      "type": 0,
-      "value": "Verrouillée par "
-    },
-    {
-      "type": 1,
-      "value": "user"
-    }
-  ],
-  "admin.maps.locked-tooltip": [
-    {
-      "type": 0,
-      "value": "En cours de modification par "
-    },
-    {
-      "type": 1,
-      "value": "user"
     }
   ],
   "admin.maps.mark-as-not-spam": [
@@ -1273,18 +1241,6 @@
     {
       "type": 0,
       "value": "Titre"
-    }
-  ],
-  "admin.maps.unknown-user": [
-    {
-      "type": 0,
-      "value": "utilisateur inconnu"
-    }
-  ],
-  "admin.maps.unlocked-tooltip": [
-    {
-      "type": 0,
-      "value": "Pas en cours de modification"
     }
   ],
   "admin.maps.view-xml": [
@@ -1831,12 +1787,6 @@
     {
       "type": 0,
       "value": "Informations système"
-    }
-  ],
-  "admin.unlocked": [
-    {
-      "type": 0,
-      "value": "Déverrouillé"
     }
   ],
   "admin.unsuspend-user": [

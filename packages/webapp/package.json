@@ -34,6 +34,7 @@
     "@mui/icons-material": "^9.6.0",
     "@mui/lab": "^9.0.0-beta.11",
     "@mui/material": "^9.6.0",
+    "@stomp/stompjs": "^7.5.0",
     "@tanstack/react-query": "^5.108.7",
     "@wisemapping/editor": "*",
     "axios": "^1.22.0",

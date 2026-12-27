@@ -35,7 +35,6 @@ describe('RESTPersistenceManager authorization', () => {
     new RESTPersistenceManager({
       documentUrl: '/d/{id}',
       revertUrl: '/r/{id}',
-      lockUrl: '/l/{id}',
       jwt,
     });
 

@@ -26,10 +26,6 @@ interface MapInfo {
 
   getCreatorFullName(): string;
 
-  isLocked(): boolean;
-
-  getLockedMessage(): string;
-
   getZoom(): number;
 
   getId(): string;

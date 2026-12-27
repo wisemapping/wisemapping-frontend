@@ -41,11 +41,30 @@ import EditorLoadingSkeleton from './components/editor-loading-skeleton';
 import type MapInfo from './classes/model/map-info';
 import { useEditor } from './hooks/useEditor';
 import type { EditorConfiguration, EditorOptions } from './hooks/useEditor';
-import type { PersistenceError, SizeType } from '@wisemapping/mindplot';
+import type {
+  DesignerView,
+  PersistenceError,
+  PositionType,
+  RefreshResult,
+  SizeType,
+} from '@wisemapping/mindplot';
 import type { ThemeVariantStorage } from './types/ThemeVariantStorage';
+import type {
+  Collaboration,
+  CollaborationStatus,
+  Participant,
+  ParticipantCursor,
+} from './types/Collaboration';
 import type { TourEnd } from './components/guided-tour';
 
 export type {
+  Collaboration,
+  CollaborationStatus,
+  Participant,
+  ParticipantCursor,
+  DesignerView,
+  PositionType,
+  RefreshResult,
   PersistenceError,
   EditorOptions,
   EditorConfiguration,

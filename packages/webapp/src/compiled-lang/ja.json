@@ -923,18 +923,6 @@
       "value": "すべて"
     }
   ],
-  "admin.lock-status": [
-    {
-      "type": 0,
-      "value": "ロック状態"
-    }
-  ],
-  "admin.locked": [
-    {
-      "type": 0,
-      "value": "ロック"
-    }
-  ],
   "admin.maps.clean-tooltip": [
     {
       "type": 0,
@@ -1018,30 +1006,6 @@
     {
       "type": 0,
       "value": "スパム"
-    }
-  ],
-  "admin.maps.locked-by": [
-    {
-      "type": 1,
-      "value": "user"
-    },
-    {
-      "type": 0,
-      "value": " がロック中"
-    }
-  ],
-  "admin.maps.locked-tooltip": [
-    {
-      "type": 0,
-      "value": "現在 "
-    },
-    {
-      "type": 1,
-      "value": "user"
-    },
-    {
-      "type": 0,
-      "value": " が編集中です"
     }
   ],
   "admin.maps.mark-as-not-spam": [
@@ -1262,18 +1226,6 @@
     {
       "type": 0,
       "value": "タイトル"
-    }
-  ],
-  "admin.maps.unknown-user": [
-    {
-      "type": 0,
-      "value": "不明なユーザー"
-    }
-  ],
-  "admin.maps.unlocked-tooltip": [
-    {
-      "type": 0,
-      "value": "現在編集されていません"
     }
   ],
   "admin.maps.view-xml": [
@@ -1820,12 +1772,6 @@
     {
       "type": 0,
       "value": "システム情報"
-    }
-  ],
-  "admin.unlocked": [
-    {
-      "type": 0,
-      "value": "ロック解除"
     }
   ],
   "admin.unsuspend-user": [

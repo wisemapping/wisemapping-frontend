@@ -49,6 +49,11 @@ import ViewSwitch from './outline-editor/view-switch';
 import OutlineVisualizationToolbar from './visualization-toolbar/outline-toolbar';
 import EditorTour from './editor-tour';
 import type { TourEnd } from './guided-tour';
+import type { Collaboration } from '../types/Collaboration';
+import CursorLayer from './collaboration/CursorLayer';
+import Participants from './collaboration/Participants';
+import RoomNotice from './collaboration/RoomNotice';
+import { useRemoteCursors } from './collaboration/useRemoteCursors';
 
 const EMBED_READY_ATTRIBUTE = 'data-wisemapping-embed-loaded';
 
@@ -79,6 +84,8 @@ type EditorProps = {
   showTour?: boolean | undefined;
   /** Runs once, when the user finishes or closes the tour. */
   onTourEnd?: ((end: TourEnd) => void) | undefined;
+  /** The other people who have the map open: their avatars, their cursors and who edits. */
+  collaboration?: Collaboration | undefined;
 };
 
 const EditorContent = ({
@@ -90,6 +97,7 @@ const EditorContent = ({
   getDeepLink,
   showTour,
   onTourEnd,
+  collaboration,
 }: EditorProps): ReactElement => {
   // We can access editor instance and other configuration from editor props
   const { model, mindplotRef, mapInfo, capability, options } = config;
@@ -126,6 +134,28 @@ const EditorContent = ({
     Boolean(options.enableAppBar) &&
     (capability.mode === 'edition-owner' || capability.mode === 'edition-editor') &&
     !capability.isMobile;
+
+  const cursors = useRemoteCursors(collaboration);
+
+  // With somebody else on the map, they see each change as soon as it is done.
+  const followed =
+    collaboration && collaboration.status === 'editing' && collaboration.people.length > 1;
+  React.useEffect(() => {
+    if (followed !== undefined) {
+      model?.setLiveSaving(followed);
+    }
+  }, [model, followed]);
+
+  const locatePerson = (personId: string): void => {
+    const position = cursors.whereIs(personId);
+    if (!designer || !position || view !== 'map') {
+      return;
+    }
+    const canvas = designer.getWorkSpace();
+    const screen = canvas.getScreenManager();
+    const centre = { x: screen.getContainerWidth() / 2, y: screen.getContainerHeight() / 2 };
+    canvas.animateViewport(canvas.viewportAt(canvas.getZoom(), position, centre));
+  };
 
   // Get the current theme mode from the theme context
   const mode = internalMode;
@@ -223,6 +253,15 @@ const EditorContent = ({
               capability={capability}
               onAction={onAction}
               accountConfig={accountConfiguration}
+              participants={
+                collaboration && (
+                  <Participants
+                    collaboration={collaboration}
+                    cursors={cursors}
+                    onLocate={locatePerson}
+                  />
+                )
+              }
             />
           )}
 
@@ -257,6 +296,10 @@ const EditorContent = ({
               </div>
             </>
           )}
+          {collaboration && designer && loaded && view === 'map' && !presenting && (
+            <CursorLayer designer={designer} collaboration={collaboration} cursors={cursors} />
+          )}
+          {collaboration && loaded && !presenting && <RoomNotice collaboration={collaboration} />}
           {outlineAvailable && <ViewSwitch view={view} onChange={setView} />}
           {presenting && <PresentationControls controls={presentation} />}
           {tourAvailable && designer && (
@@ -269,10 +312,7 @@ const EditorContent = ({
             <CreatorInfoPane mapInfo={mapInfo} showInfo={!options.hideCreatorInfo} />
           )}
 
-          <WarningDialog
-            capability={capability}
-            message={mapInfo.isLocked() ? mapInfo.getLockedMessage() : ''}
-          />
+          <WarningDialog capability={capability} />
 
           {!model?.isMapLoadded() && <EditorLoadingSkeleton />}
         </IntlProvider>

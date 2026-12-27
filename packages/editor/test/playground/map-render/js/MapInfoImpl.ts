@@ -20,22 +20,12 @@ import { MapInfo } from '../../../../src';
 class MapInfoImpl implements MapInfo {
   private id: string;
   private title: string;
-  private locked: boolean;
   private starred: boolean;
-  private lockedMsg: string | undefined;
   private creatorFullName: string;
 
-  constructor(
-    id: string,
-    title: string,
-    creatorFullName: string,
-    locked: boolean,
-    lockedMsg?: string,
-  ) {
+  constructor(id: string, title: string, creatorFullName: string) {
     this.id = id;
     this.title = title;
-    this.locked = locked;
-    this.lockedMsg = lockedMsg;
     this.starred = true;
     this.creatorFullName = creatorFullName;
   }
@@ -57,21 +47,9 @@ class MapInfoImpl implements MapInfo {
     return this.title;
   }
 
-  getLockedMsg(): string | undefined {
-    return this.lockedMsg;
-  }
-
   updateTitle(title: string): Promise<void> {
     this.title = title;
     return Promise.resolve();
-  }
-
-  isLocked(): boolean {
-    return this.locked;
-  }
-
-  getLockedMessage(): string {
-    return 'Map Is Locked !';
   }
 
   getZoom(): number {

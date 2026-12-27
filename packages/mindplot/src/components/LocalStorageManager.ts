@@ -122,10 +122,6 @@ class LocalStorageManager extends PersistenceManager {
     }
     return result;
   }
-
-  unlockMap(): void {
-    // Ignore, no implementation required ...
-  }
 }
 
 export default LocalStorageManager;

@@ -46,10 +46,6 @@ class MockPersistenceManager extends PersistenceManager {
   loadMapDom(): Promise<Document> {
     return Promise.resolve(AjaxUtils.parseXML(this.exampleMap));
   }
-
-  unlockMap(): void {
-    // Ignore, no implementation required ...
-  }
 }
 
 export default MockPersistenceManager;

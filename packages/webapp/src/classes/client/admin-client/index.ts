@@ -83,7 +83,6 @@ export interface AdminMapsParams {
   sortBy?: string | undefined;
   sortOrder?: 'asc' | 'desc' | undefined;
   filterPublic?: boolean | undefined;
-  filterLocked?: boolean | undefined;
   filterSpam?: boolean | undefined;
   dateFilter?: string | undefined;
 }
@@ -99,8 +98,6 @@ export interface AdminMap {
   lastModificationById: number;
   lastModificationTime: string;
   public: boolean;
-  isLocked: boolean;
-  isLockedBy?: string;
   starred: boolean;
   labels: string[];
   spam?: boolean;
@@ -394,8 +391,6 @@ export default class AdminClient implements AdminClientInterface {
       if (params.sortOrder) queryParams.append('sortOrder', params.sortOrder);
       if (params.filterPublic !== undefined)
         queryParams.append('filterPublic', params.filterPublic.toString());
-      if (params.filterLocked !== undefined)
-        queryParams.append('filterLocked', params.filterLocked.toString());
       if (params.filterSpam !== undefined)
         queryParams.append('filterSpam', params.filterSpam.toString());
       if (params.dateFilter) queryParams.append('dateFilter', params.dateFilter);
@@ -431,7 +426,6 @@ export default class AdminClient implements AdminClientInterface {
       // RestMap has only setPublic, so the backend reads "public": an "isPublic" was dropped,
       // read as false, and made every map edited here private.
       public: mapData.public,
-      isLocked: mapData.isLocked,
     };
 
     return this.axios

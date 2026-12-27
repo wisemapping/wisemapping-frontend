@@ -312,8 +312,6 @@ describe('UserMapsDialog', () => {
       description: '',
       spam: true,
       spamType: 'LINKS',
-      isLocked: true,
-      isLockedBy: 'eve',
     }),
   ];
 
@@ -360,15 +358,11 @@ describe('UserMapsDialog', () => {
         onToggleSpam={onToggleSpam}
         onDeleteMap={onDeleteMap}
         getPublicChip={(isPublic) => <span>{isPublic ? 'page-public' : 'page-private'}</span>}
-        getLockedChip={(isLocked, by) => (
-          <span>{isLocked ? `page-locked-${by}` : 'page-free'}</span>
-        )}
         getSuspendedUserChip={(suspended) => (suspended ? <span>page-suspended</span> : null)}
       />,
     );
 
     expect(screen.getByText('page-public')).toBeTruthy();
-    expect(screen.getByText('page-locked-eve')).toBeTruthy();
     expect(screen.queryByText('Public')).toBeNull();
 
     fireEvent.click(defined(screen.getAllByRole('button', { name: 'View XML' })[0]));

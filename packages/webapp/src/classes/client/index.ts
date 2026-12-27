@@ -65,8 +65,6 @@ export type MapMetadata = {
   id: number;
   title: string;
   creatorFullName: string;
-  isLocked: boolean;
-  isLockedBy?: string;
   jsonProps: string;
   role: Role; // User's role for this map (owner, editor, viewer, or none)
   // Extended fields to match MapInfo
@@ -78,6 +76,7 @@ export type MapMetadata = {
   starred?: boolean;
   public?: boolean;
   xml?: string; // Map XML content (included when ?xml=true query parameter is provided)
+  version?: string; // The version of that XML
 };
 
 export type ChangeHistory = {

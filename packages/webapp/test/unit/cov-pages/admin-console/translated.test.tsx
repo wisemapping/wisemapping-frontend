@@ -88,7 +88,7 @@ describe('the admin console in Spanish', () => {
         <IntlProvider locale="es" messages={compiled('es')}>
           <EditMapDialog
             open
-            initialData={{ title: '', description: '', public: false, isLocked: false }}
+            initialData={{ title: '', description: '', public: false }}
             isPending={false}
             onClose={jest.fn()}
             onSubmit={onSubmit}
@@ -98,11 +98,9 @@ describe('the admin console in Spanish', () => {
     );
 
     expect(screen.getByText('Editar mapa')).toBeTruthy();
-    // The selected options of the visibility and lock selects.
+    // The selected option of the visibility select.
     expect(screen.getByText('Privado')).toBeTruthy();
-    expect(screen.getByText('Desbloqueado')).toBeTruthy();
     expect(screen.queryByText('Private')).toBeNull();
-    expect(screen.queryByText('Unlocked')).toBeNull();
 
     fireEvent.click(screen.getByRole('button', { name: 'Guardar' }));
 

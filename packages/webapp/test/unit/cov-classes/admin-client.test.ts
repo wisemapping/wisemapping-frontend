@@ -92,14 +92,13 @@ describe('AdminClient requests', () => {
       sortBy: 'title',
       sortOrder: 'asc',
       filterPublic: true,
-      filterLocked: false,
       filterSpam: true,
       dateFilter: '7d',
     });
 
     expect(defined(calls[0]).url).toBe(`${ADMIN}/maps`);
     expect(defined(calls[1]).url).toBe(
-      `${ADMIN}/maps?page=1&pageSize=5&search=x&sortBy=title&sortOrder=asc&filterPublic=true&filterLocked=false&filterSpam=true&dateFilter=7d`,
+      `${ADMIN}/maps?page=1&pageSize=5&search=x&sortBy=title&sortOrder=asc&filterPublic=true&filterSpam=true&dateFilter=7d`,
     );
   });
 
@@ -149,7 +148,7 @@ describe('AdminClient requests', () => {
     const { client, calls } = newClient([{ data: { id: 4 } }]);
 
     await expect(
-      client.updateAdminMap(4, { title: 'T', description: 'D', public: true, isLocked: false }),
+      client.updateAdminMap(4, { title: 'T', description: 'D', public: true }),
     ).resolves.toEqual({ id: 4 });
 
     expect(calls[0]).toMatchObject({ method: 'PUT', url: `${ADMIN}/maps/4` });
@@ -158,7 +157,6 @@ describe('AdminClient requests', () => {
       title: 'T',
       description: 'D',
       public: true,
-      isLocked: false,
     });
   });
 

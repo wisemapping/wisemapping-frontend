@@ -244,10 +244,7 @@ describe('MockAdminClient maps', () => {
     expect((await client.getAdminMaps({ search: 'spammer2' })).data.map((m) => m.id)).toEqual([12]);
   });
 
-  it('filters by public, locked and spam', async () => {
-    expect((await client.getAdminMaps({ filterLocked: true })).data.map((m) => m.id)).toEqual([
-      3, 8,
-    ]);
+  it('filters by public and spam', async () => {
     expect((await client.getAdminMaps({ filterSpam: true })).data.map((m) => m.id)).toEqual([
       5, 12,
     ]);
@@ -263,8 +260,9 @@ describe('MockAdminClient maps', () => {
     const desc = await client.getAdminMaps({ sortBy: 'title', sortOrder: 'desc', pageSize: 1 });
     expect(defined(desc.data[0]).title).toBe('Technical Architecture');
 
-    const byLockOwner = await client.getAdminMaps({ sortBy: 'isLockedBy' });
-    expect(byLockOwner.totalElements).toBe(12);
+    // Most maps have no spam type.
+    const bySpamType = await client.getAdminMaps({ sortBy: 'spamType' });
+    expect(bySpamType.totalElements).toBe(12);
   });
 
   it('getUserMaps returns the maps a user created', async () => {

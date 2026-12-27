@@ -69,8 +69,7 @@ jest.mock('../../../src/classes/model/editor', () => ({
   }),
 }));
 
-const mapInfo = (locked = false): MapInfo =>
-  ({ getId: () => '42', isLocked: () => locked }) as unknown as MapInfo;
+const mapInfo = (): MapInfo => ({ getId: () => '42' }) as unknown as MapInfo;
 
 const optionsOf = (overrides: Partial<EditorOptions> = {}): EditorOptions => ({
   mode: 'edition-owner',
@@ -107,16 +106,15 @@ beforeEach(() => {
 });
 
 describe('useEditor', () => {
-  it('derives the capability from the mode and the lock', () => {
+  it('derives the capability from the mode', () => {
     const { result } = renderHook(() =>
       useEditor({
-        mapInfo: mapInfo(true),
+        mapInfo: mapInfo(),
         options: optionsOf({ mode: 'viewonly-public' }),
         persistenceManager: persistence,
       }),
     );
     expect(result.current.capability.mode).toBe('viewonly-public');
-    expect(result.current.capability.isLocked).toBe(true);
     expect(result.current.model).toBeUndefined();
   });
 

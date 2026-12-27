@@ -51,7 +51,6 @@ const buildComponent = (options: { selectedTopic?: unknown; loaded?: boolean } =
   const component = {
     save: jest.fn((): Promise<void> => Promise.resolve()),
     isLoaded: jest.fn(() => options.loaded ?? true),
-    unlockMap: jest.fn(),
     getDesigner: jest.fn(() => designer),
     buildDesigner: jest.fn(() => designer),
     loadMap: jest.fn((): Promise<void> => Promise.resolve()),
@@ -232,47 +231,21 @@ describe('Editor.registerEvents', () => {
 });
 
 describe('Editor flush', () => {
-  it('skips the save and the unlock when the map never loaded', async () => {
+  it('skips the save when the map never loaded', async () => {
     const { component } = buildComponent({ loaded: false });
     await editorFor(component).flushPendingChanges();
     expect(component.save).not.toHaveBeenCalled();
-    expect(component.unlockMap).not.toHaveBeenCalled();
   });
 
-  it('still unlocks the map when the save fails', async () => {
+  it('logs a failed save instead of rejecting', async () => {
     const error = jest.spyOn(console, 'error').mockImplementation(() => undefined);
     const { component } = buildComponent();
     component.save.mockImplementation(() => Promise.reject(new Error('offline')));
 
     await expect(editorFor(component).flushPendingChanges()).resolves.toBeUndefined();
 
-    expect(component.unlockMap).toHaveBeenCalledTimes(1);
     expect(error).toHaveBeenCalledWith('Save failed while leaving editor:', expect.any(Error));
     error.mockRestore();
-  });
-
-  it('unlocks once on unload even when the save fails', async () => {
-    const error = jest.spyOn(console, 'error').mockImplementation(() => undefined);
-    const { component } = buildComponent();
-    component.save.mockImplementation(() => Promise.reject(new Error('offline')));
-
-    await editorFor(component).flushPendingChanges(true);
-
-    expect(component.unlockMap).toHaveBeenCalledTimes(1);
-    error.mockRestore();
-  });
-
-  it('warns rather than throws when the unlock fails', async () => {
-    const warn = jest.spyOn(console, 'warn').mockImplementation(() => undefined);
-    const { component } = buildComponent();
-    component.unlockMap.mockImplementation(() => {
-      throw new Error('gone');
-    });
-
-    await expect(editorFor(component).flushPendingChanges()).resolves.toBeUndefined();
-
-    expect(warn).toHaveBeenCalledWith('Failed to unlock map:', expect.any(Error));
-    warn.mockRestore();
   });
 
   it('shares one flush between concurrent callers, and starts a new one afterwards', async () => {

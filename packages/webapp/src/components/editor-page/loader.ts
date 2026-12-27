@@ -110,7 +110,6 @@ const loadMapFor = (pageMode: PageModeType, bootstrap: boolean) => {
             id: mapId,
             title: 'What is WiseMapping ?',
             creatorFullName: 'Paulo Gustavo Veiga',
-            isLocked: false,
             jsonProps: '{ "zoom": 0.8 }',
             role: 'owner' as const,
           },
@@ -132,7 +131,7 @@ const loadMapFor = (pageMode: PageModeType, bootstrap: boolean) => {
             // Somebody else's public map: only its public XML can be read, and nothing saved.
             // A revision has no public endpoint, so it is read through the private one.
             editorMode = params['hid'] ? 'viewonly-private' : 'viewonly-public';
-          } else if (mapMetadata.isLocked || pageMode === 'view-private') {
+          } else if (pageMode === 'view-private') {
             editorMode = 'viewonly-private';
           } else {
             editorMode = `edition-${mapMetadata.role}`;

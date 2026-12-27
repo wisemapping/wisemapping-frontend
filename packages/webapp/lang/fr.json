@@ -806,9 +806,6 @@
   "common.login-form": {
     "defaultMessage": "Formulaire de connexion"
   },
-  "admin.lock-status": {
-    "defaultMessage": "Statut de verrouillage"
-  },
   "common.emails": {
     "defaultMessage": "E-mails"
   },
@@ -959,9 +956,6 @@
   "common.open-drawer": {
     "defaultMessage": "Ouvrir le menu"
   },
-  "admin.locked": {
-    "defaultMessage": "Verrouillé"
-  },
   "admin.maps.clean-tooltip": {
     "defaultMessage": "Non marquée comme spam"
   },
@@ -994,12 +988,6 @@
   },
   "admin.maps.filter.spam": {
     "defaultMessage": "Spam"
-  },
-  "admin.maps.locked-by": {
-    "defaultMessage": "Verrouillée par {user}"
-  },
-  "admin.maps.locked-tooltip": {
-    "defaultMessage": "En cours de modification par {user}"
   },
   "admin.maps.mark-as-not-spam": {
     "defaultMessage": "Marquer comme non-spam"
@@ -1097,12 +1085,6 @@
   "admin.maps.title": {
     "defaultMessage": "Titre"
   },
-  "admin.maps.unknown-user": {
-    "defaultMessage": "utilisateur inconnu"
-  },
-  "admin.maps.unlocked-tooltip": {
-    "defaultMessage": "Pas en cours de modification"
-  },
   "admin.maps.view-xml": {
     "defaultMessage": "Afficher le XML"
   },
@@ -1150,9 +1132,6 @@
   },
   "admin.system.title": {
     "defaultMessage": "Informations système"
-  },
-  "admin.unlocked": {
-    "defaultMessage": "Déverrouillé"
   },
   "admin.system.refresh": {
     "defaultMessage": "Actualiser"

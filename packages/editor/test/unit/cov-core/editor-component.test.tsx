@@ -30,6 +30,8 @@ import type MapInfo from '../../../src/classes/model/map-info';
 import type { EditorConfiguration, EditorOptions } from '../../../src/hooks/useEditor';
 import { useDeepLinkFocus } from '../../../src/hooks/useDeepLinkFocus';
 import { useCanvasViewportInsets } from '../../../src/hooks/useCanvasViewportInsets';
+import type { Collaboration, ParticipantCursor } from '../../../src/types/Collaboration';
+import { collaborationOf } from '../collaboration/fixtures';
 import { createThemeStorage } from './helpers';
 
 jest.mock('@wisemapping/mindplot', () => ({
@@ -43,8 +45,17 @@ jest.mock('@wisemapping/mindplot', () => ({
 // what the Editor hands them.
 jest.mock('../../../src/components/app-bar', () => ({
   __esModule: true,
-  default: ({ onAction }: { onAction: (a: string) => void }) => (
-    <button onClick={() => onAction('share')}>app bar</button>
+  default: ({
+    onAction,
+    participants,
+  }: {
+    onAction: (a: string) => void;
+    participants?: React.ReactElement;
+  }) => (
+    <>
+      <button onClick={() => onAction('share')}>app bar</button>
+      {participants}
+    </>
   ),
 }));
 jest.mock('../../../src/components/editor-toolbar', () => ({
@@ -122,8 +133,6 @@ const mapInfo = (overrides: Partial<Record<keyof MapInfo, unknown>> = {}): MapIn
   ({
     getTitle: () => 'Solar System',
     getCreatorFullName: () => 'Ada',
-    isLocked: () => false,
-    getLockedMessage: () => '',
     ...overrides,
   }) as unknown as MapInfo;
 
@@ -135,7 +144,7 @@ const configOf = (
   model,
   mindplotRef: { current: null },
   mapInfo: info,
-  capability: new Capability(options.mode ?? 'edition-owner', info.isLocked()),
+  capability: new Capability(options.mode ?? 'edition-owner'),
   options: {
     mode: 'edition-owner',
     locale: 'en',
@@ -153,6 +162,7 @@ const renderEditor = (
     onAction?: jest.Mock;
     showTour?: boolean;
     onTourEnd?: jest.Mock;
+    collaboration?: Collaboration;
   } = {},
 ) => {
   const storage = extra.storage ?? createThemeStorage();
@@ -165,6 +175,7 @@ const renderEditor = (
       getDeepLink={extra.getDeepLink}
       showTour={extra.showTour}
       onTourEnd={extra.onTourEnd}
+      collaboration={extra.collaboration}
     />,
   );
   return { ...view, storage, onAction };
@@ -173,6 +184,92 @@ const renderEditor = (
 afterEach(() => {
   jest.clearAllMocks();
   window.history.pushState({}, '', '/');
+});
+
+describe('Editor, with other people on the map', () => {
+  const createCanvas = () => {
+    const animateViewport = jest.fn();
+    const canvas = {
+      worldToClient: (x: number, y: number) => ({ x, y }),
+      clientToWorld: (x: number, y: number) => ({ x, y }),
+      getZoom: () => 1,
+      viewportAt: (zoom: number, position: unknown, centre: unknown) => ({
+        zoom,
+        position,
+        centre,
+      }),
+      animateViewport,
+      getScreenManager: () => ({
+        addEvent: jest.fn(),
+        removeEvent: jest.fn(),
+        getContainerWidth: () => 800,
+        getContainerHeight: () => 600,
+      }),
+    };
+    return { canvas, animateViewport };
+  };
+
+  const show = (more: Partial<Collaboration> = {}, options: Partial<EditorOptions> = {}) => {
+    const { model, designer } = createModel();
+    const { canvas, animateViewport } = createCanvas();
+    Object.assign(designer, {
+      getWorkSpace: () => canvas,
+      getContainer: () => document.createElement('div'),
+    });
+    const setLiveSaving = jest.fn();
+    Object.assign(model, { setLiveSaving });
+    let moveCursor: (cursor: ParticipantCursor) => void = () => undefined;
+    const collaboration = collaborationOf({
+      subscribeCursors: (listener) => {
+        moveCursor = listener;
+        return () => undefined;
+      },
+      ...more,
+    });
+    const view = renderEditor(configOf(model, options), { collaboration });
+    return {
+      ...view,
+      setLiveSaving,
+      animateViewport,
+      moveCursor: (c: ParticipantCursor) => moveCursor(c),
+    };
+  };
+
+  it('shows them, their cursors and who edits, and goes to one on a click', () => {
+    const { moveCursor, animateViewport } = show();
+    expect(screen.getByTestId('collaboration-notice')).toHaveTextContent('Ana Diaz is editing');
+    const ana = screen.getByRole('button', { name: 'Ana Diaz, Editing' });
+
+    // Their pointer is not on the map: there is nowhere to go.
+    fireEvent.click(ana);
+    expect(animateViewport).not.toHaveBeenCalled();
+
+    act(() => moveCursor({ cursorId: '1', personId: 'ana', position: { x: 5, y: 6 } }));
+    expect(screen.getByTestId('collaboration-cursor')).toBeInTheDocument();
+    fireEvent.click(ana);
+    expect(animateViewport).toHaveBeenCalledWith({
+      zoom: 1,
+      position: { x: 5, y: 6 },
+      centre: { x: 400, y: 300 },
+    });
+  });
+
+  it('has no cursors over the outline', () => {
+    window.history.pushState({}, '', '/?view=outline');
+    const { moveCursor } = show();
+    act(() => moveCursor({ cursorId: '1', personId: 'ana', position: { x: 5, y: 6 } }));
+    expect(screen.getByText('outline of the map')).toBeInTheDocument();
+    expect(screen.queryByTestId('collaboration-cursor')).not.toBeInTheDocument();
+  });
+
+  it('saves each change at once only while the user edits and others are there', () => {
+    expect(show({ status: 'editing' }).setLiveSaving).toHaveBeenLastCalledWith(true);
+    expect(show({ status: 'viewing' }).setLiveSaving).toHaveBeenLastCalledWith(false);
+    const [alone] = collaborationOf().people;
+    expect(
+      show({ status: 'editing', people: alone ? [alone] : [] }).setLiveSaving,
+    ).toHaveBeenLastCalledWith(false);
+  });
 });
 
 describe('Editor', () => {
@@ -238,18 +335,6 @@ describe('Editor', () => {
     const { model } = createModel();
     renderEditor(configOf(model, { locale: 'es' }));
     expect(screen.getByText('Acercar')).toBeInTheDocument();
-  });
-
-  it('warns that the map is locked', () => {
-    const { model } = createModel();
-    renderEditor(
-      configOf(
-        model,
-        {},
-        mapInfo({ isLocked: () => true, getLockedMessage: () => 'Locked by Grace' }),
-      ),
-    );
-    expect(screen.getByText('Locked by Grace')).toBeInTheDocument();
   });
 
   it('starts the designer in the stored theme variant and follows later changes', () => {

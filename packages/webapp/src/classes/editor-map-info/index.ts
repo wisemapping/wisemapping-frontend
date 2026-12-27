@@ -23,8 +23,6 @@ class MapInfoImpl implements MapInfo {
   private id: number;
   private title: string;
   private zoom: number;
-  private locked: boolean;
-  private lockedMsg: string | undefined;
   private creatorFullName: string;
   private starred: boolean | undefined;
 
@@ -33,8 +31,6 @@ class MapInfoImpl implements MapInfo {
     client: Client,
     title: string,
     creatorFullName: string,
-    locked: boolean,
-    lockedMsg: string | undefined,
     zoom: number,
     starred?: boolean,
   ) {
@@ -42,8 +38,6 @@ class MapInfoImpl implements MapInfo {
     this.client = client;
     this.title = title;
     this.zoom = zoom;
-    this.locked = locked;
-    this.lockedMsg = lockedMsg;
     this.creatorFullName = creatorFullName;
     this.starred = starred;
   }
@@ -91,14 +85,6 @@ class MapInfoImpl implements MapInfo {
     });
   }
 
-  isLocked(): boolean {
-    return this.locked;
-  }
-
-  getLockedMessage(): string {
-    return this.lockedMsg ? this.lockedMsg : '';
-  }
-
   getZoom(): number {
     return this.zoom;
   }
@@ -108,18 +94,10 @@ class MapInfoImpl implements MapInfo {
   }
 
   updateMetadata(metadata: {
-    locked?: boolean | undefined;
-    lockedMsg?: string | undefined;
     zoom?: number | undefined;
     starred?: boolean | undefined;
     creatorFullName?: string | undefined;
   }): void {
-    if (metadata.locked !== undefined) {
-      this.locked = metadata.locked;
-    }
-    if (metadata.lockedMsg !== undefined) {
-      this.lockedMsg = metadata.lockedMsg;
-    }
     if (metadata.zoom !== undefined) {
       this.zoom = metadata.zoom;
     }

@@ -154,7 +154,7 @@ describe('Input keyboard pause (BL-36)', () => {
 });
 
 describe('useEditor keyboard pause (BL-36)', () => {
-  const mapInfo = { isLocked: () => false, getId: () => '1' } as unknown as MapInfo;
+  const mapInfo = { getId: () => '1' } as unknown as MapInfo;
   const persistenceManager = {} as PersistenceManager;
   const props = (enableKeyboardEvents: boolean) => ({
     mapInfo,

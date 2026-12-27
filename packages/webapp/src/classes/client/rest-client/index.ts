@@ -118,11 +118,8 @@ export default class RestClient implements Client {
           headers: { 'Content-Type': 'application/json' },
         })
         .then((response) => {
-          // The backend sends the lock as "locked" (RestMindmapMetadata) and no id.
-          const { locked, ...data } = response.data as Omit<MapMetadata, 'isLocked'> & {
-            locked?: boolean;
-          };
-          success({ ...data, id, isLocked: Boolean(locked) });
+          // The backend sends no id.
+          success({ ...(response.data as Omit<MapMetadata, 'id'>), id });
         })
         .catch((error) => {
           const errorInfo = this.parseResponseOnError(error.response);

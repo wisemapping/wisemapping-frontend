@@ -127,10 +127,6 @@ describe('PersistenceManager.save', () => {
     loadMapDom(): Promise<Document> {
       return Promise.resolve(buildDoc());
     }
-
-    unlockMap(): void {
-      // Not used.
-    }
   }
 
   beforeEach(() => {
