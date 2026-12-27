@@ -239,6 +239,9 @@
   "help.support": {
     "defaultMessage": "支持"
   },
+  "help.take-tour": {
+    "defaultMessage": "开始导览"
+  },
   "history.no-changes": {
     "defaultMessage": "没有可用的更改"
   },
@@ -376,6 +379,51 @@
   },
   "map.tooltip-add": {
     "defaultMessage": "向选定项添加标签"
+  },
+  "maps-tour.close": {
+    "defaultMessage": "关闭导览"
+  },
+  "maps-tour.create.description": {
+    "defaultMessage": "在这里新建思维导图。为它命名后，它会在编辑器中打开。"
+  },
+  "maps-tour.create.title": {
+    "defaultMessage": "新建导图"
+  },
+  "maps-tour.done": {
+    "defaultMessage": "完成"
+  },
+  "maps-tour.filters.description": {
+    "defaultMessage": "只显示您自己的导图、收藏的导图、与您分享的导图或公开的导图，并用标签整理它们。"
+  },
+  "maps-tour.filters.title": {
+    "defaultMessage": "查找导图"
+  },
+  "maps-tour.help.description": {
+    "defaultMessage": "在这里获取支持，并可随时重新进行本次导览。"
+  },
+  "maps-tour.help.title": {
+    "defaultMessage": "需要帮助？"
+  },
+  "maps-tour.import.description": {
+    "defaultMessage": "导入用其他工具制作的导图，例如 FreeMind、MindManager、XMind 或 OPML 大纲。"
+  },
+  "maps-tour.import.title": {
+    "defaultMessage": "导入导图"
+  },
+  "maps-tour.list.description": {
+    "defaultMessage": "您的导图都列在这里。打开一张即可编辑，或通过它的菜单分享、复制、添加标签或导出。"
+  },
+  "maps-tour.list.title": {
+    "defaultMessage": "您的导图"
+  },
+  "maps-tour.next": {
+    "defaultMessage": "下一步"
+  },
+  "maps-tour.previous": {
+    "defaultMessage": "上一步"
+  },
+  "maps-tour.progress": {
+    "defaultMessage": "{current} / {total}"
   },
   "maps.choose-file": {
     "defaultMessage": "选择文件"

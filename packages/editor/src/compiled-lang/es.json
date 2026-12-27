@@ -335,6 +335,128 @@
       "value": "Estilo de tópico y conexiones"
     }
   ],
+  "editor-tour.add-topics.description": [
+    {
+      "type": 0,
+      "value": "Con un tópico seleccionado, presiona Tab para agregar un tópico hijo y Enter para agregar un tópico hermano. Usa las flechas para moverte entre tópicos y arrastra un tópico para moverlo."
+    }
+  ],
+  "editor-tour.add-topics.title": [
+    {
+      "type": 0,
+      "value": "Agrega tus ideas"
+    }
+  ],
+  "editor-tour.central-topic.description": [
+    {
+      "type": 0,
+      "value": "Todo mapa crece desde este tópico. Selecciónalo y empieza a escribir para cambiarle el nombre, o presiona F2 o haz doble clic para editar su texto."
+    }
+  ],
+  "editor-tour.central-topic.title": [
+    {
+      "type": 0,
+      "value": "Tu idea central"
+    }
+  ],
+  "editor-tour.close": [
+    {
+      "type": 0,
+      "value": "Cerrar el recorrido"
+    }
+  ],
+  "editor-tour.done": [
+    {
+      "type": 0,
+      "value": "Listo"
+    }
+  ],
+  "editor-tour.export.description": [
+    {
+      "type": 0,
+      "value": "Descarga tu mapa como imagen o PDF, como documento de texto o Markdown, o en un formato que abren otras herramientas de mapas mentales."
+    }
+  ],
+  "editor-tour.export.title": [
+    {
+      "type": 0,
+      "value": "Exporta tu mapa"
+    }
+  ],
+  "editor-tour.formatting.description": [
+    {
+      "type": 0,
+      "value": "Cambia el color, la forma y la fuente de los tópicos seleccionados, y agrega iconos, imágenes, notas, enlaces y relaciones."
+    }
+  ],
+  "editor-tour.formatting.title": [
+    {
+      "type": 0,
+      "value": "Da estilo a tus tópicos"
+    }
+  ],
+  "editor-tour.layout.description": [
+    {
+      "type": 0,
+      "value": "Muestra tu mapa como mapa mental, árbol o lista. Puedes cambiarlo cuando quieras y tus tópicos se mantienen igual."
+    }
+  ],
+  "editor-tour.layout.title": [
+    {
+      "type": 0,
+      "value": "Elige un diseño"
+    }
+  ],
+  "editor-tour.next": [
+    {
+      "type": 0,
+      "value": "Siguiente"
+    }
+  ],
+  "editor-tour.previous": [
+    {
+      "type": 0,
+      "value": "Atrás"
+    }
+  ],
+  "editor-tour.progress": [
+    {
+      "type": 1,
+      "value": "current"
+    },
+    {
+      "type": 0,
+      "value": " de "
+    },
+    {
+      "type": 1,
+      "value": "total"
+    }
+  ],
+  "editor-tour.share.description": [
+    {
+      "type": 0,
+      "value": "Invita a otras personas a ver o editar tu mapa. Junto a este botón también puedes imprimirlo y publicarlo en la web."
+    }
+  ],
+  "editor-tour.share.title": [
+    {
+      "type": 0,
+      "value": "Comparte tu mapa"
+    }
+  ],
+  "editor-tour.visualization.description": [
+    {
+      "type": 0,
+      "value": "Haz zoom, busca un tópico, expande o contrae ramas y presenta tu mapa como diapositivas. El botón del teclado muestra todos los atajos."
+    }
+  ],
+  "editor-tour.visualization.title": [
+    {
+      "type": 0,
+      "value": "Muévete por tu mapa"
+    }
+  ],
   "editor.edit-description-mobile": [
     {
       "type": 0,

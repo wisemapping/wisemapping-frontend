@@ -239,6 +239,9 @@
   "help.support": {
     "defaultMessage": "सहायता"
   },
+  "help.take-tour": {
+    "defaultMessage": "टूर देखें"
+  },
   "history.no-changes": {
     "defaultMessage": "कोई परिवर्तन उपलब्ध नहीं है"
   },
@@ -376,6 +379,51 @@
   },
   "map.tooltip-add": {
     "defaultMessage": "चयनित में लेबल जोड़ें"
+  },
+  "maps-tour.close": {
+    "defaultMessage": "टूर बंद करें"
+  },
+  "maps-tour.create.description": {
+    "defaultMessage": "यहाँ से नया माइंड मैप शुरू करें। इसे नाम दें, और यह एडिटर में खुल जाएगा।"
+  },
+  "maps-tour.create.title": {
+    "defaultMessage": "मानचित्र बनाएँ"
+  },
+  "maps-tour.done": {
+    "defaultMessage": "हो गया"
+  },
+  "maps-tour.filters.description": {
+    "defaultMessage": "केवल अपने मानचित्र, पसंदीदा, आपके साथ साझा किए गए या सार्वजनिक मानचित्र दिखाएँ, और उन्हें लेबल से व्यवस्थित करें।"
+  },
+  "maps-tour.filters.title": {
+    "defaultMessage": "अपने मानचित्र खोजें"
+  },
+  "maps-tour.help.description": {
+    "defaultMessage": "यहाँ सहायता पाएँ, और जब चाहें यह टूर दोबारा देखें।"
+  },
+  "maps-tour.help.title": {
+    "defaultMessage": "मदद चाहिए?"
+  },
+  "maps-tour.import.description": {
+    "defaultMessage": "दूसरे टूल में बने मानचित्र लाएँ, जैसे FreeMind, MindManager, XMind या OPML आउटलाइन।"
+  },
+  "maps-tour.import.title": {
+    "defaultMessage": "अपने मानचित्र आयात करें"
+  },
+  "maps-tour.list.description": {
+    "defaultMessage": "आपके मानचित्र यहाँ दिखते हैं। संपादित करने के लिए किसी को खोलें, या साझा करने, डुप्लिकेट करने, लेबल लगाने या निर्यात करने के लिए उसका मेनू इस्तेमाल करें।"
+  },
+  "maps-tour.list.title": {
+    "defaultMessage": "आपके मानचित्र"
+  },
+  "maps-tour.next": {
+    "defaultMessage": "आगे"
+  },
+  "maps-tour.previous": {
+    "defaultMessage": "पीछे"
+  },
+  "maps-tour.progress": {
+    "defaultMessage": "{total} में से {current}"
   },
   "maps.choose-file": {
     "defaultMessage": "एक फ़ाइल चुनें"

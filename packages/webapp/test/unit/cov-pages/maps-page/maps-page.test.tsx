@@ -46,7 +46,17 @@ jest.mock('../../../../src/components/maps-page/account-menu', () => ({
 }));
 jest.mock('../../../../src/components/maps-page/help-menu', () => ({
   __esModule: true,
-  default: () => <span>help-menu</span>,
+  default: ({ onStartTour }: { onStartTour?: () => void }) => (
+    <span>
+      help-menu<button onClick={onStartTour}>take-the-tour</button>
+    </span>
+  ),
+}));
+jest.mock('../../../../src/components/maps-page/maps-tour', () => ({
+  __esModule: true,
+  default: ({ onEnd }: { onEnd: (end: string) => void }) => (
+    <button onClick={() => onEnd('dismissed')}>maps-tour</button>
+  ),
 }));
 jest.mock('../../../../src/components/maps-page/language-menu', () => ({
   __esModule: true,
@@ -256,5 +266,52 @@ describe('MapsPage', () => {
     );
 
     await waitFor(() => expect(errorSpy).toHaveBeenCalledWith('Unexpected error server down'));
+  });
+});
+
+describe('MapsPage tour', () => {
+  beforeEach(() => {
+    localStorage.clear();
+    window.history.pushState({}, '', '/c/maps/');
+    jest.spyOn(window, 'scrollTo').mockImplementation(() => undefined);
+  });
+
+  const clientCreated = (creationDate: Date) => {
+    const client = buildClient();
+    client.fetchAccountInfo.mockResolvedValue({
+      firstname: 'Ada',
+      lastname: 'Lovelace',
+      email: 'ada@example.com',
+      creationDate,
+    });
+    return client;
+  };
+
+  test('welcomes a new account with the tour, once', async () => {
+    renderPage(clientCreated(new Date()));
+
+    fireEvent.click(await screen.findByRole('button', { name: 'maps-tour' }));
+
+    expect(screen.queryByRole('button', { name: 'maps-tour' })).toBeNull();
+    expect(localStorage.getItem('guidedTour.maps')).toBe('done');
+  });
+
+  test('does not show the tour to an account of long ago', async () => {
+    const client = clientCreated(new Date('2020-01-01T00:00:00Z'));
+    renderPage(client);
+
+    await waitFor(() => expect(client.fetchAccountInfo).toHaveBeenCalled());
+    expect(screen.queryByRole('button', { name: 'maps-tour' })).toBeNull();
+  });
+
+  test('the help menu starts the tour again, and asks for the editor one too', async () => {
+    localStorage.setItem('guidedTour.maps', 'done');
+    renderPage(clientCreated(new Date()));
+    expect(screen.queryByRole('button', { name: 'maps-tour' })).toBeNull();
+
+    fireEvent.click(screen.getByRole('button', { name: 'take-the-tour' }));
+
+    expect(screen.getByRole('button', { name: 'maps-tour' })).toBeTruthy();
+    expect(localStorage.getItem('guidedTour.editor')).toBe('requested');
   });
 });

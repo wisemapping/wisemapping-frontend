@@ -357,6 +357,7 @@ const VisualizationToolbar = ({
   return (
     <Toolbar
       configurations={config}
+      data-testid="visualization-toolbar"
       position={{
         position: {
           right: isPublicOrEmbedded

@@ -2700,6 +2700,12 @@
       "value": "الدعم"
     }
   ],
+  "help.take-tour": [
+    {
+      "type": 0,
+      "value": "ابدأ الجولة"
+    }
+  ],
   "history.no-changes": [
     {
       "type": 0,
@@ -3054,6 +3060,104 @@
     {
       "type": 0,
       "value": "إضافة تسمية إلى المحدد"
+    }
+  ],
+  "maps-tour.close": [
+    {
+      "type": 0,
+      "value": "إغلاق الجولة"
+    }
+  ],
+  "maps-tour.create.description": [
+    {
+      "type": 0,
+      "value": "ابدأ خريطة ذهنية جديدة من هنا. امنحها اسمًا وستُفتح في المحرر."
+    }
+  ],
+  "maps-tour.create.title": [
+    {
+      "type": 0,
+      "value": "أنشئ خريطة"
+    }
+  ],
+  "maps-tour.done": [
+    {
+      "type": 0,
+      "value": "تم"
+    }
+  ],
+  "maps-tour.filters.description": [
+    {
+      "type": 0,
+      "value": "اعرض خرائطك فقط، أو المميزة بنجمة، أو المشاركة معك، أو العامة، ونظّمها باستخدام التسميات."
+    }
+  ],
+  "maps-tour.filters.title": [
+    {
+      "type": 0,
+      "value": "اعثر على خرائطك"
+    }
+  ],
+  "maps-tour.help.description": [
+    {
+      "type": 0,
+      "value": "احصل على الدعم من هنا، وأعد هذه الجولة متى شئت."
+    }
+  ],
+  "maps-tour.help.title": [
+    {
+      "type": 0,
+      "value": "هل تحتاج إلى مساعدة؟"
+    }
+  ],
+  "maps-tour.import.description": [
+    {
+      "type": 0,
+      "value": "اجلب خرائط أُنشئت بأدوات أخرى، مثل FreeMind وMindManager وXMind أو مخططات OPML."
+    }
+  ],
+  "maps-tour.import.title": [
+    {
+      "type": 0,
+      "value": "استورد خرائطك"
+    }
+  ],
+  "maps-tour.list.description": [
+    {
+      "type": 0,
+      "value": "تظهر خرائطك هنا. افتح إحداها لتحريرها، أو استخدم قائمتها لمشاركتها أو تكرارها أو إضافة تسمية إليها أو تصديرها."
+    }
+  ],
+  "maps-tour.list.title": [
+    {
+      "type": 0,
+      "value": "خرائطك"
+    }
+  ],
+  "maps-tour.next": [
+    {
+      "type": 0,
+      "value": "التالي"
+    }
+  ],
+  "maps-tour.previous": [
+    {
+      "type": 0,
+      "value": "رجوع"
+    }
+  ],
+  "maps-tour.progress": [
+    {
+      "type": 1,
+      "value": "current"
+    },
+    {
+      "type": 0,
+      "value": " من "
+    },
+    {
+      "type": 1,
+      "value": "total"
     }
   ],
   "maps.auth-required-default-message": [

@@ -71,6 +71,63 @@
   "editor-panel.font-family-mixed": {
     "defaultMessage": "Змішаний"
   },
+  "editor-tour.add-topics.description": {
+    "defaultMessage": "Вибравши тему, натисніть Tab, щоб додати дочірню тему, і Enter, щоб додати сестринську. Переходьте між темами стрілками, а щоб перемістити тему, перетягніть її."
+  },
+  "editor-tour.add-topics.title": {
+    "defaultMessage": "Додавайте ідеї"
+  },
+  "editor-tour.central-topic.description": {
+    "defaultMessage": "Кожна карта росте з цієї теми. Виберіть її та почніть друкувати, щоб перейменувати, або натисніть F2 чи двічі клацніть, щоб змінити текст."
+  },
+  "editor-tour.central-topic.title": {
+    "defaultMessage": "Ваша центральна ідея"
+  },
+  "editor-tour.close": {
+    "defaultMessage": "Закрити тур"
+  },
+  "editor-tour.done": {
+    "defaultMessage": "Готово"
+  },
+  "editor-tour.export.description": {
+    "defaultMessage": "Завантажте карту як зображення або PDF, як текстовий документ чи Markdown або у форматі інших програм для карт розуму."
+  },
+  "editor-tour.export.title": {
+    "defaultMessage": "Експортуйте карту"
+  },
+  "editor-tour.formatting.description": {
+    "defaultMessage": "Змінюйте колір, форму та шрифт вибраних тем, додавайте іконки, зображення, примітки, посилання та зв’язки."
+  },
+  "editor-tour.formatting.title": {
+    "defaultMessage": "Оформлюйте теми"
+  },
+  "editor-tour.layout.description": {
+    "defaultMessage": "Покажіть карту як карту розуму, дерево або список. Макет можна змінити будь-коли — теми залишаться такими ж."
+  },
+  "editor-tour.layout.title": {
+    "defaultMessage": "Виберіть макет"
+  },
+  "editor-tour.next": {
+    "defaultMessage": "Далі"
+  },
+  "editor-tour.previous": {
+    "defaultMessage": "Назад"
+  },
+  "editor-tour.progress": {
+    "defaultMessage": "{current} з {total}"
+  },
+  "editor-tour.share.description": {
+    "defaultMessage": "Запросіть інших переглядати або редагувати вашу карту. Поруч її також можна надрукувати й опублікувати в інтернеті."
+  },
+  "editor-tour.share.title": {
+    "defaultMessage": "Поділіться картою"
+  },
+  "editor-tour.visualization.description": {
+    "defaultMessage": "Масштабуйте, шукайте теми, розгортайте та згортайте гілки й показуйте карту як презентацію. Кнопка з клавіатурою показує всі комбінації клавіш."
+  },
+  "editor-tour.visualization.title": {
+    "defaultMessage": "Орієнтуйтеся на карті"
+  },
   "editor.edit-description-mobile": {
     "defaultMessage": "Обмежені можливості редагування карт розуму підтримуються на мобільних пристроях. Використовуйте настільний браузер для повних можливостей редактора."
   },

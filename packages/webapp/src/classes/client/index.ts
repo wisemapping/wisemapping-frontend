@@ -142,6 +142,8 @@ export type AccountInfo = {
   locale?: Locale | undefined;
   authenticationType: AuthenticationType;
   isAdmin: boolean;
+  // When the account was created; undefined when the backend does not say.
+  creationDate?: Date | undefined;
 };
 
 export type Permission = {

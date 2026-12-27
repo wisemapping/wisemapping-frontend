@@ -335,6 +335,128 @@
       "value": "Thema- und Verbindungsstil"
     }
   ],
+  "editor-tour.add-topics.description": [
+    {
+      "type": 0,
+      "value": "Drücke bei einem ausgewählten Thema Tab, um ein Kinderthema hinzuzufügen, und Enter für ein Geschwisterthema. Mit den Pfeiltasten wechselst du zwischen Themen, und durch Ziehen verschiebst du ein Thema."
+    }
+  ],
+  "editor-tour.add-topics.title": [
+    {
+      "type": 0,
+      "value": "Füge deine Ideen hinzu"
+    }
+  ],
+  "editor-tour.central-topic.description": [
+    {
+      "type": 0,
+      "value": "Jede Mindmap wächst aus diesem Thema. Wähle es aus und tippe los, um es umzubenennen, oder drücke F2 bzw. doppelklicke, um seinen Text zu bearbeiten."
+    }
+  ],
+  "editor-tour.central-topic.title": [
+    {
+      "type": 0,
+      "value": "Deine zentrale Idee"
+    }
+  ],
+  "editor-tour.close": [
+    {
+      "type": 0,
+      "value": "Tour schließen"
+    }
+  ],
+  "editor-tour.done": [
+    {
+      "type": 0,
+      "value": "Fertig"
+    }
+  ],
+  "editor-tour.export.description": [
+    {
+      "type": 0,
+      "value": "Lade deine Mindmap als Bild oder PDF, als Text- oder Markdown-Dokument oder in einem Format für andere Mindmap-Programme herunter."
+    }
+  ],
+  "editor-tour.export.title": [
+    {
+      "type": 0,
+      "value": "Exportiere deine Mindmap"
+    }
+  ],
+  "editor-tour.formatting.description": [
+    {
+      "type": 0,
+      "value": "Ändere Farbe, Form und Schrift der ausgewählten Themen und füge Symbole, Bilder, Notizen, Links und Beziehungen hinzu."
+    }
+  ],
+  "editor-tour.formatting.title": [
+    {
+      "type": 0,
+      "value": "Gestalte deine Themen"
+    }
+  ],
+  "editor-tour.layout.description": [
+    {
+      "type": 0,
+      "value": "Zeige deine Mindmap als Mindmap, Baum oder Liste. Du kannst jederzeit wechseln, deine Themen bleiben dabei, wie sie sind."
+    }
+  ],
+  "editor-tour.layout.title": [
+    {
+      "type": 0,
+      "value": "Wähle ein Layout"
+    }
+  ],
+  "editor-tour.next": [
+    {
+      "type": 0,
+      "value": "Weiter"
+    }
+  ],
+  "editor-tour.previous": [
+    {
+      "type": 0,
+      "value": "Zurück"
+    }
+  ],
+  "editor-tour.progress": [
+    {
+      "type": 1,
+      "value": "current"
+    },
+    {
+      "type": 0,
+      "value": " von "
+    },
+    {
+      "type": 1,
+      "value": "total"
+    }
+  ],
+  "editor-tour.share.description": [
+    {
+      "type": 0,
+      "value": "Lade andere ein, deine Mindmap anzusehen oder zu bearbeiten. Daneben kannst du sie auch drucken und im Web veröffentlichen."
+    }
+  ],
+  "editor-tour.share.title": [
+    {
+      "type": 0,
+      "value": "Teile deine Mindmap"
+    }
+  ],
+  "editor-tour.visualization.description": [
+    {
+      "type": 0,
+      "value": "Zoome, suche ein Thema, klappe Zweige auf oder zu und präsentiere deine Mindmap als Folien. Die Tastatur-Schaltfläche zeigt alle Tastenkürzel."
+    }
+  ],
+  "editor-tour.visualization.title": [
+    {
+      "type": 0,
+      "value": "Behalte den Überblick"
+    }
+  ],
   "editor.edit-description-mobile": [
     {
       "type": 0,

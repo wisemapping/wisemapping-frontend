@@ -335,6 +335,128 @@
       "value": "Стиль темы и соединений"
     }
   ],
+  "editor-tour.add-topics.description": [
+    {
+      "type": 0,
+      "value": "Выбрав тему, нажмите Tab, чтобы добавить дочернюю тему, и Enter, чтобы добавить родственную. Перемещайтесь между темами стрелками, а чтобы переместить тему, перетащите её."
+    }
+  ],
+  "editor-tour.add-topics.title": [
+    {
+      "type": 0,
+      "value": "Добавляйте идеи"
+    }
+  ],
+  "editor-tour.central-topic.description": [
+    {
+      "type": 0,
+      "value": "Любая карта растёт из этой темы. Выберите её и начните печатать, чтобы переименовать, или нажмите F2 либо дважды щёлкните, чтобы изменить текст."
+    }
+  ],
+  "editor-tour.central-topic.title": [
+    {
+      "type": 0,
+      "value": "Ваша центральная идея"
+    }
+  ],
+  "editor-tour.close": [
+    {
+      "type": 0,
+      "value": "Закрыть тур"
+    }
+  ],
+  "editor-tour.done": [
+    {
+      "type": 0,
+      "value": "Готово"
+    }
+  ],
+  "editor-tour.export.description": [
+    {
+      "type": 0,
+      "value": "Скачайте карту как изображение или PDF, как текстовый документ или Markdown либо в формате других программ для интеллект-карт."
+    }
+  ],
+  "editor-tour.export.title": [
+    {
+      "type": 0,
+      "value": "Экспортируйте карту"
+    }
+  ],
+  "editor-tour.formatting.description": [
+    {
+      "type": 0,
+      "value": "Меняйте цвет, форму и шрифт выбранных тем, добавляйте иконки, изображения, заметки, ссылки и связи."
+    }
+  ],
+  "editor-tour.formatting.title": [
+    {
+      "type": 0,
+      "value": "Оформляйте темы"
+    }
+  ],
+  "editor-tour.layout.description": [
+    {
+      "type": 0,
+      "value": "Покажите карту как интеллект-карту, дерево или список. Макет можно сменить в любой момент — темы останутся прежними."
+    }
+  ],
+  "editor-tour.layout.title": [
+    {
+      "type": 0,
+      "value": "Выберите макет"
+    }
+  ],
+  "editor-tour.next": [
+    {
+      "type": 0,
+      "value": "Далее"
+    }
+  ],
+  "editor-tour.previous": [
+    {
+      "type": 0,
+      "value": "Назад"
+    }
+  ],
+  "editor-tour.progress": [
+    {
+      "type": 1,
+      "value": "current"
+    },
+    {
+      "type": 0,
+      "value": " из "
+    },
+    {
+      "type": 1,
+      "value": "total"
+    }
+  ],
+  "editor-tour.share.description": [
+    {
+      "type": 0,
+      "value": "Пригласите других просматривать или редактировать вашу карту. Рядом её также можно распечатать и опубликовать в интернете."
+    }
+  ],
+  "editor-tour.share.title": [
+    {
+      "type": 0,
+      "value": "Поделитесь картой"
+    }
+  ],
+  "editor-tour.visualization.description": [
+    {
+      "type": 0,
+      "value": "Масштабируйте, ищите темы, разворачивайте и сворачивайте ветви и показывайте карту как презентацию. Кнопка с клавиатурой показывает все сочетания клавиш."
+    }
+  ],
+  "editor-tour.visualization.title": [
+    {
+      "type": 0,
+      "value": "Ориентируйтесь на карте"
+    }
+  ],
   "editor.edit-description-mobile": [
     {
       "type": 0,

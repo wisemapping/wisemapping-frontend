@@ -335,6 +335,128 @@
       "value": "トピックと接続のスタイル"
     }
   ],
+  "editor-tour.add-topics.description": [
+    {
+      "type": 0,
+      "value": "トピックを選択した状態で Tab キーを押すと子トピックを、Enter キーを押すと兄弟トピックを追加できます。矢印キーでトピック間を移動し、ドラッグでトピックを移動できます。"
+    }
+  ],
+  "editor-tour.add-topics.title": [
+    {
+      "type": 0,
+      "value": "アイデアを追加"
+    }
+  ],
+  "editor-tour.central-topic.description": [
+    {
+      "type": 0,
+      "value": "すべてのマップはこのトピックから広がります。選択して入力すると名前を変更できます。F2 キーを押すかダブルクリックすると、テキストを編集できます。"
+    }
+  ],
+  "editor-tour.central-topic.title": [
+    {
+      "type": 0,
+      "value": "中心となるアイデア"
+    }
+  ],
+  "editor-tour.close": [
+    {
+      "type": 0,
+      "value": "ツアーを閉じる"
+    }
+  ],
+  "editor-tour.done": [
+    {
+      "type": 0,
+      "value": "完了"
+    }
+  ],
+  "editor-tour.export.description": [
+    {
+      "type": 0,
+      "value": "マップを画像や PDF、テキストや Markdown のドキュメント、または他のマインドマップツールで開ける形式でダウンロードできます。"
+    }
+  ],
+  "editor-tour.export.title": [
+    {
+      "type": 0,
+      "value": "マップをエクスポート"
+    }
+  ],
+  "editor-tour.formatting.description": [
+    {
+      "type": 0,
+      "value": "選択したトピックの色、形、フォントを変更し、アイコン、画像、ノート、リンク、関係を追加できます。"
+    }
+  ],
+  "editor-tour.formatting.title": [
+    {
+      "type": 0,
+      "value": "トピックのスタイル"
+    }
+  ],
+  "editor-tour.layout.description": [
+    {
+      "type": 0,
+      "value": "マップをマインドマップ、ツリー、リストのいずれかで表示できます。いつでも切り替えられ、トピックはそのまま残ります。"
+    }
+  ],
+  "editor-tour.layout.title": [
+    {
+      "type": 0,
+      "value": "レイアウトを選ぶ"
+    }
+  ],
+  "editor-tour.next": [
+    {
+      "type": 0,
+      "value": "次へ"
+    }
+  ],
+  "editor-tour.previous": [
+    {
+      "type": 0,
+      "value": "戻る"
+    }
+  ],
+  "editor-tour.progress": [
+    {
+      "type": 1,
+      "value": "current"
+    },
+    {
+      "type": 0,
+      "value": " / "
+    },
+    {
+      "type": 1,
+      "value": "total"
+    }
+  ],
+  "editor-tour.share.description": [
+    {
+      "type": 0,
+      "value": "他のユーザーを招待して、マップを閲覧または編集してもらえます。隣のボタンから印刷や Web への公開もできます。"
+    }
+  ],
+  "editor-tour.share.title": [
+    {
+      "type": 0,
+      "value": "マップを共有"
+    }
+  ],
+  "editor-tour.visualization.description": [
+    {
+      "type": 0,
+      "value": "ズーム、トピックの検索、ブランチの展開や折りたたみ、スライドとしてのプレゼンテーションができます。キーボードボタンからすべてのショートカットを確認できます。"
+    }
+  ],
+  "editor-tour.visualization.title": [
+    {
+      "type": 0,
+      "value": "マップを見渡す"
+    }
+  ],
   "editor.edit-description-mobile": [
     {
       "type": 0,

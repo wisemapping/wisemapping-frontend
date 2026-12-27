@@ -48,6 +48,7 @@ import SessionExpiredDialog from '../common-page/session-expired-dialog';
 import type { EditorConfiguration } from '@wisemapping/editor';
 import { createThemeVariantStorage } from '../../services/createThemeVariantStorage';
 import type { ActionType } from '../maps-page/action-chooser';
+import { isTourPending, markTourDone } from '../../classes/guided-tour';
 
 const buildPersistenceManagerForEditor = (
   mode: EditorRenderMode,
@@ -124,6 +125,13 @@ const LoadedEditorPage = ({
   const mapInfoRef = useRef<MapInfoImpl | undefined>(undefined);
 
   const account = useFetchAccount();
+  // The editor's tour, for a new user's first map: undefined until it is finished or closed.
+  const [tourOpen, setTourOpen] = useState<boolean>();
+  const showTour = pageMode === 'edit' && (tourOpen ?? isTourPending('editor', account));
+  const handleTourEnd = useCallback(() => {
+    markTourDone('editor');
+    setTourOpen(false);
+  }, []);
   const userLocale = AppI18n.getUserLocale(account?.locale);
   const intlLocale = useLocaleMessages(userLocale.code);
   const theme = useMuiTheme(); // Get MUI theme object
@@ -251,6 +259,8 @@ const LoadedEditorPage = ({
         themeVariantStorage={createThemeVariantStorage()}
         initialSearchParams={searchParams}
         getDeepLink={getDeepLink}
+        showTour={showTour}
+        onTourEnd={handleTourEnd}
         accountConfiguration={
           // Prevent load on non-authenticated.
           editorOptions.mode !== 'showcase' ? (

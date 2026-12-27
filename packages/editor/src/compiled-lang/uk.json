@@ -335,6 +335,128 @@
       "value": "Стиль теми та з'єднань"
     }
   ],
+  "editor-tour.add-topics.description": [
+    {
+      "type": 0,
+      "value": "Вибравши тему, натисніть Tab, щоб додати дочірню тему, і Enter, щоб додати сестринську. Переходьте між темами стрілками, а щоб перемістити тему, перетягніть її."
+    }
+  ],
+  "editor-tour.add-topics.title": [
+    {
+      "type": 0,
+      "value": "Додавайте ідеї"
+    }
+  ],
+  "editor-tour.central-topic.description": [
+    {
+      "type": 0,
+      "value": "Кожна карта росте з цієї теми. Виберіть її та почніть друкувати, щоб перейменувати, або натисніть F2 чи двічі клацніть, щоб змінити текст."
+    }
+  ],
+  "editor-tour.central-topic.title": [
+    {
+      "type": 0,
+      "value": "Ваша центральна ідея"
+    }
+  ],
+  "editor-tour.close": [
+    {
+      "type": 0,
+      "value": "Закрити тур"
+    }
+  ],
+  "editor-tour.done": [
+    {
+      "type": 0,
+      "value": "Готово"
+    }
+  ],
+  "editor-tour.export.description": [
+    {
+      "type": 0,
+      "value": "Завантажте карту як зображення або PDF, як текстовий документ чи Markdown або у форматі інших програм для карт розуму."
+    }
+  ],
+  "editor-tour.export.title": [
+    {
+      "type": 0,
+      "value": "Експортуйте карту"
+    }
+  ],
+  "editor-tour.formatting.description": [
+    {
+      "type": 0,
+      "value": "Змінюйте колір, форму та шрифт вибраних тем, додавайте іконки, зображення, примітки, посилання та зв’язки."
+    }
+  ],
+  "editor-tour.formatting.title": [
+    {
+      "type": 0,
+      "value": "Оформлюйте теми"
+    }
+  ],
+  "editor-tour.layout.description": [
+    {
+      "type": 0,
+      "value": "Покажіть карту як карту розуму, дерево або список. Макет можна змінити будь-коли — теми залишаться такими ж."
+    }
+  ],
+  "editor-tour.layout.title": [
+    {
+      "type": 0,
+      "value": "Виберіть макет"
+    }
+  ],
+  "editor-tour.next": [
+    {
+      "type": 0,
+      "value": "Далі"
+    }
+  ],
+  "editor-tour.previous": [
+    {
+      "type": 0,
+      "value": "Назад"
+    }
+  ],
+  "editor-tour.progress": [
+    {
+      "type": 1,
+      "value": "current"
+    },
+    {
+      "type": 0,
+      "value": " з "
+    },
+    {
+      "type": 1,
+      "value": "total"
+    }
+  ],
+  "editor-tour.share.description": [
+    {
+      "type": 0,
+      "value": "Запросіть інших переглядати або редагувати вашу карту. Поруч її також можна надрукувати й опублікувати в інтернеті."
+    }
+  ],
+  "editor-tour.share.title": [
+    {
+      "type": 0,
+      "value": "Поділіться картою"
+    }
+  ],
+  "editor-tour.visualization.description": [
+    {
+      "type": 0,
+      "value": "Масштабуйте, шукайте теми, розгортайте та згортайте гілки й показуйте карту як презентацію. Кнопка з клавіатурою показує всі комбінації клавіш."
+    }
+  ],
+  "editor-tour.visualization.title": [
+    {
+      "type": 0,
+      "value": "Орієнтуйтеся на карті"
+    }
+  ],
   "editor.edit-description-mobile": [
     {
       "type": 0,

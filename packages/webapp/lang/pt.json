@@ -239,6 +239,9 @@
   "help.support": {
     "defaultMessage": "Suporte"
   },
+  "help.take-tour": {
+    "defaultMessage": "Fazer o tour"
+  },
   "history.no-changes": {
     "defaultMessage": "Não há alterações disponíveis"
   },
@@ -376,6 +379,51 @@
   },
   "map.tooltip-add": {
     "defaultMessage": "Adicionar rótulo ao selecionado"
+  },
+  "maps-tour.close": {
+    "defaultMessage": "Fechar o tour"
+  },
+  "maps-tour.create.description": {
+    "defaultMessage": "Comece um novo mapa mental aqui. Dê um nome a ele e ele abrirá no editor."
+  },
+  "maps-tour.create.title": {
+    "defaultMessage": "Crie um mapa"
+  },
+  "maps-tour.done": {
+    "defaultMessage": "Concluir"
+  },
+  "maps-tour.filters.description": {
+    "defaultMessage": "Mostre só os seus mapas, os favoritos, os compartilhados com você ou os públicos, e organize-os com rótulos."
+  },
+  "maps-tour.filters.title": {
+    "defaultMessage": "Encontre seus mapas"
+  },
+  "maps-tour.help.description": {
+    "defaultMessage": "Encontre suporte aqui e refaça este tour quando quiser."
+  },
+  "maps-tour.help.title": {
+    "defaultMessage": "Precisa de ajuda?"
+  },
+  "maps-tour.import.description": {
+    "defaultMessage": "Traga mapas feitos em outras ferramentas, como FreeMind, MindManager, XMind ou estruturas OPML."
+  },
+  "maps-tour.import.title": {
+    "defaultMessage": "Importe seus mapas"
+  },
+  "maps-tour.list.description": {
+    "defaultMessage": "Seus mapas aparecem aqui. Abra um para editá-lo, ou use o menu dele para compartilhar, duplicar, rotular ou exportar."
+  },
+  "maps-tour.list.title": {
+    "defaultMessage": "Seus mapas"
+  },
+  "maps-tour.next": {
+    "defaultMessage": "Próximo"
+  },
+  "maps-tour.previous": {
+    "defaultMessage": "Voltar"
+  },
+  "maps-tour.progress": {
+    "defaultMessage": "{current} de {total}"
   },
   "maps.choose-file": {
     "defaultMessage": "Escolher um arquivo"

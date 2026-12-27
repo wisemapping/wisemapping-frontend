@@ -335,6 +335,128 @@
       "value": "Stile tema e connessioni"
     }
   ],
+  "editor-tour.add-topics.description": [
+    {
+      "type": 0,
+      "value": "Con un argomento selezionato, premi Tab per aggiungere un argomento figlio e Invio per aggiungere un argomento fratello. Usa le frecce per spostarti tra gli argomenti e trascina un argomento per spostarlo."
+    }
+  ],
+  "editor-tour.add-topics.title": [
+    {
+      "type": 0,
+      "value": "Aggiungi le tue idee"
+    }
+  ],
+  "editor-tour.central-topic.description": [
+    {
+      "type": 0,
+      "value": "Ogni mappa nasce da questo argomento. Selezionalo e inizia a scrivere per rinominarlo, oppure premi F2 o fai doppio clic per modificarne il testo."
+    }
+  ],
+  "editor-tour.central-topic.title": [
+    {
+      "type": 0,
+      "value": "La tua idea centrale"
+    }
+  ],
+  "editor-tour.close": [
+    {
+      "type": 0,
+      "value": "Chiudi il tour"
+    }
+  ],
+  "editor-tour.done": [
+    {
+      "type": 0,
+      "value": "Fine"
+    }
+  ],
+  "editor-tour.export.description": [
+    {
+      "type": 0,
+      "value": "Scarica la tua mappa come immagine o PDF, come documento di testo o Markdown, o in un formato che altri strumenti di mappe mentali sanno aprire."
+    }
+  ],
+  "editor-tour.export.title": [
+    {
+      "type": 0,
+      "value": "Esporta la tua mappa"
+    }
+  ],
+  "editor-tour.formatting.description": [
+    {
+      "type": 0,
+      "value": "Cambia colore, forma e carattere degli argomenti selezionati e aggiungi icone, immagini, note, collegamenti e relazioni."
+    }
+  ],
+  "editor-tour.formatting.title": [
+    {
+      "type": 0,
+      "value": "Dai stile ai tuoi argomenti"
+    }
+  ],
+  "editor-tour.layout.description": [
+    {
+      "type": 0,
+      "value": "Mostra la tua mappa come mappa mentale, albero o elenco. Puoi cambiarlo in qualsiasi momento e i tuoi argomenti restano come sono."
+    }
+  ],
+  "editor-tour.layout.title": [
+    {
+      "type": 0,
+      "value": "Scegli un layout"
+    }
+  ],
+  "editor-tour.next": [
+    {
+      "type": 0,
+      "value": "Avanti"
+    }
+  ],
+  "editor-tour.previous": [
+    {
+      "type": 0,
+      "value": "Indietro"
+    }
+  ],
+  "editor-tour.progress": [
+    {
+      "type": 1,
+      "value": "current"
+    },
+    {
+      "type": 0,
+      "value": " di "
+    },
+    {
+      "type": 1,
+      "value": "total"
+    }
+  ],
+  "editor-tour.share.description": [
+    {
+      "type": 0,
+      "value": "Invita altre persone a visualizzare o modificare la tua mappa. Accanto puoi anche stamparla e pubblicarla sul web."
+    }
+  ],
+  "editor-tour.share.title": [
+    {
+      "type": 0,
+      "value": "Condividi la tua mappa"
+    }
+  ],
+  "editor-tour.visualization.description": [
+    {
+      "type": 0,
+      "value": "Ingrandisci, cerca un argomento, espandi o comprimi i rami e presenta la mappa come diapositive. Il pulsante della tastiera elenca tutte le scorciatoie."
+    }
+  ],
+  "editor-tour.visualization.title": [
+    {
+      "type": 0,
+      "value": "Orientati nella mappa"
+    }
+  ],
   "editor.edit-description-mobile": [
     {
       "type": 0,

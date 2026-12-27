@@ -354,6 +354,9 @@ class MockClient implements Client {
       locale: locale ? localeFromStr(locale) : undefined,
       authenticationType: AuthenticationType.DATABASE,
       isAdmin: true, // Mock admin user for testing
+      // A new account: the guided tours start on the first visit, as they do for a real one.
+      // The Playwright specs mark them seen unless a test asks for them (`tourSeen: false`).
+      creationDate: new Date(),
     });
   }
 

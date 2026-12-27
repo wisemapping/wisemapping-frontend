@@ -335,6 +335,128 @@
       "value": "विषय और कनेक्शन शैली"
     }
   ],
+  "editor-tour.add-topics.description": [
+    {
+      "type": 0,
+      "value": "कोई विषय चुना होने पर, चाइल्ड विषय जोड़ने के लिए Tab और सिबलिंग विषय जोड़ने के लिए Enter दबाएँ। विषयों के बीच जाने के लिए तीर कुंजियों का उपयोग करें, और किसी विषय को खिसकाने के लिए उसे ड्रैग करें।"
+    }
+  ],
+  "editor-tour.add-topics.title": [
+    {
+      "type": 0,
+      "value": "अपने विचार जोड़ें"
+    }
+  ],
+  "editor-tour.central-topic.description": [
+    {
+      "type": 0,
+      "value": "हर मैप इसी विषय से आगे बढ़ता है। इसका नाम बदलने के लिए इसे चुनें और टाइप करना शुरू करें, या इसका टेक्स्ट संपादित करने के लिए F2 दबाएँ या डबल-क्लिक करें।"
+    }
+  ],
+  "editor-tour.central-topic.title": [
+    {
+      "type": 0,
+      "value": "आपका केंद्रीय विचार"
+    }
+  ],
+  "editor-tour.close": [
+    {
+      "type": 0,
+      "value": "टूर बंद करें"
+    }
+  ],
+  "editor-tour.done": [
+    {
+      "type": 0,
+      "value": "हो गया"
+    }
+  ],
+  "editor-tour.export.description": [
+    {
+      "type": 0,
+      "value": "अपने मैप को इमेज या PDF, टेक्स्ट या Markdown दस्तावेज़, या ऐसे फ़ॉर्मैट में डाउनलोड करें जिसे दूसरे माइंड-मैपिंग टूल खोल सकें।"
+    }
+  ],
+  "editor-tour.export.title": [
+    {
+      "type": 0,
+      "value": "अपना मैप निर्यात करें"
+    }
+  ],
+  "editor-tour.formatting.description": [
+    {
+      "type": 0,
+      "value": "चुने गए विषयों का रंग, आकार और फ़ॉन्ट बदलें, और आइकन, चित्र, नोट, लिंक और संबंध जोड़ें।"
+    }
+  ],
+  "editor-tour.formatting.title": [
+    {
+      "type": 0,
+      "value": "विषयों को सजाएँ"
+    }
+  ],
+  "editor-tour.layout.description": [
+    {
+      "type": 0,
+      "value": "अपने मैप को माइंडमैप, पेड़ या सूची के रूप में दिखाएँ। आप इसे कभी भी बदल सकते हैं, और आपके विषय वैसे ही रहते हैं।"
+    }
+  ],
+  "editor-tour.layout.title": [
+    {
+      "type": 0,
+      "value": "लेआउट चुनें"
+    }
+  ],
+  "editor-tour.next": [
+    {
+      "type": 0,
+      "value": "आगे"
+    }
+  ],
+  "editor-tour.previous": [
+    {
+      "type": 0,
+      "value": "पीछे"
+    }
+  ],
+  "editor-tour.progress": [
+    {
+      "type": 1,
+      "value": "total"
+    },
+    {
+      "type": 0,
+      "value": " में से "
+    },
+    {
+      "type": 1,
+      "value": "current"
+    }
+  ],
+  "editor-tour.share.description": [
+    {
+      "type": 0,
+      "value": "दूसरों को अपना मैप देखने या संपादित करने के लिए आमंत्रित करें। इसके पास से आप इसे प्रिंट और वेब पर प्रकाशित भी कर सकते हैं।"
+    }
+  ],
+  "editor-tour.share.title": [
+    {
+      "type": 0,
+      "value": "अपना मैप साझा करें"
+    }
+  ],
+  "editor-tour.visualization.description": [
+    {
+      "type": 0,
+      "value": "ज़ूम करें, कोई विषय खोजें, शाखाओं को खोलें या समेटें, और अपने मैप को स्लाइड की तरह प्रस्तुत करें। कीबोर्ड बटन सभी शॉर्टकट दिखाता है।"
+    }
+  ],
+  "editor-tour.visualization.title": [
+    {
+      "type": 0,
+      "value": "अपने मैप में घूमें"
+    }
+  ],
   "editor.edit-description-mobile": [
     {
       "type": 0,

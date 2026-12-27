@@ -239,6 +239,9 @@
   "help.support": {
     "defaultMessage": "サポート"
   },
+  "help.take-tour": {
+    "defaultMessage": "ツアーを開始"
+  },
   "history.no-changes": {
     "defaultMessage": "利用可能な変更はありません"
   },
@@ -376,6 +379,51 @@
   },
   "map.tooltip-add": {
     "defaultMessage": "選択したものにラベルを追加"
+  },
+  "maps-tour.close": {
+    "defaultMessage": "ツアーを閉じる"
+  },
+  "maps-tour.create.description": {
+    "defaultMessage": "ここから新しいマインドマップを作成できます。名前を付けるとエディターで開きます。"
+  },
+  "maps-tour.create.title": {
+    "defaultMessage": "マップを作成"
+  },
+  "maps-tour.done": {
+    "defaultMessage": "完了"
+  },
+  "maps-tour.filters.description": {
+    "defaultMessage": "自分のマップ、お気に入り、共有されたマップ、公開マップだけを表示したり、ラベルで整理したりできます。"
+  },
+  "maps-tour.filters.title": {
+    "defaultMessage": "マップを探す"
+  },
+  "maps-tour.help.description": {
+    "defaultMessage": "ここからサポートを利用でき、このツアーもいつでもやり直せます。"
+  },
+  "maps-tour.help.title": {
+    "defaultMessage": "お困りですか？"
+  },
+  "maps-tour.import.description": {
+    "defaultMessage": "FreeMind、MindManager、XMind、OPML など、ほかのツールで作成したマップを取り込めます。"
+  },
+  "maps-tour.import.title": {
+    "defaultMessage": "マップをインポート"
+  },
+  "maps-tour.list.description": {
+    "defaultMessage": "マップはここに一覧表示されます。開いて編集するか、メニューから共有、複製、ラベル付け、エクスポートができます。"
+  },
+  "maps-tour.list.title": {
+    "defaultMessage": "マイマップ"
+  },
+  "maps-tour.next": {
+    "defaultMessage": "次へ"
+  },
+  "maps-tour.previous": {
+    "defaultMessage": "戻る"
+  },
+  "maps-tour.progress": {
+    "defaultMessage": "{current} / {total}"
   },
   "maps.choose-file": {
     "defaultMessage": "ファイルを選択"

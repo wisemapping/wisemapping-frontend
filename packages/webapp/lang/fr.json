@@ -14,6 +14,54 @@
   "accountinfo.lastname": {
     "defaultMessage": "Nom de famille"
   },
+  "help.take-tour": {
+    "defaultMessage": "Faire la visite"
+  },
+  "maps-tour.close": {
+    "defaultMessage": "Fermer la visite"
+  },
+  "maps-tour.create.description": {
+    "defaultMessage": "Commencez une nouvelle carte mentale ici. Donnez-lui un nom et elle s’ouvre dans l’éditeur."
+  },
+  "maps-tour.create.title": {
+    "defaultMessage": "Créez une carte"
+  },
+  "maps-tour.done": {
+    "defaultMessage": "Terminé"
+  },
+  "maps-tour.filters.description": {
+    "defaultMessage": "Affichez uniquement vos cartes, vos favoris, celles partagées avec vous ou les cartes publiques, et organisez-les avec des étiquettes."
+  },
+  "maps-tour.filters.title": {
+    "defaultMessage": "Retrouvez vos cartes"
+  },
+  "maps-tour.help.description": {
+    "defaultMessage": "Trouvez de l’assistance ici, et refaites cette visite quand vous le souhaitez."
+  },
+  "maps-tour.help.title": {
+    "defaultMessage": "Besoin d’aide ?"
+  },
+  "maps-tour.import.description": {
+    "defaultMessage": "Récupérez des cartes créées avec d’autres outils, comme FreeMind, MindManager, XMind ou des plans OPML."
+  },
+  "maps-tour.import.title": {
+    "defaultMessage": "Importez vos cartes"
+  },
+  "maps-tour.list.description": {
+    "defaultMessage": "Vos cartes sont listées ici. Ouvrez-en une pour la modifier, ou utilisez son menu pour la partager, la dupliquer, l’étiqueter ou l’exporter."
+  },
+  "maps-tour.list.title": {
+    "defaultMessage": "Vos cartes"
+  },
+  "maps-tour.next": {
+    "defaultMessage": "Suivant"
+  },
+  "maps-tour.previous": {
+    "defaultMessage": "Retour"
+  },
+  "maps-tour.progress": {
+    "defaultMessage": "{current} sur {total}"
+  },
   "registration.page-title": {
     "defaultMessage": "Inscription | WiseMapping"
   },

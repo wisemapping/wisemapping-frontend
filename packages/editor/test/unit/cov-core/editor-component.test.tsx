@@ -84,6 +84,12 @@ jest.mock('../../../src/components/outline-editor', () => ({
     <div>{showHelp ? 'outline of the map, with its guide' : 'outline of the map'}</div>
   ),
 }));
+jest.mock('../../../src/components/editor-tour', () => ({
+  __esModule: true,
+  default: ({ onEnd }: { onEnd: (end: string) => void }) => (
+    <button onClick={() => onEnd('completed')}>editor tour</button>
+  ),
+}));
 jest.mock('../../../src/hooks/useDeepLinkFocus', () => ({ useDeepLinkFocus: jest.fn() }));
 jest.mock('../../../src/hooks/useCanvasViewportInsets', () => ({
   useCanvasViewportInsets: jest.fn(),
@@ -145,6 +151,8 @@ const renderEditor = (
     storage?: ReturnType<typeof createThemeStorage>;
     getDeepLink?: (id: number) => string;
     onAction?: jest.Mock;
+    showTour?: boolean;
+    onTourEnd?: jest.Mock;
   } = {},
 ) => {
   const storage = extra.storage ?? createThemeStorage();
@@ -155,6 +163,8 @@ const renderEditor = (
       onAction={onAction}
       themeVariantStorage={storage}
       getDeepLink={extra.getDeepLink}
+      showTour={extra.showTour}
+      onTourEnd={extra.onTourEnd}
     />,
   );
   return { ...view, storage, onAction };
@@ -358,5 +368,62 @@ describe('Editor', () => {
 
     expect(document.body).toHaveAttribute('data-wisemapping-embed-loaded', 'true');
     unmount();
+  });
+});
+
+describe('Editor tour', () => {
+  it('walks the owner of a loaded map through the editor, and reports its end', () => {
+    const { model } = createModel();
+    const onTourEnd = jest.fn();
+    renderEditor(configOf(model), { showTour: true, onTourEnd });
+
+    fireEvent.click(screen.getByRole('button', { name: 'editor tour' }));
+
+    expect(onTourEnd).toHaveBeenCalledWith('completed');
+  });
+
+  it('shows it to an editor of the map too, and copes with a host that does not listen', () => {
+    const { model } = createModel();
+    renderEditor(configOf(model, { mode: 'edition-editor' }), { showTour: true });
+
+    fireEvent.click(screen.getByRole('button', { name: 'editor tour' }));
+
+    expect(screen.getByRole('button', { name: 'editor tour' })).toBeInTheDocument();
+  });
+
+  it('is not shown unless the host asks for it', () => {
+    const { model } = createModel();
+    renderEditor(configOf(model));
+
+    expect(screen.queryByRole('button', { name: 'editor tour' })).not.toBeInTheDocument();
+  });
+
+  it.each([
+    ['the map is still loading', createModel(false).model, {}],
+    ['the app bar is off (an embedded map)', createModel().model, { enableAppBar: false }],
+    ['the map is only viewed', createModel().model, { mode: 'viewonly-private' as const }],
+    ['the map is the showcase', createModel().model, { mode: 'showcase' as const }],
+  ])('is not shown when %s', (_case, model, options) => {
+    renderEditor(configOf(model, options), { showTour: true });
+
+    expect(screen.queryByRole('button', { name: 'editor tour' })).not.toBeInTheDocument();
+  });
+
+  it('is not shown on a phone', () => {
+    const { model } = createModel();
+    const config = configOf(model);
+    Object.defineProperty(config.capability, 'isMobile', { value: true });
+    renderEditor(config, { showTour: true });
+
+    expect(screen.queryByRole('button', { name: 'editor tour' })).not.toBeInTheDocument();
+  });
+
+  it('is not shown on the outline', () => {
+    window.history.pushState({}, '', '/?view=outline');
+    const { model } = createModel();
+    renderEditor(configOf(model), { showTour: true });
+
+    expect(screen.getByText('outline of the map')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'editor tour' })).not.toBeInTheDocument();
   });
 });

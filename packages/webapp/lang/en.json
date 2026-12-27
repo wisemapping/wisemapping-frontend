@@ -1157,6 +1157,9 @@
   "help.support": {
     "defaultMessage": "Support"
   },
+  "help.take-tour": {
+    "defaultMessage": "Take the tour"
+  },
   "history.no-changes": {
     "defaultMessage": "There is no changes available"
   },
@@ -1324,6 +1327,51 @@
   },
   "map.tooltip-add": {
     "defaultMessage": "Add label to selected"
+  },
+  "maps-tour.close": {
+    "defaultMessage": "Close the tour"
+  },
+  "maps-tour.create.description": {
+    "defaultMessage": "Start a new mind map here. Give it a name, and it opens in the editor."
+  },
+  "maps-tour.create.title": {
+    "defaultMessage": "Create a map"
+  },
+  "maps-tour.done": {
+    "defaultMessage": "Done"
+  },
+  "maps-tour.filters.description": {
+    "defaultMessage": "Show only your own maps, your starred ones, those shared with you or the public ones, and organise them with labels."
+  },
+  "maps-tour.filters.title": {
+    "defaultMessage": "Find your maps"
+  },
+  "maps-tour.help.description": {
+    "defaultMessage": "Find support here, and take this tour again whenever you like."
+  },
+  "maps-tour.help.title": {
+    "defaultMessage": "Need help?"
+  },
+  "maps-tour.import.description": {
+    "defaultMessage": "Bring in maps made with other tools, such as FreeMind, MindManager, XMind or OPML outlines."
+  },
+  "maps-tour.import.title": {
+    "defaultMessage": "Import your maps"
+  },
+  "maps-tour.list.description": {
+    "defaultMessage": "Your maps are listed here. Open one to edit it, or use its menu to share, duplicate, label or export it."
+  },
+  "maps-tour.list.title": {
+    "defaultMessage": "Your maps"
+  },
+  "maps-tour.next": {
+    "defaultMessage": "Next"
+  },
+  "maps-tour.previous": {
+    "defaultMessage": "Back"
+  },
+  "maps-tour.progress": {
+    "defaultMessage": "{current} of {total}"
   },
   "maps.auth-required-default-message": {
     "defaultMessage": "You need to sign in to view your maps."
