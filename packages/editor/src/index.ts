@@ -43,6 +43,7 @@ import { useEditor } from './hooks/useEditor';
 import type { EditorConfiguration, EditorOptions } from './hooks/useEditor';
 import type {
   DesignerView,
+  DoneAction,
   PersistenceError,
   PositionType,
   RefreshResult,
@@ -53,6 +54,8 @@ import type {
   Collaboration,
   CollaborationStatus,
   Participant,
+  EditorActivity,
+  ParticipantActivity,
   ParticipantCursor,
 } from './types/Collaboration';
 import type { TourEnd } from './components/guided-tour';
@@ -61,8 +64,11 @@ export type {
   Collaboration,
   CollaborationStatus,
   Participant,
+  EditorActivity,
+  ParticipantActivity,
   ParticipantCursor,
   DesignerView,
+  DoneAction,
   PositionType,
   RefreshResult,
   PersistenceError,

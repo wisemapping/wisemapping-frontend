@@ -20,7 +20,7 @@ import type { Client, IMessage } from '@stomp/stompjs';
 import AppConfig from '../app-config';
 import JwtTokenConfig from '../jwt-token-config';
 import { appLogger as log } from '../../utils/logger';
-import type { ConnectToRoom, Joined, Presence, RoomCursor } from './room';
+import type { ActionMark, ConnectToRoom, Joined, Presence, RoomAction, RoomCursor } from './room';
 
 const HEARTBEAT_MS = 10000;
 const RECONNECT_MS = 1000;
@@ -29,13 +29,27 @@ const MAX_RECONNECT_MS = 30000;
 /** Where the socket never opens (a proxy without WebSocket, an older API), it stops trying. */
 const MAX_FIRST_ATTEMPTS = 4;
 
+/** The server closes the connection on a message over 16 KB: a larger change waits for its save. */
+const MAX_MESSAGE_BYTES = 12 * 1024;
+
 // As the server writes them: what is missing is null.
 type PresenceMessage = Omit<Presence, 'editor'> & { editor: string | null };
-type JoinedMessage = Omit<Joined, 'presence' | 'version'> & {
+type JoinedMessage = Omit<Joined, 'presence' | 'version' | 'liveActions'> & {
   presence: PresenceMessage;
   version: string | null;
+  // An older API does not send it.
+  liveActions?: boolean;
 };
-type RoomMessage = ({ type: 'presence' } & PresenceMessage) | { type: 'saved' };
+type SavedMessage = { type: 'saved'; action?: string | null; version?: string | null };
+type ActivityMessage = {
+  cursorId: string;
+  personId: string;
+  topics: number[];
+  editing: number | null;
+  text: string | null;
+};
+type ActionMessage = Omit<RoomAction, 'base'> & { base: string | null };
+type RoomMessage = ({ type: 'presence' } & PresenceMessage) | SavedMessage;
 type CursorMessage = Omit<RoomCursor, 'position'> & { x: number | null; y: number | null };
 
 const toPresence = ({ version, people, seat, editor }: PresenceMessage): Presence => ({
@@ -44,6 +58,12 @@ const toPresence = ({ version, people, seat, editor }: PresenceMessage): Presenc
   seat,
   editor: editor ?? undefined,
 });
+
+/** `copy:number`, as a save tells it. */
+const toMark = (value: string | null | undefined): ActionMark | undefined => {
+  const [, copy, number] = /^([^:]+):(\d+)$/.exec(value ?? '') ?? [];
+  return copy && number ? { copy, number: Number(number) } : undefined;
+};
 
 const bodyOf = <T>(message: IMessage): T => JSON.parse(message.body) as T;
 
@@ -81,6 +101,12 @@ export const connectToRoom: ConnectToRoom = (mapId, events) => {
     }
   };
 
+  const sendIfSmall = (action: string, body: object) => {
+    if (new Blob([JSON.stringify(body)]).size <= MAX_MESSAGE_BYTES) {
+      send(action, body);
+    }
+  };
+
   const open = async (): Promise<void> => {
     const { Client, ReconnectionTimeMode, TickerStrategy } = await import('@stomp/stompjs');
     if (left) {
@@ -112,7 +138,7 @@ export const connectToRoom: ConnectToRoom = (mapId, events) => {
         if (body.type === 'presence') {
           events.presence(toPresence(body));
         } else if (body.type === 'saved') {
-          events.saved();
+          events.saved({ version: body.version ?? undefined, mark: toMark(body.action) });
         }
       });
       opened.subscribe(`/topic/maps/${mapId}/cursors`, (message) => {
@@ -126,10 +152,24 @@ export const connectToRoom: ConnectToRoom = (mapId, events) => {
       opened.subscribe(`/app/maps/${mapId}/room`, (message) => {
         const joined = bodyOf<JoinedMessage>(message);
         joinedOnce = true;
+        const liveActions = joined.liveActions ?? false;
+        // Only now: a server that does not know a topic closes the connection.
+        if (liveActions) {
+          opened.subscribe(`/topic/maps/${mapId}/actions`, (sent) => {
+            const action = bodyOf<ActionMessage>(sent);
+            events.action({ ...action, base: action.base ?? undefined });
+          });
+          opened.subscribe(`/topic/maps/${mapId}/activity`, (sent) => {
+            const { cursorId, personId, topics, editing, text } = bodyOf<ActivityMessage>(sent);
+            const typing = editing === null ? undefined : { topicId: editing, text: text ?? '' };
+            events.activity({ cursorId, personId, topics, typing });
+          });
+        }
         events.joined({
           ...joined,
           presence: toPresence(joined.presence),
           version: joined.version ?? undefined,
+          liveActions,
         });
       });
     };
@@ -161,6 +201,13 @@ export const connectToRoom: ConnectToRoom = (mapId, events) => {
   return {
     moveCursor: (position) =>
       send('cursor', position ? { x: position.x, y: position.y } : { x: null, y: null }),
+    sendAction: (action) => sendIfSmall('action', action),
+    sendActivity: ({ topics, typing }) =>
+      sendIfSmall('activity', {
+        topics,
+        editing: typing?.topicId ?? null,
+        text: typing?.text ?? null,
+      }),
     claim: () => send('claim'),
     leave: async () => {
       if (!left) {

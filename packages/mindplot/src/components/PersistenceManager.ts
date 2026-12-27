@@ -49,6 +49,8 @@ export type SaveOptions = {
   urgent?: boolean;
   // Other people follow the map as it is edited: sent at most a second after the previous save.
   live?: boolean;
+  // The last change it has, for whoever follows the map: see MindplotWebComponent.followActions.
+  action?: string | undefined;
 };
 
 abstract class PersistenceManager {

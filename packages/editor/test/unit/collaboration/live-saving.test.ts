@@ -173,7 +173,9 @@ describe('saving while other people are on the map', () => {
     const editor = new Editor(component as unknown as MindplotWebComponent);
     expect(editor.getMapVersion()).toBe('v5');
     await expect(editor.refreshMap('7')).resolves.toBe('updated');
-    expect(component.refreshMap).toHaveBeenCalledWith('7');
+    const laterThan = () => [];
+    await editor.refreshMap('7', laterThan);
+    expect(component.refreshMap).toHaveBeenLastCalledWith('7', laterThan);
   });
 
   it('saves nothing more once its changes are abandoned', async () => {

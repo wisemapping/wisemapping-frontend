@@ -29,7 +29,7 @@ import {
   type EditedMap,
 } from '../../../src/classes/collaboration/MapSession';
 import { RETRY_MS } from '../../../src/classes/collaboration/MapRefresher';
-import type { Presence, RoomEvents } from '../../../src/classes/collaboration/room';
+import type { Presence, RoomConnection, RoomEvents } from '../../../src/classes/collaboration/room';
 
 const VIEW = { zoom: 2 } as unknown as DesignerView;
 
@@ -70,11 +70,13 @@ const flushPromises = async () => {
 describe('MapSession', () => {
   let session: MapSession;
   let events: RoomEvents;
-  let connection: { moveCursor: jest.Mock; claim: jest.Mock; leave: jest.Mock };
+  let connection: { [K in keyof RoomConnection]: jest.Mock };
 
   const create = (canEdit = true) => {
     connection = {
       moveCursor: jest.fn(),
+      sendAction: jest.fn(),
+      sendActivity: jest.fn(),
       claim: jest.fn(),
       leave: jest.fn(() => Promise.resolve()),
     };
@@ -90,14 +92,18 @@ describe('MapSession', () => {
     session.start();
   };
 
-  const join = (presence: Presence, version = 'v1', savedByMe = false) =>
-    events.joined({ personId: 'me', cursorId: 'mine', presence, version, savedByMe });
+  const join = (presence: Presence, version = 'v1', savedByMe = false, liveActions = true) =>
+    events.joined({ personId: 'me', cursorId: 'mine', presence, version, savedByMe, liveActions });
+
+  const saved = () => events.saved({ version: undefined, mark: undefined });
 
   const copy = () => session.getState().copy;
   const room = () => session.getState().collaboration;
 
   const refreshMock = () =>
-    jest.fn<Promise<RefreshResult>, [string]>().mockResolvedValue('updated');
+    jest
+      .fn<Promise<RefreshResult>, Parameters<EditedMap['refreshMap']>>()
+      .mockResolvedValue('updated');
 
   const mount = (
     more: Partial<Record<keyof EditedMap, unknown>> = {},
@@ -106,6 +112,8 @@ describe('MapSession', () => {
     const model = {
       isMapLoadded: jest.fn(() => true),
       refreshMap,
+      applyRemoteActions: jest.fn().mockResolvedValue('updated'),
+      followActions: jest.fn(),
       hasUnsavedChanges: jest.fn(() => false),
       getMapVersion: jest.fn((): string | undefined => 'v1'),
       abandonChanges: jest.fn(),
@@ -114,7 +122,16 @@ describe('MapSession', () => {
       ...more,
     };
     session.setModel(model as unknown as EditedMap);
-    return { ...model, refreshMap };
+    const { applyRemoteActions, followActions } = model as Record<string, unknown> as Record<
+      string,
+      jest.Mock
+    >;
+    return {
+      ...model,
+      refreshMap,
+      applyRemoteActions: applyRemoteActions!,
+      followActions: followActions!,
+    };
   };
 
   beforeEach(() => {
@@ -388,11 +405,11 @@ describe('MapSession', () => {
 
     it('updates the map with each save', async () => {
       const model = mount();
-      events.saved();
+      saved();
       await flushPromises();
-      events.saved();
+      saved();
       expect(model.refreshMap).toHaveBeenCalledTimes(2);
-      expect(model.refreshMap).toHaveBeenCalledWith('1');
+      expect(model.refreshMap).toHaveBeenCalledWith('1', expect.any(Function));
     });
 
     it('drops the saves of the time of a download, and downloads the last version after it', async () => {
@@ -402,7 +419,7 @@ describe('MapSession', () => {
         refreshMock().mockImplementation(() => new Promise((resolve) => downloads.push(resolve))),
       );
       for (let i = 2; i < 10; i++) {
-        events.saved();
+        saved();
       }
       expect(model.refreshMap).toHaveBeenCalledTimes(1);
 
@@ -417,7 +434,7 @@ describe('MapSession', () => {
     it('waits for the map to load', () => {
       const isMapLoadded = jest.fn(() => false);
       const model = mount({ isMapLoadded });
-      events.saved();
+      saved();
       expect(model.refreshMap).not.toHaveBeenCalled();
 
       isMapLoadded.mockReturnValue(true);
@@ -428,7 +445,7 @@ describe('MapSession', () => {
     it('tries again later when the server can not be reached', async () => {
       const model = mount();
       model.refreshMap.mockResolvedValueOnce('unreachable');
-      events.saved();
+      saved();
       await flushPromises();
       jest.advanceTimersByTime(RETRY_MS);
       expect(model.refreshMap).toHaveBeenCalledTimes(2);
@@ -437,7 +454,7 @@ describe('MapSession', () => {
     it('opens the map again when it can not be updated', async () => {
       const model = mount();
       model.refreshMap.mockResolvedValueOnce('failed');
-      events.saved();
+      saved();
       await flushPromises();
       expect(copy()).toMatchObject({ generation: 2, editing: false, view: VIEW });
     });
@@ -448,6 +465,147 @@ describe('MapSession', () => {
       join(presenceOf('ana'), 'v5');
       expect(model.refreshMap).toHaveBeenCalledTimes(1);
       expect(copy()?.generation).toBe(1);
+    });
+  });
+
+  describe('following the changes', () => {
+    const action = (number: number, more = {}) =>
+      events.action({
+        copy: 'c',
+        number,
+        action: `change ${number}`,
+        base: 'v1',
+        savedNumber: 0,
+        ...more,
+      });
+
+    beforeEach(() => join(presenceOf('ana')));
+
+    it('shows each one as it comes, from the first after entering', async () => {
+      const model = mount();
+      session.mapLoaded();
+      action(1);
+      await flushPromises();
+      action(2);
+      await flushPromises();
+      expect(model.applyRemoteActions.mock.calls).toEqual([[['change 1']], [['change 2']]]);
+      expect(model.refreshMap).not.toHaveBeenCalled();
+    });
+
+    it('adds to a save those done after it, and never shows one twice', async () => {
+      let download = (_version: string): void => undefined;
+      const later: unknown[] = [];
+      const model = mount(
+        {},
+        refreshMock().mockImplementation(
+          (_id, laterThan) =>
+            new Promise((resolve) => {
+              download = (version) => {
+                later.push(...laterThan(version));
+                resolve('updated');
+              };
+            }),
+        ),
+      );
+      session.mapLoaded();
+      action(1);
+      await flushPromises();
+      events.saved({ version: 'v2', mark: { copy: 'c', number: 1 } });
+      action(2);
+      action(3);
+      download('v2');
+      await flushPromises();
+      expect(later).toEqual(['change 2', 'change 3']);
+      expect(model.applyRemoteActions).toHaveBeenCalledTimes(1);
+
+      action(4);
+      await flushPromises();
+      expect(model.applyRemoteActions).toHaveBeenLastCalledWith(['change 4']);
+    });
+
+    it('waits for a save after one that could not be shown', async () => {
+      const model = mount();
+      session.mapLoaded();
+      model.applyRemoteActions.mockResolvedValueOnce('behind');
+      action(1);
+      await flushPromises();
+      action(2);
+      await flushPromises();
+      expect(model.applyRemoteActions).toHaveBeenCalledTimes(1);
+
+      model.refreshMap.mockImplementation(async (_id, laterThan) => {
+        expect(laterThan('v2')).toEqual(['change 2']);
+        return 'updated';
+      });
+      events.saved({ version: 'v2', mark: { copy: 'c', number: 1 } });
+      await flushPromises();
+      expect(model.refreshMap).toHaveBeenCalledTimes(1);
+      expect(copy()?.generation).toBe(1);
+    });
+
+    it('opens the map again when a change breaks it', async () => {
+      const model = mount();
+      session.mapLoaded();
+      model.applyRemoteActions.mockResolvedValueOnce('failed');
+      action(1);
+      await flushPromises();
+      expect(copy()).toMatchObject({ generation: 2, editing: false });
+    });
+  });
+
+  describe('telling the changes', () => {
+    const teller = (model: { followActions: jest.Mock }) => model.followActions.mock.lastCall?.[0];
+
+    it('tells them only with somebody else on the map', () => {
+      join(presenceOf('me', { alone: true }));
+      const model = mount();
+      expect(teller(model)).toBeUndefined();
+
+      events.presence(presenceOf('me'));
+      teller(model)('done');
+      expect(connection.sendAction).toHaveBeenCalledWith('done');
+
+      events.presence(presenceOf('me', { alone: true }));
+      expect(teller(model)).toBeUndefined();
+    });
+
+    it('tells nothing as a viewer, nor to a server that does not pass them on', () => {
+      join(presenceOf('ana'));
+      expect(teller(mount())).toBeUndefined();
+
+      create();
+      join(presenceOf('me'), 'v1', false, false);
+      expect(teller(mount())).toBeUndefined();
+      room()?.sendActivity({ topics: [1], typing: undefined });
+      expect(connection.sendActivity).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('what the editor is doing', () => {
+    const typing = { topicId: 3, text: 'Dra' };
+
+    it('is told while somebody sees it, and again to whoever comes', () => {
+      join(presenceOf('me', { alone: true }));
+      room()?.sendActivity({ topics: [3], typing });
+      expect(connection.sendActivity).not.toHaveBeenCalled();
+
+      events.presence(presenceOf('me'));
+      expect(connection.sendActivity.mock.calls).toEqual([[{ topics: [3], typing }]]);
+      room()?.sendActivity({ topics: [4], typing: undefined });
+      expect(connection.sendActivity).toHaveBeenCalledTimes(2);
+    });
+
+    it('is shown, and taken off when the connection is lost', () => {
+      join(presenceOf('ana'));
+      const activity = { cursorId: 'hers', personId: 'ana', topics: [3], typing };
+      events.activity(activity);
+      events.activity({ ...activity, cursorId: 'mine', personId: 'me' });
+      const listener = jest.fn();
+      room()?.subscribeActivity(listener);
+      expect(listener.mock.calls).toEqual([[activity]]);
+
+      events.disconnected();
+      expect(listener).toHaveBeenLastCalledWith({ ...activity, topics: [], typing: undefined });
     });
   });
 

@@ -78,6 +78,8 @@ import type { ThemeVariant } from './theme/Theme';
 import type Theme from './theme/Theme';
 import type ChangeEvent from './layout/ChangeEvent';
 import type { ModelUpdateEvent } from './DesignerUndoManager';
+import type { ActionDoneEvent } from './ActionDispatcher';
+import { playActions } from './remote/RemoteAction';
 import HTMLTopicSelected from './HTMLTopicSelected';
 import { hasShortcutModifier, isContextMenuPress } from './util/platform';
 
@@ -124,9 +126,18 @@ type LastFit = {
 /** The payload of 'featureEdit': open the link or note editor of a topic, or close it. */
 export type FeatureEditEvent = { event: 'link' | 'note'; topic: Topic } | { event: 'close' };
 
+/** The topic whose text is being typed, and the text so far. */
+export type Typing = { topicId: number; text: string };
+
+export type TypingEvent = { typing: Typing | undefined };
+
 /** The events a designer fires to its host (the editor) and their payloads. */
 export type DesignerEvents = {
   modelUpdate: ModelUpdateEvent;
+  /** Follows each 'modelUpdate' of a command, once it is complete. See setActionsFollowed. */
+  actionDone: ActionDoneEvent;
+  /** The text of a topic is being typed on the map, or not any more. It is not a change yet. */
+  textEdit: TypingEvent;
   featureEdit: FeatureEditEvent;
   onfocus: void;
   onblur: void;
@@ -238,6 +249,9 @@ class Designer extends EventDispispatcher<DesignerEvents> {
     const me = this;
     this._actionDispatcher.addEvent('modelUpdate', (event) => {
       me.fireEvent('modelUpdate', event);
+    });
+    this._actionDispatcher.addEvent('actionDone', (event) => {
+      me.fireEvent('actionDone', event);
     });
 
     ActionDispatcher.setInstance(this._actionDispatcher);
@@ -1378,6 +1392,41 @@ class Designer extends EventDispispatcher<DesignerEvents> {
     } catch (error) {
       return Promise.reject(error);
     }
+  }
+
+  /**
+   * Shows changes that the editor of the map has just done and are not saved yet, as
+   * applyRemoteChanges does with a saved version.
+   * @return rejects with a RemoteActionError, and the map as it was, if they are not changes on the
+   * map there is now: the next saved version has them. With another error, as applyRemoteChanges.
+   */
+  async applyRemoteActions(actions: readonly unknown[]): Promise<void> {
+    if (this._disposed) {
+      return;
+    }
+    if (!this._remoteChanges) {
+      throw new Error('No map is loaded in the designer.');
+    }
+    // During a presentation the last version is not on the canvas yet.
+    const latest = this._pendingRemote?.next ?? this._remoteChanges.getLatest();
+    await this.applyRemoteChanges(playActions(latest, actions));
+  }
+
+  /**
+   * Shows the text that the editor of the map is typing in a topic, or takes it off. The map does
+   * not change: what is applied next replaces it. Not during a presentation.
+   */
+  showTyping(typing: Typing | undefined): void {
+    if (!this._disposed) {
+      this._remoteChanges?.showTyping(this._presentation ? undefined : typing);
+    }
+  }
+
+  /**
+   * Whether other people follow the map as it is edited: 'actionDone' then describes each change.
+   */
+  setActionsFollowed(followed: boolean): void {
+    this._actionDispatcher.setActionsFollowed(followed);
   }
 
   /**

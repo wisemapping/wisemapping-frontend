@@ -67,9 +67,9 @@ export type {
 };
 
 export type { default as LayoutEventBusType, LayoutEvents } from './components/LayoutEventBusType';
-export type { RefreshResult } from './components/MindplotWebComponent';
+export type { DoneAction, RefreshResult } from './components/MindplotWebComponent';
 export type { default as PositionType } from './components/PositionType';
-export type { DesignerEvents, FeatureEditEvent, TopicBranch } from './components/Designer';
+export type { DesignerEvents, FeatureEditEvent, TopicBranch, Typing } from './components/Designer';
 export type { ModelUpdateEvent } from './components/DesignerUndoManager';
 export type { LayoutType, OrientationType } from './components/layout/LayoutType';
 export type { FontStyleType } from './components/FontStyleType';

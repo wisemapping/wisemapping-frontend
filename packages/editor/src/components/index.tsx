@@ -50,6 +50,7 @@ import OutlineVisualizationToolbar from './visualization-toolbar/outline-toolbar
 import EditorTour from './editor-tour';
 import type { TourEnd } from './guided-tour';
 import type { Collaboration } from '../types/Collaboration';
+import ActivityLayer from './collaboration/ActivityLayer';
 import CursorLayer from './collaboration/CursorLayer';
 import Participants from './collaboration/Participants';
 import RoomNotice from './collaboration/RoomNotice';
@@ -297,7 +298,10 @@ const EditorContent = ({
             </>
           )}
           {collaboration && designer && loaded && view === 'map' && !presenting && (
-            <CursorLayer designer={designer} collaboration={collaboration} cursors={cursors} />
+            <>
+              <ActivityLayer designer={designer} collaboration={collaboration} />
+              <CursorLayer designer={designer} collaboration={collaboration} cursors={cursors} />
+            </>
           )}
           {collaboration && loaded && !presenting && <RoomNotice collaboration={collaboration} />}
           {outlineAvailable && <ViewSwitch view={view} onChange={setView} />}

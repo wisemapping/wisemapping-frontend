@@ -19,10 +19,14 @@
 import type {
   Collaboration,
   DesignerView,
+  DoneAction,
+  EditorActivity,
+  ParticipantActivity,
   ParticipantCursor,
   PositionType,
 } from '@wisemapping/editor';
 import type { ConnectToRoom, Joined, Presence, RoomConnection, RoomCursor } from './room';
+import { ActionLog } from './ActionLog';
 import { MapRefresher, type FollowedMap } from './MapRefresher';
 
 /** How long to wait for the room before the map is opened without it. */
@@ -40,7 +44,7 @@ export const BECAME_EDITOR_MS = 8000;
 /** What the session asks of the editor of the map (its model). */
 export type EditedMap = FollowedMap & {
   hasUnsavedChanges: () => boolean;
-  getMapVersion: () => string | undefined;
+  followActions: (listener: ((action: DoneAction) => void) | undefined) => void;
   abandonChanges: () => void;
   flushPendingChangesOnce: () => Promise<void>;
   getDesigner: () => { captureView: () => DesignerView };
@@ -103,6 +107,9 @@ export class MapSession {
 
   private refresher: MapRefresher | undefined;
 
+  /** What the editor did, for the view to show it. */
+  private readonly log = new ActionLog();
+
   private state: SessionState = { copy: undefined, collaboration: undefined };
 
   private leaving: Promise<void> | undefined;
@@ -117,6 +124,14 @@ export class MapSession {
   private lastCursor: { position: PositionType | undefined; at: number } | undefined;
 
   private cursorSentAt = 0;
+
+  private readonly activityListeners = new Set<(activity: ParticipantActivity) => void>();
+
+  /** What the editor was last doing. */
+  private activity: ParticipantActivity | undefined;
+
+  /** What the user was last doing, as the editor: told again to whoever comes. */
+  private lastActivity: EditorActivity | undefined;
 
   /** The user pressed the button to edit: they need not be told that they are the editor. */
   private askedToEdit = false;
@@ -142,8 +157,19 @@ export class MapSession {
     this.connection = this.options.connect(this.options.mapId, {
       joined: (joined) => this.onJoined(joined),
       presence: (presence) => this.onPresence(presence),
-      saved: () => this.refresher?.request(),
+      saved: (save) => {
+        this.log.addSave(save);
+        this.refresher?.request();
+      },
+      action: (action) => {
+        // The editor receives their own too.
+        if (this.refresher) {
+          this.log.addAction(action);
+          this.refresher.actionsCame();
+        }
+      },
       cursor: (cursor) => this.onCursor(cursor),
+      activity: (activity) => this.onActivity(activity),
       disconnected: () => this.onDisconnected(),
       closed: () => this.onClosed(),
     });
@@ -181,8 +207,29 @@ export class MapSession {
     this.refresher?.stop();
     this.refresher =
       model && this.copy && !this.copy.editing
-        ? new MapRefresher(model, String(this.options.mapId), () => this.open(false))
+        ? new MapRefresher(model, String(this.options.mapId), this.log, () => this.open(false))
         : undefined;
+    this.tellActions();
+  }
+
+  /** Alone on the map nobody is told: it is saved as it always was. */
+  private tellActions(): void {
+    this.model?.followActions(
+      this.isFollowed() ? (action) => this.connection?.sendAction(action) : undefined,
+    );
+  }
+
+  /** Whether there is somebody to see what the user does as the editor. */
+  private isFollowed(): boolean {
+    const { copy, joined, presence } = this;
+    return (
+      copy !== undefined &&
+      copy.editing &&
+      !copy.outdated &&
+      joined !== undefined &&
+      joined.liveActions &&
+      (presence?.people.length ?? 0) > 1
+    );
   }
 
   /** The current copy has loaded its map. */
@@ -220,6 +267,32 @@ export class MapSession {
       this.cursorListeners.delete(listener);
     };
   };
+
+  private readonly sendActivity = (activity: EditorActivity): void => {
+    this.lastActivity = activity;
+    if (this.isFollowed()) {
+      this.connection?.sendActivity(activity);
+    }
+  };
+
+  private readonly subscribeActivity = (
+    listener: (activity: ParticipantActivity) => void,
+  ): (() => void) => {
+    this.activityListeners.add(listener);
+    if (this.activity) {
+      listener(this.activity);
+    }
+    return () => {
+      this.activityListeners.delete(listener);
+    };
+  };
+
+  private onActivity(activity: ParticipantActivity): void {
+    if (activity.cursorId !== this.joined?.cursorId) {
+      this.activity = activity;
+      this.activityListeners.forEach((listener) => listener(activity));
+    }
+  }
 
   private onJoined(joined: Joined): void {
     window.clearTimeout(this.joinTimer);
@@ -273,14 +346,15 @@ export class MapSession {
       this.askedToEdit = false;
     }
 
-    // Whoever comes sees the pointer where it is, without waiting for it to move.
-    const { lastCursor } = this;
-    if (
-      lastCursor?.position &&
-      Date.now() - lastCursor.at < ALONE_CURSOR_MS &&
-      presence.people.some(({ id }) => !known.includes(id))
-    ) {
-      this.connection?.moveCursor(lastCursor.position);
+    // Whoever comes sees the pointer where it is, and what is being done, without waiting for more.
+    const { lastCursor, lastActivity } = this;
+    if (presence.people.some(({ id }) => !known.includes(id))) {
+      if (lastCursor?.position && Date.now() - lastCursor.at < ALONE_CURSOR_MS) {
+        this.connection?.moveCursor(lastCursor.position);
+      }
+      if (lastActivity) {
+        this.sendActivity(lastActivity);
+      }
     }
   }
 
@@ -313,6 +387,9 @@ export class MapSession {
   }
 
   private hideCursors(): void {
+    if (this.activity) {
+      this.onActivity({ ...this.activity, topics: [], typing: undefined });
+    }
     [...this.cursors.values()].forEach((cursor) => {
       this.onCursor({ ...cursor, position: undefined });
     });
@@ -407,6 +484,7 @@ export class MapSession {
   }
 
   private changed(): void {
+    this.tellActions();
     this.state = { copy: this.copy, collaboration: this.describe() };
     this.listeners.forEach((listener) => listener());
   }
@@ -433,6 +511,8 @@ export class MapSession {
       loadLatest: this.loadLatest,
       sendCursor: this.sendCursor,
       subscribeCursors: this.subscribeCursors,
+      sendActivity: this.sendActivity,
+      subscribeActivity: this.subscribeActivity,
     };
   }
 }
