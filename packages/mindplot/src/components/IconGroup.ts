@@ -28,11 +28,13 @@ import type Designer from './Designer';
 import type FeatureType from './model/FeatureType';
 
 const ORDER_BY_TYPE: Record<FeatureType, number> = {
+  // The progress of a task comes first, as a checkbox does in a list.
+  task: 0,
   // Emoji icons come from the same icon picker as image icons, so they share their slot
-  icon: 0,
-  eicon: 0,
-  note: 1,
-  link: 2,
+  icon: 1,
+  eicon: 1,
+  note: 2,
+  link: 3,
 };
 
 class IconGroup {
@@ -92,7 +94,7 @@ class IconGroup {
       width,
       height,
     };
-    this._resize(this._icons.length);
+    this._resize();
   }
 
   addIcon(icon: Icon, remove: boolean): void {
@@ -116,11 +118,9 @@ class IconGroup {
     this._icons.splice(index, 0, icon);
 
     // Add the new node and the ones after it back ...
-    this._resize(this._icons.length);
-    [icon, ...following].forEach((i, offset) => {
-      this.positionIcon(i, index + offset);
-      this._group.append(i.getElement());
-    });
+    this._resize();
+    this._positionIcons();
+    [icon, ...following].forEach((i) => this._group.append(i.getElement()));
 
     // Register event for the group ..
     if (remove) {
@@ -159,21 +159,16 @@ class IconGroup {
     $assert(featureModel, 'featureModel can not be null');
 
     const icon = this._findIconFromModel(featureModel);
-    this._removeIcon(icon);
+    this.removeIcon(icon);
   }
 
-  private _removeIcon(icon: Icon): void {
+  removeIcon(icon: Icon): void {
     this._removeTip.close(0);
     this._group.removeChild(icon.getElement());
 
     this._icons = this._icons.filter((i) => i !== icon);
-    this._resize(this._icons.length);
-    const me = this;
-
-    // Add all again ...
-    this._icons.forEach((elem, i) => {
-      me.positionIcon(elem, i);
-    });
+    this._resize();
+    this._positionIcons();
   }
 
   /** */
@@ -192,20 +187,27 @@ class IconGroup {
     });
   }
 
-  private _resize(iconsLength: number): void {
-    if (this._iconSize) {
-      this._group.setSize(iconsLength * this._iconSize.width, this._iconSize.height);
+  /** The room an icon takes in the group, its padding included. */
+  private static _widthOf(icon: Icon): number {
+    return (icon.getWidth?.() ?? ImageIcon.SIZE) + IconGroup.ICON_PADDING * 2;
+  }
 
+  private _resize(): void {
+    if (this._iconSize) {
       const iconSize = ImageIcon.SIZE + IconGroup.ICON_PADDING * 2;
-      this._group.setCoordSize(iconsLength * iconSize, iconSize);
+      const width = this._icons.reduce((sum, icon) => sum + IconGroup._widthOf(icon), 0);
+      this._group.setSize((width / iconSize) * this._iconSize.width, this._iconSize.height);
+      this._group.setCoordSize(width, iconSize);
     }
   }
 
-  private positionIcon(icon: Icon, order: number): void {
-    const iconSize = ImageIcon.SIZE + IconGroup.ICON_PADDING * 2;
-    icon
-      .getElement()
-      .setPosition(iconSize * order + IconGroup.ICON_PADDING, IconGroup.ICON_PADDING);
+  /** Puts the icons one after the other. */
+  private _positionIcons(): void {
+    let x = 0;
+    this._icons.forEach((icon) => {
+      icon.getElement().setPosition(x + IconGroup.ICON_PADDING, IconGroup.ICON_PADDING);
+      x += IconGroup._widthOf(icon);
+    });
   }
 
   appendTo(group: Group): void {

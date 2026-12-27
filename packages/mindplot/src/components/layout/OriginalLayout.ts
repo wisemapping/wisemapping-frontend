@@ -119,7 +119,7 @@ class OriginalLayout extends AbstractLayout {
    * changes nothing moves nothing.
    */
   private layoutChildren(node: Node, heightById: Map<number, number>, pass: LayoutPass): void {
-    const children = this._treeSet.getChildren(node);
+    const children = this._treeSet.getShownChildren(node);
     if (children.length === 0) {
       return;
     }
@@ -164,7 +164,7 @@ class OriginalLayout extends AbstractLayout {
     const childHeight = child.getSize().height;
 
     // The start of a sub-branch: a child with siblings and a single child of its own.
-    const isStartOfSubBranch = hasSiblings && this._treeSet.getChildren(child).length === 1;
+    const isStartOfSubBranch = hasSiblings && this._treeSet.getShownChildren(child).length === 1;
     if (isStartOfSubBranch && OriginalLayout._branchIsTaller(child, heightById)) {
       if (this._treeSet.hasSinglePathToSingleLeaf(child)) {
         offset =

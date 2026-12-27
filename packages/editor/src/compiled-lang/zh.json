@@ -323,6 +323,12 @@
       "value": "关系样式"
     }
   ],
+  "editor-panel.tooltip-task": [
+    {
+      "type": 0,
+      "value": "任务"
+    }
+  ],
   "editor-panel.tooltip-topic-font-style": [
     {
       "type": 0,
@@ -863,6 +869,16 @@
       "value": "折叠"
     }
   ],
+  "outline-editor.due": [
+    {
+      "type": 0,
+      "value": "截止日期："
+    },
+    {
+      "type": 1,
+      "value": "date"
+    }
+  ],
   "outline-editor.expand": [
     {
       "type": 0,
@@ -953,6 +969,16 @@
     {
       "type": 0,
       "value": "打开笔记"
+    }
+  ],
+  "outline-editor.overdue": [
+    {
+      "type": 0,
+      "value": "已逾期："
+    },
+    {
+      "type": 1,
+      "value": "date"
     }
   ],
   "outline-editor.placeholder": [
@@ -1527,6 +1553,12 @@
       "value": "鼠标点击"
     }
   ],
+  "shortcut-help-pane.toggle-task": [
+    {
+      "type": 0,
+      "value": "将主题设为任务，或取消任务"
+    }
+  ],
   "shortcut-help-pane.undo": [
     {
       "type": 0,
@@ -1555,6 +1587,46 @@
     {
       "type": 0,
       "value": "用滚轮放大或缩小"
+    }
+  ],
+  "task-editor.close": [
+    {
+      "type": 0,
+      "value": "关闭"
+    }
+  ],
+  "task-editor.derived": [
+    {
+      "type": 0,
+      "value": "其进度由子主题计算得出。"
+    }
+  ],
+  "task-editor.due-date": [
+    {
+      "type": 0,
+      "value": "截止日期"
+    }
+  ],
+  "task-editor.is-task": [
+    {
+      "type": 0,
+      "value": "任务"
+    }
+  ],
+  "task-editor.priority": [
+    {
+      "type": 0,
+      "value": "优先级"
+    }
+  ],
+  "task-editor.priority-value": [
+    {
+      "type": 0,
+      "value": "优先级 "
+    },
+    {
+      "type": 1,
+      "value": "value"
     }
   ],
   "theme-editor.accept": [
@@ -1895,6 +1967,12 @@
       "value": "在导图中查找"
     }
   ],
+  "visualization-toolbar.tooltip-hide-completed": [
+    {
+      "type": 0,
+      "value": "隐藏已完成的主题"
+    }
+  ],
   "visualization-toolbar.tooltip-keyboard": [
     {
       "type": 0,
@@ -1905,6 +1983,12 @@
     {
       "type": 0,
       "value": "演示"
+    }
+  ],
+  "visualization-toolbar.tooltip-show-completed": [
+    {
+      "type": 0,
+      "value": "显示已完成的主题"
     }
   ],
   "visualization-toolbar.tooltip-switch-to-dark": [

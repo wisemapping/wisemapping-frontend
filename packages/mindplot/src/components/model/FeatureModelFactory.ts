@@ -25,6 +25,7 @@ import type FeatureModel from './FeatureModel';
 import type FeatureType from './FeatureType';
 import { type FeatureByType } from './FeatureType';
 import EmojiIconModel from './EmojiIconModel';
+import TaskModel from './TaskModel';
 
 interface NodeById {
   id: FeatureType;
@@ -48,6 +49,10 @@ class FeatureModelFactory {
     {
       id: 'note',
       model: NoteModel,
+    },
+    {
+      id: 'task',
+      model: TaskModel,
     },
   ];
 

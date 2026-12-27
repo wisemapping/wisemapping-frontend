@@ -386,6 +386,9 @@
   "editor-panel.tooltip-relationship-style": {
     "defaultMessage": "Style de relation"
   },
+  "editor-panel.tooltip-task": {
+    "defaultMessage": "Tâche"
+  },
   "editor-panel.tooltip-unified-styling": {
     "defaultMessage": "Style des nœuds et des connexions"
   },
@@ -779,8 +782,29 @@
   "shortcut-help-pane.zoom-wheel": {
     "defaultMessage": "Zoomer ou dézoomer avec la molette"
   },
+  "task-editor.close": {
+    "defaultMessage": "Fermer"
+  },
+  "task-editor.derived": {
+    "defaultMessage": "Sa progression est calculée à partir de ses sous-sujets."
+  },
+  "task-editor.due-date": {
+    "defaultMessage": "Échéance"
+  },
+  "task-editor.is-task": {
+    "defaultMessage": "Tâche"
+  },
+  "task-editor.priority": {
+    "defaultMessage": "Priorité"
+  },
+  "task-editor.priority-value": {
+    "defaultMessage": "Priorité {value}"
+  },
   "visualization-toolbar.tooltip-find-in-map": {
     "defaultMessage": "Rechercher dans la carte"
+  },
+  "visualization-toolbar.tooltip-hide-completed": {
+    "defaultMessage": "Masquer les sujets terminés"
   },
   "find-in-map.placeholder": {
     "defaultMessage": "Rechercher un nœud..."
@@ -812,6 +836,9 @@
   "outline-editor.collapse": {
     "defaultMessage": "Réduire"
   },
+  "outline-editor.due": {
+    "defaultMessage": "Échéance : {date}"
+  },
   "outline-editor.expand": {
     "defaultMessage": "Développer"
   },
@@ -835,6 +862,9 @@
   },
   "outline-editor.open-note": {
     "defaultMessage": "Ouvrir la note"
+  },
+  "outline-editor.overdue": {
+    "defaultMessage": "En retard : {date}"
   },
   "outline-editor.placeholder": {
     "defaultMessage": "Saisissez un sujet"
@@ -922,5 +952,11 @@
   },
   "visualization-toolbar.tooltip-present": {
     "defaultMessage": "Présenter"
+  },
+  "visualization-toolbar.tooltip-show-completed": {
+    "defaultMessage": "Afficher les sujets terminés"
+  },
+  "shortcut-help-pane.toggle-task": {
+    "defaultMessage": "Transformer le nœud en tâche, ou annuler"
   }
 }

@@ -186,6 +186,7 @@ describe('feature models (BL4-20)', () => {
       link: { url: 'http://example.com' },
       icon: { id: 'face_plain' },
       eicon: { id: '😐' },
+      task: { progress: '50' },
     };
     (Object.keys(attributes) as FeatureType[]).forEach((type) => {
       const model = FeatureModelFactory.createModel(type, attributes[type]);

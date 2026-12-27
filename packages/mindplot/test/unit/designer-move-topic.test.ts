@@ -28,6 +28,7 @@ type Stub = {
   getOrder(): number | undefined;
   getParent(): Topic | undefined;
   getChildren(): Topic[];
+  isInHiddenBranch(): boolean;
   isCentralTopic(): boolean;
   getPosition(): { x: number; y: number };
   getOrientation(): string;
@@ -47,6 +48,7 @@ const node = (
     getOrder: () => options.order,
     getParent: () => state.parent as unknown as Topic | undefined,
     getChildren: () => state.children as unknown as Topic[],
+    isInHiddenBranch: () => false,
     isCentralTopic: () => options.central ?? false,
     getPosition: () => options.position ?? { x: 10, y: 20 },
     // Tree layout: the fixtures use contiguous orders under the central topic,

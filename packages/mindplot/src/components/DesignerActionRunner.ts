@@ -44,6 +44,7 @@ class DesignerActionRunner {
     $assert(command, 'command can not be null');
     command.execute(this._context);
     this._undoManager.enqueue(command);
+    this._context.designer.refreshTaskIcons();
     this.fireChangeEvent();
     this._context.designer.getLayoutEventBus().fireEvent('forceLayout');
   }
@@ -59,6 +60,7 @@ class DesignerActionRunner {
       return;
     }
     this._undoManager.execUndo(this._context);
+    this._context.designer.refreshTaskIcons();
     this.fireChangeEvent();
     this._context.designer.getLayoutEventBus().fireEvent('forceLayout');
   }
@@ -72,6 +74,7 @@ class DesignerActionRunner {
       return;
     }
     this._undoManager.execRedo(this._context);
+    this._context.designer.refreshTaskIcons();
     this.fireChangeEvent();
     this._context.designer.getLayoutEventBus().fireEvent('forceLayout');
   }

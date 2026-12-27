@@ -383,6 +383,9 @@
   "editor-panel.tooltip-relationship-style": {
     "defaultMessage": "Стиль зв'язку"
   },
+  "editor-panel.tooltip-task": {
+    "defaultMessage": "Завдання"
+  },
   "editor-panel.tooltip-unified-styling": {
     "defaultMessage": "Стиль теми та з'єднань"
   },
@@ -779,8 +782,29 @@
   "shortcut-help-pane.zoom-wheel": {
     "defaultMessage": "Масштабування коліщатком"
   },
+  "task-editor.close": {
+    "defaultMessage": "Закрити"
+  },
+  "task-editor.derived": {
+    "defaultMessage": "Прогрес обчислюється за підтемами."
+  },
+  "task-editor.due-date": {
+    "defaultMessage": "Термін"
+  },
+  "task-editor.is-task": {
+    "defaultMessage": "Завдання"
+  },
+  "task-editor.priority": {
+    "defaultMessage": "Пріоритет"
+  },
+  "task-editor.priority-value": {
+    "defaultMessage": "Пріоритет {value}"
+  },
   "visualization-toolbar.tooltip-find-in-map": {
     "defaultMessage": "Пошук на карті"
+  },
+  "visualization-toolbar.tooltip-hide-completed": {
+    "defaultMessage": "Приховати завершені теми"
   },
   "find-in-map.placeholder": {
     "defaultMessage": "Знайти тему..."
@@ -812,6 +836,9 @@
   "outline-editor.collapse": {
     "defaultMessage": "Згорнути"
   },
+  "outline-editor.due": {
+    "defaultMessage": "Термін: {date}"
+  },
   "outline-editor.expand": {
     "defaultMessage": "Розгорнути"
   },
@@ -835,6 +862,9 @@
   },
   "outline-editor.open-note": {
     "defaultMessage": "Відкрити нотатку"
+  },
+  "outline-editor.overdue": {
+    "defaultMessage": "Прострочено: {date}"
   },
   "outline-editor.placeholder": {
     "defaultMessage": "Введіть тему"
@@ -922,5 +952,11 @@
   },
   "visualization-toolbar.tooltip-present": {
     "defaultMessage": "Показати презентацію"
+  },
+  "visualization-toolbar.tooltip-show-completed": {
+    "defaultMessage": "Показати завершені теми"
+  },
+  "shortcut-help-pane.toggle-task": {
+    "defaultMessage": "Зробити тему завданням або скасувати це"
   }
 }

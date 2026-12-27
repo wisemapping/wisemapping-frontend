@@ -383,6 +383,9 @@
   "editor-panel.tooltip-relationship-style": {
     "defaultMessage": "Estilo de relacionamento"
   },
+  "editor-panel.tooltip-task": {
+    "defaultMessage": "Tarefa"
+  },
   "editor-panel.tooltip-unified-styling": {
     "defaultMessage": "Estilo de tópico e conexões"
   },
@@ -779,8 +782,29 @@
   "shortcut-help-pane.zoom-wheel": {
     "defaultMessage": "Ampliar ou reduzir com a roda"
   },
+  "task-editor.close": {
+    "defaultMessage": "Fechar"
+  },
+  "task-editor.derived": {
+    "defaultMessage": "O progresso é calculado a partir dos subtópicos."
+  },
+  "task-editor.due-date": {
+    "defaultMessage": "Prazo"
+  },
+  "task-editor.is-task": {
+    "defaultMessage": "Tarefa"
+  },
+  "task-editor.priority": {
+    "defaultMessage": "Prioridade"
+  },
+  "task-editor.priority-value": {
+    "defaultMessage": "Prioridade {value}"
+  },
   "visualization-toolbar.tooltip-find-in-map": {
     "defaultMessage": "Procurar no mapa"
+  },
+  "visualization-toolbar.tooltip-hide-completed": {
+    "defaultMessage": "Ocultar tópicos concluídos"
   },
   "find-in-map.placeholder": {
     "defaultMessage": "Procurar tópico..."
@@ -812,6 +836,9 @@
   "outline-editor.collapse": {
     "defaultMessage": "Recolher"
   },
+  "outline-editor.due": {
+    "defaultMessage": "Prazo: {date}"
+  },
   "outline-editor.expand": {
     "defaultMessage": "Expandir"
   },
@@ -835,6 +862,9 @@
   },
   "outline-editor.open-note": {
     "defaultMessage": "Abrir a nota"
+  },
+  "outline-editor.overdue": {
+    "defaultMessage": "Atrasada: {date}"
   },
   "outline-editor.placeholder": {
     "defaultMessage": "Digite um tópico"
@@ -922,5 +952,11 @@
   },
   "visualization-toolbar.tooltip-present": {
     "defaultMessage": "Apresentar"
+  },
+  "visualization-toolbar.tooltip-show-completed": {
+    "defaultMessage": "Mostrar tópicos concluídos"
+  },
+  "shortcut-help-pane.toggle-task": {
+    "defaultMessage": "Tornar o tópico uma tarefa, ou desfazer"
   }
 }

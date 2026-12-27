@@ -18,10 +18,12 @@
 import { describe, expect, test } from '@jest/globals';
 import XMindImporter, {
   XMIND_MARKER_EMOJIS,
+  XMIND_MARKER_PROGRESS,
   XMIND_MARKER_SVG_ICONS,
 } from '../../../src/components/import/XMindImporter';
 import NodeModel from '../../../src/components/model/NodeModel';
 import Mindmap from '../../../src/components/model/Mindmap';
+import type { FeatureAttributes } from '../../../src/components/model/FeatureModel';
 import { ownEntry } from '../../../src/components/import/support/IconEmoji';
 
 // The private icon mappers under test.
@@ -199,14 +201,20 @@ describe('XMind marker mapping', () => {
   const mapper = (): IconMapper => new XMindImporter('') as unknown as IconMapper;
   const mapIcon = (iconId: string): string => mapper().mapXMindIconToEmojiIcon(iconId);
 
-  // The icon feature a marker is imported as.
-  const importedIcon = (iconId: string): { type: string; id: unknown } => {
+  // The feature a marker is imported as.
+  const importedFeature = (iconId: string): { type: string; attributes: FeatureAttributes } => {
     const topic = new NodeModel('MainTopic', new Mindmap('icons'), 1);
     mapper().addIcon(topic, iconId);
     const features = topic.getFeatures();
     expect(features).toHaveLength(1);
     const [feature] = features;
-    return { type: feature?.getType() ?? '', id: feature?.getAttribute('id') };
+    return { type: feature?.getType() ?? '', attributes: feature?.getAttributes() ?? {} };
+  };
+
+  // The same, for an icon.
+  const importedIcon = (iconId: string): { type: string; id: unknown } => {
+    const { type, attributes } = importedFeature(iconId);
+    return { type, id: attributes['id'] };
   };
 
   test('lists the 158 XMind markers', () => {
@@ -214,7 +222,11 @@ describe('XMind marker mapping', () => {
   });
 
   test('maps only real XMind markers', () => {
-    const mapped = [...Object.keys(XMIND_MARKER_EMOJIS), ...Object.keys(XMIND_MARKER_SVG_ICONS)];
+    const mapped = [
+      ...Object.keys(XMIND_MARKER_EMOJIS),
+      ...Object.keys(XMIND_MARKER_PROGRESS),
+      ...Object.keys(XMIND_MARKER_SVG_ICONS),
+    ];
     expect(mapped.filter((id) => !XMIND_MARKER_IDS.includes(id))).toEqual([]);
   });
 
@@ -281,16 +293,26 @@ describe('XMind marker mapping', () => {
     expect(importedIcon(iconId)).toEqual({ type: 'eicon', id: emoji });
   });
 
+  // The progress is a whole percentage: the eighths are rounded.
   test.each([
-    ['task-start', 'task_0'],
-    ['task-oct', 'task_0'],
-    ['task-quarter', 'task_25'],
-    ['task-3oct', 'task_25'],
-    ['task-half', 'task_50'],
-    ['task-5oct', 'task_50'],
-    ['task-3quar', 'task_75'],
-    ['task-7oct', 'task_75'],
-    ['task-done', 'task_100'],
+    ['task-start', 0],
+    ['task-oct', 13],
+    ['task-quarter', 25],
+    ['task-3oct', 38],
+    ['task-half', 50],
+    ['task-5oct', 63],
+    ['task-3quar', 75],
+    ['task-7oct', 88],
+    ['task-done', 100],
+    ['Task-Done', 100],
+  ])('imports the marker %p as a task at %p', (markerId, progress) => {
+    expect(importedFeature(markerId)).toEqual({
+      type: 'task',
+      attributes: { progress: `${progress}` },
+    });
+  });
+
+  test.each([
     ['flag-orange', 'flag_orange'],
     ['flag-yellow', 'flag_yellow'],
     ['flag-green', 'flag_green'],
@@ -305,7 +327,6 @@ describe('XMind marker mapping', () => {
 
   test('ignores the case of the marker id', () => {
     expect(importedIcon('PRIORITY-1')).toEqual({ type: 'eicon', id: '🔴' });
-    expect(importedIcon('Task-Done')).toEqual({ type: 'icon', id: 'task_100' });
   });
 
   test('no longer maps names that are not XMind markers', () => {

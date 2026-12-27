@@ -69,6 +69,7 @@ describe('buildEditorPanelConfig disabled state', () => {
     'Add Note',
     'Add Icon',
     'Add Topic Image',
+    'Task',
   ];
 
   it.each(TOPIC_SCOPED)('disables %s with no topic selected', (tooltip) => {
@@ -130,6 +131,14 @@ describe('buildEditorPanelConfig disabled state', () => {
   });
 });
 
+describe('the task button', () => {
+  it("opens the task panel, with the map's keys for the task alone", () => {
+    const button = build(1).find((entry) => entry.tooltip?.startsWith('Task'));
+    expect(button?.tooltip).toMatch(/^Task \(.+\+Shift\+9\)$/);
+    expect(button?.options).toHaveLength(1);
+  });
+});
+
 describe('buildOutlinePanelConfig', () => {
   it("offers the tools for the row's topic, not relationships or the background", () => {
     const tooltips = buildOutlinePanelConfig(model, intl, selection(1, 0)).map(
@@ -140,6 +149,8 @@ describe('buildOutlinePanelConfig', () => {
       'Font Style',
       'Add Icon',
       'Add Topic Image',
+      // No Ctrl+Shift+9: the map's keys are paused in the outline.
+      'Task',
       expect.stringMatching(/^Add Note \(.+\+K\)$/),
       // No Ctrl+L: the map's keys are paused in the outline.
       'Add Link',

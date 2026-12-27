@@ -253,7 +253,7 @@ const EditorContent = ({
               <OutlineEditor model={model} showHelp={capability.mode === 'showcase'} />
               <div className="no-print">
                 <EditorToolbar model={model} capability={capability} view="outline" />
-                <OutlineVisualizationToolbar capability={capability} />
+                <OutlineVisualizationToolbar model={model} capability={capability} />
               </div>
             </>
           )}

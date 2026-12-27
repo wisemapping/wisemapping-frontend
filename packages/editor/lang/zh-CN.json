@@ -386,6 +386,9 @@
   "editor-panel.tooltip-relationship-style": {
     "defaultMessage": "关系样式"
   },
+  "editor-panel.tooltip-task": {
+    "defaultMessage": "任务"
+  },
   "editor-panel.tooltip-unified-styling": {
     "defaultMessage": "主题和连接样式"
   },
@@ -779,8 +782,29 @@
   "shortcut-help-pane.zoom-wheel": {
     "defaultMessage": "用滚轮放大或缩小"
   },
+  "task-editor.close": {
+    "defaultMessage": "关闭"
+  },
+  "task-editor.derived": {
+    "defaultMessage": "其进度由子主题计算得出。"
+  },
+  "task-editor.due-date": {
+    "defaultMessage": "截止日期"
+  },
+  "task-editor.is-task": {
+    "defaultMessage": "任务"
+  },
+  "task-editor.priority": {
+    "defaultMessage": "优先级"
+  },
+  "task-editor.priority-value": {
+    "defaultMessage": "优先级 {value}"
+  },
   "visualization-toolbar.tooltip-find-in-map": {
     "defaultMessage": "在导图中查找"
+  },
+  "visualization-toolbar.tooltip-hide-completed": {
+    "defaultMessage": "隐藏已完成的主题"
   },
   "find-in-map.placeholder": {
     "defaultMessage": "查找主题..."
@@ -812,6 +836,9 @@
   "outline-editor.collapse": {
     "defaultMessage": "折叠"
   },
+  "outline-editor.due": {
+    "defaultMessage": "截止日期：{date}"
+  },
   "outline-editor.expand": {
     "defaultMessage": "展开"
   },
@@ -835,6 +862,9 @@
   },
   "outline-editor.open-note": {
     "defaultMessage": "打开备注"
+  },
+  "outline-editor.overdue": {
+    "defaultMessage": "已逾期：{date}"
   },
   "outline-editor.placeholder": {
     "defaultMessage": "输入主题"
@@ -922,5 +952,11 @@
   },
   "visualization-toolbar.tooltip-present": {
     "defaultMessage": "演示"
+  },
+  "visualization-toolbar.tooltip-show-completed": {
+    "defaultMessage": "显示已完成的主题"
+  },
+  "shortcut-help-pane.toggle-task": {
+    "defaultMessage": "将主题设为任务，或取消任务"
   }
 }

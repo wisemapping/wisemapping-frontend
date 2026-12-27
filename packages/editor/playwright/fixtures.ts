@@ -35,6 +35,7 @@ export type ToolbarButton =
   | 'Add Link'
   | 'Add Note'
   | 'Add Topic Image'
+  | 'Task'
   | 'Theme'
   | 'Connection Style'
   | 'Relationship Style'

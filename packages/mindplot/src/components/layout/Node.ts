@@ -53,6 +53,9 @@ class Node {
 
   _children!: Node[];
 
+  // Its branch is not on the canvas: it keeps its order, and the layout gives it no room.
+  private _hidden = false;
+
   constructor(id: number, size: SizeType, position: PositionType, sorter: ChildrenSorterStrategy) {
     $assert(typeof id === 'number' && Number.isFinite(id), 'id can not be null');
     this._id = id;
@@ -75,6 +78,14 @@ class Node {
 
   setShrunken(value: boolean): void {
     this.setProperty('shrink', value);
+  }
+
+  setHidden(value: boolean): void {
+    this._hidden = value;
+  }
+
+  isHidden(): boolean {
+    return this._hidden;
   }
 
   areChildrenShrunken(): boolean {

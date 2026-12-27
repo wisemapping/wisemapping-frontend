@@ -40,8 +40,7 @@ const HI: LocaleMessages = {
   RELATIONSHIP_COULD_NOT_BE_CREATED:
     'संबंध नहीं बनाया जा सका। पहले एक मूल संबंध विषय का चयन किया जाना चाहिए।',
   SESSION_EXPIRED: 'आपका सत्र समाप्त हो गया है, कृपया फिर से लॉग इन करें।',
-  CENTRAL_TOPIC_CONNECTION_STYLE_CAN_NOT_BE_CHANGED:
-    'केंद्रीय विषय के लिए कनेक्शन शैली नहीं बदली जा सकती।',
+  CENTRAL_TOPIC_CONNECTION_STYLE_CAN_NOT_BE_CHANGED: 'केंद्रीय विषय के लिए कनेक्शन शैली नहीं बदली जा सकती।',
   CENTRAL_TOPIC_STYLE_CAN_NOT_BE_CHANGED: 'केंद्रीय विषय को लाइन शैली में नहीं बदला जा सकता।',
   TAB_TO_CREATE_CHILD: 'बच्चा बनाने के लिए',
   ENTER_TO_CREATE_SIBLING: 'सहोदर बनाने के लिए',
@@ -49,6 +48,10 @@ const HI: LocaleMessages = {
   PLUS_TOOLTIP_CREATE_SIBLING: 'सहोदर विषय बनाएं',
   LINK: 'लिंक',
   NOTE: 'नोट',
+  TASK_PRIORITY: 'प्राथमिकता',
+  TASK_DUE: 'नियत तिथि',
+  TASK_OVERDUE: 'समय सीमा पार',
+  TASK_PROGRESS_IS_DERIVED: 'इस विषय की प्रगति इसके उपविषयों से निकाली जाती है।',
 };
 
 export default HI;

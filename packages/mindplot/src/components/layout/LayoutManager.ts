@@ -43,6 +43,7 @@ type LayoutManagerEvents = Record<LayoutEventType, ChangeEvent>;
 type NodeView = Omit<
   Node,
   | 'setShrunken'
+  | 'setHidden'
   | 'setOrder'
   | 'resetPositionState'
   | 'resetOrderState'
@@ -123,6 +124,15 @@ class LayoutManager extends EventDispispatcher<LayoutManagerEvents> {
     const node = this._treeSet.find(id);
     if (node.areChildrenShrunken() !== value) {
       node.setShrunken(value);
+      this._changedSinceLayout = true;
+    }
+  }
+
+  /** Takes the branch of a node out of the layout, or back into it. */
+  updateHiddenState(id: number, value: boolean): void {
+    const node = this._treeSet.find(id);
+    if (node.isHidden() !== value) {
+      node.setHidden(value);
       this._changedSinceLayout = true;
     }
   }

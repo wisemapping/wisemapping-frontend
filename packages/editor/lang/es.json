@@ -386,6 +386,9 @@
   "editor-panel.tooltip-relationship-style": {
     "defaultMessage": "Estilo de relación"
   },
+  "editor-panel.tooltip-task": {
+    "defaultMessage": "Tarea"
+  },
   "editor-panel.tooltip-unified-styling": {
     "defaultMessage": "Estilo de tópico y conexiones"
   },
@@ -779,8 +782,29 @@
   "shortcut-help-pane.zoom-wheel": {
     "defaultMessage": "Acercar o alejar con la rueda"
   },
+  "task-editor.close": {
+    "defaultMessage": "Cerrar"
+  },
+  "task-editor.derived": {
+    "defaultMessage": "Su progreso se calcula a partir de sus subtópicos."
+  },
+  "task-editor.due-date": {
+    "defaultMessage": "Fecha de vencimiento"
+  },
+  "task-editor.is-task": {
+    "defaultMessage": "Tarea"
+  },
+  "task-editor.priority": {
+    "defaultMessage": "Prioridad"
+  },
+  "task-editor.priority-value": {
+    "defaultMessage": "Prioridad {value}"
+  },
   "visualization-toolbar.tooltip-find-in-map": {
     "defaultMessage": "Buscar en el mapa"
+  },
+  "visualization-toolbar.tooltip-hide-completed": {
+    "defaultMessage": "Ocultar Tópicos Completados"
   },
   "find-in-map.placeholder": {
     "defaultMessage": "Buscar tópico..."
@@ -812,6 +836,9 @@
   "outline-editor.collapse": {
     "defaultMessage": "Contraer"
   },
+  "outline-editor.due": {
+    "defaultMessage": "Vence: {date}"
+  },
   "outline-editor.expand": {
     "defaultMessage": "Expandir"
   },
@@ -835,6 +862,9 @@
   },
   "outline-editor.open-note": {
     "defaultMessage": "Abrir la nota"
+  },
+  "outline-editor.overdue": {
+    "defaultMessage": "Vencida: {date}"
   },
   "outline-editor.placeholder": {
     "defaultMessage": "Escribe un tema"
@@ -922,5 +952,11 @@
   },
   "visualization-toolbar.tooltip-present": {
     "defaultMessage": "Presentar"
+  },
+  "visualization-toolbar.tooltip-show-completed": {
+    "defaultMessage": "Mostrar Tópicos Completados"
+  },
+  "shortcut-help-pane.toggle-task": {
+    "defaultMessage": "Convertir el tópico en tarea, o que deje de serlo"
   }
 }

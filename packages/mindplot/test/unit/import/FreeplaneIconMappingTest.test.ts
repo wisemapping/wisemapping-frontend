@@ -19,7 +19,7 @@
 import FreemindIconConverter from '../../../src/components/import/FreemindIconConverter';
 import FreeplaneImporter, {
   FREEPLANE_ICON_EMOJIS,
-  FREEPLANE_SVG_ICONS,
+  FREEPLANE_PROGRESS_ICONS,
 } from '../../../src/components/import/FreeplaneImporter';
 import type { WiseIcon } from '../../../src/components/import/FreemindIconConverter';
 
@@ -151,7 +151,10 @@ describe('Freeplane icon mapping', () => {
     expect(new Set(FREEPLANE_BUILTIN_ICONS).size).toBe(106);
   });
 
-  const mappedNames = [...Object.keys(FREEPLANE_ICON_EMOJIS), ...Object.keys(FREEPLANE_SVG_ICONS)];
+  const mappedNames = [
+    ...Object.keys(FREEPLANE_ICON_EMOJIS),
+    ...Object.keys(FREEPLANE_PROGRESS_ICONS),
+  ];
 
   test('maps only real Freeplane builtin icons', () => {
     expect(mappedNames.filter((name) => !FREEPLANE_BUILTIN_ICONS.includes(name))).toEqual([]);
@@ -193,13 +196,18 @@ describe('Freeplane icon mapping', () => {
   });
 
   test.each([
-    ['0%', 'task_0'],
-    ['25%', 'task_25'],
-    ['50%', 'task_50'],
-    ['75%', 'task_75'],
-    ['100%', 'task_100'],
-  ])('imports the Freeplane progress icon %p as the task icon %p', (builtin, svgId) => {
-    expect(toWiseIcon(builtin)).toEqual({ type: 'icon', id: svgId });
+    ['0%', '0'],
+    ['25%', '25'],
+    ['50%', '50'],
+    ['75%', '75'],
+    ['100%', '100'],
+  ])('imports the Freeplane progress icon %p as a task at %p', async (builtin, progress) => {
+    const freeplane = `<map version="freeplane 1.9.13"><node TEXT="A" ID="ID_1"><icon BUILTIN="${builtin}"/></node></map>`;
+    const xml = await new FreeplaneImporter(freeplane).import('test', '');
+    const doc = new DOMParser().parseFromString(xml, 'text/xml');
+
+    expect(doc.querySelectorAll('icon, eicon')).toHaveLength(0);
+    expect(doc.querySelector('topic > task')?.getAttribute('progress')).toBe(progress);
   });
 
   test('maps every Freeplane builtin icon but the user icons folder', () => {

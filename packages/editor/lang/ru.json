@@ -383,6 +383,9 @@
   "editor-panel.tooltip-relationship-style": {
     "defaultMessage": "Стиль связи"
   },
+  "editor-panel.tooltip-task": {
+    "defaultMessage": "Задача"
+  },
   "editor-panel.tooltip-unified-styling": {
     "defaultMessage": "Стиль темы и соединений"
   },
@@ -779,8 +782,29 @@
   "shortcut-help-pane.zoom-wheel": {
     "defaultMessage": "Масштабирование колесом мыши"
   },
+  "task-editor.close": {
+    "defaultMessage": "Закрыть"
+  },
+  "task-editor.derived": {
+    "defaultMessage": "Прогресс рассчитывается по подтемам."
+  },
+  "task-editor.due-date": {
+    "defaultMessage": "Срок"
+  },
+  "task-editor.is-task": {
+    "defaultMessage": "Задача"
+  },
+  "task-editor.priority": {
+    "defaultMessage": "Приоритет"
+  },
+  "task-editor.priority-value": {
+    "defaultMessage": "Приоритет {value}"
+  },
   "visualization-toolbar.tooltip-find-in-map": {
     "defaultMessage": "Поиск на карте"
+  },
+  "visualization-toolbar.tooltip-hide-completed": {
+    "defaultMessage": "Скрыть завершённые темы"
   },
   "find-in-map.placeholder": {
     "defaultMessage": "Найти тему..."
@@ -812,6 +836,9 @@
   "outline-editor.collapse": {
     "defaultMessage": "Свернуть"
   },
+  "outline-editor.due": {
+    "defaultMessage": "Срок: {date}"
+  },
   "outline-editor.expand": {
     "defaultMessage": "Развернуть"
   },
@@ -835,6 +862,9 @@
   },
   "outline-editor.open-note": {
     "defaultMessage": "Открыть заметку"
+  },
+  "outline-editor.overdue": {
+    "defaultMessage": "Просрочено: {date}"
   },
   "outline-editor.placeholder": {
     "defaultMessage": "Введите тему"
@@ -922,5 +952,11 @@
   },
   "visualization-toolbar.tooltip-present": {
     "defaultMessage": "Показать презентацию"
+  },
+  "visualization-toolbar.tooltip-show-completed": {
+    "defaultMessage": "Показать завершённые темы"
+  },
+  "shortcut-help-pane.toggle-task": {
+    "defaultMessage": "Сделать тему задачей или отменить это"
   }
 }

@@ -15,6 +15,7 @@
  *   See the License for the specific language governing permissions and
  *   limitations under the License.
  */
+import { NOT_STARTED, type TaskChange } from './model/TaskModel';
 import { $assert } from './util/assert';
 import type { ActionDispatcherCommands } from './ActionDispatcher';
 import ActionDispatcher from './ActionDispatcher';
@@ -411,6 +412,31 @@ class StandaloneActionDispatcher extends ActionDispatcher implements ActionDispa
   /** */
   removeFeatureFromTopic(topicId: number, featureId: number) {
     const command = new RemoveFeatureFromTopicCommand(topicId, featureId);
+    this.execute(command);
+  }
+
+  /** */
+  changeTaskToTopic(topicsIds: number[], change: TaskChange | undefined) {
+    // The task as it was undoes the change: a whole state, or undefined when there was none.
+    const commandFunc = (topic: Topic, value: TaskChange | undefined): TaskChange | undefined => {
+      const result = topic.getTask();
+      const task = value && {
+        progress: value.progress ?? result?.progress ?? NOT_STARTED,
+        priority: 'priority' in value ? value.priority : result?.priority,
+        dueDate: 'dueDate' in value ? value.dueDate : result?.dueDate,
+      };
+      // Clearing the last thing a topic with task subtopics was given leaves nothing of its own.
+      const isEmpty =
+        task?.progress === NOT_STARTED &&
+        task.priority === undefined &&
+        task.dueDate === undefined &&
+        value?.progress === undefined &&
+        topic.isTaskProgressDerived();
+      topic.setTask(isEmpty ? undefined : task);
+      return result;
+    };
+
+    const command = new GenericFunctionCommand(commandFunc, topicsIds, change);
     this.execute(command);
   }
 

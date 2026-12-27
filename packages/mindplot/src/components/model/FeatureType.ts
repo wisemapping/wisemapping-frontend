@@ -19,8 +19,9 @@ import type NoteModel from './NoteModel';
 import type LinkModel from './LinkModel';
 import type SvgIconModel from './SvgIconModel';
 import type EmojiIconModel from './EmojiIconModel';
+import type TaskModel from './TaskModel';
 
-type FeatureType = 'note' | 'link' | 'icon' | 'eicon';
+type FeatureType = 'note' | 'link' | 'icon' | 'eicon' | 'task';
 
 /** The model class of each feature type. */
 export type FeatureByType = {
@@ -28,6 +29,7 @@ export type FeatureByType = {
   link: LinkModel;
   icon: SvgIconModel;
   eicon: EmojiIconModel;
+  task: TaskModel;
 };
 
 export default FeatureType;
