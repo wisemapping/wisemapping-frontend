@@ -264,6 +264,11 @@ class EditorComponent extends EventDispatcher<EditorEvents> {
     const text = this.getTextAreaText();
     const topicId = this._topic.getId();
 
+    // The text as it was: no step to undo, and the redo steps stay.
+    if (text === (this._oldText ?? '')) {
+      return;
+    }
+
     const actionDispatcher = this._topic.getActionDispatcher();
     const commandContext = actionDispatcher.getCommandContext();
 
