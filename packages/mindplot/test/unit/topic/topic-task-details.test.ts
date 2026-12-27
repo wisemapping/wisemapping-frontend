@@ -15,6 +15,7 @@
  *   See the License for the specific language governing permissions and
  *   limitations under the License.
  */
+import ElementDeleteWidget from '../../../src/components/ElementDeleteWidget';
 import type { Harness } from '../commands/designer-harness';
 import { buildDesigner } from '../commands/designer-harness';
 
@@ -97,6 +98,36 @@ describe('the priority and the due date of a task', () => {
     expect(harness.save()).toBe(before);
     harness.designer.redo();
     expect(harness.topic(3).getTask()?.priority).toBe(3);
+  });
+
+  it('can be undone and redone, a due date too', async () => {
+    const harness = await open('<task progress="50"/>');
+    select(harness, 2);
+    harness.designer.changeTask({ dueDate: '2027-01-01' });
+    harness.designer.undo();
+    expect(harness.topic(2).getTask()?.dueDate).toBeUndefined();
+    expect(titles(harness, 2)).toEqual(['50%']);
+    harness.designer.redo();
+    expect(titles(harness, 2)).toEqual(['50%', 'Due: January 1, 2027']);
+  });
+
+  it('have no trash when they are hovered, nor has the progress, unlike a note', async () => {
+    const show = jest.spyOn(ElementDeleteWidget.prototype, 'show').mockImplementation(() => {});
+    const harness = await open('<task progress="50" priority="1" due="2027-01-01"/>');
+    const topic = harness.topic(2);
+    topic.addFeature(topic.getModel().createFeature('note', { text: 'hello' }));
+    const hover = (testId: string) =>
+      topic
+        .get2DElement()
+        .getNode()
+        .querySelector(`[test-id="${testId}"]`)!
+        .dispatchEvent(new MouseEvent('mouseover', { bubbles: true }));
+
+    ['topic-task-icon', 'topic-task-priority', 'topic-task-due'].forEach(hover);
+    expect(show).not.toHaveBeenCalled();
+    hover('topic-note-icon');
+    expect(show).toHaveBeenCalledTimes(1);
+    show.mockRestore();
   });
 
   it('come back when the removal of the task is undone', async () => {
