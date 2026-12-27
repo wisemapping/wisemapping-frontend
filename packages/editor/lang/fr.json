@@ -1018,5 +1018,41 @@
   },
   "collaboration.start-editing": {
     "defaultMessage": "Commencer à modifier"
+  },
+  "link.kinds": {
+    "defaultMessage": "Type de lien"
+  },
+  "link.kind-url": {
+    "defaultMessage": "Adresse web"
+  },
+  "link.kind-map": {
+    "defaultMessage": "Carte mentale"
+  },
+  "link.maps-loading": {
+    "defaultMessage": "Chargement de vos cartes mentales"
+  },
+  "link.maps-failed": {
+    "defaultMessage": "Impossible de charger vos cartes mentales. Réessayez plus tard."
+  },
+  "link.maps-none": {
+    "defaultMessage": "Vous n’avez pas d’autre carte mentale à lier."
+  },
+  "link.maps-no-match": {
+    "defaultMessage": "Aucune carte mentale ne contient cela dans son titre."
+  },
+  "link.maps-list": {
+    "defaultMessage": "Vos cartes mentales"
+  },
+  "link.maps-more": {
+    "defaultMessage": "{count} sur {total} affichées. Recherchez pour trouver les autres."
+  },
+  "link.maps-search": {
+    "defaultMessage": "Rechercher dans vos cartes mentales"
+  },
+  "link.open-map": {
+    "defaultMessage": "Ouvrir la carte mentale liée dans un nouvel onglet"
+  },
+  "outline-editor.has-map-link": {
+    "defaultMessage": "A un lien vers une carte mentale"
   }
 }

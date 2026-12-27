@@ -24,7 +24,8 @@ import { FormattedMessage } from 'react-intl';
 type SaveAndDeleteProps = {
   model: NodeProperty<string | undefined>;
   closeModal: () => void;
-  submitHandler: () => void;
+  /** Left out by a panel whose choices save on their own: it has no Accept. */
+  submitHandler?: (() => void) | undefined;
 };
 
 const SaveAndDelete = ({ model, closeModal, submitHandler }: SaveAndDeleteProps): ReactElement => {
@@ -52,9 +53,11 @@ const SaveAndDelete = ({ model, closeModal, submitHandler }: SaveAndDeleteProps)
           <FormattedMessage id="action.delete" defaultMessage="Delete" />
         </Button>
       )}
-      <Button color="primary" variant="outlined" onClick={submitHandler} size="small">
-        <FormattedMessage id="action.accept" defaultMessage="Accept" />
-      </Button>
+      {submitHandler && (
+        <Button color="primary" variant="outlined" onClick={submitHandler} size="small">
+          <FormattedMessage id="action.accept" defaultMessage="Accept" />
+        </Button>
+      )}
     </Box>
   );
 };

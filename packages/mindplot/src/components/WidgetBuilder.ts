@@ -62,7 +62,8 @@ abstract class WidgetBuilder {
   private createTooltip(
     topic: Topic,
     mindmapElement: ElementClass<ElementPeer>,
-    title: string,
+    // Read when it is shown: an edit can change what the link opens.
+    title: () => string,
     linkModel?: LinkModel,
     noteModel?: NoteModel,
   ) {
@@ -124,7 +125,7 @@ abstract class WidgetBuilder {
         if (!tooltipTitle || !tooltipLink || !tooltipNote) {
           return;
         }
-        tooltipTitle.textContent = title;
+        tooltipTitle.textContent = title();
 
         // Configure content based on tooltip type
         if (linkModel) {
@@ -226,11 +227,17 @@ abstract class WidgetBuilder {
   }
 
   createTooltipForLink(topic: Topic, linkModel: LinkModel, linkIcon: LinkIcon) {
-    this.createTooltip(topic, linkIcon.getElement(), $msg('LINK'), linkModel, undefined);
+    this.createTooltip(
+      topic,
+      linkIcon.getElement(),
+      () => (linkModel.isMapLink() ? $msg('MAP_LINK') : $msg('LINK')),
+      linkModel,
+      undefined,
+    );
   }
 
   configureTooltipForNode(topic: Topic, noteModel: NoteModel, noteIcon: NoteIcon): void {
-    this.createTooltip(topic, noteIcon.getElement(), $msg('NOTE'), undefined, noteModel);
+    this.createTooltip(topic, noteIcon.getElement(), () => $msg('NOTE'), undefined, noteModel);
   }
 
   abstract buildEditorForLink(topic: Topic): React.ReactElement;

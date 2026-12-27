@@ -19,6 +19,7 @@ import { createRoot } from 'react-dom/client';
 import { LocalStorageManager, Designer } from '@wisemapping/mindplot';
 import MapInfoImpl from './MapInfoImpl';
 import Editor, { EditorOptions, useEditor } from '../../../../src';
+import type { MapLinks } from '../../../../src';
 import { createMockThemeVariantStorage } from './MockThemeVariantStorage';
 
 const initialization = (designer: Designer) => {
@@ -46,6 +47,20 @@ const options: EditorOptions = {
 };
 
 const mapInfo = new MapInfoImpl('welcome', 'Develop Map Title', 'The Creator');
+// `?maps`: a host with other maps to link to.
+const mapLinks: MapLinks | undefined = new URLSearchParams(window.location.search).has('maps')
+  ? {
+      fetchMaps: () =>
+        Promise.resolve([
+          { id: 11, title: 'Product roadmap', lastModified: '2026-03-12T10:00:00Z' },
+          { id: 12, title: 'Marketing plan', lastModified: '2026-02-20T10:00:00Z' },
+          { id: 13, title: 'Team onboarding', lastModified: '2026-01-08T10:00:00Z' },
+          { id: 14, title: 'Research notes', lastModified: '2025-12-01T10:00:00Z' },
+        ]),
+      urlOf: (mapId) => `https://app.wisemapping.com/c/maps/${mapId}/edit`,
+    }
+  : undefined;
+
 const themeVariantStorage = createMockThemeVariantStorage();
 
 const Playground = () => {
@@ -61,6 +76,7 @@ const Playground = () => {
       onAction={(action) => console.log('action called:', action)}
       onLoad={initialization}
       themeVariantStorage={themeVariantStorage}
+      mapLinks={mapLinks}
     />
   );
 };

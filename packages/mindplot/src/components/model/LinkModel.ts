@@ -18,6 +18,7 @@
 import { $assert } from '../util/assert';
 import type { FeatureAttributes } from './FeatureModel';
 import FeatureModel from './FeatureModel';
+import { mapIdOfUrl } from './mapLink';
 
 class LinkModel extends FeatureModel {
   private static readonly ALLOWED_PROTOCOLS = new Set(['http:', 'https:', 'mailto:']);
@@ -32,6 +33,11 @@ class LinkModel extends FeatureModel {
     // setAttributes can remove the attribute (an undefined value in an undo snapshot).
     const url: string | undefined = this.getAttribute('url');
     return url ?? '';
+  }
+
+  /** Whether it opens another mind map, rather than any other page. */
+  isMapLink(): boolean {
+    return mapIdOfUrl(this.getUrl()) !== undefined;
   }
 
   setUrl(url: string): void {

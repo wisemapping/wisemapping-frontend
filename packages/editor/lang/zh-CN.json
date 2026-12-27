@@ -1018,5 +1018,41 @@
   },
   "collaboration.start-editing": {
     "defaultMessage": "开始编辑"
+  },
+  "link.kinds": {
+    "defaultMessage": "链接到"
+  },
+  "link.kind-url": {
+    "defaultMessage": "网址"
+  },
+  "link.kind-map": {
+    "defaultMessage": "思维导图"
+  },
+  "link.maps-loading": {
+    "defaultMessage": "正在加载您的思维导图"
+  },
+  "link.maps-failed": {
+    "defaultMessage": "无法加载您的思维导图。请稍后重试。"
+  },
+  "link.maps-none": {
+    "defaultMessage": "您没有其他可链接的思维导图。"
+  },
+  "link.maps-no-match": {
+    "defaultMessage": "没有标题匹配的思维导图。"
+  },
+  "link.maps-list": {
+    "defaultMessage": "您的思维导图"
+  },
+  "link.maps-more": {
+    "defaultMessage": "显示 {count} / {total}。搜索以查找其余导图。"
+  },
+  "link.maps-search": {
+    "defaultMessage": "搜索您的思维导图"
+  },
+  "link.open-map": {
+    "defaultMessage": "在新标签页中打开链接的思维导图"
+  },
+  "outline-editor.has-map-link": {
+    "defaultMessage": "有指向思维导图的链接"
   }
 }

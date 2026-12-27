@@ -151,9 +151,9 @@ export class MapEditor {
     this.host = page.locator('mindplot-component');
   }
 
-  /** Opens the editor on the welcome map and waits until it can be used. */
-  async open(): Promise<void> {
-    await this.page.goto('/map-render/html/editor.html');
+  /** Opens the editor on the welcome map, `maps` with others to link to, and waits for it. */
+  async open({ maps = false }: { maps?: boolean } = {}): Promise<void> {
+    await this.page.goto(`/map-render/html/editor.html${maps ? '?maps' : ''}`);
     await this.waitUntilLoaded();
   }
 

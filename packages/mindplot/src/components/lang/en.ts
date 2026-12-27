@@ -46,6 +46,7 @@ const EN = {
   PLUS_TOOLTIP_CREATE_CHILD: 'Create child topic',
   PLUS_TOOLTIP_CREATE_SIBLING: 'Create sibling topic',
   LINK: 'Link',
+  MAP_LINK: 'Mind map',
   NOTE: 'Note',
   TASK_PRIORITY: 'Priority',
   TASK_DUE: 'Due',

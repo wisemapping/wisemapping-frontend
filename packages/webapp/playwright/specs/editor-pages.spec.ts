@@ -41,6 +41,22 @@ test.describe('Editor', () => {
   });
 });
 
+test('links a topic to another of the maps of the user', async ({ app, page }) => {
+  await page.goto('/c/maps/1/edit');
+  await app.waitForEditor();
+  await app.mindplot.locator('svg g[test-id="1"]').click();
+  await page.getByRole('button', { name: /^Add Link/ }).click();
+  await page.getByRole('tab', { name: 'Mind map' }).click();
+
+  const maps = page.getByRole('list', { name: 'Your mind maps' });
+  await expect(maps.getByRole('button', { name: /El Mapa3/ })).toBeVisible();
+  // The map being edited is not offered.
+  await expect(maps.getByText('El Mapa', { exact: true })).toHaveCount(0);
+
+  await maps.getByRole('button', { name: /El Mapa3/ }).click();
+  await expect(app.mindplot.locator('[test-id="topic-link-icon"]')).toBeAttached();
+});
+
 test('Try mode: the back button returns to the previous page', async ({ app, page }) => {
   await page.goto('/c/maps');
   await app.waitForPage();

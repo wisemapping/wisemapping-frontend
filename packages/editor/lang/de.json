@@ -1018,5 +1018,41 @@
   },
   "collaboration.start-editing": {
     "defaultMessage": "Bearbeitung starten"
+  },
+  "link.kinds": {
+    "defaultMessage": "Linkziel"
+  },
+  "link.kind-url": {
+    "defaultMessage": "Webadresse"
+  },
+  "link.kind-map": {
+    "defaultMessage": "Mindmap"
+  },
+  "link.maps-loading": {
+    "defaultMessage": "Deine Mindmaps werden geladen"
+  },
+  "link.maps-failed": {
+    "defaultMessage": "Deine Mindmaps konnten nicht geladen werden. Versuche es später noch einmal."
+  },
+  "link.maps-none": {
+    "defaultMessage": "Du hast keine anderen Mindmaps, die du verlinken kannst."
+  },
+  "link.maps-no-match": {
+    "defaultMessage": "Keine Mindmap enthält das im Titel."
+  },
+  "link.maps-list": {
+    "defaultMessage": "Deine Mindmaps"
+  },
+  "link.maps-more": {
+    "defaultMessage": "{count} von {total} werden angezeigt. Suche, um die übrigen zu finden."
+  },
+  "link.maps-search": {
+    "defaultMessage": "Deine Mindmaps durchsuchen"
+  },
+  "link.open-map": {
+    "defaultMessage": "Verlinkte Mindmap in einem neuen Tab öffnen"
+  },
+  "outline-editor.has-map-link": {
+    "defaultMessage": "Hat einen Link zu einer Mindmap"
   }
 }

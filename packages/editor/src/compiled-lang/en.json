@@ -1027,6 +1027,88 @@
       "value": "Address is not valid"
     }
   ],
+  "link.kind-map": [
+    {
+      "type": 0,
+      "value": "Mind map"
+    }
+  ],
+  "link.kind-url": [
+    {
+      "type": 0,
+      "value": "Web address"
+    }
+  ],
+  "link.kinds": [
+    {
+      "type": 0,
+      "value": "What to link to"
+    }
+  ],
+  "link.maps-failed": [
+    {
+      "type": 0,
+      "value": "Your mind maps could not be loaded. Try again later."
+    }
+  ],
+  "link.maps-list": [
+    {
+      "type": 0,
+      "value": "Your mind maps"
+    }
+  ],
+  "link.maps-loading": [
+    {
+      "type": 0,
+      "value": "Loading your mind maps"
+    }
+  ],
+  "link.maps-more": [
+    {
+      "type": 0,
+      "value": "Showing "
+    },
+    {
+      "type": 1,
+      "value": "count"
+    },
+    {
+      "type": 0,
+      "value": " of "
+    },
+    {
+      "type": 1,
+      "value": "total"
+    },
+    {
+      "type": 0,
+      "value": ". Search to find the rest."
+    }
+  ],
+  "link.maps-no-match": [
+    {
+      "type": 0,
+      "value": "No mind map has that in its title."
+    }
+  ],
+  "link.maps-none": [
+    {
+      "type": 0,
+      "value": "You have no other mind maps to link to."
+    }
+  ],
+  "link.maps-search": [
+    {
+      "type": 0,
+      "value": "Search your mind maps"
+    }
+  ],
+  "link.open-map": [
+    {
+      "type": 0,
+      "value": "Open the linked mind map in a new tab"
+    }
+  ],
   "link.placeholder": [
     {
       "type": 0,
@@ -1081,6 +1163,12 @@
     {
       "type": 0,
       "value": "Has a link"
+    }
+  ],
+  "outline-editor.has-map-link": [
+    {
+      "type": 0,
+      "value": "Has a link to a mind map"
     }
   ],
   "outline-editor.hint-enter": [

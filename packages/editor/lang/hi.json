@@ -1018,5 +1018,41 @@
   },
   "collaboration.start-editing": {
     "defaultMessage": "संपादन शुरू करें"
+  },
+  "link.kinds": {
+    "defaultMessage": "किससे लिंक करना है"
+  },
+  "link.kind-url": {
+    "defaultMessage": "वेब पता"
+  },
+  "link.kind-map": {
+    "defaultMessage": "माइंडमैप"
+  },
+  "link.maps-loading": {
+    "defaultMessage": "आपके माइंडमैप लोड हो रहे हैं"
+  },
+  "link.maps-failed": {
+    "defaultMessage": "आपके माइंडमैप लोड नहीं हो सके। बाद में फिर से कोशिश करें।"
+  },
+  "link.maps-none": {
+    "defaultMessage": "लिंक करने के लिए आपके पास कोई और माइंडमैप नहीं है।"
+  },
+  "link.maps-no-match": {
+    "defaultMessage": "किसी माइंडमैप के शीर्षक में यह नहीं है।"
+  },
+  "link.maps-list": {
+    "defaultMessage": "आपके माइंडमैप"
+  },
+  "link.maps-more": {
+    "defaultMessage": "{total} में से {count} दिखाए जा रहे हैं। बाकी खोजकर पाएँ।"
+  },
+  "link.maps-search": {
+    "defaultMessage": "अपने माइंडमैप खोजें"
+  },
+  "link.open-map": {
+    "defaultMessage": "लिंक किया गया माइंडमैप नए टैब में खोलें"
+  },
+  "outline-editor.has-map-link": {
+    "defaultMessage": "माइंडमैप का लिंक है"
   }
 }

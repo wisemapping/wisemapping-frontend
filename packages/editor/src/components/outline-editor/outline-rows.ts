@@ -56,6 +56,8 @@ export type OutlineRow = {
   iconUrls: string[];
   emojis: string[];
   linkUrl?: string | undefined;
+  /** The link opens another mind map. */
+  linksToMap: boolean;
   hasNote: boolean;
   /** The emoji the topic shows as its image. */
   imageEmoji?: string | undefined;
@@ -82,6 +84,7 @@ const describe = (
   const iconUrls: string[] = [];
   const emojis: string[] = [];
   let linkUrl: string | undefined;
+  let linksToMap = false;
   let hasNote = false;
   model.getFeatures().forEach((feature) => {
     if (feature.isOfType('icon')) {
@@ -93,6 +96,7 @@ const describe = (
       }
     } else if (feature.isOfType('link')) {
       linkUrl = feature.getUrl();
+      linksToMap = feature.isMapLink();
     } else if (feature.isOfType('note')) {
       hasNote = true;
     }
@@ -119,6 +123,7 @@ const describe = (
     iconUrls,
     emojis,
     linkUrl,
+    linksToMap,
     hasNote,
     imageEmoji,
     hasImage,
