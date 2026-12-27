@@ -173,6 +173,13 @@ describe('RoomNotice', () => {
     expect(screen.getByRole('status')).toHaveTextContent('Ana Diaz left');
   });
 
+  it('says why the changes of an editor made viewer were not saved', () => {
+    const [ana, me] = collaborationOf({}).people;
+    show({ status: 'outdated', people: [ana!, { ...me!, canEdit: false }] });
+    expect(screen.getByRole('status')).toHaveTextContent('You can only view this map now.');
+    expect(screen.getByRole('status')).not.toHaveTextContent('Ana Diaz');
+  });
+
   it('offers the latest version in place of an outdated copy', () => {
     const loadLatest = jest.fn();
     show({ status: 'outdated', loadLatest });

@@ -992,6 +992,9 @@
   "collaboration.outdated-by": {
     "defaultMessage": "Сейчас редактирует {name}. Ваши последние изменения не сохранены."
   },
+  "collaboration.outdated-viewer": {
+    "defaultMessage": "Теперь вы можете только просматривать эту карту. Ваши последние изменения не сохранены."
+  },
   "collaboration.outdated": {
     "defaultMessage": "Карту изменил кто-то другой. Ваши последние изменения не сохранены."
   },

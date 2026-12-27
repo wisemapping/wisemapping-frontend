@@ -992,6 +992,9 @@
   "collaboration.outdated-by": {
     "defaultMessage": "{name} bearbeitet die Karte jetzt. Deine letzten Änderungen wurden nicht gespeichert."
   },
+  "collaboration.outdated-viewer": {
+    "defaultMessage": "Du kannst diese Mindmap jetzt nur noch ansehen. Deine letzten Änderungen wurden nicht gespeichert."
+  },
   "collaboration.outdated": {
     "defaultMessage": "Jemand anderes hat die Karte geändert. Deine letzten Änderungen wurden nicht gespeichert."
   },

@@ -51,7 +51,7 @@ const metadata = (role: Role): EditorMetadata => ({
     creatorFullName: 'Ana',
     jsonProps: '',
     role,
-    lastModificationTime: 'v1',
+    version: 'v1',
   },
 });
 
@@ -77,9 +77,9 @@ describe('SharedEditorPage', () => {
       </SharedEditorPage>,
     );
 
-  const join = (state: Presence, lastModificationTime = 'v1') =>
+  const join = (state: Presence, version = 'v1') =>
     act(() =>
-      events.joined({ personId: 'me', cursorId: 'c', presence: state, lastModificationTime }),
+      events.joined({ personId: 'me', cursorId: 'c', presence: state, version, savedByMe: false }),
     );
 
   it('opens the map once in its room, to edit it with the role of the user', () => {

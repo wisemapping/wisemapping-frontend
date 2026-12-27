@@ -37,7 +37,17 @@ class RESTPersistenceManager extends PersistenceManager {
 
   private jwt: string | undefined;
 
-  constructor(options: { documentUrl: string; revertUrl: string; jwt?: string | undefined }) {
+  // The version this copy of the map comes from, sent with each save: the server refuses one that
+  // would undo what somebody else saved after it.
+  private _mapVersion: string | undefined;
+
+  /** @param options.mapVersion the version of a map that is not loaded through this manager. */
+  constructor(options: {
+    documentUrl: string;
+    revertUrl: string;
+    jwt?: string | undefined;
+    mapVersion?: string | undefined;
+  }) {
     $assert(options.documentUrl, 'documentUrl can not be null');
     $assert(options.revertUrl, 'revertUrl can not be null');
     super();
@@ -45,6 +55,19 @@ class RESTPersistenceManager extends PersistenceManager {
     this.documentUrl = options.documentUrl;
     this.revertUrl = options.revertUrl;
     this.jwt = options.jwt;
+    this._mapVersion = options.mapVersion;
+  }
+
+  override getMapVersion(): string | undefined {
+    return this._mapVersion;
+  }
+
+  override discardPendingSaves(): void {
+    clearTimeout(this._saveTimer);
+    this._saveTimer = undefined;
+    const discarded = [...this._pendingSaves.values()];
+    this._pendingSaves.clear();
+    discarded.forEach(({ events }) => events.forEach((e) => e.onDiscarded?.()));
   }
 
   private _handleError(error: PersistenceError, events: SaveEvents[]): void {
@@ -70,6 +93,8 @@ class RESTPersistenceManager extends PersistenceManager {
 
   private _lastSaveStartedAt: number | undefined;
 
+  private _lastSaveWasLive = false;
+
   private _saveTimer: ReturnType<typeof setTimeout> | undefined;
 
   private _pendingSaves = new Map<string, PendingSave>();
@@ -85,9 +110,11 @@ class RESTPersistenceManager extends PersistenceManager {
     if (!next) {
       return;
     }
-    const interval = next.live
-      ? RESTPersistenceManager.MIN_LIVE_SAVE_INTERVAL_MS
-      : RESTPersistenceManager.MIN_SAVE_INTERVAL_MS;
+    // Any save may follow a live one soon: those are sent all the time.
+    const interval =
+      next.live || this._lastSaveWasLive
+        ? RESTPersistenceManager.MIN_LIVE_SAVE_INTERVAL_MS
+        : RESTPersistenceManager.MIN_SAVE_INTERVAL_MS;
     const wait =
       next.urgent || this._lastSaveStartedAt === undefined
         ? 0
@@ -113,8 +140,10 @@ class RESTPersistenceManager extends PersistenceManager {
     this._saveInFlight = true;
     this._lastSaveStartedAt = Date.now();
 
-    const { mapId, data, saveHistory, urgent, events } = pending;
-    const query = `minor=${!saveHistory}`;
+    const { mapId, data, saveHistory, urgent, live, events } = pending;
+    this._lastSaveWasLive = live;
+    const base = this._mapVersion ? `&base=${encodeURIComponent(this._mapVersion)}` : '';
+    const query = `minor=${!saveHistory}${base}`;
     const headers = this._buildHttpHeader('application/json; charset=utf-8', 'application/json');
     // Blob helps to reduce the memory on large payload.
     const body = new Blob([JSON.stringify(data)], { type: 'text/plain' });
@@ -127,17 +156,23 @@ class RESTPersistenceManager extends PersistenceManager {
     })
       .then(async (response: Response): Promise<PersistenceError | undefined> => {
         if (response.ok) {
+          this._mapVersion = RESTPersistenceManager._versionOf(response);
           return undefined;
         }
         switch (response.status) {
           case 401:
-          case 403:
-            console.warn(`Saving error: ${response.status} - session expired`);
+            console.warn('Saving error: 401 - session expired');
             return {
               severity: 'FATAL',
               errorType: 'auth',
               message: $msg('SESSION_EXPIRED'),
             };
+          case 403:
+            console.warn('Saving error: 403 - not allowed');
+            return { ...(await this._buildError(response)), errorType: 'forbidden' };
+          case 409:
+            console.warn('Saving error: 409 - somebody else edits or changed the map');
+            return { ...(await this._buildError(response)), errorType: 'conflict' };
           default: {
             console.error(`Saving error: ${response.status}`);
             return this._buildError(response);
@@ -212,6 +247,10 @@ class RESTPersistenceManager extends PersistenceManager {
     );
   }
 
+  private static _versionOf(response: Response): string | undefined {
+    return response.headers.get('X-Map-Version') ?? undefined;
+  }
+
   // Best effort requests: failures are logged, the returned promise never rejects.
   private static _settle(action: string, request: Promise<Response>): Promise<void> {
     return request
@@ -270,6 +309,7 @@ class RESTPersistenceManager extends PersistenceManager {
           console.error(`load error: ${response.status}`);
           throw new Error(`load error: ${response.status}, ${response.statusText}`);
         }
+        this._mapVersion = RESTPersistenceManager._versionOf(response);
         return response.text();
       })
       .then((xmlStr) => AjaxUtils.parseXML(xmlStr));

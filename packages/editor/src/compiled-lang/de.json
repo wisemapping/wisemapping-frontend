@@ -355,6 +355,12 @@
       "value": " bearbeitet die Karte jetzt. Deine letzten Änderungen wurden nicht gespeichert."
     }
   ],
+  "collaboration.outdated-viewer": [
+    {
+      "type": 0,
+      "value": "Du kannst diese Mindmap jetzt nur noch ansehen. Deine letzten Änderungen wurden nicht gespeichert."
+    }
+  ],
   "collaboration.people": [
     {
       "type": 0,

@@ -210,6 +210,82 @@ describe('RESTPersistenceManager', () => {
     });
   });
 
+  describe('versions of the map', () => {
+    const withVersion = (response: FakeResponse, version: string): FakeResponse => {
+      response.headers.set('X-Map-Version', version);
+      return response;
+    };
+    const sentUrl = (index: number): string => fetchMock.mock.calls[index][0];
+
+    it('sends with each save the version it comes from', async () => {
+      const loaded = manager.loadMapDom('1');
+      pending[0]!.resolve(withVersion(buildResponse(200, '<map/>'), 'v1'));
+      await loaded;
+      expect(manager.getMapVersion()).toBe('v1');
+
+      manager.saveMapXml('1', buildDoc('a'), '{}', false);
+      expect(sentUrl(1)).toBe('/maps/1/document?minor=true&base=v1');
+      // Requested before the answer, and sent with the version of it.
+      manager.saveMapXml('1', buildDoc('b'), '{}', false, undefined, { urgent: true });
+      pending[1]!.resolve(withVersion(buildResponse(204), 'v2'));
+      await flushPromises();
+      expect(sentUrl(2)).toBe('/maps/1/document?minor=true&base=v2');
+    });
+
+    it('starts from the version of a map that came with the page', () => {
+      manager = new RESTPersistenceManager({
+        documentUrl: '/d',
+        revertUrl: '/r',
+        mapVersion: 'v7',
+      });
+      manager.saveMapXml('1', buildDoc('a'), '{}', false);
+      expect(sentUrl(0)).toBe('/d?minor=true&base=v7');
+    });
+
+    it('sends none to a server that does not tell them', () => {
+      manager.saveMapXml('1', buildDoc('a'), '{}', false);
+      expect(sentUrl(0)).toBe('/maps/1/document?minor=true');
+    });
+
+    it.each([
+      [403, 'forbidden'],
+      [409, 'conflict'],
+    ])('tells a save refused with %i from an ended session', async (status, errorType) => {
+      const events = buildEvents();
+      const body = '{"globalErrors":["Because"],"globalSeverity":"WARNING"}';
+      manager.saveMapXml('1', buildDoc('a'), '{}', false, events);
+      pending[0]!.resolve(buildResponse(status, body, 'application/json'));
+      await flushPromises();
+      expect(events.onError).toHaveBeenCalledWith({
+        severity: 'WARNING',
+        errorType,
+        message: 'Because',
+      });
+    });
+  });
+
+  it('drops the saves that wait when asked to', async () => {
+    manager.saveMapXml('1', buildDoc('sent'), '{}', false);
+    pending[0]!.resolve(buildResponse(204));
+    await flushPromises();
+
+    const waiting = { ...buildEvents(), onDiscarded: jest.fn() };
+    manager.saveMapXml('1', buildDoc('waiting'), '{}', false, waiting);
+    manager.discardPendingSaves();
+    expect(waiting.onDiscarded).toHaveBeenCalledTimes(1);
+    jest.advanceTimersByTime(60000);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it('saves soon on request after a live save', async () => {
+    manager.saveMapXml('1', buildDoc('live'), '{}', false, undefined, { live: true });
+    pending[0]!.resolve(buildResponse(204));
+    await flushPromises();
+    manager.saveMapXml('1', buildDoc('asked'), '{}', true);
+    jest.advanceTimersByTime(1000);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
   describe('unload and flush (B-FIREFORGET)', () => {
     const requestInit = (index: number): RequestInit => fetchMock.mock.calls[index][1];
 

@@ -22,7 +22,12 @@ import {
   DesignerModel,
   WidgetBuilder,
 } from '@wisemapping/mindplot';
-import type { DesignerEvents, FeatureEditEvent, RefreshResult } from '@wisemapping/mindplot';
+import type {
+  DesignerEvents,
+  FeatureEditEvent,
+  PersistenceError,
+  RefreshResult,
+} from '@wisemapping/mindplot';
 import Capability from '../../action/capability';
 import { trackEditorInteraction } from '../../../utils/analytics';
 import debounce from 'lodash/debounce';
@@ -39,6 +44,16 @@ const AUTOSAVE_MAX_MS = 30000;
  */
 const LIVE_SAVE_MS = 250;
 const LIVE_SAVE_MAX_MS = 1000;
+
+/** How long to wait to send again a live save that failed. */
+const LIVE_RETRY_MS = 5000;
+
+/** Why sending the same save again is no use: its user has to do something first. */
+const FINAL_ERRORS: readonly unknown[] = [
+  'auth',
+  'forbidden',
+  'conflict',
+] satisfies PersistenceError['errorType'][];
 
 type AutoSave = { designer: Designer; onChange: () => void; cancel: () => void };
 
@@ -57,6 +72,8 @@ class Editor {
 
   // The live save being sent, and whether the map changed again meanwhile.
   private liveSave: 'none' | 'sending' | 'sending-outdated' = 'none';
+
+  private liveRetryTimer: number | undefined;
 
   // The designer loadMindmap built, disposed by dispose() ...
   private designer: Designer | undefined;
@@ -239,6 +256,7 @@ class Editor {
           cancel: () => {
             save.cancel();
             saveLive.cancel();
+            window.clearTimeout(this.liveRetryTimer);
           },
         };
         // Somebody came while the map loaded.
@@ -316,16 +334,25 @@ class Editor {
       return;
     }
     this.liveSave = 'sending';
+    window.clearTimeout(this.liveRetryTimer);
     this.commitPendingEdits();
     this.component
       .save(false, { live: true })
-      .catch((error) => {
-        console.error('Autosave failed:', error);
-      })
-      .finally(() => {
+      .then(
+        () => true,
+        (error: Partial<PersistenceError>) => {
+          console.error('Autosave failed:', error);
+          if (this.autoSave && !FINAL_ERRORS.includes(error.errorType)) {
+            this.liveRetryTimer = window.setTimeout(() => this.saveLive(), LIVE_RETRY_MS);
+          }
+          return false;
+        },
+      )
+      .then((saved) => {
         const outdated = this.liveSave === 'sending-outdated';
         this.liveSave = 'none';
-        if (outdated) {
+        // After one that failed, its retry sends the changes too.
+        if (outdated && saved) {
           this.saveLive();
         }
       });
@@ -341,9 +368,9 @@ class Editor {
     return this.component.getSaveRequired();
   }
 
-  /** When a save of this map last succeeded, in milliseconds since the epoch. */
-  getLastSaveTime(): number | undefined {
-    return this.component.getLastSaveTime();
+  /** The version of the map last loaded or saved, when the server tells it. */
+  getMapVersion(): string | undefined {
+    return this.component.getMapVersion();
   }
 
   /**

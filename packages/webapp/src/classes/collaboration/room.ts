@@ -33,8 +33,10 @@ export type Joined = {
   personId: string;
   cursorId: string;
   presence: Presence;
-  /** When the map was last saved: a copy loaded before that is out of date. */
-  lastModificationTime: string | undefined;
+  /** What is saved of the map now: a copy made from another version is out of date... */
+  version: string | undefined;
+  /** ...unless it was the user who saved it, from this tab or another one: the last save wins. */
+  savedByMe: boolean;
 };
 
 export type RoomCursor = {
@@ -47,7 +49,7 @@ export type RoomCursor = {
 export type RoomEvents = {
   joined: (joined: Joined) => void;
   presence: (presence: Presence) => void;
-  saved: (lastModificationTime: string | undefined) => void;
+  saved: () => void;
   cursor: (cursor: RoomCursor) => void;
   disconnected: () => void;
   /** The server does not let the user in, or any longer: there are no more attempts. */

@@ -62,13 +62,13 @@ const SharedEditorPage = ({
   connect = connectToRoom,
   children,
 }: SharedEditorPageProps): React.ReactElement => {
-  const { role, lastModificationTime } = editorMetadata.mapMetadata;
+  const { role, version } = editorMetadata.mapMetadata;
   const [session] = useState(
     () =>
       new MapSession({
         mapId,
         canEdit: role === 'owner' || role === 'editor',
-        loadedVersion: lastModificationTime,
+        loadedVersion: version,
         connect,
       }),
   );

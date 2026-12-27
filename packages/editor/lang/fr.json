@@ -992,6 +992,9 @@
   "collaboration.outdated-by": {
     "defaultMessage": "{name} modifie la carte. Vos dernières modifications n’ont pas été enregistrées."
   },
+  "collaboration.outdated-viewer": {
+    "defaultMessage": "Vous pouvez désormais seulement consulter cette carte. Vos dernières modifications n'ont pas été enregistrées."
+  },
   "collaboration.outdated": {
     "defaultMessage": "Quelqu’un d’autre a modifié la carte. Vos dernières modifications n’ont pas été enregistrées."
   },

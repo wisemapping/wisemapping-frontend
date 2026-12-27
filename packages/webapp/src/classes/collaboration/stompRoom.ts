@@ -31,13 +31,11 @@ const MAX_FIRST_ATTEMPTS = 4;
 
 // As the server writes them: what is missing is null.
 type PresenceMessage = Omit<Presence, 'editor'> & { editor: string | null };
-type JoinedMessage = Omit<Joined, 'presence' | 'lastModificationTime'> & {
+type JoinedMessage = Omit<Joined, 'presence' | 'version'> & {
   presence: PresenceMessage;
-  lastModificationTime: string | null;
+  version: string | null;
 };
-type RoomMessage =
-  | ({ type: 'presence' } & PresenceMessage)
-  | { type: 'saved'; lastModificationTime?: string | null };
+type RoomMessage = ({ type: 'presence' } & PresenceMessage) | { type: 'saved' };
 type CursorMessage = Omit<RoomCursor, 'position'> & { x: number | null; y: number | null };
 
 const toPresence = ({ version, people, seat, editor }: PresenceMessage): Presence => ({
@@ -114,7 +112,7 @@ export const connectToRoom: ConnectToRoom = (mapId, events) => {
         if (body.type === 'presence') {
           events.presence(toPresence(body));
         } else if (body.type === 'saved') {
-          events.saved(body.lastModificationTime ?? undefined);
+          events.saved();
         }
       });
       opened.subscribe(`/topic/maps/${mapId}/cursors`, (message) => {
@@ -131,7 +129,7 @@ export const connectToRoom: ConnectToRoom = (mapId, events) => {
         events.joined({
           ...joined,
           presence: toPresence(joined.presence),
-          lastModificationTime: joined.lastModificationTime ?? undefined,
+          version: joined.version ?? undefined,
         });
       });
     };

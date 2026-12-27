@@ -76,6 +76,7 @@ export type MapMetadata = {
   starred?: boolean;
   public?: boolean;
   xml?: string; // Map XML content (included when ?xml=true query parameter is provided)
+  version?: string; // The version of that XML
 };
 
 export type ChangeHistory = {

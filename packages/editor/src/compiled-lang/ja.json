@@ -337,6 +337,12 @@
       "value": " さんが編集しています。最後の変更は保存されていません。"
     }
   ],
+  "collaboration.outdated-viewer": [
+    {
+      "type": 0,
+      "value": "このマップは閲覧のみ可能になりました。最後の変更は保存されませんでした。"
+    }
+  ],
   "collaboration.people": [
     {
       "type": 0,

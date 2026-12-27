@@ -992,6 +992,9 @@
   "collaboration.outdated-by": {
     "defaultMessage": "{name} está editando ahora. Tus últimos cambios no se guardaron."
   },
+  "collaboration.outdated-viewer": {
+    "defaultMessage": "Ahora solo puedes ver este mapa. Tus últimos cambios no se guardaron."
+  },
   "collaboration.outdated": {
     "defaultMessage": "Otra persona cambió el mapa. Tus últimos cambios no se guardaron."
   },

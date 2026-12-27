@@ -21,7 +21,11 @@ import type Mindmap from './model/Mindmap';
 import XMLSerializerFactory from './persistence/XMLSerializerFactory';
 
 export type PersistenceError = {
-  errorType: 'auth' | 'expected' | 'unexpected';
+  /**
+   * `forbidden`: the user may not save this map. `conflict`: somebody else edits it, or changed it
+   * after this copy was loaded.
+   */
+  errorType: 'auth' | 'forbidden' | 'conflict' | 'expected' | 'unexpected';
   severity: 'INFO' | 'WARNING' | 'SEVERE' | 'FATAL';
   message: string;
 };
@@ -36,6 +40,8 @@ export type PersistenceErrorCallback = (error: PersistenceError) => void;
 export type SaveEvents = {
   onSuccess: () => void;
   onError: (error: PersistenceError) => void;
+  /** The save was still waiting to be sent, and it was dropped. */
+  onDiscarded?: () => void;
 };
 
 export type SaveOptions = {
@@ -100,6 +106,16 @@ abstract class PersistenceManager {
     if (index !== -1) {
       this._errorHandlers.splice(index, 1);
     }
+  }
+
+  /** The version of the map last loaded or saved, when the server tells it. */
+  getMapVersion(): string | undefined {
+    return undefined;
+  }
+
+  /** Drops the saves that are waiting to be sent. */
+  discardPendingSaves(): void {
+    // By default a save does not wait.
   }
 
   abstract discardChanges(mapId: string): void | Promise<void>;

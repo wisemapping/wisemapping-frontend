@@ -333,6 +333,12 @@
       "value": " 正在编辑。您最近的更改未保存。"
     }
   ],
+  "collaboration.outdated-viewer": [
+    {
+      "type": 0,
+      "value": "您现在只能查看此脑图。您最近的更改未保存。"
+    }
+  ],
   "collaboration.people": [
     {
       "type": 0,

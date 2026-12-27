@@ -992,6 +992,9 @@
   "collaboration.outdated-by": {
     "defaultMessage": "{name} sta modificando la mappa. Le tue ultime modifiche non sono state salvate."
   },
+  "collaboration.outdated-viewer": {
+    "defaultMessage": "Ora puoi solo visualizzare questa mappa. Le tue ultime modifiche non sono state salvate."
+  },
   "collaboration.outdated": {
     "defaultMessage": "Qualcun altro ha modificato la mappa. Le tue ultime modifiche non sono state salvate."
   },

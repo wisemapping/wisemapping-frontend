@@ -992,6 +992,9 @@
   "collaboration.outdated-by": {
     "defaultMessage": "{name} يحرر الخريطة الآن. لم يتم حفظ تغييراتك الأخيرة."
   },
+  "collaboration.outdated-viewer": {
+    "defaultMessage": "يمكنك الآن عرض هذه الخريطة فقط. لم يتم حفظ تغييراتك الأخيرة."
+  },
   "collaboration.outdated": {
     "defaultMessage": "غيّر شخص آخر الخريطة. لم يتم حفظ تغييراتك الأخيرة."
   },

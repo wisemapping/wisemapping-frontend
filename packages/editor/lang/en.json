@@ -143,6 +143,9 @@
   "collaboration.outdated-by": {
     "defaultMessage": "{name} is editing now. Your last changes were not saved."
   },
+  "collaboration.outdated-viewer": {
+    "defaultMessage": "You can only view this map now. Your last changes were not saved."
+  },
   "collaboration.people": {
     "defaultMessage": "People on this map"
   },

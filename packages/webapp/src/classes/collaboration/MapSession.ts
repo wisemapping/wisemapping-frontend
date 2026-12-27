@@ -37,7 +37,7 @@ export const ALONE_CURSOR_MS = 60000;
 /** What the session asks of the editor of the map (its model). */
 export type EditedMap = FollowedMap & {
   hasUnsavedChanges: () => boolean;
-  getLastSaveTime: () => number | undefined;
+  getMapVersion: () => string | undefined;
   abandonChanges: () => void;
   flushPendingChangesOnce: () => Promise<void>;
   getDesigner: () => { captureView: () => DesignerView };
@@ -69,7 +69,7 @@ type SessionOptions = {
   mapId: number;
   /** Whether the role of the user on the map lets them edit it: used while there is no room. */
   canEdit: boolean;
-  /** The `lastModificationTime` of the map that came with the page. */
+  /** The version of the map that came with the page. */
   loadedVersion: string | undefined;
   connect: ConnectToRoom;
 };
@@ -92,11 +92,6 @@ export class MapSession {
   private presence: Presence | undefined;
 
   private copy: MapCopy | undefined;
-
-  /** The version of the map being edited. */
-  private version: string | undefined;
-
-  private disconnectedAt: number | undefined;
 
   private model: EditedMap | undefined;
 
@@ -122,7 +117,6 @@ export class MapSession {
 
   constructor(options: SessionOptions) {
     this.options = options;
-    this.version = options.loadedVersion;
   }
 
   subscribe = (listener: () => void): (() => void) => {
@@ -139,7 +133,7 @@ export class MapSession {
     this.connection = this.options.connect(this.options.mapId, {
       joined: (joined) => this.onJoined(joined),
       presence: (presence) => this.onPresence(presence),
-      saved: (version) => this.onSaved(version),
+      saved: () => this.refresher?.request(),
       cursor: (cursor) => this.onCursor(cursor),
       disconnected: () => this.onDisconnected(),
       closed: () => this.onClosed(),
@@ -213,38 +207,39 @@ export class MapSession {
 
   private onJoined(joined: Joined): void {
     window.clearTimeout(this.joinTimer);
-    const isBack = this.joined !== undefined || this.copy !== undefined;
     this.joined = joined;
     // The answer is newer than any presence of the previous connection, whatever its version.
     this.presence = joined.presence;
     const editing = this.isEditor();
-    const version = joined.lastModificationTime;
+    const { version, savedByMe } = joined;
 
     if (!this.copy) {
       // With others there, somebody may be saving right now: the map is downloaded once in the room.
       const alone = joined.presence.people.length < 2;
-      this.open(editing, alone && version !== undefined && version === this.version);
-      this.version = version;
+      this.open(editing, alone && version !== undefined && version === this.options.loadedVersion);
       return;
     }
 
-    if (isBack && this.copy.editing && !this.copy.outdated && editing) {
-      // Back as the editor. The map may have been edited by somebody else in the meantime.
-      const lastSave = this.model?.getLastSaveTime();
-      const savedMeanwhile =
-        lastSave !== undefined &&
-        this.disconnectedAt !== undefined &&
-        lastSave >= this.disconnectedAt;
-      if (version !== this.version && !savedMeanwhile) {
-        this.version = version;
-        this.giveUpCopy(true);
-        return;
-      }
+    // Still the editor after a cut, but somebody else may have edited the map in the meantime.
+    const mine = this.model?.getMapVersion();
+    const changed = version !== undefined && mine !== undefined && version !== mine && !savedByMe;
+    if (this.copy.editing && !this.copy.outdated && editing && changed) {
+      this.giveUpCopy(true);
+      return;
     }
-    this.version = version;
-    this.disconnectedAt = undefined;
     this.refresher?.request();
     this.follow();
+  }
+
+  /**
+   * The server did not accept a save of a copy: somebody else edits the map, or changed it after the
+   * copy was loaded. Without a room nobody can tell the user here: the editor shows the error.
+   */
+  saveRefused(generation: number): void {
+    const { copy } = this;
+    if (this.presence && copy?.generation === generation && copy.editing && !copy.outdated) {
+      this.giveUpCopy(this.isEditor());
+    }
   }
 
   private onPresence(presence: Presence): void {
@@ -267,11 +262,6 @@ export class MapSession {
     }
   }
 
-  private onSaved(version: string | undefined): void {
-    this.version = version;
-    this.refresher?.request();
-  }
-
   private onCursor(cursor: RoomCursor): void {
     if (cursor.cursorId === this.joined?.cursorId) {
       return;
@@ -285,7 +275,6 @@ export class MapSession {
   }
 
   private onDisconnected(): void {
-    this.disconnectedAt ??= Date.now();
     this.hideCursors();
   }
 

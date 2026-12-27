@@ -355,6 +355,12 @@
       "value": " modifie la carte. Vos dernières modifications n’ont pas été enregistrées."
     }
   ],
+  "collaboration.outdated-viewer": [
+    {
+      "type": 0,
+      "value": "Vous pouvez désormais seulement consulter cette carte. Vos dernières modifications n'ont pas été enregistrées."
+    }
+  ],
   "collaboration.people": [
     {
       "type": 0,

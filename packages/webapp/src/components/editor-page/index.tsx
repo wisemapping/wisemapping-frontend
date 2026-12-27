@@ -54,7 +54,9 @@ import SharedEditorPage, { type SharedMap } from './SharedEditorPage';
 const buildPersistenceManagerForEditor = (
   mode: EditorRenderMode,
   setSessionExpired: (value: boolean) => void,
-  hid?: number,
+  hid: number | undefined,
+  mapVersion: string | undefined,
+  onSaveRefused: () => void,
 ): PersistenceManager => {
   let result: PersistenceManager;
   if (AppConfig.isRestClient()) {
@@ -69,6 +71,7 @@ const buildPersistenceManagerForEditor = (
         documentUrl: `${baseUrl}/api/restful/maps/{id}/document`,
         revertUrl: `${baseUrl}/api/restful/maps/{id}/history/latest`,
         jwt: token,
+        mapVersion,
       });
     } else {
       result = new LocalStorageManager(
@@ -84,6 +87,8 @@ const buildPersistenceManagerForEditor = (
     result.addErrorHandler((error: PersistenceError) => {
       if (error.errorType === 'auth') {
         setSessionExpired(true);
+      } else if (error.errorType === 'conflict') {
+        onSaveRefused();
       }
     });
   } else {
@@ -210,6 +215,9 @@ const LoadedEditorPage = ({
     editorMetadata.editorMode,
     setSessionExpired,
     hid,
+    // Otherwise the version is told with the map, when it is downloaded.
+    editorMetadata.bootstrapXML !== undefined ? editorMetadata.mapMetadata.version : undefined,
+    () => shared?.session.saveRefused(shared.copy.generation),
   );
 
   const existingMapInfo = mapInfoRef.current;

@@ -28,25 +28,33 @@ type RoomNoticeProps = {
 
 /** Why the map can not be edited now, and what the user can do about it. */
 const RoomNotice = ({
-  collaboration: { status, seat, editorName, startEditing, loadLatest },
+  collaboration: { people, me, status, seat, editorName, startEditing, loadLatest },
 }: RoomNoticeProps): ReactElement | null => {
   const intl = useIntl();
 
   if (status === 'outdated') {
+    const canEdit = people.find(({ id }) => id === me)?.canEdit ?? true;
+    const takenBy = seat === 'held' && canEdit ? editorName : undefined;
     return (
       <Notice role="status" elevation={3} className="no-print" data-testid="collaboration-notice">
-        {seat === 'held' && editorName
-          ? intl.formatMessage(
-              {
-                id: 'collaboration.outdated-by',
-                defaultMessage: '{name} is editing now. Your last changes were not saved.',
-              },
-              { name: editorName },
-            )
-          : intl.formatMessage({
-              id: 'collaboration.outdated',
-              defaultMessage: 'Somebody else changed the map. Your last changes were not saved.',
-            })}
+        {!canEdit &&
+          intl.formatMessage({
+            id: 'collaboration.outdated-viewer',
+            defaultMessage: 'You can only view this map now. Your last changes were not saved.',
+          })}
+        {canEdit &&
+          (takenBy
+            ? intl.formatMessage(
+                {
+                  id: 'collaboration.outdated-by',
+                  defaultMessage: '{name} is editing now. Your last changes were not saved.',
+                },
+                { name: takenBy },
+              )
+            : intl.formatMessage({
+                id: 'collaboration.outdated',
+                defaultMessage: 'Somebody else changed the map. Your last changes were not saved.',
+              }))}
         <Button size="small" variant="contained" onClick={loadLatest}>
           {intl.formatMessage({
             id: 'collaboration.load-latest',

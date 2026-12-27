@@ -116,10 +116,11 @@ describe('connectToRoom', () => {
       personId: 'me',
       cursorId: 'mine',
       presence,
-      lastModificationTime: null,
+      version: null,
+      savedByMe: false,
     });
     expect(events.joined).toHaveBeenCalledWith(
-      expect.objectContaining({ personId: 'me', lastModificationTime: undefined }),
+      expect.objectContaining({ personId: 'me', version: undefined }),
     );
     client.receive('/topic/maps/7', presence);
     expect(events.presence).toHaveBeenCalledWith({
@@ -128,8 +129,8 @@ describe('connectToRoom', () => {
       seat: 'FREE',
       editor: undefined,
     });
-    client.receive('/topic/maps/7', { type: 'saved', lastModificationTime: 'v2' });
-    expect(events.saved).toHaveBeenCalledWith('v2');
+    client.receive('/topic/maps/7', { type: 'saved' });
+    expect(events.saved).toHaveBeenCalledTimes(1);
     client.receive('/topic/maps/7/cursors', { cursorId: 'c', personId: 'p', x: 0, y: 5 });
     client.receive('/topic/maps/7/cursors', { cursorId: 'c', personId: 'p', x: null, y: null });
     expect(events.cursor.mock.calls.map(([{ position }]) => position)).toEqual([

@@ -992,6 +992,9 @@
   "collaboration.outdated-by": {
     "defaultMessage": "{name} 正在编辑。您最近的更改未保存。"
   },
+  "collaboration.outdated-viewer": {
+    "defaultMessage": "您现在只能查看此脑图。您最近的更改未保存。"
+  },
   "collaboration.outdated": {
     "defaultMessage": "其他人更改了导图。您最近的更改未保存。"
   },

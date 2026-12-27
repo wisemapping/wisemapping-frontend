@@ -22,6 +22,7 @@ import type WidgetBuilder from '../../src/components/WidgetBuilder';
 import buildDesigner from '../../src/components/DesignerBuilder';
 import type { DesignerOptions } from '../../src/components/DesignerOptionsBuilder';
 import LocalStorageManager from '../../src/components/LocalStorageManager';
+import { $notify } from '../../src/components/model/ToolbarNotifier';
 
 jest.mock('../../src/components/DesignerBuilder', () => ({
   __esModule: true,
@@ -51,7 +52,7 @@ describe('MindplotWebComponent', () => {
   let component: MindplotWebComponent;
   let handlers: Record<string, Array<() => void>>;
   let mindmap: { getId: () => string } | null;
-  let persistence: { save: jest.Mock };
+  let persistence: Record<'save' | 'discardPendingSaves' | 'getMapVersion', jest.Mock>;
   let dispose: jest.Mock;
   let presentation: { withOriginalState: jest.Mock } | undefined;
 
@@ -74,7 +75,7 @@ describe('MindplotWebComponent', () => {
   beforeEach(() => {
     handlers = {};
     mindmap = { getId: () => '1' };
-    persistence = { save: jest.fn() };
+    persistence = { save: jest.fn(), discardPendingSaves: jest.fn(), getMapVersion: jest.fn() };
     dispose = jest.fn();
     presentation = undefined;
 
@@ -142,6 +143,32 @@ describe('MindplotWebComponent', () => {
       await component.save(false);
       await component.save(true);
       expect(persistence.save).not.toHaveBeenCalled();
+      expect(persistence.discardPendingSaves).toHaveBeenCalled();
+    });
+
+    it.each([
+      ['conflict', 1],
+      ['unexpected', 0],
+    ] as const)(
+      'tells about an autosave refused for good, not a failed one (%s)',
+      async (errorType, times) => {
+        const notify = $notify as unknown as jest.Mock;
+        notify.mockClear();
+        fire('modelUpdate');
+        const saved = component.save(false);
+        persistence.save.mock.calls[0][3].onError({
+          errorType,
+          severity: 'WARNING',
+          message: 'No',
+        });
+        await expect(saved).rejects.toMatchObject({ errorType });
+        expect(notify).toHaveBeenCalledTimes(times);
+      },
+    );
+
+    it('gives the version of the map that the server told', () => {
+      persistence.getMapVersion.mockReturnValue('v1');
+      expect(component.getMapVersion()).toBe('v1');
     });
   });
 
@@ -161,10 +188,8 @@ describe('MindplotWebComponent', () => {
 
     it('clears the dirty flag when nothing changed during the save', async () => {
       const { promise, events } = startSave();
-      expect(component.getLastSaveTime()).toBeUndefined();
       events.onSuccess();
       await promise;
-      expect(component.getLastSaveTime()).toEqual(expect.any(Number));
 
       expect(component.getSaveRequired()).toBe(false);
     });

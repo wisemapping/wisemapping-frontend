@@ -355,6 +355,12 @@
       "value": " sta modificando la mappa. Le tue ultime modifiche non sono state salvate."
     }
   ],
+  "collaboration.outdated-viewer": [
+    {
+      "type": 0,
+      "value": "Ora puoi solo visualizzare questa mappa. Le tue ultime modifiche non sono state salvate."
+    }
+  ],
   "collaboration.people": [
     {
       "type": 0,

@@ -355,6 +355,12 @@
       "value": " está editando agora. Suas últimas alterações não foram salvas."
     }
   ],
+  "collaboration.outdated-viewer": [
+    {
+      "type": 0,
+      "value": "Agora você só pode visualizar este mapa. Suas últimas alterações não foram salvas."
+    }
+  ],
   "collaboration.people": [
     {
       "type": 0,

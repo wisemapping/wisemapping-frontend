@@ -64,8 +64,6 @@ class MindplotWebComponent extends HTMLElementBase {
 
   private _savingDisabled: boolean;
 
-  private _lastSaveTime: number | undefined;
-
   private loadMaterialIconsFont(): void {
     // Check if Material Icons font is already loaded
     if (document.querySelector('link[href*="Material+Icons"]')) {
@@ -260,9 +258,9 @@ class MindplotWebComponent extends HTMLElementBase {
     return this._saveRequired;
   }
 
-  /** When a save of this component last succeeded, in milliseconds since the epoch. */
-  getLastSaveTime(): number | undefined {
-    return this._lastSaveTime;
+  /** The version of the map last loaded or saved, when the server tells it. */
+  getMapVersion(): string | undefined {
+    return this._persistence?.getMapVersion();
   }
 
   loadMap(id: string): Promise<void> {
@@ -301,6 +299,7 @@ class MindplotWebComponent extends HTMLElementBase {
   /** From now on nothing is saved: the map changed elsewhere, and this copy would overwrite it. */
   disableSaving(): void {
     this._savingDisabled = true;
+    this._persistence?.discardPendingSaves();
   }
 
   /**
@@ -330,7 +329,6 @@ class MindplotWebComponent extends HTMLElementBase {
           saveHistory,
           {
             onSuccess: () => {
-              this._lastSaveTime = Date.now();
               if (saveHistory) {
                 $notify($msg('SAVE_COMPLETE'));
               }
@@ -340,8 +338,11 @@ class MindplotWebComponent extends HTMLElementBase {
               }
               resolve();
             },
+            onDiscarded: resolve,
             onError: (error) => {
-              if (saveHistory) {
+              // Nobody asked for an autosave, but its user has to know that saving is over.
+              const refused = error.errorType === 'conflict' || error.errorType === 'forbidden';
+              if (saveHistory || refused) {
                 $notify(error.message);
               }
               reject(error);

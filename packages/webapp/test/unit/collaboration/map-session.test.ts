@@ -89,8 +89,8 @@ describe('MapSession', () => {
     session.start();
   };
 
-  const join = (presence: Presence, lastModificationTime = 'v1') =>
-    events.joined({ personId: 'me', cursorId: 'mine', presence, lastModificationTime });
+  const join = (presence: Presence, version = 'v1', savedByMe = false) =>
+    events.joined({ personId: 'me', cursorId: 'mine', presence, version, savedByMe });
 
   const copy = () => session.getState().copy;
   const room = () => session.getState().collaboration;
@@ -106,7 +106,7 @@ describe('MapSession', () => {
       isMapLoadded: jest.fn(() => true),
       refreshMap,
       hasUnsavedChanges: jest.fn(() => false),
-      getLastSaveTime: jest.fn((): number | undefined => undefined),
+      getMapVersion: jest.fn((): string | undefined => 'v1'),
       abandonChanges: jest.fn(),
       flushPendingChangesOnce: jest.fn(() => Promise.resolve()),
       getDesigner: () => ({ captureView: () => VIEW }),
@@ -231,20 +231,20 @@ describe('MapSession', () => {
   });
 
   describe('a lost connection', () => {
-    beforeEach(() => {
-      join(presenceOf('me', { alone: true }));
-      events.saved('v2');
-    });
+    const unsaved = (version: string | undefined) =>
+      mount({ getMapVersion: () => version, hasUnsavedChanges: () => true });
+
+    beforeEach(() => join(presenceOf('me', { alone: true })));
 
     it('goes on editing the same copy when nobody changed the map', () => {
-      mount({ hasUnsavedChanges: () => true });
+      unsaved('v2');
       events.disconnected();
       join(presenceOf('me', { alone: true }), 'v2');
       expect(copy()).toMatchObject({ generation: 1, editing: true, outdated: false });
     });
 
     it('does not overwrite what somebody else saved meanwhile, even with the map free', () => {
-      const model = mount({ hasUnsavedChanges: () => true });
+      const model = unsaved('v2');
       events.disconnected();
       join(presenceOf('me', { alone: true }), 'v3');
       expect(copy()?.outdated).toBe(true);
@@ -253,15 +253,35 @@ describe('MapSession', () => {
       expect(copy()).toMatchObject({ editing: true, outdated: false, reusesLoadedMap: false });
     });
 
-    it('opens the new version when there was nothing to save', () => {
-      mount();
+    it('notices it each time, also after opening the version of somebody else', () => {
+      mount({ getMapVersion: () => 'v1' });
       events.disconnected();
-      join(presenceOf('me', { alone: true }), 'v3');
+      join(presenceOf('me', { alone: true }), 'v2');
       expect(copy()).toMatchObject({ generation: 2, editing: true, outdated: false });
+
+      unsaved('v3');
+      events.disconnected();
+      join(presenceOf('me', { alone: true }), 'v4');
+      expect(copy()?.outdated).toBe(true);
     });
 
-    it('knows its own saves of that time', () => {
-      mount({ getLastSaveTime: () => Date.now(), hasUnsavedChanges: () => true });
+    it('knows its own saves, or those of another tab, although it missed the answer', () => {
+      unsaved('v2');
+      events.disconnected();
+      join(presenceOf('me', { alone: true }), 'v3', true);
+      expect(copy()).toMatchObject({ generation: 1, outdated: false });
+    });
+
+    it('keeps the map it has just downloaded when the room answers late', () => {
+      create();
+      jest.advanceTimersByTime(JOIN_TIMEOUT_MS);
+      unsaved('v2');
+      join(presenceOf('me', { alone: true }), 'v2');
+      expect(copy()).toMatchObject({ generation: 1, editing: true, outdated: false });
+    });
+
+    it('goes on with a server that does not tell the version', () => {
+      unsaved(undefined);
       events.disconnected();
       join(presenceOf('me', { alone: true }), 'v3');
       expect(copy()).toMatchObject({ generation: 1, outdated: false });
@@ -275,14 +295,37 @@ describe('MapSession', () => {
     });
   });
 
+  describe('a save that the server refuses', () => {
+    it('stops saving the copy, and offers the latest version', () => {
+      join(presenceOf('me'));
+      const model = mount({ hasUnsavedChanges: () => true });
+      session.saveRefused(7);
+      expect(copy()?.outdated).toBe(false);
+      session.saveRefused(1);
+      expect(copy()).toMatchObject({ generation: 1, outdated: true });
+      expect(room()?.status).toBe('outdated');
+      expect(model.abandonChanges).toHaveBeenCalledTimes(1);
+      session.saveRefused(1);
+      expect(model.abandonChanges).toHaveBeenCalledTimes(1);
+    });
+
+    it('leaves it to the error of the editor without a room', () => {
+      events.closed();
+      const model = mount({ hasUnsavedChanges: () => true });
+      session.saveRefused(1);
+      expect(copy()?.outdated).toBe(false);
+      expect(model.abandonChanges).not.toHaveBeenCalled();
+    });
+  });
+
   describe('following the saves', () => {
     beforeEach(() => join(presenceOf('ana')));
 
     it('updates the map with each save', async () => {
       const model = mount();
-      events.saved('v2');
+      events.saved();
       await flushPromises();
-      events.saved('v3');
+      events.saved();
       expect(model.refreshMap).toHaveBeenCalledTimes(2);
       expect(model.refreshMap).toHaveBeenCalledWith('1');
     });
@@ -294,7 +337,7 @@ describe('MapSession', () => {
         refreshMock().mockImplementation(() => new Promise((resolve) => downloads.push(resolve))),
       );
       for (let i = 2; i < 10; i++) {
-        events.saved(`v${i}`);
+        events.saved();
       }
       expect(model.refreshMap).toHaveBeenCalledTimes(1);
 
@@ -309,7 +352,7 @@ describe('MapSession', () => {
     it('waits for the map to load', () => {
       const isMapLoadded = jest.fn(() => false);
       const model = mount({ isMapLoadded });
-      events.saved('v2');
+      events.saved();
       expect(model.refreshMap).not.toHaveBeenCalled();
 
       isMapLoadded.mockReturnValue(true);
@@ -320,7 +363,7 @@ describe('MapSession', () => {
     it('tries again later when the server can not be reached', async () => {
       const model = mount();
       model.refreshMap.mockResolvedValueOnce('unreachable');
-      events.saved('v2');
+      events.saved();
       await flushPromises();
       jest.advanceTimersByTime(RETRY_MS);
       expect(model.refreshMap).toHaveBeenCalledTimes(2);
@@ -329,7 +372,7 @@ describe('MapSession', () => {
     it('opens the map again when it can not be updated', async () => {
       const model = mount();
       model.refreshMap.mockResolvedValueOnce('failed');
-      events.saved('v2');
+      events.saved();
       await flushPromises();
       expect(copy()).toMatchObject({ generation: 2, editing: false, view: VIEW });
     });

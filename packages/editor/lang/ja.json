@@ -992,6 +992,9 @@
   "collaboration.outdated-by": {
     "defaultMessage": "現在 {name} さんが編集しています。最後の変更は保存されていません。"
   },
+  "collaboration.outdated-viewer": {
+    "defaultMessage": "このマップは閲覧のみ可能になりました。最後の変更は保存されませんでした。"
+  },
   "collaboration.outdated": {
     "defaultMessage": "他の人がマップを変更しました。最後の変更は保存されていません。"
   },

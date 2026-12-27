@@ -70,6 +70,14 @@ class BootstrapPersistenceManager extends PersistenceManager {
     this.wrappedManager.saveMapXml(mapId, mapXml, pref, saveHistory, events, options);
   }
 
+  override getMapVersion(): string | undefined {
+    return this.wrappedManager.getMapVersion();
+  }
+
+  override discardPendingSaves(): void {
+    this.wrappedManager.discardPendingSaves();
+  }
+
   override addErrorHandler(callback: PersistenceErrorCallback): void {
     this.wrappedManager.addErrorHandler(callback);
   }

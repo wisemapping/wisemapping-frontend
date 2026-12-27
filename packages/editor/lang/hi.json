@@ -992,6 +992,9 @@
   "collaboration.outdated-by": {
     "defaultMessage": "{name} अभी संपादन कर रहे हैं। आपके अंतिम परिवर्तन सहेजे नहीं गए।"
   },
+  "collaboration.outdated-viewer": {
+    "defaultMessage": "अब आप इस मैप को केवल देख सकते हैं। आपके अंतिम परिवर्तन सहेजे नहीं गए।"
+  },
   "collaboration.outdated": {
     "defaultMessage": "किसी और ने मानचित्र बदल दिया है। आपके अंतिम परिवर्तन सहेजे नहीं गए।"
   },

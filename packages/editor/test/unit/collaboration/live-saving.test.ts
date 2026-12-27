@@ -99,17 +99,38 @@ describe('saving while other people are on the map', () => {
     expect(component.save).toHaveBeenCalledTimes(2);
   });
 
-  it('goes on after a save that fails', async () => {
+  it('sends again a save that fails, without waiting for another change', async () => {
     jest.spyOn(console, 'error').mockImplementation(() => undefined);
     const { editor, component, change, finish } = createEditor();
     editor.setLiveSaving(true);
+    change();
+    jest.advanceTimersByTime(300);
     await finish(new Error('offline'));
     expect(component.save).toHaveBeenCalledTimes(1);
+    jest.advanceTimersByTime(5000);
+    expect(component.save).toHaveBeenCalledTimes(2);
 
+    // A change meanwhile is sent at once, in place of the retry.
+    await finish(new Error('offline'));
     change();
     jest.advanceTimersByTime(250);
-    expect(component.save).toHaveBeenCalledTimes(2);
+    expect(component.save).toHaveBeenCalledTimes(3);
+    await finish();
+    jest.advanceTimersByTime(60000);
+    expect(component.save).toHaveBeenCalledTimes(3);
   });
+
+  it.each(['auth', 'forbidden', 'conflict'])(
+    'does not insist on a save refused for good (%s)',
+    async (errorType) => {
+      jest.spyOn(console, 'error').mockImplementation(() => undefined);
+      const { editor, component, finish } = createEditor();
+      editor.setLiveSaving(true);
+      await finish(Object.assign(new Error('refused'), { errorType }));
+      jest.advanceTimersByTime(60000);
+      expect(component.save).toHaveBeenCalledTimes(1);
+    },
+  );
 
   it('goes back to the usual autosave once alone', async () => {
     const { editor, component, change, finish } = createEditor();
@@ -146,11 +167,11 @@ describe('saving while other people are on the map', () => {
 
   it('gives what the component knows of its saves and versions', async () => {
     const component = {
-      getLastSaveTime: () => 5,
+      getMapVersion: () => 'v5',
       refreshMap: jest.fn().mockResolvedValue('updated'),
     };
     const editor = new Editor(component as unknown as MindplotWebComponent);
-    expect(editor.getLastSaveTime()).toBe(5);
+    expect(editor.getMapVersion()).toBe('v5');
     await expect(editor.refreshMap('7')).resolves.toBe('updated');
     expect(component.refreshMap).toHaveBeenCalledWith('7');
   });
