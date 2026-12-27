@@ -16,7 +16,7 @@
  *   limitations under the License.
  */
 import type { Locator, Page } from '@playwright/test';
-import { expect, test, type MapEditor } from '../fixtures';
+import { expect, MapEditor, test } from '../fixtures';
 
 /*
  * The welcome map: Productivity (2) has the subtopics Share your ideas (3), Brainstorming (4) and
@@ -59,6 +59,30 @@ test.describe('Topic task', () => {
       await taskIcon(mapEditor, BRAINSTORMING).click();
       await expect(percentageOf(mapEditor, BRAINSTORMING)).toHaveText(percentage);
     }
+  });
+
+  test('goes on at the first click on a topic at the edge of the canvas', async ({
+    mapEditor,
+    page,
+  }) => {
+    await addTask(mapEditor, BRAINSTORMING);
+    // Clicking the background unselects the topic; dragging it takes the topic to the bottom edge,
+    // just above the floating buttons.
+    const background = await mapEditor.emptyCanvasPoint();
+    await page.mouse.click(background.x, background.y);
+    await expect.poll(() => mapEditor.selectedTopicIds()).toEqual([]);
+    const icon = taskIcon(mapEditor, BRAINSTORMING);
+    const start = await MapEditor.centerOf(icon);
+    const distance = page.viewportSize()!.height - 60 - start.y;
+    await mapEditor.drag(background, { x: background.x, y: background.y + distance });
+    const atEdge = await MapEditor.centerOf(icon);
+    expect(atEdge.y).toBeGreaterThan(start.y);
+
+    await page.mouse.click(atEdge.x, atEdge.y);
+
+    await expect(percentageOf(mapEditor, BRAINSTORMING)).toHaveText('25%');
+    // The map still pans to the topic, once the button is released.
+    await expect.poll(async () => (await MapEditor.centerOf(icon)).y).toBeLessThan(atEdge.y);
   });
 
   test('gives its parents the average of their tasks', async ({ mapEditor }) => {

@@ -78,7 +78,7 @@ import type Theme from './theme/Theme';
 import type ChangeEvent from './layout/ChangeEvent';
 import type { ModelUpdateEvent } from './DesignerUndoManager';
 import HTMLTopicSelected from './HTMLTopicSelected';
-import { hasShortcutModifier } from './util/platform';
+import { hasShortcutModifier, isContextMenuPress } from './util/platform';
 
 /**
  * The zoom range, in workspace units per screen pixel, shared by setZoom(), zoomIn() (down to
@@ -174,6 +174,9 @@ class Designer extends EventDispispatcher<DesignerEvents> {
 
   // Removes the LayoutEventBus handlers of the selection shadows, set once a map is loaded ...
   private _unsubscribeSelectionShadows: (() => void) | undefined;
+
+  // Abandons the pan that waits for the mouse button to be released (see _panOnRelease) ...
+  private _cancelPanOnRelease: (() => void) | undefined;
 
   private _autoPanOnFocusListener: ((nodeModel: NodeModel) => void) | undefined;
 
@@ -402,6 +405,7 @@ class Designer extends EventDispispatcher<DesignerEvents> {
 
     // Enable all mouse events. Read the topics on each drag: the list changes as topics come and go.
     dragManager.addEvent('startdragging', () => {
+      this._cancelPanOnRelease?.();
       designerModel.getTopics().forEach((topic) => topic.setMouseEventsEnabled(false));
     });
 
@@ -482,13 +486,18 @@ class Designer extends EventDispispatcher<DesignerEvents> {
    * Changes the selection for a mousedown on a topic or a relationship, as one change: the entity
    * is selected, or toggled by a Cmd click on a Mac or a Ctrl click elsewhere (`focus`), and a
    * plain click unselects every other entity. The editor gets one event, with the selection the
-   * click leaves. Called by the entity's mousedown handler.
+   * click leaves. Called by the entity's mousedown handler, so a topic near the edge is panned into
+   * view once the button is released: a map that moves under a pressed button takes what was
+   * pressed (an icon) from under the pointer, and its click is lost.
    */
   selectOnClick(entity: Topic | Relationship, focus: boolean, event: MouseEvent): void {
-    this._batchSelection(() => {
-      entity.setOnFocus(focus);
-      this.onObjectFocusEvent(entity, event);
-    });
+    this._batchSelection(
+      () => {
+        entity.setOnFocus(focus);
+        this.onObjectFocusEvent(entity, event);
+      },
+      event.button === 0 && !isContextMenuPress(event),
+    );
   }
 
   onObjectFocusEvent(currentObject?: Topic | Relationship, event?: MouseEvent): void {
@@ -538,8 +547,9 @@ class Designer extends EventDispispatcher<DesignerEvents> {
    * Runs `change` as one change of the selection: the designer pans to the last topic selected
    * once, at the end, and fires one event if anything was selected or unselected: 'onblur' if the
    * selection became empty, 'onfocus' otherwise. A batch started while another runs joins it.
+   * With `panOnRelease`, the pan waits for the mouse button to be released.
    */
-  private _batchSelection(change: () => void): void {
+  private _batchSelection(change: () => void, panOnRelease = false): void {
     if (this._selectionBatch) {
       change();
       return;
@@ -552,12 +562,37 @@ class Designer extends EventDispispatcher<DesignerEvents> {
       this._selectionBatch = undefined;
     }
 
-    if (batch.panTo) {
+    if (batch.panTo && panOnRelease) {
+      this._panOnRelease(batch.panTo);
+    } else if (batch.panTo) {
       this.ensureNodeVisible(batch.panTo);
     }
     if (batch.changed) {
       this._fireSelectionEvent();
     }
+  }
+
+  /**
+   * Pans to `topic` when the mouse button is released, if it is still selected by then. A drag
+   * abandons it: the topic is left where the user drops it.
+   */
+  private _panOnRelease(topic: Topic): void {
+    this._cancelPanOnRelease?.();
+
+    const onRelease = () => {
+      this._cancelPanOnRelease?.();
+      if (topic.isOnFocus() && this.getModel().getTopics().includes(topic)) {
+        this.ensureNodeVisible(topic);
+      }
+    };
+    this._cancelPanOnRelease = () => {
+      window.removeEventListener('mouseup', onRelease);
+      window.removeEventListener('blur', onRelease);
+      this._cancelPanOnRelease = undefined;
+    };
+    window.addEventListener('mouseup', onRelease);
+    // The release may never reach the page if the window loses focus ...
+    window.addEventListener('blur', onRelease);
   }
 
   /**
@@ -2309,6 +2344,7 @@ class Designer extends EventDispispatcher<DesignerEvents> {
       this._layoutEventBus.removeEvent('topicSelected', this._autoPanOnFocusListener);
       this._autoPanOnFocusListener = undefined;
     }
+    this._cancelPanOnRelease?.();
     this._eventBussDispatcher.dispose();
 
     if (this._keyboard) {
