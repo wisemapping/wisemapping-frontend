@@ -356,7 +356,7 @@
   "editor-tour.central-topic.description": [
     {
       "type": 0,
-      "value": "Jede Mindmap wächst aus diesem Thema. Wähle es aus und tippe los, um es umzubenennen, oder drücke F2 bzw. doppelklicke, um seinen Text zu bearbeiten."
+      "value": "Jede Mindmap wächst aus diesem Thema. Wähle es aus und tippe los, um es umzubenennen, oder doppelklicke, um seinen Text zu bearbeiten."
     }
   ],
   "editor-tour.central-topic.title": [
@@ -1619,6 +1619,12 @@
     {
       "type": 1,
       "value": "value"
+    }
+  ],
+  "task-editor.progress": [
+    {
+      "type": 0,
+      "value": "Fortschritt"
     }
   ],
   "theme-editor.accept": [

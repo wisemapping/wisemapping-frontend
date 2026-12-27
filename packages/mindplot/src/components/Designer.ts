@@ -2017,6 +2017,14 @@ class Designer extends EventDispispatcher<DesignerEvents> {
   }
 
   /**
+   * Gives a progress (0 to 100) to the selected topics: the ones that are not tasks become one. The
+   * topics whose progress is worked out from their subtopics are left alone.
+   */
+  setTaskProgress(progress: number): void {
+    this._changeTaskProgress((topics) => ({ topics, progress }));
+  }
+
+  /**
    * Gives a priority or a due date to the selected topics, or clears it when it is undefined. The
    * ones that are not tasks become one, not started. A topic whose progress is worked out from its
    * subtopics can have them too: its own progress is not shown.
@@ -2107,7 +2115,7 @@ class Designer extends EventDispispatcher<DesignerEvents> {
     // The gallery offers the progress icons: they are the progress of a task.
     const progress = type === 'image' ? progressOfIcon(iconType) : undefined;
     if (progress !== undefined) {
-      this._changeTaskProgress((topics) => ({ topics, progress }));
+      this.setTaskProgress(progress);
       return;
     }
 

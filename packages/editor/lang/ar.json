@@ -84,7 +84,7 @@
     "defaultMessage": "أضف أفكارك"
   },
   "editor-tour.central-topic.description": {
-    "defaultMessage": "تنمو كل خريطة من هذا الموضوع. حدّده وابدأ الكتابة لإعادة تسميته، أو اضغط F2 أو انقر نقرًا مزدوجًا لتحرير نصه."
+    "defaultMessage": "تنمو كل خريطة من هذا الموضوع. حدّده وابدأ الكتابة لإعادة تسميته، أو انقر نقرًا مزدوجًا لتحرير نصه."
   },
   "editor-tour.central-topic.title": {
     "defaultMessage": "فكرتك المركزية"
@@ -799,6 +799,9 @@
   },
   "task-editor.priority-value": {
     "defaultMessage": "الأولوية {value}"
+  },
+  "task-editor.progress": {
+    "defaultMessage": "التقدم"
   },
   "visualization-toolbar.tooltip-find-in-map": {
     "defaultMessage": "البحث في الخريطة"

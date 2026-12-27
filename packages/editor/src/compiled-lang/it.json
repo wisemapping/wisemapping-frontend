@@ -356,7 +356,7 @@
   "editor-tour.central-topic.description": [
     {
       "type": 0,
-      "value": "Ogni mappa nasce da questo argomento. Selezionalo e inizia a scrivere per rinominarlo, oppure premi F2 o fai doppio clic per modificarne il testo."
+      "value": "Ogni mappa nasce da questo argomento. Selezionalo e inizia a scrivere per rinominarlo, oppure fai doppio clic per modificarne il testo."
     }
   ],
   "editor-tour.central-topic.title": [
@@ -1619,6 +1619,12 @@
     {
       "type": 1,
       "value": "value"
+    }
+  ],
+  "task-editor.progress": [
+    {
+      "type": 0,
+      "value": "Progresso"
     }
   ],
   "theme-editor.accept": [

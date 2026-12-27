@@ -356,7 +356,7 @@
   "editor-tour.central-topic.description": [
     {
       "type": 0,
-      "value": "Todo mapa crece desde este tópico. Selecciónalo y empieza a escribir para cambiarle el nombre, o presiona F2 o haz doble clic para editar su texto."
+      "value": "Todo mapa crece desde este tópico. Selecciónalo y empieza a escribir para cambiarle el nombre, o haz doble clic para editar su texto."
     }
   ],
   "editor-tour.central-topic.title": [
@@ -1619,6 +1619,12 @@
     {
       "type": 1,
       "value": "value"
+    }
+  ],
+  "task-editor.progress": [
+    {
+      "type": 0,
+      "value": "Progreso"
     }
   ],
   "theme-editor.accept": [

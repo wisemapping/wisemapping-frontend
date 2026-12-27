@@ -75,7 +75,7 @@
     "defaultMessage": "Aggiungi le tue idee"
   },
   "editor-tour.central-topic.description": {
-    "defaultMessage": "Ogni mappa nasce da questo argomento. Selezionalo e inizia a scrivere per rinominarlo, oppure premi F2 o fai doppio clic per modificarne il testo."
+    "defaultMessage": "Ogni mappa nasce da questo argomento. Selezionalo e inizia a scrivere per rinominarlo, oppure fai doppio clic per modificarne il testo."
   },
   "editor-tour.central-topic.title": {
     "defaultMessage": "La tua idea centrale"
@@ -799,6 +799,9 @@
   },
   "task-editor.priority-value": {
     "defaultMessage": "Priorità {value}"
+  },
+  "task-editor.progress": {
+    "defaultMessage": "Progresso"
   },
   "visualization-toolbar.tooltip-find-in-map": {
     "defaultMessage": "Cerca nella mappa"

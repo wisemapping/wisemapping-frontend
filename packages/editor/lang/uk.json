@@ -78,7 +78,7 @@
     "defaultMessage": "Додавайте ідеї"
   },
   "editor-tour.central-topic.description": {
-    "defaultMessage": "Кожна карта росте з цієї теми. Виберіть її та почніть друкувати, щоб перейменувати, або натисніть F2 чи двічі клацніть, щоб змінити текст."
+    "defaultMessage": "Кожна карта росте з цієї теми. Виберіть її та почніть друкувати, щоб перейменувати, або двічі клацніть, щоб змінити текст."
   },
   "editor-tour.central-topic.title": {
     "defaultMessage": "Ваша центральна ідея"
@@ -799,6 +799,9 @@
   },
   "task-editor.priority-value": {
     "defaultMessage": "Пріоритет {value}"
+  },
+  "task-editor.progress": {
+    "defaultMessage": "Прогрес"
   },
   "visualization-toolbar.tooltip-find-in-map": {
     "defaultMessage": "Пошук на карті"

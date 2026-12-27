@@ -356,7 +356,7 @@
   "editor-tour.central-topic.description": [
     {
       "type": 0,
-      "value": "すべてのマップはこのトピックから広がります。選択して入力すると名前を変更できます。F2 キーを押すかダブルクリックすると、テキストを編集できます。"
+      "value": "すべてのマップはこのトピックから広がります。選択して入力すると名前を変更できます。ダブルクリックすると、テキストを編集できます。"
     }
   ],
   "editor-tour.central-topic.title": [
@@ -1619,6 +1619,12 @@
     {
       "type": 1,
       "value": "value"
+    }
+  ],
+  "task-editor.progress": [
+    {
+      "type": 0,
+      "value": "進捗"
     }
   ],
   "theme-editor.accept": [

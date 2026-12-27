@@ -177,7 +177,7 @@
     "defaultMessage": "Add your ideas"
   },
   "editor-tour.central-topic.description": {
-    "defaultMessage": "Every map grows from this topic. Select it and start typing to rename it, or press F2 or double-click to edit its text."
+    "defaultMessage": "Every map grows from this topic. Select it and start typing to rename it, or double-click to edit its text."
   },
   "editor-tour.central-topic.title": {
     "defaultMessage": "Your central idea"
@@ -763,6 +763,9 @@
   },
   "task-editor.priority-value": {
     "defaultMessage": "Priority {value}"
+  },
+  "task-editor.progress": {
+    "defaultMessage": "Progress"
   },
   "theme-editor.accept": {
     "defaultMessage": "Apply Theme"

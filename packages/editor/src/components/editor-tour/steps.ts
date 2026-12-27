@@ -54,7 +54,7 @@ export const buildEditorTourSteps = (designer: Designer, intl: IntlShape): TourS
     description: intl.formatMessage({
       id: 'editor-tour.central-topic.description',
       defaultMessage:
-        'Every map grows from this topic. Select it and start typing to rename it, or press F2 or double-click to edit its text.',
+        'Every map grows from this topic. Select it and start typing to rename it, or double-click to edit its text.',
     }),
   },
   {
