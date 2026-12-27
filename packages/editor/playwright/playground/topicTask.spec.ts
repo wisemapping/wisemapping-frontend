@@ -230,6 +230,42 @@ test.describe('Topic task details', () => {
     await mapEditor.expectScreenshot('priority-and-due-dates');
   });
 
+  test('takes the progress a bar is dragged or clicked to, each in one step to undo', async ({
+    mapEditor,
+    page,
+  }) => {
+    await openTaskPanel(mapEditor, BRAINSTORMING);
+    const slider = page.getByRole('slider', { name: 'Progress' });
+    const bar = page.locator('.MuiSlider-root');
+    // Hovering waits for the panel to stop growing.
+    await bar.hover();
+    const track = (await bar.boundingBox())!;
+    const at = (percentage: number): Point => ({
+      x: track.x + (track.width * percentage) / 100,
+      y: track.y + track.height / 2,
+    });
+    await mapEditor.drag(at(0), at(60));
+    await expect(slider).toHaveValue('60');
+    await expect(percentageOf(mapEditor, BRAINSTORMING)).toHaveText('60%');
+    await expect(page.getByRole('switch', { name: 'Task' })).toBeChecked();
+
+    const clicked = at(85);
+    await page.mouse.click(clicked.x, clicked.y);
+    await expect(percentageOf(mapEditor, BRAINSTORMING)).toHaveText('85%');
+    await page.keyboard.press('ArrowRight');
+    await expect(percentageOf(mapEditor, BRAINSTORMING)).toHaveText('90%');
+    await mapEditor.expectScreenshot('task-progress-bar');
+    await closePanel(page);
+
+    await mapEditor.undoButton.click();
+    await expect(percentageOf(mapEditor, BRAINSTORMING)).toHaveText('85%');
+
+    await mapEditor.undoButton.click();
+    await expect(percentageOf(mapEditor, BRAINSTORMING)).toHaveText('60%');
+    await mapEditor.undoButton.click();
+    await expect(taskIcon(mapEditor, BRAINSTORMING)).toHaveCount(0);
+  });
+
   test('loses its priority when it is pressed again, and gets it back with undo', async ({
     mapEditor,
     page,

@@ -1621,6 +1621,12 @@
       "value": "value"
     }
   ],
+  "task-editor.progress": [
+    {
+      "type": 0,
+      "value": "التقدم"
+    }
+  ],
   "theme-editor.accept": [
     {
       "type": 0,

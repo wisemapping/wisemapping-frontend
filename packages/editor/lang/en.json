@@ -764,6 +764,9 @@
   "task-editor.priority-value": {
     "defaultMessage": "Priority {value}"
   },
+  "task-editor.progress": {
+    "defaultMessage": "Progress"
+  },
   "theme-editor.accept": {
     "defaultMessage": "Apply Theme"
   },

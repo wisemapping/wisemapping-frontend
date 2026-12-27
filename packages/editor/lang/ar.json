@@ -800,6 +800,9 @@
   "task-editor.priority-value": {
     "defaultMessage": "الأولوية {value}"
   },
+  "task-editor.progress": {
+    "defaultMessage": "التقدم"
+  },
   "visualization-toolbar.tooltip-find-in-map": {
     "defaultMessage": "البحث في الخريطة"
   },

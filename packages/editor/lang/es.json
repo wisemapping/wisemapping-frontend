@@ -800,6 +800,9 @@
   "task-editor.priority-value": {
     "defaultMessage": "Prioridad {value}"
   },
+  "task-editor.progress": {
+    "defaultMessage": "Progreso"
+  },
   "visualization-toolbar.tooltip-find-in-map": {
     "defaultMessage": "Buscar en el mapa"
   },

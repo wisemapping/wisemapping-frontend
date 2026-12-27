@@ -24,6 +24,8 @@ export type SelectedTasks = {
   isTask: boolean;
   /** The progress of all of them is worked out from their subtopics, so it is not set by hand. */
   isDerived: boolean;
+  /** The progress shown, 0 to 100. */
+  progress: number | undefined;
   priority: number | undefined;
   dueDate: string | undefined;
 };
@@ -34,9 +36,14 @@ const read = (designer: Designer): SelectedTasks => {
   const topics = designer.getModel().filterSelectedTopics();
   const [first, ...others] = topics.map((topic) => topic.getTask());
   const own = topics.filter((topic) => !topic.isTaskProgressDerived());
+  // The progress that can be set, if any.
+  const [progress, ...otherProgress] = (own.length > 0 ? own : topics).map((topic) =>
+    topic.getShownTaskProgress(),
+  );
   return {
     isTask: own.length > 0 && own.every((topic) => topic.getTask() !== undefined),
     isDerived: topics.length > 0 && own.length === 0,
+    progress: otherProgress.every((other) => other === progress) ? progress : undefined,
     priority: others.every((task) => task?.priority === first?.priority)
       ? first?.priority
       : undefined,

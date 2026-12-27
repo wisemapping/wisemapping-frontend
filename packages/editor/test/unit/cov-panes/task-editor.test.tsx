@@ -24,13 +24,13 @@ import type { Designer } from '@wisemapping/mindplot';
 import TaskEditor from '../../../src/components/action-widget/pane/task-editor';
 import { renderPane } from './helpers';
 
-type FakeTask = { priority?: number; dueDate?: string; derived?: boolean };
+type FakeTask = { progress?: number; priority?: number; dueDate?: string; derived?: boolean };
 
 /** A designer with these topics selected: a task, or undefined for a topic that is not one. */
 const designerWith = (...initial: (FakeTask | undefined)[]) => {
   let tasks = initial;
   const listeners = new Set<() => void>();
-  const spies = { toggleTask: jest.fn(), changeTask: jest.fn() };
+  const spies = { toggleTask: jest.fn(), setTaskProgress: jest.fn(), changeTask: jest.fn() };
   const designer = {
     ...spies,
     getModel: () => ({
@@ -38,6 +38,7 @@ const designerWith = (...initial: (FakeTask | undefined)[]) => {
         tasks.map((task) => ({
           getTask: () => task,
           isTaskProgressDerived: () => task?.derived === true,
+          getShownTaskProgress: () => task?.progress,
         })),
     }),
     addEvent: (event: string, listener: () => void) => {
@@ -70,7 +71,38 @@ const pressed = () =>
     .map((button) => button.getAttribute('aria-label'));
 const dueDate = () => screen.getByLabelText<HTMLInputElement>('Due date');
 
+const slider = () => screen.getByRole<HTMLInputElement>('slider', { name: 'Progress' });
+
 describe('TaskEditor', () => {
+  it('sets the progress, and shows the one of the map', () => {
+    const { setTaskProgress, update } = show({ progress: 60 });
+    expect(slider().value).toBe('60');
+    expect(screen.getByText('60%')).toBeTruthy();
+
+    fireEvent.change(slider(), { target: { value: '65' } });
+    expect(setTaskProgress).toHaveBeenCalledTimes(1);
+    expect(setTaskProgress).toHaveBeenCalledWith(65);
+    update({ progress: 65 });
+    expect(screen.getByText('65%')).toBeTruthy();
+  });
+
+  it('shows the progress worked out from the subtopics, which can not be changed', () => {
+    show({ progress: 100 / 3, derived: true });
+    expect(screen.getByText('33%')).toBeTruthy();
+    expect(slider().disabled).toBe(true);
+  });
+
+  it('sets the progress of the selected topics that have their own', () => {
+    show({ progress: 100 / 3, derived: true }, { progress: 40 });
+    expect(screen.getByText('40%')).toBeTruthy();
+    expect(slider().disabled).toBe(false);
+  });
+
+  it('shows no percentage for topics that differ', () => {
+    show({ progress: 20 }, { progress: 40 });
+    expect(screen.queryByText(/%$/)).toBeNull();
+  });
+
   it('makes the topic a task and follows the map', () => {
     const { toggleTask, update } = show(undefined);
     expect(taskSwitch().checked).toBe(false);

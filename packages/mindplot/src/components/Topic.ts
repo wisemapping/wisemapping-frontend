@@ -526,6 +526,11 @@ abstract class Topic extends NodeGraph {
     return this._taskCompleted;
   }
 
+  /** The progress the topic shows, its own or worked out from its subtopics; undefined for none. */
+  getShownTaskProgress(): number | undefined {
+    return taskProgressOf(this.getModel())?.progress;
+  }
+
   /** Whether the progress shown is worked out from the subtopics, so it can not be set. */
   isTaskProgressDerived(): boolean {
     return taskProgressOf(this.getModel())?.derived ?? false;

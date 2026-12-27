@@ -800,6 +800,9 @@
   "task-editor.priority-value": {
     "defaultMessage": "优先级 {value}"
   },
+  "task-editor.progress": {
+    "defaultMessage": "进度"
+  },
   "visualization-toolbar.tooltip-find-in-map": {
     "defaultMessage": "在导图中查找"
   },
