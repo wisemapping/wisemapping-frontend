@@ -27,8 +27,8 @@ const galleryImages = (page: Page) =>
     .filter({ has: page.getByPlaceholder('Search icons...') })
     .locator('img');
 
-/** A gallery icon after the five of a task's progress, which set the progress of the topic. */
-const ordinaryIcon = (page: Page) => galleryImages(page).nth(5);
+/** A gallery icon after the thirteen of a task's progress, which set the progress of the topic. */
+const ordinaryIcon = (page: Page) => galleryImages(page).nth(13);
 
 /** Selects a topic and opens the Add Icon panel, on its Emojis tab. */
 const openIconPicker = async (mapEditor: MapEditor, page: Page, topicId: number) => {

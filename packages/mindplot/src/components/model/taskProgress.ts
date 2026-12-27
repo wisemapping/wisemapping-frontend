@@ -31,8 +31,11 @@ export type TaskProgress = {
 /** The progress of topics already worked out, so that a walk of the whole map visits each once. */
 export type TaskProgressCache = Map<INodeModel, TaskProgress | undefined>;
 
-/** The steps a task is drawn in, and goes through on click. */
-const STEPS: readonly number[] = [NOT_STARTED, 25, 50, 75, DONE];
+/** The steps a task is drawn in: every 10%, and the quarters. Each has its "task" icon. */
+const STEPS: readonly number[] = [NOT_STARTED, 10, 20, 25, 30, 40, 50, 60, 70, 75, 80, 90, DONE];
+
+/** The steps a task goes through on click, and the only ones Freeplane has. */
+const QUARTERS: readonly number[] = [NOT_STARTED, 25, 50, 75, DONE];
 
 /**
  * The progress a topic shows. With task children it is their average: the children that are not
@@ -66,22 +69,32 @@ export const taskProgressOf = (
 };
 
 /**
- * The step a progress is drawn as: the nearest one, but only a task not started looks not started
- * and only a finished one looks finished.
+ * The nearest of `steps` to a progress, the higher one when it is halfway: but only a task not
+ * started is at the first one, and only a finished one is at the last.
  */
-export const taskStepOf = (progress: number): number => {
+const nearestOf = (steps: readonly number[], progress: number): number => {
   if (progress <= NOT_STARTED) {
     return NOT_STARTED;
   }
   if (progress >= DONE) {
     return DONE;
   }
-  return Math.min(75, Math.max(25, Math.round(progress / 25) * 25));
+  return steps
+    .slice(1, -1)
+    .reduce((nearest, step) =>
+      Math.abs(step - progress) <= Math.abs(nearest - progress) ? step : nearest,
+    );
 };
 
-/** The step after the one a progress is drawn as; the first one after the last. */
+/** The step a progress is drawn as. */
+export const taskStepOf = (progress: number): number => nearestOf(STEPS, progress);
+
+/** The quarter nearest to a progress. */
+export const taskQuarterOf = (progress: number): number => nearestOf(QUARTERS, progress);
+
+/** The quarter after a progress, which a click goes on to; the first one after the last. */
 export const nextTaskStep = (progress: number): number =>
-  STEPS[(STEPS.indexOf(taskStepOf(progress)) + 1) % STEPS.length] ?? NOT_STARTED;
+  QUARTERS.find((quarter) => quarter > progress) ?? NOT_STARTED;
 
 /** The progress as a whole percentage to read. As drawn, 0% and 100% are only the exact ones. */
 export const taskPercentage = (progress: number): string => {

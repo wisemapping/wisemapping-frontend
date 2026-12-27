@@ -79,11 +79,11 @@ describe('TaskEditor', () => {
     expect(slider().value).toBe('60');
     expect(screen.getByText('60%')).toBeTruthy();
 
-    fireEvent.change(slider(), { target: { value: '65' } });
+    fireEvent.change(slider(), { target: { value: '70' } });
     expect(setTaskProgress).toHaveBeenCalledTimes(1);
-    expect(setTaskProgress).toHaveBeenCalledWith(65);
-    update({ progress: 65 });
-    expect(screen.getByText('65%')).toBeTruthy();
+    expect(setTaskProgress).toHaveBeenCalledWith(70);
+    update({ progress: 70 });
+    expect(screen.getByText('70%')).toBeTruthy();
   });
 
   it('shows the progress worked out from the subtopics, which can not be changed', () => {

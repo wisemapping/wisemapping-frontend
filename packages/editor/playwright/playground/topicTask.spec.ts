@@ -183,7 +183,7 @@ test.describe('Topic task', () => {
     await mapEditor.topicById(BRAINSTORMING).click();
     await mapEditor.toolbarButton('Add Icon').click();
     await page.getByRole('tab', { name: 'Icons Gallery' }).click();
-    await galleryIcon(page, 3).click();
+    await galleryIcon(page, 9).click();
     await closePanel(page);
     await expect(percentageOf(mapEditor, BRAINSTORMING)).toHaveText('75%');
   });
@@ -249,16 +249,16 @@ test.describe('Topic task details', () => {
     await expect(percentageOf(mapEditor, BRAINSTORMING)).toHaveText('60%');
     await expect(page.getByRole('switch', { name: 'Task' })).toBeChecked();
 
-    const clicked = at(85);
+    const clicked = at(79);
     await page.mouse.click(clicked.x, clicked.y);
-    await expect(percentageOf(mapEditor, BRAINSTORMING)).toHaveText('85%');
+    await expect(percentageOf(mapEditor, BRAINSTORMING)).toHaveText('80%');
     await page.keyboard.press('ArrowRight');
     await expect(percentageOf(mapEditor, BRAINSTORMING)).toHaveText('90%');
     await mapEditor.expectScreenshot('task-progress-bar');
     await closePanel(page);
 
     await mapEditor.undoButton.click();
-    await expect(percentageOf(mapEditor, BRAINSTORMING)).toHaveText('85%');
+    await expect(percentageOf(mapEditor, BRAINSTORMING)).toHaveText('80%');
 
     await mapEditor.undoButton.click();
     await expect(percentageOf(mapEditor, BRAINSTORMING)).toHaveText('60%');
