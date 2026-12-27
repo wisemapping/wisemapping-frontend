@@ -20,18 +20,19 @@ import TopicLinkEditor from '../../components/action-widget/pane/topic-link-edit
 import RichTextNoteEditor from '../../components/action-widget/pane/rich-text-note-editor';
 import NodeProperty from '../model/node-property';
 
+// Both open in the WidgetPopover, whose header has the close button.
 const linkContent = (
   linkModel: NodeProperty<string | undefined>,
   closeModal: () => void,
 ): React.ReactElement => {
-  return <TopicLinkEditor closeModal={closeModal} urlModel={linkModel}></TopicLinkEditor>;
+  return <TopicLinkEditor closeModal={closeModal} urlModel={linkModel} hideClose />;
 };
 
 const noteContent = (
   noteModel: NodeProperty<string | undefined>,
   closeModal: () => void,
 ): React.ReactElement => {
-  return <RichTextNoteEditor closeModal={closeModal} noteModel={noteModel} />;
+  return <RichTextNoteEditor closeModal={closeModal} noteModel={noteModel} hideClose />;
 };
 
 export { linkContent, noteContent };

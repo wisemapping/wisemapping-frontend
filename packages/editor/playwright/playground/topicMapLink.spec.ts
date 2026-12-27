@@ -48,6 +48,27 @@ test.describe('Topic link to a mind map', () => {
     );
   });
 
+  test('changes a web address into a map, and shows its icon', async ({ mapEditor, page }) => {
+    const icon = mapEditor.topicById(3).locator('[test-id="topic-link-icon"]').first();
+    await page.getByRole('tab', { name: 'Web address' }).click();
+    await page.locator('input[type="url"]').fill('https://www.example.com');
+    await page.getByRole('button', { name: 'Accept' }).click();
+    const pageImage = (await icon.getAttribute('href')) ?? '';
+
+    await icon.click();
+    await page.getByRole('tab', { name: 'Mind map' }).click();
+    await page.getByRole('button', { name: /Marketing plan/ }).click();
+    await expect(icon).not.toHaveAttribute('href', pageImage);
+
+    // The panel has the close button of the popover alone.
+    await icon.click();
+    await expect(page.locator('#popover').getByTestId('CloseIcon')).toHaveCount(1);
+    await expect(page.getByRole('button', { name: /Marketing plan/ })).toHaveAttribute(
+      'aria-current',
+      'true',
+    );
+  });
+
   test('the icon opens the panel on the linked map, inside the window', async ({
     mapEditor,
     page,

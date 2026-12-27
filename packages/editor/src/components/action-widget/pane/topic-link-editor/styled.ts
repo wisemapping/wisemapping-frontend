@@ -42,9 +42,11 @@ export const PanelCloseButton = styled(IconButton)(({ theme }) => ({
   },
 }));
 
-/** Leaves room for the close button at its end. */
-export const LinkTabsBar = styled(Box)(({ theme }) => ({
-  marginRight: theme.spacing(3),
+/** Leaves room for the close button at its end, when the panel has one. */
+export const LinkTabsBar = styled(Box, {
+  shouldForwardProp: (prop) => prop !== 'besideClose',
+})<{ besideClose: boolean }>(({ theme, besideClose }) => ({
+  marginRight: besideClose ? theme.spacing(3) : 0,
   marginBottom: theme.spacing(1),
   '& .MuiTab-icon': {
     fontSize: '1rem',

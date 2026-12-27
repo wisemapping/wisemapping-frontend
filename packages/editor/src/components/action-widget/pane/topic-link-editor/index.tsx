@@ -34,6 +34,8 @@ import { LinkPanel, LinkTabsBar, PanelCloseButton } from './styled';
 type TopicLinkEditorProps = {
   closeModal: () => void;
   urlModel: NodeProperty<string | undefined>;
+  /** The panel is in a frame that has its own close button. */
+  hideClose?: boolean;
 };
 
 type LinkKind = 'url' | 'map';
@@ -41,6 +43,7 @@ type LinkKind = 'url' | 'map';
 /** Links to a web address, or to one of the user's maps: it opens on the kind the topic has. */
 const LinkKinds = ({
   mapLinks,
+  hideClose = false,
   ...form
 }: TopicLinkEditorProps & { mapLinks: MapLinks }): ReactElement => {
   const intl = useIntl();
@@ -51,7 +54,7 @@ const LinkKinds = ({
 
   return (
     <>
-      <LinkTabsBar>
+      <LinkTabsBar besideClose={!hideClose}>
         <StyledEditorsTabs
           value={kind}
           onChange={(_event, value: LinkKind) => setKind(value)}
@@ -86,15 +89,26 @@ const LinkKinds = ({
 /**
  * The link of a topic, for the toolbar and the topic's own popover.
  */
-const TopicLinkEditor = ({ closeModal, urlModel }: TopicLinkEditorProps): ReactElement => {
+const TopicLinkEditor = ({
+  closeModal,
+  urlModel,
+  hideClose = false,
+}: TopicLinkEditorProps): ReactElement => {
   const mapLinks = useMapLinks();
   return (
     <LinkPanel>
-      <PanelCloseButton onClick={closeModal}>
-        <CloseIcon />
-      </PanelCloseButton>
+      {!hideClose && (
+        <PanelCloseButton onClick={closeModal}>
+          <CloseIcon />
+        </PanelCloseButton>
+      )}
       {mapLinks ? (
-        <LinkKinds mapLinks={mapLinks} closeModal={closeModal} urlModel={urlModel} />
+        <LinkKinds
+          mapLinks={mapLinks}
+          closeModal={closeModal}
+          urlModel={urlModel}
+          hideClose={hideClose}
+        />
       ) : (
         <UrlForm closeModal={closeModal} urlModel={urlModel} />
       )}
