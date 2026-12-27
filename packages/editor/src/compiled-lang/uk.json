@@ -227,6 +227,12 @@
       "value": "Колір сітки"
     }
   ],
+  "collaboration.became-editor": [
+    {
+      "type": 0,
+      "value": "Більше ніхто не редагує: тепер ви можете редагувати цю карту."
+    }
+  ],
   "collaboration.editing": [
     {
       "type": 0,

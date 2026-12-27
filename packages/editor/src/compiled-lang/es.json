@@ -227,6 +227,12 @@
       "value": "Color de cuadrícula"
     }
   ],
+  "collaboration.became-editor": [
+    {
+      "type": 0,
+      "value": "Nadie más está editando: ahora puedes editar este mapa."
+    }
+  ],
   "collaboration.editing": [
     {
       "type": 0,

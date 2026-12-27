@@ -227,6 +227,12 @@
       "value": "لون الشبكة"
     }
   ],
+  "collaboration.became-editor": [
+    {
+      "type": 0,
+      "value": "لا أحد غيرك يحرر، لذا يمكنك الآن تحرير هذه الخريطة."
+    }
+  ],
   "collaboration.editing": [
     {
       "type": 0,

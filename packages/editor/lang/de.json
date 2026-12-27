@@ -1001,6 +1001,9 @@
   "collaboration.load-latest": {
     "defaultMessage": "Neueste Version laden"
   },
+  "collaboration.became-editor": {
+    "defaultMessage": "Niemand sonst bearbeitet die Karte: Du kannst sie jetzt bearbeiten."
+  },
   "collaboration.nobody": {
     "defaultMessage": "Niemand bearbeitet die Karte"
   },

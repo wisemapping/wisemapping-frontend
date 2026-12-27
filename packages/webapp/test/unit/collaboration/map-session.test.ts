@@ -22,6 +22,7 @@
 import type { DesignerView, RefreshResult } from '@wisemapping/editor';
 import {
   ALONE_CURSOR_MS,
+  BECAME_EDITOR_MS,
   JOIN_TIMEOUT_MS,
   LEAVE_TIMEOUT_MS,
   MapSession,
@@ -190,6 +191,70 @@ describe('MapSession', () => {
         outdated: false,
         view: VIEW,
       });
+    });
+
+    it('makes the only one who can edit the editor, and tells them for a while', () => {
+      join(presenceOf('ana'));
+      mount();
+      events.presence(presenceOf(undefined, { alone: true }));
+      expect(connection.claim).toHaveBeenCalledTimes(1);
+      expect(copy()?.editing).toBe(false);
+      expect(room()?.startEditing).toBeUndefined();
+
+      events.presence(presenceOf('me', { alone: true }));
+      expect(copy()).toMatchObject({ generation: 2, editing: true });
+      expect(room()?.becameEditor).toBe(true);
+      jest.advanceTimersByTime(BECAME_EDITOR_MS);
+      expect(room()?.becameEditor).toBe(false);
+    });
+
+    it('does the same when the rest can only view the map', () => {
+      join(presenceOf('ana'));
+      mount();
+      const free = presenceOf(undefined);
+      events.presence({
+        ...free,
+        people: free.people.map((p) => ({ ...p, canEdit: p.id === 'me' })),
+      });
+      expect(connection.claim).toHaveBeenCalledTimes(1);
+    });
+
+    it('lets people choose when several can edit, and does not tell who pressed the button', () => {
+      join(presenceOf('ana'));
+      mount();
+      events.presence(presenceOf(undefined));
+      expect(connection.claim).not.toHaveBeenCalled();
+      room()?.startEditing?.();
+      events.presence(presenceOf('me'));
+      expect(room()).toMatchObject({ status: 'editing', becameEditor: false });
+    });
+
+    it('forgets the button once somebody else was faster', () => {
+      join(presenceOf('ana'));
+      mount();
+      events.presence(presenceOf(undefined));
+      room()?.startEditing?.();
+      events.presence(presenceOf('ana'));
+      events.presence(presenceOf(undefined, { alone: true }));
+      events.presence(presenceOf('me', { alone: true }));
+      expect(room()?.becameEditor).toBe(true);
+    });
+
+    it('never asks for the seat for somebody who can only view the map', () => {
+      join(presenceOf('ana', { canEdit: false }));
+      mount();
+      events.presence(presenceOf(undefined, { alone: true, canEdit: false }));
+      expect(connection.claim).not.toHaveBeenCalled();
+    });
+
+    it('waits for the user to leave an outdated copy before editing again', () => {
+      join(presenceOf('me'));
+      mount({ hasUnsavedChanges: () => true });
+      events.presence(presenceOf('ana'));
+      events.presence(presenceOf(undefined, { alone: true }));
+      expect(connection.claim).not.toHaveBeenCalled();
+      room()?.loadLatest();
+      expect(connection.claim).toHaveBeenCalledTimes(1);
     });
 
     it('never offers it to somebody who can only view the map', () => {

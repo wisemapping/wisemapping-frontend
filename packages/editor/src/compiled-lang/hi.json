@@ -227,6 +227,12 @@
       "value": "ग्रिड रंग"
     }
   ],
+  "collaboration.became-editor": [
+    {
+      "type": 0,
+      "value": "कोई और संपादन नहीं कर रहा है, इसलिए अब आप इस मैप को संपादित कर सकते हैं।"
+    }
+  ],
   "collaboration.editing": [
     {
       "type": 0,

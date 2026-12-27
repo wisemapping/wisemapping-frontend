@@ -60,7 +60,12 @@ export interface Collaboration {
   seat: 'free' | 'held' | 'leaving';
   /** Who edits the map, or was editing it when `leaving`. */
   editorName: string | undefined;
-  /** Becomes the editor of the map. Undefined when the user may not, or somebody else is. */
+  /** The user has just become the editor without asking for it, and has to be told. */
+  becameEditor: boolean;
+  /**
+   * Becomes the editor of the map. Undefined when the user may not, somebody else is, or the user
+   * is about to be, as the only one there who can edit.
+   */
   startEditing: (() => void) | undefined;
   /** Replaces an outdated copy with the saved version of the map. */
   loadLatest: () => void;

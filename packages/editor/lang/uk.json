@@ -1001,6 +1001,9 @@
   "collaboration.load-latest": {
     "defaultMessage": "Завантажити останню версію"
   },
+  "collaboration.became-editor": {
+    "defaultMessage": "Більше ніхто не редагує: тепер ви можете редагувати цю карту."
+  },
   "collaboration.nobody": {
     "defaultMessage": "Ніхто не редагує"
   },

@@ -227,6 +227,12 @@
       "value": "Grid Color"
     }
   ],
+  "collaboration.became-editor": [
+    {
+      "type": 0,
+      "value": "Nobody else is editing, so you can edit this map now."
+    }
+  ],
   "collaboration.editing": [
     {
       "type": 0,
