@@ -36,7 +36,7 @@ class PaletteTheme extends DefaultTheme {
 
     // Color of the node is the connection is the color of the parent ...
     const parent = topic.getParent();
-    if (parent && !parent.isCentralTopic()) {
+    if (parent && !(parent.isVisualRoot?.() ?? parent.isCentralTopic())) {
       result = this.resolve('connectionColor', parent, false);
     }
 
