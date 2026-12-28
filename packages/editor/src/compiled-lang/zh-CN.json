@@ -246,7 +246,7 @@
     },
     {
       "type": 0,
-      "value": " 正在编辑。更改保存后会显示在这里。"
+      "value": " 正在编辑。更改会即时显示在这里。"
     }
   ],
   "collaboration.is-editing-wait": [

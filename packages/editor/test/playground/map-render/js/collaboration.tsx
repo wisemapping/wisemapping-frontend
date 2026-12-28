@@ -22,7 +22,12 @@ import { createRoot } from 'react-dom/client';
 import { LocalStorageManager } from '@wisemapping/mindplot';
 import type { Designer } from '@wisemapping/mindplot';
 import Editor, { useEditor } from '../../../../src';
-import type { Collaboration, EditorOptions, ParticipantCursor } from '../../../../src';
+import type {
+  Collaboration,
+  EditorOptions,
+  ParticipantActivity,
+  ParticipantCursor,
+} from '../../../../src';
 import MapInfoImpl from './MapInfoImpl';
 import { createMockThemeVariantStorage } from './MockThemeVariantStorage';
 
@@ -31,6 +36,8 @@ class PretendRoom {
   private readonly listeners = new Set<() => void>();
 
   private readonly cursorListeners = new Set<(cursor: ParticipantCursor) => void>();
+
+  private readonly activityListeners = new Set<(activity: ParticipantActivity) => void>();
 
   claims = 0;
 
@@ -53,6 +60,11 @@ class PretendRoom {
     subscribeCursors: (listener) => {
       this.cursorListeners.add(listener);
       return () => this.cursorListeners.delete(listener);
+    },
+    sendActivity: () => undefined,
+    subscribeActivity: (listener) => {
+      this.activityListeners.add(listener);
+      return () => this.activityListeners.delete(listener);
     },
   };
 
@@ -90,6 +102,14 @@ class PretendRoom {
         this.claims += 1;
       },
     });
+  }
+
+  /** The editor has a topic selected, and may be typing its text. */
+  workOn(topicId: number, text?: string): void {
+    const typing = text === undefined ? undefined : { topicId, text };
+    this.activityListeners.forEach((listener) =>
+      listener({ cursorId: 'cursor-ana', personId: 'ana', topics: [topicId], typing }),
+    );
   }
 
   /** Puts the pointer of a person on the centre of a topic. */

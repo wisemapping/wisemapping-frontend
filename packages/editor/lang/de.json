@@ -1014,7 +1014,7 @@
     "defaultMessage": "{name} bearbeitet die Karte. Es kann immer nur eine Person bearbeiten: Du kannst es, sobald {name} die Karte verlässt."
   },
   "collaboration.is-editing-view": {
-    "defaultMessage": "{name} bearbeitet die Karte. Die Änderungen erscheinen hier, sobald sie gespeichert sind."
+    "defaultMessage": "{name} bearbeitet die Karte. Die Änderungen erscheinen hier, sobald sie gemacht werden."
   },
   "collaboration.start-editing": {
     "defaultMessage": "Bearbeitung starten"

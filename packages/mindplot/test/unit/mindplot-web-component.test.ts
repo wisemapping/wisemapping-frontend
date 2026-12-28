@@ -17,6 +17,7 @@
  */
 import Designer from '../../src/components/Designer';
 import MindplotWebComponent from '../../src/components/MindplotWebComponent';
+import { RemoteActionError } from '../../src/components/remote/RemoteAction';
 import type PersistenceManager from '../../src/components/PersistenceManager';
 import type WidgetBuilder from '../../src/components/WidgetBuilder';
 import buildDesigner from '../../src/components/DesignerBuilder';
@@ -50,14 +51,15 @@ if (!customElements.get('mindplot-test-component')) {
 
 describe('MindplotWebComponent', () => {
   let component: MindplotWebComponent;
-  let handlers: Record<string, Array<() => void>>;
+  let handlers: Record<string, Array<(payload?: unknown) => void>>;
   let mindmap: { getId: () => string } | null;
   let persistence: Record<'save' | 'discardPendingSaves' | 'getMapVersion', jest.Mock>;
   let dispose: jest.Mock;
+  let setActionsFollowed: jest.Mock;
   let presentation: { withOriginalState: jest.Mock } | undefined;
 
-  const fire = (type: string): void => {
-    (handlers[type] || []).forEach((h) => h());
+  const fire = (type: string, payload?: unknown): void => {
+    (handlers[type] || []).forEach((h) => h(payload));
   };
 
   const build = (mode?: string): DesignerOptions => {
@@ -77,11 +79,12 @@ describe('MindplotWebComponent', () => {
     mindmap = { getId: () => '1' };
     persistence = { save: jest.fn(), discardPendingSaves: jest.fn(), getMapVersion: jest.fn() };
     dispose = jest.fn();
+    setActionsFollowed = jest.fn();
     presentation = undefined;
 
     (buildDesigner as jest.Mock).mockReset();
     (buildDesigner as jest.Mock).mockImplementation(() => ({
-      addEvent: (type: string, handler: () => void) => {
+      addEvent: (type: string, handler: (payload?: unknown) => void) => {
         (handlers[type] = handlers[type] || []).push(handler);
       },
       getMindmap: () => mindmap,
@@ -89,6 +92,7 @@ describe('MindplotWebComponent', () => {
       getMindmapProperties: () => ({}),
       getPresentation: () => presentation,
       getKeyboard: () => undefined,
+      setActionsFollowed,
       dispose,
     }));
 
@@ -98,6 +102,51 @@ describe('MindplotWebComponent', () => {
 
   afterEach(() => {
     jest.restoreAllMocks();
+  });
+
+  it('numbers its changes, and tells which one a save has', async () => {
+    const done = jest.fn();
+    const change = (action: unknown) => {
+      fire('modelUpdate');
+      fire('actionDone', { action });
+    };
+    const save = () => {
+      component.save(false);
+      const [, , , events, options] = persistence.save.mock.calls.at(-1);
+      return { finish: events.onSuccess as () => void, mark: options.action as string };
+    };
+    build('edition-owner');
+    persistence.getMapVersion.mockReturnValue('v1');
+    fire('loadSuccess');
+    change('unseen');
+    expect(save().mark).toBeUndefined();
+
+    component.followActions(done);
+    expect(setActionsFollowed).toHaveBeenLastCalledWith(true);
+    change('second');
+    // An undo, a note: it has a number too, and only the save tells it.
+    change(undefined);
+    change('fourth');
+    const { copy } = done.mock.calls[0][0];
+    expect(done.mock.calls).toEqual([
+      [{ copy, number: 2, action: 'second', base: 'v1', savedNumber: 0 }],
+      [{ copy, number: 4, action: 'fourth', base: 'v1', savedNumber: 0 }],
+    ]);
+
+    const { finish, mark } = save();
+    expect(mark).toBe(`${copy}:4`);
+    change('fifth');
+    persistence.getMapVersion.mockReturnValue('v2');
+    finish();
+    change('sixth');
+    expect(done).toHaveBeenLastCalledWith(
+      expect.objectContaining({ number: 6, base: 'v2', savedNumber: 4 }),
+    );
+
+    component.followActions(undefined);
+    expect(setActionsFollowed).toHaveBeenLastCalledWith(false);
+    change('unseen');
+    expect(done).toHaveBeenCalledTimes(4);
   });
 
   describe('a map that somebody else edits', () => {
@@ -119,6 +168,28 @@ describe('MindplotWebComponent', () => {
       expect(load).toHaveBeenCalledWith('1');
       expect(applyRemoteChanges).toHaveBeenCalledWith('next');
       expect(component.getSaveRequired()).toBe(false);
+    });
+
+    it('shows the changes before they are saved, and has nothing to save after them', async () => {
+      const applyRemoteActions = jest.fn(async () => fire('modelUpdate'));
+      Object.assign(component.getDesigner(), { applyRemoteActions });
+      await expect(component.applyRemoteActions(['a', 'b'])).resolves.toBe('updated');
+      expect(applyRemoteActions).toHaveBeenCalledWith(['a', 'b']);
+      expect(component.getSaveRequired()).toBe(false);
+    });
+
+    it('waits for the save when a change can not be shown', async () => {
+      jest.spyOn(console, 'warn').mockImplementation(() => undefined);
+      const applyRemoteActions = jest.fn().mockRejectedValue(new RemoteActionError('missed'));
+      Object.assign(component.getDesigner(), { applyRemoteActions });
+      await expect(component.applyRemoteActions(['a'])).resolves.toBe('behind');
+
+      // Nor one that comes after the saved version, which is shown as it is.
+      persistence.getMapVersion.mockReturnValue('v2');
+      const laterThan = jest.fn(() => ['not an action']);
+      await expect(component.refreshMap('1', laterThan)).resolves.toBe('behind');
+      expect(laterThan).toHaveBeenCalledWith('v2');
+      expect(applyRemoteChanges).toHaveBeenCalledWith('next');
     });
 
     it('stays as it is when the saved version can not be downloaded', async () => {
@@ -279,6 +350,7 @@ describe('MindplotWebComponent', () => {
       (buildDesigner as jest.Mock).mockImplementation(() => ({
         addEvent: jest.fn(),
         getKeyboard: () => undefined,
+        setActionsFollowed,
         loadMap,
       }));
       build('edition-owner');

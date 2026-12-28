@@ -34,9 +34,16 @@ import type { TopicShapeType } from './model/INodeModel';
 import type { LineType } from './ConnectionLine';
 import type ThemeType from './model/ThemeType';
 import type { LayoutType } from './layout/LayoutType';
+import type { RemoteAction } from './remote/RemoteAction';
 
-/** The events of the ActionDispatcher: 'modelUpdate' after every command, undo or redo. */
-type ActionDispatcherEvents = { modelUpdate: ModelUpdateEvent };
+/** What was done, or undefined when it can only be told by saving the map (an undo, a note). */
+export type ActionDoneEvent = { action: RemoteAction | undefined };
+
+/**
+ * The events of the ActionDispatcher: 'modelUpdate' after every command, undo or redo, and
+ * 'actionDone' once its topics are laid out too.
+ */
+type ActionDispatcherEvents = { modelUpdate: ModelUpdateEvent; actionDone: ActionDoneEvent };
 
 /**
  * The commands an ActionDispatcher runs, each one undoable. They are property signatures, not

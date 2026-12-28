@@ -26,7 +26,7 @@ import type RelationshipModel from './RelationshipModel';
  * The properties of a topic that show on the topic itself. Its position, order and collapse state
  * are told apart: the layout works out the first two, and the third is also each viewer's own.
  */
-const CONTENT_KEYS = [
+export const CONTENT_KEYS = [
   'text',
   'contentType',
   'imageSize',

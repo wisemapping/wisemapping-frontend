@@ -20,6 +20,7 @@ import type ActionDispatcher from './ActionDispatcher';
 import type Command from './Command';
 import type CommandContext from './CommandContext';
 import DesignerUndoManager from './DesignerUndoManager';
+import type { RemoteAction } from './remote/RemoteAction';
 
 class DesignerActionRunner {
   private _undoManager: DesignerUndoManager;
@@ -40,13 +41,15 @@ class DesignerActionRunner {
     return this._context;
   }
 
-  execute(command: Command): void {
+  /** @param describe tells what was done, once the command has run. */
+  execute(command: Command, describe?: () => RemoteAction | undefined): void {
     $assert(command, 'command can not be null');
     command.execute(this._context);
     this._undoManager.enqueue(command);
     this._context.designer.refreshTaskIcons();
     this.fireChangeEvent();
     this._context.designer.getLayoutEventBus().fireEvent('forceLayout');
+    this.fireActionDone(describe);
   }
 
   undo(): void {
@@ -63,6 +66,7 @@ class DesignerActionRunner {
     this._context.designer.refreshTaskIcons();
     this.fireChangeEvent();
     this._context.designer.getLayoutEventBus().fireEvent('forceLayout');
+    this.fireActionDone();
   }
 
   redo(): void {
@@ -77,6 +81,18 @@ class DesignerActionRunner {
     this._context.designer.refreshTaskIcons();
     this.fireChangeEvent();
     this._context.designer.getLayoutEventBus().fireEvent('forceLayout');
+    this.fireActionDone();
+  }
+
+  private fireActionDone(describe?: () => RemoteAction | undefined): void {
+    let action: RemoteAction | undefined;
+    try {
+      action = describe?.();
+    } catch (error) {
+      // The change is done: whoever follows the map gets it when it is saved.
+      console.warn('The change could not be described:', error);
+    }
+    this._actionDisplatcher.fireEvent('actionDone', { action });
   }
 
   fireChangeEvent(): void {

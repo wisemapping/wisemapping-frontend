@@ -16,12 +16,14 @@
  *   limitations under the License.
  */
 import type Designer from './Designer';
+import type { Typing } from './Designer';
 import type EventBusDispatcher from './layout/EventBusDispatcher';
 import type Mindmap from './model/Mindmap';
 import type NodeModel from './model/NodeModel';
 import type { ContentKey } from './model/MindmapDiff';
 import { childrenByOrder, diffMindmaps, sameFeature } from './model/MindmapDiff';
 import type Topic from './Topic';
+import { copyMindmap } from './remote/RemoteAction';
 
 /**
  * Brings the map on the canvas to a newer saved version of it, changing only the topics that
@@ -37,10 +39,30 @@ class RemoteChanges {
   // the canvas is the viewer's own choice, kept unless the editor collapses or expands it too.
   private _savedShrunken: Set<number>;
 
+  // The map as the editor has it: what the viewer collapsed, and what the layout worked out here, is
+  // not in it. Undefined until something is applied.
+  private _latest: Mindmap | undefined;
+
+  // What the editor is typing, which is on the canvas but not in the map above.
+  private _typing: Typing | undefined;
+
   constructor(designer: Designer, dispatcher: EventBusDispatcher, loaded: Mindmap) {
     this._designer = designer;
     this._dispatcher = dispatcher;
     this._savedShrunken = RemoteChanges.shrunkenOf(loaded);
+  }
+
+  /** The map as the editor has it, to play on it what they do next. It is not to be changed. */
+  getLatest(): Mindmap {
+    if (!this._latest) {
+      this._latest = copyMindmap(this._designer.getMindmap());
+      const restore = (node: NodeModel) => {
+        node.setChildrenShrunken(this._savedShrunken.has(node.getId()));
+        node.getChildren().forEach(restore);
+      };
+      this._latest.getBranches().forEach(restore);
+    }
+    return this._latest;
   }
 
   private static shrunkenOf(mindmap: Mindmap): Set<number> {
@@ -107,6 +129,35 @@ class RemoteChanges {
     diff.addedRelationships.forEach((relationship) => designer.addRelationship(relationship));
 
     this._savedShrunken = RemoteChanges.shrunkenOf(next);
+    this._latest = next;
+    if (this._typing) {
+      this.showText(this._typing.topicId, this._typing.text);
+    }
+  }
+
+  showTyping(typing: Typing | undefined): void {
+    const previous = this._typing;
+    if (!previous && !typing) {
+      return;
+    }
+    // From the map as it was before anything was typed.
+    const latest = this.getLatest();
+    this._typing = typing;
+    if (previous && previous.topicId !== typing?.topicId) {
+      this.showText(previous.topicId, latest.findNodeById(previous.topicId)?.getText());
+    }
+    if (typing) {
+      this.showText(typing.topicId, typing.text);
+    }
+  }
+
+  private showText(topicId: number, text: string | undefined): void {
+    const topic = this._designer.getModel().findTopicById(topicId);
+    // Not there yet: its text is shown once it is added.
+    if (topic && (topic.getModel().getText() ?? '') !== (text ?? '')) {
+      topic.setText(text);
+      this._designer.getLayoutEventBus().fireEvent('forceLayout');
+    }
   }
 
   private topic(id: number): Topic {

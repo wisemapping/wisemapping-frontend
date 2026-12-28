@@ -35,6 +35,9 @@ export type ServerError = {
   globalErrors: string[];
 };
 
+/** The version of the map: the one loaded or saved in an answer, the one edited in a save. */
+export const MAP_VERSION_HEADER = 'X-Map-Version';
+
 export type PersistenceErrorCallback = (error: PersistenceError) => void;
 
 export type SaveEvents = {
@@ -49,6 +52,8 @@ export type SaveOptions = {
   urgent?: boolean;
   // Other people follow the map as it is edited: sent at most a second after the previous save.
   live?: boolean;
+  // The last change it has, for whoever follows the map: see MindplotWebComponent.followActions.
+  action?: string | undefined;
 };
 
 abstract class PersistenceManager {

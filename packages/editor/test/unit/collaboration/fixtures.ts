@@ -38,5 +38,7 @@ export const collaborationOf = (more: Partial<Collaboration> = {}): Collaboratio
   loadLatest: jest.fn(),
   sendCursor: jest.fn(),
   subscribeCursors: () => () => undefined,
+  sendActivity: jest.fn(),
+  subscribeActivity: () => () => undefined,
   ...more,
 });

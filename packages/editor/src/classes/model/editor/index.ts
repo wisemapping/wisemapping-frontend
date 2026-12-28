@@ -24,6 +24,7 @@ import {
 } from '@wisemapping/mindplot';
 import type {
   DesignerEvents,
+  DoneAction,
   FeatureEditEvent,
   PersistenceError,
   RefreshResult,
@@ -384,8 +385,21 @@ class Editor {
   }
 
   /** Shows the version of the map saved by somebody else (see MindplotWebComponent). */
-  refreshMap(mapId: string): Promise<RefreshResult> {
-    return this.component.refreshMap(mapId);
+  refreshMap(
+    mapId: string,
+    laterThan?: (version: string | undefined) => readonly unknown[],
+  ): Promise<RefreshResult> {
+    return this.component.refreshMap(mapId, laterThan);
+  }
+
+  /** Shows changes of somebody else before they are saved (see MindplotWebComponent). */
+  applyRemoteActions(actions: readonly unknown[]): Promise<RefreshResult> {
+    return this.component.applyRemoteActions(actions);
+  }
+
+  /** Tells each change as it is done, or stops telling them (see MindplotWebComponent). */
+  followActions(listener: ((action: DoneAction) => void) | undefined): void {
+    this.component.followActions(listener);
   }
 
   /**

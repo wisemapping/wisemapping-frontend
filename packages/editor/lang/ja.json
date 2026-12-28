@@ -1014,7 +1014,7 @@
     "defaultMessage": "{name} さんが編集中です。同時に編集できるのは 1 人だけです。{name} さんが退出すると編集できます。"
   },
   "collaboration.is-editing-view": {
-    "defaultMessage": "{name} さんが編集中です。変更は保存されるとここに表示されます。"
+    "defaultMessage": "{name} さんが編集中です。変更はすぐにここに表示されます。"
   },
   "collaboration.start-editing": {
     "defaultMessage": "編集を開始"

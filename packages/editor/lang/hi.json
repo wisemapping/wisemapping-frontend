@@ -1014,7 +1014,7 @@
     "defaultMessage": "{name} संपादन कर रहे हैं। एक समय में केवल एक व्यक्ति संपादन कर सकता है: उनके मैप छोड़ने के बाद आप संपादन कर सकेंगे।"
   },
   "collaboration.is-editing-view": {
-    "defaultMessage": "{name} संपादन कर रहे हैं। परिवर्तन सहेजे जाने पर यहाँ दिखाई देते हैं।"
+    "defaultMessage": "{name} संपादन कर रहे हैं। परिवर्तन किए जाते ही यहाँ दिखाई देते हैं।"
   },
   "collaboration.start-editing": {
     "defaultMessage": "संपादन शुरू करें"

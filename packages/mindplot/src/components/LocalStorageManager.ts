@@ -16,7 +16,7 @@
  *   limitations under the License.
  */
 import type { SaveEvents } from './PersistenceManager';
-import PersistenceManager from './PersistenceManager';
+import PersistenceManager, { MAP_VERSION_HEADER } from './PersistenceManager';
 import { AjaxUtils } from './util/AjaxUtils';
 
 class LocalStorageManager extends PersistenceManager {
@@ -27,6 +27,8 @@ class LocalStorageManager extends PersistenceManager {
   private readOnly: boolean;
 
   private jwtToken: string | undefined;
+
+  private _mapVersion: string | undefined;
 
   constructor(
     documentUrl: string,
@@ -39,6 +41,11 @@ class LocalStorageManager extends PersistenceManager {
     this.forceLoad = forceLoad;
     this.readOnly = readOnly;
     this.jwtToken = jwtToken;
+  }
+
+  /** Of a map downloaded from a server that tells it: whoever views it follows its changes. */
+  override getMapVersion(): string | undefined {
+    return this._mapVersion;
   }
 
   saveMapXml(
@@ -110,6 +117,7 @@ class LocalStorageManager extends PersistenceManager {
             console.error(`load error: ${response.status}`);
             throw new Error(`load error: ${response.status}, ${response.statusText}`);
           }
+          this._mapVersion = response.headers?.get(MAP_VERSION_HEADER) ?? undefined;
           return response.text();
         })
         .then((xmlStr) => AjaxUtils.parseXML(xmlStr));
