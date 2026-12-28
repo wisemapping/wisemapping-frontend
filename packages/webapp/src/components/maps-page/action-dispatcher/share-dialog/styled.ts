@@ -170,13 +170,13 @@ const codeFont = "'Courier New', Consolas, Monaco, monospace";
 /** The link: click to copy. */
 export const LinkField = styled(TextField)(({ theme }) => ({
   '& .MuiInputBase-root': {
-    backgroundColor: theme.palette.urlField.background,
-    color: theme.palette.urlField.text,
+    backgroundColor: theme.palette.copyBox.background,
+    color: theme.palette.copyBox.text,
     fontFamily: codeFont,
     fontSize: '0.875rem',
     cursor: 'pointer',
     '&:hover': {
-      backgroundColor: theme.palette.urlField.hoverBackground,
+      backgroundColor: theme.palette.copyBox.hoverBackground,
     },
   },
   '& .MuiInputBase-input': {
@@ -195,8 +195,8 @@ export const EmbedCode = styled(TextareaAutosize)(({ theme }) => ({
   lineHeight: 1.6,
   border: `1px solid ${theme.palette.divider}`,
   borderRadius: theme.shape.borderRadius,
-  backgroundColor: theme.palette.codeBlock.background,
-  color: theme.palette.codeBlock.text,
+  backgroundColor: theme.palette.copyBox.background,
+  color: theme.palette.copyBox.text,
   resize: 'none',
   whiteSpace: 'pre',
   overflowWrap: 'normal',

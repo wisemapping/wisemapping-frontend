@@ -254,6 +254,7 @@ class MockClient implements Client {
       id: id,
       jsonProps: '{ "zoom": 0.8 }',
       role: 'owner',
+      public: this.maps.find((m) => m.id === id)?.public ?? false,
     };
 
     // Include mock XML if requested

@@ -23,8 +23,7 @@ import logoWhiteText from '../components/layout/header/logo-small-white-text.svg
 
 /** A brand colour: its base, its hover shade and the text drawn on it. */
 type BrandColor = { main: string; dark: string; contrastText: string };
-type CodeBlockColors = { background: string; text: string };
-type UrlFieldColors = { background: string; hoverBackground: string; text: string };
+type CopyBoxColors = { background: string; hoverBackground: string; text: string };
 type AvatarColors = { text: string; tints: [string, ...string[]] };
 type ThemeToggleColors = { border: string; background: string };
 
@@ -39,10 +38,8 @@ declare module '@mui/material/styles' {
   interface Palette {
     /** Facebook's brand blue, for the Facebook sign-in and account controls. */
     facebook: BrandColor;
-    /** A block of code to copy, such as the share dialog's embed snippet. */
-    codeBlock: CodeBlockColors;
-    /** A link to copy, such as the share dialog's link. */
-    urlField: UrlFieldColors;
+    /** A text to copy with a click: the share dialog's link and embed code. */
+    copyBox: CopyBoxColors;
     /** The initials avatars of the people a map is shared with. */
     avatar: AvatarColors;
     /** The line and the "or" badge between the sign-in form and the social buttons. */
@@ -52,8 +49,7 @@ declare module '@mui/material/styles' {
   }
   interface PaletteOptions {
     facebook?: BrandColor;
-    codeBlock?: CodeBlockColors;
-    urlField?: UrlFieldColors;
+    copyBox?: CopyBoxColors;
     avatar?: AvatarColors;
     separator?: string;
     themeToggle?: ThemeToggleColors;
@@ -92,14 +88,10 @@ const createAppTheme = (mode: PaletteMode): Theme => {
         dark: '#166fe5',
         contrastText: '#ffffff',
       },
-      codeBlock: {
-        background: '#f5f5f5',
-        text: '#2c3e50',
-      },
-      urlField: {
-        background: '#f0f7ff',
-        hoverBackground: '#e3f2fd',
-        text: '#1976d2',
+      copyBox: {
+        background: isLight ? '#f0f7ff' : '#26323d',
+        hoverBackground: isLight ? '#e3f2fd' : '#2f3e4c',
+        text: isLight ? '#1565c0' : '#90caf9',
       },
       avatar: {
         text: '#ffffff',
