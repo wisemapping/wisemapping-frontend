@@ -16,6 +16,7 @@
  *   limitations under the License.
  */
 import FocusMode from '../../../src/components/focus/FocusMode';
+import LayoutManager from '../../../src/components/layout/LayoutManager';
 import type Designer from '../../../src/components/Designer';
 import type { DesignerView } from '../../../src/components/Designer';
 import type Topic from '../../../src/components/Topic';
@@ -23,11 +24,13 @@ import type Topic from '../../../src/components/Topic';
 interface MockLine {
   visible: boolean;
   setVisibility: jest.Mock<void, [boolean, number?]>;
+  redraw: jest.Mock<void, []>;
 }
 
 interface MockTopic {
   id: number;
   central: boolean;
+  focusRoot: boolean;
   parent?: MockTopic;
   children: MockTopic[];
   visible: boolean;
@@ -36,6 +39,9 @@ interface MockTopic {
   outgoingLine?: MockLine | undefined;
   getId: () => number;
   isCentralTopic: () => boolean;
+  isFocusRoot: () => boolean;
+  setFocusRoot: jest.Mock<void, [boolean]>;
+  isVisualRoot: () => boolean;
   getParent: () => MockTopic | undefined;
   getChildren: () => MockTopic[];
   isVisible: () => boolean;
@@ -43,6 +49,8 @@ interface MockTopic {
   isOnFocus: () => boolean;
   setOnFocus: jest.Mock<void, [boolean]>;
   getOutgoingLine: () => MockLine | undefined;
+  getThemeVariant: () => 'light';
+  redraw: jest.Mock<void, ['light' | 'dark', boolean?]>;
   setVisibility: jest.Mock<void, [boolean, number?]>;
 }
 
@@ -63,6 +71,7 @@ const makeLine = (): MockLine => {
     setVisibility: jest.fn((value: boolean) => {
       line.visible = value;
     }),
+    redraw: jest.fn(),
   };
   return line;
 };
@@ -71,6 +80,7 @@ const makeTopic = (id: number, central = false, shrunken = false): MockTopic => 
   const topic: MockTopic = {
     id,
     central,
+    focusRoot: false,
     children: [],
     visible: true,
     onFocus: false,
@@ -78,6 +88,11 @@ const makeTopic = (id: number, central = false, shrunken = false): MockTopic => 
     outgoingLine: central ? undefined : makeLine(),
     getId: () => id,
     isCentralTopic: () => central,
+    isFocusRoot: () => topic.focusRoot,
+    setFocusRoot: jest.fn((value: boolean) => {
+      topic.focusRoot = value;
+    }),
+    isVisualRoot: () => topic.central || topic.focusRoot,
     getParent: () => topic.parent,
     getChildren: () => topic.children,
     isVisible: () => topic.visible,
@@ -87,6 +102,8 @@ const makeTopic = (id: number, central = false, shrunken = false): MockTopic => 
       topic.onFocus = value;
     }),
     getOutgoingLine: () => topic.outgoingLine,
+    getThemeVariant: () => 'light',
+    redraw: jest.fn(),
     setVisibility: jest.fn((value: boolean) => {
       topic.visible = value;
       if (topic.outgoingLine) {
@@ -160,6 +177,12 @@ const buildFixture = () => {
   });
   const fitTopics = jest.fn();
 
+  const layoutManager = {
+    enterFocusRoot: jest.fn((rootId: number) => ({ rootId })),
+    exitFocusRoot: jest.fn(),
+    layout: jest.fn(),
+  };
+
   const designer = {
     getModel: () => ({
       getTopics: () => topics,
@@ -169,6 +192,7 @@ const buildFixture = () => {
       filterSelectedTopics: () => topics.filter((t) => t.onFocus),
       filterSelectedRelationships: () => relationships.filter((r) => r.onFocus),
     }),
+    getLayoutManager: () => layoutManager,
     captureView,
     restoreView,
     goToNode,
@@ -180,6 +204,7 @@ const buildFixture = () => {
   return {
     focusMode,
     designer,
+    layoutManager,
     root,
     a,
     b,
@@ -215,15 +240,37 @@ describe('FocusMode', () => {
     expect(focusMode.isActive()).toBe(false);
   });
 
-  it('focuses a branch and hides nodes, parent edge, and cross relationships outside it', () => {
-    const { focusMode, root, a, b, a1, a2, a1x, b1, relInside, relCross, fitTopics, goToNode } =
-      buildFixture();
+  it('promotes focused node to visual root, re-layouts, and hides outside nodes', () => {
+    const {
+      focusMode,
+      layoutManager,
+      root,
+      a,
+      b,
+      a1,
+      a2,
+      a1x,
+      b1,
+      relInside,
+      relCross,
+      fitTopics,
+      goToNode,
+    } = buildFixture();
 
     const entered = focusMode.enter(a as unknown as Topic);
     expect(entered).toBe(true);
     expect(focusMode.isActive()).toBe(true);
     expect(focusMode.getDepth()).toBe(1);
     expect(focusMode.getRootId()).toBe(a.id);
+
+    // Visual central-topic promotion
+    expect(a.isFocusRoot()).toBe(true);
+    expect(a.isVisualRoot()).toBe(true);
+    expect(a.redraw).toHaveBeenCalledWith('light', true);
+    expect(a1.redraw).toHaveBeenCalledWith('light', true);
+    expect(a2.redraw).toHaveBeenCalledWith('light', true);
+    expect(layoutManager.enterFocusRoot).toHaveBeenCalledWith(a.id);
+    expect(layoutManager.layout).toHaveBeenCalledWith(true);
 
     expect(a.visible).toBe(true);
     expect(a1.visible).toBe(true);
@@ -242,14 +289,19 @@ describe('FocusMode', () => {
     expect(fitTopics).toHaveBeenCalled();
   });
 
-  it('supports multi-level drill-down and exits one level at a time', () => {
-    const { focusMode, root, a, a1, a2, a1x, b, restoreView, goToNode } = buildFixture();
+  it('supports multi-level drill-down and restores each level on exit', () => {
+    const { focusMode, layoutManager, root, a, a1, a2, a1x, b, restoreView, goToNode } =
+      buildFixture();
 
     expect(focusMode.enter(a as unknown as Topic)).toBe(true);
-    expect(focusMode.enter(a as unknown as Topic)).toBe(false); // duplicate top is no-op
+    expect(focusMode.enter(a as unknown as Topic)).toBe(false);
     expect(focusMode.enter(a1 as unknown as Topic)).toBe(true);
     expect(focusMode.getDepth()).toBe(2);
     expect(focusMode.getRootId()).toBe(a1.id);
+
+    // Only deepest focus root carries the visual root flag
+    expect(a.isFocusRoot()).toBe(false);
+    expect(a1.isFocusRoot()).toBe(true);
 
     expect(a1.visible).toBe(true);
     expect(a1x.visible).toBe(true);
@@ -261,6 +313,9 @@ describe('FocusMode', () => {
     expect(focusMode.exitLevel()).toBe(true);
     expect(focusMode.getDepth()).toBe(1);
     expect(focusMode.getRootId()).toBe(a.id);
+    expect(a1.isFocusRoot()).toBe(false);
+    expect(a.isFocusRoot()).toBe(true);
+    expect(layoutManager.exitFocusRoot).toHaveBeenCalledTimes(1);
     expect(a.visible).toBe(true);
     expect(a1.visible).toBe(true);
     expect(a2.visible).toBe(true);
@@ -271,12 +326,13 @@ describe('FocusMode', () => {
     // Exit back to full map
     expect(focusMode.exitLevel()).toBe(true);
     expect(focusMode.isActive()).toBe(false);
+    expect(a.isFocusRoot()).toBe(false);
+    expect(layoutManager.exitFocusRoot).toHaveBeenCalledTimes(2);
     expect(root.visible).toBe(true);
     expect(b.visible).toBe(true);
     expect(a.outgoingLine?.visible).toBe(true);
     expect(restoreView).toHaveBeenCalledTimes(2);
 
-    // Exiting when already at root is a no-op
     expect(focusMode.exitLevel()).toBe(false);
   });
 
@@ -292,7 +348,7 @@ describe('FocusMode', () => {
     expect(b1.visible).toBe(false);
   });
 
-  it('unwinds gracefully when the focused root topic disappears (e.g. undo)', () => {
+  it('unwinds gracefully and restores focus flag when root disappears', () => {
     const { focusMode, root, a, a1, removeTopic } = buildFixture();
     focusMode.enter(a as unknown as Topic);
     focusMode.enter(a1 as unknown as Topic);
@@ -301,6 +357,7 @@ describe('FocusMode', () => {
     focusMode.reconcileVisibility();
 
     expect(focusMode.getRootId()).toBe(a.id);
+    expect(a.isFocusRoot()).toBe(true);
     expect(a.visible).toBe(true);
     expect(root.visible).toBe(false);
   });
@@ -312,14 +369,53 @@ describe('FocusMode', () => {
     expect(focusMode.getRootId()).toBe(a.id);
   });
 
-  it('resets focus stack and restores full visibility', () => {
-    const { focusMode, root, a, b, restoreView } = buildFixture();
+  it('resets focus stack and restores all layout snapshots', () => {
+    const { focusMode, layoutManager, root, a, b, restoreView } = buildFixture();
     focusMode.enter(a as unknown as Topic);
     focusMode.reset();
 
     expect(focusMode.isActive()).toBe(false);
+    expect(a.isFocusRoot()).toBe(false);
+    expect(layoutManager.exitFocusRoot).toHaveBeenCalledTimes(1);
     expect(root.visible).toBe(true);
     expect(b.visible).toBe(true);
     expect(restoreView).toHaveBeenCalledTimes(1);
+  });
+
+  it('centers the focused node and balances children on both sides in LayoutManager', () => {
+    const manager = new LayoutManager(0, { width: 100, height: 40 }, 'mindmap');
+    manager.addNode(1, { width: 80, height: 30 }, { x: 200, y: 0 });
+    manager.connectNode(0, 1, 0);
+
+    manager.addNode(11, { width: 80, height: 30 }, { x: 350, y: -40 });
+    manager.addNode(12, { width: 80, height: 30 }, { x: 350, y: 0 });
+    manager.addNode(13, { width: 80, height: 30 }, { x: 350, y: 40 });
+    manager.connectNode(1, 11, 0);
+    manager.connectNode(1, 12, 1);
+    manager.connectNode(1, 13, 2);
+
+    manager.layout(true);
+    const beforePos = { ...manager.find(1).getPosition() };
+
+    const snapshot = manager.enterFocusRoot(1);
+    expect(snapshot).toBeDefined();
+    manager.layout(true);
+
+    // Focused node moved to origin
+    expect(manager.find(1).getPosition()).toEqual({ x: 0, y: 0 });
+
+    // Children distributed on BOTH right (x > 0) and left (x < 0)
+    const childXs = [11, 12, 13].map((id) => manager.find(id).getPosition().x);
+    expect(childXs.some((x) => x > 0)).toBe(true);
+    expect(childXs.some((x) => x < 0)).toBe(true);
+
+    // Restoring puts node, orders, and positions back as they were
+    manager.exitFocusRoot(snapshot!);
+    manager.layout(true);
+
+    expect(manager.find(1).getPosition().x).toBeCloseTo(beforePos.x, 1);
+    expect(manager.find(11).getOrder()).toBe(0);
+    expect(manager.find(12).getOrder()).toBe(1);
+    expect(manager.find(13).getOrder()).toBe(2);
   });
 });
