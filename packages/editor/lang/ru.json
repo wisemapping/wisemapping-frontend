@@ -1014,7 +1014,7 @@
     "defaultMessage": "Редактирует {name}. Одновременно редактировать может только один человек: вы сможете, когда {name} покинет карту."
   },
   "collaboration.is-editing-view": {
-    "defaultMessage": "Редактирует {name}. Изменения появляются здесь по мере сохранения."
+    "defaultMessage": "Редактирует {name}. Изменения появляются здесь по мере внесения."
   },
   "collaboration.start-editing": {
     "defaultMessage": "Начать редактирование"

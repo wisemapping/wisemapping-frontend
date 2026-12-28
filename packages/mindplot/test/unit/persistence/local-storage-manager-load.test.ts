@@ -52,6 +52,16 @@ describe('LocalStorageManager loading', () => {
     expect(headers['Authorization']).toBeUndefined();
   });
 
+  it('knows the version of the map, when the server tells it', async () => {
+    const manager = new LocalStorageManager('/maps/{id}.xml', false, undefined);
+    await manager.load('m1');
+    expect(manager.getMapVersion()).toBeUndefined();
+    const headers = new Map([['X-Map-Version', 'v2']]);
+    fetchMock.mockResolvedValue({ ...ok(MAP_XML), headers });
+    await manager.load('m1');
+    expect(manager.getMapVersion()).toBe('v2');
+  });
+
   it('sends the token as a bearer authorization', async () => {
     const manager = new LocalStorageManager('/maps/{id}.xml', false, 'tok');
     await manager.load('m1');

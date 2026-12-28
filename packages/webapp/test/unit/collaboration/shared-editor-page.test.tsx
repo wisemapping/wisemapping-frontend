@@ -66,7 +66,13 @@ describe('SharedEditorPage', () => {
         editorMetadata={metadata(role)}
         connect={(_id, given) => {
           events = given;
-          return { moveCursor: jest.fn(), claim: jest.fn(), leave };
+          return {
+            moveCursor: jest.fn(),
+            sendAction: jest.fn(),
+            sendActivity: jest.fn(),
+            claim: jest.fn(),
+            leave,
+          };
         }}
       >
         {({ editorMode, bootstrapXML }, { collaboration }) => (
@@ -79,7 +85,14 @@ describe('SharedEditorPage', () => {
 
   const join = (state: Presence, version = 'v1') =>
     act(() =>
-      events.joined({ personId: 'me', cursorId: 'c', presence: state, version, savedByMe: false }),
+      events.joined({
+        personId: 'me',
+        cursorId: 'c',
+        presence: state,
+        version,
+        savedByMe: false,
+        liveActions: true,
+      }),
     );
 
   it('opens the map once in its room, to edit it with the role of the user', () => {

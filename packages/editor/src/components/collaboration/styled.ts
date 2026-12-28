@@ -223,3 +223,26 @@ export const Notice = styled(Paper)(({ theme }) => ({
   padding: theme.spacing(0.75, 2),
   ...theme.typography.body2,
 }));
+
+// ---- What the editor is doing, on the map
+
+/** Around a topic, moved to its place as a cursor is. */
+export const TopicOutline = styled(
+  'div',
+  ownProp('personColor'),
+)<{ personColor: number }>(({ theme, personColor: color }) => ({
+  position: 'absolute',
+  top: 0,
+  left: 0,
+  borderRadius: theme.shape.borderRadius,
+  outline: `2px solid ${personColor(color)}`,
+  outlineOffset: 3,
+}));
+
+/** The name of whoever is typing, over the corner of the topic. */
+export const ActivityName = styled(CursorName)(({ theme }) => ({
+  position: 'absolute',
+  left: theme.spacing(-0.5),
+  bottom: `calc(100% + ${theme.spacing(0.625)})`,
+  opacity: 1,
+}));

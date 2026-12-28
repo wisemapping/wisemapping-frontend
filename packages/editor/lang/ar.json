@@ -1014,7 +1014,7 @@
     "defaultMessage": "{name} يحرر الخريطة. يمكن لشخص واحد فقط التحرير في كل مرة، وستتمكن من التحرير بعد مغادرة {name}."
   },
   "collaboration.is-editing-view": {
-    "defaultMessage": "{name} يحرر الخريطة. تظهر التغييرات هنا عند حفظها."
+    "defaultMessage": "{name} يحرر الخريطة. تظهر التغييرات هنا فور إجرائها."
   },
   "collaboration.start-editing": {
     "defaultMessage": "بدء التحرير"

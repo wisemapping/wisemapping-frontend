@@ -51,6 +51,7 @@ import type ThemeType from './model/ThemeType';
 import type { LayoutType } from './layout/LayoutType';
 import type { FontStyleType } from './FontStyleType';
 import type { FontWeightType } from './FontWeightType';
+import { describeChange, type ChangeScope } from './remote/RemoteAction';
 
 // The value of a toggle command when it runs: toggle what the topic shows. Undo passes the
 // model value to set back instead.
@@ -58,6 +59,8 @@ const TOGGLE = Symbol('toggle');
 
 class StandaloneActionDispatcher extends ActionDispatcher implements ActionDispatcherCommands {
   private _actionRunner: DesignerActionRunner;
+
+  private _actionsFollowed = false;
 
   public get actionRunner(): DesignerActionRunner {
     return this._actionRunner;
@@ -74,18 +77,22 @@ class StandaloneActionDispatcher extends ActionDispatcher implements ActionDispa
 
   addTopics(models: NodeModel[], parentTopicsId?: number[]): void {
     const command = new AddTopicCommand(models, parentTopicsId);
-    this.execute(command);
+    this.execute(command, { name: 'addTopics', tree: models.map((model) => model.getId()) });
   }
 
   addRelationship(model: RelationshipModel) {
     const command = new AddRelationshipCommand(model);
-    this.execute(command);
+    this.execute(command, { name: 'addRelationship', relationships: true });
   }
 
   /** */
   deleteEntities(topicsIds: number[], relIds: number[]) {
     const command = new DeleteCommand(topicsIds, relIds);
-    this.execute(command);
+    this.execute(command, {
+      name: 'deleteEntities',
+      tree: topicsIds,
+      relationships: relIds.length > 0,
+    });
   }
 
   /** */
@@ -96,7 +103,7 @@ class StandaloneActionDispatcher extends ActionDispatcher implements ActionDispa
     parentTopic: Topic | undefined,
   ): void {
     const command = new DragTopicCommand(topicId, position, order, parentTopic);
-    this.execute(command);
+    this.execute(command, { name: 'dragTopic', tree: [topicId] });
   }
 
   /** */
@@ -118,13 +125,13 @@ class StandaloneActionDispatcher extends ActionDispatcher implements ActionDispa
     };
 
     const command = new GenericFunctionCommand(commandFunc, [topicId], position);
-    this.execute(command);
+    this.execute(command, { name: 'moveTopic', tree: [topicId] });
   }
 
   /** */
   moveControlPoint(model: RelationshipModel, ctrlPoint: PositionType, index: PivotType): void {
     const command = new MoveControlPointCommand(model, ctrlPoint, index);
-    this.execute(command);
+    this.execute(command, { name: 'moveControlPoint', relationships: true });
   }
 
   /** */
@@ -142,7 +149,7 @@ class StandaloneActionDispatcher extends ActionDispatcher implements ActionDispa
       topicsIds,
       TOGGLE,
     );
-    this.execute(command);
+    this.execute(command, { name: 'changeFontStyleToTopic', content: topicsIds });
   }
 
   changeTextToTopic(topicsIds: number[], text: string): void {
@@ -157,7 +164,7 @@ class StandaloneActionDispatcher extends ActionDispatcher implements ActionDispa
     commandFunc.commandType = 'changeTextToTopic';
 
     const command = new GenericFunctionCommand(commandFunc, topicsIds, text);
-    this.execute(command);
+    this.execute(command, { name: 'changeTextToTopic', content: topicsIds });
   }
 
   changeFontFamilyToTopic(topicIds: number[], fontFamily: string | undefined) {
@@ -173,7 +180,7 @@ class StandaloneActionDispatcher extends ActionDispatcher implements ActionDispa
     };
 
     const command = new GenericFunctionCommand(commandFunc, topicIds, fontFamily);
-    this.execute(command);
+    this.execute(command, { name: 'changeFontFamilyToTopic', content: topicIds });
   }
 
   changeFontColorToTopic(topicsIds: number[], color: string | undefined) {
@@ -186,7 +193,7 @@ class StandaloneActionDispatcher extends ActionDispatcher implements ActionDispa
 
     const command = new GenericFunctionCommand(commandFunc, topicsIds, color);
     command.setDiscardDuplicated('fontColorCommandId');
-    this.execute(command);
+    this.execute(command, { name: 'changeFontColorToTopic', content: topicsIds });
   }
 
   changeBackgroundColorToTopic(topicsIds: number[], color: string | undefined) {
@@ -198,7 +205,7 @@ class StandaloneActionDispatcher extends ActionDispatcher implements ActionDispa
 
     const command = new GenericFunctionCommand(commandFunc, topicsIds, color);
     command.setDiscardDuplicated('backColor');
-    this.execute(command);
+    this.execute(command, { name: 'changeBackgroundColorToTopic', content: topicsIds });
   }
 
   /** */
@@ -211,7 +218,7 @@ class StandaloneActionDispatcher extends ActionDispatcher implements ActionDispa
 
     const command = new GenericFunctionCommand(commandFunc, topicsIds, color);
     command.setDiscardDuplicated('borderColorCommandId');
-    this.execute(command);
+    this.execute(command, { name: 'changeBorderColorToTopic', content: topicsIds });
   }
 
   /** */
@@ -224,7 +231,7 @@ class StandaloneActionDispatcher extends ActionDispatcher implements ActionDispa
 
     const command = new GenericFunctionCommand(commandFunc, topicsIds, style);
     command.setDiscardDuplicated('borderStyleCommandId');
-    this.execute(command);
+    this.execute(command, { name: 'changeBorderStyleToTopic', content: topicsIds });
   }
 
   /** */
@@ -241,7 +248,7 @@ class StandaloneActionDispatcher extends ActionDispatcher implements ActionDispa
     };
 
     const command = new GenericFunctionCommand<number | undefined>(commandFunc, topicsIds, size);
-    this.execute(command);
+    this.execute(command, { name: 'changeFontSizeToTopic', content: topicsIds });
   }
 
   changeImageEmojiCharToTopic(topicsIds: number[], imageEmojiChar: string | undefined) {
@@ -253,7 +260,7 @@ class StandaloneActionDispatcher extends ActionDispatcher implements ActionDispa
     };
 
     const command = new GenericFunctionCommand(commandFunc, topicsIds, imageEmojiChar);
-    this.execute(command);
+    this.execute(command, { name: 'changeImageEmojiCharToTopic', content: topicsIds });
   }
 
   changeImageGalleryIconNameToTopic(topicsIds: number[], imageGalleryIconName: string | undefined) {
@@ -265,7 +272,7 @@ class StandaloneActionDispatcher extends ActionDispatcher implements ActionDispa
     };
 
     const command = new GenericFunctionCommand(commandFunc, topicsIds, imageGalleryIconName);
-    this.execute(command);
+    this.execute(command, { name: 'changeImageGalleryIconNameToTopic', content: topicsIds });
   }
 
   changeShapeTypeToTopic(topicsIds: number[], shapeType: TopicShapeType | undefined) {
@@ -277,7 +284,7 @@ class StandaloneActionDispatcher extends ActionDispatcher implements ActionDispa
     };
 
     const command = new GenericFunctionCommand(commandFunc, topicsIds, shapeType);
-    this.execute(command);
+    this.execute(command, { name: 'changeShapeTypeToTopic', content: topicsIds });
   }
 
   changeConnectionStyleToTopic(topicsIds: number[], lineType: LineType | undefined) {
@@ -288,7 +295,7 @@ class StandaloneActionDispatcher extends ActionDispatcher implements ActionDispa
     };
 
     const command = new GenericFunctionCommand(commandFunc, topicsIds, lineType);
-    this.execute(command);
+    this.execute(command, { name: 'changeConnectionStyleToTopic', content: topicsIds });
   }
 
   changeConnectionColorToTopic(topicsIds: number[], value: string | undefined) {
@@ -299,7 +306,7 @@ class StandaloneActionDispatcher extends ActionDispatcher implements ActionDispa
     };
 
     const command = new GenericFunctionCommand(commandFunc, topicsIds, value);
-    this.execute(command);
+    this.execute(command, { name: 'changeConnectionColorToTopic', content: topicsIds });
   }
 
   changeRelationshipColor(relationships: Relationship[], value: string | undefined) {
@@ -317,7 +324,7 @@ class StandaloneActionDispatcher extends ActionDispatcher implements ActionDispa
     };
 
     const command = new GenericRelationshipFunctionCommand(commandFunc, relationships, value);
-    this.execute(command);
+    this.execute(command, { name: 'changeRelationshipColor', relationships: true });
   }
 
   changeRelationshipStrokeStyle(relationships: Relationship[], strokeStyle: StrokeStyle) {
@@ -328,7 +335,7 @@ class StandaloneActionDispatcher extends ActionDispatcher implements ActionDispa
       return result;
     };
     const command = new GenericRelationshipFunctionCommand(commandFunc, relationships, strokeStyle);
-    this.execute(command);
+    this.execute(command, { name: 'changeRelationshipStrokeStyle', relationships: true });
   }
 
   changeRelationshipEndArrow(relationships: Relationship[], value: boolean) {
@@ -339,7 +346,7 @@ class StandaloneActionDispatcher extends ActionDispatcher implements ActionDispa
       return result;
     };
     const command = new GenericRelationshipFunctionCommand(commandFunc, relationships, value);
-    this.execute(command);
+    this.execute(command, { name: 'changeRelationshipEndArrow', relationships: true });
   }
 
   changeRelationshipStartArrow(relationships: Relationship[], value: boolean) {
@@ -350,7 +357,7 @@ class StandaloneActionDispatcher extends ActionDispatcher implements ActionDispa
       return result;
     };
     const command = new GenericRelationshipFunctionCommand(commandFunc, relationships, value);
-    this.execute(command);
+    this.execute(command, { name: 'changeRelationshipStartArrow', relationships: true });
   }
 
   changeFontWeightToTopic(topicsIds: number[]) {
@@ -370,17 +377,17 @@ class StandaloneActionDispatcher extends ActionDispatcher implements ActionDispa
       topicsIds,
       TOGGLE,
     );
-    this.execute(command);
+    this.execute(command, { name: 'changeFontWeightToTopic', content: topicsIds });
   }
 
   changeTheme(themeType: ThemeType): void {
     const command = new ChangeThemeCommand(themeType);
-    this.execute(command);
+    this.execute(command, { name: 'changeTheme' });
   }
 
   changeLayout(layoutType: LayoutType): void {
     const command = new ChangeLayoutCommand(layoutType);
-    this.execute(command);
+    this.execute(command, { name: 'changeLayout', everyOrder: true });
   }
 
   /** */
@@ -395,24 +402,37 @@ class StandaloneActionDispatcher extends ActionDispatcher implements ActionDispa
     };
 
     const command = new GenericFunctionCommand(commandFunc, topicsIds, collapse);
-    this.execute(command);
+    this.execute(command, { name: 'shrinkBranch', collapsed: topicsIds });
   }
 
   addFeatureToTopic(topicId: number[], featureType: FeatureType, attributes: FeatureAttributes) {
     const command = new AddFeatureToTopicCommand(topicId, featureType, attributes);
-    this.execute(command);
+    this.execute(
+      command,
+      featureType === 'note' ? undefined : { name: 'addFeatureToTopic', content: topicId },
+    );
   }
 
   /** */
   changeFeatureToTopic(topicId: number, featureId: number, attributes: FeatureAttributes) {
     const command = new ChangeFeatureToTopicCommand(topicId, featureId, attributes);
-    this.execute(command);
+    this.execute(
+      command,
+      this.isNote(topicId, featureId)
+        ? undefined
+        : { name: 'changeFeatureToTopic', content: [topicId] },
+    );
   }
 
   /** */
   removeFeatureFromTopic(topicId: number, featureId: number) {
     const command = new RemoveFeatureFromTopicCommand(topicId, featureId);
-    this.execute(command);
+    this.execute(
+      command,
+      this.isNote(topicId, featureId)
+        ? undefined
+        : { name: 'removeFeatureFromTopic', content: [topicId] },
+    );
   }
 
   /** */
@@ -437,17 +457,32 @@ class StandaloneActionDispatcher extends ActionDispatcher implements ActionDispa
     };
 
     const command = new GenericFunctionCommand(commandFunc, topicsIds, change);
-    this.execute(command);
+    this.execute(command, { name: 'changeTaskToTopic', content: topicsIds });
   }
 
   changeCanvasStyle(style: CanvasStyleType | undefined): void {
     const command = new ChangeCanvasStyleCommand(style);
-    this.execute(command);
+    this.execute(command, { name: 'changeCanvasStyle' });
   }
 
-  /** */
-  execute(command: Command) {
-    this._actionRunner.execute(command);
+  /** The server checks the content of a note as it is saved: it is not told before. */
+  private isNote(topicId: number, featureId: number): boolean {
+    const topic = this.getCommandContext().findTopic(topicId);
+    return topic.findFeatureById(featureId).getType() === 'note';
+  }
+
+  /** See Designer.setActionsFollowed. */
+  setActionsFollowed(followed: boolean): void {
+    this._actionsFollowed = followed;
+  }
+
+  /** @param scope what it changes. Without it, whoever follows the map waits for the save. */
+  execute(command: Command, scope?: ChangeScope) {
+    const describe =
+      this._actionsFollowed && scope
+        ? describeChange(this.getCommandContext().designer.getMindmap(), scope)
+        : undefined;
+    this._actionRunner.execute(command, describe);
   }
 }
 

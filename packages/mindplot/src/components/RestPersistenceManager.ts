@@ -19,7 +19,7 @@ import { $assert } from './util/assert';
 import { $msg } from './Messages';
 import { AjaxUtils } from './util/AjaxUtils';
 import type { PersistenceError, SaveEvents, SaveOptions, ServerError } from './PersistenceManager';
-import PersistenceManager from './PersistenceManager';
+import PersistenceManager, { MAP_VERSION_HEADER } from './PersistenceManager';
 
 type PendingSave = {
   mapId: string;
@@ -27,11 +27,12 @@ type PendingSave = {
   saveHistory: boolean;
   urgent: boolean;
   live: boolean;
+  action: string | undefined;
   events: SaveEvents[];
 };
 
-/** The version of the map: the one loaded or saved in an answer, the one edited in a save. */
-const MAP_VERSION_HEADER = 'X-Map-Version';
+/** The last change of the map that a save has: the server tells it to whoever follows the map. */
+const MAP_ACTION_HEADER = 'X-Map-Action';
 
 class RESTPersistenceManager extends PersistenceManager {
   private documentUrl: string;
@@ -143,7 +144,7 @@ class RESTPersistenceManager extends PersistenceManager {
     this._saveInFlight = true;
     this._lastSaveStartedAt = Date.now();
 
-    const { mapId, data, saveHistory, urgent, live, events } = pending;
+    const { mapId, data, saveHistory, urgent, live, action, events } = pending;
     this._lastSaveWasLive = live;
     const query = `minor=${!saveHistory}`;
     const headers = this._buildHttpHeader('application/json; charset=utf-8', 'application/json');
@@ -151,6 +152,9 @@ class RESTPersistenceManager extends PersistenceManager {
       // Not in the URL: with one that never changes, a browser asks an API on another origin for
       // permission (a CORS preflight) once, and not before each save.
       headers[MAP_VERSION_HEADER] = this._mapVersion;
+    }
+    if (action) {
+      headers[MAP_ACTION_HEADER] = action;
     }
     // Blob helps to reduce the memory on large payload.
     const body = new Blob([JSON.stringify(data)], { type: 'text/plain' });
@@ -224,6 +228,7 @@ class RESTPersistenceManager extends PersistenceManager {
     const pending = this._pendingSaves.get(mapId);
     if (pending) {
       pending.data = data;
+      pending.action = options?.action;
       pending.saveHistory = pending.saveHistory || saveHistory;
       pending.urgent = pending.urgent || urgent;
       pending.live = pending.live || live;
@@ -237,6 +242,7 @@ class RESTPersistenceManager extends PersistenceManager {
         saveHistory,
         urgent,
         live,
+        action: options?.action,
         events: events ? [events] : [],
       });
     }

@@ -247,6 +247,19 @@ describe('RESTPersistenceManager', () => {
       expect(sentVersion(0)).toBe('v7');
     });
 
+    it('sends the last change each save has', async () => {
+      const sentAction = (index: number) => fetchMock.mock.calls[index][1].headers['X-Map-Action'];
+      manager.saveMapXml('1', buildDoc('a'), '{}', false, undefined, { action: 'c:1' });
+      manager.saveMapXml('1', buildDoc('b'), '{}', false, undefined, { action: 'c:2' });
+      manager.saveMapXml('1', buildDoc('c'), '{}', false, undefined, {
+        action: 'c:3',
+        urgent: true,
+      });
+      pending[0]!.resolve(buildResponse(204));
+      await flushPromises();
+      expect([sentAction(0), sentAction(1)]).toEqual(['c:1', 'c:3']);
+    });
+
     it('sends none to a server that does not tell them', () => {
       manager.saveMapXml('1', buildDoc('a'), '{}', false);
       expect(sentVersion(0)).toBeUndefined();

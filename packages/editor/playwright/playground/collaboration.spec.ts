@@ -25,6 +25,7 @@ type Room = {
   join(name: string): void;
   free(): void;
   pointAt(personId: string, topicId: number): void;
+  workOn(topicId: number, text?: string): void;
 };
 type RoomWindow = Window & { room: Room };
 
@@ -85,6 +86,47 @@ test.describe('Several people on a map', () => {
     await expect
       .poll(async () => Math.abs((await cursor.boundingBox())!.x - size.width / 2))
       .toBeLessThan(6);
+  });
+
+  test('shows which topic the editor works on, and the text as it is typed', async ({
+    mapEditor,
+    page,
+  }) => {
+    const workOn = (text?: string) =>
+      page.evaluate(([id, typed]) => (window as unknown as RoomWindow).room.workOn(id, typed), [
+        CENTRAL_TOPIC,
+        text,
+      ] as const);
+    const topic = mapEditor.topicById(CENTRAL_TOPIC);
+    const outline = page.getByTestId('collaboration-outline');
+    const original = await topic.textContent();
+
+    const expectAroundTopic = () =>
+      expect
+        .poll(async () => {
+          const centre = await MapEditor.centerOf(topic);
+          const box = await outline.boundingBox();
+          return (
+            box && Math.hypot(box.x + box.width / 2 - centre.x, box.y + box.height / 2 - centre.y)
+          );
+        })
+        .toBeLessThan(6);
+
+    await workOn();
+    await expectAroundTopic();
+    await page.getByRole('button', { name: 'Zoom Out' }).click();
+    await expectAroundTopic();
+
+    await workOn('A text that is being typed');
+    await expect(topic).toContainText('A text that is being typed');
+    await expect(outline).toHaveText('Ana Diaz');
+    await expectAroundTopic();
+    await mapEditor.expectScreenshot('topic-being-typed');
+
+    // Given up: the text is back.
+    await workOn();
+    await expect(topic).toHaveText(original ?? '');
+    await expect(outline).toHaveText('');
   });
 
   test('tells who joins, and offers to edit once the map is free', async ({ page }) => {

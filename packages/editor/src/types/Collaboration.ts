@@ -37,6 +37,17 @@ export type ParticipantCursor = {
   position: PositionType | undefined;
 };
 
+/** What the editor of the map is doing on it. It is only shown: it is not a change. */
+export type EditorActivity = {
+  /** The selected topics. */
+  topics: number[];
+  /** The topic whose text is being typed, and the text so far. */
+  typing: { topicId: number; text: string } | undefined;
+};
+
+/** The activity of one tab of a participant. */
+export type ParticipantActivity = EditorActivity & { cursorId: string; personId: string };
+
 /**
  * What this copy of the map is: the one being edited, a view of it that follows its saves, or one
  * that was edited until somebody else took over, with changes that can not be saved any more.
@@ -73,4 +84,8 @@ export interface Collaboration {
   sendCursor: (position: PositionType | undefined) => void;
   /** Calls the listener as the cursors of the others move. Returns how to stop. */
   subscribeCursors: (listener: (cursor: ParticipantCursor) => void) => () => void;
+  /** Shows the others what the user is doing, as the editor of the map. */
+  sendActivity: (activity: EditorActivity) => void;
+  /** Calls the listener with what the editor is doing. Returns how to stop. */
+  subscribeActivity: (listener: (activity: ParticipantActivity) => void) => () => void;
 }

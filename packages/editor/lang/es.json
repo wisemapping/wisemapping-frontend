@@ -1014,7 +1014,7 @@
     "defaultMessage": "{name} está editando. Solo puede editar una persona a la vez: podrás hacerlo cuando salga del mapa."
   },
   "collaboration.is-editing-view": {
-    "defaultMessage": "{name} está editando. Verás aquí sus cambios a medida que se guarden."
+    "defaultMessage": "{name} está editando. Verás aquí sus cambios a medida que los haga."
   },
   "collaboration.start-editing": {
     "defaultMessage": "Empezar a editar"

@@ -102,7 +102,7 @@ const RoomNotice = ({
           : intl.formatMessage(
               {
                 id: 'collaboration.is-editing-view',
-                defaultMessage: '{name} is editing. Their changes appear here as they are saved.',
+                defaultMessage: '{name} is editing. Their changes appear here as they are made.',
               },
               { name },
             ))}

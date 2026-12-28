@@ -125,6 +125,7 @@ class EditorComponent extends EventDispatcher<EditorEvents> {
 
             this.setText(newText);
             this.fireEvent('input', [event, newText]);
+            this.tellTyping(newText);
 
             textareaElem.focus();
             const newCursorPosition = selectionStart + 1;
@@ -176,6 +177,7 @@ class EditorComponent extends EventDispatcher<EditorEvents> {
       this.scheduleRelayout();
 
       this.fireEvent('input', [event, text]);
+      this.tellTyping(text);
     });
 
     // If the user clicks on the input, all event must be ignored ...
@@ -196,6 +198,12 @@ class EditorComponent extends EventDispatcher<EditorEvents> {
     EventManager.bind(containerElem, 'touchend', (event: Event) => {
       event.stopPropagation();
     });
+  }
+
+  /** For whoever shows the text to others while it is typed. */
+  private tellTyping(text: string | undefined): void {
+    const typing = text === undefined ? undefined : { topicId: this._topic.getId(), text };
+    this._topic.getDesigner()?.fireEvent('textEdit', { typing });
   }
 
   private resize(text?: string): void {
@@ -317,6 +325,7 @@ class EditorComponent extends EventDispatcher<EditorEvents> {
 
     // Focus the element and select the current text: positionCursor does both ...
     this.positionCursor(this.getTextareaElem(), textOverwrite === undefined);
+    this.tellTyping(text);
   }
 
   private setStyle(fontStyle: FontStyle) {
@@ -396,6 +405,9 @@ class EditorComponent extends EventDispatcher<EditorEvents> {
     this._topic.getOrBuildTextShape().setVisibility(true);
 
     this.resize();
+
+    // After the change, if there was one: whoever follows it never sees the old text again.
+    this.tellTyping(undefined);
 
     // Purge ...
     this._onClose();

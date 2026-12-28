@@ -43,6 +43,7 @@ import { useEditor } from './hooks/useEditor';
 import type { EditorConfiguration, EditorOptions } from './hooks/useEditor';
 import type {
   DesignerView,
+  DoneAction,
   PersistenceError,
   PositionType,
   RefreshResult,
@@ -53,6 +54,8 @@ import type {
   Collaboration,
   CollaborationStatus,
   Participant,
+  EditorActivity,
+  ParticipantActivity,
   ParticipantCursor,
 } from './types/Collaboration';
 import type { LinkableMap, MapLinks } from './types/MapLinks';
@@ -62,10 +65,13 @@ export type {
   Collaboration,
   CollaborationStatus,
   Participant,
+  EditorActivity,
+  ParticipantActivity,
   ParticipantCursor,
   LinkableMap,
   MapLinks,
   DesignerView,
+  DoneAction,
   PositionType,
   RefreshResult,
   PersistenceError,

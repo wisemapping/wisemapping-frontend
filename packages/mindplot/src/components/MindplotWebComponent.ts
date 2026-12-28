@@ -29,12 +29,25 @@ import { $notify } from './model/ToolbarNotifier';
 import { $msg } from './Messages';
 import LocalStorageManager from './LocalStorageManager';
 import ThemeFactory from './theme/ThemeFactory';
+import { playActions, RemoteActionError, type RemoteAction } from './remote/RemoteAction';
 
 /**
  * How refreshMap() ended: the map shows the saved version; the version could not be downloaded, and
- * the map is as it was; or it could not be applied, and the map has to be loaded again.
+ * the map is as it was; or it could not be applied, and the map has to be loaded again. `behind` is
+ * for changes that are not saved yet and could not be shown: the next saved version has them.
  */
-export type RefreshResult = 'updated' | 'unreachable' | 'failed';
+export type RefreshResult = 'updated' | 'behind' | 'unreachable' | 'failed';
+
+/** A change done to the map, to be told to whoever follows it before it is saved. */
+export type DoneAction = {
+  /** Identifies this open copy of the map. Its changes are numbered from 1. */
+  copy: string;
+  number: number;
+  action: RemoteAction;
+  /** The version of the map last loaded or saved here, and the last change it has. */
+  base: string | undefined;
+  savedNumber: number;
+};
 
 // Without a DOM (a server render or a worker importing mindplot) there is no HTMLElement to
 // extend: the class then extends Object, and is never registered or instantiated.
@@ -63,6 +76,17 @@ class MindplotWebComponent extends HTMLElementBase {
   private _isLoaded: boolean;
 
   private _savingDisabled: boolean;
+
+  // Tells the changes of this copy of the map from those of another one, of this user or not.
+  private readonly _copy = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
+
+  // The version last loaded or saved, and the revision it was.
+  private _base: { version: string | undefined; revision: number } = {
+    version: undefined,
+    revision: 0,
+  };
+
+  private _actionListener: ((action: DoneAction) => void) | undefined;
 
   private loadMaterialIconsFont(): void {
     // Check if Material Icons font is already loaded
@@ -204,10 +228,25 @@ class MindplotWebComponent extends HTMLElementBase {
       }
     });
 
+    // The revision was counted by the 'modelUpdate' that comes before.
+    this._designer.addEvent('actionDone', ({ action }) => {
+      if (this._isLoaded && action) {
+        this._actionListener?.({
+          copy: this._copy,
+          number: this._revision,
+          action,
+          base: this._base.version,
+          savedNumber: this._base.revision,
+        });
+      }
+    });
+    this._designer.setActionsFollowed(this._actionListener !== undefined);
+
     this.registerShortcuts();
 
     this._designer.addEvent('loadSuccess', (): void => {
       this._isLoaded = true;
+      this._base = { version: this.getMapVersion(), revision: this._revision };
       this.setSaveRequired(false);
     });
 
@@ -275,8 +314,12 @@ class MindplotWebComponent extends HTMLElementBase {
   /**
    * Shows the version of the map that is saved now, somebody else's, updating only what differs
    * (see Designer.applyRemoteChanges). There is nothing to save after it.
+   * @param laterThan the changes known that this version does not have yet, to show them too.
    */
-  async refreshMap(id: string): Promise<RefreshResult> {
+  async refreshMap(
+    id: string,
+    laterThan: (version: string | undefined) => readonly unknown[] = () => [],
+  ): Promise<RefreshResult> {
     let next: Mindmap;
     try {
       next = await this.getPersistence().load(id);
@@ -285,15 +328,42 @@ class MindplotWebComponent extends HTMLElementBase {
       return 'unreachable';
     }
 
+    let behind = false;
+    try {
+      next = playActions(next, laterThan(this.getMapVersion()));
+    } catch (error) {
+      console.warn('The changes after the saved version could not be shown:', error);
+      behind = true;
+    }
+    const result = await this.showRemote(() => this.getDesigner().applyRemoteChanges(next));
+    return behind && result === 'updated' ? 'behind' : result;
+  }
+
+  /** Shows changes somebody else has just done, before they are saved. */
+  applyRemoteActions(actions: readonly unknown[]): Promise<RefreshResult> {
+    return this.showRemote(() => this.getDesigner().applyRemoteActions(actions));
+  }
+
+  private async showRemote(show: () => Promise<void>): Promise<RefreshResult> {
     const saveRequired = this.getSaveRequired();
     try {
-      await this.getDesigner().applyRemoteChanges(next);
+      await show();
     } catch (error) {
-      console.error('The map could not be updated with its saved version:', error);
+      if (error instanceof RemoteActionError) {
+        console.warn('A change could not be shown before it is saved:', error);
+        return 'behind';
+      }
+      console.error('The map could not be updated:', error);
       return 'failed';
     }
     this.setSaveRequired(saveRequired);
     return 'updated';
+  }
+
+  /** Tells each change as it is done, or stops telling them. */
+  followActions(listener: ((action: DoneAction) => void) | undefined): void {
+    this._actionListener = listener;
+    this._designer?.setActionsFollowed(listener !== undefined);
   }
 
   /** From now on nothing is saved: the map changed elsewhere, and this copy would overwrite it. */
@@ -321,6 +391,7 @@ class MindplotWebComponent extends HTMLElementBase {
     const persistenceManager = this.getPersistence();
     // The map is serialized synchronously by save(), so this is the revision being sent.
     const savedRevision = this._revision;
+    const action = this._actionListener ? `${this._copy}:${savedRevision}` : undefined;
     return new Promise<void>((resolve, reject) => {
       const send = () =>
         persistenceManager.save(
@@ -332,6 +403,7 @@ class MindplotWebComponent extends HTMLElementBase {
               if (saveHistory) {
                 $notify($msg('SAVE_COMPLETE'));
               }
+              this._base = { version: this.getMapVersion(), revision: savedRevision };
               // Changes made while the save was in flight are not included, keep them pending.
               if (this._revision === savedRevision) {
                 this.setSaveRequired(false);
@@ -348,7 +420,7 @@ class MindplotWebComponent extends HTMLElementBase {
               reject(error);
             },
           },
-          options,
+          { ...options, action },
         );
       // A presentation collapses and zooms the map for its slides: the save, which serializes
       // the map right here, writes it as the author left it.
