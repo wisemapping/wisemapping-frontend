@@ -18,20 +18,24 @@
 
 import type Designer from '../Designer';
 import type { DesignerView } from '../Designer';
+import type { FocusLayoutSnapshot } from '../layout/LayoutManager';
 import type Topic from '../Topic';
 
 interface FocusFrame {
   rootId: number;
   previousView: DesignerView;
+  layoutSnapshot?: FocusLayoutSnapshot | undefined;
 }
 
 /**
  * Manages a stack-based drill-down (focus) view over the live Designer without
- * modifying Mindmap, NodeModel, RootedTreeSet, undo history, or persisted XML.
+ * duplicating Mindmap or modifying persisted XML structure.
  *
- * Pressing F6 pushes the selected topic onto the stack and hides everything
- * outside its subtree via 2D visibility. Pressing Shift+F6 pops back to the
- * previous level until the stack is empty and the full map is visible again.
+ * Pressing F6 promotes the selected topic to a visual root at (0, 0) styled as
+ * a CentralTopic, with its direct children styled as MainTopics and distributed
+ * around it on both sides (in mindmap layout). Everything outside its subtree
+ * is hidden via 2D visibility. Pressing Shift+F6 restores the previous level's
+ * sorter, orders, position, parent link in LayoutManager, and visual styles.
  */
 class FocusMode {
   private readonly _designer: Designer;
@@ -83,8 +87,8 @@ class FocusMode {
   }
 
   /**
-   * Pushes `topic` as the new visual focus root, hiding everything outside its
-   * subtree and framing the visible nodes in the viewport.
+   * Pushes `topic` as the new visual central root, hiding everything outside
+   * its subtree, redistributing its children around it, and framing the view.
    */
   enter(topic: Topic): boolean {
     const rootId = topic.getId();
@@ -101,8 +105,21 @@ class FocusMode {
       return false;
     }
 
+    const previousRoot = this.getRootTopic();
+    if (previousRoot) {
+      previousRoot.setFocusRoot?.(false);
+    }
+
     const previousView = this._designer.captureView();
-    this._stack.push({ rootId, previousView });
+    const layoutManager = this._tryGetLayoutManager();
+    const layoutSnapshot = layoutManager?.enterFocusRoot(rootId);
+
+    this._stack.push({ rootId, previousView, layoutSnapshot });
+    topic.setFocusRoot?.(true);
+
+    this._redrawSubtreeStyles(previousRoot);
+    this._redrawSubtreeStyles(topic);
+    layoutManager?.layout(true);
 
     this.reconcileVisibility();
     this._designer.goToNode(topic);
@@ -111,8 +128,8 @@ class FocusMode {
   }
 
   /**
-   * Pops one focus level and restores visibility and viewport of the previous
-   * level (or the full map when the stack becomes empty).
+   * Pops one focus level and restores visibility, layout, styles, and viewport
+   * of the previous level (or the full map when the stack becomes empty).
    */
   exitLevel(): boolean {
     const popped = this._stack.pop();
@@ -120,15 +137,33 @@ class FocusMode {
       return false;
     }
 
+    const model = this._designer.getModel();
+    const layoutManager = this._tryGetLayoutManager();
+    const restoredTopic = model.findTopicById(popped.rootId);
+    if (restoredTopic) {
+      restoredTopic.setFocusRoot?.(false);
+    }
+
+    if (popped.layoutSnapshot && layoutManager) {
+      layoutManager.exitFocusRoot(popped.layoutSnapshot);
+    }
+
+    const nextRoot = this.getRootTopic();
+    if (nextRoot) {
+      nextRoot.setFocusRoot?.(true);
+    }
+
+    this._redrawSubtreeStyles(restoredTopic);
+    this._redrawSubtreeStyles(nextRoot);
+    layoutManager?.layout(true);
+
     this.reconcileVisibility();
 
-    const model = this._designer.getModel();
-    const restoredTopic = model.findTopicById(popped.rootId);
     if (restoredTopic && this.isInScope(restoredTopic)) {
       this._designer.goToNode(restoredTopic);
     } else {
-      const nextRoot = this.getRootTopic() ?? model.getCentralTopic();
-      this._designer.goToNode(nextRoot);
+      const target = nextRoot ?? model.getCentralTopic();
+      this._designer.goToNode(target);
     }
 
     this._designer.restoreView(popped.previousView);
@@ -136,16 +171,31 @@ class FocusMode {
   }
 
   /**
-   * Clears the focus stack and restores full-map visibility if focus was active.
+   * Clears the focus stack and restores full-map layout, styles, and visibility.
    */
   reset(): void {
     if (!this.isActive()) {
       return;
     }
-    const baseView = this._stack[0]?.previousView;
-    this._stack = [];
     const model = this._designer.getModel();
+    const layoutManager = this._tryGetLayoutManager();
+    const baseView = this._stack[0]?.previousView;
+    const framesToRestore = [...this._stack].reverse();
+    this._stack = [];
+
+    framesToRestore.forEach((frame) => {
+      const topic = model.findTopicById(frame.rootId);
+      if (topic) {
+        topic.setFocusRoot?.(false);
+      }
+      if (frame.layoutSnapshot && layoutManager) {
+        layoutManager.exitFocusRoot(frame.layoutSnapshot);
+      }
+      this._redrawSubtreeStyles(topic);
+    });
+
     if (model.getTopics().length > 0) {
+      layoutManager?.layout(true);
       this.reconcileVisibility();
       if (baseView) {
         this._designer.restoreView(baseView);
@@ -163,8 +213,6 @@ class FocusMode {
     const relationships = model.getRelationships();
 
     if (!this.isActive()) {
-      // Show all root trees (central topic + any floating topics), respecting
-      // each node's persisted collapse state (areChildrenShrunken).
       topics
         .filter((topic) => !topic.getParent())
         .forEach((root) => root.setVisibility(true, 0));
@@ -179,7 +227,6 @@ class FocusMode {
 
     const root = this._unwindMissingRoots();
     if (!root) {
-      // Stack became empty because the focused branch was removed (e.g. undo).
       topics
         .filter((topic) => !topic.getParent())
         .forEach((branchRoot) => branchRoot.setVisibility(true, 0));
@@ -204,8 +251,6 @@ class FocusMode {
     root.setVisibility(true, 0);
     root.getOutgoingLine()?.setVisibility(false, 0);
 
-    // Relationships are only visible when both endpoints are inside the focus
-    // scope and not hidden by a collapsed ancestor.
     relationships.forEach((rel) => {
       const src = rel.getSourceTopic();
       const dst = rel.getTargetTopic();
@@ -217,7 +262,6 @@ class FocusMode {
       rel.setVisibility(visible, 0);
     });
 
-    // Deselect anything that is no longer inside the focus scope.
     model.filterSelectedTopics().forEach((selected) => {
       if (!allowedIds.has(selected.getId())) {
         selected.setOnFocus(false);
@@ -234,15 +278,43 @@ class FocusMode {
 
   private _unwindMissingRoots(): Topic | undefined {
     const model = this._designer.getModel();
+    const layoutManager = this._tryGetLayoutManager();
     while (this._stack.length > 0) {
       const top = this._stack[this._stack.length - 1];
       const topic = top ? model.findTopicById(top.rootId) : undefined;
       if (topic) {
+        if (!topic.isFocusRoot?.()) {
+          topic.setFocusRoot?.(true);
+          this._redrawSubtreeStyles(topic);
+        }
         return topic;
       }
-      this._stack.pop();
+      const removed = this._stack.pop();
+      if (removed?.layoutSnapshot && layoutManager) {
+        layoutManager.exitFocusRoot(removed.layoutSnapshot);
+      }
     }
     return undefined;
+  }
+
+  private _redrawSubtreeStyles(root: Topic | undefined): void {
+    if (!root || !root.redraw) {
+      return;
+    }
+    const variant = root.getThemeVariant?.() ?? 'light';
+    root.redraw(variant, true);
+    root.getChildren().forEach((child) => {
+      child.redraw?.(variant, true);
+      child.getOutgoingLine()?.redraw();
+    });
+  }
+
+  private _tryGetLayoutManager() {
+    try {
+      return this._designer.getLayoutManager?.();
+    } catch {
+      return undefined;
+    }
   }
 
   private _collectSubtreeIds(root: Topic): Set<number> {
