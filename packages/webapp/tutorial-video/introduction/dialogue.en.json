@@ -1,0 +1,116 @@
+{
+  "intro": {
+    "card": {
+      "ask": "I have so many ideas, and my notes are a mess.",
+      "guide": "Then you need a mind map. Let me show you."
+    }
+  },
+  "what": {
+    "centre": {
+      "ask": "What is a mind map?",
+      "guide": "It is a drawing of your ideas. The main one goes in the centre."
+    },
+    "branch": {
+      "guide": "The rest branch out from it, from the general to the detail. So you see it all at a glance."
+    }
+  },
+  "study": {
+    "use": {
+      "ask": "And what is it good for?",
+      "guide": "For studying. A whole subject fits on one page, so it is easy to go over."
+    }
+  },
+  "project": {
+    "use": {
+      "guide": "For planning a project: what to do, who it is for, and how far along you are."
+    }
+  },
+  "meeting": {
+    "use": {
+      "guide": "And for thinking together: ideas, decisions and next steps, all in one place."
+    }
+  },
+  "solution": {
+    "card": {
+      "ask": "I want one! How do I make it?",
+      "guide": "With WiseMapping. It runs in your browser, with nothing to install."
+    },
+    "free": {
+      "guide": "It is free. As many maps as you like, with every feature included."
+    },
+    "style": {
+      "guide": "Your maps look good, with themes, icons and images."
+    },
+    "tasks": {
+      "guide": "Any idea can become a task, with its progress and its due date."
+    },
+    "views": {
+      "guide": "You can see it as a map, a tree or an outline, and present it full screen."
+    },
+    "team": {
+      "guide": "Your team can edit it with you, at the same time."
+    },
+    "yours": {
+      "guide": "And it is open source. Import the maps you have, and export them whenever you want."
+    }
+  },
+  "start": {
+    "new": {
+      "ask": "Show me! Where do I start?",
+      "guide": "With one idea. Click New map, and give it a name. It goes in the centre."
+    },
+    "branch": {
+      "guide": "Then let it branch out. Press Tab, and write the next idea."
+    }
+  },
+  "fast": {
+    "keys": {
+      "ask": "Is it quick to use?",
+      "guide": "Very. Tab and Enter add topics, so your hands stay on the keyboard."
+    },
+    "theme": {
+      "guide": "Pick a theme, and the whole map changes at once."
+    },
+    "task": {
+      "ask": "Can it help me get things done?",
+      "guide": "Yes. Turn ideas into tasks, and follow their progress on the map."
+    }
+  },
+  "views": {
+    "layout": {
+      "ask": "What if I don't like that shape?",
+      "guide": "See the same map as a tree, or as a list."
+    },
+    "outline": {
+      "guide": "Or read it as an outline, and edit it there too."
+    },
+    "present": {
+      "ask": "And when I have to show it to my team?",
+      "guide": "Press Present. There are no slides to prepare."
+    }
+  },
+  "together": {
+    "invite": {
+      "ask": "Can we work on it together?",
+      "guide": "Sure. Invite your team, and edit the same map at the same time."
+    },
+    "link": {
+      "guide": "Or share a link. People can view the map without an account."
+    }
+  },
+  "import": {
+    "file": {
+      "ask": "But my old maps are in another program.",
+      "guide": "Bring them with you. It opens maps from X Mind, Mind Manager, Free Mind, and more."
+    },
+    "opened": {
+      "guide": "There it is. You can carry on where you left off."
+    }
+  },
+  "outro": {
+    "card": {
+      "ask": "I'm convinced. Where do I start?",
+      "guide": "At wisemapping dot com. You can try the editor before you sign up."
+    }
+  }
+}
