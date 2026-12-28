@@ -2207,6 +2207,12 @@
       "value": "复制"
     }
   ],
+  "editor.leaving": [
+    {
+      "type": 0,
+      "value": "正在保存您最近的更改…"
+    }
+  ],
   "error.contact-support": [
     {
       "type": 0,
@@ -2307,10 +2313,22 @@
       "value": "您当前的会话已过期。请登录并重试。"
     }
   ],
+  "expired.new-tab": [
+    {
+      "type": 0,
+      "value": "在新标签页中登录"
+    }
+  ],
   "expired.title": [
     {
       "type": 0,
       "value": "您的会话已过期"
+    }
+  ],
+  "expired.unsaved": [
+    {
+      "type": 0,
+      "value": "您最近的更改仅在此页面上，请不要关闭。请在另一个标签页中登录，然后返回此处，更改将会保存。"
     }
   ],
   "export.desc": [

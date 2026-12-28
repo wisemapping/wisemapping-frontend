@@ -1075,5 +1075,17 @@
   },
   "collaboration.change-too-large": {
     "defaultMessage": "आपका पिछला बदलाव वापस ले लिया गया: जब तक दूसरे लोगों ने मैप खोल रखा है, यह बहुत बड़ा है।"
+  },
+  "appbar.title-not-renamed": {
+    "defaultMessage": "माइंड मैप का नाम नहीं बदला जा सका। बाद में फिर से कोशिश करें।"
+  },
+  "collaboration.change-not-allowed": {
+    "defaultMessage": "आपका पिछला बदलाव वापस ले लिया गया: मैप में उस सामग्री की अनुमति नहीं है।"
+  },
+  "collaboration.change-not-permitted": {
+    "defaultMessage": "आपका पिछला बदलाव वापस ले लिया गया: अब आप इस मैप को संपादित नहीं कर सकते।"
+  },
+  "save-status.refused": {
+    "defaultMessage": "मैप सहेजा नहीं जा सकता: {reason}"
   }
 }

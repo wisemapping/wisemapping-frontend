@@ -41,6 +41,12 @@
       "value": "Teilen"
     }
   ],
+  "appbar.title-not-renamed": [
+    {
+      "type": 0,
+      "value": "Die Mindmap konnte nicht umbenannt werden. Versuche es später erneut."
+    }
+  ],
   "appbar.title-renamed": [
     {
       "type": 0,
@@ -225,6 +231,18 @@
     {
       "type": 0,
       "value": "Niemand sonst bearbeitet die Karte: Du kannst sie jetzt bearbeiten."
+    }
+  ],
+  "collaboration.change-not-allowed": [
+    {
+      "type": 0,
+      "value": "Deine letzte Änderung wurde rückgängig gemacht: Dieser Inhalt ist in einer Mindmap nicht erlaubt."
+    }
+  ],
+  "collaboration.change-not-permitted": [
+    {
+      "type": 0,
+      "value": "Deine letzte Änderung wurde rückgängig gemacht: Du kannst diese Mindmap nicht mehr bearbeiten."
     }
   ],
   "collaboration.change-too-large": [
@@ -1493,6 +1511,16 @@
     {
       "type": 0,
       "value": "Deine letzten Änderungen sind nur auf dieser Seite. Lass sie geöffnet."
+    }
+  ],
+  "save-status.refused": [
+    {
+      "type": 0,
+      "value": "Die Mindmap kann nicht gespeichert werden: "
+    },
+    {
+      "type": 1,
+      "value": "reason"
     }
   ],
   "save-status.saved": [

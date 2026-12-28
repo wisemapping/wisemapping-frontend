@@ -18,9 +18,10 @@
 import { afterEach, describe, expect, it, jest } from '@jest/globals';
 import Mindmap from '../../../src/components/model/Mindmap';
 import NodeModel from '../../../src/components/model/NodeModel';
+import { randomFrom } from '../designer/random-edits';
 
 // BL5-189: Mindmap.findNodeById walked the branches on every call, so R lookups cost R·N. It now
-// keeps an id index, rebuilt after the tree or an id changes (add, remove, reparent, setId).
+// keeps an id index of its own, that follows the nodes added and removed.
 
 // A central topic with `count` main topics, each with one child: 1 + 2 * count nodes.
 const buildMap = (count: number) => {
@@ -99,5 +100,124 @@ describe('Mindmap.findNodeById index (BL5-189)', () => {
 
     expect(mindmap.findNodeById(2000)).toBe(central.getChildren()[0]);
     expect(mindmap.findNodeById(Number.NaN)).toBeUndefined();
+  });
+
+  it('does not read the map again after each change', () => {
+    const { mindmap, central } = buildMap(500);
+    mindmap.findNodeById(1000);
+    const getId = jest.spyOn(NodeModel.prototype, 'getId');
+    for (let i = 0; i < 100; i += 1) {
+      const added = mindmap.createNode('MainTopic', 5000 + i);
+      central.append(added);
+      expect(mindmap.findNodeById(5000 + i)).toBe(added);
+      central.removeChild(added);
+      expect(mindmap.findNodeById(5000 + i)).toBeUndefined();
+    }
+    // Building it again would read the 1001 nodes each time.
+    expect(getId.mock.calls.length).toBeLessThan(2000);
+  });
+
+  it('is not built again because another map changed', () => {
+    const { mindmap } = buildMap(100);
+    const other = buildMap(1);
+    mindmap.findNodeById(1000);
+    const getId = jest.spyOn(NodeModel.prototype, 'getId');
+    other.central.append(other.mindmap.createNode('MainTopic', 1));
+    mindmap.findNodeById(1000);
+    expect(getId.mock.calls.length).toBeLessThan(5);
+  });
+
+  it('has the nodes of a branch that comes from another map', () => {
+    const { mindmap, central } = buildMap(1);
+    const other = buildMap(1).mindmap;
+    const branch = other.createNode('MainTopic', 60);
+    const child = other.createNode('MainTopic', 61);
+    branch.append(child);
+    mindmap.findNodeById(1000);
+    central.append(branch);
+    expect(mindmap.findNodeById(61)).toBe(child);
+
+    // They tell their new map what changes.
+    child.append(other.createNode('MainTopic', 62));
+    child.setId(63);
+    expect(child.getMindmap()).toBe(mindmap);
+    expect(mindmap.findNodeById(61)).toBeUndefined();
+    expect(mindmap.findNodeById(63)).toBe(child);
+    expect(mindmap.findNodeById(62)).toBeDefined();
+  });
+
+  it('keeps a floating node that is connected, and one that is disconnected', () => {
+    const { mindmap, central } = buildMap(1);
+    const floating = mindmap.createNode('MainTopic', 70);
+    floating.append(mindmap.createNode('MainTopic', 71));
+    mindmap.addBranch(floating);
+    expect(mindmap.findNodeById(71)).toBeDefined();
+    floating.connectTo(central);
+    expect([70, 71].map((id) => mindmap.findNodeById(id)?.getId())).toEqual([70, 71]);
+    floating.disconnect();
+    expect([70, 71].map((id) => mindmap.findNodeById(id)?.getId())).toEqual([70, 71]);
+  });
+
+  it('finds the same as a walk of the map after any changes', () => {
+    [1, 2, 3, 4, 5].forEach((seed) => {
+      const random = randomFrom(seed);
+      const { mindmap, central } = buildMap(5);
+      const walk = (id: number) =>
+        mindmap
+          .getBranches()
+          .map((branch) => branch.findNodeById(id))
+          .find((node) => node !== undefined);
+      // Few ids, so that some are repeated.
+      const anyId = () => (random(12) === 0 ? Number.NaN : 1 + random(25));
+      for (let i = 0; i < 300; i += 1) {
+        const nodes = [...mindmap.getNodeIds()].flatMap((id) => walk(id) ?? []);
+        const node = nodes[random(nodes.length)]!;
+        const other = nodes[random(nodes.length)]!;
+        const what = random(6);
+        if (what < 2) {
+          const added = mindmap.createNode('MainTopic', anyId());
+          added.append(mindmap.createNode('MainTopic', anyId()));
+          if (what === 0) {
+            node.append(added);
+          } else {
+            mindmap.addBranch(added);
+          }
+        } else if (what === 2 && node !== central) {
+          node.setId(1 + random(25));
+        } else if (what === 3 && node !== central) {
+          const parent = node.getParent();
+          if (parent) {
+            parent.removeChild(node);
+          } else {
+            mindmap.removeBranch(node);
+          }
+        } else if (what === 4 && node.getParent()) {
+          node.disconnect();
+        } else if (what === 5 && node !== central && !node.getParent()) {
+          if (other !== node && !node.isChildNode(other)) {
+            node.connectTo(other);
+          }
+        }
+        for (let id = 0; id <= 25; id += 1) {
+          expect(mindmap.findNodeById(id)).toBe(walk(id));
+        }
+        expect(mindmap.findNodeById(1000)).toBe(central);
+      }
+    });
+  });
+});
+
+describe('NodeModel.arrangeChildren', () => {
+  it('puts the same children in another order, and refuses any others', () => {
+    const { mindmap, central } = buildMap(3);
+    const reversed = [...central.getChildren()].reverse();
+    central.arrangeChildren(reversed);
+    expect(central.getChildren()).toEqual(reversed);
+    expect(central.getChildren().every((child) => child.getParent() === central)).toBe(true);
+    expect(mindmap.findNodeById(2000)).toBe(reversed[2]);
+
+    expect(() => central.arrangeChildren(reversed.slice(1))).toThrow();
+    const stranger = mindmap.createNode('MainTopic', 1);
+    expect(() => central.arrangeChildren([...reversed.slice(1), stranger])).toThrow();
   });
 });

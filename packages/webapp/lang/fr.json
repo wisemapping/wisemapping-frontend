@@ -1705,5 +1705,14 @@
   },
   "oauth.missing-code": {
     "defaultMessage": "La réponse de connexion ne contenait ni code ni jeton."
+  },
+  "editor.leaving": {
+    "defaultMessage": "Enregistrement de vos dernières modifications…"
+  },
+  "expired.new-tab": {
+    "defaultMessage": "Se connecter dans un nouvel onglet"
+  },
+  "expired.unsaved": {
+    "defaultMessage": "Vos dernières modifications ne sont que sur cette page : gardez-la ouverte. Connectez-vous dans un autre onglet et revenez ici : elles seront enregistrées."
   }
 }

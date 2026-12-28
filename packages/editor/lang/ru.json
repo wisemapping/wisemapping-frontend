@@ -1075,5 +1075,17 @@
   },
   "collaboration.change-too-large": {
     "defaultMessage": "Ваше последнее изменение отменено: оно слишком большое, пока карта открыта у других людей."
+  },
+  "appbar.title-not-renamed": {
+    "defaultMessage": "Не удалось переименовать карту. Повторите попытку позже."
+  },
+  "collaboration.change-not-allowed": {
+    "defaultMessage": "Ваше последнее изменение отменено: такое содержимое в карте не допускается."
+  },
+  "collaboration.change-not-permitted": {
+    "defaultMessage": "Ваше последнее изменение отменено: вы больше не можете редактировать эту карту."
+  },
+  "save-status.refused": {
+    "defaultMessage": "Не удаётся сохранить карту: {reason}"
   }
 }

@@ -187,6 +187,12 @@ const AppBar = ({
         }),
         error,
       );
+      $notify(
+        intl.formatMessage({
+          id: 'appbar.title-not-renamed',
+          defaultMessage: 'The mind map could not be renamed. Try again later.',
+        }),
+      );
       // Revert to original title on error
       setEditedTitle(currentTitle);
     } finally {

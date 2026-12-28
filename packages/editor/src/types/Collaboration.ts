@@ -61,9 +61,10 @@ export type ParticipantLock = TopicLock & { cursorId: string; personId: string }
 
 /**
  * What the server did not accept: what the user began to work on, as somebody else was first, or a
- * change, which is undone: somebody works on that part of the map, or it is too large.
+ * change, which is undone: somebody works on that part of the map (`change`), it is too large, a map
+ * can not have that content, or the user can not edit the map any more.
  */
-export type Refusal = 'work' | 'change' | 'size';
+export type Refusal = 'work' | 'change' | 'size' | 'content' | 'permission';
 
 /**
  * What this copy of the map is: the one being edited, a view of it that follows its saves, or one

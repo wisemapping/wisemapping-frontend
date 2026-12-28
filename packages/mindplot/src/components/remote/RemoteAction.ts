@@ -185,7 +185,10 @@ const isCollapsed = (node: NodeModel): boolean =>
 
 const isCentral = (node: NodeModel): boolean => node.getType() === 'CentralTopic';
 
-const idsOf = (node: NodeModel): number[] => [node.getId(), ...node.getChildren().flatMap(idsOf)];
+export const idsOf = (node: NodeModel): number[] => [
+  node.getId(),
+  ...node.getChildren().flatMap(idsOf),
+];
 
 const placesOf = (node: NodeModel): [id: number, order: number][] =>
   childrenByOrder(node).map((child, index) => [child.getId(), child.getOrder() ?? index]);
@@ -248,8 +251,13 @@ const describeRelationships = (before: Mindmap, after: Mindmap) => {
   return { removed: left, changed, added };
 };
 
-const isSamePair = (sign: RelationshipSign, relationship: RelationshipModel): boolean => {
+const pairOfSign = (sign: RelationshipSign): [from: number, to: number] => {
   const [from, to] = JSON.parse(sign) as [number, number];
+  return [from, to];
+};
+
+const isSamePair = (sign: RelationshipSign, relationship: RelationshipModel): boolean => {
+  const [from, to] = pairOfSign(sign);
   return from === relationship.getFromNode() && to === relationship.getToNode();
 };
 
@@ -277,8 +285,8 @@ export const describeChange = (
   copyStyle(after, part);
   const inPart = new Map<number, NodeModel>();
   const include = (id: number): NodeModel | undefined => {
-    const node = after.findNodeById(id);
     const known = inPart.get(id);
+    const node = known ?? after.findNodeById(id);
     if (known || !node) {
       return known;
     }
@@ -410,7 +418,28 @@ export const isEmptyAction = (action: RemoteAction): boolean =>
     action.relationships.added ===
   0;
 
-/** The topics and what of each an action changes, to know whether another one changed the same. */
+const readPart = (action: RemoteAction, mapId: string | undefined): Mindmap =>
+  PersistenceManager.loadFromDom(mapId ?? 'part', AjaxUtils.parseXML(action.part));
+
+const touchOfPair = (from: number, to: number): string => `relationship:${from}/${to}`;
+
+const pairsOf = (action: RemoteAction): [from: number, to: number][] => {
+  const { removed, changed, added } = action.relationships;
+  // Only the part tells which ones are new.
+  const incoming = added > 0 ? readPart(action, undefined).getRelationships() : [];
+  return [
+    ...[...removed, ...changed].map(pairOfSign),
+    ...incoming.map((relationship): [number, number] => [
+      relationship.getFromNode(),
+      relationship.getToNode(),
+    ]),
+  ];
+};
+
+/**
+ * The topics and what of each an action changes, and between which ones it changes relationships, to
+ * know whether another one changed the same.
+ */
 export const touchedBy = (action: RemoteAction): Set<string> => {
   const result = new Set<string>();
   action.style.forEach((style) => result.add(`map:${style}`));
@@ -428,6 +457,7 @@ export const touchedBy = (action: RemoteAction): Set<string> => {
   [...action.added, ...action.removed, ...action.floating.map(([id]) => id)].forEach((id) =>
     result.add(`${id}:place`),
   );
+  pairsOf(action).forEach(([from, to]) => result.add(touchOfPair(from, to)));
   return result;
 };
 
@@ -455,7 +485,15 @@ export const withoutTouched = (
   const topics = new Set([...touched].map((touch) => Number.parseInt(touch, 10)));
   const isUsed = (id: number) => {
     const branch = mindmap.findNodeById(id);
-    return branch !== undefined && idsOf(branch).some((used) => topics.has(used));
+    const ids = new Set(branch && idsOf(branch));
+    return (
+      [...ids].some((used) => topics.has(used)) ||
+      // Somebody else joined it to another one.
+      mindmap
+        .getRelationships()
+        .map((relationship) => [relationship.getFromNode(), relationship.getToNode()] as const)
+        .some(([from, to]) => (ids.has(from) || ids.has(to)) && touched.has(touchOfPair(from, to)))
+    );
   };
   // Where a topic goes is all or nothing: half of it would leave topics out of the map.
   if (placed.some((id) => touched.has(`${id}:place`)) || action.removed.some(isUsed)) {
@@ -523,9 +561,7 @@ const sortChildren = (parent: NodeModel, last: ReadonlySet<number> = new Set()):
 
 /** As it is saved, and so as somebody who comes now gets it. */
 const putInOrder = (parent: NodeModel): void => {
-  const sorted = sortChildren(parent);
-  sorted.forEach((child) => parent.removeChild(child));
-  sorted.forEach((child) => parent.append(child));
+  parent.arrangeChildren(sortChildren(parent));
 };
 
 /**
@@ -590,10 +626,7 @@ const playFeatures = (
  * anything else, and the Java code follows the same steps in the same order.
  */
 const playInto = (result: Mindmap, action: RemoteAction): void => {
-  const part = PersistenceManager.loadFromDom(
-    result.getId() ?? 'part',
-    AjaxUtils.parseXML(action.part),
-  );
+  const part = readPart(action, result.getId());
   // The parents whose children changed, and those children that came from somebody else.
   const touched = new Map<number, Set<number>>();
   const touch = (parent: NodeModel): Set<number> => {

@@ -65,6 +65,7 @@ const createModel = (options: { loaded?: boolean; designerThrows?: boolean } = {
     changeLayout: jest.fn(),
   };
   let saveState: SaveState = 'saved';
+  let saveProblem: string | undefined;
   const saveListeners = new Set<() => void>();
   const model = {
     isMapLoadded: () => state.loaded,
@@ -73,12 +74,14 @@ const createModel = (options: { loaded?: boolean; designerThrows?: boolean } = {
       return designer;
     },
     getSaveState: () => saveState,
+    getSaveProblem: () => saveProblem,
     subscribeSaveState: (listener: () => void) => {
       saveListeners.add(listener);
       return () => saveListeners.delete(listener);
     },
-    setSaveState: (next: SaveState) => {
+    setSaveState: (next: SaveState, problem?: string) => {
       saveState = next;
+      saveProblem = problem;
       saveListeners.forEach((listener) => listener());
     },
   };
@@ -180,13 +183,32 @@ describe('AppBar actions', () => {
     renderAppBar({ model });
     expect(screen.queryByRole('button', { name: /^Save/ })).not.toBeInTheDocument();
     const status = screen.getByTestId('save-status');
+    const alert = screen.getByRole('alert');
     expect(status).toHaveTextContent('Saved');
+    expect(status).not.toHaveAttribute('tabindex');
+    expect(alert).toBeEmptyDOMElement();
     act(() => raw.setSaveState('saving'));
     expect(status).toHaveTextContent('Saving…');
     act(() => raw.setSaveState('failed'));
-    expect(screen.getByRole('alert')).toHaveTextContent('Not saved, retrying');
+    expect(alert).toHaveTextContent(
+      'Not saved, retrying. Your last changes are only on this page.',
+    );
+    expect(status).toHaveAttribute('tabindex', '0');
     act(() => raw.setSaveState('stopped'));
-    expect(screen.getByRole('alert')).toHaveTextContent(/^Not saved$/);
+    expect(alert).toHaveTextContent('Not saved. Your last changes are only on this page.');
+    expect($notify).not.toHaveBeenCalled();
+    act(() => raw.setSaveState('saved'));
+    expect(alert).toBeEmptyDOMElement();
+  });
+
+  it('tells why the server does not take the map', () => {
+    const { model, raw } = createModel();
+    renderAppBar({ model });
+    act(() => raw.setSaveState('stopped', 'The note is too long.'));
+    const reason = 'The map can not be saved: The note is too long.';
+    expect($notify).toHaveBeenCalledTimes(1);
+    expect($notify).toHaveBeenCalledWith(reason);
+    expect(screen.getByRole('alert')).toHaveTextContent(reason);
   });
 
   it('toggles the theme', () => {
@@ -430,7 +452,7 @@ describe('AppBar title', () => {
 
     await waitFor(() => expect(titleField()).toHaveValue('My Map'));
     expect(error).toHaveBeenCalledWith('Error saving', expect.any(Error));
-    expect($notify).not.toHaveBeenCalled();
+    expect($notify).toHaveBeenCalledWith('The mind map could not be renamed. Try again later.');
     error.mockRestore();
   });
 

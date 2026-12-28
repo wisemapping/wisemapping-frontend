@@ -1432,6 +1432,16 @@ class Designer extends EventDispispatcher<DesignerEvents> {
     this.getRemoteChanges().setShown(shown);
   }
 
+  /**
+   * @internal Gives the canvas what a change done on it left on the map, where it is not the same: a
+   * saved map can not have some characters, or repeat a relationship. Otherwise the next change
+   * there would have the difference too.
+   * @return whether something on the canvas changed.
+   */
+  showPlayed(action: RemoteAction): boolean {
+    return this.getRemoteChanges().showPlayed(action);
+  }
+
   /** @internal What changed on the canvas since `before`, without the text being typed. */
   describeCanvas(before: Mindmap, scope: ChangeScope): RemoteAction | undefined {
     // The text editor is still open while its own change runs.

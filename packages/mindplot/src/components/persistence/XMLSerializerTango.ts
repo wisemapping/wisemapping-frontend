@@ -21,7 +21,6 @@ import { createDocument } from './XmlDocument';
 import Mindmap from '../model/Mindmap';
 import FeatureModelFactory from '../model/FeatureModelFactory';
 import type NodeModel from '../model/NodeModel';
-import INodeModel from '../model/INodeModel';
 import type RelationshipModel from '../model/RelationshipModel';
 import { StrokeStyle } from '../model/RelationshipModel';
 import type XMLMindmapSerializer from './XMLMindmapSerializer';
@@ -48,6 +47,9 @@ class XMLSerializerTango implements XMLMindmapSerializer {
 
   // The ids written in the document being loaded: a duplicated topic gets an id none of them has.
   private _documentIds: Set<number>;
+
+  // The highest id read so far in the document being loaded.
+  private _lastId = 0;
 
   constructor() {
     this._idsMap = {};
@@ -299,7 +301,7 @@ class XMLSerializerTango implements XMLMindmapSerializer {
         if (key === 'text') {
           XMLSerializerTango._appendCDATA(document, featureDom, this._rmXmlInv(value));
         } else {
-          featureDom.setAttribute(key, value);
+          featureDom.setAttribute(key, this._rmXmlInv(value));
         }
       });
       parentTopic.appendChild(featureDom);
@@ -420,6 +422,7 @@ class XMLSerializerTango implements XMLMindmapSerializer {
     // Load canvas style attributes
     this._loadCanvasStyle(rootElem, mindmap);
 
+    this._lastId = 0;
     this._documentIds = new Set(
       Array.from(rootElem.getElementsByTagName('topic'))
         .map((topic) => Number.parseInt(topic.getAttribute('id') ?? '', 10))
@@ -480,12 +483,16 @@ class XMLSerializerTango implements XMLMindmapSerializer {
     // Load attributes... A non-numeric id is missing.
     let id = Number.parseInt(domElem.getAttribute('id') ?? '', 10);
 
-    // A missing or duplicated id gets a new one, that no topic of the document has: the next
-    // generated one may be the id of a topic further down, which relationships point to ...
+    // A missing or duplicated id gets a new one, that no topic of the document has: relationships
+    // may point to a topic further down. It only depends on the document, as everybody who loads the
+    // map, and the API, must give it the same one.
     if (!Number.isFinite(id) || this._idsMap[id] !== undefined) {
       do {
-        id = INodeModel._nextUUID();
+        this._lastId += 1;
+        id = this._lastId;
       } while (this._documentIds.has(id) || this._idsMap[id] !== undefined);
+    } else {
+      this._lastId = Math.max(this._lastId, id);
     }
 
     // Create element ...

@@ -41,6 +41,12 @@
       "value": "Поділитися"
     }
   ],
+  "appbar.title-not-renamed": [
+    {
+      "type": 0,
+      "value": "Не вдалося перейменувати карту. Спробуйте пізніше."
+    }
+  ],
   "appbar.title-renamed": [
     {
       "type": 0,
@@ -225,6 +231,18 @@
     {
       "type": 0,
       "value": "Більше ніхто не редагує: тепер ви можете редагувати цю карту."
+    }
+  ],
+  "collaboration.change-not-allowed": [
+    {
+      "type": 0,
+      "value": "Вашу останню зміну скасовано: такий вміст у карті не дозволено."
+    }
+  ],
+  "collaboration.change-not-permitted": [
+    {
+      "type": 0,
+      "value": "Вашу останню зміну скасовано: ви більше не можете редагувати цю карту."
     }
   ],
   "collaboration.change-too-large": [
@@ -1593,6 +1611,16 @@
     {
       "type": 0,
       "value": "Останні зміни є лише на цій сторінці. Не закривайте її."
+    }
+  ],
+  "save-status.refused": [
+    {
+      "type": 0,
+      "value": "Не вдається зберегти карту: "
+    },
+    {
+      "type": 1,
+      "value": "reason"
     }
   ],
   "save-status.saved": [

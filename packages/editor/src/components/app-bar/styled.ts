@@ -33,16 +33,24 @@ export const SaveStatusLabel = styled('div', {
   ...theme.typography.caption,
   color: failing ? theme.palette.error.main : theme.palette.text.secondary,
   '& svg': { fontSize: theme.typography.pxToRem(16) },
-  // Only the icon, where there is no room.
+  // Only the icon, where there is no room and nothing is wrong.
   [theme.breakpoints.down('lg')]: { minWidth: 0 },
 }));
 
-export const SaveStatusText = styled('span')(({ theme }) => ({
-  [theme.breakpoints.down('lg')]: {
-    position: 'absolute',
-    width: 1,
-    height: 1,
-    overflow: 'hidden',
-    clipPath: 'inset(50%)',
-  },
+const onlyRead = {
+  position: 'absolute',
+  width: 1,
+  height: 1,
+  overflow: 'hidden',
+  clipPath: 'inset(50%)',
+} as const;
+
+export const SaveStatusText = styled('span', {
+  shouldForwardProp: (prop) => prop !== 'failing',
+})<{ failing: boolean }>(({ theme, failing }) => ({
+  // A failure is always told in words.
+  ...(!failing && { [theme.breakpoints.down('lg')]: onlyRead }),
 }));
+
+/** For screen readers. */
+export const SaveStatusAlert = styled('span')(onlyRead);

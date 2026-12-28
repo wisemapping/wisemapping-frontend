@@ -18,7 +18,7 @@
 import { $assert } from '../util/assert';
 import IMindmap from './IMindmap';
 import type { NodeModelType } from './INodeModel';
-import INodeModel from './INodeModel';
+import type INodeModel from './INodeModel';
 import NodeModel from './NodeModel';
 import RelationshipModel from './RelationshipModel';
 import ModelCodeName from '../persistence/ModelCodeName';
@@ -43,10 +43,14 @@ class Mindmap extends IMindmap {
 
   private _layout: LayoutType;
 
-  /** The nodes by id, as of INodeModel.getTreeVersion() _indexVersion (see findNodeById). */
+  /**
+   * The nodes by id (see findNodeById). It follows what is added and removed, and is built again when
+   * it can not: undefined until then.
+   */
   private _nodeIndex: Map<number, NodeModel> | undefined;
 
-  private _indexVersion = -1;
+  /** Whether some id is repeated or missing: only a walk tells which node has it then. */
+  private _hasUnclearIds = false;
 
   constructor(id?: string, version: string = ModelCodeName.TANGO) {
     super();
@@ -72,17 +76,8 @@ class Mindmap extends IMindmap {
   }
 
   setCanvasStyle(value: CanvasStyleType | undefined): void {
-    // Normalize: if backgroundPattern is undefined, ensure all background attributes are also undefined
-    if (value && value.backgroundPattern === undefined) {
-      this._canvasStyle = {
-        ...value,
-        backgroundColor: undefined,
-        backgroundGridSize: undefined,
-        backgroundGridColor: undefined,
-      };
-    } else {
-      this._canvasStyle = value;
-    }
+    // Without a pattern there is no background of its own, as in a saved map: the theme gives it.
+    this._canvasStyle = value?.backgroundPattern === undefined ? undefined : value;
   }
 
   getLayout(): LayoutType {
@@ -137,8 +132,10 @@ class Mindmap extends IMindmap {
       $assert(nodeModel.getType() !== 'CentralTopic', 'Mindmaps only have one cental topic');
     }
 
-    this._branches.push(nodeModel as NodeModel);
-    INodeModel.treeChanged();
+    const node = nodeModel as NodeModel;
+    node.adoptInto(this);
+    this._branches.push(node);
+    this.addToIndex(node);
   }
 
   /**
@@ -147,7 +144,10 @@ class Mindmap extends IMindmap {
   removeBranch(nodeModel: INodeModel): void {
     $assert(nodeModel && nodeModel.isNodeModel(), 'Remove node must be invoked with model objects');
     this._branches = this._branches.filter((b) => b !== nodeModel);
-    INodeModel.treeChanged();
+    // One that was just connected to another node is still on the map.
+    if (!nodeModel.getParent()) {
+      this.nodeRemoved(nodeModel as NodeModel);
+    }
   }
 
   getBranches(): NodeModel[] {
@@ -189,16 +189,11 @@ class Mindmap extends IMindmap {
   }
 
   /**
-   * The node with the given id, from an index of the map's nodes. The index is rebuilt, in one
-   * walk, on the first lookup after any id or tree changed (INodeModel.treeChanged), so many
-   * lookups cost one walk, not one each.
+   * The node with the given id, from an index of the map's nodes: many lookups cost one walk, not
+   * one each, also while nodes are added and removed.
    */
   findNodeById(id: number): NodeModel | undefined {
-    const version = INodeModel.getTreeVersion();
-    if (!this._nodeIndex || this._indexVersion !== version) {
-      this._nodeIndex = this.buildNodeIndex();
-      this._indexVersion = version;
-    }
+    this._nodeIndex ??= this.buildNodeIndex();
     return this._nodeIndex.get(id);
   }
 
@@ -206,15 +201,69 @@ class Mindmap extends IMindmap {
   // found, as the walk of NodeModel.findNodeById. A Map finds NaN, which === does not: left out.
   private buildNodeIndex(): Map<number, NodeModel> {
     const result = new Map<number, NodeModel>();
+    this._hasUnclearIds = false;
     const add = (node: NodeModel): void => {
       const id = node.getId();
-      if (!Number.isNaN(id) && !result.has(id)) {
+      if (Number.isNaN(id) || result.has(id)) {
+        this._hasUnclearIds = true;
+      } else {
         result.set(id, node);
       }
       node.getChildren().forEach(add);
     };
     this._branches.forEach(add);
     return result;
+  }
+
+  /** @internal A node of this map has another id. */
+  nodeRenamed(): void {
+    this._nodeIndex = undefined;
+  }
+
+  /** @internal A node of this map, that may be on none of its branches yet, has another child. */
+  nodeAppended(parent: NodeModel, child: NodeModel): void {
+    if (this._hasUnclearIds) {
+      this._nodeIndex = undefined;
+    } else if (this._nodeIndex?.get(parent.getId()) === parent) {
+      this.addToIndex(child);
+    }
+  }
+
+  /** @internal A node of this map, with those under it, is not where it was. */
+  nodeRemoved(node: NodeModel): void {
+    const index = this._nodeIndex;
+    if (!index) {
+      return;
+    }
+    if (this._hasUnclearIds) {
+      this._nodeIndex = undefined;
+      return;
+    }
+    const remove = (removed: NodeModel): void => {
+      if (index.get(removed.getId()) === removed) {
+        index.delete(removed.getId());
+      }
+      removed.getChildren().forEach(remove);
+    };
+    remove(node);
+  }
+
+  private addToIndex(node: NodeModel): void {
+    const index = this._nodeIndex;
+    if (!index) {
+      return;
+    }
+    const add = (added: NodeModel): boolean => {
+      const known = index.get(added.getId());
+      if (Number.isNaN(added.getId()) || (known !== undefined && known !== added)) {
+        return false;
+      }
+      index.set(added.getId(), added);
+      return added.getChildren().every(add);
+    };
+    if (this._hasUnclearIds || !add(node)) {
+      this._nodeIndex = undefined;
+    }
   }
 
   /**

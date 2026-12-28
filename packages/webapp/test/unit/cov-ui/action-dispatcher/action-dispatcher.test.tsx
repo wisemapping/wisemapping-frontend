@@ -17,7 +17,7 @@
  */
 
 import React from 'react';
-import { fireEvent, screen } from '@testing-library/react';
+import { fireEvent, screen, waitFor } from '@testing-library/react';
 import { QueryClient } from '@tanstack/react-query';
 
 // Each dialog is replaced by a marker naming it and the props it was given: this suite is about
@@ -84,7 +84,11 @@ import { renderWithProviders } from '../../helpers/render';
 const dispatch = (
   action: ActionType,
   mapsId: string[] = ['5'],
-  extra: { fromEditor?: boolean; pageMode?: 'try' | 'edit' } = {},
+  extra: {
+    fromEditor?: boolean;
+    pageMode?: 'try' | 'edit';
+    beforePrint?: () => Promise<void>;
+  } = {},
 ) => {
   const onClose = jest.fn();
   const view = renderWithProviders(
@@ -93,6 +97,7 @@ const dispatch = (
       mapsId={mapsId}
       onClose={onClose}
       fromEditor={extra.fromEditor ?? false}
+      {...(extra.beforePrint && { beforePrint: extra.beforePrint })}
       {...(extra.pageMode !== undefined && { pageMode: extra.pageMode })}
     />,
   );
@@ -164,6 +169,19 @@ describe('ActionDispatcher', () => {
 
     expect(open).toHaveBeenCalledWith('/c/maps/5/print', 'print');
     expect(onClose).toHaveBeenCalledWith(true);
+  });
+
+  test('print from the editor opens its window at once, and the map in it once it is saved', async () => {
+    const page = { location: { href: '' } };
+    const open = jest.spyOn(window, 'open').mockReturnValue(page as unknown as Window);
+    let saved: () => void = () => undefined;
+    dispatch('print', ['5'], { beforePrint: () => new Promise((resolve) => (saved = resolve)) });
+
+    expect(open.mock.calls).toEqual([['', 'print']]);
+    expect(page.location.href).toBe('');
+    saved();
+    await waitFor(() => expect(page.location.href).toBe('/c/maps/5/print'));
+    open.mockRestore();
   });
 
   test('back in try mode goes back in the browser history', () => {

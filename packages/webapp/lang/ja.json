@@ -1705,5 +1705,14 @@
   },
   "oauth.missing-code": {
     "defaultMessage": "サインインの応答にコードもトークンも含まれていませんでした。"
+  },
+  "editor.leaving": {
+    "defaultMessage": "最後の変更を保存しています…"
+  },
+  "expired.new-tab": {
+    "defaultMessage": "新しいタブでログイン"
+  },
+  "expired.unsaved": {
+    "defaultMessage": "最後の変更はこのページにしかありません。開いたままにしてください。別のタブでログインしてここに戻ると、保存されます。"
   }
 }

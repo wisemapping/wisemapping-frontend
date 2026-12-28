@@ -41,4 +41,22 @@ describe('SessionExpiredDialog', () => {
     );
     window.history.pushState({}, '', '/');
   });
+
+  test('with changes that are not saved, the page stays and another tab signs in', () => {
+    const open = jest.spyOn(window, 'open').mockReturnValue(null);
+    jest.mocked(leaveTo).mockClear();
+    const onClose = jest.fn();
+    renderWithProviders(<SessionExpiredDialog open={true} onClose={onClose} />);
+    expect(screen.getByText(/only on this page: keep it open/)).toBeTruthy();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Close' }));
+    expect(onClose).toHaveBeenCalledTimes(1);
+    expect(open).not.toHaveBeenCalled();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Sign in in a new tab' }));
+    expect(open).toHaveBeenCalledWith('/c/login', '_blank', 'noopener');
+    expect(onClose).toHaveBeenCalledTimes(2);
+    expect(leaveTo).not.toHaveBeenCalled();
+    open.mockRestore();
+  });
 });

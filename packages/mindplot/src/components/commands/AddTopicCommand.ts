@@ -84,8 +84,8 @@ class AddTopicCommand extends Command {
       designer.onObjectFocusEvent(topic);
       topic.setOnFocus(true);
 
-      // Render node ...
-      topic.setVisibility(true);
+      // Render node, unless a topic further up is collapsed ...
+      topic.setVisibility(!topic.isCollapsed());
     });
   }
 }

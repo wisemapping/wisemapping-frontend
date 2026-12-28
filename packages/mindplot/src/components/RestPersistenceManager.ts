@@ -21,6 +21,11 @@ import { AjaxUtils } from './util/AjaxUtils';
 import type { PersistenceError, SaveEvents, SaveOptions, ServerError } from './PersistenceManager';
 import PersistenceManager, { MAP_SEQUENCE_HEADER, MAP_VERSION_HEADER } from './PersistenceManager';
 
+/**
+ * A save the server refused for what the map has: sent again as it is, it would be refused again.
+ */
+export type SaveRefusedError = PersistenceError & { isFinal: true };
+
 type PendingSave = {
   mapId: string;
   data: { id: string; xml: string; properties: string };
@@ -33,7 +38,7 @@ class RESTPersistenceManager extends PersistenceManager {
 
   private revertUrl: string;
 
-  private jwt: string | undefined;
+  private getJwt: () => string | undefined;
 
   // The version this copy of the map comes from, sent with each save: the server refuses one that
   // would undo what somebody else saved after it.
@@ -44,11 +49,15 @@ class RESTPersistenceManager extends PersistenceManager {
   // The last save sent. It never rejects.
   private _saving: Promise<void> = Promise.resolve();
 
-  /** @param options.mapVersion the version of a map that is not loaded through this manager. */
+  /**
+   * @param options.jwt the token of the user, or how to read it: a session renewed while the map is
+   * open has another one.
+   * @param options.mapVersion the version of a map that is not loaded through this manager.
+   */
   constructor(options: {
     documentUrl: string;
     revertUrl: string;
-    jwt?: string | undefined;
+    jwt?: string | (() => string | undefined) | undefined;
     mapVersion?: string | undefined;
   }) {
     $assert(options.documentUrl, 'documentUrl can not be null');
@@ -57,7 +66,8 @@ class RESTPersistenceManager extends PersistenceManager {
 
     this.documentUrl = options.documentUrl;
     this.revertUrl = options.revertUrl;
-    this.jwt = options.jwt;
+    const { jwt } = options;
+    this.getJwt = typeof jwt === 'function' ? jwt : () => jwt;
     this._mapVersion = options.mapVersion;
   }
 
@@ -105,6 +115,15 @@ class RESTPersistenceManager extends PersistenceManager {
   // Browsers cap the bodies of all the in flight keepalive requests at 64 KB. Leave some
   // room for other requests; larger saves are sent as regular requests.
   private static readonly KEEPALIVE_MAX_BODY_BYTES = 60 * 1024;
+
+  // A save with no answer for this long has failed: no other one is sent meanwhile. A large map also
+  // gets the time that a slow connection takes to send it.
+  private static readonly SAVE_TIMEOUT_MS = 30000;
+
+  private static readonly SLOWEST_BYTES_PER_MS = 32;
+
+  // Refused for now: too slow, or too often.
+  private static readonly TEMPORARY_REFUSALS: readonly number[] = [408, 429];
 
   private _saveInFlight = false;
 
@@ -164,11 +183,18 @@ class RESTPersistenceManager extends PersistenceManager {
     const body = new Blob([JSON.stringify(data)], { type: 'text/plain' });
     // An urgent save may be sent while the page unloads: keepalive lets it outlive the page.
     this._outlivesPage = urgent && body.size <= RESTPersistenceManager.KEEPALIVE_MAX_BODY_BYTES;
+    const timeout = new AbortController();
+    const timer = setTimeout(
+      () => timeout.abort(),
+      RESTPersistenceManager.SAVE_TIMEOUT_MS +
+        body.size / RESTPersistenceManager.SLOWEST_BYTES_PER_MS,
+    );
     this._saving = fetch(`${this.documentUrl.replace('{id}', mapId)}?minor=true`, {
       method: 'PUT',
       body,
       headers,
       keepalive: this._outlivesPage,
+      signal: timeout.signal,
     })
       .then(async (response: Response): Promise<PersistenceError | undefined> => {
         if (response.ok) {
@@ -191,7 +217,13 @@ class RESTPersistenceManager extends PersistenceManager {
             return { ...(await this._buildError(response)), errorType: 'conflict' };
           default: {
             console.error(`Saving error: ${response.status}`);
-            return this._buildError(response);
+            const error = await this._buildError(response);
+            const isRefused =
+              response.status >= 400 &&
+              response.status < 500 &&
+              !RESTPersistenceManager.TEMPORARY_REFUSALS.includes(response.status);
+            const refused: SaveRefusedError = { ...error, isFinal: true };
+            return isRefused ? refused : error;
           }
         }
       })
@@ -201,6 +233,7 @@ class RESTPersistenceManager extends PersistenceManager {
         message: $msg('SAVE_COULD_NOT_BE_COMPLETED'),
       }))
       .then((error) => {
+        clearTimeout(timer);
         this._saveInFlight = false;
         try {
           if (error) {
@@ -335,8 +368,9 @@ class RESTPersistenceManager extends PersistenceManager {
       headers['Accept'] = accept;
     }
 
-    if (this.jwt) {
-      headers['Authorization'] = `Bearer ${this.jwt}`;
+    const jwt = this.getJwt();
+    if (jwt) {
+      headers['Authorization'] = `Bearer ${jwt}`;
     }
     return headers;
   }

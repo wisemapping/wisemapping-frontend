@@ -166,14 +166,10 @@ describe('Mindmap canvas style', () => {
     expect(mindmap.getCanvasStyle()).toEqual(style);
   });
 
-  it('drops the background attributes of a style without a pattern', () => {
+  it('has no style without a pattern, as once it is saved', () => {
     const mindmap = new Mindmap('m');
     mindmap.setCanvasStyle({ backgroundColor: '#fff', backgroundGridSize: 10 });
-    expect(mindmap.getCanvasStyle()).toEqual({
-      backgroundColor: undefined,
-      backgroundGridSize: undefined,
-      backgroundGridColor: undefined,
-    });
+    expect(mindmap.getCanvasStyle()).toBeUndefined();
     mindmap.setCanvasStyle(undefined);
     expect(mindmap.getCanvasStyle()).toBeUndefined();
   });

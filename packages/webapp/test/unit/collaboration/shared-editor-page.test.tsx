@@ -72,6 +72,7 @@ describe('SharedEditorPage', () => {
             sendAction: jest.fn(() => true),
             lock: jest.fn(),
             sendActivity: jest.fn(),
+            reconnect: jest.fn(),
             claim: jest.fn(),
             leave,
           };

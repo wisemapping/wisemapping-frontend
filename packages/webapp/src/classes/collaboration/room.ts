@@ -52,6 +52,12 @@ export type RoomAction = {
   action: RemoteAction;
 };
 
+/**
+ * Why a change was not accepted: somebody works on that part of the map, what it adds is not allowed
+ * in a map, the map would be too large to be saved, or the user can not edit it any more.
+ */
+export type RejectionReason = 'locked' | 'content' | 'size' | 'permission';
+
 /** The topics that the tab of a cursor works on. */
 export type RoomLock = TopicWork & { cursorId: string; personId: string };
 
@@ -115,7 +121,7 @@ export type RoomEvents = {
   liveEnded: (live: RoomLive) => void;
   action: (action: RoomAction) => void;
   /** A change of an open copy was not accepted. */
-  rejected: (change: { copy: string; number: number }) => void;
+  rejected: (change: { copy: string; number: number; reason: RejectionReason }) => void;
   locks: (locks: RoomLocks) => void;
   cursor: (cursor: RoomCursor) => void;
   activity: (activity: ParticipantActivity) => void;
@@ -131,6 +137,8 @@ export type RoomConnection = {
   /** Keeps the topics for the user, or, without them, lets them go. */
   lock: (request: number, work: TopicWork | undefined) => void;
   sendActivity: (activity: EditorActivity) => void;
+  /** Something the server had to answer never was: opens the connection again. */
+  reconnect: () => void;
   /** Asks to be the editor: the answer is the next presence. */
   claim: () => void;
   /** Frees the map at once. Resolves when the server has been told. */

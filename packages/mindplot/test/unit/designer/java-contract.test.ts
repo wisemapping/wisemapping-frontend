@@ -16,6 +16,8 @@ import {
   playActions,
   type RemoteAction,
 } from '../../../src/components/remote/RemoteAction';
+import { EVERY_CASE, SEVERAL } from './command-cases';
+import { everythingMap, LAYOUTS } from './command-invariants';
 import { randomEdit, randomFrom } from './random-edits';
 import { parse, Room, serialize } from './room';
 
@@ -79,6 +81,50 @@ const build = async (source: string, seed: number): Promise<Contract> => {
   return { source, start, steps };
 };
 
+/**
+ * Every command, with several topics, and its undo and redo, on a map with something of everything.
+ * After each one, what it did is taken back.
+ */
+const buildCommands = async (source: string): Promise<Contract> => {
+  forgetIds();
+  const room = new Room(source);
+  const start = serialize(room.mindmap);
+  const person = await room.join(1);
+  let mindmap = parse(start);
+  const steps: Contract['steps'] = [];
+  const step = async () => {
+    const from = room.history.length;
+    await room.settle();
+    const actions = room.history.slice(from);
+    mindmap = playActions(mindmap, actions);
+    steps.push({ actions, result: serialize(mindmap) });
+  };
+  for (const { run } of EVERY_CASE) {
+    person.act((map) => {
+      run(map);
+      map.designer.undo();
+      map.designer.redo();
+    });
+    await step();
+    person.act((map) => map.designer.undo());
+  }
+  // Two changes that are one step, where the first one does not change every topic.
+  person.act(({ designer }) => {
+    const actions = designer.getActionDispatcher();
+    actions.changeBackgroundColorToTopic(SEVERAL, '#ff0000');
+    actions.changeBackgroundColorToTopic(SEVERAL, '#00ff00');
+  });
+  await step();
+  person.act((map) => map.designer.undo());
+  await step();
+  return { source, start, steps };
+};
+
+const COMMANDS = LAYOUTS.map((layout): [string, string] => [
+  `commands-${layout}`,
+  everythingMap(layout),
+]);
+
 /** Maps with what only old or damaged ones have. */
 const RARE: Record<string, string> = {
   'rare-ids': `<map version="tango"><topic central="true" text="C" id="1">
@@ -125,7 +171,7 @@ describe('The contract with the Java copy of the map', () => {
       path.basename(name, '.wxml'),
       fs.readFileSync(path.join(SAMPLES, name), 'utf-8'),
     ]);
-  const cases = [...samples, ...Object.entries(RARE)];
+  const cases = [...samples, ...Object.entries(RARE), ...COMMANDS];
 
   it.each(cases)(
     '%s',
@@ -133,13 +179,21 @@ describe('The contract with the Java copy of the map', () => {
       const file = path.join(CONTRACTS, `${name}.json`);
       if (isUpdate) {
         fs.mkdirSync(CONTRACTS, { recursive: true });
-        const contract = await build(source, source.length);
+        const contract = name.startsWith('commands-')
+          ? await buildCommands(source)
+          : await build(source, source.length);
         fs.writeFileSync(file, `${JSON.stringify(contract)}\n`);
       }
       const { start, steps } = JSON.parse(fs.readFileSync(file, 'utf-8')) as Contract;
       forgetIds();
       let mindmap = normalized(parse(source));
       expect(serialize(mindmap)).toEqual(start);
+
+      // Whatever ids this page gave, and has to give: the API does not know.
+      INodeModel.setIdSlot(3, 16);
+      (INodeModel as unknown as { _nextUuid: number })._nextUuid = 500;
+      expect(serialize(normalized(parse(source)))).toEqual(start);
+
       steps.forEach(({ actions, result }) => {
         mindmap = playActions(mindmap, actions);
         expect(serialize(mindmap)).toEqual(result);
