@@ -17,7 +17,7 @@
  */
 import LinkIcon from '../../../src/components/LinkIcon';
 import LinkModel from '../../../src/components/model/LinkModel';
-import { mapIdOfUrl } from '../../../src/components/model/mapLink';
+import { mapIdOfUrl, mapUrlOf } from '../../../src/components/model/mapLink';
 import { buildDesigner } from '../commands/designer-harness';
 
 jest.mock('../../../src/components/export/PDFExporter', () => ({
@@ -77,7 +77,7 @@ describe('the icon of a link', () => {
   });
 
   it('follows the link as it is edited and undone', async () => {
-    const { designer, save, topic } = await buildDesigner(MAP);
+    const { designer, topic } = await buildDesigner(MAP);
     const image = () => {
       const [link] = topic(1).getModel().findFeatureByType('link');
       return new LinkIcon(topic(1), link!, true).getElement();
@@ -88,13 +88,56 @@ describe('the icon of a link', () => {
 
     topic(1).setLinkValue(MAP_URL);
     expect(icon.getHref()).toBe('map.svg');
-    // The file does not change: a link to a map is a url, as any other.
-    expect(save()).toContain(`<link url="${MAP_URL}" urlType="url"/>`);
 
     designer.undo();
     expect(icon.getHref()).toBe('link.svg');
     designer.redo();
     expect(icon.getHref()).toBe('map.svg');
+  });
+
+  it('of a map of this server is saved by its id, through undo and redo', async () => {
+    const { designer, save, topic } = await buildDesigner(MAP);
+    const before = save();
+
+    topic(1).setLinkValue(mapUrlOf(42));
+    const after = save();
+    expect(after).toContain('<link url="42" urlType="map"/>');
+    expect(after).not.toContain('/c/maps/');
+    expect(topic(1).getLinkValue()).toBe(mapUrlOf(42));
+
+    designer.undo();
+    expect(save()).toEqual(before);
+    designer.redo();
+    expect(save()).toEqual(after);
+
+    topic(1).setLinkValue('https://example.org');
+    expect(save()).toContain('<link url="https://example.org" urlType="url"/>');
+    designer.undo();
+    expect(save()).toEqual(after);
+  });
+
+  it('opens the map of the id it was saved with', async () => {
+    const saved = MAP.replace('url="https://example.com" urlType="url"', 'url="42" urlType="map"');
+    const { save, topic } = await buildDesigner(saved);
+
+    expect(topic(1).getLinkValue()).toBe(mapUrlOf(42));
+    expect(save()).toContain('<link url="42" urlType="map"/>');
+  });
+
+  it.each([
+    // The ids of another server are of other maps.
+    MAP_URL,
+    // The id alone would lose the topic, or the page.
+    `${mapUrlOf(42)}?node=3`,
+    mapUrlOf(42).replace('edit', 'public'),
+  ])('keeps the whole of %s', (url) => {
+    expect(new LinkModel({ url }).getAttributes()).toEqual({ url, urlType: 'url' });
+  });
+
+  it('does not take for a map what is no id', () => {
+    const link = new LinkModel({ url: 'javascript:alert(1)', urlType: 'map' });
+    expect(link.getUrl()).toBe('http://javascript:alert(1)');
+    expect(link.isMapLink()).toBe(false);
   });
 
   it('tells a map from a page', () => {

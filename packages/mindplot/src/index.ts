@@ -111,7 +111,7 @@ export {
 };
 
 export type { TopicShapeType } from './components/model/INodeModel';
-export { mapIdOfUrl } from './components/model/mapLink';
+export { mapIdOfUrl, mapUrlOf } from './components/model/mapLink';
 export { StrokeStyle } from './components/model/RelationshipModel';
 export { LineType } from './components/ConnectionLine';
 export { ContentType } from './components/ContentType';

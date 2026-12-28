@@ -18,7 +18,6 @@
 import type { MapLinks } from '@wisemapping/editor';
 import type Client from '../client';
 import queryClient from '../../queryClient';
-import { getMapUrl } from '../../utils/map-urls';
 
 /** The maps, the user's own and shared, a topic of the map `mapId` can link to: the last changed first. */
 export const buildMapLinks = (mapId: number, client: Client): MapLinks => ({
@@ -40,5 +39,4 @@ export const buildMapLinks = (mapId: number, client: Client): MapLinks => ({
         lastModified: lastModificationTime,
       }));
   },
-  urlOf: getMapUrl,
 });

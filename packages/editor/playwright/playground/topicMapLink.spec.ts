@@ -15,9 +15,11 @@
  *   See the License for the specific language governing permissions and
  *   limitations under the License.
  */
+import type { Page } from '@playwright/test';
 import { expect, test } from '../fixtures';
 
-const MAP_URL = 'https://app.wisemapping.com/c/maps/12/edit';
+/** The url of the map, on the server of the page. */
+const mapUrl = (page: Page) => new URL('/c/maps/12/edit', page.url()).href;
 
 test.describe('Topic link to a mind map', () => {
   test.beforeEach(async ({ mapEditor, page }) => {
@@ -44,7 +46,7 @@ test.describe('Topic link to a mind map', () => {
     await expect(mapEditor.host.locator('#mindplot-svg-tooltip-title')).toHaveText('Mind map');
     await expect(mapEditor.host.locator('#mindplot-svg-tooltip-content-link')).toHaveAttribute(
       'href',
-      MAP_URL,
+      mapUrl(page),
     );
   });
 
@@ -82,7 +84,7 @@ test.describe('Topic link to a mind map', () => {
 
     // The panel is shorter on the web address: it is placed again as it grows back.
     await page.getByRole('tab', { name: 'Web address' }).click();
-    await expect(page.locator('input[type="url"]')).toHaveValue(MAP_URL);
+    await expect(page.locator('input[type="url"]')).toHaveValue(mapUrl(page));
     await page.getByRole('tab', { name: 'Mind map' }).click();
     await expect(page.getByRole('button', { name: 'Delete' })).toBeInViewport({ ratio: 1 });
   });
