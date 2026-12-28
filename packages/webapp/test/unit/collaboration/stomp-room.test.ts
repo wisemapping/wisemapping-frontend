@@ -19,7 +19,8 @@
 /**
  * @jest-environment jsdom
  */
-import type { RoomConnection, RoomEvents } from '../../../src/classes/collaboration/room';
+import type { RemoteAction } from '@wisemapping/editor';
+import type { Arrival, RoomConnection, RoomEvents } from '../../../src/classes/collaboration/room';
 import { connectToRoom, roomUrl } from '../../../src/classes/collaboration/stompRoom';
 
 type Handler = (message: { body: string }) => void;
@@ -33,6 +34,7 @@ class FakeClient {
   onStompError: (frame: unknown) => void = () => undefined;
   onWebSocketClose: () => void = () => undefined;
   readonly topics = new Map<string, Handler>();
+  readonly headers = new Map<string, Record<string, string> | undefined>();
   readonly publish = jest.fn();
   readonly activate = jest.fn();
   readonly deactivate = jest.fn(() => Promise.resolve());
@@ -41,8 +43,9 @@ class FakeClient {
     FakeClient.last = this;
   }
 
-  subscribe(topic: string, handler: Handler): void {
+  subscribe(topic: string, handler: Handler, headers?: Record<string, string>): void {
     this.topics.set(topic, handler);
+    this.headers.set(topic, headers);
   }
 
   connect(): void {
@@ -79,6 +82,7 @@ describe('connectToRoom', () => {
   let events: { [K in keyof RoomEvents]: jest.Mock };
   let room: RoomConnection;
   let client: FakeClient;
+  let arrival: Arrival;
 
   beforeEach(async () => {
     events = {
@@ -86,13 +90,18 @@ describe('connectToRoom', () => {
       presence: jest.fn(),
       saved: jest.fn(),
       cursor: jest.fn(),
+      live: jest.fn(),
+      liveEnded: jest.fn(),
       action: jest.fn(),
+      rejected: jest.fn(),
+      locks: jest.fn(),
       activity: jest.fn(),
       disconnected: jest.fn(),
       closed: jest.fn(),
     };
     FakeClient.last = undefined;
-    room = connectToRoom(7, events);
+    arrival = { copy: 'c-1', position: undefined };
+    room = connectToRoom(7, events, () => arrival);
     while (!FakeClient.last) {
       await new Promise((resolve) => setTimeout(resolve, 0));
     }
@@ -110,19 +119,29 @@ describe('connectToRoom', () => {
     client.connect();
     expect([...client.topics.keys()]).toEqual([
       '/topic/maps/7',
+      '/topic/maps/7/actions',
+      '/topic/maps/7/activity',
       '/topic/maps/7/cursors',
       '/app/maps/7/room',
     ]);
+    expect(client.headers.get('/app/maps/7/room')).toEqual({ shares: 'true', copy: 'c-1' });
+    arrival = { copy: 'c-1', position: { epoch: 5, seq: 9 } };
+    client.connect();
+    expect(client.headers.get('/app/maps/7/room')).toMatchObject({ position: '5:9' });
 
     client.receive('/app/maps/7/room', {
       personId: 'me',
       cursorId: 'mine',
       presence,
       version: null,
-      savedByMe: false,
     });
     expect(events.joined).toHaveBeenCalledWith(
-      expect.objectContaining({ personId: 'me', version: undefined }),
+      expect.objectContaining({
+        personId: 'me',
+        version: undefined,
+        live: undefined,
+        idSlot: undefined,
+      }),
     );
     client.receive('/topic/maps/7', presence);
     expect(events.presence).toHaveBeenCalledWith({
@@ -130,14 +149,12 @@ describe('connectToRoom', () => {
       people: [],
       seat: 'FREE',
       editor: undefined,
+      shared: false,
     });
     client.receive('/topic/maps/7', { type: 'saved' });
-    expect(events.saved).toHaveBeenLastCalledWith({ version: undefined, mark: undefined });
-    client.receive('/topic/maps/7', { type: 'saved', version: 'v2', action: 'c-1:12' });
-    expect(events.saved).toHaveBeenLastCalledWith({
-      version: 'v2',
-      mark: { copy: 'c-1', number: 12 },
-    });
+    expect(events.saved).toHaveBeenLastCalledWith({ version: undefined, epoch: 0, seq: 0 });
+    client.receive('/topic/maps/7', { type: 'saved', version: 'v2', epoch: 5, seq: 9 });
+    expect(events.saved).toHaveBeenLastCalledWith({ version: 'v2', epoch: 5, seq: 9 });
     client.receive('/topic/maps/7/cursors', { cursorId: 'c', personId: 'p', x: 0, y: 5 });
     client.receive('/topic/maps/7/cursors', { cursorId: 'c', personId: 'p', x: null, y: null });
     expect(events.cursor.mock.calls.map(([{ position }]) => position)).toEqual([
@@ -146,25 +163,57 @@ describe('connectToRoom', () => {
     ]);
   });
 
-  describe('what is not saved yet', () => {
-    const joined = { personId: 'me', cursorId: 'mine', presence, version: 'v1', savedByMe: false };
+  describe('a map that several people edit', () => {
+    const lock = { kind: 'NOTE', topics: [3], target: null, cursorId: 'c', personId: 'p' };
+    const locks = { version: 2, locks: [lock], refused: null };
+    const heard = {
+      version: 2,
+      locks: [{ ...lock, kind: 'note', target: undefined }],
+      refused: undefined,
+    };
+    const action = { copy: 'c', number: 2, epoch: 5, seq: 9, action: { type: 'x' } };
 
-    it('is followed only where the server knows of it: another one would close the connection', () => {
-      client.connect();
-      client.receive('/app/maps/7/room', joined);
-      expect(events.joined).toHaveBeenLastCalledWith(
-        expect.objectContaining({ liveActions: false }),
-      );
-      expect(client.topics.size).toBe(3);
+    beforeEach(() => client.connect());
 
-      client.receive('/app/maps/7/room', { ...joined, liveActions: true });
-      expect([...client.topics.keys()].slice(3)).toEqual([
-        '/topic/maps/7/actions',
-        '/topic/maps/7/activity',
-      ]);
-      const action = { copy: 'c', number: 2, action: {}, savedNumber: 1 };
-      client.receive('/topic/maps/7/actions', { ...action, base: null });
-      expect(events.action).toHaveBeenCalledWith({ ...action, base: undefined });
+    it('is entered where it is', () => {
+      const joined = { personId: 'me', cursorId: 'mine', version: 'v1', idSlot: 3, idSlots: 64 };
+      const live = { epoch: 5, seq: 9, savedSeq: 8, accepted: 0, locks };
+      client.receive('/app/maps/7/room', {
+        ...joined,
+        presence: {
+          ...presence,
+          shared: true,
+          people: [{ id: 'me', tabs: 2 }, { id: 'old' }],
+        },
+        live: { ...live, actions: [action] },
+      });
+      client.receive('/app/maps/7/room', { ...joined, presence, live: { ...live, actions: null } });
+      const [first, second] = events.joined.mock.calls.map(([given]) => given);
+      expect(first).toMatchObject({
+        idSlot: { slot: 3, slots: 64 },
+        presence: { shared: true, people: [{ tabs: 2 }, { tabs: 1 }] },
+        live: { ...live, actions: [action], locks: heard },
+      });
+      expect(second.live.actions).toBeUndefined();
+    });
+
+    it('is followed', () => {
+      const live = { epoch: 5, seq: 0, version: 'v1' };
+      client.receive('/topic/maps/7', { type: 'live', ...live });
+      client.receive('/topic/maps/7', { type: 'live-ended', ...live });
+      expect(events.live).toHaveBeenCalledWith(expect.objectContaining(live));
+      expect(events.liveEnded).toHaveBeenCalledWith(expect.objectContaining(live));
+      client.receive('/topic/maps/7', { type: 'locks', ...locks });
+      const refused = { cursorId: 'c', request: 4 };
+      client.receive('/topic/maps/7', { type: 'locks', ...locks, refused });
+      expect(events.locks.mock.calls).toEqual([[heard], [{ ...heard, refused }]]);
+
+      client.receive('/topic/maps/7/actions', action);
+      client.receive('/topic/maps/7/actions', { copy: 'c', number: 3, rejected: true });
+      // As an older API sends them.
+      client.receive('/topic/maps/7/actions', { copy: 'c', number: 4, action: {} });
+      expect(events.action.mock.calls).toEqual([[action]]);
+      expect(events.rejected).toHaveBeenCalledWith(expect.objectContaining({ number: 3 }));
 
       const activity = { cursorId: 'c', personId: 'p', topics: [3] };
       client.receive('/topic/maps/7/activity', { ...activity, editing: 3, text: 'Dra' });
@@ -175,15 +224,22 @@ describe('connectToRoom', () => {
       ]);
     });
 
-    it('is sent, unless it is so large that the server would close the connection', () => {
-      client.connect();
-      const action = { copy: 'c', number: 2, base: 'v1', savedNumber: 1 };
-      room.sendAction({ ...action, action: 'ñ'.repeat(7000) });
-      room.sendAction({ ...action, action: 'small' });
+    it('is sent what is done, unless the server would close the connection by its size', () => {
+      const small = { copy: 'c', number: 2, epoch: 5, action: 'small' as unknown as RemoteAction };
+      const large = { ...small, action: 'ñ'.repeat(260 * 1024) as unknown as RemoteAction };
+      expect(room.sendAction(large)).toBe(false);
+      expect(room.sendAction(small)).toBe(true);
+      room.lock(1, { kind: 'drag', topics: [3], target: 4 });
+      room.lock(2, { kind: 'note', topics: [3] });
+      room.lock(3, undefined);
       room.sendActivity({ topics: [3], typing: { topicId: 3, text: 'Dra' } });
+      room.sendActivity({ topics: [3], typing: { topicId: 3, text: 'a'.repeat(13 * 1024) } });
       room.sendActivity({ topics: [], typing: undefined });
       expect(client.publish.mock.calls.map(([{ body }]) => JSON.parse(body))).toEqual([
-        { ...action, action: 'small' },
+        small,
+        { request: 1, kind: 'DRAG', topics: [3], target: 4 },
+        { request: 2, kind: 'NOTE', topics: [3], target: null },
+        { request: 3 },
         { topics: [3], editing: 3, text: 'Dra' },
         { topics: [], editing: null, text: null },
       ]);

@@ -90,9 +90,9 @@ describe('the icon of a link', () => {
     expect(icon.getHref()).toBe('map.svg');
 
     designer.undo();
-    expect(icon.getHref()).toBe('link.svg');
+    expect((image() as unknown as typeof icon).getHref()).toBe('link.svg');
     designer.redo();
-    expect(icon.getHref()).toBe('map.svg');
+    expect((image() as unknown as typeof icon).getHref()).toBe('map.svg');
   });
 
   it('of a map of this server is saved by its id, through undo and redo', async () => {

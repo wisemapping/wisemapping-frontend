@@ -59,14 +59,13 @@ const MAP = [
 ].join('\n');
 
 const harnesses: Harness[] = [];
-let model: Model & { save: jest.Mock; addPendingEdit: jest.Mock };
+let model: Model & { addPendingEdit: jest.Mock };
 
 const open = async (mode: 'edition-owner' | 'viewonly-private' = 'edition-owner') => {
   const harness = await buildDesigner(MAP, undefined, mode);
   harnesses.push(harness);
   model = {
     getDesigner: () => harness.designer,
-    save: jest.fn(() => Promise.resolve()),
     addPendingEdit: jest.fn(() => () => undefined),
   } as unknown as typeof model;
   const view = render(<OutlineEditor model={model} />);
@@ -122,7 +121,6 @@ describe('OutlineEditor on a map', () => {
     const reveal = jest.spyOn(harness.designer, 'revealNode');
     model = {
       getDesigner: () => harness.designer,
-      save: jest.fn(() => Promise.resolve()),
       addPendingEdit: jest.fn(() => () => undefined),
     } as unknown as typeof model;
     const { unmount } = render(<OutlineEditor model={model} />);
@@ -255,14 +253,13 @@ describe('OutlineEditor on a map', () => {
     expect(parentText(harness, 3)).toBe('A');
   });
 
-  it('saves with Ctrl+S, the text typed first', async () => {
+  it('keeps the text typed with Ctrl+S', async () => {
     const { harness } = await open();
     fireEvent.change(fieldOf('B'), { target: { value: 'B typed' } });
 
     press('B', 's', { ctrlKey: true });
 
     expect(harness.topic(3).getModel().getText()).toBe('B typed');
-    expect(model.save).toHaveBeenCalledWith(true);
   });
 
   it('hands the editor the text typed, for a save before the row is left', async () => {
@@ -348,7 +345,6 @@ describe('OutlineEditor on the try page', () => {
     harnesses.push(harness);
     model = {
       getDesigner: () => harness.designer,
-      save: jest.fn(() => Promise.resolve()),
       addPendingEdit: jest.fn(() => () => undefined),
     } as unknown as typeof model;
     render(<OutlineEditor model={model} showHelp />);

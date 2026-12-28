@@ -16,7 +16,7 @@
  *   limitations under the License.
  */
 
-import type { PositionType } from '@wisemapping/mindplot';
+import type { LockKind, PositionType, TopicLock } from '@wisemapping/mindplot';
 
 /** Somebody who has the map open, once for all their tabs. */
 export type Participant = {
@@ -37,7 +37,7 @@ export type ParticipantCursor = {
   position: PositionType | undefined;
 };
 
-/** What the editor of the map is doing on it. It is only shown: it is not a change. */
+/** What somebody who edits the map is doing on it. It is only shown: it is not a change. */
 export type EditorActivity = {
   /** The selected topics. */
   topics: number[];
@@ -47,6 +47,23 @@ export type EditorActivity = {
 
 /** The activity of one tab of a participant. */
 export type ParticipantActivity = EditorActivity & { cursorId: string; personId: string };
+
+/** Topics that the user works on, which nobody else can change meanwhile. */
+export type TopicWork = {
+  kind: LockKind;
+  topics: number[];
+  /** The topic that a dragged one would hang from. */
+  target?: number | undefined;
+};
+
+/** The topics that a tab of a participant works on. */
+export type ParticipantLock = TopicLock & { cursorId: string; personId: string };
+
+/**
+ * What the server did not accept: what the user began to work on, as somebody else was first, or a
+ * change, which is undone: somebody works on that part of the map, or it is too large.
+ */
+export type Refusal = 'work' | 'change' | 'size';
 
 /**
  * What this copy of the map is: the one being edited, a view of it that follows its saves, or one
@@ -64,6 +81,8 @@ export interface Collaboration {
   /** Which of the people is the user. */
   me: string;
   status: CollaborationStatus;
+  /** Everybody who can edit the map does at the same time. Otherwise, only one of them. */
+  shared: boolean;
   /**
    * Whether somebody edits the map: nobody (`free`), somebody (`held`), or somebody whose
    * connection was cut and who may come back (`leaving`).
@@ -84,8 +103,13 @@ export interface Collaboration {
   sendCursor: (position: PositionType | undefined) => void;
   /** Calls the listener as the cursors of the others move. Returns how to stop. */
   subscribeCursors: (listener: (cursor: ParticipantCursor) => void) => () => void;
-  /** Shows the others what the user is doing, as the editor of the map. */
+  /** Shows the others what the user is doing on the map. */
   sendActivity: (activity: EditorActivity) => void;
-  /** Calls the listener with what the editor is doing. Returns how to stop. */
+  /** Calls the listener with what each of the others is doing. Returns how to stop. */
   subscribeActivity: (listener: (activity: ParticipantActivity) => void) => () => void;
+  /** Keeps for the user the topics they work on; undefined when they finish. */
+  workOn: (work: TopicWork | undefined) => void;
+  /** Calls the listener with all that the others work on. Returns how to stop. */
+  subscribeLocks: (listener: (locks: ParticipantLock[]) => void) => () => void;
+  subscribeRefusals: (listener: (refusal: Refusal) => void) => () => void;
 }

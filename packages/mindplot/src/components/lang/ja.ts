@@ -20,8 +20,8 @@ import type { LocaleMessages } from './en';
 
 const JA: LocaleMessages = {
   LOADING: '読み込み中...',
-  SAVING: '保存中...',
-  SAVE_COMPLETE: '保存しました',
+  TOPIC_IN_USE: '{name} さんがこのトピックを編集中です。終わってからもう一度お試しください。',
+  UNDO_NOT_POSSIBLE: 'この変更は元に戻せません。その後、他の人が同じ箇所を変更しました。',
   ZOOM_IN_ERROR: 'ズーム倍率が高すぎます。',
   ZOOM_ERROR: 'これ以上ズームできません。',
   ONLY_ONE_TOPIC_MUST_BE_SELECTED: 'トピックを作成できません。トピックを1つだけ選択してください。',

@@ -20,15 +20,19 @@ import type { Typing } from './Designer';
 import type EventBusDispatcher from './layout/EventBusDispatcher';
 import type Mindmap from './model/Mindmap';
 import type NodeModel from './model/NodeModel';
+import type RelationshipModel from './model/RelationshipModel';
 import type { ContentKey } from './model/MindmapDiff';
 import { childrenByOrder, diffMindmaps, sameFeature } from './model/MindmapDiff';
 import type Topic from './Topic';
-import { copyMindmap } from './remote/RemoteAction';
+import { copyFeature } from './remote/RemoteAction';
+
+/** The topics a relationship joins. */
+const pairOf = (relationship: RelationshipModel): string =>
+  `${relationship.getFromNode()}/${relationship.getToNode()}`;
 
 /**
  * Brings the map on the canvas to a newer saved version of it, changing only the topics that
  * differ: the others keep their shapes, and the viewer keeps their view and what they collapsed.
- * It is not an edit: it is not undone, nor saved.
  */
 class RemoteChanges {
   private readonly _designer: Designer;
@@ -39,12 +43,15 @@ class RemoteChanges {
   // the canvas is the viewer's own choice, kept unless the editor collapses or expands it too.
   private _savedShrunken: Set<number>;
 
-  // The map as the editor has it: what the viewer collapsed, and what the layout worked out here, is
-  // not in it. Undefined until something is applied.
+  // The map that was last put on the canvas: what the viewer collapsed, and what the layout worked
+  // out here, is not in it. Undefined until something is.
   private _latest: Mindmap | undefined;
 
-  // What the editor is typing, which is on the canvas but not in the map above.
-  private _typing: Typing | undefined;
+  // What the others are typing, by topic: it is on the canvas but not in the map above.
+  private _typings = new Map<number, string>();
+
+  // The text each one had, while no map was put on the canvas yet.
+  private readonly _typedOver = new Map<number, string | undefined>();
 
   constructor(designer: Designer, dispatcher: EventBusDispatcher, loaded: Mindmap) {
     this._designer = designer;
@@ -52,23 +59,16 @@ class RemoteChanges {
     this._savedShrunken = RemoteChanges.shrunkenOf(loaded);
   }
 
-  /** The map as the editor has it, to play on it what they do next. It is not to be changed. */
-  getLatest(): Mindmap {
-    if (!this._latest) {
-      this._latest = copyMindmap(this._designer.getMindmap());
-      const restore = (node: NodeModel) => {
-        node.setChildrenShrunken(this._savedShrunken.has(node.getId()));
-        node.getChildren().forEach(restore);
-      };
-      this._latest.getBranches().forEach(restore);
-    }
-    return this._latest;
+  /** The canvas has this map already: it was changed here. */
+  setShown(shown: Mindmap): void {
+    this._latest = shown;
+    this._savedShrunken = RemoteChanges.shrunkenOf(shown);
   }
 
   private static shrunkenOf(mindmap: Mindmap): Set<number> {
     const result = new Set<number>();
     const visit = (node: NodeModel) => {
-      if (node.areChildrenShrunken()) {
+      if (node.areChildrenShrunken() && node.getChildren().length > 0) {
         result.add(node.getId());
       }
       node.getChildren().forEach(visit);
@@ -83,14 +83,39 @@ class RemoteChanges {
   apply(next: Mindmap): void {
     const designer = this._designer;
     const live = designer.getMindmap();
+    const selected = designer
+      .getModel()
+      .filterSelectedTopics()
+      .map((topic) => topic.getId());
+    // The text typed here is not in the map that arrives: it stays over it.
+    const editing = designer.getTextEditor().getActiveTopic();
+    const typed = editing?.getModel().getText();
     this.applyMapStyle(live, next);
 
     const diff = diffMindmaps(live, next);
     const shrunken = this.shrunkenToShow(live, next);
+    // A topic that was moved is another one on the canvas, and so are its relationships.
+    const moved = new Set(diff.removed.flatMap((id) => this.branchIds(live.findNodeById(id))));
+    // One that goes and another between the same topics that comes are the same one, changed: it
+    // stays, with its selection.
+    const added = [...diff.addedRelationships];
+    const changed = new Map<RelationshipModel, RelationshipModel>();
+    diff.removedRelationships.forEach((previous) => {
+      if (moved.has(previous.getFromNode()) || moved.has(previous.getToNode())) {
+        return;
+      }
+      const index = added.findIndex((other) => pairOf(other) === pairOf(previous));
+      const [other] = index === -1 ? [] : added.splice(index, 1);
+      if (other) {
+        changed.set(previous, other);
+      }
+    });
 
     this._dispatcher.beginBatch();
     try {
-      const relationships = new Set(diff.removedRelationships);
+      const relationships = new Set(
+        diff.removedRelationships.filter((model) => !changed.has(model)),
+      );
       designer
         .getModel()
         .getRelationships()
@@ -126,29 +151,70 @@ class RemoteChanges {
 
     // Drawn once their topics are in place. One that joins a topic that is not there is skipped, as
     // the load does.
-    diff.addedRelationships.forEach((relationship) => designer.addRelationship(relationship));
+    designer
+      .getModel()
+      .getRelationships()
+      .forEach((relationship) => {
+        const update = changed.get(relationship.getModel());
+        if (update) {
+          relationship.update(update);
+        }
+      });
+    added.forEach((relationship) => designer.addRelationship(relationship.clone()));
 
-    this._savedShrunken = RemoteChanges.shrunkenOf(next);
-    this._latest = next;
-    if (this._typing) {
-      this.showText(this._typing.topicId, this._typing.text);
+    this.setShown(next);
+    this._typings.forEach((text, id) => this.showText(id, text));
+    if (editing) {
+      this.showText(editing.getId(), typed);
+      designer.getTextEditor().followTopic();
+    }
+    // A topic that was moved is another one on the canvas.
+    selected
+      .flatMap((id) => designer.getModel().findTopicById(id) ?? [])
+      .filter((topic) => !topic.isOnFocus())
+      .forEach((topic) => topic.setOnFocus(true));
+  }
+
+  private branchIds(node: NodeModel | undefined): number[] {
+    return node
+      ? [node.getId(), ...node.getChildren().flatMap((child) => this.branchIds(child))]
+      : [];
+  }
+
+  /** Shows what the others are typing now. The topics where nobody types get their text back. */
+  showTypings(typings: readonly Typing[]): void {
+    const previous = this._typings;
+    this._typings = new Map(typings.map(({ topicId, text }) => [topicId, text]));
+    previous.forEach((_text, id) => {
+      if (!this._typings.has(id)) {
+        this.showText(id, this.textOf(id));
+      }
+    });
+    this._typings.forEach((text, id) => {
+      if (!previous.has(id)) {
+        this._typedOver.set(id, this._designer.getMindmap().findNodeById(id)?.getText());
+      }
+      this.showText(id, text);
+    });
+  }
+
+  /** Runs something that reads the map on the canvas, without what is being typed. */
+  withoutTypings<T>(run: () => T, editing: number | undefined): T {
+    const ids = [...this._typings.keys(), ...(editing === undefined ? [] : [editing])];
+    const typed = ids.flatMap((id) => {
+      const node = this._designer.getMindmap().findNodeById(id);
+      return node ? [{ node, text: node.getText() }] : [];
+    });
+    typed.forEach(({ node }) => node.setText(this.textOf(node.getId())));
+    try {
+      return run();
+    } finally {
+      typed.forEach(({ node, text }) => node.setText(text));
     }
   }
 
-  showTyping(typing: Typing | undefined): void {
-    const previous = this._typing;
-    if (!previous && !typing) {
-      return;
-    }
-    // From the map as it was before anything was typed.
-    const latest = this.getLatest();
-    this._typing = typing;
-    if (previous && previous.topicId !== typing?.topicId) {
-      this.showText(previous.topicId, latest.findNodeById(previous.topicId)?.getText());
-    }
-    if (typing) {
-      this.showText(typing.topicId, typing.text);
-    }
+  private textOf(id: number): string | undefined {
+    return this._latest ? this._latest.findNodeById(id)?.getText() : this._typedOver.get(id);
   }
 
   private showText(topicId: number, text: string | undefined): void {
@@ -180,6 +246,8 @@ class RemoteChanges {
     if (JSON.stringify(live.getCanvasStyle()) !== JSON.stringify(next.getCanvasStyle())) {
       live.setCanvasStyle(next.getCanvasStyle());
       designer.applyCanvasStyle();
+      // The text of the topics contrasts with it.
+      designer.redrawAllTopics();
     }
     if (live.getTheme() !== next.getTheme()) {
       designer.applyTheme(next.getTheme());
@@ -199,6 +267,17 @@ class RemoteChanges {
         result.add(id);
       }
     });
+    // A branch where this person is working stays open for them.
+    const working = this._designer.getTextEditor().getActiveTopic();
+    [...this._designer.getModel().filterSelectedTopics(), ...(working ? [working] : [])]
+      .map((topic) => next.findNodeById(topic.getId())?.getParent())
+      .forEach((parent) => {
+        for (let node = parent; node; node = node.getParent()) {
+          if (!onCanvas.has(node.getId())) {
+            result.delete(node.getId());
+          }
+        }
+      });
     return result;
   }
 
@@ -248,7 +327,7 @@ class RemoteChanges {
     const result = mindmap.createNode(node.getType(), node.getId());
     node.getPropertiesKeys().forEach((key) => result.putProperty(key, node.getProperty(key)));
     result.setChildrenShrunken(shrunken.has(node.getId()));
-    node.getFeatures().forEach((feature) => result.addFeature(feature));
+    node.getFeatures().forEach((feature) => result.addFeature(copyFeature(feature)));
     node.getChildren().forEach((child) => result.append(this.copyBranch(child, shrunken)));
     return result;
   }
@@ -297,7 +376,7 @@ class RemoteChanges {
     });
     const same = firstChange === -1 ? wanted.length : firstChange;
     live.slice(same).forEach((feature) => topic.removeFeature(feature));
-    wanted.slice(same).forEach((feature) => topic.addFeature(feature));
+    wanted.slice(same).forEach((feature) => topic.addFeature(copyFeature(feature)));
   }
 }
 

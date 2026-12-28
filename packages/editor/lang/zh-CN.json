@@ -32,9 +32,6 @@
   "appbar.tooltip-redo": {
     "defaultMessage": "重做"
   },
-  "appbar.tooltip-save": {
-    "defaultMessage": "保存"
-  },
   "appbar.tooltip-shared": {
     "defaultMessage": "协作分享"
   },
@@ -256,9 +253,6 @@
   },
   "shortcut-help-pane.redo": {
     "defaultMessage": "重做编辑"
-  },
-  "shortcut-help-pane.save-changes": {
-    "defaultMessage": "保存更改"
   },
   "shortcut-help-pane.select-all-topics": {
     "defaultMessage": "选择所有主题"
@@ -1054,5 +1048,32 @@
   },
   "outline-editor.has-map-link": {
     "defaultMessage": "有指向思维导图的链接"
+  },
+  "save-status.saved": {
+    "defaultMessage": "已保存"
+  },
+  "save-status.saving": {
+    "defaultMessage": "正在保存…"
+  },
+  "save-status.failed": {
+    "defaultMessage": "未保存，正在重试"
+  },
+  "save-status.stopped": {
+    "defaultMessage": "未保存"
+  },
+  "save-status.keep-open": {
+    "defaultMessage": "您最近的更改仅在此页面上，请不要关闭。"
+  },
+  "save-status.automatic": {
+    "defaultMessage": "更改会自动保存"
+  },
+  "collaboration.viewing-shared": {
+    "defaultMessage": "您可以查看此导图。更改会实时显示在这里。"
+  },
+  "collaboration.change-undone": {
+    "defaultMessage": "您最近的更改已撤销：其他人正在更改导图的同一部分。"
+  },
+  "collaboration.change-too-large": {
+    "defaultMessage": "您最近的更改已撤销：其他人打开此导图时，该更改过大。"
   }
 }

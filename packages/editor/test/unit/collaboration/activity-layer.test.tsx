@@ -22,7 +22,11 @@ import { ThemeProvider } from '@mui/material/styles';
 import type { Designer } from '@wisemapping/mindplot';
 import ActivityLayer from '../../../src/components/collaboration/ActivityLayer';
 import { createEditorTheme } from '../../../src/theme';
-import type { Collaboration, ParticipantActivity } from '../../../src/types/Collaboration';
+import type {
+  Collaboration,
+  ParticipantActivity,
+  ParticipantLock,
+} from '../../../src/types/Collaboration';
 import { collaborationOf, person } from './fixtures';
 
 type Handler = (payload?: unknown) => void;
@@ -48,7 +52,7 @@ const createDesigner = () => {
   let selected: number[] = [0];
   const designer = {
     ...bus,
-    showTyping: jest.fn(),
+    showTypings: jest.fn(),
     getLayoutEventBus: () => layout,
     getWorkSpace: () => ({
       worldToClient: (x: number, y: number) => ({ x: x * 2, y: y * 2 }),
@@ -67,7 +71,7 @@ const createDesigner = () => {
     }),
   };
   return {
-    designer: designer as unknown as Designer & { showTyping: jest.Mock },
+    designer: designer as unknown as Designer & { showTypings: jest.Mock },
     fire: bus.fire,
     layout,
     topic,
@@ -135,15 +139,52 @@ describe('ActivityLayer', () => {
       const { unmount } = show(designer, viewing);
       const typing = { topicId: 7, text: 'Dra' };
       act(() => tell({ ...activity, typing }));
-      expect(designer.showTyping).toHaveBeenLastCalledWith(typing);
+      expect(designer.showTypings).toHaveBeenLastCalledWith([typing]);
       expect(screen.getByTestId('collaboration-outline')).toHaveTextContent('Ana Diaz');
 
       act(() => tell(activity));
-      expect(designer.showTyping).toHaveBeenLastCalledWith(undefined);
+      expect(designer.showTypings).toHaveBeenLastCalledWith([]);
 
       act(() => tell({ ...activity, typing }));
       unmount();
-      expect(designer.showTyping).toHaveBeenLastCalledWith(undefined);
+      expect(designer.showTypings).toHaveBeenLastCalledWith([]);
+    });
+
+    it('shows several people at once, each with their colour and name', () => {
+      const { designer } = createDesigner();
+      const people = [
+        person('Ana Diaz', { id: 'ana', editing: true }),
+        person('Bruno', { id: 'bruno', editing: true, color: 1 }),
+      ];
+      show(designer, { ...viewing, people, shared: true });
+      const typing = { topicId: 7, text: 'Dra' };
+      const other = { topicId: 8, text: 'Oth' };
+      act(() => tell({ ...activity, typing }));
+      act(() => tell({ cursorId: 'd', personId: 'bruno', topics: [], typing: other }));
+      expect(designer.showTypings).toHaveBeenLastCalledWith([typing, other]);
+      expect(
+        screen.getAllByTestId('collaboration-outline').map(({ textContent }) => textContent),
+      ).toEqual(['Ana Diaz', 'Bruno']);
+
+      act(() => tell(activity));
+      expect(designer.showTypings).toHaveBeenLastCalledWith([other]);
+    });
+
+    it('names who is writing a note or a link, which is not seen, and not who drags', () => {
+      const { designer } = createDesigner();
+      const lock = { cursorId: 'c', personId: 'ana', name: 'Ana Diaz' };
+      let tellLocks: (locks: ParticipantLock[]) => void = () => undefined;
+      show(designer, {
+        ...viewing,
+        subscribeLocks: (listener) => {
+          tellLocks = listener;
+          return () => undefined;
+        },
+      });
+      act(() => tellLocks([{ ...lock, kind: 'note', topics: [7] }]));
+      expect(screen.getByTestId('collaboration-outline')).toHaveTextContent('Ana Diaz');
+      act(() => tellLocks([{ ...lock, kind: 'drag', topics: [7] }]));
+      expect(screen.queryByTestId('collaboration-outline')).toBeNull();
     });
 
     it('takes it all off when that person stops editing', () => {
@@ -152,7 +193,7 @@ describe('ActivityLayer', () => {
       act(() => tell({ ...activity, typing: { topicId: 7, text: 'Dra' } }));
       update({ ...viewing, people: [person('Ana Diaz', { id: 'ana' })] });
       expect(screen.queryByTestId('collaboration-outline')).toBeNull();
-      expect(designer.showTyping).toHaveBeenLastCalledWith(undefined);
+      expect(designer.showTypings).toHaveBeenLastCalledWith([]);
     });
 
     it('tells nothing of its own', () => {

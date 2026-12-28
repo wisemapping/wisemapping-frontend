@@ -105,15 +105,15 @@ describe('RESTPersistenceManager', () => {
       const first = buildEvents();
       const second = buildEvents();
 
-      manager.saveMapXml('1', buildDoc('first'), '{}', false, first);
-      manager.saveMapXml('1', buildDoc('second'), '{}', false, second);
+      manager.saveMapXml('1', buildDoc('first'), '{}', first);
+      manager.saveMapXml('1', buildDoc('second'), '{}', second);
       expect(fetchMock).toHaveBeenCalledTimes(1);
 
       pending[0]!.resolve(buildResponse(200));
       await flushPromises();
       expect(first.onSuccess).toHaveBeenCalledTimes(1);
 
-      jest.advanceTimersByTime(10000);
+      jest.advanceTimersByTime(3000);
       await flushPromises();
       expect(fetchMock).toHaveBeenCalledTimes(2);
       expect(JSON.parse(sentXml(fetchMock.mock.calls[1])).xml).toContain('second');
@@ -129,19 +129,18 @@ describe('RESTPersistenceManager', () => {
       const second = buildEvents();
       const third = buildEvents();
 
-      manager.saveMapXml('1', buildDoc('first'), '{}', false, first);
-      manager.saveMapXml('1', buildDoc('second'), '{}', true, second);
-      manager.saveMapXml('1', buildDoc('third'), '{}', false, third);
+      manager.saveMapXml('1', buildDoc('first'), '{}', first);
+      manager.saveMapXml('1', buildDoc('second'), '{}', second);
+      manager.saveMapXml('1', buildDoc('third'), '{}', third);
 
       pending[0]!.resolve(buildResponse(200));
       await flushPromises();
-      jest.advanceTimersByTime(10000);
+      jest.advanceTimersByTime(3000);
       await flushPromises();
 
       expect(fetchMock).toHaveBeenCalledTimes(2);
       const [url] = fetchMock.mock.calls[1];
-      // One of the coalesced callers asked for a history entry.
-      expect(url).toBe('/maps/1/document?minor=false');
+      expect(url).toBe('/maps/1/document?minor=true');
       expect(JSON.parse(sentXml(fetchMock.mock.calls[1])).xml).toContain('third');
 
       pending[1]!.resolve(buildResponse(200));
@@ -154,36 +153,19 @@ describe('RESTPersistenceManager', () => {
       expect(fetchMock).toHaveBeenCalledTimes(2);
     });
 
-    it('keeps at most one write every 10 seconds', async () => {
-      manager.saveMapXml('1', buildDoc('first'), '{}', false, buildEvents());
+    it('keeps at most one write every 3 seconds', async () => {
+      manager.saveMapXml('1', buildDoc('first'), '{}', buildEvents());
       pending[0]!.resolve(buildResponse(200));
       await flushPromises();
 
-      manager.saveMapXml('1', buildDoc('second'), '{}', false, buildEvents());
-      jest.advanceTimersByTime(9999);
+      manager.saveMapXml('1', buildDoc('second'), '{}', buildEvents());
+      jest.advanceTimersByTime(2999);
       await flushPromises();
       expect(fetchMock).toHaveBeenCalledTimes(1);
 
       jest.advanceTimersByTime(1);
       await flushPromises();
       expect(fetchMock).toHaveBeenCalledTimes(2);
-    });
-
-    it('sends a live save a second after the previous one, even if another was waiting', async () => {
-      const save = (text: string, live: boolean) =>
-        manager.saveMapXml('1', buildDoc(text), '{}', false, undefined, { live });
-      save('first', false);
-      pending[0]!.resolve(buildResponse(204));
-      await flushPromises();
-
-      save('second', false);
-      jest.advanceTimersByTime(500);
-      save('third', true);
-      jest.advanceTimersByTime(499);
-      expect(fetchMock).toHaveBeenCalledTimes(1);
-      jest.advanceTimersByTime(1);
-      expect(fetchMock).toHaveBeenCalledTimes(2);
-      expect(sentXml(fetchMock.mock.calls[1])).toContain('third');
     });
 
     it('settles every coalesced caller with the error of the failed save', async () => {
@@ -193,12 +175,12 @@ describe('RESTPersistenceManager', () => {
       const errorHandler = jest.fn();
       manager.addErrorHandler(errorHandler);
 
-      manager.saveMapXml('1', buildDoc('first'), '{}', false, first);
-      manager.saveMapXml('1', buildDoc('second'), '{}', false, second);
-      manager.saveMapXml('1', buildDoc('third'), '{}', false, third);
+      manager.saveMapXml('1', buildDoc('first'), '{}', first);
+      manager.saveMapXml('1', buildDoc('second'), '{}', second);
+      manager.saveMapXml('1', buildDoc('third'), '{}', third);
       pending[0]!.resolve(buildResponse(200));
       await flushPromises();
-      jest.advanceTimersByTime(10000);
+      jest.advanceTimersByTime(3000);
       await flushPromises();
 
       pending[1]!.reject(new Error('network down'));
@@ -225,10 +207,10 @@ describe('RESTPersistenceManager', () => {
       await loaded;
       expect(manager.getMapVersion()).toBe('v1');
 
-      manager.saveMapXml('1', buildDoc('a'), '{}', false);
+      manager.saveMapXml('1', buildDoc('a'), '{}');
       expect(sentVersion(1)).toBe('v1');
       // Requested before the answer, and sent with the version of it.
-      manager.saveMapXml('1', buildDoc('b'), '{}', false, undefined, { urgent: true });
+      manager.saveMapXml('1', buildDoc('b'), '{}', undefined, { urgent: true });
       pending[1]!.resolve(withVersion(buildResponse(204), 'v2'));
       await flushPromises();
       expect(sentVersion(2)).toBe('v2');
@@ -243,25 +225,12 @@ describe('RESTPersistenceManager', () => {
         revertUrl: '/r',
         mapVersion: 'v7',
       });
-      manager.saveMapXml('1', buildDoc('a'), '{}', false);
+      manager.saveMapXml('1', buildDoc('a'), '{}');
       expect(sentVersion(0)).toBe('v7');
     });
 
-    it('sends the last change each save has', async () => {
-      const sentAction = (index: number) => fetchMock.mock.calls[index][1].headers['X-Map-Action'];
-      manager.saveMapXml('1', buildDoc('a'), '{}', false, undefined, { action: 'c:1' });
-      manager.saveMapXml('1', buildDoc('b'), '{}', false, undefined, { action: 'c:2' });
-      manager.saveMapXml('1', buildDoc('c'), '{}', false, undefined, {
-        action: 'c:3',
-        urgent: true,
-      });
-      pending[0]!.resolve(buildResponse(204));
-      await flushPromises();
-      expect([sentAction(0), sentAction(1)]).toEqual(['c:1', 'c:3']);
-    });
-
     it('sends none to a server that does not tell them', () => {
-      manager.saveMapXml('1', buildDoc('a'), '{}', false);
+      manager.saveMapXml('1', buildDoc('a'), '{}');
       expect(sentVersion(0)).toBeUndefined();
     });
 
@@ -271,7 +240,7 @@ describe('RESTPersistenceManager', () => {
     ])('tells a save refused with %i from an ended session', async (status, errorType) => {
       const events = buildEvents();
       const body = '{"globalErrors":["Because"],"globalSeverity":"WARNING"}';
-      manager.saveMapXml('1', buildDoc('a'), '{}', false, events);
+      manager.saveMapXml('1', buildDoc('a'), '{}', events);
       pending[0]!.resolve(buildResponse(status, body, 'application/json'));
       await flushPromises();
       expect(events.onError).toHaveBeenCalledWith({
@@ -283,25 +252,43 @@ describe('RESTPersistenceManager', () => {
   });
 
   it('drops the saves that wait when asked to', async () => {
-    manager.saveMapXml('1', buildDoc('sent'), '{}', false);
+    manager.saveMapXml('1', buildDoc('sent'), '{}');
     pending[0]!.resolve(buildResponse(204));
     await flushPromises();
 
     const waiting = { ...buildEvents(), onDiscarded: jest.fn() };
-    manager.saveMapXml('1', buildDoc('waiting'), '{}', false, waiting);
+    manager.saveMapXml('1', buildDoc('waiting'), '{}', waiting);
     manager.discardPendingSaves();
     expect(waiting.onDiscarded).toHaveBeenCalledTimes(1);
     jest.advanceTimersByTime(60000);
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 
-  it('saves soon on request after a live save', async () => {
-    manager.saveMapXml('1', buildDoc('live'), '{}', false, undefined, { live: true });
+  it('tells how far a map that others edit has their changes, and takes its version', async () => {
+    const loaded = manager.loadMapDom('1');
+    const response = buildResponse(200, '<map/>');
+    response.headers.set('X-Map-Sequence', '7:12');
+    pending[0]!.resolve(response);
+    await loaded;
+    expect(manager.getMapSequence()).toBe('7:12');
+
+    manager.setMapVersion('v9');
+    manager.saveMapXml('1', buildDoc('a'), '{}');
+    expect(fetchMock.mock.calls[1][1].headers['X-Map-Version']).toBe('v9');
+  });
+
+  it('waits for the save that is being sent, and drops the next one', async () => {
+    manager.saveMapXml('1', buildDoc('sent'), '{}');
+    manager.saveMapXml('1', buildDoc('waiting'), '{}');
+    const settled = jest.fn();
+    manager.settle().then(settled);
+    await flushPromises();
+    expect(settled).not.toHaveBeenCalled();
     pending[0]!.resolve(buildResponse(204));
     await flushPromises();
-    manager.saveMapXml('1', buildDoc('asked'), '{}', true);
-    jest.advanceTimersByTime(1000);
-    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(settled).toHaveBeenCalled();
+    jest.advanceTimersByTime(60000);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 
   describe('unload and flush (B-FIREFORGET)', () => {
@@ -320,12 +307,12 @@ describe('RESTPersistenceManager', () => {
     });
 
     it('sends an urgent save right after the previous one, without waiting the interval', async () => {
-      manager.saveMapXml('1', buildDoc('autosave'), '{}', false, buildEvents());
+      manager.saveMapXml('1', buildDoc('autosave'), '{}', buildEvents());
       pending[0]!.resolve(buildResponse(200));
       await flushPromises();
 
       const flush = buildEvents();
-      manager.saveMapXml('1', buildDoc('flush'), '{}', false, flush, { urgent: true });
+      manager.saveMapXml('1', buildDoc('flush'), '{}', flush, { urgent: true });
       expect(fetchMock).toHaveBeenCalledTimes(2);
       expect(JSON.parse(sentXml(fetchMock.mock.calls[1])).xml).toContain('flush');
       expect(requestInit(1).keepalive).toBe(true);
@@ -336,27 +323,27 @@ describe('RESTPersistenceManager', () => {
     });
 
     it('never overlaps an urgent save with the request in flight', async () => {
-      manager.saveMapXml('1', buildDoc('autosave'), '{}', false, buildEvents());
-      manager.saveMapXml('1', buildDoc('flush'), '{}', false, buildEvents(), { urgent: true });
+      manager.saveMapXml('1', buildDoc('autosave'), '{}', buildEvents());
+      manager.saveMapXml('1', buildDoc('flush'), '{}', buildEvents(), { urgent: true });
       expect(fetchMock).toHaveBeenCalledTimes(1);
 
       pending[0]!.resolve(buildResponse(200));
       await flushPromises();
-      // No 10 second wait once the in flight request is done.
+      // No wait once the in flight request is done.
       expect(fetchMock).toHaveBeenCalledTimes(2);
       expect(JSON.parse(sentXml(fetchMock.mock.calls[1])).xml).toContain('flush');
     });
 
     it('promotes a save already waiting for the interval when a flush arrives', async () => {
-      manager.saveMapXml('1', buildDoc('first'), '{}', false, buildEvents());
+      manager.saveMapXml('1', buildDoc('first'), '{}', buildEvents());
       pending[0]!.resolve(buildResponse(200));
       await flushPromises();
 
       const waiting = buildEvents();
-      manager.saveMapXml('1', buildDoc('second'), '{}', false, waiting);
+      manager.saveMapXml('1', buildDoc('second'), '{}', waiting);
       expect(fetchMock).toHaveBeenCalledTimes(1);
 
-      manager.saveMapXml('1', buildDoc('third'), '{}', false, buildEvents(), { urgent: true });
+      manager.saveMapXml('1', buildDoc('third'), '{}', buildEvents(), { urgent: true });
       expect(fetchMock).toHaveBeenCalledTimes(2);
       expect(JSON.parse(sentXml(fetchMock.mock.calls[1])).xml).toContain('third');
       pending[1]!.resolve(buildResponse(200));
@@ -369,15 +356,30 @@ describe('RESTPersistenceManager', () => {
       expect(fetchMock).toHaveBeenCalledTimes(2);
     });
 
+    it('says whether what was asked for survives the page', async () => {
+      expect(manager.isSafeToLeave()).toBe(true);
+      manager.saveMapXml('1', buildDoc('autosave'), '{}', buildEvents());
+      expect(manager.isSafeToLeave()).toBe(false);
+      pending[0]!.resolve(buildResponse(200));
+      await flushPromises();
+      expect(manager.isSafeToLeave()).toBe(true);
+
+      manager.saveMapXml('1', buildDoc('flush'), '{}', buildEvents(), { urgent: true });
+      expect(manager.isSafeToLeave()).toBe(true);
+      // One more waits for the one in flight: nobody would send it.
+      manager.saveMapXml('1', buildDoc('more'), '{}', buildEvents(), { urgent: true });
+      expect(manager.isSafeToLeave()).toBe(false);
+    });
+
     it('does not use keepalive for an urgent save above the keepalive body limit', () => {
-      manager.saveMapXml('1', buildDoc('x'.repeat(70 * 1024)), '{}', false, buildEvents(), {
+      manager.saveMapXml('1', buildDoc('x'.repeat(70 * 1024)), '{}', buildEvents(), {
         urgent: true,
       });
       expect(requestInit(0).keepalive).toBeFalsy();
     });
 
     it('does not use keepalive for regular saves', () => {
-      manager.saveMapXml('1', buildDoc('x'), '{}', false, buildEvents());
+      manager.saveMapXml('1', buildDoc('x'), '{}', buildEvents());
       expect(requestInit(0).keepalive).toBeFalsy();
     });
   });
@@ -385,7 +387,7 @@ describe('RESTPersistenceManager', () => {
   describe('server error parsing (D8)', () => {
     const saveAndFail = async (response: FakeResponse): Promise<PersistenceError> => {
       const events = buildEvents();
-      manager.saveMapXml('1', buildDoc('x'), '{}', false, events);
+      manager.saveMapXml('1', buildDoc('x'), '{}', events);
       pending[0]!.resolve(response);
       await flushPromises();
       expect(events.onError).toHaveBeenCalledTimes(1);

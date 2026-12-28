@@ -22,17 +22,13 @@ import type Relationship from '../Relationship';
 class GenericRelationshipFunctionCommand<T> extends Command {
   private _value: T;
 
-  // Ids, not objects: undoing a delete rebuilds relationships as new objects.
+  // Ids, not objects: an undo rebuilds relationships as new objects.
   private _relationshipIds: number[];
 
-  private _commandFunc: (relationship: Relationship, value: T) => T;
-
-  private _oldValues: Map<number, T>;
-
-  private _applied: boolean;
+  private _commandFunc: (relationship: Relationship, value: T) => void;
 
   constructor(
-    commandFunc: (relationship: Relationship, value: T) => T,
+    commandFunc: (relationship: Relationship, value: T) => void,
     relationships: Relationship[],
     value: T,
   ) {
@@ -40,38 +36,15 @@ class GenericRelationshipFunctionCommand<T> extends Command {
     this._value = value;
     this._relationshipIds = relationships.map((relationship) => relationship.getId());
     this._commandFunc = commandFunc;
-    this._oldValues = new Map();
-    this._applied = false;
   }
 
   /**
    * Overrides abstract parent method
    */
   execute(commandContext: CommandContext): void {
-    if (!this._applied) {
-      const relationships = commandContext.findRelationships(this._relationshipIds);
-      relationships.forEach((relationship: Relationship) => {
-        const oldValue = this._commandFunc(relationship, this._value);
-        this._oldValues.set(relationship.getId(), oldValue);
-      });
-      this._applied = true;
-    } else {
-      throw new Error('Command can not be applied two times in a row.');
-    }
-  }
-
-  undoExecute(commandContext: CommandContext): void {
-    if (this._applied) {
-      const relationships = commandContext.findRelationships(this._relationshipIds);
-      relationships.forEach((relationship: Relationship) => {
-        this._commandFunc(relationship, this._oldValues.get(relationship.getId()) as T);
-      });
-
-      this._applied = false;
-      this._oldValues = new Map();
-    } else {
-      throw new Error('undo can not be applied.');
-    }
+    commandContext
+      .findRelationships(this._relationshipIds)
+      .forEach((relationship) => this._commandFunc(relationship, this._value));
   }
 }
 

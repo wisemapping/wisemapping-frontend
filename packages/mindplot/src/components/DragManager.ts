@@ -47,6 +47,8 @@ class DragManager {
 
   private _dragPivot: DragPivot;
 
+  private _guard: (topic: Topic) => boolean = () => true;
+
   private _mouseDownTime: number | undefined;
 
   private _mouseDownPosition: { x: number; y: number } | undefined;
@@ -67,6 +69,11 @@ class DragManager {
     this._cancelListener = undefined;
     this._keyDownListener = undefined;
     this._dragPivot = DragTopic.init(this._workspace);
+  }
+
+  /** @param guard whether a topic can be dragged now. */
+  setGuard(guard: (topic: Topic) => boolean): void {
+    this._guard = guard;
   }
 
   getDragPivot(): DragPivot {
@@ -194,6 +201,12 @@ class DragManager {
 
         if (!timeThresholdMet && !distanceThresholdMet) {
           // Threshold not met yet, don't start dragging
+          return;
+        }
+
+        // Somebody else may be working on it: a click would select it all the same.
+        if (!this._guard(dragNode.getDraggedTopic())) {
+          dragManager._endDrag(workspace, dragNode, event, true);
           return;
         }
 

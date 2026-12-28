@@ -134,6 +134,7 @@ describe('DefaultWidgetBuilder', () => {
 
   const topic = (values: { link?: string; note?: string } = {}) =>
     ({
+      getDesigner: () => undefined,
       getLinkValue: () => values.link,
       setLinkValue: jest.fn(),
       getNoteValue: () => values.note,

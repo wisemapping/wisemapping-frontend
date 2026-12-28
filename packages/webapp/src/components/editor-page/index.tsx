@@ -280,9 +280,9 @@ const LoadedEditorPage = ({
   // An opened again map keeps the view of the address (the outline, a slide), which the editor
   // updates on its own.
   const handleAction = async (action: ActionType): Promise<void> => {
-    // The list of maps is another page load: the map is freed for the rest before it.
+    // The list of maps is another page load: the map is saved, and freed for the rest, before it.
     if (action === 'back') {
-      await session?.stop();
+      await session?.close();
     }
     setActiveDialog(action);
   };

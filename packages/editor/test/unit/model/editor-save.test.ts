@@ -21,369 +21,404 @@
  */
 import type { MindplotWebComponent, WidgetBuilder } from '@wisemapping/mindplot';
 import type Capability from '../../../src/classes/action/capability';
-import Editor from '../../../src/classes/model/editor';
-import { defined } from '../defined';
+import Editor, { AUTOSAVE_MAX_MS, AUTOSAVE_MS, RETRY_MS } from '../../../src/classes/model/editor';
 
-jest.mock('@wisemapping/mindplot', () => ({}));
+jest.mock('@wisemapping/mindplot', () => ({ INodeModel: { setIdSlot: jest.fn() } }));
+jest.mock('../../../src/utils/analytics', () => ({ trackEditorInteraction: jest.fn() }));
 
-jest.mock('../../../src/utils/analytics', () => ({
-  trackEditorInteraction: jest.fn(),
-}));
+const URGENT = { urgent: true };
 
-type Handler = () => void;
-
-// MindplotWebComponent.save(saveHistory): true records a history entry (an
-// explicit save), false is a minor save that is skipped when nothing changed.
-const buildComponent = () => {
-  const handlers: Record<string, Handler[]> = {};
-  const designer = {
-    addEvent: (type: string, handler: Handler) => {
-      handlers[type] = [...(handlers[type] || []), handler];
-    },
-    removeEvent: (type: string, handler: Handler) => {
-      handlers[type] = (handlers[type] || []).filter((h) => h !== handler);
-    },
-    getModel: () => ({ selectedTopic: () => undefined }),
-    commitTextEdit: jest.fn(),
-  };
-  const component = {
-    save: jest.fn(() => Promise.resolve()),
-    isLoaded: jest.fn(() => true),
-    getDesigner: () => designer,
-  };
-  const fire = (type: string) => (handlers[type] || []).forEach((h) => h());
-  return { component, fire, designer };
+const flushPromises = async () => {
+  for (let i = 0; i < 15; i++) {
+    await Promise.resolve();
+  }
 };
 
-describe('Editor save', () => {
+/** An editor of a map that knows what of it is not saved, whose saves end when the test says so. */
+const create = ({ saves = true } = {}) => {
+  const handlers = new Map<string, Set<() => void>>();
+  const fire = (type: string) => handlers.get(type)?.forEach((handler) => handler());
+  const map = { done: 0, saved: 0, safeToLeave: true, pending: 0 };
+  const sent: { upTo: number; resolve: () => void; reject: (error: object) => void }[] = [];
+  const designer = {
+    addEvent: (type: string, handler: () => void) =>
+      handlers.set(type, (handlers.get(type) ?? new Set()).add(handler)),
+    removeEvent: (type: string, handler: () => void) => handlers.get(type)?.delete(handler),
+    getModel: () => ({ selectedTopic: () => undefined }),
+    commitTextEdit: jest.fn(),
+    dispose: jest.fn(),
+  };
+  const component = {
+    isLoaded: jest.fn(() => true),
+    getDesigner: () => designer,
+    buildDesigner: () => designer,
+    loadMap: () => Promise.resolve(),
+    isSaveRequired: () => map.done > map.saved,
+    isSafeToLeave: () => map.safeToLeave,
+    getPendingActions: () => Array.from({ length: map.pending }),
+    acceptActions: jest.fn(() => Promise.resolve('updated')),
+    confirmSaved: jest.fn(() => {
+      map.saved = map.done;
+    }),
+    disableSaving: jest.fn(),
+    save: jest.fn<Promise<void>, [object?]>(() => {
+      if (map.done === map.saved) {
+        return Promise.resolve();
+      }
+      const upTo = map.done;
+      return new Promise((resolve, reject) => {
+        sent.push({
+          upTo,
+          resolve: () => {
+            map.saved = Math.max(map.saved, upTo);
+            resolve();
+          },
+          reject,
+        });
+      });
+    }),
+  };
+  const editor = new Editor(component as unknown as MindplotWebComponent);
+  const register = () =>
+    editor.registerEvents(
+      jest.fn(),
+      { savesMap: () => saves } as unknown as Capability,
+      {} as WidgetBuilder,
+    );
+  register();
+  return {
+    editor,
+    component,
+    designer,
+    map,
+    register,
+    /** A change done on the map. */
+    change: () => {
+      map.done += 1;
+      fire('actionDone');
+    },
+    end: async (errorType?: string) => {
+      const save = sent.shift();
+      if (!save) {
+        throw new Error('Nothing is being saved');
+      }
+      if (errorType) {
+        save.reject({ errorType });
+      } else {
+        save.resolve();
+      }
+      await flushPromises();
+    },
+  };
+};
+
+/** Closes the page. Returns whether the browser asks first. */
+const closePage = (): boolean => {
+  const event = new Event('beforeunload', { cancelable: true });
+  window.dispatchEvent(event);
+  return event.defaultPrevented;
+};
+
+const hidePage = () => {
+  const spy = jest.spyOn(document, 'visibilityState', 'get').mockReturnValue('hidden');
+  document.dispatchEvent(new Event('visibilitychange'));
+  spy.mockRestore();
+};
+
+describe('saving the map', () => {
+  let current: ReturnType<typeof create>;
+
+  beforeEach(() => {
+    jest.useFakeTimers();
+    jest.spyOn(console, 'error').mockImplementation(() => undefined);
+    current = create();
+  });
+
   afterEach(() => {
+    current.editor.abandonChanges();
     jest.useRealTimers();
+    jest.restoreAllMocks();
   });
 
-  it('records a history entry for an explicit save', async () => {
-    const { component } = buildComponent();
-    const editor = new Editor(component as unknown as MindplotWebComponent);
+  describe('from this browser', () => {
+    it('saves a moment after the last change, and says so', async () => {
+      const { editor, component, change, end } = current;
+      const listener = jest.fn();
+      editor.subscribeSaveState(listener);
+      expect(editor.getSaveState()).toBe('saved');
 
-    await editor.save(true);
+      change();
+      expect(editor.getSaveState()).toBe('saving');
+      jest.advanceTimersByTime(AUTOSAVE_MS - 1);
+      expect(component.save).not.toHaveBeenCalled();
+      jest.advanceTimersByTime(1);
+      expect(component.save).toHaveBeenCalledTimes(1);
+      expect(editor.getSaveState()).toBe('saving');
 
-    expect(component.save).toHaveBeenCalledTimes(1);
-    expect(component.save).toHaveBeenCalledWith(true);
-  });
-
-  it('autosaves as a minor save, without a history entry', () => {
-    jest.useFakeTimers();
-    const { component, fire } = buildComponent();
-    const editor = new Editor(component as unknown as MindplotWebComponent);
-    const capability = { isHidden: () => false } as unknown as Capability;
-
-    editor.registerEvents(jest.fn(), capability, {} as WidgetBuilder);
-    fire('modelUpdate');
-    jest.advanceTimersByTime(15000);
-
-    expect(component.save).toHaveBeenCalledTimes(1);
-    expect(component.save).toHaveBeenCalledWith(false);
-  });
-
-  it('autosaves within 30 s while the edits never pause', () => {
-    jest.useFakeTimers();
-    const { component, fire } = buildComponent();
-    const editor = new Editor(component as unknown as MindplotWebComponent);
-    const capability = { isHidden: () => false } as unknown as Capability;
-
-    editor.registerEvents(jest.fn(), capability, {} as WidgetBuilder);
-    // An edit every 10 s: the 15 s without changes that the autosave waits for never come.
-    fire('modelUpdate');
-    jest.advanceTimersByTime(10000);
-    fire('modelUpdate');
-    jest.advanceTimersByTime(10000);
-    fire('modelUpdate');
-    jest.advanceTimersByTime(9999);
-    expect(component.save).not.toHaveBeenCalled();
-
-    jest.advanceTimersByTime(1);
-    expect(component.save).toHaveBeenCalledTimes(1);
-    expect(component.save).toHaveBeenCalledWith(false);
-    editor.dispose();
-  });
-
-  it('cancels a pending autosave when disposed (BL4-57)', () => {
-    jest.useFakeTimers();
-    const { component, fire } = buildComponent();
-    const editor = new Editor(component as unknown as MindplotWebComponent);
-    const capability = { isHidden: () => false } as unknown as Capability;
-
-    editor.registerEvents(jest.fn(), capability, {} as WidgetBuilder);
-    fire('modelUpdate');
-    editor.dispose();
-    jest.advanceTimersByTime(15000);
-
-    expect(component.save).not.toHaveBeenCalled();
-  });
-
-  it('does not autosave on a model update after it is disposed (BL4-57)', () => {
-    jest.useFakeTimers();
-    const { component, fire } = buildComponent();
-    const editor = new Editor(component as unknown as MindplotWebComponent);
-    const capability = { isHidden: () => false } as unknown as Capability;
-
-    editor.registerEvents(jest.fn(), capability, {} as WidgetBuilder);
-    editor.dispose();
-    fire('modelUpdate');
-    jest.advanceTimersByTime(15000);
-
-    expect(component.save).not.toHaveBeenCalled();
-  });
-
-  it('flushes pending changes as a minor save', async () => {
-    const { component } = buildComponent();
-    const editor = new Editor(component as unknown as MindplotWebComponent);
-
-    await editor.flushPendingChanges();
-
-    expect(component.save).toHaveBeenCalledTimes(1);
-    expect(component.save).toHaveBeenCalledWith(false, { urgent: true });
-  });
-});
-
-describe('Editor flush when leaving', () => {
-  it('flushes as an urgent save, so the save rate limit is skipped', async () => {
-    const { component } = buildComponent();
-    const editor = new Editor(component as unknown as MindplotWebComponent);
-
-    await editor.flushPendingChanges();
-
-    expect(component.save).toHaveBeenCalledWith(false, { urgent: true });
-  });
-
-  it('settles only after the save completes', async () => {
-    const { component } = buildComponent();
-    let resolveSave: () => void = () => undefined;
-    component.save.mockImplementation(
-      () =>
-        new Promise<void>((resolve) => {
-          resolveSave = resolve;
-        }),
-    );
-    const editor = new Editor(component as unknown as MindplotWebComponent);
-
-    let settled = false;
-    const flushed = editor.flushPendingChanges().then(() => {
-      settled = true;
+      await end();
+      expect(editor.getSaveState()).toBe('saved');
+      expect(listener).toHaveBeenCalledTimes(2);
+      jest.runAllTimers();
+      expect(component.save).toHaveBeenCalledTimes(1);
     });
-    await Promise.resolve();
-    expect(component.save).toHaveBeenCalledTimes(1);
-    expect(settled).toBe(false);
 
-    resolveSave();
-    await flushed;
-    expect(settled).toBe(true);
-  });
-
-  it('saves right away on beforeunload', () => {
-    const { component } = buildComponent();
-    const editor = new Editor(component as unknown as MindplotWebComponent);
-    const capability = { isHidden: () => false } as unknown as Capability;
-    editor.registerEvents(jest.fn(), capability, {} as WidgetBuilder);
-
-    window.dispatchEvent(new Event('beforeunload'));
-
-    expect(component.save).toHaveBeenCalledWith(false, { urgent: true });
-    editor.dispose();
-  });
-
-  it('removes the beforeunload listener when disposed', () => {
-    const { component } = buildComponent();
-    const editor = new Editor(component as unknown as MindplotWebComponent);
-    const capability = { isHidden: () => false } as unknown as Capability;
-    editor.registerEvents(jest.fn(), capability, {} as WidgetBuilder);
-
-    editor.dispose();
-    window.dispatchEvent(new Event('beforeunload'));
-
-    expect(component.save).not.toHaveBeenCalled();
-  });
-
-  it('keeps a single beforeunload listener when events are registered again', () => {
-    const addSpy = jest.spyOn(window, 'addEventListener');
-    const removeSpy = jest.spyOn(window, 'removeEventListener');
-    const { component } = buildComponent();
-    const editor = new Editor(component as unknown as MindplotWebComponent);
-    const capability = { isHidden: () => false } as unknown as Capability;
-
-    editor.registerEvents(jest.fn(), capability, {} as WidgetBuilder);
-    editor.registerEvents(jest.fn(), capability, {} as WidgetBuilder);
-    editor.dispose();
-
-    const added = addSpy.mock.calls.filter(([type]) => type === 'beforeunload').map((c) => c[1]);
-    const removed = removeSpy.mock.calls
-      .filter(([type]) => type === 'beforeunload')
-      .map((c) => c[1]);
-    expect(added).toHaveLength(2);
-    expect(removed).toEqual(expect.arrayContaining(added));
-    addSpy.mockRestore();
-    removeSpy.mockRestore();
-  });
-});
-
-describe('Editor dispose (BL5-25)', () => {
-  it('stops forwarding the designer events to the editor once disposed', () => {
-    const { component, fire } = buildComponent();
-    const editor = new Editor(component as unknown as MindplotWebComponent);
-    const capability = { isHidden: () => false } as unknown as Capability;
-    const canvasUpdate = jest.fn();
-    const widgetBuilder = { fireEvent: jest.fn() } as unknown as WidgetBuilder;
-
-    editor.registerEvents(canvasUpdate, capability, widgetBuilder);
-    editor.dispose();
-    ['onblur', 'onfocus', 'modelUpdate', 'featureEdit'].forEach((type) => fire(type));
-
-    expect(canvasUpdate).not.toHaveBeenCalled();
-  });
-
-  it('disposes the designer it built, after the flush took the map (T3)', async () => {
-    const { component } = buildComponent();
-    const designer = { dispose: jest.fn() };
-    const loaded = {
-      ...component,
-      buildDesigner: jest.fn(() => designer),
-      loadMap: jest.fn(() => Promise.resolve()),
-    };
-    const editor = new Editor(loaded as unknown as MindplotWebComponent);
-    await editor.loadMindmap('1', {} as never, {} as WidgetBuilder);
-
-    const flushed = editor.flushPendingChangesOnce();
-    editor.dispose();
-    await flushed;
-
-    expect(designer.dispose).toHaveBeenCalledTimes(1);
-    expect(loaded.save.mock.invocationCallOrder[0]).toBeLessThan(
-      defined(designer.dispose.mock.invocationCallOrder[0]),
-    );
-    editor.dispose();
-    expect(designer.dispose).toHaveBeenCalledTimes(1);
-  });
-
-  it('keeps a single set of handlers when events are registered again', () => {
-    const { component, fire } = buildComponent();
-    const editor = new Editor(component as unknown as MindplotWebComponent);
-    const capability = { isHidden: () => true } as unknown as Capability;
-    const canvasUpdate = jest.fn();
-
-    editor.registerEvents(canvasUpdate, capability, {} as WidgetBuilder);
-    editor.registerEvents(canvasUpdate, capability, {} as WidgetBuilder);
-    fire('onfocus');
-
-    expect(canvasUpdate).toHaveBeenCalledTimes(1);
-    editor.dispose();
-  });
-});
-
-describe('Editor, edits still being typed', () => {
-  const register = () => {
-    const { component, fire } = buildComponent();
-    const editor = new Editor(component as unknown as MindplotWebComponent);
-    const order: string[] = [];
-    component.save.mockImplementation(() => {
-      order.push('save');
-      return Promise.resolve();
+    it('does not wait for ever while the changes never pause', () => {
+      const { component, change } = current;
+      for (let waited = 0; waited < AUTOSAVE_MAX_MS; waited += 1000) {
+        expect(component.save).not.toHaveBeenCalled();
+        change();
+        jest.advanceTimersByTime(1000);
+      }
+      expect(component.save).toHaveBeenCalledTimes(1);
     });
-    const commit = jest.fn(() => order.push('commit'));
-    const remove = editor.addPendingEdit(commit);
-    return { component, fire, editor, order, commit, remove };
-  };
 
-  it('puts them on the map before an explicit save', async () => {
-    const { editor, order } = register();
-    await editor.save(true);
-    expect(order).toEqual(['commit', 'save']);
-  });
+    it('sends one save at a time, and another for what changed meanwhile', async () => {
+      const { editor, component, change, end } = current;
+      change();
+      jest.advanceTimersByTime(AUTOSAVE_MS);
+      change();
+      jest.advanceTimersByTime(AUTOSAVE_MS);
+      expect(component.save).toHaveBeenCalledTimes(1);
 
-  it('puts them on the map before the autosave', () => {
-    jest.useFakeTimers();
-    const { editor, fire, order } = register();
-    editor.registerEvents(
-      jest.fn(),
-      { isHidden: () => false } as unknown as Capability,
-      {} as WidgetBuilder,
-    );
-    fire('modelUpdate');
-    jest.advanceTimersByTime(15000);
-    expect(order).toEqual(['commit', 'save']);
-    editor.dispose();
-    jest.useRealTimers();
-  });
-
-  it('puts them on the map before the save as the page closes', () => {
-    const { editor, order } = register();
-    editor.registerEvents(
-      jest.fn(),
-      { isHidden: () => false } as unknown as Capability,
-      {} as WidgetBuilder,
-    );
-    window.dispatchEvent(new Event('beforeunload'));
-    expect(order).toEqual(['commit', 'save']);
-    editor.dispose();
-  });
-
-  it('forgets one once it is removed, and saves despite one that fails', async () => {
-    const { editor, order, remove } = register();
-    remove();
-    editor.addPendingEdit(() => {
-      throw new Error('gone');
+      await end();
+      expect(editor.getSaveState()).toBe('saving');
+      jest.advanceTimersByTime(AUTOSAVE_MS);
+      expect(component.save).toHaveBeenCalledTimes(2);
+      await end();
+      expect(editor.getSaveState()).toBe('saved');
     });
-    const error = jest.spyOn(console, 'error').mockImplementation(() => undefined);
 
-    await editor.save(false);
-
-    expect(order).toEqual(['save']);
-    expect(error).toHaveBeenCalled();
-    error.mockRestore();
-  });
-});
-
-describe('Editor, text typed in a topic of the map', () => {
-  const build = () => {
-    const { component, fire, designer } = buildComponent();
-    const order: string[] = [];
-    designer.commitTextEdit.mockImplementation(() => order.push('commit'));
-    component.save.mockImplementation(() => {
-      order.push('save');
-      return Promise.resolve();
+    it('tries again until it works, less often each time', async () => {
+      const { editor, component, change, end } = current;
+      change();
+      jest.advanceTimersByTime(AUTOSAVE_MS);
+      const last = RETRY_MS[RETRY_MS.length - 1] ?? 0;
+      let tries = 1;
+      for (const wait of [...RETRY_MS, last, last]) {
+        await end('unexpected');
+        expect(editor.getSaveState()).toBe('failed');
+        jest.advanceTimersByTime(wait - 1);
+        expect(component.save).toHaveBeenCalledTimes(tries);
+        jest.advanceTimersByTime(1);
+        tries += 1;
+        expect(component.save).toHaveBeenCalledTimes(tries);
+      }
+      await end();
+      expect(editor.getSaveState()).toBe('saved');
     });
-    const editor = new Editor(component as unknown as MindplotWebComponent);
-    return { editor, fire, order };
-  };
 
-  it('is kept by an explicit save', async () => {
-    const { editor, order } = build();
-    await editor.save(true);
-    expect(order).toEqual(['commit', 'save']);
+    it.each(['auth', 'forbidden'])('stops when it is no use: %s', async (errorType) => {
+      const { editor, component, change, end } = current;
+      change();
+      jest.advanceTimersByTime(AUTOSAVE_MS);
+      await end(errorType);
+      expect(editor.getSaveState()).toBe('stopped');
+      jest.runAllTimers();
+      expect(component.save).toHaveBeenCalledTimes(1);
+      expect(closePage()).toBe(true);
+    });
+
+    it('waits for a conflict to be solved, and then saves at once', async () => {
+      const { editor, component, change, end } = current;
+      change();
+      jest.advanceTimersByTime(AUTOSAVE_MS);
+      await end('conflict');
+      expect(editor.getSaveState()).toBe('failed');
+      jest.runAllTimers();
+      expect(component.save).toHaveBeenCalledTimes(1);
+
+      editor.retrySave();
+      expect(component.save).toHaveBeenCalledTimes(2);
+      await end();
+      expect(editor.getSaveState()).toBe('saved');
+    });
+
+    it('saves nothing of a map that is only shown', () => {
+      const shown = create({ saves: false });
+      shown.change();
+      jest.runAllTimers();
+      closePage();
+      hidePage();
+      expect(shown.component.save).not.toHaveBeenCalled();
+    });
+
+    it('says that nothing more is saved of a copy that was given up', () => {
+      const { editor, component, change } = current;
+      change();
+      editor.abandonChanges();
+      expect(editor.getSaveState()).toBe('stopped');
+      expect(component.disableSaving).toHaveBeenCalled();
+      jest.runAllTimers();
+      expect(closePage()).toBe(false);
+      expect(component.save).not.toHaveBeenCalled();
+    });
   });
 
-  it('is kept by the save as the page closes', () => {
-    const { editor, order } = build();
-    editor.registerEvents(
-      jest.fn(),
-      { isHidden: () => false } as unknown as Capability,
-      {} as WidgetBuilder,
-    );
-    window.dispatchEvent(new Event('beforeunload'));
-    expect(order).toEqual(['commit', 'save']);
-    editor.dispose();
+  describe('while the server does it', () => {
+    it('sends no save, and is saved once the server says so', () => {
+      const { editor, component, map, change } = current;
+      change();
+      editor.setSaver('server');
+      change();
+      jest.runAllTimers();
+      expect(component.save).not.toHaveBeenCalled();
+      expect(editor.getSaveState()).toBe('saving');
+
+      editor.confirmSaved(2, 'v2');
+      expect(component.confirmSaved).toHaveBeenCalledWith(2, 'v2');
+      expect(editor.getSaveState()).toBe('saved');
+      expect(map.saved).toBe(2);
+    });
+
+    it('goes back to this browser with what is not saved', () => {
+      const { editor, component, change } = current;
+      editor.setSaver('server');
+      change();
+      editor.setSaver('unreachable');
+      expect(editor.getSaveState()).toBe('failed');
+      editor.setSaver('browser');
+      expect(editor.getSaveState()).toBe('saving');
+      jest.advanceTimersByTime(AUTOSAVE_MS);
+      expect(component.save).toHaveBeenCalledTimes(1);
+    });
+
+    it('does not take for a failure the save refused as the server began', async () => {
+      const { editor, change, end } = current;
+      change();
+      jest.advanceTimersByTime(AUTOSAVE_MS);
+      editor.setSaver('server');
+      await end('conflict');
+      expect(editor.getSaveState()).toBe('saving');
+    });
+
+    it('asks before closing only when the server does not answer', async () => {
+      const { editor, map, change } = current;
+      editor.setSaver('server');
+      map.pending = 1;
+      change();
+      expect(closePage()).toBe(false);
+      jest.advanceTimersByTime(2001);
+      expect(closePage()).toBe(true);
+
+      map.pending = 0;
+      await editor.acceptActions([]);
+      expect(closePage()).toBe(false);
+      editor.setSaver('unreachable');
+      expect(closePage()).toBe(true);
+    });
   });
 
-  it('is left to the user by the autosave, which does not close the text box', () => {
-    jest.useFakeTimers();
-    const { editor, fire, order } = build();
-    editor.registerEvents(
-      jest.fn(),
-      { isHidden: () => false } as unknown as Capability,
-      {} as WidgetBuilder,
-    );
-    fire('modelUpdate');
-    jest.advanceTimersByTime(15000);
-    expect(order).toEqual(['save']);
-    editor.dispose();
-    jest.useRealTimers();
+  describe('as the page goes away', () => {
+    it('saves at once, and asks nothing when the save outlives the page', () => {
+      const { component, designer, change } = current;
+      change();
+      expect(closePage()).toBe(false);
+      expect(designer.commitTextEdit).toHaveBeenCalled();
+      expect(component.save).toHaveBeenCalledWith(URGENT);
+    });
+
+    it('asks when the save may be lost, or is failing', async () => {
+      const { map, change, end } = current;
+      change();
+      map.safeToLeave = false;
+      expect(closePage()).toBe(true);
+      await end();
+      expect(closePage()).toBe(false);
+
+      map.safeToLeave = true;
+      change();
+      jest.advanceTimersByTime(AUTOSAVE_MS);
+      await end('unexpected');
+      expect(closePage()).toBe(true);
+    });
+
+    it('saves as the page is hidden, without closing what is being typed', () => {
+      const { component, designer, change } = current;
+      change();
+      hidePage();
+      expect(component.save).toHaveBeenCalledWith(URGENT);
+      expect(designer.commitTextEdit).not.toHaveBeenCalled();
+    });
+
+    it('puts on the map first what is typed outside it', async () => {
+      const { editor, component, change } = current;
+      const order: string[] = [];
+      component.save.mockImplementation(async () => void order.push('save'));
+      const remove = editor.addPendingEdit(() => {
+        order.push('commit');
+        change();
+      });
+      closePage();
+      expect(order).toEqual(['commit', 'save']);
+      await flushPromises();
+
+      remove();
+      editor.addPendingEdit(() => {
+        throw new Error('gone');
+      });
+      closePage();
+      expect(order).toEqual(['commit', 'save', 'save']);
+    });
+
+    it('ends a flush only once it is saved, and never rejects', async () => {
+      const { editor, change, end } = current;
+      change();
+      const flushed = jest.fn();
+      void editor.flushPendingChangesOnce().then(flushed);
+      void editor.flushPendingChangesOnce();
+      await flushPromises();
+      expect(flushed).not.toHaveBeenCalled();
+      await end('unexpected');
+      expect(flushed).toHaveBeenCalled();
+    });
+
+    it('listens once, although the events are registered again', () => {
+      const { component, register, change } = current;
+      register();
+      change();
+      closePage();
+      expect(component.save).toHaveBeenCalledTimes(1);
+    });
+  });
+
+  describe('once the editor is closed', () => {
+    it('saves nothing more when there is nothing pending', async () => {
+      const { editor, component, designer } = current;
+      await editor.loadMindmap('1', {} as never, {} as WidgetBuilder);
+      editor.dispose();
+      editor.dispose();
+      expect(designer.dispose).toHaveBeenCalledTimes(1);
+      jest.runAllTimers();
+      closePage();
+      expect(component.save).not.toHaveBeenCalled();
+    });
+
+    it('goes on until the last changes are saved', async () => {
+      const { editor, component, change, end } = current;
+      change();
+      void editor.flushPendingChangesOnce();
+      editor.dispose();
+      await end('unexpected');
+      expect(closePage()).toBe(true);
+      await end();
+      expect(editor.getSaveState()).toBe('saved');
+      const { length } = component.save.mock.calls;
+      expect(closePage()).toBe(false);
+      jest.runAllTimers();
+      expect(component.save).toHaveBeenCalledTimes(length);
+    });
+
+    it('saves what is pending before it stops, for the server to replace the map', async () => {
+      const { editor, component, change, end } = current;
+      change();
+      const stopped = editor.stopSaving();
+      await end();
+      await stopped;
+      expect(component.save).toHaveBeenCalledTimes(1);
+      change();
+      jest.runAllTimers();
+      expect(closePage()).toBe(false);
+      expect(component.save).toHaveBeenCalledTimes(1);
+    });
   });
 });

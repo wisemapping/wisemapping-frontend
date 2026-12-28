@@ -409,8 +409,9 @@ describe('Designer relationship style operations', () => {
 
     dispatcher.changeRelationshipColor([relationship], '#ff0000');
     expect(harness.save()).toEqual(afterDelete);
+    // It is not a step: the one to undo is the delete.
     harness.designer.undo();
-    expect(harness.save()).toEqual(afterDelete);
+    expect(harness.designer.getModel().getRelationships()).toHaveLength(1);
   });
 });
 

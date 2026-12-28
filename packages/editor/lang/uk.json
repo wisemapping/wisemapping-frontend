@@ -32,9 +32,6 @@
   "appbar.tooltip-redo": {
     "defaultMessage": "Повторити"
   },
-  "appbar.tooltip-save": {
-    "defaultMessage": "Зберегти"
-  },
   "appbar.tooltip-shared": {
     "defaultMessage": "Поділитися для співпраці"
   },
@@ -259,9 +256,6 @@
   },
   "shortcut-help-pane.redo": {
     "defaultMessage": "Повторити редагування"
-  },
-  "shortcut-help-pane.save-changes": {
-    "defaultMessage": "Зберегти зміни"
   },
   "shortcut-help-pane.select-all-topics": {
     "defaultMessage": "Вибрати всі теми"
@@ -1054,5 +1048,32 @@
   },
   "outline-editor.has-map-link": {
     "defaultMessage": "Має посилання на карту розуму"
+  },
+  "save-status.saved": {
+    "defaultMessage": "Збережено"
+  },
+  "save-status.saving": {
+    "defaultMessage": "Збереження…"
+  },
+  "save-status.failed": {
+    "defaultMessage": "Не збережено, повторна спроба"
+  },
+  "save-status.stopped": {
+    "defaultMessage": "Не збережено"
+  },
+  "save-status.keep-open": {
+    "defaultMessage": "Останні зміни є лише на цій сторінці. Не закривайте її."
+  },
+  "save-status.automatic": {
+    "defaultMessage": "Зміни зберігаються автоматично"
+  },
+  "collaboration.viewing-shared": {
+    "defaultMessage": "Ви можете переглядати цю карту. Зміни з'являються тут одразу."
+  },
+  "collaboration.change-undone": {
+    "defaultMessage": "Вашу останню зміну скасовано: хтось інший змінював ту саму частину карти."
+  },
+  "collaboration.change-too-large": {
+    "defaultMessage": "Вашу останню зміну скасовано: вона завелика, поки карта відкрита в інших людей."
   }
 }

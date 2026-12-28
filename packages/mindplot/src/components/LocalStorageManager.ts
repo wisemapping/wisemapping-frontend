@@ -16,7 +16,7 @@
  *   limitations under the License.
  */
 import type { SaveEvents } from './PersistenceManager';
-import PersistenceManager, { MAP_VERSION_HEADER } from './PersistenceManager';
+import PersistenceManager, { MAP_SEQUENCE_HEADER, MAP_VERSION_HEADER } from './PersistenceManager';
 import { AjaxUtils } from './util/AjaxUtils';
 
 class LocalStorageManager extends PersistenceManager {
@@ -29,6 +29,8 @@ class LocalStorageManager extends PersistenceManager {
   private jwtToken: string | undefined;
 
   private _mapVersion: string | undefined;
+
+  private _mapSequence: string | undefined;
 
   constructor(
     documentUrl: string,
@@ -48,13 +50,15 @@ class LocalStorageManager extends PersistenceManager {
     return this._mapVersion;
   }
 
-  saveMapXml(
-    mapId: string,
-    mapDoc: Document,
-    _pref: string,
-    _saveHistory: boolean,
-    events?: SaveEvents,
-  ): void {
+  override setMapVersion(version: string | undefined): void {
+    this._mapVersion = version;
+  }
+
+  override getMapSequence(): string | undefined {
+    return this._mapSequence;
+  }
+
+  saveMapXml(mapId: string, mapDoc: Document, _pref: string, events?: SaveEvents): void {
     if (!this.readOnly) {
       const mapXml = new XMLSerializer().serializeToString(mapDoc);
       localStorage.setItem(`${mapId}-xml`, mapXml);
@@ -118,6 +122,7 @@ class LocalStorageManager extends PersistenceManager {
             throw new Error(`load error: ${response.status}, ${response.statusText}`);
           }
           this._mapVersion = response.headers?.get(MAP_VERSION_HEADER) ?? undefined;
+          this._mapSequence = response.headers?.get(MAP_SEQUENCE_HEADER) ?? undefined;
           return response.text();
         })
         .then((xmlStr) => AjaxUtils.parseXML(xmlStr));

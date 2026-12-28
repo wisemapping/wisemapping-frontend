@@ -47,15 +47,8 @@ class DragTopicCommand extends Command {
     const topic = commandContext.findTopic(this._topicsId);
     topic.setVisibility(false);
 
-    // Save old position ...
-    const origParentTopic = topic.getOutgoingConnectedTopic();
-
-    // In this case, topics are positioned using order ...
-    const origOrder = topic.getOrder();
-    const origPosition = topic.getPosition();
-
     // Disconnect topic ..
-    if (origParentTopic) {
+    if (topic.getOutgoingConnectedTopic()) {
       commandContext.disconnect(topic);
     }
 
@@ -74,17 +67,7 @@ class DragTopicCommand extends Command {
       commandContext.connect(topic, parentTopic);
     }
 
-    // Backup old parent id ...
-    this._parentId = origParentTopic?.getId();
     topic.setVisibility(true);
-
-    // Store for undo ...
-    this._order = origOrder;
-    this._position = origPosition;
-  }
-
-  undoExecute(commandContext: CommandContext): void {
-    this.execute(commandContext);
   }
 }
 

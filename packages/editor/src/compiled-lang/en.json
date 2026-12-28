@@ -95,12 +95,6 @@
       "value": "Rename"
     }
   ],
-  "appbar.tooltip-save": [
-    {
-      "type": 0,
-      "value": "Save"
-    }
-  ],
   "appbar.tooltip-shared": [
     {
       "type": 0,
@@ -231,6 +225,18 @@
     {
       "type": 0,
       "value": "Nobody else is editing, so you can edit this map now."
+    }
+  ],
+  "collaboration.change-too-large": [
+    {
+      "type": 0,
+      "value": "Your last change was undone: it is too large while other people have the map open."
+    }
+  ],
+  "collaboration.change-undone": [
+    {
+      "type": 0,
+      "value": "Your last change was undone: somebody else was changing the same part of the map."
     }
   ],
   "collaboration.editing": [
@@ -409,6 +415,12 @@
     {
       "type": 0,
       "value": "Viewing"
+    }
+  ],
+  "collaboration.viewing-shared": [
+    {
+      "type": 0,
+      "value": "You can view this map. Changes appear here as they are made."
     }
   ],
   "collaboration.you": [
@@ -1461,6 +1473,42 @@
       "value": "Underline"
     }
   ],
+  "save-status.automatic": [
+    {
+      "type": 0,
+      "value": "Changes are saved automatically"
+    }
+  ],
+  "save-status.failed": [
+    {
+      "type": 0,
+      "value": "Not saved, retrying"
+    }
+  ],
+  "save-status.keep-open": [
+    {
+      "type": 0,
+      "value": "Your last changes are only on this page. Keep it open."
+    }
+  ],
+  "save-status.saved": [
+    {
+      "type": 0,
+      "value": "Saved"
+    }
+  ],
+  "save-status.saving": [
+    {
+      "type": 0,
+      "value": "Saving…"
+    }
+  ],
+  "save-status.stopped": [
+    {
+      "type": 0,
+      "value": "Not saved"
+    }
+  ],
   "shortcut-help-pane.action": [
     {
       "type": 0,
@@ -1801,12 +1849,6 @@
     {
       "type": 0,
       "value": "Redo edition"
-    }
-  ],
-  "shortcut-help-pane.save-changes": [
-    {
-      "type": 0,
-      "value": "Save changes"
     }
   ],
   "shortcut-help-pane.select-all-topics": [

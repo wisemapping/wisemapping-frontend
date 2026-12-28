@@ -317,7 +317,6 @@ test.describe('Outline', () => {
     await editRow(page, 'Online');
     await page.keyboard.press('Enter');
     await page.keyboard.type('Saved from the outline');
-    await page.keyboard.press('ControlOrMeta+s');
 
     await page.reload();
     await expect(row(page, 'Saved from the outline')).toHaveAttribute('aria-level', '3');

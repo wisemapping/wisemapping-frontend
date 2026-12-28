@@ -95,12 +95,6 @@
       "value": "重命名"
     }
   ],
-  "appbar.tooltip-save": [
-    {
-      "type": 0,
-      "value": "保存"
-    }
-  ],
   "appbar.tooltip-shared": [
     {
       "type": 0,
@@ -231,6 +225,18 @@
     {
       "type": 0,
       "value": "没有其他人在编辑，您现在可以编辑此脑图。"
+    }
+  ],
+  "collaboration.change-too-large": [
+    {
+      "type": 0,
+      "value": "您最近的更改已撤销：其他人打开此导图时，该更改过大。"
+    }
+  ],
+  "collaboration.change-undone": [
+    {
+      "type": 0,
+      "value": "您最近的更改已撤销：其他人正在更改导图的同一部分。"
     }
   ],
   "collaboration.editing": [
@@ -387,6 +393,12 @@
     {
       "type": 0,
       "value": "正在查看"
+    }
+  ],
+  "collaboration.viewing-shared": [
+    {
+      "type": 0,
+      "value": "您可以查看此导图。更改会实时显示在这里。"
     }
   ],
   "collaboration.you": [
@@ -1447,6 +1459,42 @@
       "value": "下划线"
     }
   ],
+  "save-status.automatic": [
+    {
+      "type": 0,
+      "value": "更改会自动保存"
+    }
+  ],
+  "save-status.failed": [
+    {
+      "type": 0,
+      "value": "未保存，正在重试"
+    }
+  ],
+  "save-status.keep-open": [
+    {
+      "type": 0,
+      "value": "您最近的更改仅在此页面上，请不要关闭。"
+    }
+  ],
+  "save-status.saved": [
+    {
+      "type": 0,
+      "value": "已保存"
+    }
+  ],
+  "save-status.saving": [
+    {
+      "type": 0,
+      "value": "正在保存…"
+    }
+  ],
+  "save-status.stopped": [
+    {
+      "type": 0,
+      "value": "未保存"
+    }
+  ],
   "shortcut-help-pane.action": [
     {
       "type": 0,
@@ -1787,12 +1835,6 @@
     {
       "type": 0,
       "value": "重做编辑"
-    }
-  ],
-  "shortcut-help-pane.save-changes": [
-    {
-      "type": 0,
-      "value": "保存更改"
     }
   ],
   "shortcut-help-pane.select-all-topics": [

@@ -31,6 +31,7 @@ import SearchIcon from '@mui/icons-material/Search';
 import { DesignerKeyboard, mapIdOfUrl, mapUrlOf } from '@wisemapping/mindplot';
 import type NodeProperty from '../../../../classes/model/node-property';
 import type { LinkableMap, MapLinks } from '../../../../types/MapLinks';
+import { useTopicWork } from '../../../collaboration/useTopicWork';
 import Input from '../../input';
 import SaveAndDelete from '../save-and-delete';
 import { CurrentMap, MapsArea, MapsList, MapsMessage } from './styled';
@@ -51,6 +52,9 @@ const MapPicker = ({ mapLinks, urlModel, closeModal }: MapPickerProps): ReactEle
   const intl = useIntl();
   const [loaded, setLoaded] = useState<LoadedMaps>({ status: 'loading' });
   const [query, setQuery] = useState('');
+
+  const [topicId] = useState(() => urlModel.topicId?.());
+  const goOn = useTopicWork('link', topicId, { finish: closeModal, cancel: closeModal });
 
   const currentUrl = urlModel.getValue() ?? '';
   const currentId = mapIdOfUrl(currentUrl);
@@ -221,7 +225,10 @@ const MapPicker = ({ mapLinks, urlModel, closeModal }: MapPickerProps): ReactEle
         fullWidth
         size="small"
         value={query}
-        onChange={(event) => setQuery(event.target.value)}
+        onChange={(event) => {
+          setQuery(event.target.value);
+          goOn();
+        }}
         onKeyDown={handleKeyDown}
         placeholder={searchLabel}
         slotProps={{

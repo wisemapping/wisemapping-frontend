@@ -63,15 +63,30 @@ class BootstrapPersistenceManager extends PersistenceManager {
     mapId: string,
     mapXml: Document,
     pref?: string,
-    saveHistory?: boolean,
     events?: SaveEvents,
     options?: SaveOptions,
   ): void {
-    this.wrappedManager.saveMapXml(mapId, mapXml, pref, saveHistory, events, options);
+    this.wrappedManager.saveMapXml(mapId, mapXml, pref, events, options);
   }
 
   override getMapVersion(): string | undefined {
     return this.wrappedManager.getMapVersion();
+  }
+
+  override setMapVersion(version: string | undefined): void {
+    this.wrappedManager.setMapVersion(version);
+  }
+
+  override getMapSequence(): string | undefined {
+    return this.wrappedManager.getMapSequence();
+  }
+
+  override settle(): Promise<void> {
+    return this.wrappedManager.settle();
+  }
+
+  override isSafeToLeave(): boolean {
+    return this.wrappedManager.isSafeToLeave();
   }
 
   override discardPendingSaves(): void {

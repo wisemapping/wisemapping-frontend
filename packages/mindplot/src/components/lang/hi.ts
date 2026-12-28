@@ -20,8 +20,8 @@ import type { LocaleMessages } from './en';
 
 const HI: LocaleMessages = {
   LOADING: 'लोड हो रहा है ..',
-  SAVING: 'सहेजा जा रहा है ...',
-  SAVE_COMPLETE: 'सहेजना पूरा हो गया',
+  TOPIC_IN_USE: '{name} इस विषय पर काम कर रहे हैं। उनके पूरा करने के बाद फिर कोशिश करें।',
+  UNDO_NOT_POSSIBLE: 'यह बदलाव वापस नहीं लिया जा सकता: बाद में किसी और ने इसे बदल दिया।',
   ZOOM_IN_ERROR: 'ज़ूम बहुत अधिक है।',
   ZOOM_ERROR: 'अधिक ज़ूम नहीं किया जा सकता।',
   ONLY_ONE_TOPIC_MUST_BE_SELECTED: 'विषय नहीं बनाया जा सका। केवल एक विषय का चयन किया जाना चाहिए।',

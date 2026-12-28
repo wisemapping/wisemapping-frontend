@@ -18,17 +18,14 @@
 import { $assert } from '../util/assert';
 import Command from '../Command';
 import type CommandContext from '../CommandContext';
-import type FeatureModel from '../model/FeatureModel';
 
 class RemoveFeatureFromTopicCommand extends Command {
   private _topicId: number;
 
   private _featureId: number;
 
-  private _oldFeature: FeatureModel | undefined;
-
   /**
-   * @classdesc This command handles do/undo of removing a feature from a topic, e.g. an icon or
+   * @classdesc This command removes a feature from a topic, e.g. an icon or
    * a note. For a reference of existing features, refer to {@link mindplot.TopicFeature}.
    */
   constructor(topicId: number, featureId: number) {
@@ -38,7 +35,6 @@ class RemoveFeatureFromTopicCommand extends Command {
     super();
     this._topicId = topicId;
     this._featureId = featureId;
-    this._oldFeature = undefined;
   }
 
   /**
@@ -47,20 +43,7 @@ class RemoveFeatureFromTopicCommand extends Command {
   execute(commandContext: CommandContext): void {
     const topic = commandContext.findTopic(this._topicId);
     const feature = topic.findFeatureById(this._featureId);
-    this._oldFeature = feature;
     topic.removeFeature(feature);
-  }
-
-  /**
-   * Overrides abstract parent method
-   * @see {@link mindplot.Command.undoExecute}
-   */
-  undoExecute(commandContext: CommandContext) {
-    const topic = commandContext.findTopic(this._topicId);
-    // execute() keeps the feature it removed, before it can be undone.
-    if (this._oldFeature) {
-      topic.addFeature(this._oldFeature);
-    }
   }
 }
 

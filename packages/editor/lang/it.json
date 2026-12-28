@@ -32,9 +32,6 @@
   "appbar.tooltip-redo": {
     "defaultMessage": "Ripeti"
   },
-  "appbar.tooltip-save": {
-    "defaultMessage": "Salva"
-  },
   "appbar.tooltip-shared": {
     "defaultMessage": "Condividi per collaborazione"
   },
@@ -256,9 +253,6 @@
   },
   "shortcut-help-pane.redo": {
     "defaultMessage": "Ripeti modifica"
-  },
-  "shortcut-help-pane.save-changes": {
-    "defaultMessage": "Salva modifiche"
   },
   "shortcut-help-pane.select-all-topics": {
     "defaultMessage": "Seleziona tutti gli argomenti"
@@ -1054,5 +1048,32 @@
   },
   "outline-editor.has-map-link": {
     "defaultMessage": "Ha un link a una mappa mentale"
+  },
+  "save-status.saved": {
+    "defaultMessage": "Salvato"
+  },
+  "save-status.saving": {
+    "defaultMessage": "Salvataggio…"
+  },
+  "save-status.failed": {
+    "defaultMessage": "Non salvato, nuovo tentativo"
+  },
+  "save-status.stopped": {
+    "defaultMessage": "Non salvato"
+  },
+  "save-status.keep-open": {
+    "defaultMessage": "Le tue ultime modifiche sono solo in questa pagina. Tienila aperta."
+  },
+  "save-status.automatic": {
+    "defaultMessage": "Le modifiche vengono salvate automaticamente"
+  },
+  "collaboration.viewing-shared": {
+    "defaultMessage": "Puoi visualizzare questa mappa. Le modifiche appaiono qui man mano che vengono fatte."
+  },
+  "collaboration.change-undone": {
+    "defaultMessage": "La tua ultima modifica è stata annullata: qualcun altro stava modificando la stessa parte della mappa."
+  },
+  "collaboration.change-too-large": {
+    "defaultMessage": "La tua ultima modifica è stata annullata: è troppo grande mentre altre persone hanno la mappa aperta."
   }
 }

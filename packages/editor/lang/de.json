@@ -101,9 +101,6 @@
   "appbar.tooltip-redo": {
     "defaultMessage": "Wiederholen"
   },
-  "appbar.tooltip-save": {
-    "defaultMessage": "Speichern"
-  },
   "appbar.tooltip-shared": {
     "defaultMessage": "Teilen mit anderen"
   },
@@ -238,9 +235,6 @@
   },
   "shortcut-help-pane.redo": {
     "defaultMessage": "Änderung wiederherstellen"
-  },
-  "shortcut-help-pane.save-changes": {
-    "defaultMessage": "Änderungen speichern"
   },
   "shortcut-help-pane.select-all-topics": {
     "defaultMessage": "Alle Themen auswählen"
@@ -1054,5 +1048,32 @@
   },
   "outline-editor.has-map-link": {
     "defaultMessage": "Hat einen Link zu einer Mindmap"
+  },
+  "save-status.saved": {
+    "defaultMessage": "Gespeichert"
+  },
+  "save-status.saving": {
+    "defaultMessage": "Wird gespeichert…"
+  },
+  "save-status.failed": {
+    "defaultMessage": "Nicht gespeichert, neuer Versuch"
+  },
+  "save-status.stopped": {
+    "defaultMessage": "Nicht gespeichert"
+  },
+  "save-status.keep-open": {
+    "defaultMessage": "Deine letzten Änderungen sind nur auf dieser Seite. Lass sie geöffnet."
+  },
+  "save-status.automatic": {
+    "defaultMessage": "Änderungen werden automatisch gespeichert"
+  },
+  "collaboration.viewing-shared": {
+    "defaultMessage": "Du kannst diese Mindmap ansehen. Änderungen erscheinen hier, sobald sie gemacht werden."
+  },
+  "collaboration.change-undone": {
+    "defaultMessage": "Deine letzte Änderung wurde rückgängig gemacht: Jemand anderes hat denselben Teil der Mindmap geändert."
+  },
+  "collaboration.change-too-large": {
+    "defaultMessage": "Deine letzte Änderung wurde rückgängig gemacht, weil sie zu groß ist, solange andere die Mindmap geöffnet haben."
   }
 }

@@ -32,9 +32,6 @@
   "appbar.tooltip-redo": {
     "defaultMessage": "やり直し"
   },
-  "appbar.tooltip-save": {
-    "defaultMessage": "保存"
-  },
   "appbar.tooltip-shared": {
     "defaultMessage": "コラボレーション用に共有"
   },
@@ -256,9 +253,6 @@
   },
   "shortcut-help-pane.redo": {
     "defaultMessage": "編集をやり直し"
-  },
-  "shortcut-help-pane.save-changes": {
-    "defaultMessage": "変更を保存"
   },
   "shortcut-help-pane.select-all-topics": {
     "defaultMessage": "すべてのトピックを選択"
@@ -1054,5 +1048,32 @@
   },
   "outline-editor.has-map-link": {
     "defaultMessage": "マインドマップへのリンクあり"
+  },
+  "save-status.saved": {
+    "defaultMessage": "保存済み"
+  },
+  "save-status.saving": {
+    "defaultMessage": "保存中…"
+  },
+  "save-status.failed": {
+    "defaultMessage": "未保存、再試行中"
+  },
+  "save-status.stopped": {
+    "defaultMessage": "未保存"
+  },
+  "save-status.keep-open": {
+    "defaultMessage": "最後の変更はこのページにしかありません。開いたままにしてください。"
+  },
+  "save-status.automatic": {
+    "defaultMessage": "変更は自動的に保存されます"
+  },
+  "collaboration.viewing-shared": {
+    "defaultMessage": "このマップは閲覧できます。変更は行われるとすぐにここに表示されます。"
+  },
+  "collaboration.change-undone": {
+    "defaultMessage": "最後の変更は取り消されました。他の人がマップの同じ部分を変更していました。"
+  },
+  "collaboration.change-too-large": {
+    "defaultMessage": "最後の変更は取り消されました。他の人がマップを開いている間は大きすぎます。"
   }
 }

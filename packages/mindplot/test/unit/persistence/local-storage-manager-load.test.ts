@@ -62,6 +62,19 @@ describe('LocalStorageManager loading', () => {
     expect(manager.getMapVersion()).toBe('v2');
   });
 
+  it('knows where the map is in the changes of those who edit it together', async () => {
+    const manager = new LocalStorageManager('/maps/{id}.xml', false, undefined);
+    const headers = new Map([['X-Map-Sequence', '5:12']]);
+    fetchMock.mockResolvedValueOnce({ ...ok(MAP_XML), headers });
+    await manager.load('m1');
+    expect(manager.getMapSequence()).toBe('5:12');
+    await manager.load('m1');
+    expect(manager.getMapSequence()).toBeUndefined();
+
+    manager.setMapVersion('v3');
+    expect(manager.getMapVersion()).toBe('v3');
+  });
+
   it('sends the token as a bearer authorization', async () => {
     const manager = new LocalStorageManager('/maps/{id}.xml', false, 'tok');
     await manager.load('m1');
