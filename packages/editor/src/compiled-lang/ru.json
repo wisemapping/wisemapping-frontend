@@ -1131,6 +1131,88 @@
       "value": "Адрес недействителен"
     }
   ],
+  "link.kind-map": [
+    {
+      "type": 0,
+      "value": "Интеллект-карта"
+    }
+  ],
+  "link.kind-url": [
+    {
+      "type": 0,
+      "value": "Веб-адрес"
+    }
+  ],
+  "link.kinds": [
+    {
+      "type": 0,
+      "value": "На что ссылаться"
+    }
+  ],
+  "link.maps-failed": [
+    {
+      "type": 0,
+      "value": "Не удалось загрузить ваши интеллект-карты. Повторите попытку позже."
+    }
+  ],
+  "link.maps-list": [
+    {
+      "type": 0,
+      "value": "Ваши интеллект-карты"
+    }
+  ],
+  "link.maps-loading": [
+    {
+      "type": 0,
+      "value": "Загрузка ваших интеллект-карт"
+    }
+  ],
+  "link.maps-more": [
+    {
+      "type": 0,
+      "value": "Показано "
+    },
+    {
+      "type": 1,
+      "value": "count"
+    },
+    {
+      "type": 0,
+      "value": " из "
+    },
+    {
+      "type": 1,
+      "value": "total"
+    },
+    {
+      "type": 0,
+      "value": ". Остальные можно найти поиском."
+    }
+  ],
+  "link.maps-no-match": [
+    {
+      "type": 0,
+      "value": "Нет интеллект-карт с таким текстом в названии."
+    }
+  ],
+  "link.maps-none": [
+    {
+      "type": 0,
+      "value": "У вас нет других интеллект-карт для ссылки."
+    }
+  ],
+  "link.maps-search": [
+    {
+      "type": 0,
+      "value": "Поиск по вашим интеллект-картам"
+    }
+  ],
+  "link.open-map": [
+    {
+      "type": 0,
+      "value": "Открыть связанную интеллект-карту в новой вкладке"
+    }
+  ],
   "link.placeholder": [
     {
       "type": 0,
@@ -1185,6 +1267,12 @@
     {
       "type": 0,
       "value": "Есть ссылка"
+    }
+  ],
+  "outline-editor.has-map-link": [
+    {
+      "type": 0,
+      "value": "Есть ссылка на интеллект-карту"
     }
   ],
   "outline-editor.hint-enter": [

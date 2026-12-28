@@ -461,6 +461,39 @@
   "link.help_text": {
     "defaultMessage": "Address is not valid"
   },
+  "link.kind-map": {
+    "defaultMessage": "Mind map"
+  },
+  "link.kind-url": {
+    "defaultMessage": "Web address"
+  },
+  "link.kinds": {
+    "defaultMessage": "What to link to"
+  },
+  "link.maps-failed": {
+    "defaultMessage": "Your mind maps could not be loaded. Try again later."
+  },
+  "link.maps-list": {
+    "defaultMessage": "Your mind maps"
+  },
+  "link.maps-loading": {
+    "defaultMessage": "Loading your mind maps"
+  },
+  "link.maps-more": {
+    "defaultMessage": "Showing {count} of {total}. Search to find the rest."
+  },
+  "link.maps-no-match": {
+    "defaultMessage": "No mind map has that in its title."
+  },
+  "link.maps-none": {
+    "defaultMessage": "You have no other mind maps to link to."
+  },
+  "link.maps-search": {
+    "defaultMessage": "Search your mind maps"
+  },
+  "link.open-map": {
+    "defaultMessage": "Open the linked mind map in a new tab"
+  },
   "link.placeholder": {
     "defaultMessage": "https://www.example.com"
   },
@@ -484,6 +517,9 @@
   },
   "outline-editor.has-link": {
     "defaultMessage": "Has a link"
+  },
+  "outline-editor.has-map-link": {
+    "defaultMessage": "Has a link to a mind map"
   },
   "outline-editor.hint-enter": {
     "defaultMessage": "<key>Enter</key> to create topics"

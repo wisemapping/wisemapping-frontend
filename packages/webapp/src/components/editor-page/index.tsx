@@ -34,6 +34,7 @@ import { useFetchAccount } from '../../classes/middleware';
 import { trackPageView } from '../../utils/analytics';
 import { getMapNodeDeepLink } from '../../utils/map-urls';
 import { useTheme as useMuiTheme } from '@mui/material/styles';
+import { buildMapLinks } from '../../classes/map-links';
 import MapInfoImpl from '../../classes/editor-map-info';
 import AppConfig from '../../classes/app-config';
 import exampleMap from '../../classes/client/mock-client/example-map.wxml';
@@ -168,6 +169,14 @@ const LoadedEditorPage = ({
   const getDeepLink = useCallback(
     (nodeId: number): string => getMapNodeDeepLink(mapId, nodeId),
     [mapId],
+  );
+
+  // Only someone who can edit the map links its topics.
+  const { editorMode } = editorMetadata;
+  const canEdit = editorMode === 'edition-owner' || editorMode === 'edition-editor';
+  const mapLinks = useMemo(
+    () => (canEdit ? buildMapLinks(mapId, client) : undefined),
+    [canEdit, mapId, client],
   );
 
   // If zoom has been define, overwrite the stored value.
@@ -320,6 +329,7 @@ const LoadedEditorPage = ({
         initialSearchParams={initialSearchParams}
         collaboration={shared?.collaboration}
         getDeepLink={getDeepLink}
+        mapLinks={mapLinks}
         showTour={showTour}
         onTourEnd={handleTourEnd}
         accountConfiguration={

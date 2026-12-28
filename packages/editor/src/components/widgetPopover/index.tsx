@@ -27,6 +27,7 @@ import CloseIcon from '@mui/icons-material/Close';
 import { WidgetBuilder, WidgetEventType } from '@wisemapping/mindplot';
 import { Topic } from '@wisemapping/mindplot';
 import type { Designer } from '@wisemapping/mindplot';
+import { usePopoverFollowsSize } from '../../hooks/usePopoverFollowsSize';
 
 type WidgetPopoverProps = {
   widgetManager: WidgetBuilder;
@@ -55,6 +56,8 @@ export const WidgetPopover = ({
     vertical: 'top',
     horizontal: 'left',
   });
+
+  const { actionRef, contentRef } = usePopoverFollowsSize();
 
   const closeEditor = () => {
     setEvent('none');
@@ -125,6 +128,7 @@ export const WidgetPopover = ({
       {isOpen && (
         <Popover
           id="popover"
+          action={actionRef}
           open={isOpen}
           anchorEl={anchorElem}
           onClose={closeEditor}
@@ -171,7 +175,7 @@ export const WidgetPopover = ({
               <CloseIcon fontSize="small" />
             </IconButton>
           </Box>
-          {editorComponent}
+          <div ref={contentRef}>{editorComponent}</div>
         </Popover>
       )}
     </>

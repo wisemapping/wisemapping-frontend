@@ -140,6 +140,22 @@ describe('WidgetBuilder tooltip timing', () => {
     expect(tooltip().style.display).toBe('none');
   });
 
+  it('names what the link opens when it is shown', () => {
+    const { icon, fire } = fakeIcon(rect(0, 0, 10, 10));
+    const link = new LinkModel({ url: 'https://example.org' });
+    new TestWidgetBuilder().createTooltipForLink(topic, link, icon);
+    const title = () => shadowRoot.getElementById('mindplot-svg-tooltip-title')!.textContent;
+
+    fire('mouseenter');
+    jest.advanceTimersByTime(600);
+    expect(title()).toBe('Link');
+
+    link.setUrl('https://app.wisemapping.com/c/maps/1/edit');
+    fire('mouseenter');
+    jest.advanceTimersByTime(600);
+    expect(title()).toBe('Mind map');
+  });
+
   it('builds the tooltip once for every icon', () => {
     hoverLink(rect(0, 0, 10, 10));
     hoverLink(rect(0, 0, 10, 10));

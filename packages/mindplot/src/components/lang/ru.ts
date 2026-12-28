@@ -48,6 +48,7 @@ const RU: LocaleMessages = {
   PLUS_TOOLTIP_CREATE_CHILD: 'Создать дочерний элемент',
   PLUS_TOOLTIP_CREATE_SIBLING: 'Создать родственный элемент',
   LINK: 'Ссылка',
+  MAP_LINK: 'Интеллект-карта',
   NOTE: 'Заметка',
   TASK_PRIORITY: 'Приоритет',
   TASK_DUE: 'Срок',

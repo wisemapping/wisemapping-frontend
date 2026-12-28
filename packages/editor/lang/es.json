@@ -1018,5 +1018,41 @@
   },
   "collaboration.start-editing": {
     "defaultMessage": "Empezar a editar"
+  },
+  "link.kinds": {
+    "defaultMessage": "A qué enlazar"
+  },
+  "link.kind-url": {
+    "defaultMessage": "Dirección web"
+  },
+  "link.kind-map": {
+    "defaultMessage": "Mapa mental"
+  },
+  "link.maps-loading": {
+    "defaultMessage": "Cargando tus mapas mentales"
+  },
+  "link.maps-failed": {
+    "defaultMessage": "No se pudieron cargar tus mapas mentales. Inténtalo de nuevo más tarde."
+  },
+  "link.maps-none": {
+    "defaultMessage": "No tienes otros mapas mentales a los que enlazar."
+  },
+  "link.maps-no-match": {
+    "defaultMessage": "Ningún mapa mental tiene eso en su título."
+  },
+  "link.maps-list": {
+    "defaultMessage": "Tus mapas mentales"
+  },
+  "link.maps-more": {
+    "defaultMessage": "Se muestran {count} de {total}. Busca para encontrar el resto."
+  },
+  "link.maps-search": {
+    "defaultMessage": "Busca en tus mapas mentales"
+  },
+  "link.open-map": {
+    "defaultMessage": "Abrir el mapa mental enlazado en una pestaña nueva"
+  },
+  "outline-editor.has-map-link": {
+    "defaultMessage": "Tiene un enlace a un mapa mental"
   }
 }

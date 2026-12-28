@@ -1131,6 +1131,88 @@
       "value": "Адреса недійсна"
     }
   ],
+  "link.kind-map": [
+    {
+      "type": 0,
+      "value": "Карта розуму"
+    }
+  ],
+  "link.kind-url": [
+    {
+      "type": 0,
+      "value": "Вебадреса"
+    }
+  ],
+  "link.kinds": [
+    {
+      "type": 0,
+      "value": "На що посилатися"
+    }
+  ],
+  "link.maps-failed": [
+    {
+      "type": 0,
+      "value": "Не вдалося завантажити ваші карти розуму. Спробуйте пізніше."
+    }
+  ],
+  "link.maps-list": [
+    {
+      "type": 0,
+      "value": "Ваші карти розуму"
+    }
+  ],
+  "link.maps-loading": [
+    {
+      "type": 0,
+      "value": "Завантаження ваших карт розуму"
+    }
+  ],
+  "link.maps-more": [
+    {
+      "type": 0,
+      "value": "Показано "
+    },
+    {
+      "type": 1,
+      "value": "count"
+    },
+    {
+      "type": 0,
+      "value": " з "
+    },
+    {
+      "type": 1,
+      "value": "total"
+    },
+    {
+      "type": 0,
+      "value": ". Решту можна знайти пошуком."
+    }
+  ],
+  "link.maps-no-match": [
+    {
+      "type": 0,
+      "value": "Немає карт розуму з таким текстом у назві."
+    }
+  ],
+  "link.maps-none": [
+    {
+      "type": 0,
+      "value": "У вас немає інших карт розуму для посилання."
+    }
+  ],
+  "link.maps-search": [
+    {
+      "type": 0,
+      "value": "Пошук у ваших картах розуму"
+    }
+  ],
+  "link.open-map": [
+    {
+      "type": 0,
+      "value": "Відкрити пов’язану карту розуму в новій вкладці"
+    }
+  ],
   "link.placeholder": [
     {
       "type": 0,
@@ -1185,6 +1267,12 @@
     {
       "type": 0,
       "value": "Має посилання"
+    }
+  ],
+  "outline-editor.has-map-link": [
+    {
+      "type": 0,
+      "value": "Має посилання на карту розуму"
     }
   ],
   "outline-editor.hint-enter": [

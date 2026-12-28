@@ -82,6 +82,7 @@ const topic = (id: number, options: StubOptions = {}, children: Topic[] = []): T
           getIconType: () => feature.id,
           getAttributes: () => ({ id: feature.id }),
           getUrl: () => feature.url,
+          isMapLink: () => feature.url?.includes('/c/maps/') ?? false,
         })),
     }),
   } as unknown as Topic;

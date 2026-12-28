@@ -24,6 +24,7 @@ import path from 'path';
 import type Designer from '../../../src/components/Designer';
 import type Topic from '../../../src/components/Topic';
 import type Mindmap from '../../../src/components/model/Mindmap';
+import { mapUrlOf } from '../../../src/components/model/mapLink';
 import PersistenceManager from '../../../src/components/PersistenceManager';
 import AjaxUtils from '../../../src/components/util/AjaxUtils';
 import { buildDesigner, SAMPLE_MAP, type Harness } from '../commands/designer-harness';
@@ -145,6 +146,18 @@ const EDITS: Record<string, (editor: Harness) => void> = {
     actions(e).addFeatureToTopic([1], 'eicon', { id: '🔥' });
     actions(e).addFeatureToTopic([1], 'note', { text: 'A note' });
     actions(e).addFeatureToTopic([3], 'link', { url: 'https://example.org' });
+  },
+  'a link that turns into one to a map': (e) => {
+    const link = () => e.topic(3).getModel().findFeatureByType('link')[0]!;
+    actions(e).addFeatureToTopic([3], 'link', { url: 'https://example.org' });
+    actions(e).changeFeatureToTopic(3, link().getId(), { url: mapUrlOf(42) });
+    expect(e.save()).toContain('url="42"');
+  },
+  'a link to a map that turns into another': (e) => {
+    const link = () => e.topic(3).getModel().findFeatureByType('link')[0]!;
+    actions(e).addFeatureToTopic([3], 'link', { url: mapUrlOf(42) });
+    actions(e).changeFeatureToTopic(3, link().getId(), { url: 'https://example.org' });
+    expect(e.save()).not.toContain('url="42"');
   },
   'a task of a subtopic': (e) => actions(e).changeTaskToTopic([2, 4], { progress: 100 }),
   'a topic added': (e) => {

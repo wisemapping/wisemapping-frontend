@@ -58,6 +58,7 @@ import type {
   ParticipantActivity,
   ParticipantCursor,
 } from './types/Collaboration';
+import type { LinkableMap, MapLinks } from './types/MapLinks';
 import type { TourEnd } from './components/guided-tour';
 
 export type {
@@ -67,6 +68,8 @@ export type {
   EditorActivity,
   ParticipantActivity,
   ParticipantCursor,
+  LinkableMap,
+  MapLinks,
   DesignerView,
   DoneAction,
   PositionType,

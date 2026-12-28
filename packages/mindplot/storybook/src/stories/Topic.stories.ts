@@ -85,6 +85,12 @@ LinkFeature.args = {
   linkText: 'https://www.google.com/',
 };
 
+export const MapLinkFeature = Template.bind({});
+MapLinkFeature.args = {
+  text: 'Map Link Feature',
+  linkText: 'https://app.wisemapping.com/c/maps/1/edit',
+};
+
 export const IconFeature = Template.bind({});
 IconFeature.args = {
   text: 'EIcon Feature\n with multi-line',

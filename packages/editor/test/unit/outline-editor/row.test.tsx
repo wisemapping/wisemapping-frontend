@@ -54,6 +54,7 @@ const ROW: OutlineRow = {
   italic: false,
   iconUrls: [],
   emojis: [],
+  linksToMap: false,
   hasNote: false,
   hasImage: false,
   hasFeatures: false,

@@ -27,6 +27,7 @@ import ToolbarPosition from '../../classes/model/toolbar-position';
 import type ActionConfig from '../../classes/action/action-config';
 import type { ButtonAction, MenuAction } from '../../classes/action/action-config';
 import { useTheme } from '@mui/material/styles';
+import { usePopoverFollowsSize } from '../../hooks/usePopoverFollowsSize';
 import { EDITOR_LAYOUT, EDITOR_Z_INDEX } from '../../theme/layout';
 
 /**
@@ -119,6 +120,7 @@ export const ToolbarSubmenu = ({
 }: ToolbarSubmenuProps): ReactElement => {
   const [uncontrolledOpen, setUncontrolledOpen] = useState(false);
   const itemRef = useRef(null);
+  const { actionRef, contentRef } = usePopoverFollowsSize();
 
   // A submenu is controlled when the configuration supplies both `open` and
   // `onOpenChange`; otherwise it owns its own state as before. Controlled mode
@@ -159,6 +161,7 @@ export const ToolbarSubmenu = ({
       <Popover
         // 'submenu' is not an ARIA role; 'menu' is.
         role="menu"
+        action={actionRef}
         open={open}
         onClose={() => setOpen(false)}
         anchorEl={itemRef.current}
@@ -186,7 +189,7 @@ export const ToolbarSubmenu = ({
           },
         }}
       >
-        <div style={{ display: 'flex' }} onScroll={(e) => e.stopPropagation()}>
+        <div ref={contentRef} style={{ display: 'flex' }} onScroll={(e) => e.stopPropagation()}>
           {configuration.options.map((o, i) => {
             if (o?.visible === false) {
               return null;

@@ -32,6 +32,7 @@ jest.mock('@wisemapping/mindplot', () => ({
     pause: () => pause(),
     resume: () => resume(),
   },
+  mapIdOfUrl: () => undefined,
 }));
 
 beforeEach(() => {

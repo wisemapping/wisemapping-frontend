@@ -1018,5 +1018,41 @@
   },
   "collaboration.start-editing": {
     "defaultMessage": "Почати редагування"
+  },
+  "link.kinds": {
+    "defaultMessage": "На що посилатися"
+  },
+  "link.kind-url": {
+    "defaultMessage": "Вебадреса"
+  },
+  "link.kind-map": {
+    "defaultMessage": "Карта розуму"
+  },
+  "link.maps-loading": {
+    "defaultMessage": "Завантаження ваших карт розуму"
+  },
+  "link.maps-failed": {
+    "defaultMessage": "Не вдалося завантажити ваші карти розуму. Спробуйте пізніше."
+  },
+  "link.maps-none": {
+    "defaultMessage": "У вас немає інших карт розуму для посилання."
+  },
+  "link.maps-no-match": {
+    "defaultMessage": "Немає карт розуму з таким текстом у назві."
+  },
+  "link.maps-list": {
+    "defaultMessage": "Ваші карти розуму"
+  },
+  "link.maps-more": {
+    "defaultMessage": "Показано {count} з {total}. Решту можна знайти пошуком."
+  },
+  "link.maps-search": {
+    "defaultMessage": "Пошук у ваших картах розуму"
+  },
+  "link.open-map": {
+    "defaultMessage": "Відкрити пов’язану карту розуму в новій вкладці"
+  },
+  "outline-editor.has-map-link": {
+    "defaultMessage": "Має посилання на карту розуму"
   }
 }

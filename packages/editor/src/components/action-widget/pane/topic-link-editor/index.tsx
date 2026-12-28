@@ -15,121 +15,104 @@
  *   See the License for the specific language governing permissions and
  *   limitations under the License.
  */
-import { ReactElement, useState } from 'react';
-import NodeProperty from '../../../../classes/model/node-property';
-import Box from '@mui/material/Box';
-import React from 'react';
-import Input from '../../input';
-import Link from '@mui/material/Link';
-import IconButton from '@mui/material/IconButton';
-import SaveAndDelete from '../save-and-delete';
-import OpenInNewOutlinedIcon from '@mui/icons-material/OpenInNewOutlined';
-import CloseIcon from '@mui/icons-material/Close';
+import type { ReactElement } from 'react';
+import { useId, useState } from 'react';
 import { useIntl } from 'react-intl';
+import Tab from '@mui/material/Tab';
+import CloseIcon from '@mui/icons-material/Close';
+import HubOutlinedIcon from '@mui/icons-material/HubOutlined';
+import LinkOutlinedIcon from '@mui/icons-material/LinkOutlined';
+import { mapIdOfUrl } from '@wisemapping/mindplot';
+import type NodeProperty from '../../../../classes/model/node-property';
+import { useMapLinks } from '../../../../contexts/MapLinksContext';
+import type { MapLinks } from '../../../../types/MapLinks';
+import { StyledEditorsTabs } from '../shared/StyledTabs';
+import MapPicker from './map-picker';
+import UrlForm from './url-form';
+import { LinkPanel, LinkTabsBar, PanelCloseButton } from './styled';
 
-/**
- * Url form for toolbar and node contextual editor
- */
-const TopicLinkEditor = (props: {
+type TopicLinkEditorProps = {
   closeModal: () => void;
   urlModel: NodeProperty<string | undefined>;
-}): ReactElement => {
-  const [url, setUrl] = useState<string>(props.urlModel.getValue() || '');
+  /** The panel is in a frame that has its own close button. */
+  hideClose?: boolean;
+};
+
+type LinkKind = 'url' | 'map';
+
+/** Links to a web address, or to one of the user's maps: it opens on the kind the topic has. */
+const LinkKinds = ({
+  mapLinks,
+  hideClose = false,
+  ...form
+}: TopicLinkEditorProps & { mapLinks: MapLinks }): ReactElement => {
   const intl = useIntl();
-
-  const submitHandler = () => {
-    if (checkURL(url)) {
-      props.closeModal();
-      props.urlModel.setValue(url);
-    }
-  };
-
-  const keyDownHandler = (event: React.KeyboardEvent) => {
-    if (event.key === 'Enter') {
-      event.preventDefault();
-      submitHandler();
-    }
-  };
-
-  const checkURL = (url: string): boolean => {
-    const regex =
-      // eslint-disable-next-line no-useless-escape
-      /[-a-zA-Z0-9@:%._\+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b([-a-zA-Z0-9()@:%_\+.~#?&//=]*)/gi;
-    return regex.test(url);
-  };
-
-  const isValidUrl = !url || checkURL(url);
+  const id = useId();
+  const [kind, setKind] = useState<LinkKind>(() =>
+    mapIdOfUrl(form.urlModel.getValue() ?? '') === undefined ? 'url' : 'map',
+  );
 
   return (
-    <Box
-      sx={{
-        pt: 1.5,
-        px: 1.5,
-        pb: 1,
-        minWidth: '320px',
-        maxWidth: '380px',
-        backgroundColor: 'background.paper',
-        borderRadius: '8px',
-        border: '1px solid',
-        borderColor: 'divider',
-        position: 'relative',
-      }}
-    >
-      <IconButton
-        onClick={props.closeModal}
-        sx={{
-          position: 'absolute',
-          top: 4,
-          right: 4,
-          zIndex: 1,
-          width: 24,
-          height: 24,
-          '& .MuiSvgIcon-root': {
-            fontSize: '16px',
-          },
-        }}
-      >
-        <CloseIcon />
-      </IconButton>
-      <Input
-        autoFocus
-        error={!isValidUrl}
-        fullWidth
-        margin="dense"
-        helperText={
-          isValidUrl
-            ? ''
-            : intl.formatMessage({ id: 'link.help_text', defaultMessage: 'Address is not valid' })
-        }
-        placeholder={intl.formatMessage({
-          id: 'link.placeholder',
-          defaultMessage: 'https://www.example.com',
-        })}
-        label="URL"
-        value={url}
-        onChange={(event) => setUrl(event.target.value)}
-        variant="outlined"
-        size="small"
-        type="url"
-        onKeyDown={keyDownHandler}
-        slotProps={{
-          input: {
-            endAdornment: (
-              <Link href={isValidUrl ? url : ''} target="_blank">
-                <IconButton disabled={!isValidUrl}>
-                  <OpenInNewOutlinedIcon />
-                </IconButton>
-              </Link>
-            ),
-          },
-        }}
-      />
-      <SaveAndDelete
-        model={props.urlModel}
-        closeModal={props.closeModal}
-        submitHandler={submitHandler}
-      />
-    </Box>
+    <>
+      <LinkTabsBar besideClose={!hideClose}>
+        <StyledEditorsTabs
+          value={kind}
+          onChange={(_event, value: LinkKind) => setKind(value)}
+          variant="fullWidth"
+          aria-label={intl.formatMessage({ id: 'link.kinds', defaultMessage: 'What to link to' })}
+        >
+          <Tab
+            value="url"
+            id={`${id}-tab-url`}
+            aria-controls={`${id}-panel`}
+            icon={<LinkOutlinedIcon />}
+            iconPosition="start"
+            label={intl.formatMessage({ id: 'link.kind-url', defaultMessage: 'Web address' })}
+          />
+          <Tab
+            value="map"
+            id={`${id}-tab-map`}
+            aria-controls={`${id}-panel`}
+            icon={<HubOutlinedIcon />}
+            iconPosition="start"
+            label={intl.formatMessage({ id: 'link.kind-map', defaultMessage: 'Mind map' })}
+          />
+        </StyledEditorsTabs>
+      </LinkTabsBar>
+      <div role="tabpanel" id={`${id}-panel`} aria-labelledby={`${id}-tab-${kind}`}>
+        {kind === 'url' ? <UrlForm {...form} /> : <MapPicker mapLinks={mapLinks} {...form} />}
+      </div>
+    </>
+  );
+};
+
+/**
+ * The link of a topic, for the toolbar and the topic's own popover.
+ */
+const TopicLinkEditor = ({
+  closeModal,
+  urlModel,
+  hideClose = false,
+}: TopicLinkEditorProps): ReactElement => {
+  const mapLinks = useMapLinks();
+  return (
+    <LinkPanel>
+      {!hideClose && (
+        <PanelCloseButton onClick={closeModal}>
+          <CloseIcon />
+        </PanelCloseButton>
+      )}
+      {mapLinks ? (
+        <LinkKinds
+          mapLinks={mapLinks}
+          closeModal={closeModal}
+          urlModel={urlModel}
+          hideClose={hideClose}
+        />
+      ) : (
+        <UrlForm closeModal={closeModal} urlModel={urlModel} />
+      )}
+    </LinkPanel>
   );
 };
 

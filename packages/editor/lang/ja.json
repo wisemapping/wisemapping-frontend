@@ -1018,5 +1018,41 @@
   },
   "collaboration.start-editing": {
     "defaultMessage": "編集を開始"
+  },
+  "link.kinds": {
+    "defaultMessage": "リンク先の種類"
+  },
+  "link.kind-url": {
+    "defaultMessage": "ウェブアドレス"
+  },
+  "link.kind-map": {
+    "defaultMessage": "マインドマップ"
+  },
+  "link.maps-loading": {
+    "defaultMessage": "マインドマップを読み込み中"
+  },
+  "link.maps-failed": {
+    "defaultMessage": "マインドマップを読み込めませんでした。後でもう一度お試しください。"
+  },
+  "link.maps-none": {
+    "defaultMessage": "リンクできる他のマインドマップがありません。"
+  },
+  "link.maps-no-match": {
+    "defaultMessage": "タイトルに一致するマインドマップがありません。"
+  },
+  "link.maps-list": {
+    "defaultMessage": "あなたのマインドマップ"
+  },
+  "link.maps-more": {
+    "defaultMessage": "{total} 件中 {count} 件を表示しています。残りは検索してください。"
+  },
+  "link.maps-search": {
+    "defaultMessage": "マインドマップを検索"
+  },
+  "link.open-map": {
+    "defaultMessage": "リンク先のマインドマップを新しいタブで開く"
+  },
+  "outline-editor.has-map-link": {
+    "defaultMessage": "マインドマップへのリンクあり"
   }
 }
