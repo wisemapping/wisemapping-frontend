@@ -68,9 +68,6 @@
   "action.print": {
     "defaultMessage": "Stampa"
   },
-  "action.publish": {
-    "defaultMessage": "Pubblica"
-  },
   "action.rename": {
     "defaultMessage": "Rinomina"
   },
@@ -511,30 +508,6 @@
   },
   "menu.signout": {
     "defaultMessage": "Esci"
-  },
-  "publish.checkbox": {
-    "defaultMessage": "Abilita condivisione pubblica"
-  },
-  "publish.copied": {
-    "defaultMessage": "Copiato negli appunti!"
-  },
-  "publish.description": {
-    "defaultMessage": "Rendi pubblica la tua mappa. Chiunque abbia il link può vederla."
-  },
-  "publish.embedded": {
-    "defaultMessage": "Incorporato"
-  },
-  "publish.embedded-msg": {
-    "defaultMessage": "Fai clic sul codice per copiarlo negli appunti:"
-  },
-  "publish.public-url": {
-    "defaultMessage": "URL Pubblico"
-  },
-  "publish.public-url-msg": {
-    "defaultMessage": "Fai clic sul link per copiarlo negli appunti:"
-  },
-  "publish.title": {
-    "defaultMessage": "Pubblica"
   },
   "registation.success-title": {
     "defaultMessage": "Registrazione Riuscita | WiseMapping"
@@ -1645,6 +1618,36 @@
   },
   "share.people-with-access": {
     "defaultMessage": "Persone con accesso"
+  },
+  "share.access-link": {
+    "defaultMessage": "Chiunque abbia il link"
+  },
+  "share.access-link-help": {
+    "defaultMessage": "Chiunque abbia il link può vedere la mappa, senza accedere."
+  },
+  "share.access-restricted": {
+    "defaultMessage": "Con limitazioni"
+  },
+  "share.access-restricted-help": {
+    "defaultMessage": "Solo le persone con accesso possono aprire la mappa."
+  },
+  "share.access-title": {
+    "defaultMessage": "Accesso generale"
+  },
+  "share.copied": {
+    "defaultMessage": "Copiato negli appunti!"
+  },
+  "share.embed": {
+    "defaultMessage": "Incorpora"
+  },
+  "share.embed-msg": {
+    "defaultMessage": "Fai clic sul codice per copiarlo negli appunti:"
+  },
+  "share.link": {
+    "defaultMessage": "Link"
+  },
+  "share.link-msg": {
+    "defaultMessage": "Fai clic sul link per copiarlo negli appunti:"
   },
   "info.subtitle": {
     "defaultMessage": "Dettagli di questa mappa e delle persone che ci lavorano."

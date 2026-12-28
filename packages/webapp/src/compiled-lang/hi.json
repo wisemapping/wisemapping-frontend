@@ -263,12 +263,6 @@
       "value": "प्रिंट"
     }
   ],
-  "action.publish": [
-    {
-      "type": 0,
-      "value": "प्रकाशित करें"
-    }
-  ],
   "action.rename": [
     {
       "type": 0,
@@ -3275,54 +3269,6 @@
       "value": "साइन इन के उत्तर में कोई कोड या टोकन नहीं था।"
     }
   ],
-  "publish.checkbox": [
-    {
-      "type": 0,
-      "value": "सार्वजनिक साझाकरण सक्षम करें"
-    }
-  ],
-  "publish.copied": [
-    {
-      "type": 0,
-      "value": "क्लिपबोर्ड पर कॉपी किया गया!"
-    }
-  ],
-  "publish.description": [
-    {
-      "type": 0,
-      "value": "अपना मानचित्र सार्वजनिक करें। लिंक वाला कोई भी व्यक्ति इसे देख सकता है।"
-    }
-  ],
-  "publish.embedded": [
-    {
-      "type": 0,
-      "value": "एम्बेडेड"
-    }
-  ],
-  "publish.embedded-msg": [
-    {
-      "type": 0,
-      "value": "क्लिपबोर्ड पर कॉपी करने के लिए नीचे दिए गए कोड पर क्लिक करें:"
-    }
-  ],
-  "publish.public-url": [
-    {
-      "type": 0,
-      "value": "सार्वजनिक URL"
-    }
-  ],
-  "publish.public-url-msg": [
-    {
-      "type": 0,
-      "value": "क्लिपबोर्ड पर कॉपी करने के लिए नीचे दिए गए लिंक पर क्लिक करें:"
-    }
-  ],
-  "publish.title": [
-    {
-      "type": 0,
-      "value": "प्रकाशित करें"
-    }
-  ],
   "registation.success-title": [
     {
       "type": 0,
@@ -3751,6 +3697,36 @@
       "value": "अपने WiseMapping खाते के लिए नया पासवर्ड सेट करें।"
     }
   ],
+  "share.access-link": [
+    {
+      "type": 0,
+      "value": "लिंक वाला कोई भी व्यक्ति"
+    }
+  ],
+  "share.access-link-help": [
+    {
+      "type": 0,
+      "value": "जिसके पास लिंक है, वह साइन इन किए बिना मैप देख सकता है।"
+    }
+  ],
+  "share.access-restricted": [
+    {
+      "type": 0,
+      "value": "प्रतिबंधित"
+    }
+  ],
+  "share.access-restricted-help": [
+    {
+      "type": 0,
+      "value": "केवल पहुँच वाले लोग ही मैप खोल सकते हैं।"
+    }
+  ],
+  "share.access-title": [
+    {
+      "type": 0,
+      "value": "सामान्य पहुँच"
+    }
+  ],
   "share.add-button": [
     {
       "type": 0,
@@ -3775,6 +3751,12 @@
       "value": "संपादित कर सकते हैं"
     }
   ],
+  "share.copied": [
+    {
+      "type": 0,
+      "value": "क्लिपबोर्ड पर कॉपी किया गया!"
+    }
+  ],
   "share.delete": [
     {
       "type": 0,
@@ -3797,6 +3779,30 @@
     {
       "type": 0,
       "value": "ईमेल से लोगों को जोड़ें, अल्पविराम से अलग करें"
+    }
+  ],
+  "share.embed": [
+    {
+      "type": 0,
+      "value": "एम्बेड करें"
+    }
+  ],
+  "share.embed-msg": [
+    {
+      "type": 0,
+      "value": "क्लिपबोर्ड पर कॉपी करने के लिए नीचे दिए गए कोड पर क्लिक करें:"
+    }
+  ],
+  "share.link": [
+    {
+      "type": 0,
+      "value": "लिंक"
+    }
+  ],
+  "share.link-msg": [
+    {
+      "type": 0,
+      "value": "क्लिपबोर्ड पर कॉपी करने के लिए नीचे दिए गए लिंक पर क्लिक करें:"
     }
   ],
   "share.message": [

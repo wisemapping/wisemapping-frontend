@@ -65,9 +65,6 @@
   "action.print": {
     "defaultMessage": "Печать"
   },
-  "action.publish": {
-    "defaultMessage": "Опубликовать"
-  },
   "action.rename": {
     "defaultMessage": "Переименовать"
   },
@@ -460,30 +457,6 @@
   },
   "menu.signout": {
     "defaultMessage": "Выход"
-  },
-  "publish.checkbox": {
-    "defaultMessage": "Включить общий доступ"
-  },
-  "publish.copied": {
-    "defaultMessage": "Скопировано в буфер обмена!"
-  },
-  "publish.description": {
-    "defaultMessage": "Сделайте карту публичной. Её сможет просматривать любой, у кого есть ссылка."
-  },
-  "publish.embedded": {
-    "defaultMessage": "Встроить"
-  },
-  "publish.embedded-msg": {
-    "defaultMessage": "Нажмите на код, чтобы скопировать его в буфер обмена:"
-  },
-  "publish.public-url": {
-    "defaultMessage": "Публичный URL"
-  },
-  "publish.public-url-msg": {
-    "defaultMessage": "Нажмите на ссылку, чтобы скопировать её в буфер обмена:"
-  },
-  "publish.title": {
-    "defaultMessage": "Опубликовать"
   },
   "registation.success-title": {
     "defaultMessage": "Успешная регистрация | WiseMapping"
@@ -1645,6 +1618,36 @@
   },
   "share.people-with-access": {
     "defaultMessage": "Люди с доступом"
+  },
+  "share.access-link": {
+    "defaultMessage": "Все, у кого есть ссылка"
+  },
+  "share.access-link-help": {
+    "defaultMessage": "Просматривать карту может любой, у кого есть ссылка, без входа в систему."
+  },
+  "share.access-restricted": {
+    "defaultMessage": "Ограниченный"
+  },
+  "share.access-restricted-help": {
+    "defaultMessage": "Открыть карту могут только люди с доступом."
+  },
+  "share.access-title": {
+    "defaultMessage": "Общий доступ"
+  },
+  "share.copied": {
+    "defaultMessage": "Скопировано в буфер обмена!"
+  },
+  "share.embed": {
+    "defaultMessage": "Встроить"
+  },
+  "share.embed-msg": {
+    "defaultMessage": "Нажмите на код, чтобы скопировать его в буфер обмена:"
+  },
+  "share.link": {
+    "defaultMessage": "Ссылка"
+  },
+  "share.link-msg": {
+    "defaultMessage": "Нажмите на ссылку, чтобы скопировать её в буфер обмена:"
   },
   "info.subtitle": {
     "defaultMessage": "Сведения об этой карте и о людях, которые над ней работают."

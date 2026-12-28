@@ -26,9 +26,6 @@
   "appbar.tooltip-print": {
     "defaultMessage": "印刷"
   },
-  "appbar.tooltip-publish": {
-    "defaultMessage": "公開"
-  },
   "appbar.tooltip-redo": {
     "defaultMessage": "やり直し"
   },
@@ -111,7 +108,7 @@
     "defaultMessage": "{current} / {total}"
   },
   "editor-tour.share.description": {
-    "defaultMessage": "他のユーザーを招待して、マップを閲覧または編集してもらえます。隣のボタンから印刷や Web への公開もできます。"
+    "defaultMessage": "他のユーザーを招待してマップを閲覧または編集してもらったり、リンクを知っている全員に閲覧を許可したりできます。隣のボタンから印刷もできます。"
   },
   "editor-tour.share.title": {
     "defaultMessage": "マップを共有"

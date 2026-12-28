@@ -328,6 +328,7 @@ const LoadedEditorPage = ({
           description={`Edit and collaborate on "${mapInfo?.getTitle() || 'Mind Map'}" using WiseMapping's powerful mind mapping editor.`}
           keywords={`mind map, ${mapInfo?.getTitle() || 'mind map'}, editing, collaboration, visual thinking`}
           canonicalUrl={`/c/maps/${mapId}/edit`}
+          robots="noindex"
         />
       )}
       <SessionExpiredDialog

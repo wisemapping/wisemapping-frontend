@@ -83,12 +83,6 @@
       "value": "Stampa"
     }
   ],
-  "appbar.tooltip-publish": [
-    {
-      "type": 0,
-      "value": "Pubblica"
-    }
-  ],
   "appbar.tooltip-redo": [
     {
       "type": 0,
@@ -674,7 +668,7 @@
   "editor-tour.share.description": [
     {
       "type": 0,
-      "value": "Invita altre persone a visualizzare o modificare la tua mappa. Accanto puoi anche stamparla e pubblicarla sul web."
+      "value": "Invita altre persone a visualizzare o modificare la tua mappa, o consenti a chiunque abbia il link di vederla. Accanto puoi anche stamparla."
     }
   ],
   "editor-tour.share.title": [

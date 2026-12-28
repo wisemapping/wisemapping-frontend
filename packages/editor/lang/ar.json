@@ -26,9 +26,6 @@
   "appbar.tooltip-print": {
     "defaultMessage": "طباعة"
   },
-  "appbar.tooltip-publish": {
-    "defaultMessage": "نشر"
-  },
   "appbar.tooltip-redo": {
     "defaultMessage": "إعادة"
   },
@@ -120,7 +117,7 @@
     "defaultMessage": "{current} من {total}"
   },
   "editor-tour.share.description": {
-    "defaultMessage": "ادعُ الآخرين لعرض خريطتك أو تحريرها. وبجانبه يمكنك أيضًا طباعتها ونشرها على الويب."
+    "defaultMessage": "ادعُ الآخرين لعرض خريطتك أو تحريرها، أو اسمح لأي شخص لديه الرابط بمشاهدتها. وبجانبه يمكنك أيضًا طباعتها."
   },
   "editor-tour.share.title": {
     "defaultMessage": "شارك خريطتك"

@@ -107,6 +107,28 @@ test.describe('Maps list', () => {
       await expect(mapLink(page, 'El Mapa')).toHaveCount(0);
     });
 
+    test('is restricted, and shared again with anyone with the link', async ({ page }) => {
+      await mapAction(page, 'El Mapa', 'Share');
+      const dialog = page.getByRole('dialog');
+      const access = dialog.getByRole('combobox', { name: 'General access' });
+      await expect(access).toHaveText('Anyone with the link');
+      await expect(dialog.locator('input[readonly]')).toHaveValue(
+        /\/c\/maps\/[0-9a-f]{32}\/public$/,
+      );
+      await dialog.getByRole('tab', { name: 'Embed' }).click();
+      await expect(dialog.locator('textarea[readonly]').first()).toHaveValue(/\/embed\?zoom=1\.0/);
+
+      await access.click();
+      await page.getByRole('option', { name: 'Restricted' }).click();
+      await expect(access).toHaveText('Restricted');
+      await expect(dialog.getByRole('tab', { name: 'Embed' })).toHaveCount(0);
+
+      await access.click();
+      await page.getByRole('option', { name: 'Anyone with the link' }).click();
+      await expect(access).toHaveText('Anyone with the link');
+      await expect(dialog.getByRole('tab', { name: 'Embed' })).toBeVisible();
+    });
+
     test('offers to export it as a document', async ({ page }) => {
       await mapAction(page, 'El Mapa', 'Export');
       await expect(page.getByRole('dialog').getByText('Document')).toBeVisible();

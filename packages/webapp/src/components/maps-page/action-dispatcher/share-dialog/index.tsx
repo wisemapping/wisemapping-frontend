@@ -28,6 +28,7 @@ import FormControlLabel from '@mui/material/FormControlLabel';
 import Checkbox from '@mui/material/Checkbox';
 import Tooltip from '@mui/material/Tooltip';
 import UserAvatar from '../user-avatar';
+import GeneralAccess from './general-access';
 import {
   InviteBox,
   InviteControls,
@@ -329,6 +330,8 @@ const ShareDialog = ({ mapId, onClose }: SimpleDialogProps): React.ReactElement 
             </PeopleList>
           </>
         )}
+
+        <GeneralAccess mapId={mapId} onError={setError} />
       </BaseDialog>
     </div>
   );

@@ -263,12 +263,6 @@
       "value": "印刷"
     }
   ],
-  "action.publish": [
-    {
-      "type": 0,
-      "value": "公開"
-    }
-  ],
   "action.rename": [
     {
       "type": 0,
@@ -3249,54 +3243,6 @@
       "value": "サインインの応答にコードもトークンも含まれていませんでした。"
     }
   ],
-  "publish.checkbox": [
-    {
-      "type": 0,
-      "value": "公開共有を有効にする"
-    }
-  ],
-  "publish.copied": [
-    {
-      "type": 0,
-      "value": "クリップボードにコピーしました！"
-    }
-  ],
-  "publish.description": [
-    {
-      "type": 0,
-      "value": "マップを公開します。リンクを知っている人は誰でも閲覧できます。"
-    }
-  ],
-  "publish.embedded": [
-    {
-      "type": 0,
-      "value": "埋め込み"
-    }
-  ],
-  "publish.embedded-msg": [
-    {
-      "type": 0,
-      "value": "コードをクリックするとクリップボードにコピーされます："
-    }
-  ],
-  "publish.public-url": [
-    {
-      "type": 0,
-      "value": "公開URL"
-    }
-  ],
-  "publish.public-url-msg": [
-    {
-      "type": 0,
-      "value": "リンクをクリックするとクリップボードにコピーされます："
-    }
-  ],
-  "publish.title": [
-    {
-      "type": 0,
-      "value": "公開"
-    }
-  ],
   "registation.success-title": [
     {
       "type": 0,
@@ -3717,6 +3663,36 @@
       "value": "WiseMapping アカウントの新しいパスワードを設定します。"
     }
   ],
+  "share.access-link": [
+    {
+      "type": 0,
+      "value": "リンクを知っている全員"
+    }
+  ],
+  "share.access-link-help": [
+    {
+      "type": 0,
+      "value": "リンクを知っている人は誰でも、ログインせずにマップを閲覧できます。"
+    }
+  ],
+  "share.access-restricted": [
+    {
+      "type": 0,
+      "value": "制限付き"
+    }
+  ],
+  "share.access-restricted-help": [
+    {
+      "type": 0,
+      "value": "アクセスできるユーザーのみがマップを開けます。"
+    }
+  ],
+  "share.access-title": [
+    {
+      "type": 0,
+      "value": "一般的なアクセス"
+    }
+  ],
   "share.add-button": [
     {
       "type": 0,
@@ -3741,6 +3717,12 @@
       "value": "編集可能"
     }
   ],
+  "share.copied": [
+    {
+      "type": 0,
+      "value": "クリップボードにコピーしました！"
+    }
+  ],
   "share.delete": [
     {
       "type": 0,
@@ -3763,6 +3745,30 @@
     {
       "type": 0,
       "value": "メールアドレスで追加（カンマ区切り）"
+    }
+  ],
+  "share.embed": [
+    {
+      "type": 0,
+      "value": "埋め込み"
+    }
+  ],
+  "share.embed-msg": [
+    {
+      "type": 0,
+      "value": "コードをクリックするとクリップボードにコピーされます："
+    }
+  ],
+  "share.link": [
+    {
+      "type": 0,
+      "value": "リンク"
+    }
+  ],
+  "share.link-msg": [
+    {
+      "type": 0,
+      "value": "リンクをクリックするとクリップボードにコピーされます："
     }
   ],
   "share.message": [

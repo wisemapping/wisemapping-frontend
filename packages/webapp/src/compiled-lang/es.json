@@ -263,12 +263,6 @@
       "value": "Imprimir"
     }
   ],
-  "action.publish": [
-    {
-      "type": 0,
-      "value": "Publicar"
-    }
-  ],
   "action.rename": [
     {
       "type": 0,
@@ -3287,54 +3281,6 @@
       "value": "La respuesta del inicio de sesión no incluyó un código ni un token."
     }
   ],
-  "publish.checkbox": [
-    {
-      "type": 0,
-      "value": "Habilitar el uso compartido público"
-    }
-  ],
-  "publish.copied": [
-    {
-      "type": 0,
-      "value": "¡Copiado al portapapeles!"
-    }
-  ],
-  "publish.description": [
-    {
-      "type": 0,
-      "value": "Haz tu mapa público. Cualquiera con el enlace puede verlo."
-    }
-  ],
-  "publish.embedded": [
-    {
-      "type": 0,
-      "value": "Incrustado"
-    }
-  ],
-  "publish.embedded-msg": [
-    {
-      "type": 0,
-      "value": "Haz clic en el código para copiarlo al portapapeles:"
-    }
-  ],
-  "publish.public-url": [
-    {
-      "type": 0,
-      "value": "URL pública"
-    }
-  ],
-  "publish.public-url-msg": [
-    {
-      "type": 0,
-      "value": "Haz clic en el enlace para copiarlo al portapapeles:"
-    }
-  ],
-  "publish.title": [
-    {
-      "type": 0,
-      "value": "Publicar"
-    }
-  ],
   "registation.success-title": [
     {
       "type": 0,
@@ -3763,6 +3709,36 @@
       "value": "Establece una nueva contraseña para tu cuenta de WiseMapping."
     }
   ],
+  "share.access-link": [
+    {
+      "type": 0,
+      "value": "Cualquiera con el enlace"
+    }
+  ],
+  "share.access-link-help": [
+    {
+      "type": 0,
+      "value": "Cualquiera que tenga el enlace puede ver el mapa, sin iniciar sesión."
+    }
+  ],
+  "share.access-restricted": [
+    {
+      "type": 0,
+      "value": "Restringido"
+    }
+  ],
+  "share.access-restricted-help": [
+    {
+      "type": 0,
+      "value": "Solo las personas con acceso pueden abrir el mapa."
+    }
+  ],
+  "share.access-title": [
+    {
+      "type": 0,
+      "value": "Acceso general"
+    }
+  ],
   "share.add-button": [
     {
       "type": 0,
@@ -3787,6 +3763,12 @@
       "value": "Puede editar"
     }
   ],
+  "share.copied": [
+    {
+      "type": 0,
+      "value": "¡Copiado al portapapeles!"
+    }
+  ],
   "share.delete": [
     {
       "type": 0,
@@ -3809,6 +3791,30 @@
     {
       "type": 0,
       "value": "Añade personas por correo, separadas por comas"
+    }
+  ],
+  "share.embed": [
+    {
+      "type": 0,
+      "value": "Insertar"
+    }
+  ],
+  "share.embed-msg": [
+    {
+      "type": 0,
+      "value": "Haz clic en el código para copiarlo al portapapeles:"
+    }
+  ],
+  "share.link": [
+    {
+      "type": 0,
+      "value": "Enlace"
+    }
+  ],
+  "share.link-msg": [
+    {
+      "type": 0,
+      "value": "Haz clic en el enlace para copiarlo al portapapeles:"
     }
   ],
   "share.message": [

@@ -263,12 +263,6 @@
       "value": "Друк"
     }
   ],
-  "action.publish": [
-    {
-      "type": 0,
-      "value": "Опублікувати"
-    }
-  ],
   "action.rename": [
     {
       "type": 0,
@@ -3343,54 +3337,6 @@
       "value": "У відповіді на вхід немає ні коду, ні токена."
     }
   ],
-  "publish.checkbox": [
-    {
-      "type": 0,
-      "value": "Увімкнути публічне спільне використання"
-    }
-  ],
-  "publish.copied": [
-    {
-      "type": 0,
-      "value": "Скопійовано в буфер обміну!"
-    }
-  ],
-  "publish.description": [
-    {
-      "type": 0,
-      "value": "Зробіть карту публічною. Її зможе переглядати будь-хто, хто має посилання."
-    }
-  ],
-  "publish.embedded": [
-    {
-      "type": 0,
-      "value": "Вбудована"
-    }
-  ],
-  "publish.embedded-msg": [
-    {
-      "type": 0,
-      "value": "Натисніть на код, щоб скопіювати його в буфер обміну:"
-    }
-  ],
-  "publish.public-url": [
-    {
-      "type": 0,
-      "value": "Публічне посилання"
-    }
-  ],
-  "publish.public-url-msg": [
-    {
-      "type": 0,
-      "value": "Натисніть на посилання, щоб скопіювати його в буфер обміну:"
-    }
-  ],
-  "publish.title": [
-    {
-      "type": 0,
-      "value": "Опублікувати"
-    }
-  ],
   "registation.success-title": [
     {
       "type": 0,
@@ -3819,6 +3765,36 @@
       "value": "Задайте новий пароль для облікового запису WiseMapping."
     }
   ],
+  "share.access-link": [
+    {
+      "type": 0,
+      "value": "Усі, хто має посилання"
+    }
+  ],
+  "share.access-link-help": [
+    {
+      "type": 0,
+      "value": "Переглядати карту може будь-хто, хто має посилання, без входу в систему."
+    }
+  ],
+  "share.access-restricted": [
+    {
+      "type": 0,
+      "value": "Обмежений"
+    }
+  ],
+  "share.access-restricted-help": [
+    {
+      "type": 0,
+      "value": "Відкрити карту можуть лише люди з доступом."
+    }
+  ],
+  "share.access-title": [
+    {
+      "type": 0,
+      "value": "Загальний доступ"
+    }
+  ],
   "share.add-button": [
     {
       "type": 0,
@@ -3843,6 +3819,12 @@
       "value": "Може редагувати"
     }
   ],
+  "share.copied": [
+    {
+      "type": 0,
+      "value": "Скопійовано в буфер обміну!"
+    }
+  ],
   "share.delete": [
     {
       "type": 0,
@@ -3865,6 +3847,30 @@
     {
       "type": 0,
       "value": "Додайте людей за адресою електронної пошти через кому"
+    }
+  ],
+  "share.embed": [
+    {
+      "type": 0,
+      "value": "Вбудувати"
+    }
+  ],
+  "share.embed-msg": [
+    {
+      "type": 0,
+      "value": "Натисніть на код, щоб скопіювати його в буфер обміну:"
+    }
+  ],
+  "share.link": [
+    {
+      "type": 0,
+      "value": "Посилання"
+    }
+  ],
+  "share.link-msg": [
+    {
+      "type": 0,
+      "value": "Натисніть на посилання, щоб скопіювати його в буфер обміну:"
     }
   ],
   "share.message": [

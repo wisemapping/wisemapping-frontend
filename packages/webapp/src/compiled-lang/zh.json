@@ -263,12 +263,6 @@
       "value": "打印"
     }
   ],
-  "action.publish": [
-    {
-      "type": 0,
-      "value": "发布"
-    }
-  ],
   "action.rename": [
     {
       "type": 0,
@@ -3261,54 +3255,6 @@
       "value": "登录响应中没有代码或令牌。"
     }
   ],
-  "publish.checkbox": [
-    {
-      "type": 0,
-      "value": "开启公共分享"
-    }
-  ],
-  "publish.copied": [
-    {
-      "type": 0,
-      "value": "已复制到剪贴板！"
-    }
-  ],
-  "publish.description": [
-    {
-      "type": 0,
-      "value": "公开您的思维导图。任何拥有链接的人都可以查看。"
-    }
-  ],
-  "publish.embedded": [
-    {
-      "type": 0,
-      "value": "嵌入"
-    }
-  ],
-  "publish.embedded-msg": [
-    {
-      "type": 0,
-      "value": "点击下方代码将其复制到剪贴板："
-    }
-  ],
-  "publish.public-url": [
-    {
-      "type": 0,
-      "value": "公共URL"
-    }
-  ],
-  "publish.public-url-msg": [
-    {
-      "type": 0,
-      "value": "点击下方链接将其复制到剪贴板："
-    }
-  ],
-  "publish.title": [
-    {
-      "type": 0,
-      "value": "发布"
-    }
-  ],
   "registation.success-title": [
     {
       "type": 0,
@@ -3741,6 +3687,36 @@
       "value": "为您的 WiseMapping 账户设置新密码。"
     }
   ],
+  "share.access-link": [
+    {
+      "type": 0,
+      "value": "知道链接的任何人"
+    }
+  ],
+  "share.access-link-help": [
+    {
+      "type": 0,
+      "value": "任何拥有链接的人无需登录即可查看此导图。"
+    }
+  ],
+  "share.access-restricted": [
+    {
+      "type": 0,
+      "value": "受限"
+    }
+  ],
+  "share.access-restricted-help": [
+    {
+      "type": 0,
+      "value": "只有获得访问权限的人员才能打开此导图。"
+    }
+  ],
+  "share.access-title": [
+    {
+      "type": 0,
+      "value": "常规访问权限"
+    }
+  ],
   "share.add-button": [
     {
       "type": 0,
@@ -3765,6 +3741,12 @@
       "value": "可编辑"
     }
   ],
+  "share.copied": [
+    {
+      "type": 0,
+      "value": "已复制到剪贴板！"
+    }
+  ],
   "share.delete": [
     {
       "type": 0,
@@ -3787,6 +3769,30 @@
     {
       "type": 0,
       "value": "通过电子邮件添加人员，用逗号分隔"
+    }
+  ],
+  "share.embed": [
+    {
+      "type": 0,
+      "value": "嵌入"
+    }
+  ],
+  "share.embed-msg": [
+    {
+      "type": 0,
+      "value": "点击下方代码将其复制到剪贴板："
+    }
+  ],
+  "share.link": [
+    {
+      "type": 0,
+      "value": "链接"
+    }
+  ],
+  "share.link-msg": [
+    {
+      "type": 0,
+      "value": "点击下方链接将其复制到剪贴板："
     }
   ],
   "share.message": [

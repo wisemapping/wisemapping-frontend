@@ -68,9 +68,6 @@
   "action.print": {
     "defaultMessage": "طباعة"
   },
-  "action.publish": {
-    "defaultMessage": "نشر"
-  },
   "action.rename": {
     "defaultMessage": "إعادة تسمية"
   },
@@ -514,30 +511,6 @@
   },
   "menu.signout": {
     "defaultMessage": "تسجيل الخروج"
-  },
-  "publish.checkbox": {
-    "defaultMessage": "تفعيل المشاركة العامة"
-  },
-  "publish.copied": {
-    "defaultMessage": "تم النسخ إلى الحافظة!"
-  },
-  "publish.description": {
-    "defaultMessage": "اجعل خريطتك عامة. يمكن لأي شخص لديه الرابط مشاهدتها."
-  },
-  "publish.embedded": {
-    "defaultMessage": "مضمّنة"
-  },
-  "publish.embedded-msg": {
-    "defaultMessage": "انقر على الرمز أدناه لنسخه إلى الحافظة:"
-  },
-  "publish.public-url": {
-    "defaultMessage": "الرابط العام"
-  },
-  "publish.public-url-msg": {
-    "defaultMessage": "انقر على الرابط أدناه لنسخه إلى الحافظة:"
-  },
-  "publish.title": {
-    "defaultMessage": "نشر"
   },
   "registation.success-title": {
     "defaultMessage": "تم التسجيل بنجاح | WiseMapping"
@@ -1645,6 +1618,36 @@
   },
   "share.people-with-access": {
     "defaultMessage": "الأشخاص الذين لديهم حق الوصول"
+  },
+  "share.access-link": {
+    "defaultMessage": "أي شخص لديه الرابط"
+  },
+  "share.access-link-help": {
+    "defaultMessage": "يمكن لأي شخص لديه الرابط مشاهدة الخريطة دون تسجيل الدخول."
+  },
+  "share.access-restricted": {
+    "defaultMessage": "مقيّد"
+  },
+  "share.access-restricted-help": {
+    "defaultMessage": "لا يمكن فتح الخريطة إلا للأشخاص الذين لديهم حق الوصول."
+  },
+  "share.access-title": {
+    "defaultMessage": "الوصول العام"
+  },
+  "share.copied": {
+    "defaultMessage": "تم النسخ إلى الحافظة!"
+  },
+  "share.embed": {
+    "defaultMessage": "تضمين"
+  },
+  "share.embed-msg": {
+    "defaultMessage": "انقر على الرمز أدناه لنسخه إلى الحافظة:"
+  },
+  "share.link": {
+    "defaultMessage": "الرابط"
+  },
+  "share.link-msg": {
+    "defaultMessage": "انقر على الرابط أدناه لنسخه إلى الحافظة:"
   },
   "info.subtitle": {
     "defaultMessage": "تفاصيل هذه الخريطة والأشخاص الذين يعملون عليها."

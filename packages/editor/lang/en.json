@@ -41,9 +41,6 @@
   "appbar.tooltip-print": {
     "defaultMessage": "Print"
   },
-  "appbar.tooltip-publish": {
-    "defaultMessage": "Publish"
-  },
   "appbar.tooltip-redo": {
     "defaultMessage": "Redo"
   },
@@ -288,7 +285,7 @@
     "defaultMessage": "{current} of {total}"
   },
   "editor-tour.share.description": {
-    "defaultMessage": "Invite people to view or edit your map. Next to it, you can also print it and publish it on the web."
+    "defaultMessage": "Invite people to view or edit your map, or let anyone with the link view it. Next to it, you can also print it."
   },
   "editor-tour.share.title": {
     "defaultMessage": "Share your map"

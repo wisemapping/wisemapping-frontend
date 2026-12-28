@@ -20,6 +20,10 @@ export const config = {
   matcher: '/c/maps/:path*',
 };
 
+// A map is for the people it is shared with or who have its link: search engines are asked not to
+// list any of its pages. robots.txt lets them read the shared ones, or they would not see this.
+const NO_INDEX = { 'X-Robots-Tag': 'noindex' };
+
 export default async function middleware(request: Request) {
   const url = new URL(request.url);
   const pathname = url.pathname;
@@ -222,6 +226,7 @@ export default async function middleware(request: Request) {
             headers: {
               'Content-Type': 'text/html; charset=utf-8',
               'Cache-Control': 'no-cache, no-store, must-revalidate',
+              ...NO_INDEX,
             },
           },
         );
@@ -248,6 +253,7 @@ export default async function middleware(request: Request) {
         headers: {
           ...Object.fromEntries(response.headers),
           'Cache-Control': 'no-cache, no-store, must-revalidate',
+          ...NO_INDEX,
         },
       });
     }
@@ -261,6 +267,7 @@ export default async function middleware(request: Request) {
     status: 200,
     headers: {
       'Cache-Control': 'no-cache, no-store, must-revalidate',
+      ...NO_INDEX,
     },
   });
 }

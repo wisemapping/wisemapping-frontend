@@ -68,9 +68,6 @@
   "action.print": {
     "defaultMessage": "印刷"
   },
-  "action.publish": {
-    "defaultMessage": "公開"
-  },
   "action.rename": {
     "defaultMessage": "名前を変更"
   },
@@ -511,30 +508,6 @@
   },
   "menu.signout": {
     "defaultMessage": "サインアウト"
-  },
-  "publish.checkbox": {
-    "defaultMessage": "公開共有を有効にする"
-  },
-  "publish.copied": {
-    "defaultMessage": "クリップボードにコピーしました！"
-  },
-  "publish.description": {
-    "defaultMessage": "マップを公開します。リンクを知っている人は誰でも閲覧できます。"
-  },
-  "publish.embedded": {
-    "defaultMessage": "埋め込み"
-  },
-  "publish.embedded-msg": {
-    "defaultMessage": "コードをクリックするとクリップボードにコピーされます："
-  },
-  "publish.public-url": {
-    "defaultMessage": "公開URL"
-  },
-  "publish.public-url-msg": {
-    "defaultMessage": "リンクをクリックするとクリップボードにコピーされます："
-  },
-  "publish.title": {
-    "defaultMessage": "公開"
   },
   "registation.success-title": {
     "defaultMessage": "登録成功 | WiseMapping"
@@ -1645,6 +1618,36 @@
   },
   "share.people-with-access": {
     "defaultMessage": "アクセスできるユーザー"
+  },
+  "share.access-link": {
+    "defaultMessage": "リンクを知っている全員"
+  },
+  "share.access-link-help": {
+    "defaultMessage": "リンクを知っている人は誰でも、ログインせずにマップを閲覧できます。"
+  },
+  "share.access-restricted": {
+    "defaultMessage": "制限付き"
+  },
+  "share.access-restricted-help": {
+    "defaultMessage": "アクセスできるユーザーのみがマップを開けます。"
+  },
+  "share.access-title": {
+    "defaultMessage": "一般的なアクセス"
+  },
+  "share.copied": {
+    "defaultMessage": "クリップボードにコピーしました！"
+  },
+  "share.embed": {
+    "defaultMessage": "埋め込み"
+  },
+  "share.embed-msg": {
+    "defaultMessage": "コードをクリックするとクリップボードにコピーされます："
+  },
+  "share.link": {
+    "defaultMessage": "リンク"
+  },
+  "share.link-msg": {
+    "defaultMessage": "リンクをクリックするとクリップボードにコピーされます："
   },
   "info.subtitle": {
     "defaultMessage": "このマップと、作業しているユーザーの詳細です。"
