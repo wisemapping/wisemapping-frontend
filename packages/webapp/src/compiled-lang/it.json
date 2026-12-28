@@ -2233,6 +2233,12 @@
       "value": "Duplica"
     }
   ],
+  "editor.leaving": [
+    {
+      "type": 0,
+      "value": "Salvataggio delle ultime modifiche…"
+    }
+  ],
   "error.contact-support": [
     {
       "type": 0,
@@ -2333,10 +2339,22 @@
       "value": "La tua sessione corrente è scaduta. Per favore, accedi e riprova."
     }
   ],
+  "expired.new-tab": [
+    {
+      "type": 0,
+      "value": "Accedi in una nuova scheda"
+    }
+  ],
   "expired.title": [
     {
       "type": 0,
       "value": "La tua sessione è scaduta"
+    }
+  ],
+  "expired.unsaved": [
+    {
+      "type": 0,
+      "value": "Le tue ultime modifiche sono solo in questa pagina: tienila aperta. Accedi in un’altra scheda e torna qui: verranno salvate."
     }
   ],
   "export.desc": [

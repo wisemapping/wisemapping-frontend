@@ -1705,5 +1705,14 @@
   },
   "oauth.missing-code": {
     "defaultMessage": "La risposta di accesso non conteneva né un codice né un token."
+  },
+  "editor.leaving": {
+    "defaultMessage": "Salvataggio delle ultime modifiche…"
+  },
+  "expired.new-tab": {
+    "defaultMessage": "Accedi in una nuova scheda"
+  },
+  "expired.unsaved": {
+    "defaultMessage": "Le tue ultime modifiche sono solo in questa pagina: tienila aperta. Accedi in un’altra scheda e torna qui: verranno salvate."
   }
 }

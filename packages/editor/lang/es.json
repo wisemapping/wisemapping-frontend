@@ -1075,5 +1075,17 @@
   },
   "collaboration.change-too-large": {
     "defaultMessage": "Se deshizo tu último cambio: es demasiado grande mientras otras personas tienen el mapa abierto."
+  },
+  "appbar.title-not-renamed": {
+    "defaultMessage": "No se pudo cambiar el nombre del mapa mental. Inténtalo más tarde."
+  },
+  "collaboration.change-not-allowed": {
+    "defaultMessage": "Se deshizo tu último cambio: ese contenido no está permitido en un mapa."
+  },
+  "collaboration.change-not-permitted": {
+    "defaultMessage": "Se deshizo tu último cambio: ya no puedes editar este mapa."
+  },
+  "save-status.refused": {
+    "defaultMessage": "No se puede guardar el mapa: {reason}"
   }
 }

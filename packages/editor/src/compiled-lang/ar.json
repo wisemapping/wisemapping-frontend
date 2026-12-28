@@ -41,6 +41,12 @@
       "value": "مشاركة"
     }
   ],
+  "appbar.title-not-renamed": [
+    {
+      "type": 0,
+      "value": "تعذرت إعادة تسمية الخريطة الذهنية. حاول مرة أخرى لاحقًا."
+    }
+  ],
   "appbar.title-renamed": [
     {
       "type": 0,
@@ -225,6 +231,18 @@
     {
       "type": 0,
       "value": "لا أحد غيرك يحرر، لذا يمكنك الآن تحرير هذه الخريطة."
+    }
+  ],
+  "collaboration.change-not-allowed": [
+    {
+      "type": 0,
+      "value": "تم التراجع عن تغييرك الأخير: هذا المحتوى غير مسموح به في الخريطة."
+    }
+  ],
+  "collaboration.change-not-permitted": [
+    {
+      "type": 0,
+      "value": "تم التراجع عن تغييرك الأخير: لم يعد بإمكانك تحرير هذه الخريطة."
     }
   ],
   "collaboration.change-too-large": [
@@ -1579,6 +1597,16 @@
     {
       "type": 0,
       "value": "تغييراتك الأخيرة موجودة في هذه الصفحة فقط. أبقِها مفتوحة."
+    }
+  ],
+  "save-status.refused": [
+    {
+      "type": 0,
+      "value": "لا يمكن حفظ الخريطة: "
+    },
+    {
+      "type": 1,
+      "value": "reason"
     }
   ],
   "save-status.saved": [

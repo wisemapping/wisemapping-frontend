@@ -2229,6 +2229,12 @@
       "value": "Dupliquer"
     }
   ],
+  "editor.leaving": [
+    {
+      "type": 0,
+      "value": "Enregistrement de vos dernières modifications…"
+    }
+  ],
   "error.contact-support": [
     {
       "type": 0,
@@ -2329,10 +2335,22 @@
       "value": "Votre session actuelle a expiré. Veuillez vous connecter et réessayer."
     }
   ],
+  "expired.new-tab": [
+    {
+      "type": 0,
+      "value": "Se connecter dans un nouvel onglet"
+    }
+  ],
   "expired.title": [
     {
       "type": 0,
       "value": "Votre session a expiré"
+    }
+  ],
+  "expired.unsaved": [
+    {
+      "type": 0,
+      "value": "Vos dernières modifications ne sont que sur cette page : gardez-la ouverte. Connectez-vous dans un autre onglet et revenez ici : elles seront enregistrées."
     }
   ],
   "export.desc": [

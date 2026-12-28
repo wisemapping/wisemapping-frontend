@@ -1705,5 +1705,14 @@
   },
   "oauth.missing-code": {
     "defaultMessage": "La respuesta del inicio de sesión no incluyó un código ni un token."
+  },
+  "editor.leaving": {
+    "defaultMessage": "Guardando tus últimos cambios…"
+  },
+  "expired.new-tab": {
+    "defaultMessage": "Iniciar sesión en otra pestaña"
+  },
+  "expired.unsaved": {
+    "defaultMessage": "Tus últimos cambios están solo en esta página: no la cierres. Inicia sesión en otra pestaña y vuelve aquí: se guardarán."
   }
 }

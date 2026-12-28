@@ -1075,5 +1075,17 @@
   },
   "collaboration.change-too-large": {
     "defaultMessage": "Deine letzte Änderung wurde rückgängig gemacht, weil sie zu groß ist, solange andere die Mindmap geöffnet haben."
+  },
+  "appbar.title-not-renamed": {
+    "defaultMessage": "Die Mindmap konnte nicht umbenannt werden. Versuche es später erneut."
+  },
+  "collaboration.change-not-allowed": {
+    "defaultMessage": "Deine letzte Änderung wurde rückgängig gemacht: Dieser Inhalt ist in einer Mindmap nicht erlaubt."
+  },
+  "collaboration.change-not-permitted": {
+    "defaultMessage": "Deine letzte Änderung wurde rückgängig gemacht: Du kannst diese Mindmap nicht mehr bearbeiten."
+  },
+  "save-status.refused": {
+    "defaultMessage": "Die Mindmap kann nicht gespeichert werden: {reason}"
   }
 }

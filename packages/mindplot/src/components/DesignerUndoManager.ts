@@ -38,7 +38,12 @@ class DesignerUndoManager {
 
   private _redoQueue: UndoStep[] = [];
 
-  enqueue(command: Command, reversal: Reversal): void {
+  /** @param combine the way back of two changes in a row that are taken back as one. */
+  enqueue(
+    command: Command,
+    reversal: Reversal,
+    combine: (first: Reversal, second: Reversal) => Reversal,
+  ): void {
     $assert(command, 'Command can  not be null');
 
     const last = this._undoQueue[this._undoQueue.length - 1];
@@ -50,8 +55,10 @@ class DesignerUndoManager {
       last.command.getDiscardDuplicated() === command.getDiscardDuplicated() &&
       command.mergeWith(last.command);
     if (isMerged) {
-      // The way back of the first one takes both back.
-      this._undoQueue[this._undoQueue.length - 1] = { command, reversal: last.reversal };
+      this._undoQueue[this._undoQueue.length - 1] = {
+        command,
+        reversal: combine(last.reversal, reversal),
+      };
     } else {
       this._undoQueue.push({ command, reversal });
     }

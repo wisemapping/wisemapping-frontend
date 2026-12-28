@@ -15,7 +15,7 @@
  *   See the License for the specific language governing permissions and
  *   limitations under the License.
  */
-import React, { ReactElement, useRef, useState } from 'react';
+import React, { ReactElement, use, useRef, useState } from 'react';
 import AppBar from '@mui/material/AppBar';
 import Divider from '@mui/material/Divider';
 import IconButton from '@mui/material/IconButton';
@@ -27,6 +27,7 @@ import ToolbarPosition from '../../classes/model/toolbar-position';
 import type ActionConfig from '../../classes/action/action-config';
 import type { ButtonAction, MenuAction } from '../../classes/action/action-config';
 import { useTheme } from '@mui/material/styles';
+import { DraftsContext } from '../../contexts/DraftsContext';
 import { usePopoverFollowsSize } from '../../hooks/usePopoverFollowsSize';
 import { EDITOR_LAYOUT, EDITOR_Z_INDEX } from '../../theme/layout';
 
@@ -120,6 +121,7 @@ export const ToolbarSubmenu = ({
 }: ToolbarSubmenuProps): ReactElement => {
   const [uncontrolledOpen, setUncontrolledOpen] = useState(false);
   const itemRef = useRef(null);
+  const drafts = use(DraftsContext);
   const { actionRef, contentRef } = usePopoverFollowsSize();
 
   // A submenu is controlled when the configuration supplies both `open` and
@@ -163,7 +165,14 @@ export const ToolbarSubmenu = ({
         role="menu"
         action={actionRef}
         open={open}
-        onClose={() => setOpen(false)}
+        onClose={(_event, reason) => {
+          if (reason === 'backdropClick') {
+            drafts?.acceptDrafts();
+          } else {
+            drafts?.discardDrafts();
+          }
+          setOpen(false);
+        }}
         anchorEl={itemRef.current}
         container={itemRef.current}
         anchorOrigin={orientationProps.anchorOrigin}

@@ -22,9 +22,16 @@ import type Mindmap from './model/Mindmap';
 import type NodeModel from './model/NodeModel';
 import type RelationshipModel from './model/RelationshipModel';
 import type { ContentKey } from './model/MindmapDiff';
-import { childrenByOrder, diffMindmaps, sameFeature } from './model/MindmapDiff';
+import {
+  changedKeys,
+  childrenByOrder,
+  diffMindmaps,
+  relationshipKey,
+  sameFeature,
+  sameFeatures,
+} from './model/MindmapDiff';
 import type Topic from './Topic';
-import { copyFeature } from './remote/RemoteAction';
+import { copyFeature, idsOf, type RemoteAction } from './remote/RemoteAction';
 
 /** The topics a relationship joins. */
 const pairOf = (relationship: RelationshipModel): string =>
@@ -173,6 +180,64 @@ class RemoteChanges {
       .flatMap((id) => designer.getModel().findTopicById(id) ?? [])
       .filter((topic) => !topic.isOnFocus())
       .forEach((topic) => topic.setOnFocus(true));
+  }
+
+  /** See Designer.showPlayed. The canvas has the rest of the map already. */
+  showPlayed(action: RemoteAction): boolean {
+    const shown = this._latest;
+    if (!shown) {
+      return false;
+    }
+    const live = this._designer.getMindmap();
+    const added = action.added.flatMap((id) => {
+      const branch = shown.findNodeById(id);
+      return branch ? idsOf(branch) : [];
+    });
+    const changed = [...action.changed, ...action.features].map(([id]) => id);
+    // What is being typed there, by this person or another, is over the text of the map.
+    const editing =
+      action.type === 'changeTextToTopic'
+        ? undefined
+        : this._designer.getTextEditor().getActiveTopic()?.getId();
+    let result = false;
+    new Set([...changed, ...added]).forEach((id) => {
+      const next = shown.findNodeById(id);
+      const node = live.findNodeById(id);
+      if (!next || !node) {
+        return;
+      }
+      const isTyped = this._typings.has(id) || id === editing;
+      const keys = changedKeys(node, next).filter((key) => key !== 'text' || !isTyped);
+      if (keys.length > 0) {
+        this.applyContent(this.topic(id), next, keys);
+        result = true;
+      }
+      if (!sameFeatures(node.getFeatures(), next.getFeatures())) {
+        RemoteChanges.applyFeatures(this.topic(id), next);
+        result = true;
+      }
+    });
+    return this.dropRepeated(action, shown) || result;
+  }
+
+  /** The relationships just added that the map had already: it keeps one of each. */
+  private dropRepeated(action: RemoteAction, shown: Mindmap): boolean {
+    if (action.relationships.added === 0) {
+      return false;
+    }
+    const left = shown.getRelationships().map(relationshipKey);
+    const repeated = this._designer
+      .getModel()
+      .getRelationships()
+      .filter((relationship) => {
+        const index = left.indexOf(relationshipKey(relationship.getModel()));
+        if (index !== -1) {
+          left.splice(index, 1);
+        }
+        return index === -1;
+      });
+    repeated.forEach((relationship) => this._designer.deleteRelationship(relationship));
+    return repeated.length > 0;
   }
 
   private branchIds(node: NodeModel | undefined): number[] {

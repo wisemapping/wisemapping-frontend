@@ -146,6 +146,29 @@ describe('XMLSerializerTango topic attributes', () => {
     expect(new Set(ids).size).toBe(3);
   });
 
+  it('gives the same new ids to everybody who loads the document', () => {
+    const source = map(
+      '<topic text="1"/><topic id="7" text="2"/><topic id="x" text="3"/><topic id="7" text="4"/>' +
+        '<topic id="9" text="5"/><topic text="6"/>',
+    );
+    const idsOf = () =>
+      load(source)
+        .getCentralTopic()!
+        .getChildren()
+        .map((child) => child.getId());
+    const expected = idsOf();
+    // Among several people each one has ids of their own, and this page gave some already.
+    INodeModel.setIdSlot(3, 16);
+    INodeModel._nextUUID();
+    try {
+      expect(idsOf()).toEqual(expected);
+    } finally {
+      INodeModel.setIdSlot();
+    }
+    // After the last one read before each, and none of the document.
+    expect(expected).toEqual([2, 7, 8, 10, 9, 11]);
+  });
+
   it('gives a topic without id an id no other topic of the document has', () => {
     // The ids the generator gives next, written on the topics after the one without id.
     const next = INodeModel._nextUUID() + 1;

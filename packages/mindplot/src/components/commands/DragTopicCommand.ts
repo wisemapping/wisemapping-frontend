@@ -67,7 +67,7 @@ class DragTopicCommand extends Command {
       commandContext.connect(topic, parentTopic);
     }
 
-    topic.setVisibility(true);
+    topic.setVisibility(!topic.isCollapsed());
   }
 }
 

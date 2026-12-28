@@ -1075,5 +1075,17 @@
   },
   "collaboration.change-too-large": {
     "defaultMessage": "Sua última alteração foi desfeita: é grande demais enquanto outras pessoas estão com o mapa aberto."
+  },
+  "appbar.title-not-renamed": {
+    "defaultMessage": "Não foi possível renomear o mapa mental. Tente novamente mais tarde."
+  },
+  "collaboration.change-not-allowed": {
+    "defaultMessage": "Sua última alteração foi desfeita: esse conteúdo não é permitido em um mapa."
+  },
+  "collaboration.change-not-permitted": {
+    "defaultMessage": "Sua última alteração foi desfeita: você não pode mais editar este mapa."
+  },
+  "save-status.refused": {
+    "defaultMessage": "Não é possível salvar o mapa: {reason}"
   }
 }

@@ -1075,5 +1075,17 @@
   },
   "collaboration.change-too-large": {
     "defaultMessage": "Вашу останню зміну скасовано: вона завелика, поки карта відкрита в інших людей."
+  },
+  "appbar.title-not-renamed": {
+    "defaultMessage": "Не вдалося перейменувати карту. Спробуйте пізніше."
+  },
+  "collaboration.change-not-allowed": {
+    "defaultMessage": "Вашу останню зміну скасовано: такий вміст у карті не дозволено."
+  },
+  "collaboration.change-not-permitted": {
+    "defaultMessage": "Вашу останню зміну скасовано: ви більше не можете редагувати цю карту."
+  },
+  "save-status.refused": {
+    "defaultMessage": "Не вдається зберегти карту: {reason}"
   }
 }

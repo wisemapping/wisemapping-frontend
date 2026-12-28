@@ -980,6 +980,9 @@
   "duplicate.title": {
     "defaultMessage": "Duplicate"
   },
+  "editor.leaving": {
+    "defaultMessage": "Saving your last changes…"
+  },
   "error.contact-support": {
     "defaultMessage": "Need help? Contact us at {support}"
   },
@@ -1028,8 +1031,14 @@
   "expired.description": {
     "defaultMessage": "Your current session has expired. Please, sign in and try again."
   },
+  "expired.new-tab": {
+    "defaultMessage": "Sign in in a new tab"
+  },
   "expired.title": {
     "defaultMessage": "Your session has expired"
+  },
+  "expired.unsaved": {
+    "defaultMessage": "Your last changes are only on this page: keep it open. Sign in in another tab and come back here, and they will be saved."
   },
   "export.desc": {
     "defaultMessage": "Export this map in the format that you want and start using it in your presentations or sharing by email"
@@ -1253,11 +1262,11 @@
   "login.google.button": {
     "defaultMessage": "Sign in with Google"
   },
-  "login.oidc.button": {
-    "defaultMessage": "Sign in with {provider}"
-  },
   "login.oauth-error": {
     "defaultMessage": "OAuth authentication failed. Please try again or use a different sign-in method."
+  },
+  "login.oidc.button": {
+    "defaultMessage": "Sign in with {provider}"
   },
   "login.page-title": {
     "defaultMessage": "Login | WiseMapping"
@@ -1553,11 +1562,11 @@
   "registration.google.button": {
     "defaultMessage": "Sign up with Google"
   },
-  "registration.oidc.button": {
-    "defaultMessage": "Sign up with {provider}"
-  },
   "registration.lastname": {
     "defaultMessage": "Last Name"
+  },
+  "registration.oidc.button": {
+    "defaultMessage": "Sign up with {provider}"
   },
   "registration.page-title": {
     "defaultMessage": "Registration | WiseMapping"

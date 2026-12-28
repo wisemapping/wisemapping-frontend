@@ -19,17 +19,19 @@ import { $assert } from './util/assert';
 import type ActionDispatcher from './ActionDispatcher';
 import type Command from './Command';
 import type CommandContext from './CommandContext';
-import DesignerUndoManager, { type UndoStep } from './DesignerUndoManager';
+import DesignerUndoManager, { type Reversal, type UndoStep } from './DesignerUndoManager';
 import { $msg } from './Messages';
 import { $notify } from './model/ToolbarNotifier';
 import {
   describeChange,
   playActions,
+  touchedBy,
   withoutTouched,
   type ChangeScope,
   type RemoteAction,
 } from './remote/RemoteAction';
 import type { OwnAction } from './remote/EditedMap';
+import type Mindmap from './model/Mindmap';
 import { lockOfChange } from './remote/TopicLock';
 
 class DesignerActionRunner {
@@ -178,6 +180,9 @@ class DesignerActionRunner {
       return undefined;
     }
     designer.setShownMap(map.getShown());
+    if (designer.showPlayed(own.action)) {
+      this.layOut();
+    }
 
     // A deleted topic takes its relationships with it.
     const wayBack: ChangeScope = {
@@ -187,9 +192,30 @@ class DesignerActionRunner {
     };
     const action = describeChange(map.getShown(), before, wayBack);
     if (action) {
-      this._undoManager.enqueue(command, { action, scope: wayBack, moment: map.getMoment() });
+      const shown = map.getShown();
+      this._undoManager.enqueue(
+        command,
+        { action, scope: wayBack, moment: map.getMoment() },
+        (first, second) => DesignerActionRunner.combine(first, second, shown),
+      );
     }
     return own;
+  }
+
+  /**
+   * The way back of two changes in a row, from the map after both. That of the first one has only
+   * what it changed: the second one may have changed something else, as another topic of the same
+   * selection that had the colour chosen first.
+   */
+  private static combine(first: Reversal, second: Reversal, shown: Mindmap): Reversal {
+    const known = touchedBy(first.action);
+    if ([...touchedBy(second.action)].every((touch) => known.has(touch))) {
+      return first;
+    }
+    const before = playActions(shown, [second.action, first.action]);
+    const action = describeChange(shown, before, first.scope);
+    // What somebody else changed between both is told by the moment of the first one.
+    return action ? { ...first, action } : first;
   }
 
   private layOut(): void {

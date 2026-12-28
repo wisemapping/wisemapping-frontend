@@ -38,6 +38,7 @@ import { buildMapLinks } from '../../classes/map-links';
 import MapInfoImpl from '../../classes/editor-map-info';
 import AppConfig from '../../classes/app-config';
 import exampleMap from '../../classes/client/mock-client/example-map.wxml';
+import { whenSaved } from '../../classes/when-saved';
 import JwtTokenConfig from '../../classes/jwt-token-config';
 import { useLoaderData, useNavigation, useSearchParams } from 'react-router';
 import { EditorMetadata, PageModeType } from './loader';
@@ -50,6 +51,7 @@ import type { EditorConfiguration } from '@wisemapping/editor';
 import { createThemeVariantStorage } from '../../services/createThemeVariantStorage';
 import type { ActionType } from '../maps-page/action-chooser';
 import { isTourPending, markTourDone } from '../../classes/guided-tour';
+import LeavingProgress, { useLeavingProgress } from './leaving-progress';
 import SharedEditorPage, { type SharedMap } from './SharedEditorPage';
 
 const buildPersistenceManagerForEditor = (
@@ -63,15 +65,18 @@ const buildPersistenceManagerForEditor = (
   if (AppConfig.isRestClient()) {
     const baseUrl = AppConfig.getApiBaseUrl();
 
-    // Fetch Token ...
-    const token = JwtTokenConfig.retreiveToken();
+    // Read at each save: the user may have signed in again. After signing out, what is still to be
+    // saved goes with the last one.
+    let lastToken: string | undefined;
+    const readToken = () => (lastToken = JwtTokenConfig.retreiveToken() ?? lastToken);
+    const token = readToken();
     if (mode === 'edition-owner' || mode === 'edition-editor') {
       // Fetch JWT token ...
 
       result = new RESTPersistenceManager({
         documentUrl: `${baseUrl}/api/restful/maps/{id}/document`,
         revertUrl: `${baseUrl}/api/restful/maps/{id}/history/latest`,
-        jwt: token,
+        jwt: readToken,
         mapVersion,
       });
     } else {
@@ -277,12 +282,17 @@ const LoadedEditorPage = ({
     };
   }, [session, model, viewToRestore]);
 
+  const { isSlow, showProgress } = useLeavingProgress();
+  /** Saves the map, and frees it for the rest. It does not keep the user long. */
+  const closeMap = (): Promise<void> =>
+    showProgress(session?.close() ?? model?.flushPendingChangesOnce() ?? Promise.resolve());
+
   // An opened again map keeps the view of the address (the outline, a slide), which the editor
   // updates on its own.
   const handleAction = async (action: ActionType): Promise<void> => {
     // The list of maps is another page load: the map is saved, and freed for the rest, before it.
     if (action === 'back') {
-      await session?.close();
+      await closeMap();
     }
     setActiveDialog(action);
   };
@@ -320,7 +330,12 @@ const LoadedEditorPage = ({
           canonicalUrl={`/c/maps/${mapId}/edit`}
         />
       )}
-      <SessionExpiredDialog open={sessionExpired} />
+      <SessionExpiredDialog
+        open={sessionExpired}
+        // Whoever edits may have changes that are only here.
+        {...(canEdit && { onClose: () => setSessionExpired(false) })}
+      />
+      <LeavingProgress open={isSlow} />
       <Editor
         config={editorConfig}
         onAction={handleAction}
@@ -337,7 +352,7 @@ const LoadedEditorPage = ({
           editorOptions.mode !== 'showcase' ? (
             <Suspense fallback={<></>}>
               <IntlProvider locale={intlLocale.locale} messages={intlLocale.messages}>
-                <AccountMenu />
+                <AccountMenu beforeLogout={closeMap} />
               </IntlProvider>
             </Suspense>
           ) : (
@@ -357,6 +372,7 @@ const LoadedEditorPage = ({
               editorConfig.model?.isMapLoadded() ? editorConfig.model.getDesigner() : undefined
             }
             beforeRevert={async () => editorConfig.model?.stopSaving()}
+            {...(model && canEdit && { beforePrint: () => whenSaved(model) })}
           />
         </Suspense>
       )}

@@ -1075,5 +1075,17 @@
   },
   "collaboration.change-too-large": {
     "defaultMessage": "Votre dernière modification a été annulée : elle est trop volumineuse tant que d'autres personnes ont la carte ouverte."
+  },
+  "appbar.title-not-renamed": {
+    "defaultMessage": "La carte mentale n’a pas pu être renommée. Réessayez plus tard."
+  },
+  "collaboration.change-not-allowed": {
+    "defaultMessage": "Votre dernière modification a été annulée : ce contenu n’est pas autorisé dans une carte."
+  },
+  "collaboration.change-not-permitted": {
+    "defaultMessage": "Votre dernière modification a été annulée : vous ne pouvez plus modifier cette carte."
+  },
+  "save-status.refused": {
+    "defaultMessage": "La carte ne peut pas être enregistrée : {reason}"
   }
 }

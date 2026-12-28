@@ -1705,5 +1705,14 @@
   },
   "oauth.missing-code": {
     "defaultMessage": "साइन इन के उत्तर में कोई कोड या टोकन नहीं था।"
+  },
+  "editor.leaving": {
+    "defaultMessage": "आपके पिछले बदलाव सहेजे जा रहे हैं…"
+  },
+  "expired.new-tab": {
+    "defaultMessage": "नए टैब में साइन इन करें"
+  },
+  "expired.unsaved": {
+    "defaultMessage": "आपके पिछले बदलाव केवल इस पेज पर हैं: इसे खुला रखें। दूसरे टैब में साइन इन करके यहाँ लौटें, और वे सहेज लिए जाएँगे।"
   }
 }

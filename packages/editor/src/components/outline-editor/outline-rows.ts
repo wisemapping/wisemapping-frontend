@@ -16,6 +16,7 @@
  *   limitations under the License.
  */
 
+import isEqual from 'lodash/isEqual';
 import type { Designer, Topic } from '@wisemapping/mindplot';
 import {
   DONE,
@@ -170,4 +171,16 @@ export const buildOutlineRows = (
     .sort((a, b) => a.getId() - b.getId());
   [...central, ...floating].forEach((topic) => visit(topic, 1));
   return rows;
+};
+
+/** The rows, with those that did not change as the same objects, for them not to be drawn again. */
+export const keepSameRows = (
+  before: readonly OutlineRow[],
+  rows: readonly OutlineRow[],
+): OutlineRow[] => {
+  const known = new Map(before.map((row) => [row.id, row]));
+  return rows.map((row) => {
+    const same = known.get(row.id);
+    return same && isEqual(same, row) ? same : row;
+  });
 };

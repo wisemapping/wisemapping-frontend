@@ -289,7 +289,7 @@ class DesignerKeyboard extends Keyboard {
 
     this._mouseLeaveListener = (event: Event) => {
       // A topic's text box sits over the canvas, outside its element: the pointer is still on
-      // the map, and Ctrl/Cmd+S typed in the box must reach the map's save.
+      // the map, whose keys must work once the box closes.
       const to = (event as MouseEvent).relatedTarget;
       if (to instanceof Element && to.closest('#textContainer')) {
         return;

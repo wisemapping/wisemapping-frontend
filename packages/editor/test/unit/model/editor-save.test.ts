@@ -41,12 +41,14 @@ const create = ({ saves = true } = {}) => {
   const fire = (type: string) => handlers.get(type)?.forEach((handler) => handler());
   const map = { done: 0, saved: 0, safeToLeave: true, pending: 0 };
   const sent: { upTo: number; resolve: () => void; reject: (error: object) => void }[] = [];
+  const textEditor = { hasChanges: jest.fn(() => false), keepText: jest.fn() };
   const designer = {
     addEvent: (type: string, handler: () => void) =>
       handlers.set(type, (handlers.get(type) ?? new Set()).add(handler)),
     removeEvent: (type: string, handler: () => void) => handlers.get(type)?.delete(handler),
     getModel: () => ({ selectedTopic: () => undefined }),
     commitTextEdit: jest.fn(),
+    getTextEditor: () => textEditor,
     dispose: jest.fn(),
   };
   const component = {
@@ -100,6 +102,8 @@ const create = ({ saves = true } = {}) => {
     editor,
     component,
     designer,
+    textEditor,
+    fire,
     map,
     register,
     /** A change done on the map. */
@@ -107,13 +111,13 @@ const create = ({ saves = true } = {}) => {
       map.done += 1;
       fire('actionDone');
     },
-    end: async (errorType?: string) => {
+    end: async (error?: string | object) => {
       const save = sent.shift();
       if (!save) {
         throw new Error('Nothing is being saved');
       }
-      if (errorType) {
-        save.reject({ errorType });
+      if (error) {
+        save.reject(typeof error === 'string' ? { errorType: error } : error);
       } else {
         save.resolve();
       }
@@ -129,11 +133,16 @@ const closePage = (): boolean => {
   return event.defaultPrevented;
 };
 
-const hidePage = () => {
-  const spy = jest.spyOn(document, 'visibilityState', 'get').mockReturnValue('hidden');
+const showAs = (state: DocumentVisibilityState) => {
+  const spy = jest.spyOn(document, 'visibilityState', 'get').mockReturnValue(state);
   document.dispatchEvent(new Event('visibilitychange'));
   spy.mockRestore();
 };
+
+const hidePage = () => showAs('hidden');
+
+/** The server does not take what the map has. */
+const REFUSED = { errorType: 'unexpected', isFinal: true, message: 'The note is too long.' };
 
 describe('saving the map', () => {
   let current: ReturnType<typeof create>;
@@ -145,6 +154,7 @@ describe('saving the map', () => {
   });
 
   afterEach(() => {
+    current.editor.dispose();
     current.editor.abandonChanges();
     jest.useRealTimers();
     jest.restoreAllMocks();
@@ -259,8 +269,124 @@ describe('saving the map', () => {
       expect(editor.getSaveState()).toBe('stopped');
       expect(component.disableSaving).toHaveBeenCalled();
       jest.runAllTimers();
-      expect(closePage()).toBe(false);
+      hidePage();
+      // The user can still see what is lost.
+      expect(closePage()).toBe(true);
       expect(component.save).not.toHaveBeenCalled();
+    });
+
+    it('tells why a map is refused, and tries again only once it changes', async () => {
+      const { editor, component, change, end } = current;
+      change();
+      jest.advanceTimersByTime(AUTOSAVE_MS);
+      await end(REFUSED);
+      expect(editor.getSaveState()).toBe('stopped');
+      expect(editor.getSaveProblem()).toBe('The note is too long.');
+      jest.runAllTimers();
+      window.dispatchEvent(new Event('online'));
+      showAs('visible');
+      expect(component.save).toHaveBeenCalledTimes(1);
+
+      change();
+      jest.advanceTimersByTime(AUTOSAVE_MS);
+      expect(component.save).toHaveBeenCalledTimes(2);
+      await end();
+      expect(editor.getSaveState()).toBe('saved');
+      expect(editor.getSaveProblem()).toBeUndefined();
+    });
+
+    it.each([
+      ['the network is back', 'unexpected', () => window.dispatchEvent(new Event('online'))],
+      ['the user is back', 'unexpected', () => showAs('visible')],
+      ['the user signed in in another tab', 'auth', () => showAs('visible')],
+    ])('saves at once when %s', async (_when, errorType, happen) => {
+      const { editor, component, change, end } = current;
+      change();
+      jest.advanceTimersByTime(AUTOSAVE_MS);
+      await end(errorType);
+      happen();
+      expect(component.save).toHaveBeenCalledTimes(2);
+      await end();
+      expect(editor.getSaveState()).toBe('saved');
+    });
+
+    it('is not saved while something is being typed', () => {
+      const { editor, textEditor, fire } = current;
+      textEditor.hasChanges.mockReturnValue(true);
+      fire('textEdit');
+      expect(editor.getSaveState()).toBe('saving');
+      textEditor.hasChanges.mockReturnValue(false);
+      fire('textEdit');
+      expect(editor.getSaveState()).toBe('saved');
+
+      const remove = editor.addPendingEdit(jest.fn());
+      expect(editor.getSaveState()).toBe('saving');
+      remove();
+      expect(editor.getSaveState()).toBe('saved');
+    });
+  });
+
+  describe('what is typed in a panel', () => {
+    const open = () => {
+      const { editor, change } = current;
+      let isChanged = false;
+      const draft = {
+        isChanged: () => isChanged,
+        commit: jest.fn(() => {
+          if (isChanged) {
+            isChanged = false;
+            change();
+          }
+        }),
+        discard: jest.fn(() => {
+          isChanged = false;
+        }),
+      };
+      const handle = editor.addDraft(draft);
+      return {
+        draft,
+        handle,
+        type: () => {
+          isChanged = true;
+          handle.changed();
+        },
+      };
+    };
+
+    it('is not saved, and the autosave leaves it alone', () => {
+      const { editor, component, change } = current;
+      const { draft, handle, type } = open();
+      expect(editor.getSaveState()).toBe('saved');
+      type();
+      expect(editor.getSaveState()).toBe('saving');
+      change();
+      jest.advanceTimersByTime(AUTOSAVE_MS);
+      expect(component.save).toHaveBeenCalledTimes(1);
+      expect(draft.commit).not.toHaveBeenCalled();
+      handle.remove();
+      editor.acceptDrafts();
+      expect(draft.commit).not.toHaveBeenCalled();
+    });
+
+    it.each([
+      ['hidden', hidePage],
+      ['gone', () => window.dispatchEvent(new Event('pagehide'))],
+      ['closed', closePage],
+    ])('is saved as the page is %s', (_how, leave) => {
+      const { component } = current;
+      open().type();
+      leave();
+      expect(component.save).toHaveBeenCalledWith(URGENT);
+    });
+
+    it('is forgotten when the user says so', () => {
+      const { editor, component } = current;
+      const { draft, type } = open();
+      type();
+      editor.discardDrafts();
+      expect(draft.discard).toHaveBeenCalledTimes(1);
+      hidePage();
+      expect(component.isSaveRequired()).toBe(false);
     });
   });
 
@@ -400,9 +526,10 @@ describe('saving the map', () => {
     });
 
     it('saves as the page is hidden, without closing what is being typed', () => {
-      const { component, designer, change } = current;
+      const { component, designer, textEditor, change } = current;
       change();
       hidePage();
+      expect(textEditor.keepText).toHaveBeenCalled();
       expect(component.save).toHaveBeenCalledWith(URGENT);
       expect(designer.commitTextEdit).not.toHaveBeenCalled();
     });
@@ -453,6 +580,20 @@ describe('saving the map', () => {
       expect(flushed).toHaveBeenCalled();
     });
 
+    it('sends what changed after the flush that is being sent', async () => {
+      const { editor, component, change, end } = current;
+      change();
+      void editor.flushPendingChangesOnce();
+      change();
+      const flushed = jest.fn();
+      void editor.flushPendingChangesOnce().then(flushed);
+      expect(component.save).toHaveBeenCalledTimes(2);
+      await end();
+      expect(flushed).not.toHaveBeenCalled();
+      await end();
+      expect(flushed).toHaveBeenCalled();
+    });
+
     it('listens once, although the events are registered again', () => {
       const { component, register, change } = current;
       register();
@@ -487,6 +628,63 @@ describe('saving the map', () => {
       expect(closePage()).toBe(false);
       jest.runAllTimers();
       expect(component.save).toHaveBeenCalledTimes(length);
+    });
+
+    it('listens to nothing of a map that loads once the user left', () => {
+      const { editor, component, register, change } = current;
+      editor.dispose();
+      register();
+      change();
+      jest.runAllTimers();
+      hidePage();
+      expect(closePage()).toBe(false);
+      expect(component.save).not.toHaveBeenCalled();
+    });
+
+    it.each(['forbidden', 'auth', 'conflict', REFUSED])(
+      'does not ask on every other page about what can not be saved: %j',
+      async (error) => {
+        const { editor, component, change, end } = current;
+        change();
+        void editor.flushPendingChangesOnce();
+        editor.dispose();
+        await end(error);
+        expect(closePage()).toBe(false);
+        jest.runAllTimers();
+        expect(component.save).toHaveBeenCalledTimes(1);
+      },
+    );
+
+    it('leaves to the server what it accepted, and asks about the rest', () => {
+      const { editor, map, change } = current;
+      editor.setSaver('server');
+      change();
+      editor.dispose();
+      jest.advanceTimersByTime(2001);
+      expect(closePage()).toBe(false);
+
+      const other = create();
+      other.editor.setSaver('server');
+      other.map.pending = 1;
+      other.change();
+      other.editor.dispose();
+      jest.advanceTimersByTime(2001);
+      expect(closePage()).toBe(true);
+      other.editor.abandonChanges();
+      expect(closePage()).toBe(false);
+      expect(map.pending).toBe(0);
+    });
+
+    it('goes on saving when the server did not replace the map', async () => {
+      const { editor, component, change } = current;
+      const goOn = await editor.stopSaving();
+      change();
+      jest.advanceTimersByTime(AUTOSAVE_MAX_MS);
+      expect(component.save).toHaveBeenCalledTimes(1);
+      goOn();
+      expect(editor.getSaveState()).toBe('saving');
+      jest.advanceTimersByTime(AUTOSAVE_MS);
+      expect(component.save).toHaveBeenCalledTimes(2);
     });
 
     it('saves what is pending before it stops, for the server to replace the map', async () => {

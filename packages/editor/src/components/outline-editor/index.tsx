@@ -32,7 +32,7 @@ import type { Designer, Topic } from '@wisemapping/mindplot';
 import type Model from '../../classes/model/editor';
 import { trackEditorInteraction } from '../../utils/analytics';
 import { WorkContext } from '../collaboration/useTopicWork';
-import { buildOutlineRows, OutlineRow } from './outline-rows';
+import { buildOutlineRows, keepSameRows, OutlineRow } from './outline-rows';
 import { parseOutline } from './parse-outline';
 import OutlineHelp from './help';
 import NotePopover from './note-popover';
@@ -55,7 +55,7 @@ const useOutlineRows = (
     return {
       subscribe: (onChange: () => void) => {
         const changed = () => {
-          rows = buildOutlineRows(designer, collapsedOverride);
+          rows = keepSameRows(rows, buildOutlineRows(designer, collapsedOverride));
           onChange();
         };
         designer.addEvent('modelUpdate', changed);

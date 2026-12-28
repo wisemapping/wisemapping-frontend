@@ -1075,5 +1075,17 @@
   },
   "collaboration.change-too-large": {
     "defaultMessage": "تم التراجع عن تغييرك الأخير: إنه كبير جدًا بينما يفتح أشخاص آخرون الخريطة."
+  },
+  "appbar.title-not-renamed": {
+    "defaultMessage": "تعذرت إعادة تسمية الخريطة الذهنية. حاول مرة أخرى لاحقًا."
+  },
+  "collaboration.change-not-allowed": {
+    "defaultMessage": "تم التراجع عن تغييرك الأخير: هذا المحتوى غير مسموح به في الخريطة."
+  },
+  "collaboration.change-not-permitted": {
+    "defaultMessage": "تم التراجع عن تغييرك الأخير: لم يعد بإمكانك تحرير هذه الخريطة."
+  },
+  "save-status.refused": {
+    "defaultMessage": "لا يمكن حفظ الخريطة: {reason}"
   }
 }

@@ -1075,5 +1075,17 @@
   },
   "collaboration.change-too-large": {
     "defaultMessage": "La tua ultima modifica è stata annullata: è troppo grande mentre altre persone hanno la mappa aperta."
+  },
+  "appbar.title-not-renamed": {
+    "defaultMessage": "Non è stato possibile rinominare la mappa mentale. Riprova più tardi."
+  },
+  "collaboration.change-not-allowed": {
+    "defaultMessage": "La tua ultima modifica è stata annullata: quel contenuto non è consentito in una mappa."
+  },
+  "collaboration.change-not-permitted": {
+    "defaultMessage": "La tua ultima modifica è stata annullata: non puoi più modificare questa mappa."
+  },
+  "save-status.refused": {
+    "defaultMessage": "Impossibile salvare la mappa: {reason}"
   }
 }

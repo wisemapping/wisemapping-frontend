@@ -100,6 +100,7 @@ describe('MapSession', () => {
       sendAction: jest.fn(() => true),
       lock: jest.fn(),
       sendActivity: jest.fn(),
+      reconnect: jest.fn(),
       claim: jest.fn(),
       leave: jest.fn(() => Promise.resolve()),
     };
@@ -471,10 +472,10 @@ describe('MapSession', () => {
       });
       const listener = jest.fn();
       room()?.subscribeRefusals(listener);
-      events.rejected({ copy: 'hers', number: 1 });
+      events.rejected({ copy: 'hers', number: 1, reason: 'locked' });
       await flushPromises();
       expect(listener).not.toHaveBeenCalled();
-      events.rejected({ copy: arrival().copy, number: 1 });
+      events.rejected({ copy: arrival().copy, number: 1, reason: 'locked' });
       await flushPromises();
       expect(model.refuseAction).toHaveBeenCalledWith(1);
       expect(listener.mock.calls).toEqual([['change']]);

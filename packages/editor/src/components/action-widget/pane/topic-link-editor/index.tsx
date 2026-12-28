@@ -16,7 +16,7 @@
  *   limitations under the License.
  */
 import type { ReactElement } from 'react';
-import { useId, useState } from 'react';
+import { use, useId, useState } from 'react';
 import { useIntl } from 'react-intl';
 import Tab from '@mui/material/Tab';
 import CloseIcon from '@mui/icons-material/Close';
@@ -24,6 +24,7 @@ import HubOutlinedIcon from '@mui/icons-material/HubOutlined';
 import LinkOutlinedIcon from '@mui/icons-material/LinkOutlined';
 import { mapIdOfUrl } from '@wisemapping/mindplot';
 import type NodeProperty from '../../../../classes/model/node-property';
+import { DraftsContext } from '../../../../contexts/DraftsContext';
 import { useMapLinks } from '../../../../contexts/MapLinksContext';
 import type { MapLinks } from '../../../../types/MapLinks';
 import { StyledEditorsTabs } from '../shared/StyledTabs';
@@ -95,10 +96,16 @@ const TopicLinkEditor = ({
   hideClose = false,
 }: TopicLinkEditorProps): ReactElement => {
   const mapLinks = useMapLinks();
+  const drafts = use(DraftsContext);
   return (
     <LinkPanel>
       {!hideClose && (
-        <PanelCloseButton onClick={closeModal}>
+        <PanelCloseButton
+          onClick={() => {
+            drafts?.discardDrafts();
+            closeModal();
+          }}
+        >
           <CloseIcon />
         </PanelCloseButton>
       )}
