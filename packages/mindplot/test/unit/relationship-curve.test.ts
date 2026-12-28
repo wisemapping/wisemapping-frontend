@@ -183,8 +183,9 @@ describe('Relationship control point drag (BL-52)', () => {
     expect(relationship!.getModel().getSrcCtrlPoint()).toBeDefined();
 
     designer.undo();
-    expect(relationship!.isSrcControlPointCustom()).toBe(false);
-    const line = relationship!.getLine();
+    const undone = relationshipOf(designer)!;
+    expect(undone.isSrcControlPointCustom()).toBe(false);
+    const line = undone.getLine();
     expect(line.getControlPoints()).toEqual(
       Shape.calculateDefaultControlPoints(line.getFrom(), line.getTo()),
     );
@@ -403,12 +404,13 @@ describe('Relationship control point release (BL5-99, BL5-41)', () => {
       const second = dragAndRelease(relationship!, type, 700, 200);
 
       designer.undo();
-      expectPoint(endOf(relationship!, type), first.end);
-      expectPoint(handles(relationship!)[type], first.handle);
+      expectPoint(endOf(relationshipOf(designer)!, type), first.end);
+      expectPoint(handles(relationshipOf(designer)!)[type], first.handle);
+      expect(relationshipOf(designer)!.isOnFocus()).toBe(true);
 
       designer.redo();
-      expectPoint(endOf(relationship!, type), second.end);
-      expectPoint(handles(relationship!)[type], second.handle);
+      expectPoint(endOf(relationshipOf(designer)!, type), second.end);
+      expectPoint(handles(relationshipOf(designer)!)[type], second.handle);
     },
   );
 

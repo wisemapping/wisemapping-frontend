@@ -189,7 +189,7 @@ test.describe('Outline toolbar', () => {
     await expect(title).toBeVisible();
     await expect(page.getByRole('tab')).toHaveCount(0);
     await expect(page.getByRole('row', { name: /Indent \/ outdent the topic/ })).toBeVisible();
-    await expect(page.getByRole('row', { name: /Save changes/ })).toBeVisible();
+    await expect(page.getByRole('row', { name: /Save changes/ })).toHaveCount(0);
     await mapEditor.expectScreenshot('outline-keyboard-help');
 
     await page.keyboard.press('Escape');

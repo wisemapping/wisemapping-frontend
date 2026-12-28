@@ -72,7 +72,6 @@ describe('KeyboardShortcutsHelp', () => {
       'Paste an indented list as topics',
       'Undo edition',
       'Redo edition',
-      'Save changes',
       'Add note',
       'Switch between the mind map and the outline',
     ]);

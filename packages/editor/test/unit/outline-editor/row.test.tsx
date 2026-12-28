@@ -68,9 +68,10 @@ const actions = (): jest.Mocked<OutlineActions> => ({
   removeEmpty: jest.fn(),
   focusNext: jest.fn(),
   undo: jest.fn(),
-  save: jest.fn(),
   paste: jest.fn().mockReturnValue(true),
   typing: jest.fn().mockReturnValue(jest.fn()),
+  isTaken: jest.fn().mockReturnValue(false),
+  write: jest.fn().mockReturnValue(jest.fn()),
   focused: jest.fn(),
   openNote: jest.fn(),
   registerNoteButton: jest.fn(),
@@ -373,7 +374,7 @@ describe('an outline row, edited', () => {
     expect(spy.rename).not.toHaveBeenCalled();
   });
 
-  it('undoes, redoes and saves with Ctrl+Z, Ctrl+Shift+Z, Ctrl+Y and Ctrl+S', () => {
+  it('undoes, redoes and keeps the text with Ctrl+Z, Ctrl+Shift+Z, Ctrl+Y and Ctrl+S', () => {
     const { spy, field } = show();
 
     press(field, 'z', { ctrlKey: true });
@@ -383,7 +384,29 @@ describe('an outline row, edited', () => {
     press(field, 'y', { ctrlKey: true });
     expect(spy.undo).toHaveBeenLastCalledWith(7, true);
     expect(press(field, 's', { ctrlKey: true })).toBe(false);
-    expect(spy.save).toHaveBeenCalledTimes(1);
+    expect(spy.rename).not.toHaveBeenCalled();
+    fireEvent.change(field, { target: { value: 'Kept' } });
+    press(field, 's', { ctrlKey: true });
+    expect(spy.rename).toHaveBeenCalledWith(7, 'Kept');
+  });
+
+  it('keeps the topic for the user while they type in it, and leaves it to who was first', () => {
+    const { spy, field } = show();
+    const end = jest.fn();
+    spy.write.mockReturnValue(end);
+    ['On', 'O'].forEach((value) => fireEvent.change(field, { target: { value } }));
+    expect(spy.write).toHaveBeenCalledTimes(1);
+    expect(spy.write).toHaveBeenCalledWith(7, expect.anything());
+    fireEvent.blur(field);
+    expect(end).toHaveBeenCalledTimes(1);
+
+    fireEvent.change(field, { target: { value: 'Late' } });
+    act(() => spy.write.mock.lastCall?.[1].cancel());
+    expect(field.value).toBe('Online');
+
+    spy.isTaken.mockReturnValue(true);
+    fireEvent.change(field, { target: { value: 'Not mine' } });
+    expect(field.value).toBe('Online');
   });
 
   it('pastes several lines as topics, and one line as text', () => {

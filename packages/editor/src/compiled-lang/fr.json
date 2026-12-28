@@ -95,12 +95,6 @@
       "value": "Renommer"
     }
   ],
-  "appbar.tooltip-save": [
-    {
-      "type": 0,
-      "value": "Enregistrer"
-    }
-  ],
   "appbar.tooltip-shared": [
     {
       "type": 0,
@@ -231,6 +225,18 @@
     {
       "type": 0,
       "value": "Personne d’autre ne modifie la carte : vous pouvez la modifier maintenant."
+    }
+  ],
+  "collaboration.change-too-large": [
+    {
+      "type": 0,
+      "value": "Votre dernière modification a été annulée : elle est trop volumineuse tant que d'autres personnes ont la carte ouverte."
+    }
+  ],
+  "collaboration.change-undone": [
+    {
+      "type": 0,
+      "value": "Votre dernière modification a été annulée : quelqu'un d'autre modifiait la même partie de la carte."
     }
   ],
   "collaboration.editing": [
@@ -409,6 +415,12 @@
     {
       "type": 0,
       "value": "Consulte"
+    }
+  ],
+  "collaboration.viewing-shared": [
+    {
+      "type": 0,
+      "value": "Vous pouvez consulter cette carte. Les modifications apparaissent ici au fur et à mesure."
     }
   ],
   "collaboration.you": [
@@ -1457,6 +1469,42 @@
       "value": "Souligné"
     }
   ],
+  "save-status.automatic": [
+    {
+      "type": 0,
+      "value": "Les modifications sont enregistrées automatiquement"
+    }
+  ],
+  "save-status.failed": [
+    {
+      "type": 0,
+      "value": "Non enregistré, nouvelle tentative"
+    }
+  ],
+  "save-status.keep-open": [
+    {
+      "type": 0,
+      "value": "Vos dernières modifications ne sont que sur cette page. Gardez-la ouverte."
+    }
+  ],
+  "save-status.saved": [
+    {
+      "type": 0,
+      "value": "Enregistré"
+    }
+  ],
+  "save-status.saving": [
+    {
+      "type": 0,
+      "value": "Enregistrement…"
+    }
+  ],
+  "save-status.stopped": [
+    {
+      "type": 0,
+      "value": "Non enregistré"
+    }
+  ],
   "shortcut-help-pane.action": [
     {
       "type": 0,
@@ -1797,12 +1845,6 @@
     {
       "type": 0,
       "value": "Rétablir la modification"
-    }
-  ],
-  "shortcut-help-pane.save-changes": [
-    {
-      "type": 0,
-      "value": "Sauvegarder les modifications"
     }
   ],
   "shortcut-help-pane.select-all-topics": [

@@ -15,6 +15,7 @@
  *   See the License for the specific language governing permissions and
  *   limitations under the License.
  */
+import path from 'path';
 import { test as base, expect, type Locator, type Page } from '@playwright/test';
 
 export { expect };
@@ -42,21 +43,12 @@ export type ToolbarButton =
   | 'Font Style'
   | 'Style Topic & Connections';
 
-/**
- * Applied only while a screenshot is taken (toHaveScreenshot's `style`): hover tooltips open
- * after a timer, so whether one shows is a race; the ripple of the last click has a size that
- * differs from run to run; macOS overlay scrollbars fade out on a timer. Playwright itself stops
- * the animations and transitions and hides the caret.
- */
 type SelectionDesigner = {
   getModel(): { filterSelectedTopics(): { getId(): number }[] };
 };
 
-const SCREENSHOT_STYLE = `
-* { scroll-behavior: auto !important; scrollbar-width: none !important; }
-*::-webkit-scrollbar { display: none !important; }
-.MuiTooltip-popper { visibility: hidden !important; }
-.MuiTouchRipple-root { display: none !important; }`;
+/** Applied only while a screenshot is taken. */
+const SCREENSHOT_STYLE = path.join(__dirname, 'screenshot.css');
 
 /** Chrome captures at most 16,384 px (2^14) in one screenshot; see expectScreenshot. */
 const MAX_CAPTURE_HEIGHT = 16_384;
@@ -115,7 +107,7 @@ const expectPageScreenshot = async (
     // Time to get two identical screenshots in a row: a dialog over the map takes a few seconds
     // to settle.
     timeout: 15_000,
-    style: SCREENSHOT_STYLE,
+    stylePath: SCREENSHOT_STYLE,
     mask: [page.locator('.epr-body')],
     maskColor: '#000000',
     ...options,

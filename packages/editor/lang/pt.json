@@ -32,9 +32,6 @@
   "appbar.tooltip-redo": {
     "defaultMessage": "Refazer"
   },
-  "appbar.tooltip-save": {
-    "defaultMessage": "Salvar"
-  },
   "appbar.tooltip-shared": {
     "defaultMessage": "Compartilhar para colaboração"
   },
@@ -259,9 +256,6 @@
   },
   "shortcut-help-pane.redo": {
     "defaultMessage": "Refazer edição"
-  },
-  "shortcut-help-pane.save-changes": {
-    "defaultMessage": "Salvar alterações"
   },
   "shortcut-help-pane.select-all-topics": {
     "defaultMessage": "Selecionar todos os tópicos"
@@ -1054,5 +1048,32 @@
   },
   "outline-editor.has-map-link": {
     "defaultMessage": "Tem um link para um mapa mental"
+  },
+  "save-status.saved": {
+    "defaultMessage": "Salvo"
+  },
+  "save-status.saving": {
+    "defaultMessage": "Salvando…"
+  },
+  "save-status.failed": {
+    "defaultMessage": "Não salvo, tentando novamente"
+  },
+  "save-status.stopped": {
+    "defaultMessage": "Não salvo"
+  },
+  "save-status.keep-open": {
+    "defaultMessage": "Suas últimas alterações estão só nesta página. Mantenha-a aberta."
+  },
+  "save-status.automatic": {
+    "defaultMessage": "As alterações são salvas automaticamente"
+  },
+  "collaboration.viewing-shared": {
+    "defaultMessage": "Você pode ver este mapa. As alterações aparecem aqui à medida que são feitas."
+  },
+  "collaboration.change-undone": {
+    "defaultMessage": "Sua última alteração foi desfeita: outra pessoa estava alterando a mesma parte do mapa."
+  },
+  "collaboration.change-too-large": {
+    "defaultMessage": "Sua última alteração foi desfeita: é grande demais enquanto outras pessoas estão com o mapa aberto."
   }
 }

@@ -36,9 +36,10 @@ jest.mock('../../../src/classes/collaboration/stompRoom', () => ({ connectToRoom
 
 const presence = (version: number, editing: boolean, canEdit = true): Presence => ({
   version,
-  people: [{ id: 'me', name: 'Me', color: 0, canEdit, editing }],
+  people: [{ id: 'me', name: 'Me', color: 0, canEdit, editing, tabs: 1 }],
   seat: editing ? 'HELD' : 'FREE',
   editor: editing ? 'Me' : undefined,
+  shared: false,
 });
 
 const metadata = (role: Role): EditorMetadata => ({
@@ -68,7 +69,8 @@ describe('SharedEditorPage', () => {
           events = given;
           return {
             moveCursor: jest.fn(),
-            sendAction: jest.fn(),
+            sendAction: jest.fn(() => true),
+            lock: jest.fn(),
             sendActivity: jest.fn(),
             claim: jest.fn(),
             leave,
@@ -90,8 +92,8 @@ describe('SharedEditorPage', () => {
         cursorId: 'c',
         presence: state,
         version,
-        savedByMe: false,
-        liveActions: true,
+        live: undefined,
+        idSlot: undefined,
       }),
     );
 

@@ -95,12 +95,6 @@
       "value": "Переименовать"
     }
   ],
-  "appbar.tooltip-save": [
-    {
-      "type": 0,
-      "value": "Сохранить"
-    }
-  ],
   "appbar.tooltip-shared": [
     {
       "type": 0,
@@ -231,6 +225,18 @@
     {
       "type": 0,
       "value": "Больше никто не редактирует: теперь вы можете редактировать эту карту."
+    }
+  ],
+  "collaboration.change-too-large": [
+    {
+      "type": 0,
+      "value": "Ваше последнее изменение отменено: оно слишком большое, пока карта открыта у других людей."
+    }
+  ],
+  "collaboration.change-undone": [
+    {
+      "type": 0,
+      "value": "Ваше последнее изменение отменено: кто-то другой менял ту же часть карты."
     }
   ],
   "collaboration.editing": [
@@ -513,6 +519,12 @@
     {
       "type": 0,
       "value": "Просматривает"
+    }
+  ],
+  "collaboration.viewing-shared": [
+    {
+      "type": 0,
+      "value": "Вы можете просматривать эту карту. Изменения появляются здесь сразу."
     }
   ],
   "collaboration.you": [
@@ -1565,6 +1577,42 @@
       "value": "Подчеркнутый"
     }
   ],
+  "save-status.automatic": [
+    {
+      "type": 0,
+      "value": "Изменения сохраняются автоматически"
+    }
+  ],
+  "save-status.failed": [
+    {
+      "type": 0,
+      "value": "Не сохранено, повторная попытка"
+    }
+  ],
+  "save-status.keep-open": [
+    {
+      "type": 0,
+      "value": "Последние изменения есть только на этой странице. Не закрывайте её."
+    }
+  ],
+  "save-status.saved": [
+    {
+      "type": 0,
+      "value": "Сохранено"
+    }
+  ],
+  "save-status.saving": [
+    {
+      "type": 0,
+      "value": "Сохранение…"
+    }
+  ],
+  "save-status.stopped": [
+    {
+      "type": 0,
+      "value": "Не сохранено"
+    }
+  ],
   "shortcut-help-pane.action": [
     {
       "type": 0,
@@ -1905,12 +1953,6 @@
     {
       "type": 0,
       "value": "Повторить редактирование"
-    }
-  ],
-  "shortcut-help-pane.save-changes": [
-    {
-      "type": 0,
-      "value": "Сохранить изменения"
     }
   ],
   "shortcut-help-pane.select-all-topics": [

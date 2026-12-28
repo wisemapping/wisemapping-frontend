@@ -28,7 +28,17 @@ type RoomNoticeProps = {
 
 /** Why the map can not be edited now, and what the user can do about it. */
 const RoomNotice = ({
-  collaboration: { people, me, status, seat, editorName, becameEditor, startEditing, loadLatest },
+  collaboration: {
+    people,
+    me,
+    status,
+    shared,
+    seat,
+    editorName,
+    becameEditor,
+    startEditing,
+    loadLatest,
+  },
 }: RoomNoticeProps): ReactElement | null => {
   const intl = useIntl();
 
@@ -76,6 +86,17 @@ const RoomNotice = ({
         })}
       </Notice>
     ) : null;
+  }
+
+  if (shared) {
+    return (
+      <Notice role="status" elevation={3} className="no-print" data-testid="collaboration-notice">
+        {intl.formatMessage({
+          id: 'collaboration.viewing-shared',
+          defaultMessage: 'You can view this map. Changes appear here as they are made.',
+        })}
+      </Notice>
+    );
   }
 
   // Somebody who can only view the map is told who edits it, not that nobody does.

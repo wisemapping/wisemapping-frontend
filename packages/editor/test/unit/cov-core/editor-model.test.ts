@@ -50,6 +50,9 @@ const buildComponent = (options: { selectedTopic?: unknown; loaded?: boolean } =
   };
   const component = {
     save: jest.fn((): Promise<void> => Promise.resolve()),
+    isSaveRequired: jest.fn(() => true),
+    isSafeToLeave: jest.fn(() => true),
+    getPendingActions: jest.fn(() => []),
     isLoaded: jest.fn(() => options.loaded ?? true),
     getDesigner: jest.fn(() => designer),
     buildDesigner: jest.fn(() => designer),
@@ -63,10 +66,8 @@ const buildComponent = (options: { selectedTopic?: unknown; loaded?: boolean } =
 
 const editorFor = (component: unknown) => new Editor(component as MindplotWebComponent);
 
-const visible = { isHidden: () => false } as unknown as Capability;
-const saveHidden = {
-  isHidden: (action: string) => action === 'save',
-} as unknown as Capability;
+const visible = { savesMap: () => true } as unknown as Capability;
+const saveHidden = { savesMap: () => false } as unknown as Capability;
 
 describe('Editor accessors', () => {
   it('reports whether the map is loaded', () => {
@@ -83,9 +84,8 @@ describe('Editor accessors', () => {
     expect(editor.getDesignerModel()?.selectedTopic()).toBe('topic');
   });
 
-  it('throws when there is no component to save through', () => {
+  it('throws when there is no component', () => {
     const editor = editorFor(undefined);
-    expect(() => editor.save(true)).toThrow('Designer object has not been initialized.');
     expect(() => editor.getDesigner()).toThrow('Designer object has not been initialized.');
   });
 });
@@ -216,7 +216,7 @@ describe('Editor.registerEvents', () => {
       const editor = editorFor(component);
       editor.registerEvents(jest.fn(), visible, {} as WidgetBuilder);
 
-      fire('modelUpdate');
+      fire('actionDone');
       jest.advanceTimersByTime(15000);
       await Promise.resolve();
       await Promise.resolve();
@@ -298,11 +298,11 @@ describe('Editor.stopSaving', () => {
     const { component, fire } = buildComponent();
     const editor = editorFor(component);
     editor.registerEvents(jest.fn(), visible, {} as WidgetBuilder);
-    fire('modelUpdate');
+    fire('actionDone');
 
     await editor.stopSaving();
     expect(component.save).toHaveBeenCalledTimes(1);
-    expect(component.save).toHaveBeenCalledWith(false, { urgent: true });
+    expect(component.save).toHaveBeenCalledWith({ urgent: true });
 
     jest.advanceTimersByTime(20000);
     window.dispatchEvent(new Event('beforeunload'));

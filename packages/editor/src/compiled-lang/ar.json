@@ -95,12 +95,6 @@
       "value": "إعادة تسمية"
     }
   ],
-  "appbar.tooltip-save": [
-    {
-      "type": 0,
-      "value": "حفظ"
-    }
-  ],
   "appbar.tooltip-shared": [
     {
       "type": 0,
@@ -231,6 +225,18 @@
     {
       "type": 0,
       "value": "لا أحد غيرك يحرر، لذا يمكنك الآن تحرير هذه الخريطة."
+    }
+  ],
+  "collaboration.change-too-large": [
+    {
+      "type": 0,
+      "value": "تم التراجع عن تغييرك الأخير: إنه كبير جدًا بينما يفتح أشخاص آخرون الخريطة."
+    }
+  ],
+  "collaboration.change-undone": [
+    {
+      "type": 0,
+      "value": "تم التراجع عن تغييرك الأخير: كان شخص آخر يغيّر الجزء نفسه من الخريطة."
     }
   ],
   "collaboration.editing": [
@@ -499,6 +505,12 @@
     {
       "type": 0,
       "value": "يشاهد"
+    }
+  ],
+  "collaboration.viewing-shared": [
+    {
+      "type": 0,
+      "value": "يمكنك عرض هذه الخريطة. تظهر التغييرات هنا فور إجرائها."
     }
   ],
   "collaboration.you": [
@@ -1551,6 +1563,42 @@
       "value": "تسطير"
     }
   ],
+  "save-status.automatic": [
+    {
+      "type": 0,
+      "value": "تُحفظ التغييرات تلقائيًا"
+    }
+  ],
+  "save-status.failed": [
+    {
+      "type": 0,
+      "value": "لم يُحفظ، تجري إعادة المحاولة"
+    }
+  ],
+  "save-status.keep-open": [
+    {
+      "type": 0,
+      "value": "تغييراتك الأخيرة موجودة في هذه الصفحة فقط. أبقِها مفتوحة."
+    }
+  ],
+  "save-status.saved": [
+    {
+      "type": 0,
+      "value": "تم الحفظ"
+    }
+  ],
+  "save-status.saving": [
+    {
+      "type": 0,
+      "value": "جارٍ الحفظ…"
+    }
+  ],
+  "save-status.stopped": [
+    {
+      "type": 0,
+      "value": "لم يُحفظ"
+    }
+  ],
   "shortcut-help-pane.action": [
     {
       "type": 0,
@@ -1891,12 +1939,6 @@
     {
       "type": 0,
       "value": "إعادة التعديل"
-    }
-  ],
-  "shortcut-help-pane.save-changes": [
-    {
-      "type": 0,
-      "value": "حفظ التغييرات"
     }
   ],
   "shortcut-help-pane.select-all-topics": [

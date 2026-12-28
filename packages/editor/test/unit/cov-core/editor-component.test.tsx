@@ -216,10 +216,9 @@ describe('Editor, with other people on the map', () => {
       getWorkSpace: () => canvas,
       getContainer: () => document.createElement('div'),
       getModel: () => ({ filterSelectedTopics: () => [] }),
-      showTyping: jest.fn(),
+      showTypings: jest.fn(),
+      setLocks: jest.fn(),
     });
-    const setLiveSaving = jest.fn();
-    Object.assign(model, { setLiveSaving });
     let moveCursor: (cursor: ParticipantCursor) => void = () => undefined;
     const collaboration = collaborationOf({
       subscribeCursors: (listener) => {
@@ -231,7 +230,6 @@ describe('Editor, with other people on the map', () => {
     const view = renderEditor(configOf(model, options), { collaboration });
     return {
       ...view,
-      setLiveSaving,
       animateViewport,
       moveCursor: (c: ParticipantCursor) => moveCursor(c),
     };
@@ -262,15 +260,6 @@ describe('Editor, with other people on the map', () => {
     act(() => moveCursor({ cursorId: '1', personId: 'ana', position: { x: 5, y: 6 } }));
     expect(screen.getByText('outline of the map')).toBeInTheDocument();
     expect(screen.queryByTestId('collaboration-cursor')).not.toBeInTheDocument();
-  });
-
-  it('saves each change at once only while the user edits and others are there', () => {
-    expect(show({ status: 'editing' }).setLiveSaving).toHaveBeenLastCalledWith(true);
-    expect(show({ status: 'viewing' }).setLiveSaving).toHaveBeenLastCalledWith(false);
-    const [alone] = collaborationOf().people;
-    expect(
-      show({ status: 'editing', people: alone ? [alone] : [] }).setLiveSaving,
-    ).toHaveBeenLastCalledWith(false);
   });
 });
 

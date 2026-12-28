@@ -67,7 +67,10 @@ export type {
 };
 
 export type { default as LayoutEventBusType, LayoutEvents } from './components/LayoutEventBusType';
-export type { DoneAction, RefreshResult } from './components/MindplotWebComponent';
+export type { RefreshResult } from './components/MindplotWebComponent';
+export type { RemoteAction } from './components/remote/RemoteAction';
+export type { AcceptedAction, OwnAction } from './components/remote/EditedMap';
+export type { LockKind, TopicLock } from './components/remote/TopicLock';
 export type { default as PositionType } from './components/PositionType';
 export type { DesignerEvents, FeatureEditEvent, TopicBranch, Typing } from './components/Designer';
 export type { ModelUpdateEvent } from './components/DesignerUndoManager';

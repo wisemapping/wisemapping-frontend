@@ -20,7 +20,17 @@ import type { Client, IMessage } from '@stomp/stompjs';
 import AppConfig from '../app-config';
 import JwtTokenConfig from '../jwt-token-config';
 import { appLogger as log } from '../../utils/logger';
-import type { ActionMark, ConnectToRoom, Joined, Presence, RoomAction, RoomCursor } from './room';
+import type {
+  ConnectToRoom,
+  Joined,
+  LiveState,
+  Presence,
+  RoomAction,
+  RoomCursor,
+  RoomLive,
+  RoomLock,
+  RoomLocks,
+} from './room';
 
 const HEARTBEAT_MS = 10000;
 const RECONNECT_MS = 1000;
@@ -29,18 +39,38 @@ const MAX_RECONNECT_MS = 30000;
 /** Where the socket never opens (a proxy without WebSocket, an older API), it stops trying. */
 const MAX_FIRST_ATTEMPTS = 4;
 
-/** The server closes the connection on a message over 16 KB: a larger change waits for its save. */
-const MAX_MESSAGE_BYTES = 12 * 1024;
+/** The server closes the connection on a message over 512 KB. */
+const MAX_MESSAGE_BYTES = 500 * 1024;
+
+/** The text being typed is only shown: a very long one is not. */
+const MAX_ACTIVITY_BYTES = 12 * 1024;
 
 // As the server writes them: what is missing is null.
-type PresenceMessage = Omit<Presence, 'editor'> & { editor: string | null };
-type JoinedMessage = Omit<Joined, 'presence' | 'version' | 'liveActions'> & {
+type PresenceMessage = Omit<Presence, 'editor' | 'people' | 'shared'> & {
+  // An API from before a map was edited by several people at once does not send `tabs` nor `shared`.
+  people: (Omit<Presence['people'][number], 'tabs'> & { tabs?: number })[];
+  editor: string | null;
+  shared?: boolean;
+};
+type LocksMessage = {
+  version: number;
+  locks: (Omit<RoomLock, 'kind' | 'target'> & { kind: string; target: number | null })[];
+  refused: { cursorId: string; request: number } | null;
+};
+type LiveMessage = Omit<LiveState, 'actions' | 'locks'> & {
+  actions: RoomAction[] | null;
+  locks: LocksMessage;
+};
+type JoinedMessage = {
+  personId: string;
+  cursorId: string;
   presence: PresenceMessage;
   version: string | null;
-  // An older API does not send it.
-  liveActions?: boolean;
+  live?: LiveMessage | null;
+  idSlot?: number;
+  idSlots?: number;
 };
-type SavedMessage = { type: 'saved'; action?: string | null; version?: string | null };
+type SavedMessage = { version?: string | null; epoch?: number; seq?: number };
 type ActivityMessage = {
   cursorId: string;
   personId: string;
@@ -48,21 +78,45 @@ type ActivityMessage = {
   editing: number | null;
   text: string | null;
 };
-type ActionMessage = Omit<RoomAction, 'base'> & { base: string | null };
-type RoomMessage = ({ type: 'presence' } & PresenceMessage) | SavedMessage;
+type RoomMessage =
+  | ({ type: 'presence' } & PresenceMessage)
+  | ({ type: 'saved' } & SavedMessage)
+  | ({ type: 'live' | 'live-ended' } & RoomLive)
+  | ({ type: 'locks' } & LocksMessage);
+type ActionMessage = RoomAction | { copy: string; number: number; rejected: true };
 type CursorMessage = Omit<RoomCursor, 'position'> & { x: number | null; y: number | null };
 
-const toPresence = ({ version, people, seat, editor }: PresenceMessage): Presence => ({
-  version,
-  people,
-  seat,
-  editor: editor ?? undefined,
+const toPresence = (message: PresenceMessage): Presence => ({
+  version: message.version,
+  people: message.people.map((person) => ({ ...person, tabs: person.tabs ?? 1 })),
+  seat: message.seat,
+  editor: message.editor ?? undefined,
+  shared: message.shared ?? false,
 });
 
-/** `copy:number`, as a save tells it. */
-const toMark = (value: string | null | undefined): ActionMark | undefined => {
-  const [, copy, number] = /^([^:]+):(\d+)$/.exec(value ?? '') ?? [];
-  return copy && number ? { copy, number: Number(number) } : undefined;
+const toLocks = ({ version, locks, refused }: LocksMessage): RoomLocks => ({
+  version,
+  locks: locks.map(({ kind, target, ...lock }) => ({
+    ...lock,
+    kind: kind.toLowerCase() as RoomLock['kind'],
+    target: target ?? undefined,
+  })),
+  refused: refused ?? undefined,
+});
+
+const toJoined = (message: JoinedMessage): Joined => {
+  const { personId, cursorId, presence, version, live, idSlot, idSlots } = message;
+  return {
+    personId,
+    cursorId,
+    presence: toPresence(presence),
+    version: version ?? undefined,
+    live: live
+      ? { ...live, actions: live.actions ?? undefined, locks: toLocks(live.locks) }
+      : undefined,
+    idSlot:
+      idSlot !== undefined && idSlots !== undefined ? { slot: idSlot, slots: idSlots } : undefined,
+  };
 };
 
 const bodyOf = <T>(message: IMessage): T => JSON.parse(message.body) as T;
@@ -78,7 +132,7 @@ export const roomUrl = (apiBaseUrl: string): string => {
  * Enters the room of a map over STOMP. A lost connection is opened again, and the room entered
  * again, until leave(). The library is loaded here: only who edits a shared map needs it.
  */
-export const connectToRoom: ConnectToRoom = (mapId, events) => {
+export const connectToRoom: ConnectToRoom = (mapId, events, arrival) => {
   let client: Client | undefined;
   let left = false;
   let joinedOnce = false;
@@ -101,10 +155,12 @@ export const connectToRoom: ConnectToRoom = (mapId, events) => {
     }
   };
 
-  const sendIfSmall = (action: string, body: object) => {
-    if (new Blob([JSON.stringify(body)]).size <= MAX_MESSAGE_BYTES) {
+  const sendIfSmall = (action: string, body: object, maxBytes: number): boolean => {
+    const isSmall = new Blob([JSON.stringify(body)]).size <= maxBytes;
+    if (isSmall) {
       send(action, body);
     }
+    return isSmall;
   };
 
   const open = async (): Promise<void> => {
@@ -135,11 +191,41 @@ export const connectToRoom: ConnectToRoom = (mapId, events) => {
       // The topics first, so that nothing is missed between the answer and them.
       opened.subscribe(`/topic/maps/${mapId}`, (message) => {
         const body = bodyOf<RoomMessage>(message);
-        if (body.type === 'presence') {
-          events.presence(toPresence(body));
-        } else if (body.type === 'saved') {
-          events.saved({ version: body.version ?? undefined, mark: toMark(body.action) });
+        switch (body.type) {
+          case 'presence':
+            events.presence(toPresence(body));
+            break;
+          case 'saved':
+            events.saved({
+              version: body.version ?? undefined,
+              epoch: body.epoch ?? 0,
+              seq: body.seq ?? 0,
+            });
+            break;
+          case 'live':
+            events.live(body);
+            break;
+          case 'live-ended':
+            events.liveEnded(body);
+            break;
+          case 'locks':
+            events.locks(toLocks(body));
+            break;
         }
+      });
+      opened.subscribe(`/topic/maps/${mapId}/actions`, (message) => {
+        const body = bodyOf<ActionMessage>(message);
+        if ('rejected' in body) {
+          events.rejected(body);
+        } else if (body.seq !== undefined) {
+          // An API from before sends here changes that were not accepted by anybody.
+          events.action(body);
+        }
+      });
+      opened.subscribe(`/topic/maps/${mapId}/activity`, (message) => {
+        const { cursorId, personId, topics, editing, text } = bodyOf<ActivityMessage>(message);
+        const typing = editing === null ? undefined : { topicId: editing, text: text ?? '' };
+        events.activity({ cursorId, personId, topics, typing });
       });
       opened.subscribe(`/topic/maps/${mapId}/cursors`, (message) => {
         const { cursorId, personId, x, y } = bodyOf<CursorMessage>(message);
@@ -149,29 +235,19 @@ export const connectToRoom: ConnectToRoom = (mapId, events) => {
           position: x === null || y === null ? undefined : { x, y },
         });
       });
-      opened.subscribe(`/app/maps/${mapId}/room`, (message) => {
-        const joined = bodyOf<JoinedMessage>(message);
-        joinedOnce = true;
-        const liveActions = joined.liveActions ?? false;
-        // Only now: a server that does not know a topic closes the connection.
-        if (liveActions) {
-          opened.subscribe(`/topic/maps/${mapId}/actions`, (sent) => {
-            const action = bodyOf<ActionMessage>(sent);
-            events.action({ ...action, base: action.base ?? undefined });
-          });
-          opened.subscribe(`/topic/maps/${mapId}/activity`, (sent) => {
-            const { cursorId, personId, topics, editing, text } = bodyOf<ActivityMessage>(sent);
-            const typing = editing === null ? undefined : { topicId: editing, text: text ?? '' };
-            events.activity({ cursorId, personId, topics, typing });
-          });
-        }
-        events.joined({
-          ...joined,
-          presence: toPresence(joined.presence),
-          version: joined.version ?? undefined,
-          liveActions,
-        });
-      });
+      const { copy, position } = arrival();
+      opened.subscribe(
+        `/app/maps/${mapId}/room`,
+        (message) => {
+          joinedOnce = true;
+          events.joined(toJoined(bodyOf<JoinedMessage>(message)));
+        },
+        {
+          shares: 'true',
+          copy,
+          ...(position && { position: `${position.epoch}:${position.seq}` }),
+        },
+      );
     };
     opened.onStompError = (frame) => {
       log.warn(`The room of the map was closed: ${frame.headers['message'] ?? ''}`);
@@ -201,13 +277,26 @@ export const connectToRoom: ConnectToRoom = (mapId, events) => {
   return {
     moveCursor: (position) =>
       send('cursor', position ? { x: position.x, y: position.y } : { x: null, y: null }),
-    sendAction: (action) => sendIfSmall('action', action),
-    sendActivity: ({ topics, typing }) =>
-      sendIfSmall('activity', {
-        topics,
-        editing: typing?.topicId ?? null,
-        text: typing?.text ?? null,
-      }),
+    sendAction: (action) => sendIfSmall('action', action, MAX_MESSAGE_BYTES),
+    lock: (request, work) =>
+      send(
+        'lock',
+        work
+          ? {
+              request,
+              kind: work.kind.toUpperCase(),
+              topics: work.topics,
+              target: work.target ?? null,
+            }
+          : { request },
+      ),
+    sendActivity: ({ topics, typing }) => {
+      sendIfSmall(
+        'activity',
+        { topics, editing: typing?.topicId ?? null, text: typing?.text ?? null },
+        MAX_ACTIVITY_BYTES,
+      );
+    },
     claim: () => send('claim'),
     leave: async () => {
       if (!left) {

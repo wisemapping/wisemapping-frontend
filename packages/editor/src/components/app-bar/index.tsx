@@ -22,7 +22,6 @@ import React, {
   useEffect,
   useState,
   useRef,
-  useMemo,
   useSyncExternalStore,
 } from 'react';
 import MaterialToolbar from '@mui/material/Toolbar';
@@ -35,7 +34,6 @@ import Tooltip from '@mui/material/Tooltip';
 import UndoOutlinedIcon from '@mui/icons-material/UndoOutlined';
 import RedoOutlinedIcon from '@mui/icons-material/RedoOutlined';
 import RestoreOutlinedIcon from '@mui/icons-material/RestoreOutlined';
-import SaveOutlinedIcon from '@mui/icons-material/SaveOutlined';
 import PrintOutlinedIcon from '@mui/icons-material/PrintOutlined';
 import FileDownloadOutlinedIcon from '@mui/icons-material/FileDownloadOutlined';
 import StarRateRoundedIcon from '@mui/icons-material/StarRateRounded';
@@ -47,6 +45,7 @@ import Brightness4 from '@mui/icons-material/Brightness4';
 import Brightness7 from '@mui/icons-material/Brightness7';
 import AccountTreeIcon from '@mui/icons-material/AccountTree';
 import Typography from '@mui/material/Typography';
+import SaveStatus from './save-status';
 import UndoAndRedo from '../action-widget/button/undo-and-redo';
 import Button from '@mui/material/Button';
 import LogoTextBlackSvg from '../../../images/logo-text-black.svg';
@@ -62,7 +61,6 @@ import TextField from '@mui/material/TextField';
 import { $notify } from '@wisemapping/mindplot';
 import { useTheme } from '../../contexts/ThemeContext';
 import { trackAppBarAction } from '../../utils/analytics';
-import debounce from 'lodash/debounce';
 
 interface AppBarProps {
   model: Editor | undefined;
@@ -222,33 +220,6 @@ const AppBar = ({
     }
   }, [isEditingTitle]);
 
-  // Debounced save handler - first save is immediate, subsequent saves within 5 seconds are debounced
-  // First save executes immediately, intermediate saves are discarded (only the last save within 5 seconds executes)
-  const handleDebouncedSave = useMemo(
-    () =>
-      debounce(
-        () => {
-          if (!model) {
-            return;
-          }
-          trackAppBarAction('save');
-          model.save(true).catch((error) => {
-            console.error('Save failed from app bar:', error);
-          });
-        },
-        5000,
-        { leading: true, trailing: true },
-      ),
-    [model],
-  );
-
-  // Cleanup debounced function on unmount
-  useEffect(() => {
-    return () => {
-      handleDebouncedSave.cancel();
-    };
-  }, [handleDebouncedSave]);
-
   const readOnlyTitleField = (
     <TextField
       value={currentTitle}
@@ -385,6 +356,10 @@ const AppBar = ({
       ),
       visible: !capability.isHidden('appbar-title'),
     },
+    {
+      render: () => (model ? <SaveStatus model={model} /> : <></>),
+      visible: capability.savesMap(),
+    },
     undefined,
     {
       render: () => (
@@ -427,16 +402,6 @@ const AppBar = ({
       visible: !capability.isHidden('redo-changes'),
     },
     undefined,
-    {
-      icon: <SaveOutlinedIcon />,
-      onClick: handleDebouncedSave,
-      tooltip: formatTooltip(
-        intl.formatMessage({ id: 'appbar.tooltip-save', defaultMessage: 'Save' }),
-        'S',
-      ),
-      visible: !capability.isHidden('save'),
-      disabled: () => !model?.isMapLoadded(),
-    },
     {
       icon: <HelpOutlineOutlinedIcon />,
       onClick: () => {

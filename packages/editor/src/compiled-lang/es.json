@@ -95,12 +95,6 @@
       "value": "Renombrar"
     }
   ],
-  "appbar.tooltip-save": [
-    {
-      "type": 0,
-      "value": "Grabar"
-    }
-  ],
   "appbar.tooltip-shared": [
     {
       "type": 0,
@@ -231,6 +225,18 @@
     {
       "type": 0,
       "value": "Nadie más está editando: ahora puedes editar este mapa."
+    }
+  ],
+  "collaboration.change-too-large": [
+    {
+      "type": 0,
+      "value": "Se deshizo tu último cambio: es demasiado grande mientras otras personas tienen el mapa abierto."
+    }
+  ],
+  "collaboration.change-undone": [
+    {
+      "type": 0,
+      "value": "Se deshizo tu último cambio: otra persona estaba cambiando la misma parte del mapa."
     }
   ],
   "collaboration.editing": [
@@ -409,6 +415,12 @@
     {
       "type": 0,
       "value": "Viendo"
+    }
+  ],
+  "collaboration.viewing-shared": [
+    {
+      "type": 0,
+      "value": "Puedes ver este mapa. Los cambios aparecen aquí a medida que se hacen."
     }
   ],
   "collaboration.you": [
@@ -1461,6 +1473,42 @@
       "value": "Subrayado"
     }
   ],
+  "save-status.automatic": [
+    {
+      "type": 0,
+      "value": "Los cambios se guardan automáticamente"
+    }
+  ],
+  "save-status.failed": [
+    {
+      "type": 0,
+      "value": "Sin guardar, reintentando"
+    }
+  ],
+  "save-status.keep-open": [
+    {
+      "type": 0,
+      "value": "Tus últimos cambios están solo en esta página. No la cierres."
+    }
+  ],
+  "save-status.saved": [
+    {
+      "type": 0,
+      "value": "Guardado"
+    }
+  ],
+  "save-status.saving": [
+    {
+      "type": 0,
+      "value": "Guardando…"
+    }
+  ],
+  "save-status.stopped": [
+    {
+      "type": 0,
+      "value": "Sin guardar"
+    }
+  ],
   "shortcut-help-pane.action": [
     {
       "type": 0,
@@ -1801,12 +1849,6 @@
     {
       "type": 0,
       "value": "Rehacer cambios"
-    }
-  ],
-  "shortcut-help-pane.save-changes": [
-    {
-      "type": 0,
-      "value": "Grabar cambios"
     }
   ],
   "shortcut-help-pane.select-all-topics": [

@@ -31,8 +31,6 @@ abstract class Command {
 
   abstract execute(commandContext: CommandContext): void;
 
-  abstract undoExecute(commandContext: CommandContext): void;
-
   getId(): number {
     return this._id;
   }

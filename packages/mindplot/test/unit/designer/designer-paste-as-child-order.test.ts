@@ -137,7 +137,7 @@ describe('Designer.createChildForSelectedNode on a collapsed topic', () => {
   it('collapses the parent again once the add is undone', async () => {
     const { designer, topic } = await buildDesigner();
     const parent = topic(1);
-    parent.setChildrenShrunken(true);
+    designer.getActionDispatcher().shrinkBranch([1], true);
     designer
       .getModel()
       .filterSelectedTopics()
@@ -148,9 +148,7 @@ describe('Designer.createChildForSelectedNode on a collapsed topic', () => {
     expect(parent.areChildrenShrunken()).toBe(false);
     expect(parent.getChildren()).toHaveLength(2);
 
-    while (canUndo(designer)) {
-      designer.undo();
-    }
+    designer.undo();
 
     expect(parent.getChildren()).toHaveLength(1);
     expect(parent.areChildrenShrunken()).toBe(true);
@@ -160,7 +158,7 @@ describe('Designer.createChildForSelectedNode on a collapsed topic', () => {
   it('reverts the add and the expand with one undo', async () => {
     const { designer, topic, save } = await buildDesigner();
     const parent = topic(1);
-    parent.setChildrenShrunken(true);
+    designer.getActionDispatcher().shrinkBranch([1], true);
     const before = save();
     designer.deselectAll();
     parent.setOnFocus(true);
@@ -174,13 +172,13 @@ describe('Designer.createChildForSelectedNode on a collapsed topic', () => {
     expect(parent.getChildren()).toHaveLength(1);
     expect(parent.areChildrenShrunken()).toBe(true);
     expect(save()).toEqual(before);
-    expect(canUndo(designer)).toBe(false);
+    expect(canUndo(designer)).toBe(true);
   });
 
   it('places the new child after the hidden ones, as on an expanded parent', async () => {
     const { designer, topic } = await buildDesigner();
     const parent = topic(1);
-    parent.setChildrenShrunken(true);
+    designer.getActionDispatcher().shrinkBranch([1], true);
     designer.deselectAll();
     parent.setOnFocus(true);
 
@@ -199,7 +197,7 @@ describe('Designer.pasteClipboardAsChild on a collapsed topic (BL4-06)', () => {
   it('reverts the paste and the expand with one undo', async () => {
     const { designer, topic, save } = await buildDesigner();
     const parent = topic(1);
-    parent.setChildrenShrunken(true);
+    designer.getActionDispatcher().shrinkBranch([1], true);
     const before = save();
     setClipboard(designer, clipboardWith('P1', 'P2'));
 
@@ -211,6 +209,7 @@ describe('Designer.pasteClipboardAsChild on a collapsed topic (BL4-06)', () => {
 
     expect(parent.areChildrenShrunken()).toBe(true);
     expect(save()).toEqual(before);
-    expect(canUndo(designer)).toBe(false);
+    // Collapsing it.
+    expect(canUndo(designer)).toBe(true);
   });
 });

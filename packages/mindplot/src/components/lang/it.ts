@@ -20,8 +20,9 @@ import type { LocaleMessages } from './en';
 
 const IT: LocaleMessages = {
   LOADING: 'Caricamento ..',
-  SAVING: 'Salvataggio ...',
-  SAVE_COMPLETE: 'Salvataggio completato',
+  TOPIC_IN_USE: '{name} sta lavorando su questo argomento. Riprova quando ha finito.',
+  UNDO_NOT_POSSIBLE:
+    'Questa modifica non può essere annullata: qualcun altro ha cambiato la stessa cosa nel frattempo.',
   ZOOM_IN_ERROR: 'Zoom troppo alto.',
   ZOOM_ERROR: 'Non è possibile applicare ulteriore zoom.',
   ONLY_ONE_TOPIC_MUST_BE_SELECTED:

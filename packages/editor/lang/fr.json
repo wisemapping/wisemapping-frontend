@@ -101,9 +101,6 @@
   "appbar.tooltip-redo": {
     "defaultMessage": "Rétablir"
   },
-  "appbar.tooltip-save": {
-    "defaultMessage": "Enregistrer"
-  },
   "appbar.tooltip-shared": {
     "defaultMessage": "Partager"
   },
@@ -238,9 +235,6 @@
   },
   "shortcut-help-pane.redo": {
     "defaultMessage": "Rétablir la modification"
-  },
-  "shortcut-help-pane.save-changes": {
-    "defaultMessage": "Sauvegarder les modifications"
   },
   "shortcut-help-pane.select-all-topics": {
     "defaultMessage": "Sélectionner tous les nœuds"
@@ -1054,5 +1048,32 @@
   },
   "outline-editor.has-map-link": {
     "defaultMessage": "A un lien vers une carte mentale"
+  },
+  "save-status.saved": {
+    "defaultMessage": "Enregistré"
+  },
+  "save-status.saving": {
+    "defaultMessage": "Enregistrement…"
+  },
+  "save-status.failed": {
+    "defaultMessage": "Non enregistré, nouvelle tentative"
+  },
+  "save-status.stopped": {
+    "defaultMessage": "Non enregistré"
+  },
+  "save-status.keep-open": {
+    "defaultMessage": "Vos dernières modifications ne sont que sur cette page. Gardez-la ouverte."
+  },
+  "save-status.automatic": {
+    "defaultMessage": "Les modifications sont enregistrées automatiquement"
+  },
+  "collaboration.viewing-shared": {
+    "defaultMessage": "Vous pouvez consulter cette carte. Les modifications apparaissent ici au fur et à mesure."
+  },
+  "collaboration.change-undone": {
+    "defaultMessage": "Votre dernière modification a été annulée : quelqu'un d'autre modifiait la même partie de la carte."
+  },
+  "collaboration.change-too-large": {
+    "defaultMessage": "Votre dernière modification a été annulée : elle est trop volumineuse tant que d'autres personnes ont la carte ouverte."
   }
 }

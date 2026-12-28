@@ -16,9 +16,6 @@
  *   limitations under the License.
  */
 
-import ChangeLayoutCommand from '../../../src/components/commands/ChangeLayoutCommand';
-import ChangeThemeCommand from '../../../src/components/commands/ChangeThemeCommand';
-import CommandContext from '../../../src/components/CommandContext';
 import { buildDesigner, SAMPLE_MAP } from './designer-harness';
 
 jest.mock('../../../src/components/export/PDFExporter', () => ({
@@ -63,19 +60,6 @@ describe('ChangeThemeCommand undo/redo', () => {
     expect(designer.getMindmap().getTheme()).toBe('robot');
     designer.undo();
     expect(designer.getMindmap().getTheme()).toBe('classic');
-  });
-
-  it('refuses to be applied, or undone, twice in a row', async () => {
-    const { designer } = await buildDesigner();
-    const context = new CommandContext(designer);
-    const command = new ChangeThemeCommand('prism');
-
-    expect(() => command.undoExecute(context)).toThrow('undo can not be applied');
-    command.execute(context);
-    expect(() => command.execute(context)).toThrow('two times in a row');
-    command.undoExecute(context);
-    expect(designer.getMindmap().getTheme()).toBe('classic');
-    expect(() => command.undoExecute(context)).toThrow('undo can not be applied');
   });
 });
 
@@ -200,18 +184,5 @@ describe('ChangeLayoutCommand undo/redo', () => {
 
     designer.redo();
     expect(save()).toEqual(after);
-  });
-
-  it('refuses to be applied, or undone, twice in a row', async () => {
-    const { designer } = await buildDesigner();
-    const context = new CommandContext(designer);
-    const command = new ChangeLayoutCommand('tree');
-
-    expect(() => command.undoExecute(context)).toThrow('undo can not be applied');
-    command.execute(context);
-    expect(() => command.execute(context)).toThrow('two times in a row');
-    command.undoExecute(context);
-    expect(designer.getLayout()).toBe('mindmap');
-    expect(() => command.undoExecute(context)).toThrow('undo can not be applied');
   });
 });

@@ -95,12 +95,6 @@
       "value": "Renomear"
     }
   ],
-  "appbar.tooltip-save": [
-    {
-      "type": 0,
-      "value": "Salvar"
-    }
-  ],
   "appbar.tooltip-shared": [
     {
       "type": 0,
@@ -231,6 +225,18 @@
     {
       "type": 0,
       "value": "Ninguém mais está editando: agora você pode editar este mapa."
+    }
+  ],
+  "collaboration.change-too-large": [
+    {
+      "type": 0,
+      "value": "Sua última alteração foi desfeita: é grande demais enquanto outras pessoas estão com o mapa aberto."
+    }
+  ],
+  "collaboration.change-undone": [
+    {
+      "type": 0,
+      "value": "Sua última alteração foi desfeita: outra pessoa estava alterando a mesma parte do mapa."
     }
   ],
   "collaboration.editing": [
@@ -417,6 +423,12 @@
     {
       "type": 0,
       "value": "Visualizando"
+    }
+  ],
+  "collaboration.viewing-shared": [
+    {
+      "type": 0,
+      "value": "Você pode ver este mapa. As alterações aparecem aqui à medida que são feitas."
     }
   ],
   "collaboration.you": [
@@ -1469,6 +1481,42 @@
       "value": "Sublinhado"
     }
   ],
+  "save-status.automatic": [
+    {
+      "type": 0,
+      "value": "As alterações são salvas automaticamente"
+    }
+  ],
+  "save-status.failed": [
+    {
+      "type": 0,
+      "value": "Não salvo, tentando novamente"
+    }
+  ],
+  "save-status.keep-open": [
+    {
+      "type": 0,
+      "value": "Suas últimas alterações estão só nesta página. Mantenha-a aberta."
+    }
+  ],
+  "save-status.saved": [
+    {
+      "type": 0,
+      "value": "Salvo"
+    }
+  ],
+  "save-status.saving": [
+    {
+      "type": 0,
+      "value": "Salvando…"
+    }
+  ],
+  "save-status.stopped": [
+    {
+      "type": 0,
+      "value": "Não salvo"
+    }
+  ],
   "shortcut-help-pane.action": [
     {
       "type": 0,
@@ -1809,12 +1857,6 @@
     {
       "type": 0,
       "value": "Refazer edição"
-    }
-  ],
-  "shortcut-help-pane.save-changes": [
-    {
-      "type": 0,
-      "value": "Salvar alterações"
     }
   ],
   "shortcut-help-pane.select-all-topics": [

@@ -47,9 +47,6 @@
   "appbar.tooltip-rename": {
     "defaultMessage": "Rename"
   },
-  "appbar.tooltip-save": {
-    "defaultMessage": "Save"
-  },
   "appbar.tooltip-shared": {
     "defaultMessage": "Share for Collaboration"
   },
@@ -116,6 +113,12 @@
   "collaboration.became-editor": {
     "defaultMessage": "Nobody else is editing, so you can edit this map now."
   },
+  "collaboration.change-too-large": {
+    "defaultMessage": "Your last change was undone: it is too large while other people have the map open."
+  },
+  "collaboration.change-undone": {
+    "defaultMessage": "Your last change was undone: somebody else was changing the same part of the map."
+  },
   "collaboration.editing": {
     "defaultMessage": "Editing"
   },
@@ -166,6 +169,9 @@
   },
   "collaboration.viewing": {
     "defaultMessage": "Viewing"
+  },
+  "collaboration.viewing-shared": {
+    "defaultMessage": "You can view this map. Changes appear here as they are made."
   },
   "collaboration.you": {
     "defaultMessage": "{name} (you)"
@@ -638,6 +644,24 @@
   "rich-text-editor.underline": {
     "defaultMessage": "Underline"
   },
+  "save-status.automatic": {
+    "defaultMessage": "Changes are saved automatically"
+  },
+  "save-status.failed": {
+    "defaultMessage": "Not saved, retrying"
+  },
+  "save-status.keep-open": {
+    "defaultMessage": "Your last changes are only on this page. Keep it open."
+  },
+  "save-status.saved": {
+    "defaultMessage": "Saved"
+  },
+  "save-status.saving": {
+    "defaultMessage": "Saving…"
+  },
+  "save-status.stopped": {
+    "defaultMessage": "Not saved"
+  },
   "shortcut-help-pane.action": {
     "defaultMessage": "Action"
   },
@@ -808,9 +832,6 @@
   },
   "shortcut-help-pane.redo": {
     "defaultMessage": "Redo edition"
-  },
-  "shortcut-help-pane.save-changes": {
-    "defaultMessage": "Save changes"
   },
   "shortcut-help-pane.select-all-topics": {
     "defaultMessage": "Select all topics"

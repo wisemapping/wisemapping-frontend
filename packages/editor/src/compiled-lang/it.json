@@ -95,12 +95,6 @@
       "value": "Rinomina"
     }
   ],
-  "appbar.tooltip-save": [
-    {
-      "type": 0,
-      "value": "Salva"
-    }
-  ],
   "appbar.tooltip-shared": [
     {
       "type": 0,
@@ -231,6 +225,18 @@
     {
       "type": 0,
       "value": "Nessun altro sta modificando: ora puoi modificare questa mappa."
+    }
+  ],
+  "collaboration.change-too-large": [
+    {
+      "type": 0,
+      "value": "La tua ultima modifica è stata annullata: è troppo grande mentre altre persone hanno la mappa aperta."
+    }
+  ],
+  "collaboration.change-undone": [
+    {
+      "type": 0,
+      "value": "La tua ultima modifica è stata annullata: qualcun altro stava modificando la stessa parte della mappa."
     }
   ],
   "collaboration.editing": [
@@ -417,6 +423,12 @@
     {
       "type": 0,
       "value": "Sta guardando"
+    }
+  ],
+  "collaboration.viewing-shared": [
+    {
+      "type": 0,
+      "value": "Puoi visualizzare questa mappa. Le modifiche appaiono qui man mano che vengono fatte."
     }
   ],
   "collaboration.you": [
@@ -1469,6 +1481,42 @@
       "value": "Sottolineato"
     }
   ],
+  "save-status.automatic": [
+    {
+      "type": 0,
+      "value": "Le modifiche vengono salvate automaticamente"
+    }
+  ],
+  "save-status.failed": [
+    {
+      "type": 0,
+      "value": "Non salvato, nuovo tentativo"
+    }
+  ],
+  "save-status.keep-open": [
+    {
+      "type": 0,
+      "value": "Le tue ultime modifiche sono solo in questa pagina. Tienila aperta."
+    }
+  ],
+  "save-status.saved": [
+    {
+      "type": 0,
+      "value": "Salvato"
+    }
+  ],
+  "save-status.saving": [
+    {
+      "type": 0,
+      "value": "Salvataggio…"
+    }
+  ],
+  "save-status.stopped": [
+    {
+      "type": 0,
+      "value": "Non salvato"
+    }
+  ],
   "shortcut-help-pane.action": [
     {
       "type": 0,
@@ -1809,12 +1857,6 @@
     {
       "type": 0,
       "value": "Ripeti modifica"
-    }
-  ],
-  "shortcut-help-pane.save-changes": [
-    {
-      "type": 0,
-      "value": "Salva modifiche"
     }
   ],
   "shortcut-help-pane.select-all-topics": [

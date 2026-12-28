@@ -31,6 +31,7 @@ export const collaborationOf = (more: Partial<Collaboration> = {}): Collaboratio
   people: [person('Ana Diaz', { id: 'ana', editing: true }), person('Bruno', { color: 1 })],
   me: 'bruno',
   status: 'viewing',
+  shared: false,
   seat: 'held',
   editorName: 'Ana Diaz',
   becameEditor: false,
@@ -40,5 +41,8 @@ export const collaborationOf = (more: Partial<Collaboration> = {}): Collaboratio
   subscribeCursors: () => () => undefined,
   sendActivity: jest.fn(),
   subscribeActivity: () => () => undefined,
+  workOn: jest.fn(),
+  subscribeLocks: () => () => undefined,
+  subscribeRefusals: () => () => undefined,
   ...more,
 });

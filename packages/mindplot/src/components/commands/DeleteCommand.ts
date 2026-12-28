@@ -19,8 +19,6 @@ import flatten from 'lodash/flatten';
 import { $assert } from '../util/assert';
 import Command from '../Command';
 import type CommandContext from '../CommandContext';
-import type NodeModel from '../model/NodeModel';
-import type RelationshipModel from '../model/RelationshipModel';
 import type Relationship from '../Relationship';
 import type Topic from '../Topic';
 
@@ -29,22 +27,12 @@ class DeleteCommand extends Command {
 
   private _topicIds: number[];
 
-  private _deletedTopicModels: NodeModel[];
-
-  private _deletedRelModel: RelationshipModel[];
-
-  // One entry per deleted topic model, undefined for a floating topic.
-  private _parentTopicIds: (number | undefined)[];
-
   constructor(topicIds: number[], relIds: number[]) {
     $assert(relIds, 'topicIds can not be null');
 
     super();
     this._relIds = relIds;
     this._topicIds = topicIds;
-    this._deletedTopicModels = [];
-    this._deletedRelModel = [];
-    this._parentTopicIds = [];
   }
 
   /**
@@ -59,23 +47,10 @@ class DeleteCommand extends Command {
         // In case that it's editing text node, force close without update ...
         topic.closeEditors();
 
-        const model = topic.getModel();
-
         // Delete relationships
-        const relationships = this._collectInDepthRelationships(topic);
-        this._deletedRelModel = this._deletedRelModel.concat(
-          relationships.map((rel) => rel.getModel().clone()),
-        );
-
-        relationships.forEach((relationship) => {
+        this._collectInDepthRelationships(topic).forEach((relationship) => {
           commandContext.deleteRelationship(relationship);
         });
-
-        // Store information for undo ...
-        const clonedModel = model.clone();
-        this._deletedTopicModels.push(clonedModel);
-        const outTopic = topic.getOutgoingConnectedTopic();
-        this._parentTopicIds.push(outTopic?.getId());
 
         // Finally, delete the topic from the workspace...
         commandContext.deleteTopic(topic);
@@ -85,55 +60,9 @@ class DeleteCommand extends Command {
     const rels = commandContext.findRelationships(this._relIds);
     if (rels.length > 0) {
       rels.forEach((rel) => {
-        this._deletedRelModel.push(rel.getModel().clone());
         commandContext.deleteRelationship(rel);
       });
     }
-  }
-
-  /**
-   * Overrides abstract parent method
-   * @see {@link mindplot.Command.undoExecute}
-   */
-  undoExecute(commandContext: CommandContext) {
-    // Add all the topics ...
-    this._deletedTopicModels.forEach((model) => {
-      commandContext.createTopic(model);
-    });
-
-    // Do they need to be connected ?
-    this._deletedTopicModels.forEach((topicModel, index) => {
-      const topic = commandContext.findTopic(topicModel.getId());
-
-      // _parentTopicIds runs parallel to _deletedTopicModels: undefined is a floating topic.
-      const parentId = this._parentTopicIds[index];
-      if (parentId !== undefined) {
-        commandContext.connect(topic, commandContext.findTopic(parentId));
-      } else {
-        // A floating topic is a branch of the mindmap, put it back there ...
-        commandContext.addTopic(topic);
-      }
-    });
-
-    // Add rebuild relationships ...
-    this._deletedRelModel.forEach((model) => {
-      commandContext.addRelationship(model);
-    });
-
-    // Finally display the topics ...
-    this._deletedTopicModels.forEach((topicModel) => {
-      commandContext.findTopic(topicModel.getId()).setBranchVisibility(true);
-    });
-
-    // Focus on last recovered topic ..
-    const firstTopic = this._deletedTopicModels[0];
-    if (firstTopic) {
-      commandContext.findTopic(firstTopic.getId()).setOnFocus(true);
-    }
-
-    this._deletedTopicModels = [];
-    this._parentTopicIds = [];
-    this._deletedRelModel = [];
   }
 
   private _filterChildren(topicIds: number[], commandContext: CommandContext): Topic[] {

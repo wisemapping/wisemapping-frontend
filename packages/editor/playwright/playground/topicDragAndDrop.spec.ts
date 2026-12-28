@@ -88,16 +88,14 @@ test.describe('Topic drag and drop', () => {
   });
 
   test('drops "Mind Mapping" back where it was', async ({ mapEditor }) => {
-    // A drop always records a move, even onto the place it came from: Undo tells that the drag
-    // ended with a drop, the model that it left the topic where it was.
-    await expect(mapEditor.undoButton).toBeDisabled();
+    // Nothing changes, so there is nothing to undo either.
     const before = await topicState(mapEditor, DRAGGED);
     const central = await textBox(mapEditor, CENTRAL);
     const dragged = await MapEditor.centerOf(mapEditor.topic(DRAGGED));
     await dragTo(mapEditor, { x: central.x - 50, y: dragged.y });
-    await expect(mapEditor.undoButton).toBeEnabled();
-    expect(await topicState(mapEditor, DRAGGED)).toEqual(before);
     await mapEditor.expectScreenshot('moveDefaultPosition');
+    expect(await topicState(mapEditor, DRAGGED)).toEqual(before);
+    await expect(mapEditor.undoButton).toBeDisabled();
   });
 
   test('moves "Mind Mapping" to the right side, under "Features"', async ({ mapEditor }) => {

@@ -32,6 +32,7 @@ import React, {
 } from 'react';
 import { FormattedMessage, useIntl } from 'react-intl';
 import NodeProperty from '../../../../classes/model/node-property';
+import { useTopicWork } from '../../../collaboration/useTopicWork';
 import SaveAndDelete from '../save-and-delete';
 import type { EmojiClickData } from 'emoji-picker-react';
 import EmojiPicker from '../shared/emoji-picker';
@@ -134,8 +135,13 @@ const RichTextNoteEditor = ({
     noteModel.setValue(HtmlSanitizer.sanitize(editorRef.current!.innerHTML));
   }, [closeModal, noteModel]);
 
+  // Its topic is the one of when it opened.
+  const [topicId] = useState(() => noteModel.topicId?.());
+  const goOn = useTopicWork('note', topicId, { finish: submitHandler, cancel: closeModal });
+
   // The content stays in the editor's DOM: an edit only updates the character count.
   const handleContentChange = useCallback(() => {
+    goOn();
     if (editorRef.current) {
       // Get plain text length for character count validation
       const textContent = editorRef.current.textContent || '';
@@ -164,7 +170,7 @@ const RichTextNoteEditor = ({
         counterRef.current?.setCount(textContent.length);
       }
     }
-  }, []);
+  }, [goOn]);
 
   const execCommand = useCallback((command: string, value?: string) => {
     document.execCommand(command, false, value);

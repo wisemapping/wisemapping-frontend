@@ -95,12 +95,6 @@
       "value": "リネーム"
     }
   ],
-  "appbar.tooltip-save": [
-    {
-      "type": 0,
-      "value": "保存"
-    }
-  ],
   "appbar.tooltip-shared": [
     {
       "type": 0,
@@ -231,6 +225,18 @@
     {
       "type": 0,
       "value": "ほかに編集中の人はいないため、このマップを編集できるようになりました。"
+    }
+  ],
+  "collaboration.change-too-large": [
+    {
+      "type": 0,
+      "value": "最後の変更は取り消されました。他の人がマップを開いている間は大きすぎます。"
+    }
+  ],
+  "collaboration.change-undone": [
+    {
+      "type": 0,
+      "value": "最後の変更は取り消されました。他の人がマップの同じ部分を変更していました。"
     }
   ],
   "collaboration.editing": [
@@ -399,6 +405,12 @@
     {
       "type": 0,
       "value": "閲覧中"
+    }
+  ],
+  "collaboration.viewing-shared": [
+    {
+      "type": 0,
+      "value": "このマップは閲覧できます。変更は行われるとすぐにここに表示されます。"
     }
   ],
   "collaboration.you": [
@@ -1447,6 +1459,42 @@
       "value": "下線"
     }
   ],
+  "save-status.automatic": [
+    {
+      "type": 0,
+      "value": "変更は自動的に保存されます"
+    }
+  ],
+  "save-status.failed": [
+    {
+      "type": 0,
+      "value": "未保存、再試行中"
+    }
+  ],
+  "save-status.keep-open": [
+    {
+      "type": 0,
+      "value": "最後の変更はこのページにしかありません。開いたままにしてください。"
+    }
+  ],
+  "save-status.saved": [
+    {
+      "type": 0,
+      "value": "保存済み"
+    }
+  ],
+  "save-status.saving": [
+    {
+      "type": 0,
+      "value": "保存中…"
+    }
+  ],
+  "save-status.stopped": [
+    {
+      "type": 0,
+      "value": "未保存"
+    }
+  ],
   "shortcut-help-pane.action": [
     {
       "type": 0,
@@ -1787,12 +1835,6 @@
     {
       "type": 0,
       "value": "編集をやり直し"
-    }
-  ],
-  "shortcut-help-pane.save-changes": [
-    {
-      "type": 0,
-      "value": "変更を保存"
     }
   ],
   "shortcut-help-pane.select-all-topics": [

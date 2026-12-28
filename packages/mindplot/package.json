@@ -42,6 +42,7 @@
     "test": "yarn test:unit && yarn test:integration",
     "test:integration": "playwright test",
     "test:unit": "jest ./test/unit --coverage --silent --detectOpenHandles",
+    "contract:update": "CONTRACT=update jest test/unit/designer/java-contract.test.ts",
     "test:visual": "VISUAL_SNAPSHOTS=verify playwright test",
     "test:visual:update": "VISUAL_SNAPSHOTS=update playwright test",
     "typecheck:playwright": "tsc --noEmit -p playwright"

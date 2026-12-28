@@ -104,9 +104,6 @@
   "appbar.tooltip-redo": {
     "defaultMessage": "Повторить"
   },
-  "appbar.tooltip-save": {
-    "defaultMessage": "Сохранить"
-  },
   "appbar.tooltip-shared": {
     "defaultMessage": "Поделиться для сотрудничества"
   },
@@ -253,9 +250,6 @@
   },
   "shortcut-help-pane.redo": {
     "defaultMessage": "Повторить редактирование"
-  },
-  "shortcut-help-pane.save-changes": {
-    "defaultMessage": "Сохранить изменения"
   },
   "shortcut-help-pane.select-all-topics": {
     "defaultMessage": "Выбрать все темы"
@@ -1054,5 +1048,32 @@
   },
   "outline-editor.has-map-link": {
     "defaultMessage": "Есть ссылка на интеллект-карту"
+  },
+  "save-status.saved": {
+    "defaultMessage": "Сохранено"
+  },
+  "save-status.saving": {
+    "defaultMessage": "Сохранение…"
+  },
+  "save-status.failed": {
+    "defaultMessage": "Не сохранено, повторная попытка"
+  },
+  "save-status.stopped": {
+    "defaultMessage": "Не сохранено"
+  },
+  "save-status.keep-open": {
+    "defaultMessage": "Последние изменения есть только на этой странице. Не закрывайте её."
+  },
+  "save-status.automatic": {
+    "defaultMessage": "Изменения сохраняются автоматически"
+  },
+  "collaboration.viewing-shared": {
+    "defaultMessage": "Вы можете просматривать эту карту. Изменения появляются здесь сразу."
+  },
+  "collaboration.change-undone": {
+    "defaultMessage": "Ваше последнее изменение отменено: кто-то другой менял ту же часть карты."
+  },
+  "collaboration.change-too-large": {
+    "defaultMessage": "Ваше последнее изменение отменено: оно слишком большое, пока карта открыта у других людей."
   }
 }

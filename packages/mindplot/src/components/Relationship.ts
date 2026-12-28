@@ -33,6 +33,9 @@ import type Canvas from './Canvas';
 /** The relationship's own events: it fires them, with itself as detail, on a focus change. */
 export type RelationshipEventMap = { ontfocus: Relationship; ontblur: Relationship };
 
+/** Where the end of a control point was when it was released, from its topic. */
+type ReleasedEnd = PositionType & { ctrlPoint: PositionType };
+
 /**
  * Relationship represents arbitrary connections between topics (not hierarchical)
  */
@@ -70,7 +73,7 @@ class Relationship extends BaseConnectionLine<CurvedLine> {
   // The connection point each control point was released at in this session, as an offset from
   // the centre of its topic, by end and control point. A stored control point is relative to a
   // snap point, and it fits several of them (BL5-41): this places it again where the drag left it.
-  private _releasedOffsets: [Map<string, PositionType>, Map<string, PositionType>];
+  private _releasedOffsets: [Map<string, ReleasedEnd>, Map<string, ReleasedEnd>];
 
   constructor(sourceNode: Topic, targetNode: Topic, model: RelationshipModel) {
     super(LineType.THIN_CURVED);
@@ -392,6 +395,26 @@ class Relationship extends BaseConnectionLine<CurvedLine> {
     }
   }
 
+  /** Shows what another version of the same relationship says. */
+  update(next: RelationshipModel): void {
+    const model = this._model;
+    // A curve that was drawn here, and is rounded in the other version, stays as it was drawn.
+    const exact = (pivot: PivotType, point: PositionType | undefined) =>
+      point && (this._releasedOffsets[pivot].get(Relationship.keyOf(point))?.ctrlPoint ?? point);
+    model.setSrcCtrlPoint(exact(PivotType.Start, next.getSrcCtrlPoint()));
+    model.setDestCtrlPoint(exact(PivotType.End, next.getDestCtrlPoint()));
+    model.setStrokeColor(next.getStrokeColor());
+    model.setStrokeStyle(next.getStrokeStyle());
+    model.setStartArrow(next.getStartArrow());
+    model.setEndArrow(next.getEndArrow());
+
+    this.setStroke(next.getStrokeColor() ?? Relationship.getStrokeColor(), 'solid', 1);
+    this.setShowStartArrow(next.getStartArrow());
+    this.setShowEndArrow(next.getEndArrow());
+    this.applyModelControlPoints();
+    this.redraw();
+  }
+
   /**
    * Finds the snap point a control point is relative to: the one facing the control point
    * placed from it. The search starts from a point, the centre of the topic by default.
@@ -431,6 +454,7 @@ class Relationship extends BaseConnectionLine<CurvedLine> {
     this._releasedOffsets[pivot].set(Relationship.keyOf(ctrlPoint), {
       x: end.x - pos.x,
       y: end.y - pos.y,
+      ctrlPoint: { ...ctrlPoint },
     });
   }
 
@@ -459,8 +483,9 @@ class Relationship extends BaseConnectionLine<CurvedLine> {
     return Relationship.calculateConnectionPointFor(topic, ctrlPoint);
   }
 
+  // As it is saved: rounded. It may come back from there, as an undo does.
   private static keyOf(point: PositionType): string {
-    return `${point.x},${point.y}`;
+    return `${Math.round(point.x)},${Math.round(point.y)}`;
   }
 
   private calculateRelationshipConnectionPoint(topic: Topic): PositionType {

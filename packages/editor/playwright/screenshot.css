@@ -1,0 +1,21 @@
+/*
+ * What differs from run to run: hover tooltips open after a timer, the ripple of the last click has
+ * no fixed size, macOS overlay scrollbars fade out on a timer, and the map is saved some seconds
+ * after each change. Playwright itself stops the animations and hides the caret.
+ */
+* {
+  scroll-behavior: auto !important;
+  scrollbar-width: none !important;
+}
+*::-webkit-scrollbar {
+  display: none !important;
+}
+.MuiTooltip-popper {
+  visibility: hidden !important;
+}
+.MuiTouchRipple-root {
+  display: none !important;
+}
+[data-testid='save-status'] {
+  visibility: hidden !important;
+}

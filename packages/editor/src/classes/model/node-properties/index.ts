@@ -36,16 +36,25 @@ import { SwitchValueDirection, fontSizes, getNextValue, getPreviousValue } from 
  */
 const DEFAULT_FONT_SIZE = 10;
 
+/**
+ * The topic as it is on the canvas now: while others edit the map, what they move is drawn again as
+ * another object.
+ */
+export const currentTopic = (topic: Topic): Topic =>
+  topic.getDesigner()?.getModel().findTopicById(topic.getId()) ?? topic;
+
 /** The link of a topic: blank text removes it. */
 export const linkProperty = (topic: () => Topic | undefined): NodeProperty<string | undefined> => ({
   getValue: () => topic()?.getLinkValue() ?? '',
   setValue: (value) => topic()?.setLinkValue(value?.trim() ? value : undefined),
+  topicId: () => topic()?.getId(),
 });
 
 /** The note of a topic: undefined when it has none, and blank text removes it. */
 export const noteProperty = (topic: () => Topic | undefined): NodeProperty<string | undefined> => ({
   getValue: () => topic()?.getNoteValue() || undefined,
   setValue: (value) => topic()?.setNoteValue(value?.trim() ? value : undefined),
+  topicId: () => topic()?.getId(),
 });
 
 /** The stroke style a topic's border style names, or undefined when it names none. */

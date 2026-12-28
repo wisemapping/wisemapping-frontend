@@ -19,20 +19,14 @@ import { $assert } from './util/assert';
 import { $msg } from './Messages';
 import { AjaxUtils } from './util/AjaxUtils';
 import type { PersistenceError, SaveEvents, SaveOptions, ServerError } from './PersistenceManager';
-import PersistenceManager, { MAP_VERSION_HEADER } from './PersistenceManager';
+import PersistenceManager, { MAP_SEQUENCE_HEADER, MAP_VERSION_HEADER } from './PersistenceManager';
 
 type PendingSave = {
   mapId: string;
   data: { id: string; xml: string; properties: string };
-  saveHistory: boolean;
   urgent: boolean;
-  live: boolean;
-  action: string | undefined;
   events: SaveEvents[];
 };
-
-/** The last change of the map that a save has: the server tells it to whoever follows the map. */
-const MAP_ACTION_HEADER = 'X-Map-Action';
 
 class RESTPersistenceManager extends PersistenceManager {
   private documentUrl: string;
@@ -44,6 +38,11 @@ class RESTPersistenceManager extends PersistenceManager {
   // The version this copy of the map comes from, sent with each save: the server refuses one that
   // would undo what somebody else saved after it.
   private _mapVersion: string | undefined;
+
+  private _mapSequence: string | undefined;
+
+  // The last save sent. It never rejects.
+  private _saving: Promise<void> = Promise.resolve();
 
   /** @param options.mapVersion the version of a map that is not loaded through this manager. */
   constructor(options: {
@@ -66,6 +65,23 @@ class RESTPersistenceManager extends PersistenceManager {
     return this._mapVersion;
   }
 
+  override setMapVersion(version: string | undefined): void {
+    this._mapVersion = version;
+  }
+
+  override getMapSequence(): string | undefined {
+    return this._mapSequence;
+  }
+
+  override settle(): Promise<void> {
+    this.discardPendingSaves();
+    return this._saving;
+  }
+
+  override isSafeToLeave(): boolean {
+    return this._pendingSaves.size === 0 && (!this._saveInFlight || this._outlivesPage);
+  }
+
   override discardPendingSaves(): void {
     clearTimeout(this._saveTimer);
     this._saveTimer = undefined;
@@ -83,11 +99,8 @@ class RESTPersistenceManager extends PersistenceManager {
   // MIN_SAVE_INTERVAL_MS. Saves requested in between are coalesced per map into a single
   // pending save of the latest payload; every caller is notified when that save completes.
   // An urgent save (a flush, e.g. when leaving the editor) skips the interval, but still never
-  // overlaps the request in flight. A live save, which other people are waiting to see, has a
-  // shorter interval.
-  private static readonly MIN_SAVE_INTERVAL_MS = 10000;
-
-  private static readonly MIN_LIVE_SAVE_INTERVAL_MS = 1000;
+  // overlaps the request in flight.
+  private static readonly MIN_SAVE_INTERVAL_MS = 3000;
 
   // Browsers cap the bodies of all the in flight keepalive requests at 64 KB. Leave some
   // room for other requests; larger saves are sent as regular requests.
@@ -95,9 +108,10 @@ class RESTPersistenceManager extends PersistenceManager {
 
   private _saveInFlight = false;
 
-  private _lastSaveStartedAt: number | undefined;
+  // Whether the save in flight goes on when the page closes.
+  private _outlivesPage = false;
 
-  private _lastSaveWasLive = false;
+  private _lastSaveStartedAt: number | undefined;
 
   private _saveTimer: ReturnType<typeof setTimeout> | undefined;
 
@@ -114,16 +128,11 @@ class RESTPersistenceManager extends PersistenceManager {
     if (!next) {
       return;
     }
-    // Any save may follow a live one soon: those are sent all the time.
-    const interval =
-      next.live || this._lastSaveWasLive
-        ? RESTPersistenceManager.MIN_LIVE_SAVE_INTERVAL_MS
-        : RESTPersistenceManager.MIN_SAVE_INTERVAL_MS;
     const wait =
       next.urgent || this._lastSaveStartedAt === undefined
         ? 0
-        : this._lastSaveStartedAt + interval - Date.now();
-    // The save waited for may be due sooner now: a live or an urgent one was requested meanwhile.
+        : this._lastSaveStartedAt + RESTPersistenceManager.MIN_SAVE_INTERVAL_MS - Date.now();
+    // The save waited for may be due sooner now: an urgent one was requested meanwhile.
     if (this._saveTimer) {
       clearTimeout(this._saveTimer);
       this._saveTimer = undefined;
@@ -144,26 +153,22 @@ class RESTPersistenceManager extends PersistenceManager {
     this._saveInFlight = true;
     this._lastSaveStartedAt = Date.now();
 
-    const { mapId, data, saveHistory, urgent, live, action, events } = pending;
-    this._lastSaveWasLive = live;
-    const query = `minor=${!saveHistory}`;
+    const { mapId, data, urgent, events } = pending;
     const headers = this._buildHttpHeader('application/json; charset=utf-8', 'application/json');
     if (this._mapVersion) {
       // Not in the URL: with one that never changes, a browser asks an API on another origin for
       // permission (a CORS preflight) once, and not before each save.
       headers[MAP_VERSION_HEADER] = this._mapVersion;
     }
-    if (action) {
-      headers[MAP_ACTION_HEADER] = action;
-    }
     // Blob helps to reduce the memory on large payload.
     const body = new Blob([JSON.stringify(data)], { type: 'text/plain' });
-    fetch(`${this.documentUrl.replace('{id}', mapId)}?${query}`, {
+    // An urgent save may be sent while the page unloads: keepalive lets it outlive the page.
+    this._outlivesPage = urgent && body.size <= RESTPersistenceManager.KEEPALIVE_MAX_BODY_BYTES;
+    this._saving = fetch(`${this.documentUrl.replace('{id}', mapId)}?minor=true`, {
       method: 'PUT',
       body,
       headers,
-      // An urgent save may be sent while the page unloads: keepalive lets it outlive the page.
-      keepalive: urgent && body.size <= RESTPersistenceManager.KEEPALIVE_MAX_BODY_BYTES,
+      keepalive: this._outlivesPage,
     })
       .then(async (response: Response): Promise<PersistenceError | undefined> => {
         if (response.ok) {
@@ -213,12 +218,10 @@ class RESTPersistenceManager extends PersistenceManager {
     mapId: string,
     mapXml: Document,
     pref: string,
-    saveHistory: boolean,
     events?: SaveEvents,
     options?: SaveOptions,
   ): void {
     const urgent = Boolean(options?.urgent);
-    const live = Boolean(options?.live);
     const data = {
       id: mapId,
       xml: new XMLSerializer().serializeToString(mapXml),
@@ -228,10 +231,7 @@ class RESTPersistenceManager extends PersistenceManager {
     const pending = this._pendingSaves.get(mapId);
     if (pending) {
       pending.data = data;
-      pending.action = options?.action;
-      pending.saveHistory = pending.saveHistory || saveHistory;
       pending.urgent = pending.urgent || urgent;
-      pending.live = pending.live || live;
       if (events) {
         pending.events.push(events);
       }
@@ -239,10 +239,7 @@ class RESTPersistenceManager extends PersistenceManager {
       this._pendingSaves.set(mapId, {
         mapId,
         data,
-        saveHistory,
         urgent,
-        live,
-        action: options?.action,
         events: events ? [events] : [],
       });
     }
@@ -323,6 +320,7 @@ class RESTPersistenceManager extends PersistenceManager {
           throw new Error(`load error: ${response.status}, ${response.statusText}`);
         }
         this._mapVersion = RESTPersistenceManager._versionOf(response);
+        this._mapSequence = response.headers.get(MAP_SEQUENCE_HEADER) ?? undefined;
         return response.text();
       })
       .then((xmlStr) => AjaxUtils.parseXML(xmlStr));

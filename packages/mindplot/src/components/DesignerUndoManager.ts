@@ -17,61 +17,61 @@
  */
 import { $assert } from './util/assert';
 import type Command from './Command';
-import type CommandContext from './CommandContext';
+import type { ChangeScope, RemoteAction } from './remote/RemoteAction';
 
 /** The 'modelUpdate' payload: how many steps can be undone and redone. */
 export type ModelUpdateEvent = { undoSteps: number; redoSteps: number };
 
+/** How to take a change back. */
+export type Reversal = {
+  action: RemoteAction;
+  scope: ChangeScope;
+  /** What other people changed after this moment stays: see EditedMap.getMoment. */
+  moment: number;
+};
+
+/** A step to undo or redo, with the command that did it the first time. */
+export type UndoStep = { command?: Command; reversal: Reversal };
+
 class DesignerUndoManager {
-  private _undoQueue: Command[];
+  private _undoQueue: UndoStep[] = [];
 
-  private _redoQueue: Command[];
+  private _redoQueue: UndoStep[] = [];
 
-  constructor() {
-    this._undoQueue = [];
-    this._redoQueue = [];
-  }
-
-  enqueue(command: Command): void {
+  enqueue(command: Command, reversal: Reversal): void {
     $assert(command, 'Command can  not be null');
 
-    const { length } = this._undoQueue;
-    const lastItem = this._undoQueue[length - 1];
-    if (command.getDiscardDuplicated() && lastItem) {
-      // Successive changes of the same kind (e.g. picking colors) collapse into one undo step,
-      // but only when the new command can take over the previous one (same targets) ...
-      if (
-        lastItem.getDiscardDuplicated() === command.getDiscardDuplicated() &&
-        command.mergeWith(lastItem)
-      ) {
-        this._undoQueue[length - 1] = command;
-      } else {
-        this._undoQueue.push(command);
-      }
+    const last = this._undoQueue[this._undoQueue.length - 1];
+    // Successive changes of the same kind (e.g. picking colors) collapse into one undo step,
+    // but only when the new command can take over the previous one (same targets) ...
+    const isMerged =
+      last?.command !== undefined &&
+      command.getDiscardDuplicated() !== undefined &&
+      last.command.getDiscardDuplicated() === command.getDiscardDuplicated() &&
+      command.mergeWith(last.command);
+    if (isMerged) {
+      // The way back of the first one takes both back.
+      this._undoQueue[this._undoQueue.length - 1] = { command, reversal: last.reversal };
     } else {
-      this._undoQueue.push(command);
+      this._undoQueue.push({ command, reversal });
     }
     this._redoQueue = [];
   }
 
-  execUndo(commandContext: CommandContext): void {
-    if (this._undoQueue.length > 0) {
-      const command = this._undoQueue.pop();
-      if (command) {
-        this._redoQueue.push(command);
-        command.undoExecute(commandContext);
-      }
-    }
+  takeUndo(): UndoStep | undefined {
+    return this._undoQueue.pop();
   }
 
-  execRedo(commandContext: CommandContext): void {
-    if (this._redoQueue.length > 0) {
-      const command = this._redoQueue.pop();
-      if (command) {
-        this._undoQueue.push(command);
-        command.execute(commandContext);
-      }
-    }
+  takeRedo(): UndoStep | undefined {
+    return this._redoQueue.pop();
+  }
+
+  pushUndo(step: UndoStep): void {
+    this._undoQueue.push(step);
+  }
+
+  pushRedo(step: UndoStep): void {
+    this._redoQueue.push(step);
   }
 
   canUndo(): boolean {

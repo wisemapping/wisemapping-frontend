@@ -49,9 +49,9 @@ describe('BootstrapPersistenceManager', () => {
     const mapXml = document.implementation.createDocument(null, 'map');
     const events = { onSuccess: jest.fn(), onError: jest.fn() };
 
-    manager.saveMapXml('1', mapXml, '{}', false, events, { urgent: true });
+    manager.saveMapXml('1', mapXml, '{}', events, { urgent: true });
 
-    expect(wrapped.saveMapXml).toHaveBeenCalledWith('1', mapXml, '{}', false, events, {
+    expect(wrapped.saveMapXml).toHaveBeenCalledWith('1', mapXml, '{}', events, {
       urgent: true,
     });
   });

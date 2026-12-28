@@ -60,11 +60,10 @@ test.describe('Link to a topic', () => {
 
   test('opens the collapsed branch the topic is in', async ({ mapEditor, page }) => {
     await mapEditor.open();
-    // Collapse "Collaborate" and save: the playground keeps the map in local storage.
+    // Collapse "Collaborate": the playground saves the map in local storage as the page is left.
     await mapEditor.topic('Collaborate').click();
     await page.keyboard.press('Space');
     await expect(mapEditor.topic('Embed')).toBeHidden();
-    await page.keyboard.press('ControlOrMeta+s');
 
     await openOnTopic(mapEditor, 33);
     await expect(mapEditor.topic('Embed')).toBeVisible();

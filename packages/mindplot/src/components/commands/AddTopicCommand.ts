@@ -26,12 +26,8 @@ class AddTopicCommand extends Command {
 
   private _parentsIds: number[] | undefined;
 
-  // Parents that were collapsed and this command expanded, to collapse them again on undo.
-  private _expandedParentIds: number[];
-
   /**
-   * @classdesc This command class handles do/undo of adding one or multiple topics to
-   * the mindmap.
+   * @classdesc This command class adds one or multiple topics to the mindmap.
    */
   constructor(models: NodeModel[], parentTopicsId?: number[]) {
     $assert(
@@ -42,7 +38,6 @@ class AddTopicCommand extends Command {
     super();
     this._models = models;
     this._parentsIds = parentTopicsId;
-    this._expandedParentIds = [];
   }
 
   execute(commandContext: CommandContext) {
@@ -65,11 +60,9 @@ class AddTopicCommand extends Command {
     }
 
     // A collapsed parent would hide the new topics: expand it as part of this same undo step ...
-    this._expandedParentIds = [];
     parents.forEach((parentTopic) => {
       if (parentTopic.areChildrenShrunken()) {
         parentTopic.setChildrenShrunken(false);
-        this._expandedParentIds.push(parentTopic.getId());
       }
     });
 
@@ -94,26 +87,6 @@ class AddTopicCommand extends Command {
       // Render node ...
       topic.setVisibility(true);
     });
-  }
-
-  undoExecute(commandContext: CommandContext) {
-    // Copy each topic's model as it is on the canvas now, then remove the topic: redo adds the
-    // copies. Not this._models: a delete since then detached their children from them, and its
-    // undo rebuilt the topics from models of its own, so they would come back without children.
-    const clonedModel: NodeModel[] = [];
-    this._models.forEach((model: NodeModel) => {
-      const topic = commandContext.findTopic(model.getId());
-      clonedModel.push(topic.getModel().clone());
-      commandContext.deleteTopic(topic);
-    });
-
-    // Collapse back the parents that were collapsed before ...
-    commandContext.findTopics(this._expandedParentIds).forEach((parentTopic) => {
-      parentTopic.setChildrenShrunken(true);
-    });
-    this._expandedParentIds = [];
-
-    this._models = clonedModel;
   }
 }
 
