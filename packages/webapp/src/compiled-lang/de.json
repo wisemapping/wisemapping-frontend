@@ -3863,6 +3863,12 @@
       "value": "Lass jeden mit dem Link sie ansehen"
     }
   ],
+  "welcome-map.background": [
+    {
+      "type": 0,
+      "value": "Ändere den Hintergrund der Mindmap"
+    }
+  ],
   "welcome-map.center": [
     {
       "type": 0,

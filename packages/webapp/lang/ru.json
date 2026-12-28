@@ -1745,6 +1745,9 @@
   "welcome-map.colors": {
     "defaultMessage": "Темы оформления, цвета и формы"
   },
+  "welcome-map.background": {
+    "defaultMessage": "Меняйте фон карты"
+  },
   "welcome-map.icons": {
     "defaultMessage": "Значки и эмодзи"
   },

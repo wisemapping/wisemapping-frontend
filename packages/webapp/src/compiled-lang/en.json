@@ -3851,6 +3851,12 @@
       "value": "Let anyone with the link view it"
     }
   ],
+  "welcome-map.background": [
+    {
+      "type": 0,
+      "value": "Change the background of the map"
+    }
+  ],
   "welcome-map.center": [
     {
       "type": 0,

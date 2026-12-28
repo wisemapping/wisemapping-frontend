@@ -3847,6 +3847,12 @@
       "value": "Deixe que qualquer pessoa com o link o veja"
     }
   ],
+  "welcome-map.background": [
+    {
+      "type": 0,
+      "value": "Mude o fundo do mapa"
+    }
+  ],
   "welcome-map.center": [
     {
       "type": 0,

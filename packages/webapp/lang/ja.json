@@ -1745,6 +1745,9 @@
   "welcome-map.colors": {
     "defaultMessage": "テーマ、色、形"
   },
+  "welcome-map.background": {
+    "defaultMessage": "マップの背景を変える"
+  },
   "welcome-map.icons": {
     "defaultMessage": "アイコンと絵文字"
   },

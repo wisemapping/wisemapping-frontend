@@ -3847,6 +3847,12 @@
       "value": "लिंक वाले किसी भी व्यक्ति को इसे देखने दें"
     }
   ],
+  "welcome-map.background": [
+    {
+      "type": 0,
+      "value": "मैप की पृष्ठभूमि बदलें"
+    }
+  ],
   "welcome-map.center": [
     {
       "type": 0,

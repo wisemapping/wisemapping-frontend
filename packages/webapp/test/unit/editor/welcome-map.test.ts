@@ -65,6 +65,22 @@ describe('buildWelcomeMap', () => {
     expect(new Set(ids).size).toBe(ids.length);
   });
 
+  test('has a task due in a week, and a relationship between two of its topics', () => {
+    jest.useFakeTimers({ now: new Date(2026, 11, 28, 12) });
+    try {
+      const map = parse(buildWelcomeMap(intlOf(readTexts('en'))));
+      const textOf = (id: string | null | undefined) =>
+        map.querySelector(`topic[id="${id}"]`)?.getAttribute('text');
+      const relationship = map.querySelector('relationship');
+
+      expect(map.querySelector('task[due]')?.getAttribute('due')).toBe('2027-01-04');
+      expect(textOf(relationship?.getAttribute('srcTopicId'))).toBe('Work together');
+      expect(textOf(relationship?.getAttribute('destTopicId'))).toBe('Plan your work');
+    } finally {
+      jest.useRealTimers();
+    }
+  });
+
   test('keeps a text with characters of XML as text', () => {
     const texts = { ...readTexts('en'), 'welcome-map.center': { defaultMessage: 'A & "B" > C' } };
 

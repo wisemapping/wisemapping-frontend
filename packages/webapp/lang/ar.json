@@ -1745,6 +1745,9 @@
   "welcome-map.colors": {
     "defaultMessage": "السمات والألوان والأشكال"
   },
+  "welcome-map.background": {
+    "defaultMessage": "غيّر خلفية الخريطة"
+  },
   "welcome-map.icons": {
     "defaultMessage": "الأيقونات والرموز التعبيرية"
   },

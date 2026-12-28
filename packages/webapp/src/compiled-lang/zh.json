@@ -3837,6 +3837,12 @@
       "value": "让任何拥有链接的人查看"
     }
   ],
+  "welcome-map.background": [
+    {
+      "type": 0,
+      "value": "更改导图的背景"
+    }
+  ],
   "welcome-map.center": [
     {
       "type": 0,

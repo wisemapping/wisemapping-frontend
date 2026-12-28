@@ -3813,6 +3813,12 @@
       "value": "リンクを知っている全員に閲覧を許可"
     }
   ],
+  "welcome-map.background": [
+    {
+      "type": 0,
+      "value": "マップの背景を変える"
+    }
+  ],
   "welcome-map.center": [
     {
       "type": 0,

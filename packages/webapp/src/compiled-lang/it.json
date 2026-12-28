@@ -3855,6 +3855,12 @@
       "value": "Consenti a chiunque abbia il link di vederla"
     }
   ],
+  "welcome-map.background": [
+    {
+      "type": 0,
+      "value": "Cambia lo sfondo della mappa"
+    }
+  ],
   "welcome-map.center": [
     {
       "type": 0,
