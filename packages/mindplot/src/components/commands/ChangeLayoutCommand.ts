@@ -17,7 +17,9 @@
  */
 import Command from '../Command';
 import type CommandContext from '../CommandContext';
+import { changeLayoutOf } from '../layout/childrenOrder';
 import type { LayoutType } from '../layout/LayoutType';
+import type Mindmap from '../model/Mindmap';
 
 class ChangeLayoutCommand extends Command {
   private _newLayout: LayoutType;
@@ -27,11 +29,13 @@ class ChangeLayoutCommand extends Command {
     this._newLayout = newLayout;
   }
 
-  execute(commandContext: CommandContext): void {
-    const { designer } = commandContext;
+  change(mindmap: Mindmap): void {
+    changeLayoutOf(mindmap, this._newLayout);
+  }
 
-    // Apply the new layout
-    designer.applyLayout(this._newLayout);
+  /** The topics have moved away from what was in view: start from the central one, as a load does. */
+  override finish({ designer }: CommandContext): void {
+    designer.centerNode(designer.getModel().getCentralTopic());
   }
 }
 

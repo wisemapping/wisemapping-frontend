@@ -122,7 +122,8 @@ const copyTopic = (node: NodeModel, mindmap: Mindmap): NodeModel => {
   return result;
 };
 
-const copyBranch = (node: NodeModel, mindmap: Mindmap): NodeModel => {
+/** The same with those under it. */
+export const copyBranch = (node: NodeModel, mindmap: Mindmap): NodeModel => {
   const result = copyTopic(node, mindmap);
   node.getChildren().forEach((child) => result.append(copyBranch(child, mindmap)));
   return result;

@@ -30,7 +30,7 @@ class RecordingCommand extends Command {
     super();
   }
 
-  execute(): void {
+  change(): void {
     // Only its place matters here.
   }
 

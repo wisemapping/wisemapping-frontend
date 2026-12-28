@@ -18,6 +18,8 @@
 import { $assert } from '../util/assert';
 import Command from '../Command';
 import type CommandContext from '../CommandContext';
+import type Mindmap from '../model/Mindmap';
+import { relationshipKey } from '../model/MindmapDiff';
 import type RelationshipModel from '../model/RelationshipModel';
 
 class AddRelationshipCommand extends Command {
@@ -33,9 +35,20 @@ class AddRelationshipCommand extends Command {
     this._model = model;
   }
 
-  execute(commandContext: CommandContext) {
-    const relationship = commandContext.addRelationship(this._model);
-    relationship.setOnFocus(true);
+  change(mindmap: Mindmap): void {
+    [this._model.getFromNode(), this._model.getToNode()].forEach((id) =>
+      $assert(mindmap.findNodeById(id), `Could not find topic ${id} to relate`),
+    );
+    mindmap.addRelationship(this._model.clone());
+  }
+
+  override finish(canvas: CommandContext): void {
+    const key = relationshipKey(this._model);
+    canvas.designer
+      .getModel()
+      .getRelationships()
+      .find((relationship) => relationshipKey(relationship.getModel()) === key)
+      ?.setOnFocus(true);
   }
 }
 

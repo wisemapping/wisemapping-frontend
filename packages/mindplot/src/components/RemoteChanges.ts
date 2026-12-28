@@ -21,17 +21,19 @@ import type EventBusDispatcher from './layout/EventBusDispatcher';
 import type Mindmap from './model/Mindmap';
 import type NodeModel from './model/NodeModel';
 import type RelationshipModel from './model/RelationshipModel';
-import type { ContentKey } from './model/MindmapDiff';
 import {
-  changedKeys,
   childrenByOrder,
   diffMindmaps,
-  relationshipKey,
   sameFeature,
-  sameFeatures,
+  type ContentKey,
+  type MindmapDiff,
 } from './model/MindmapDiff';
+import type FeatureType from './model/FeatureType';
 import type Topic from './Topic';
-import { copyFeature, idsOf, type RemoteAction } from './remote/RemoteAction';
+import { copyFeature, type RemoteAction } from './remote/RemoteAction';
+
+/** The features whose icons follow what they say. */
+const IN_PLACE: readonly FeatureType[] = ['icon', 'link', 'note', 'task'];
 
 /** The topics a relationship joins. */
 const pairOf = (relationship: RelationshipModel): string =>
@@ -66,8 +68,7 @@ class RemoteChanges {
     this._savedShrunken = RemoteChanges.shrunkenOf(loaded);
   }
 
-  /** The canvas has this map already: it was changed here. */
-  setShown(shown: Mindmap): void {
+  private setShown(shown: Mindmap): void {
     this._latest = shown;
     this._savedShrunken = RemoteChanges.shrunkenOf(shown);
   }
@@ -85,9 +86,10 @@ class RemoteChanges {
   }
 
   /**
+   * @param own the change done here that leads to that version, if it is one.
    * @throws when the changes can not be applied. The map may be left halfway: load it again.
    */
-  apply(next: Mindmap): void {
+  apply(next: Mindmap, own?: RemoteAction): void {
     const designer = this._designer;
     const live = designer.getMindmap();
     const selected = designer
@@ -95,13 +97,19 @@ class RemoteChanges {
       .filterSelectedTopics()
       .map((topic) => topic.getId());
     // The text typed here is not in the map that arrives: it stays over it.
-    const editing = designer.getTextEditor().getActiveTopic();
+    const active = designer.getTextEditor().getActiveTopic();
+    // Unless it is what arrives: the editor is still open while it leaves its text.
+    const isFinished = own?.changed.some(
+      ([id, keys]) => id === active?.getId() && keys.includes('text'),
+    );
+    const editing = isFinished ? undefined : active;
     const typed = editing?.getModel().getText();
     this.applyMapStyle(live, next);
+    this.moveBranches(live, next);
 
     const diff = diffMindmaps(live, next);
     const shrunken = this.shrunkenToShow(live, next);
-    // A topic that was moved is another one on the canvas, and so are its relationships.
+    // One that goes takes its relationships with it.
     const moved = new Set(diff.removed.flatMap((id) => this.branchIds(live.findNodeById(id))));
     // One that goes and another between the same topics that comes are the same one, changed: it
     // stays, with its selection.
@@ -136,18 +144,11 @@ class RemoteChanges {
         live.addBranch(model);
         this.show(designer.nodeModelToTopic(model));
       });
-      diff.moved.forEach((node) =>
-        this._dispatcher.getLayoutManager().moveNode(node.getId(), node.getPositionOrThrow()),
-      );
-      diff.changed.forEach(({ next: node, keys, features }) => {
-        const topic = this.topic(node.getId());
-        if (keys.length > 0) {
-          this.applyContent(topic, node, keys);
-        }
-        if (features) {
-          RemoteChanges.applyFeatures(topic, node);
-        }
-      });
+      diff.moved.forEach((node) => this.moveTo(node));
+      this.applyContents(diff.changed);
+      diff.changed
+        .filter(({ features }) => features)
+        .forEach(({ next: node }) => RemoteChanges.applyFeatures(this.topic(node.getId()), node));
       this.applyShrunken(shrunken);
     } finally {
       this._dispatcher.endBatch();
@@ -175,69 +176,63 @@ class RemoteChanges {
       this.showText(editing.getId(), typed);
       designer.getTextEditor().followTopic();
     }
-    // A topic that was moved is another one on the canvas.
+    // One that was replaced is another one on the canvas.
     selected
       .flatMap((id) => designer.getModel().findTopicById(id) ?? [])
-      .filter((topic) => !topic.isOnFocus())
+      .filter((topic) => !topic.isOnFocus() && !topic.isCollapsed() && !topic.isInHiddenBranch())
       .forEach((topic) => topic.setOnFocus(true));
   }
 
-  /** See Designer.showPlayed. The canvas has the rest of the map already. */
-  showPlayed(action: RemoteAction): boolean {
-    const shown = this._latest;
-    if (!shown) {
-      return false;
-    }
-    const live = this._designer.getMindmap();
-    const added = action.added.flatMap((id) => {
-      const branch = shown.findNodeById(id);
-      return branch ? idsOf(branch) : [];
-    });
-    const changed = [...action.changed, ...action.features].map(([id]) => id);
-    // What is being typed there, by this person or another, is over the text of the map.
-    const editing =
-      action.type === 'changeTextToTopic'
-        ? undefined
-        : this._designer.getTextEditor().getActiveTopic()?.getId();
-    let result = false;
-    new Set([...changed, ...added]).forEach((id) => {
-      const next = shown.findNodeById(id);
-      const node = live.findNodeById(id);
-      if (!next || !node) {
-        return;
+  /**
+   * Hangs the topics that go elsewhere from where they are now, with their branches, before the rest
+   * is compared: they are the same ones on the canvas, with their shapes and relationships.
+   */
+  private moveBranches(live: Mindmap, next: Mindmap): void {
+    const visit = (node: NodeModel): void => {
+      const current = live.findNodeById(node.getId());
+      const parent = node.getParent();
+      const isMoved =
+        current !== undefined &&
+        current.getType() === node.getType() &&
+        current.getParent()?.getId() !== parent?.getId();
+      if (isMoved) {
+        this.moveBranch(this.topic(node.getId()), node, parent);
       }
-      const isTyped = this._typings.has(id) || id === editing;
-      const keys = changedKeys(node, next).filter((key) => key !== 'text' || !isTyped);
-      if (keys.length > 0) {
-        this.applyContent(this.topic(id), next, keys);
-        result = true;
-      }
-      if (!sameFeatures(node.getFeatures(), next.getFeatures())) {
-        RemoteChanges.applyFeatures(this.topic(id), next);
-        result = true;
-      }
-    });
-    return this.dropRepeated(action, shown) || result;
+      node.getChildren().forEach(visit);
+    };
+    next.getBranches().forEach(visit);
   }
 
-  /** The relationships just added that the map had already: it keeps one of each. */
-  private dropRepeated(action: RemoteAction, shown: Mindmap): boolean {
-    if (action.relationships.added === 0) {
-      return false;
+  private moveBranch(topic: Topic, next: NodeModel, parent: NodeModel | undefined): void {
+    const designer = this._designer;
+    const canvas = designer.getWorkSpace();
+    // One that comes with this version is not there yet: the topic is made again with it.
+    const target = parent && designer.getModel().findTopicById(parent.getId());
+    if (parent && !target) {
+      return;
     }
-    const left = shown.getRelationships().map(relationshipKey);
-    const repeated = this._designer
-      .getModel()
-      .getRelationships()
-      .filter((relationship) => {
-        const index = left.indexOf(relationshipKey(relationship.getModel()));
-        if (index !== -1) {
-          left.splice(index, 1);
-        }
-        return index === -1;
-      });
-    repeated.forEach((relationship) => this._designer.deleteRelationship(relationship));
-    return repeated.length > 0;
+    topic.setVisibility(false);
+    if (topic.getOutgoingConnectedTopic()) {
+      topic.disconnect(canvas);
+    }
+    if (target) {
+      const order = next.getOrder() ?? 0;
+      const hasSides = target.isCentralTopic() && designer.getLayout() === 'mindmap';
+      // The rest of them get theirs later (see placeChildren): until then there may be fewer.
+      topic.setOrder(hasSides ? order : Math.min(order, target.getChildren().length));
+      topic.connectTo(target, canvas);
+    } else {
+      // It is among no others.
+      topic.setOrder(undefined);
+      this.moveTo(next);
+    }
+    topic.setVisibility(!topic.isCollapsed() && !topic.isInHiddenBranch());
+  }
+
+  /** Puts a topic that hangs from no other where it is in the new version. */
+  private moveTo(node: NodeModel): void {
+    const position = node.getPositionOrThrow();
+    this._designer.getLayoutEventBus().fireEvent('topicMoved', { node, position });
   }
 
   private branchIds(node: NodeModel | undefined): number[] {
@@ -261,21 +256,6 @@ class RemoteChanges {
       }
       this.showText(id, text);
     });
-  }
-
-  /** Runs something that reads the map on the canvas, without what is being typed. */
-  withoutTypings<T>(run: () => T, editing: number | undefined): T {
-    const ids = [...this._typings.keys(), ...(editing === undefined ? [] : [editing])];
-    const typed = ids.flatMap((id) => {
-      const node = this._designer.getMindmap().findNodeById(id);
-      return node ? [{ node, text: node.getText() }] : [];
-    });
-    typed.forEach(({ node }) => node.setText(this.textOf(node.getId())));
-    try {
-      return run();
-    } finally {
-      typed.forEach(({ node, text }) => node.setText(text));
-    }
   }
 
   private textOf(id: number): string | undefined {
@@ -399,12 +379,35 @@ class RemoteChanges {
 
   private show(topic: Topic): void {
     const parent = topic.getParent();
-    const hidden = parent && (parent.areChildrenShrunken() || parent.isCollapsed());
+    const hidden =
+      parent && (parent.areChildrenShrunken() || parent.isCollapsed() || parent.isInHiddenBranch());
     if (!hidden) {
       topic.setVisibility(true);
       // The button that collapses it comes with its first child.
       parent?.getShrinkConnector()?.setVisibility(true);
     }
+  }
+
+  private applyContents(changes: MindmapDiff['changed']): void {
+    const redrawn = new Set<Topic>();
+    changes.forEach(({ next, keys }) => {
+      const topic = this.topic(next.getId());
+      if (keys.length === 1 && keys[0] === 'text') {
+        // It does not change how the topics under it look.
+        topic.setText(next.getText());
+      } else if (keys.length > 0) {
+        this.applyContent(topic, next, keys);
+        redrawn.add(topic);
+      }
+    });
+    // Its descendants take their colours and lines from it: each one is redrawn once.
+    const isRedrawn = (topic: Topic | undefined): boolean =>
+      topic !== undefined && (redrawn.has(topic) || isRedrawn(topic.getParent()));
+    redrawn.forEach((topic) => {
+      if (!isRedrawn(topic.getParent())) {
+        this._designer.redrawBranch(topic);
+      }
+    });
   }
 
   private applyContent(topic: Topic, next: NodeModel, keys: ContentKey[]): void {
@@ -425,14 +428,33 @@ class RemoteChanges {
         topic.setImageGalleryIconName(icon);
       }
     }
-
-    // Its descendants take their colours and lines from it.
-    this._designer.redrawBranch(topic);
   }
 
   private static applyFeatures(topic: Topic, next: NodeModel): void {
-    const live = [...topic.getModel().getFeatures()];
     const wanted = next.getFeatures();
+    // Those that only go leave the rest as they are.
+    if (wanted.length < topic.getModel().getFeatures().length) {
+      [...topic.getModel().getFeatures()]
+        .filter((feature) => !wanted.some((other) => sameFeature(feature, other)))
+        .forEach((feature) => topic.removeFeature(feature));
+    }
+    const live = [...topic.getModel().getFeatures()];
+
+    // One that only says something else stays, as its panel may be open.
+    wanted.forEach((feature, i) => {
+      const current = live[i];
+      if (
+        current &&
+        current.getType() === feature.getType() &&
+        IN_PLACE.includes(feature.getType()) &&
+        !sameFeature(current, feature)
+      ) {
+        const none = Object.fromEntries(
+          Object.keys(current.getAttributes()).map((key) => [key, undefined]),
+        );
+        current.setAttributes({ ...none, ...feature.getAttributes() });
+      }
+    });
 
     // The first ones that are the same stay: the rest goes and comes back in the new order.
     const firstChange = wanted.findIndex((feature, i) => {

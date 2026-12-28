@@ -16,7 +16,8 @@
  *   limitations under the License.
  */
 import Command from '../Command';
-import type CommandContext from '../CommandContext';
+import { closeGap, connectAt } from '../layout/childrenOrder';
+import type Mindmap from '../model/Mindmap';
 import type PositionType from '../PositionType';
 import type Topic from '../Topic';
 
@@ -43,31 +44,23 @@ class DragTopicCommand extends Command {
     this._order = order;
   }
 
-  execute(commandContext: CommandContext): void {
-    const topic = commandContext.findTopic(this._topicsId);
-    topic.setVisibility(false);
-
-    // Disconnect topic ..
-    if (topic.getOutgoingConnectedTopic()) {
-      commandContext.disconnect(topic);
+  change(mindmap: Mindmap): void {
+    const node = mindmap.getNodeById(this._topicsId);
+    const parent = this._parentId === undefined ? undefined : mindmap.getNodeById(this._parentId);
+    if (node.getParent()) {
+      closeGap(mindmap, node);
+      node.disconnect();
     }
 
-    // Set topic order ...
-    if (this._order !== undefined) {
-      topic.setOrder(this._order);
-    } else if (this._position) {
-      commandContext.moveTopic(topic, this._position);
-    } else {
-      throw new Error('Illegal command state exception.');
+    if (this._order === undefined) {
+      if (!this._position) {
+        throw new Error('Illegal command state exception.');
+      }
+      node.setPosition(this._position.x, this._position.y);
     }
-
-    // Finally, connect topic ...
-    if (this._parentId !== undefined) {
-      const parentTopic = commandContext.findTopic(this._parentId);
-      commandContext.connect(topic, parentTopic);
+    if (parent) {
+      connectAt(mindmap, parent, node, this._order);
     }
-
-    topic.setVisibility(!topic.isCollapsed());
   }
 }
 

@@ -61,8 +61,11 @@ const MAP = [
 const harnesses: Harness[] = [];
 let model: Model & { addPendingEdit: jest.Mock };
 
-const open = async (mode: 'edition-owner' | 'viewonly-private' = 'edition-owner') => {
-  const harness = await buildDesigner(MAP, undefined, mode);
+const open = async (
+  mode: 'edition-owner' | 'viewonly-private' = 'edition-owner',
+  map: string = MAP,
+) => {
+  const harness = await buildDesigner(map, undefined, mode);
   harnesses.push(harness);
   model = {
     getDesigner: () => harness.designer,
@@ -325,16 +328,17 @@ describe('OutlineEditor on a read-only map', () => {
   });
 
   it('opens a note to read it, sanitized, with no editor', async () => {
-    const { harness } = await open('viewonly-private');
-    act(() => {
-      harness.topic(3).setNoteValue('<p>Read me</p><script>alert(1)</script>');
-    });
+    const note = '<note><![CDATA[<p>Read me</p><script>alert(1)</script>]]></note>';
+    await open(
+      'viewonly-private',
+      MAP.replace('position="200,50" order="2"/>', `position="200,50" order="2">${note}</topic>`),
+    );
 
     fireEvent.click(screen.getByRole('button', { name: 'Open the note' }));
 
-    const note = screen.getByTestId('outline-note');
-    expect(note.textContent).toBe('Read me');
-    expect(note.querySelector('script')).toBeNull();
+    const shown = screen.getByTestId('outline-note');
+    expect(shown.textContent).toBe('Read me');
+    expect(shown.querySelector('script')).toBeNull();
     expect(document.querySelector('[contenteditable="true"]')).toBeNull();
   });
 });

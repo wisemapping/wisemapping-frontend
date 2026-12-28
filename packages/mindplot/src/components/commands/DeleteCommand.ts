@@ -15,17 +15,21 @@
  *   See the License for the specific language governing permissions and
  *   limitations under the License.
  */
-import flatten from 'lodash/flatten';
 import { $assert } from '../util/assert';
 import Command from '../Command';
 import type CommandContext from '../CommandContext';
-import type Relationship from '../Relationship';
-import type Topic from '../Topic';
+import { closeGap } from '../layout/childrenOrder';
+import type Mindmap from '../model/Mindmap';
+import type NodeModel from '../model/NodeModel';
+import { idsOf } from '../remote/RemoteAction';
 
 class DeleteCommand extends Command {
   private _relIds: number[];
 
   private _topicIds: number[];
+
+  // The topic that the last one deleted hung from.
+  private _parentId: number | undefined;
 
   constructor(topicIds: number[], relIds: number[]) {
     $assert(relIds, 'topicIds can not be null');
@@ -35,72 +39,42 @@ class DeleteCommand extends Command {
     this._topicIds = topicIds;
   }
 
-  /**
-   * Overrides abstract parent method
-   */
-  execute(commandContext: CommandContext) {
-    // If a parent has been selected for deletion, the children must be excluded from the delete ...
-    const topics = this._filterChildren(this._topicIds, commandContext);
+  change(mindmap: Mindmap, canvas: CommandContext): void {
+    const relationships = canvas.relationshipsOf(mindmap, this._relIds);
+    const isInDeleted = (node: NodeModel): boolean => {
+      const parent = node.getParent();
+      return (
+        parent !== undefined && (this._topicIds.includes(parent.getId()) || isInDeleted(parent))
+      );
+    };
+    // The branch of each one goes with it.
+    const topics = this._topicIds
+      .map((id) => mindmap.getNodeById(id))
+      .filter((node) => node.getType() !== 'CentralTopic' && !isInDeleted(node));
+    const deleted = new Set(topics.flatMap(idsOf));
 
-    if (topics.length > 0) {
-      topics.forEach((topic) => {
-        // In case that it's editing text node, force close without update ...
-        topic.closeEditors();
-
-        // Delete relationships
-        this._collectInDepthRelationships(topic).forEach((relationship) => {
-          commandContext.deleteRelationship(relationship);
-        });
-
-        // Finally, delete the topic from the workspace...
-        commandContext.deleteTopic(topic);
-      });
-    }
-
-    const rels = commandContext.findRelationships(this._relIds);
-    if (rels.length > 0) {
-      rels.forEach((rel) => {
-        commandContext.deleteRelationship(rel);
-      });
-    }
-  }
-
-  private _filterChildren(topicIds: number[], commandContext: CommandContext): Topic[] {
-    const topics = commandContext.findTopics(topicIds);
-
-    const result: Topic[] = [];
-    topics.forEach((topic: Topic) => {
-      let parent = topic.getParent();
-      let found = false;
-      while (parent !== undefined && !found) {
-        found = topicIds.includes(parent.getId());
-        if (found) {
-          break;
-        }
-        parent = parent.getParent();
-      }
-
-      if (!found) {
-        result.push(topic);
-      }
+    topics.forEach((node) => {
+      this._parentId = node.getParent()?.getId() ?? this._parentId;
+      closeGap(mindmap, node);
+      node.deleteNode();
     });
-
-    return result;
+    mindmap
+      .getRelationships()
+      .filter(
+        (relationship) =>
+          relationships.includes(relationship) ||
+          deleted.has(relationship.getFromNode()) ||
+          deleted.has(relationship.getToNode()),
+      )
+      .forEach((relationship) => mindmap.deleteRelationship(relationship));
   }
 
-  private _collectInDepthRelationships(topic: Topic): Relationship[] {
-    const result: Relationship[] = [];
-    result.push(...topic.getRelationships());
-
-    const children = topic.getChildren();
-    const rels: Relationship[][] = children.map((t: Topic) => this._collectInDepthRelationships(t));
-
-    // flatten and concact
-    result.push(...flatten(rels));
-
-    // Filter for unique: once sorted, a duplicate follows the relationship it repeats.
-    const sorted = result.sort((a, b) => a.getModel().getId() - b.getModel().getId());
-    return sorted.filter((rel, i) => sorted[i - 1] !== rel);
+  override finish({ designer }: CommandContext): void {
+    const parent =
+      this._parentId === undefined ? undefined : designer.getModel().findTopicById(this._parentId);
+    if (parent) {
+      designer.goToNode(parent);
+    }
   }
 }
 

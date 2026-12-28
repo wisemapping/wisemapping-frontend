@@ -69,6 +69,17 @@ A layout (`mindmap`, `tree`, `list`) is two strategies in `packages/mindplot/src
 
 Both registries are `Record`s keyed by the layout type or orientation, so a layout missing from one does not compile. Something new that differs by layout is a member of the strategy, not an `if` on the layout in `Topic`, `TopicConnection` or `DragTopic`. A new layout also needs its orientation in web2d (`types.ts`, the line geometry), its option in the editor's layout selector, and its value in the backend's `mindmap.xsd`.
 
+## A change of the map has one path (mindplot)
+
+Every change, of this person or of somebody else, with one tab or with several, goes through the same steps; a command never touches the canvas:
+
+1. A `Command` changes a **copy of the data** (`change(mindmap, canvas)`, `components/commands/`). It reads `canvas` only for what is shown and is not in the map, such as what the theme gives.
+2. `DesignerActionRunner` works out the `RemoteAction` from the map before and after (`describeChange`, limited to the `ChangeScope` that `StandaloneActionDispatcher` gives), and adds it to the `EditedMap`. The undo is the action that goes back.
+3. `RemoteChanges.apply` draws the difference, with the same code for the actions that come from others.
+4. `actionDone` tells it to whoever saves: the browser by REST with one tab, the API with several. Only this step differs.
+
+What is only the view of this person (selection, centring, what a viewer collapses) goes in `prepare` and `finish` of the command. A map that is only viewed takes no change.
+
 ## The map model has a copy in Java
 
 While several tabs have a map open, the API (`wisemapping-open-source`) receives each action, plays it on its own copy of the map, and saves the XML. Every browser plays the same actions on its own. They all must end with the same map, so the API's package `com.wisemapping.mindmap.live` (in `wise-api/src/main/java`) is a **1:1 copy of this repo's model, and this repo is the source of truth**: a change starts here and is then copied there, never the other way round.

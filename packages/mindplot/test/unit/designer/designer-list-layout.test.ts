@@ -522,8 +522,9 @@ describe('Dragging a topic in a list', () => {
     dragTo(harness, 2, { left: 500, y: -300 }).release();
     expect(parentOf(harness, 2)).toBeUndefined();
     const { x, y } = harness.topic(2).getPosition();
-    expect(x).toBeCloseTo(500 + width / 2);
-    expect(y).toBeCloseTo(-300);
+    // In whole pixels, as it is saved.
+    expect(x).toBe(Math.ceil(500 + width / 2));
+    expect(y).toBe(-300);
     expect(shapeOf(harness)).toEqual([0, [1, [11], [12, [121]]], [3, [31]]]);
     expectTidy(harness);
     harness.designer.undo();
