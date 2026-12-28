@@ -34,6 +34,22 @@ test.describe('Admin console', () => {
     });
   }
 
+  test('an administrator runs a job and sees it in the history', async ({ app, page }) => {
+    await page.goto('/c/admin/jobs');
+    await app.waitForPage();
+    const [jobs, runs] = [page.getByRole('table').first(), page.getByRole('table').last()];
+    await expect(runs.getByRole('row')).toHaveCount(4);
+
+    await jobs
+      .getByRole('row', { name: /Spam detection/ })
+      .getByRole('button', { name: 'Run now' })
+      .click();
+    await page.getByRole('dialog').getByRole('button', { name: 'Run now' }).click();
+
+    await expect(runs.getByRole('row')).toHaveCount(5);
+    await expect(runs.getByRole('row').nth(1)).toContainText('Finished', { timeout: 10_000 });
+  });
+
   test('the system page shows its cards', async ({ app, page }) => {
     await page.goto('/c/admin/system');
     await app.waitForPage();

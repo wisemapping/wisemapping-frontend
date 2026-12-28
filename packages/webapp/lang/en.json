@@ -410,6 +410,129 @@
   "admin.filter.all": {
     "defaultMessage": "All"
   },
+  "admin.jobs.all": {
+    "defaultMessage": "All jobs"
+  },
+  "admin.jobs.confirm.title": {
+    "defaultMessage": "Run this job now?"
+  },
+  "admin.jobs.description.history-cleanup": {
+    "defaultMessage": "Deletes old versions from the history of the maps."
+  },
+  "admin.jobs.description.inactive-mindmap-migration": {
+    "defaultMessage": "Moves the maps of the accounts suspended for inactivity to the archive."
+  },
+  "admin.jobs.description.inactive-user-suspension": {
+    "defaultMessage": "Suspends the accounts not used for years."
+  },
+  "admin.jobs.description.spam-detection": {
+    "defaultMessage": "Checks the public maps not checked yet and marks the ones that are spam."
+  },
+  "admin.jobs.description.spam-user-suspension": {
+    "defaultMessage": "Suspends the recent accounts with several spam maps, or with mostly spam among their public ones."
+  },
+  "admin.jobs.disabled": {
+    "defaultMessage": "Disabled"
+  },
+  "admin.jobs.error": {
+    "defaultMessage": "Failed to load the jobs"
+  },
+  "admin.jobs.history": {
+    "defaultMessage": "Run history"
+  },
+  "admin.jobs.name.history-cleanup": {
+    "defaultMessage": "History cleanup"
+  },
+  "admin.jobs.name.inactive-mindmap-migration": {
+    "defaultMessage": "Archive of inactive maps"
+  },
+  "admin.jobs.name.inactive-user-suspension": {
+    "defaultMessage": "Suspension of inactive accounts"
+  },
+  "admin.jobs.name.spam-detection": {
+    "defaultMessage": "Spam detection"
+  },
+  "admin.jobs.name.spam-user-suspension": {
+    "defaultMessage": "Suspension of spam accounts"
+  },
+  "admin.jobs.never": {
+    "defaultMessage": "Never"
+  },
+  "admin.jobs.no-runs": {
+    "defaultMessage": "No runs yet"
+  },
+  "admin.jobs.result.history-cleanup": {
+    "defaultMessage": "Versions deleted: {changed}"
+  },
+  "admin.jobs.result.inactive-mindmap-migration": {
+    "defaultMessage": "Maps archived: {changed}. Accounts checked: {processed}."
+  },
+  "admin.jobs.result.inactive-user-suspension": {
+    "defaultMessage": "Accounts suspended: {changed}. Accounts checked: {processed}."
+  },
+  "admin.jobs.result.spam-detection": {
+    "defaultMessage": "Marked as spam: {changed}. Maps checked: {processed}."
+  },
+  "admin.jobs.result.spam-user-suspension": {
+    "defaultMessage": "Accounts suspended: {changed}"
+  },
+  "admin.jobs.run-now": {
+    "defaultMessage": "Run now"
+  },
+  "admin.jobs.start-error": {
+    "defaultMessage": "The job was not started. It may be running already."
+  },
+  "admin.jobs.status.failed": {
+    "defaultMessage": "Failed"
+  },
+  "admin.jobs.status.interrupted": {
+    "defaultMessage": "Interrupted"
+  },
+  "admin.jobs.status.queued": {
+    "defaultMessage": "Waiting"
+  },
+  "admin.jobs.status.running": {
+    "defaultMessage": "Running"
+  },
+  "admin.jobs.status.succeeded": {
+    "defaultMessage": "Finished"
+  },
+  "admin.jobs.table.duration": {
+    "defaultMessage": "Duration"
+  },
+  "admin.jobs.table.job": {
+    "defaultMessage": "Job"
+  },
+  "admin.jobs.table.last-run": {
+    "defaultMessage": "Last run"
+  },
+  "admin.jobs.table.next-run": {
+    "defaultMessage": "Next run"
+  },
+  "admin.jobs.table.result": {
+    "defaultMessage": "Result"
+  },
+  "admin.jobs.table.started": {
+    "defaultMessage": "Started"
+  },
+  "admin.jobs.table.status": {
+    "defaultMessage": "Status"
+  },
+  "admin.jobs.table.trigger": {
+    "defaultMessage": "Started by"
+  },
+  "admin.jobs.title": {
+    "defaultMessage": "Scheduled Jobs"
+  },
+  "admin.jobs.trigger.manual": {
+    "defaultMessage": "Administrator"
+  },
+  "admin.jobs.trigger.schedule": {
+    "defaultMessage": "Schedule"
+  },
+  "admin.jobs.trigger.startup": {
+    "defaultMessage": "Server start"
+  },
   "admin.maps.clean-tooltip": {
     "defaultMessage": "Not marked as spam"
   },
@@ -565,6 +688,9 @@
   },
   "admin.menu.accounts": {
     "defaultMessage": "Accounts"
+  },
+  "admin.menu.jobs": {
+    "defaultMessage": "Jobs"
   },
   "admin.menu.maps": {
     "defaultMessage": "Maps"
