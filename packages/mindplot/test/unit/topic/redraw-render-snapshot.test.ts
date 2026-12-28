@@ -60,9 +60,9 @@ describe('redraw render snapshot of a medium map', () => {
   });
 
   it('renders the same after switching to the tree layout and back', () => {
-    harness.designer.applyLayout('tree');
+    harness.designer.changeLayout('tree');
     expect(renderSnapshot(harness.designer)).toMatchSnapshot('tree');
-    harness.designer.applyLayout('mindmap');
+    harness.designer.changeLayout('mindmap');
     expect(renderSnapshot(harness.designer)).toMatchSnapshot('mindmap');
   });
 

@@ -16,7 +16,13 @@
  *   limitations under the License.
  */
 import type CommandContext from './CommandContext';
+import type Mindmap from './model/Mindmap';
 
+/**
+ * A change that a person does. It only says what the map has after it: what goes to the canvas, to
+ * the rest of the people and to the undo is worked out from that (see DesignerActionRunner), in the
+ * same way as for a change that comes from somebody else.
+ */
 abstract class Command {
   private _id: number;
 
@@ -29,7 +35,20 @@ abstract class Command {
     this._discardDuplicated = undefined;
   }
 
-  abstract execute(commandContext: CommandContext): void;
+  /**
+   * Changes the data of the map.
+   *
+   * @param mindmap a copy of the map, to be changed. Its features are not: replace them.
+   * @param canvas only to read what is shown and is not in the map, such as what the theme gives.
+   * @throws when it can not be done. Nothing changes then.
+   */
+  abstract change(mindmap: Mindmap, canvas: CommandContext): void;
+
+  /** What this person sees of the map and is not a change of it, before the change is shown. */
+  prepare(_canvas: CommandContext): void {}
+
+  /** The same, such as the selection, once it is shown. Also when nothing changed. */
+  finish(_canvas: CommandContext): void {}
 
   getId(): number {
     return this._id;

@@ -17,9 +17,11 @@
  */
 import { $assert } from './util/assert';
 import type Designer from './Designer';
+import type FeatureModel from './model/FeatureModel';
+import type Mindmap from './model/Mindmap';
+import { relationshipKey } from './model/MindmapDiff';
 import type NodeModel from './model/NodeModel';
 import type RelationshipModel from './model/RelationshipModel';
-import type PositionType from './PositionType';
 import type Relationship from './Relationship';
 import type Topic from './Topic';
 
@@ -61,44 +63,6 @@ class CommandContext {
   }
 
   /** */
-  deleteTopic(topic: Topic): void {
-    this._designer.removeTopic(topic);
-  }
-
-  /** */
-  createTopic(model: NodeModel): Topic {
-    $assert(model, 'model can not be null');
-    return this._designer.nodeModelToTopic(model);
-  }
-
-  /** */
-  addTopic(topic: Topic): void {
-    const mindmap = this._designer.getMindmap();
-    mindmap.addBranch(topic.getModel());
-  }
-
-  /** */
-  connect(childTopic: Topic, parentTopic: Topic): void {
-    childTopic.connectTo(parentTopic, this._designer.getWorkSpace());
-  }
-
-  /** */
-  disconnect(topic: Topic): void {
-    topic.disconnect(this._designer.getWorkSpace());
-  }
-
-  /** */
-  addRelationship(model: RelationshipModel): Relationship {
-    $assert(model, 'model cannot be null');
-    return this._designer.addRelationship(model);
-  }
-
-  /** */
-  deleteRelationship(relationship: Relationship): void {
-    this._designer.deleteRelationship(relationship);
-  }
-
-  /** */
   findRelationships(relationshipIds: number[]): Relationship[] {
     $assert(
       Array.isArray(relationshipIds) || typeof relationshipIds === 'number',
@@ -117,14 +81,23 @@ class CommandContext {
     return relationship;
   }
 
-  /** */
-  moveTopic(topic: Topic, position: PositionType): void {
-    $assert(topic, 'topic cannot be null');
-    $assert(position, 'position cannot be null');
-    this._designer.getLayoutEventBus().fireEvent('topicMoved', {
-      node: topic.getModel(),
-      position,
-    });
+  /** The relationships of the map that is edited which those on the canvas show. */
+  relationshipsOf(mindmap: Mindmap, relationshipIds: number[]): RelationshipModel[] {
+    const keys = new Set(
+      this.findRelationships(relationshipIds).map((shown) => relationshipKey(shown.getModel())),
+    );
+    return mindmap
+      .getRelationships()
+      .filter((relationship) => keys.has(relationshipKey(relationship)));
+  }
+
+  /** The feature of a topic of the map that is edited which the one with that id on the canvas shows. */
+  featureOf(node: NodeModel, featureId: number): FeatureModel {
+    const shown = this.findTopic(node.getId()).getModel();
+    const index = shown.getFeatures().indexOf(shown.findFeatureById(featureId));
+    const result = node.getFeatures()[index];
+    $assert(result, `Feature could not be found:${featureId}`);
+    return result;
   }
 }
 export default CommandContext;

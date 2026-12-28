@@ -197,6 +197,13 @@ class Mindmap extends IMindmap {
     return this._nodeIndex.get(id);
   }
 
+  /** As findNodeById, for a topic that must be there. */
+  getNodeById(id: number): NodeModel {
+    const result = this.findNodeById(id);
+    $assert(result, `Could not find topic ${id}`);
+    return result;
+  }
+
   // Branch by branch, a node before its children: with two nodes of the same id, the first one
   // found, as the walk of NodeModel.findNodeById. A Map finds NaN, which === does not: left out.
   private buildNodeIndex(): Map<number, NodeModel> {

@@ -23,6 +23,7 @@ import DesignerUndoManager, { type Reversal, type UndoStep } from './DesignerUnd
 import { $msg } from './Messages';
 import { $notify } from './model/ToolbarNotifier';
 import {
+  copyMindmap,
   describeChange,
   playActions,
   touchedBy,
@@ -30,6 +31,7 @@ import {
   type ChangeScope,
   type RemoteAction,
 } from './remote/RemoteAction';
+import type EditedMap from './remote/EditedMap';
 import type { OwnAction } from './remote/EditedMap';
 import type Mindmap from './model/Mindmap';
 import { lockOfChange } from './remote/TopicLock';
@@ -53,17 +55,50 @@ class DesignerActionRunner {
     return this._context;
   }
 
-  /** @param scope what it changes. */
+  /**
+   * Runs a command: what it changes of the map, as an action, goes on the canvas as those of the
+   * others do.
+   *
+   * @param scope what it changes.
+   */
   execute(command: Command, scope: ChangeScope): void {
     $assert(command, 'command can not be null');
-    command.execute(this._context);
+    const { designer } = this._context;
+    const map = designer.getEditedMap();
+    command.prepare(this._context);
+    // Somebody who only views the map collapses it for themselves.
+    const own = map && !designer.isReadOnly() ? this.change(map, command, scope) : undefined;
+    if (map && !designer.isReadOnly()) {
+      command.finish(this._context);
+    }
     this.layOut();
-
-    const own = this.addChange(command, scope);
     this.fireChangeEvent();
     if (own) {
       this._actionDisplatcher.fireEvent('actionDone', own);
     }
+  }
+
+  /** @return undefined when nothing changed. */
+  private change(map: EditedMap, command: Command, scope: ChangeScope): OwnAction | undefined {
+    const { designer } = this._context;
+    const before = map.getShown();
+    const draft = copyMindmap(before);
+    command.change(draft, this._context);
+    const action = describeChange(before, draft, scope);
+    if (!action) {
+      return undefined;
+    }
+    let own: OwnAction;
+    try {
+      own = map.add(action);
+    } catch (error) {
+      // It would never be saved, nor would anybody else get it: it is not a change.
+      console.error('The change could not be done:', error);
+      return undefined;
+    }
+    designer.showMap(map.getShown(), own.action);
+    this.keepWayBack(map, before, command, scope);
+    return own;
   }
 
   undo(): void {
@@ -157,49 +192,22 @@ class DesignerActionRunner {
     };
   }
 
-  /** Adds what a command did on the canvas to the map that is edited, and keeps the way back. */
-  private addChange(command: Command, scope: ChangeScope): OwnAction | undefined {
-    const { designer } = this._context;
-    const map = designer.getEditedMap();
-    // Somebody who only views the map collapses it for themselves.
-    if (!map || designer.isReadOnly()) {
-      return undefined;
-    }
-    const before = map.getShown();
-    let own: OwnAction;
-    try {
-      const action = designer.describeCanvas(before, scope);
-      if (!action) {
-        return undefined;
-      }
-      own = map.add(action);
-    } catch (error) {
-      // It would never be saved, nor would anybody else get it: it can not stay here.
-      console.error('The change could not be done:', error);
-      designer.showMap(before);
-      return undefined;
-    }
-    designer.setShownMap(map.getShown());
-    if (designer.showPlayed(own.action)) {
-      this.layOut();
-    }
-
+  private keepWayBack(map: EditedMap, before: Mindmap, command: Command, scope: ChangeScope): void {
     // A deleted topic takes its relationships with it.
     const wayBack: ChangeScope = {
       ...scope,
       type: 'undo',
       relationships: scope.relationships === true || scope.tree !== undefined,
     };
-    const action = describeChange(map.getShown(), before, wayBack);
+    const shown = map.getShown();
+    const action = describeChange(shown, before, wayBack);
     if (action) {
-      const shown = map.getShown();
       this._undoManager.enqueue(
         command,
         { action, scope: wayBack, moment: map.getMoment() },
         (first, second) => DesignerActionRunner.combine(first, second, shown),
       );
     }
-    return own;
   }
 
   /**

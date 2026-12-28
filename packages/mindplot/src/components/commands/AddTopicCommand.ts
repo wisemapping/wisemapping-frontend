@@ -18,8 +18,10 @@
 import { $assert } from '../util/assert';
 import Command from '../Command';
 import type CommandContext from '../CommandContext';
+import type Mindmap from '../model/Mindmap';
 import type NodeModel from '../model/NodeModel';
-import type Topic from '../Topic';
+import { copyBranch } from '../remote/RemoteAction';
+import { connectAt, numberBranch } from '../layout/childrenOrder';
 
 class AddTopicCommand extends Command {
   private _models: NodeModel[];
@@ -40,53 +42,53 @@ class AddTopicCommand extends Command {
     this._parentsIds = parentTopicsId;
   }
 
-  execute(commandContext: CommandContext) {
-    // Find the parents. One that is not on the canvas any more does not fail the whole command:
-    // its topics are added as floating topics ...
-    const parents = new Map<number, Topic>();
-    if (this._parentsIds) {
-      // A JavaScript caller may pass null for a floating topic (BL5-43): only numbers are parents.
-      const parentIds = this._parentsIds.filter((id) => typeof id === 'number');
-      Array.from(new Set(parentIds)).forEach((parentId) => {
-        const parentTopic = commandContext.designer.getModel().findTopicById(parentId);
-        if (parentTopic) {
-          parents.set(parentId, parentTopic);
-        } else {
-          console.warn(
-            `AddTopicCommand: parent topic ${parentId} not found, adding its topics as floating topics`,
-          );
-        }
-      });
-    }
-
-    // A collapsed parent would hide the new topics: expand it as part of this same undo step ...
-    parents.forEach((parentTopic) => {
-      if (parentTopic.areChildrenShrunken()) {
-        parentTopic.setChildrenShrunken(false);
+  /** A collapsed parent would hide the new topics: it is expanded in the same undo step. */
+  override prepare({ designer }: CommandContext): void {
+    new Set(this._parentsIds).forEach((id) => {
+      const parent = designer.getModel().findTopicById(id);
+      if (parent?.areChildrenShrunken()) {
+        parent.setChildrenShrunken(false);
       }
     });
+  }
 
+  change(mindmap: Mindmap): void {
+    const missing = new Set<number>();
     this._models.forEach((model, index) => {
-      // Add a new topic ...
-      const topic = commandContext.createTopic(model);
+      const branch = copyBranch(model, mindmap);
+      numberBranch(branch);
+      mindmap.addBranch(branch);
 
-      // Connect to its parent, or add it as a floating topic when it has none ...
+      // A JavaScript caller may pass null for a floating topic (BL5-43): only numbers are parents.
       const parentId = this._parentsIds?.[index];
-      const parentTopic = typeof parentId === 'number' ? parents.get(parentId) : undefined;
-      if (parentTopic) {
-        commandContext.connect(topic, parentTopic);
-      } else {
-        commandContext.addTopic(topic);
+      const parent = typeof parentId === 'number' ? mindmap.findNodeById(parentId) : undefined;
+      if (!parent && !branch.getPosition()) {
+        // One that hangs from no other is kept by its place.
+        branch.setPosition(0, 0);
       }
+      if (parent) {
+        parent.setChildrenShrunken(false);
+        connectAt(mindmap, parent, branch, branch.getOrder());
+      } else if (typeof parentId === 'number') {
+        // It does not fail the whole command: its topics are added as floating topics ...
+        missing.add(parentId);
+      }
+    });
+    missing.forEach((parentId) =>
+      console.warn(
+        `AddTopicCommand: parent topic ${parentId} not found, adding its topics as floating topics`,
+      ),
+    );
+  }
 
-      // Select just created node ...
-      const { designer } = commandContext;
+  /** The last one is what this person goes on with. */
+  override finish({ designer }: CommandContext): void {
+    const last = this._models[this._models.length - 1];
+    const topic = last && designer.getModel().findTopicById(last.getId());
+    if (topic) {
       designer.onObjectFocusEvent(topic);
       topic.setOnFocus(true);
-
-      // Render node, unless a topic further up is collapsed ...
-      topic.setVisibility(!topic.isCollapsed());
-    });
+    }
   }
 }
 

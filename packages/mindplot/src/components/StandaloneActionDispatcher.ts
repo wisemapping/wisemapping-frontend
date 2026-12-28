@@ -15,7 +15,8 @@
  *   See the License for the specific language governing permissions and
  *   limitations under the License.
  */
-import { NOT_STARTED, type TaskChange } from './model/TaskModel';
+import TaskModel, { NOT_STARTED, type TaskChange } from './model/TaskModel';
+import { taskProgressOf } from './model/taskProgress';
 import { $assert } from './util/assert';
 import type { ActionDispatcherCommands } from './ActionDispatcher';
 import ActionDispatcher from './ActionDispatcher';
@@ -29,6 +30,8 @@ import DragTopicCommand from './commands/DragTopicCommand';
 import GenericFunctionCommand from './commands/GenericFunctionCommand';
 import GenericRelationshipFunctionCommand from './commands/GenericRelationshipFunctionCommand';
 import MoveControlPointCommand from './commands/MoveControlPointCommand';
+import MoveTopicCommand from './commands/MoveTopicCommand';
+import ShrinkBranchCommand from './commands/ShrinkBranchCommand';
 import ChangeFeatureToTopicCommand from './commands/ChangeFeatureToTopicCommand';
 import ChangeCanvasStyleCommand from './commands/ChangeCanvasStyleCommand';
 import ChangeThemeCommand from './commands/ChangeThemeCommand';
@@ -40,7 +43,7 @@ import type NodeModel from './model/NodeModel';
 import type { StrokeStyle } from './model/RelationshipModel';
 import type RelationshipModel from './model/RelationshipModel';
 import type Topic from './Topic';
-import Relationship from './Relationship';
+import type Relationship from './Relationship';
 import type Command from './Command';
 import type FeatureType from './model/FeatureType';
 import type PositionType from './PositionType';
@@ -104,17 +107,7 @@ class StandaloneActionDispatcher extends ActionDispatcher implements ActionDispa
     $assert(typeof topicId === 'number', 'topicsId can not be null');
     $assert(position, 'position can not be null');
 
-    const commandFunc = (topic: Topic, pos: PositionType) => {
-      topic.getLayoutEventBus().fireEvent('topicMoved', {
-        node: topic.getModel(),
-        position: pos,
-      });
-
-      // Ensure relationships are redrawn when topic moves
-      topic.redraw(topic.getThemeVariant(), false);
-    };
-
-    const command = new GenericFunctionCommand(commandFunc, [topicId], position);
+    const command = new MoveTopicCommand(topicId, position);
     this.execute(command, { type: 'moveTopic', tree: [topicId] });
   }
 
@@ -127,9 +120,10 @@ class StandaloneActionDispatcher extends ActionDispatcher implements ActionDispa
   /** */
   changeFontStyleToTopic(topicsIds: number[]) {
     // Toggles from what the topic shows.
-    const commandFunc = (topic: Topic) => {
-      topic.setFontStyle(topic.getFontStyle() === 'italic' ? 'normal' : 'italic');
+    const commandFunc = (node: NodeModel, _value: undefined, shown: Topic) => {
+      node.setFontStyle(shown.getFontStyle() === 'italic' ? 'normal' : 'italic');
     };
+
     const command = new GenericFunctionCommand(commandFunc, topicsIds, undefined);
     this.execute(command, { type: 'changeFontStyleToTopic', content: topicsIds });
   }
@@ -137,10 +131,10 @@ class StandaloneActionDispatcher extends ActionDispatcher implements ActionDispa
   changeTextToTopic(topicsIds: number[], text: string): void {
     $assert(topicsIds, 'topicsIds can not be null');
 
-    const commandFunc = (topic: Topic, value: string | undefined) => {
-      topic.setText(value);
+    // Avoid empty nodes ...
+    const commandFunc = (node: NodeModel, value: string) => {
+      node.setText(value && value.trim().length > 0 ? value : undefined);
     };
-    commandFunc.commandType = 'changeTextToTopic';
 
     const command = new GenericFunctionCommand(commandFunc, topicsIds, text);
     this.execute(command, { type: 'changeTextToTopic', content: topicsIds });
@@ -149,10 +143,8 @@ class StandaloneActionDispatcher extends ActionDispatcher implements ActionDispa
   changeFontFamilyToTopic(topicIds: number[], fontFamily: string | undefined) {
     $assert(topicIds, 'topicIds can not be null');
 
-    const commandFunc = (topic: Topic, commandFontFamily: string | undefined) => {
-      topic.setFontFamily(commandFontFamily);
-
-      topic.redraw(topic.getThemeVariant(), false);
+    const commandFunc = (node: NodeModel, value: string | undefined) => {
+      node.setFontFamily(value);
     };
 
     const command = new GenericFunctionCommand(commandFunc, topicIds, fontFamily);
@@ -160,8 +152,8 @@ class StandaloneActionDispatcher extends ActionDispatcher implements ActionDispa
   }
 
   changeFontColorToTopic(topicsIds: number[], color: string | undefined) {
-    const commandFunc = (topic: Topic, commandColor: string | undefined) => {
-      topic.setFontColor(commandColor);
+    const commandFunc = (node: NodeModel, value: string | undefined) => {
+      node.setFontColor(value);
     };
 
     const command = new GenericFunctionCommand(commandFunc, topicsIds, color);
@@ -170,8 +162,8 @@ class StandaloneActionDispatcher extends ActionDispatcher implements ActionDispa
   }
 
   changeBackgroundColorToTopic(topicsIds: number[], color: string | undefined) {
-    const commandFunc = (topic: Topic, value: string | undefined) => {
-      topic.setBackgroundColor(value);
+    const commandFunc = (node: NodeModel, value: string | undefined) => {
+      node.setBackgroundColor(value);
     };
 
     const command = new GenericFunctionCommand(commandFunc, topicsIds, color);
@@ -181,8 +173,8 @@ class StandaloneActionDispatcher extends ActionDispatcher implements ActionDispa
 
   /** */
   changeBorderColorToTopic(topicsIds: number[], color: string | undefined): void {
-    const commandFunc = (topic: Topic, commandColor: string | undefined) => {
-      topic.setBorderColor(commandColor);
+    const commandFunc = (node: NodeModel, value: string | undefined) => {
+      node.setBorderColor(value);
     };
 
     const command = new GenericFunctionCommand(commandFunc, topicsIds, color);
@@ -192,8 +184,8 @@ class StandaloneActionDispatcher extends ActionDispatcher implements ActionDispa
 
   /** */
   changeBorderStyleToTopic(topicsIds: number[], style: string | undefined): void {
-    const commandFunc = (topic: Topic, commandStyle: string | undefined) => {
-      topic.setBorderStyle(commandStyle);
+    const commandFunc = (node: NodeModel, value: string | undefined) => {
+      node.setBorderStyle(value);
     };
 
     const command = new GenericFunctionCommand(commandFunc, topicsIds, style);
@@ -206,10 +198,8 @@ class StandaloneActionDispatcher extends ActionDispatcher implements ActionDispa
     $assert(topicsIds, 'topicIds can not be null');
     $assert(size, 'size can not be null');
 
-    const commandFunc = (topic: Topic, commandSize: number | undefined) => {
-      topic.setFontSize(commandSize);
-
-      topic.redraw(topic.getThemeVariant(), false);
+    const commandFunc = (node: NodeModel, value: number) => {
+      node.setFontSize(value);
     };
 
     const command = new GenericFunctionCommand(commandFunc, topicsIds, size);
@@ -217,8 +207,12 @@ class StandaloneActionDispatcher extends ActionDispatcher implements ActionDispa
   }
 
   changeImageEmojiCharToTopic(topicsIds: number[], imageEmojiChar: string | undefined) {
-    const commandFunc = (topic: Topic, commandImageEmojiChar: string | undefined) => {
-      topic.setImageEmojiChar(commandImageEmojiChar);
+    const commandFunc = (node: NodeModel, value: string | undefined) => {
+      node.setImageEmojiChar(value);
+      // A topic has one image at most.
+      if (value) {
+        node.setImageGalleryIconName(undefined);
+      }
     };
 
     const command = new GenericFunctionCommand(commandFunc, topicsIds, imageEmojiChar);
@@ -226,8 +220,12 @@ class StandaloneActionDispatcher extends ActionDispatcher implements ActionDispa
   }
 
   changeImageGalleryIconNameToTopic(topicsIds: number[], imageGalleryIconName: string | undefined) {
-    const commandFunc = (topic: Topic, commandImageGalleryIconName: string | undefined) => {
-      topic.setImageGalleryIconName(commandImageGalleryIconName);
+    const commandFunc = (node: NodeModel, value: string | undefined) => {
+      node.setImageGalleryIconName(value);
+      // A topic has one image at most.
+      if (value) {
+        node.setImageEmojiChar(undefined);
+      }
     };
 
     const command = new GenericFunctionCommand(commandFunc, topicsIds, imageGalleryIconName);
@@ -235,8 +233,8 @@ class StandaloneActionDispatcher extends ActionDispatcher implements ActionDispa
   }
 
   changeShapeTypeToTopic(topicsIds: number[], shapeType: TopicShapeType | undefined) {
-    const commandFunc = (topic: Topic, commandShapeType: TopicShapeType | undefined) => {
-      topic.setShapeType(commandShapeType);
+    const commandFunc = (node: NodeModel, value: TopicShapeType | undefined) => {
+      node.setShapeType(value);
     };
 
     const command = new GenericFunctionCommand(commandFunc, topicsIds, shapeType);
@@ -244,8 +242,8 @@ class StandaloneActionDispatcher extends ActionDispatcher implements ActionDispa
   }
 
   changeConnectionStyleToTopic(topicsIds: number[], lineType: LineType | undefined) {
-    const commandFunc = (topic: Topic, type: LineType | undefined) => {
-      topic.setConnectionStyle(type);
+    const commandFunc = (node: NodeModel, value: LineType | undefined) => {
+      node.setConnectionStyle(value);
     };
 
     const command = new GenericFunctionCommand(commandFunc, topicsIds, lineType);
@@ -253,8 +251,8 @@ class StandaloneActionDispatcher extends ActionDispatcher implements ActionDispa
   }
 
   changeConnectionColorToTopic(topicsIds: number[], value: string | undefined) {
-    const commandFunc = (topic: Topic, color: string | undefined) => {
-      topic.setConnectionColor(color);
+    const commandFunc = (node: NodeModel, color: string | undefined) => {
+      node.setConnectionColor(color);
     };
 
     const command = new GenericFunctionCommand(commandFunc, topicsIds, value);
@@ -262,15 +260,8 @@ class StandaloneActionDispatcher extends ActionDispatcher implements ActionDispa
   }
 
   changeRelationshipColor(relationships: Relationship[], value: string | undefined) {
-    const commandFunc = (relationship: Relationship, color: string | undefined) => {
-      relationship.getModel().setStrokeColor(color);
-      if (color) {
-        relationship.setStroke(color, 'solid', 1);
-      } else {
-        // Use default color when color is undefined
-        const defaultColor = Relationship.getStrokeColor();
-        relationship.setStroke(defaultColor, 'solid', 1);
-      }
+    const commandFunc = (relationship: RelationshipModel, color: string | undefined) => {
+      relationship.setStrokeColor(color);
     };
 
     const command = new GenericRelationshipFunctionCommand(commandFunc, relationships, value);
@@ -278,28 +269,28 @@ class StandaloneActionDispatcher extends ActionDispatcher implements ActionDispa
   }
 
   changeRelationshipStrokeStyle(relationships: Relationship[], strokeStyle: StrokeStyle) {
-    const commandFunc = (relationship: Relationship, style: StrokeStyle) => {
-      relationship.getModel().setStrokeStyle(style);
-      relationship.redraw();
+    const commandFunc = (relationship: RelationshipModel, style: StrokeStyle) => {
+      relationship.setStrokeStyle(style);
     };
+
     const command = new GenericRelationshipFunctionCommand(commandFunc, relationships, strokeStyle);
     this.execute(command, { type: 'changeRelationshipStrokeStyle', relationships: true });
   }
 
   changeRelationshipEndArrow(relationships: Relationship[], value: boolean) {
-    const commandFunc = (relationship: Relationship, endArrow: boolean) => {
-      relationship.getModel().setEndArrow(endArrow);
-      relationship.setShowEndArrow(endArrow);
+    const commandFunc = (relationship: RelationshipModel, endArrow: boolean) => {
+      relationship.setEndArrow(endArrow);
     };
+
     const command = new GenericRelationshipFunctionCommand(commandFunc, relationships, value);
     this.execute(command, { type: 'changeRelationshipEndArrow', relationships: true });
   }
 
   changeRelationshipStartArrow(relationships: Relationship[], value: boolean) {
-    const commandFunc = (relationship: Relationship, startArrow: boolean) => {
-      relationship.getModel().setStartArrow(startArrow);
-      relationship.setShowStartArrow(startArrow);
+    const commandFunc = (relationship: RelationshipModel, startArrow: boolean) => {
+      relationship.setStartArrow(startArrow);
     };
+
     const command = new GenericRelationshipFunctionCommand(commandFunc, relationships, value);
     this.execute(command, { type: 'changeRelationshipStartArrow', relationships: true });
   }
@@ -308,9 +299,8 @@ class StandaloneActionDispatcher extends ActionDispatcher implements ActionDispa
     $assert(topicsIds, 'topicsIds can not be null');
 
     // Toggles from what the topic shows, between normal and bold.
-    const commandFunc = (topic: Topic) => {
-      topic.setFontWeight(topic.getFontWeight() === 'bold' ? 'normal' : 'bold');
-      topic.redraw(topic.getThemeVariant(), false);
+    const commandFunc = (node: NodeModel, _value: undefined, shown: Topic) => {
+      node.setFontWeight(shown.getFontWeight() === 'bold' ? 'normal' : 'bold');
     };
 
     const command = new GenericFunctionCommand(commandFunc, topicsIds, undefined);
@@ -331,11 +321,7 @@ class StandaloneActionDispatcher extends ActionDispatcher implements ActionDispa
   shrinkBranch(topicsIds: number[], collapse: boolean) {
     $assert(topicsIds, 'topicsIds can not be null');
 
-    const commandFunc = (topic: Topic, isShrink: boolean) => {
-      topic.setChildrenShrunken(isShrink);
-    };
-
-    const command = new GenericFunctionCommand(commandFunc, topicsIds, collapse);
+    const command = new ShrinkBranchCommand(topicsIds, collapse);
     this.execute(command, { type: 'shrinkBranch', collapsed: topicsIds });
   }
 
@@ -358,8 +344,9 @@ class StandaloneActionDispatcher extends ActionDispatcher implements ActionDispa
 
   /** */
   changeTaskToTopic(topicsIds: number[], change: TaskChange | undefined) {
-    const commandFunc = (topic: Topic, value: TaskChange | undefined) => {
-      const current = topic.getTask();
+    const commandFunc = (node: NodeModel, value: TaskChange | undefined) => {
+      const [own] = node.findFeatureByType('task');
+      const current = own?.getState();
       const task = value && {
         progress: value.progress ?? current?.progress ?? NOT_STARTED,
         priority: 'priority' in value ? value.priority : current?.priority,
@@ -371,8 +358,18 @@ class StandaloneActionDispatcher extends ActionDispatcher implements ActionDispa
         task.priority === undefined &&
         task.dueDate === undefined &&
         value?.progress === undefined &&
-        topic.isTaskProgressDerived();
-      topic.setTask(isEmpty ? undefined : task);
+        taskProgressOf(node)?.derived;
+      const next = task && !isEmpty ? new TaskModel() : undefined;
+      if (next && task) {
+        next.setState(task);
+      }
+      if (own && next) {
+        node.replaceFeature(own, next);
+      } else if (own) {
+        node.removeFeature(own);
+      } else if (next) {
+        node.addFeature(next);
+      }
     };
 
     const command = new GenericFunctionCommand(commandFunc, topicsIds, change);

@@ -19,6 +19,8 @@ import { $assert } from '../util/assert';
 import Command from '../Command';
 import type CommandContext from '../CommandContext';
 import type { FeatureAttributes } from '../model/FeatureModel';
+import type Mindmap from '../model/Mindmap';
+import { copyFeature } from '../remote/RemoteAction';
 
 class ChangeFeatureToTopicCommand extends Command {
   private _featureId: number;
@@ -38,9 +40,12 @@ class ChangeFeatureToTopicCommand extends Command {
     this._attributes = attributes;
   }
 
-  execute(commandContext: CommandContext) {
-    const topic = commandContext.findTopic(this._topicId);
-    topic.findFeatureById(this._featureId).setAttributes(this._attributes);
+  change(mindmap: Mindmap, canvas: CommandContext): void {
+    const node = mindmap.getNodeById(this._topicId);
+    const current = canvas.featureOf(node, this._featureId);
+    const next = copyFeature(current);
+    next.setAttributes(this._attributes);
+    node.replaceFeature(current, next);
   }
 }
 
