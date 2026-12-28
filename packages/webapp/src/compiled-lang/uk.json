@@ -3908,5 +3908,197 @@
       "type": 0,
       "value": "Назва обов'язкова"
     }
+  ],
+  "welcome-map.anyone": [
+    {
+      "type": 0,
+      "value": "Відкрийте перегляд усім, хто має посилання"
+    }
+  ],
+  "welcome-map.center": [
+    {
+      "type": 0,
+      "value": "Ласкаво просимо до WiseMapping"
+    }
+  ],
+  "welcome-map.child": [
+    {
+      "type": 0,
+      "value": "Натисніть Tab, щоб додати підтему"
+    }
+  ],
+  "welcome-map.colors": [
+    {
+      "type": 0,
+      "value": "Теми оформлення, кольори й форми"
+    }
+  ],
+  "welcome-map.drag": [
+    {
+      "type": 0,
+      "value": "Перетягніть тему, щоб перемістити її"
+    }
+  ],
+  "welcome-map.edit": [
+    {
+      "type": 0,
+      "value": "Двічі клацніть тему, щоб змінити її"
+    }
+  ],
+  "welcome-map.embed": [
+    {
+      "type": 0,
+      "value": "Вбудуйте карту у свій сайт"
+    }
+  ],
+  "welcome-map.export": [
+    {
+      "type": 0,
+      "value": "Експорт у PDF, зображення або Markdown"
+    }
+  ],
+  "welcome-map.files": [
+    {
+      "type": 0,
+      "value": "Імпорт та експорт"
+    }
+  ],
+  "welcome-map.find": [
+    {
+      "type": 0,
+      "value": "Знаходьте будь-яку тему (Ctrl/⌘ + F)"
+    }
+  ],
+  "welcome-map.history": [
+    {
+      "type": 0,
+      "value": "Повертайтеся до попередньої версії"
+    }
+  ],
+  "welcome-map.icons": [
+    {
+      "type": 0,
+      "value": "Значки та емодзі"
+    }
+  ],
+  "welcome-map.import": [
+    {
+      "type": 0,
+      "value": "Імпорт з XMind, FreeMind або MindManager"
+    }
+  ],
+  "welcome-map.invite": [
+    {
+      "type": 0,
+      "value": "Запрошуйте людей редагувати разом з вами"
+    }
+  ],
+  "welcome-map.layout": [
+    {
+      "type": 0,
+      "value": "Вигляд карти, дерева або списку"
+    }
+  ],
+  "welcome-map.link": [
+    {
+      "type": 0,
+      "value": "Посилання на вебсторінки та інші карти"
+    }
+  ],
+  "welcome-map.note": [
+    {
+      "type": 0,
+      "value": "Додавайте нотатки"
+    }
+  ],
+  "welcome-map.note-format": [
+    {
+      "type": 0,
+      "value": "Жирний шрифт, курсив і списки"
+    }
+  ],
+  "welcome-map.note-links": [
+    {
+      "type": 0,
+      "value": "Посилання на вебсторінки"
+    }
+  ],
+  "welcome-map.note-text": [
+    {
+      "type": 0,
+      "value": "Зберігайте подробиці в нотатці, щоб карту було легко читати. У нотатці можуть бути:"
+    }
+  ],
+  "welcome-map.open": [
+    {
+      "type": 0,
+      "value": "Відкрийте свою першу карту"
+    }
+  ],
+  "welcome-map.outline": [
+    {
+      "type": 0,
+      "value": "Редагуйте як список (Ctrl/⌘ + O)"
+    }
+  ],
+  "welcome-map.plan": [
+    {
+      "type": 0,
+      "value": "Плануйте роботу"
+    }
+  ],
+  "welcome-map.present": [
+    {
+      "type": 0,
+      "value": "Показуйте на весь екран"
+    }
+  ],
+  "welcome-map.priority": [
+    {
+      "type": 0,
+      "value": "Задавайте пріоритет і термін"
+    }
+  ],
+  "welcome-map.progress": [
+    {
+      "type": 0,
+      "value": "Стежте за прогресом усієї гілки"
+    }
+  ],
+  "welcome-map.share": [
+    {
+      "type": 0,
+      "value": "Працюйте разом"
+    }
+  ],
+  "welcome-map.sibling": [
+    {
+      "type": 0,
+      "value": "Натисніть Enter, щоб додати тему поруч"
+    }
+  ],
+  "welcome-map.start": [
+    {
+      "type": 0,
+      "value": "Почніть тут"
+    }
+  ],
+  "welcome-map.style": [
+    {
+      "type": 0,
+      "value": "Оформте по-своєму"
+    }
+  ],
+  "welcome-map.tasks": [
+    {
+      "type": 0,
+      "value": "Перетворюйте теми на завдання"
+    }
+  ],
+  "welcome-map.view": [
+    {
+      "type": 0,
+      "value": "Дивіться так, як зручно"
+    }
   ]
 }

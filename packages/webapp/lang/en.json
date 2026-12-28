@@ -1717,5 +1717,101 @@
   },
   "validation.title-required": {
     "defaultMessage": "Title is required"
+  },
+  "welcome-map.anyone": {
+    "defaultMessage": "Let anyone with the link view it"
+  },
+  "welcome-map.center": {
+    "defaultMessage": "Welcome to WiseMapping"
+  },
+  "welcome-map.child": {
+    "defaultMessage": "Press Tab to add a topic under it"
+  },
+  "welcome-map.colors": {
+    "defaultMessage": "Themes, colors and shapes"
+  },
+  "welcome-map.drag": {
+    "defaultMessage": "Drag a topic to move it"
+  },
+  "welcome-map.edit": {
+    "defaultMessage": "Double-click a topic to edit it"
+  },
+  "welcome-map.embed": {
+    "defaultMessage": "Embed it in your website"
+  },
+  "welcome-map.export": {
+    "defaultMessage": "Export to PDF, image or Markdown"
+  },
+  "welcome-map.files": {
+    "defaultMessage": "Bring it in, take it out"
+  },
+  "welcome-map.find": {
+    "defaultMessage": "Find any topic (Ctrl/⌘ + F)"
+  },
+  "welcome-map.history": {
+    "defaultMessage": "Go back to an earlier version"
+  },
+  "welcome-map.icons": {
+    "defaultMessage": "Icons and emojis"
+  },
+  "welcome-map.import": {
+    "defaultMessage": "Import from XMind, FreeMind or MindManager"
+  },
+  "welcome-map.invite": {
+    "defaultMessage": "Invite people to edit with you, live"
+  },
+  "welcome-map.layout": {
+    "defaultMessage": "Map, tree or list layout"
+  },
+  "welcome-map.link": {
+    "defaultMessage": "Link web pages and other maps"
+  },
+  "welcome-map.note": {
+    "defaultMessage": "Add notes"
+  },
+  "welcome-map.note-format": {
+    "defaultMessage": "Bold, italic and lists"
+  },
+  "welcome-map.note-links": {
+    "defaultMessage": "Links to web pages"
+  },
+  "welcome-map.note-text": {
+    "defaultMessage": "Keep the details in a note, so the map stays easy to read. A note can have:"
+  },
+  "welcome-map.open": {
+    "defaultMessage": "Open your first map"
+  },
+  "welcome-map.outline": {
+    "defaultMessage": "Edit it as an outline (Ctrl/⌘ + O)"
+  },
+  "welcome-map.plan": {
+    "defaultMessage": "Plan your work"
+  },
+  "welcome-map.present": {
+    "defaultMessage": "Present it in full screen"
+  },
+  "welcome-map.priority": {
+    "defaultMessage": "Set a priority and a due date"
+  },
+  "welcome-map.progress": {
+    "defaultMessage": "See the progress of a whole branch"
+  },
+  "welcome-map.share": {
+    "defaultMessage": "Work together"
+  },
+  "welcome-map.sibling": {
+    "defaultMessage": "Press Enter to add a topic beside it"
+  },
+  "welcome-map.start": {
+    "defaultMessage": "Start here"
+  },
+  "welcome-map.style": {
+    "defaultMessage": "Make it yours"
+  },
+  "welcome-map.tasks": {
+    "defaultMessage": "Turn topics into tasks"
+  },
+  "welcome-map.view": {
+    "defaultMessage": "See it your way"
   }
 }

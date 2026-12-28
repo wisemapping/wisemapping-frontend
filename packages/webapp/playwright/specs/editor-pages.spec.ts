@@ -79,6 +79,14 @@ test('Try mode: the back button returns to the previous page', async ({ app, pag
   await expect(page).toHaveURL(/\/c\/maps\/?$/);
 });
 
+test('Try mode: the welcome map is shown, with nothing asked of the API', async ({ app, page }) => {
+  // The number is that of the links of the site, from before the maps had a hash.
+  await page.goto('/c/maps/3/try');
+  await app.waitForEditor();
+  await expect(app.mindplot.getByText('Welcome to WiseMapping')).toBeVisible();
+  await expect(app.mindplot.getByText('Press Tab to add a topic under it')).toBeVisible();
+});
+
 test('Try mode: the outline opens with a guide on how to use it', async ({ app, page }) => {
   await page.goto('/c/maps/1/try');
   await app.waitForEditor();
@@ -115,7 +123,7 @@ for (const [name, path, before] of [
     await before(page);
     await page.getByRole('button', { name: 'Outline' }).click();
 
-    // The mock map is its central topic alone.
+    // The first row is the central topic.
     const topic = page.getByRole('treeitem').first().getByRole('textbox');
     await topic.click();
     await page.getByRole('button', { name: /^Font Style/ }).click();

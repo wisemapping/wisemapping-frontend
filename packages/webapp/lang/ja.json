@@ -1717,5 +1717,101 @@
   },
   "expired.unsaved": {
     "defaultMessage": "最後の変更はこのページにしかありません。開いたままにしてください。別のタブでログインしてここに戻ると、保存されます。"
+  },
+  "welcome-map.center": {
+    "defaultMessage": "WiseMapping へようこそ"
+  },
+  "welcome-map.start": {
+    "defaultMessage": "ここから始めましょう"
+  },
+  "welcome-map.open": {
+    "defaultMessage": "最初のマップを開く"
+  },
+  "welcome-map.edit": {
+    "defaultMessage": "トピックをダブルクリックして編集"
+  },
+  "welcome-map.sibling": {
+    "defaultMessage": "Enter キーで隣にトピックを追加"
+  },
+  "welcome-map.child": {
+    "defaultMessage": "Tab キーで下にトピックを追加"
+  },
+  "welcome-map.drag": {
+    "defaultMessage": "トピックをドラッグして移動"
+  },
+  "welcome-map.style": {
+    "defaultMessage": "自分らしくデザイン"
+  },
+  "welcome-map.colors": {
+    "defaultMessage": "テーマ、色、形"
+  },
+  "welcome-map.icons": {
+    "defaultMessage": "アイコンと絵文字"
+  },
+  "welcome-map.note": {
+    "defaultMessage": "ノートを追加"
+  },
+  "welcome-map.note-text": {
+    "defaultMessage": "詳しい内容はノートに書いて、マップを読みやすく保ちましょう。ノートに書けるもの："
+  },
+  "welcome-map.note-format": {
+    "defaultMessage": "太字、斜体、リスト"
+  },
+  "welcome-map.note-links": {
+    "defaultMessage": "Web ページへのリンク"
+  },
+  "welcome-map.link": {
+    "defaultMessage": "Web ページや他のマップへのリンク"
+  },
+  "welcome-map.plan": {
+    "defaultMessage": "仕事を計画する"
+  },
+  "welcome-map.tasks": {
+    "defaultMessage": "トピックをタスクにする"
+  },
+  "welcome-map.priority": {
+    "defaultMessage": "優先度と期限を設定する"
+  },
+  "welcome-map.progress": {
+    "defaultMessage": "枝全体の進捗を見る"
+  },
+  "welcome-map.view": {
+    "defaultMessage": "好きな形で見る"
+  },
+  "welcome-map.present": {
+    "defaultMessage": "全画面でプレゼンテーション"
+  },
+  "welcome-map.outline": {
+    "defaultMessage": "アウトラインとして編集 (Ctrl/⌘ + O)"
+  },
+  "welcome-map.layout": {
+    "defaultMessage": "マップ、ツリー、リストのレイアウト"
+  },
+  "welcome-map.find": {
+    "defaultMessage": "トピックを検索 (Ctrl/⌘ + F)"
+  },
+  "welcome-map.share": {
+    "defaultMessage": "一緒に作業する"
+  },
+  "welcome-map.invite": {
+    "defaultMessage": "他の人を招待してリアルタイムで編集"
+  },
+  "welcome-map.anyone": {
+    "defaultMessage": "リンクを知っている全員に閲覧を許可"
+  },
+  "welcome-map.embed": {
+    "defaultMessage": "Web サイトに埋め込む"
+  },
+  "welcome-map.files": {
+    "defaultMessage": "取り込みと書き出し"
+  },
+  "welcome-map.import": {
+    "defaultMessage": "XMind、FreeMind、MindManager からインポート"
+  },
+  "welcome-map.export": {
+    "defaultMessage": "PDF、画像、Markdown にエクスポート"
+  },
+  "welcome-map.history": {
+    "defaultMessage": "以前のバージョンに戻す"
   }
 }

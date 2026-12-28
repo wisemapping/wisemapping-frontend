@@ -1717,5 +1717,101 @@
   },
   "expired.unsaved": {
     "defaultMessage": "Suas últimas alterações estão só nesta página: mantenha-a aberta. Entre em outra aba e volte aqui, e elas serão salvas."
+  },
+  "welcome-map.center": {
+    "defaultMessage": "Boas-vindas ao WiseMapping"
+  },
+  "welcome-map.start": {
+    "defaultMessage": "Comece aqui"
+  },
+  "welcome-map.open": {
+    "defaultMessage": "Abra seu primeiro mapa"
+  },
+  "welcome-map.edit": {
+    "defaultMessage": "Clique duas vezes em um tópico para editá-lo"
+  },
+  "welcome-map.sibling": {
+    "defaultMessage": "Pressione Enter para adicionar um tópico ao lado"
+  },
+  "welcome-map.child": {
+    "defaultMessage": "Pressione Tab para adicionar um tópico abaixo"
+  },
+  "welcome-map.drag": {
+    "defaultMessage": "Arraste um tópico para movê-lo"
+  },
+  "welcome-map.style": {
+    "defaultMessage": "Deixe com a sua cara"
+  },
+  "welcome-map.colors": {
+    "defaultMessage": "Temas, cores e formas"
+  },
+  "welcome-map.icons": {
+    "defaultMessage": "Ícones e emojis"
+  },
+  "welcome-map.note": {
+    "defaultMessage": "Adicione notas"
+  },
+  "welcome-map.note-text": {
+    "defaultMessage": "Guarde os detalhes em uma nota, para que o mapa continue fácil de ler. Uma nota pode ter:"
+  },
+  "welcome-map.note-format": {
+    "defaultMessage": "Negrito, itálico e listas"
+  },
+  "welcome-map.note-links": {
+    "defaultMessage": "Links para páginas web"
+  },
+  "welcome-map.link": {
+    "defaultMessage": "Vincule páginas web e outros mapas"
+  },
+  "welcome-map.plan": {
+    "defaultMessage": "Planeje seu trabalho"
+  },
+  "welcome-map.tasks": {
+    "defaultMessage": "Transforme tópicos em tarefas"
+  },
+  "welcome-map.priority": {
+    "defaultMessage": "Defina uma prioridade e um prazo"
+  },
+  "welcome-map.progress": {
+    "defaultMessage": "Veja o progresso de um ramo inteiro"
+  },
+  "welcome-map.view": {
+    "defaultMessage": "Veja do seu jeito"
+  },
+  "welcome-map.present": {
+    "defaultMessage": "Apresente em tela cheia"
+  },
+  "welcome-map.outline": {
+    "defaultMessage": "Edite como uma estrutura de tópicos (Ctrl/⌘ + O)"
+  },
+  "welcome-map.layout": {
+    "defaultMessage": "Layout de mapa, árvore ou lista"
+  },
+  "welcome-map.find": {
+    "defaultMessage": "Encontre qualquer tópico (Ctrl/⌘ + F)"
+  },
+  "welcome-map.share": {
+    "defaultMessage": "Trabalhe em equipe"
+  },
+  "welcome-map.invite": {
+    "defaultMessage": "Convide pessoas para editar com você, ao vivo"
+  },
+  "welcome-map.anyone": {
+    "defaultMessage": "Deixe que qualquer pessoa com o link o veja"
+  },
+  "welcome-map.embed": {
+    "defaultMessage": "Incorpore no seu site"
+  },
+  "welcome-map.files": {
+    "defaultMessage": "Importe e exporte"
+  },
+  "welcome-map.import": {
+    "defaultMessage": "Importe do XMind, FreeMind ou MindManager"
+  },
+  "welcome-map.export": {
+    "defaultMessage": "Exporte para PDF, imagem ou Markdown"
+  },
+  "welcome-map.history": {
+    "defaultMessage": "Volte a uma versão anterior"
   }
 }

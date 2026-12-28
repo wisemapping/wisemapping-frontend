@@ -1717,5 +1717,101 @@
   },
   "expired.unsaved": {
     "defaultMessage": "تغييراتك الأخيرة موجودة في هذه الصفحة فقط: أبقِها مفتوحة. سجّل الدخول في علامة تبويب أخرى ثم عد إلى هنا، وسيتم حفظها."
+  },
+  "welcome-map.center": {
+    "defaultMessage": "⁧مرحبًا بك في WiseMapping⁩"
+  },
+  "welcome-map.start": {
+    "defaultMessage": "ابدأ من هنا"
+  },
+  "welcome-map.open": {
+    "defaultMessage": "افتح خريطتك الأولى"
+  },
+  "welcome-map.edit": {
+    "defaultMessage": "انقر نقرًا مزدوجًا على موضوع لتحريره"
+  },
+  "welcome-map.sibling": {
+    "defaultMessage": "⁧اضغط Enter لإضافة موضوع بجانبه⁩"
+  },
+  "welcome-map.child": {
+    "defaultMessage": "⁧اضغط Tab لإضافة موضوع تحته⁩"
+  },
+  "welcome-map.drag": {
+    "defaultMessage": "اسحب موضوعًا لنقله"
+  },
+  "welcome-map.style": {
+    "defaultMessage": "اجعلها خاصة بك"
+  },
+  "welcome-map.colors": {
+    "defaultMessage": "السمات والألوان والأشكال"
+  },
+  "welcome-map.icons": {
+    "defaultMessage": "الأيقونات والرموز التعبيرية"
+  },
+  "welcome-map.note": {
+    "defaultMessage": "أضف ملاحظات"
+  },
+  "welcome-map.note-text": {
+    "defaultMessage": "احتفظ بالتفاصيل في ملاحظة لتبقى الخريطة سهلة القراءة. يمكن أن تحتوي الملاحظة على:"
+  },
+  "welcome-map.note-format": {
+    "defaultMessage": "خط غامق ومائل وقوائم"
+  },
+  "welcome-map.note-links": {
+    "defaultMessage": "روابط إلى صفحات الويب"
+  },
+  "welcome-map.link": {
+    "defaultMessage": "اربط صفحات الويب والخرائط الأخرى"
+  },
+  "welcome-map.plan": {
+    "defaultMessage": "خطط لعملك"
+  },
+  "welcome-map.tasks": {
+    "defaultMessage": "حوّل المواضيع إلى مهام"
+  },
+  "welcome-map.priority": {
+    "defaultMessage": "حدد أولوية وتاريخ استحقاق"
+  },
+  "welcome-map.progress": {
+    "defaultMessage": "تابع تقدم فرع كامل"
+  },
+  "welcome-map.view": {
+    "defaultMessage": "اعرضها بطريقتك"
+  },
+  "welcome-map.present": {
+    "defaultMessage": "قدّمها بملء الشاشة"
+  },
+  "welcome-map.outline": {
+    "defaultMessage": "⁧حرّرها كمخطط تفصيلي (Ctrl/⌘ + O)⁩"
+  },
+  "welcome-map.layout": {
+    "defaultMessage": "تخطيط خريطة أو شجرة أو قائمة"
+  },
+  "welcome-map.find": {
+    "defaultMessage": "⁧ابحث عن أي موضوع (Ctrl/⌘ + F)⁩"
+  },
+  "welcome-map.share": {
+    "defaultMessage": "اعملوا معًا"
+  },
+  "welcome-map.invite": {
+    "defaultMessage": "ادعُ أشخاصًا للتحرير معك مباشرةً"
+  },
+  "welcome-map.anyone": {
+    "defaultMessage": "اسمح لأي شخص لديه الرابط بمشاهدتها"
+  },
+  "welcome-map.embed": {
+    "defaultMessage": "ضمّنها في موقعك"
+  },
+  "welcome-map.files": {
+    "defaultMessage": "استورد وصدّر"
+  },
+  "welcome-map.import": {
+    "defaultMessage": "⁧استورد من XMind أو FreeMind أو MindManager⁩"
+  },
+  "welcome-map.export": {
+    "defaultMessage": "⁧صدّر إلى PDF أو صورة أو Markdown⁩"
+  },
+  "welcome-map.history": {
+    "defaultMessage": "ارجع إلى إصدار سابق"
   }
 }
