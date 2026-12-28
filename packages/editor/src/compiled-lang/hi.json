@@ -41,6 +41,12 @@
       "value": "साझा करें"
     }
   ],
+  "appbar.title-not-renamed": [
+    {
+      "type": 0,
+      "value": "माइंड मैप का नाम नहीं बदला जा सका। बाद में फिर से कोशिश करें।"
+    }
+  ],
   "appbar.title-renamed": [
     {
       "type": 0,
@@ -225,6 +231,18 @@
     {
       "type": 0,
       "value": "कोई और संपादन नहीं कर रहा है, इसलिए अब आप इस मैप को संपादित कर सकते हैं।"
+    }
+  ],
+  "collaboration.change-not-allowed": [
+    {
+      "type": 0,
+      "value": "आपका पिछला बदलाव वापस ले लिया गया: मैप में उस सामग्री की अनुमति नहीं है।"
+    }
+  ],
+  "collaboration.change-not-permitted": [
+    {
+      "type": 0,
+      "value": "आपका पिछला बदलाव वापस ले लिया गया: अब आप इस मैप को संपादित नहीं कर सकते।"
     }
   ],
   "collaboration.change-too-large": [
@@ -1485,6 +1503,16 @@
     {
       "type": 0,
       "value": "आपके पिछले बदलाव केवल इस पेज पर हैं। इसे खुला रखें।"
+    }
+  ],
+  "save-status.refused": [
+    {
+      "type": 0,
+      "value": "मैप सहेजा नहीं जा सकता: "
+    },
+    {
+      "type": 1,
+      "value": "reason"
     }
   ],
   "save-status.saved": [

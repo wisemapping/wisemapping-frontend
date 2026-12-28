@@ -41,6 +41,12 @@ class RecordingCommand extends Command {
 
 const reversal = (name: string) => ({ name }) as unknown as Reversal;
 
+/** The way back of two changes that are taken back as one. */
+const combine = (first: Reversal, second: Reversal): Reversal => {
+  const [one, two] = [first, second] as unknown as { name: string }[];
+  return reversal(`${one!.name}+${two!.name}`);
+};
+
 const nameOf = (step: UndoStep | undefined): string | undefined =>
   (step?.reversal as unknown as { name: string } | undefined)?.name;
 
@@ -67,8 +73,8 @@ describe('DesignerUndoManager', () => {
     expect(manager.canUndo()).toBe(false);
     expect(manager.canRedo()).toBe(false);
 
-    manager.enqueue(new RecordingCommand('a'), reversal('a'));
-    manager.enqueue(new RecordingCommand('b'), reversal('b'));
+    manager.enqueue(new RecordingCommand('a'), reversal('a'), combine);
+    manager.enqueue(new RecordingCommand('b'), reversal('b'), combine);
     expect(manager.buildEvent()).toEqual({ undoSteps: 2, redoSteps: 0 });
 
     expect(undo(manager)).toBe('b');
@@ -89,11 +95,11 @@ describe('DesignerUndoManager', () => {
 
   it('drops the redo queue when a new command is enqueued', () => {
     const manager = new DesignerUndoManager();
-    manager.enqueue(new RecordingCommand('a'), reversal('a'));
+    manager.enqueue(new RecordingCommand('a'), reversal('a'), combine);
     undo(manager);
     expect(manager.canRedo()).toBe(true);
 
-    manager.enqueue(new RecordingCommand('b'), reversal('b'));
+    manager.enqueue(new RecordingCommand('b'), reversal('b'), combine);
     expect(manager.canRedo()).toBe(false);
     expect(manager.buildEvent()).toEqual({ undoSteps: 1, redoSteps: 0 });
   });
@@ -109,43 +115,43 @@ describe('DesignerUndoManager', () => {
     const otherKind = new RecordingCommand('other', true);
     otherKind.setDiscardDuplicated('style');
 
-    manager.enqueue(first, reversal('first'));
-    manager.enqueue(refused, reversal('refused'));
+    manager.enqueue(first, reversal('first'), combine);
+    manager.enqueue(refused, reversal('refused'), combine);
     expect(manager.buildEvent().undoSteps).toBe(2);
 
-    manager.enqueue(merged, reversal('merged'));
+    manager.enqueue(merged, reversal('merged'), combine);
     expect(manager.buildEvent().undoSteps).toBe(2);
 
     // A different discard key never merges, even when the command would accept it.
-    manager.enqueue(otherKind, reversal('otherKind'));
+    manager.enqueue(otherKind, reversal('otherKind'), combine);
     expect(manager.buildEvent().undoSteps).toBe(3);
 
     expect([undo(manager), undo(manager), undo(manager)]).toEqual([
       'otherKind',
-      'refused',
+      'refused+merged',
       'first',
     ]);
   });
 
   it('does not merge a duplicated command after a plain one', () => {
     const manager = new DesignerUndoManager();
-    manager.enqueue(new RecordingCommand('plain', true), reversal('plain'));
+    manager.enqueue(new RecordingCommand('plain', true), reversal('plain'), combine);
     const color = new RecordingCommand('color', true);
     color.setDiscardDuplicated('color');
-    manager.enqueue(color, reversal('color'));
+    manager.enqueue(color, reversal('color'), combine);
     expect(manager.buildEvent().undoSteps).toBe(2);
   });
 
-  it('takes back several merged changes with the way back of the first one', () => {
+  it('takes back several merged changes with the combined way back', () => {
     const color = () => {
       const command = new RecordingCommand('color', true);
       command.setDiscardDuplicated('color');
       return command;
     };
     const manager = new DesignerUndoManager();
-    manager.enqueue(color(), reversal('first'));
-    manager.enqueue(color(), reversal('second'));
+    manager.enqueue(color(), reversal('first'), combine);
+    manager.enqueue(color(), reversal('second'), combine);
     expect(manager.buildEvent().undoSteps).toBe(1);
-    expect(undo(manager)).toBe('first');
+    expect(undo(manager)).toBe('first+second');
   });
 });

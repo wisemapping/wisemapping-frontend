@@ -21,7 +21,7 @@
  */
 import type { RemoteAction } from '@wisemapping/editor';
 import type { Arrival, RoomConnection, RoomEvents } from '../../../src/classes/collaboration/room';
-import { connectToRoom, roomUrl } from '../../../src/classes/collaboration/stompRoom';
+import { ANSWER_MS, connectToRoom, roomUrl } from '../../../src/classes/collaboration/stompRoom';
 
 type Handler = (message: { body: string }) => void;
 
@@ -37,6 +37,7 @@ class FakeClient {
   readonly headers = new Map<string, Record<string, string> | undefined>();
   readonly publish = jest.fn();
   readonly activate = jest.fn();
+  readonly forceDisconnect = jest.fn();
   readonly deactivate = jest.fn(() => Promise.resolve());
 
   constructor(readonly config: { brokerURL: string }) {
@@ -278,5 +279,54 @@ describe('connectToRoom', () => {
       client.onWebSocketClose();
     }
     expect(events.closed).toHaveBeenCalledTimes(1);
+  });
+
+  describe('an API that does not answer', () => {
+    beforeEach(() => jest.useFakeTimers());
+    afterEach(() => jest.useRealTimers());
+
+    it('is asked again when it does not let the user in, nor refuses', () => {
+      client.connect();
+      jest.advanceTimersByTime(ANSWER_MS);
+      expect(client.forceDisconnect).toHaveBeenCalledTimes(1);
+      client.onWebSocketClose();
+      client.connect();
+      client.receive('/app/maps/7/room', { personId: 'me', cursorId: 'mine', presence });
+      jest.advanceTimersByTime(ANSWER_MS * 2);
+      expect(client.forceDisconnect).toHaveBeenCalledTimes(1);
+    });
+
+    it('is not asked again after leaving, nor without a connection', async () => {
+      client.connect();
+      await room.leave();
+      jest.advanceTimersByTime(ANSWER_MS);
+      room.reconnect();
+      expect(client.forceDisconnect).not.toHaveBeenCalled();
+    });
+
+    it('is left and entered again on demand', () => {
+      room.reconnect();
+      expect(client.forceDisconnect).not.toHaveBeenCalled();
+      client.connect();
+      room.reconnect();
+      expect(client.forceDisconnect).toHaveBeenCalledTimes(1);
+    });
+  });
+
+  it('knows why a change was not accepted', () => {
+    client.connect();
+    ['CONTENT', 'permission', 'size', 'LOCKED', 'something new', null, undefined].forEach(
+      (reason) =>
+        client.receive('/topic/maps/7/actions', { copy: 'c', number: 1, rejected: true, reason }),
+    );
+    expect(events.rejected.mock.calls.map(([{ reason }]) => reason)).toEqual([
+      'content',
+      'permission',
+      'size',
+      'locked',
+      'locked',
+      'locked',
+      'locked',
+    ]);
   });
 });

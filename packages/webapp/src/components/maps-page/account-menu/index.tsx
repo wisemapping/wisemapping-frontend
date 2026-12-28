@@ -35,7 +35,13 @@ import { ClientContext } from '../../../classes/provider/client-context';
 import { useAdminPermissions } from '../../../classes/hooks/useAdminPermissions';
 
 type ActionType = 'account-info' | undefined;
-const AccountMenu = (): React.ReactElement => {
+
+type AccountMenuProps = {
+  /** From the editor: saves the map, while the user still can. */
+  beforeLogout?: () => Promise<void>;
+};
+
+const AccountMenu = ({ beforeLogout }: AccountMenuProps): React.ReactElement => {
   const [anchorEl, setAnchorEl] = React.useState<HTMLElement>();
   const open = Boolean(anchorEl);
   const [action, setAction] = React.useState<ActionType>(undefined);
@@ -51,8 +57,10 @@ const AccountMenu = (): React.ReactElement => {
     setAnchorEl(undefined);
   };
 
-  const handleLogout = (event: React.MouseEvent<HTMLElement>) => {
+  const handleLogout = async (event: React.MouseEvent<HTMLElement>): Promise<void> => {
     event.preventDefault();
+    handleClose();
+    await beforeLogout?.();
 
     client.logout();
     queryClient.removeQueries({ queryKey: ['account'] });

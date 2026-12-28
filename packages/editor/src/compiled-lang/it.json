@@ -41,6 +41,12 @@
       "value": "Condividi"
     }
   ],
+  "appbar.title-not-renamed": [
+    {
+      "type": 0,
+      "value": "Non è stato possibile rinominare la mappa mentale. Riprova più tardi."
+    }
+  ],
   "appbar.title-renamed": [
     {
       "type": 0,
@@ -225,6 +231,18 @@
     {
       "type": 0,
       "value": "Nessun altro sta modificando: ora puoi modificare questa mappa."
+    }
+  ],
+  "collaboration.change-not-allowed": [
+    {
+      "type": 0,
+      "value": "La tua ultima modifica è stata annullata: quel contenuto non è consentito in una mappa."
+    }
+  ],
+  "collaboration.change-not-permitted": [
+    {
+      "type": 0,
+      "value": "La tua ultima modifica è stata annullata: non puoi più modificare questa mappa."
     }
   ],
   "collaboration.change-too-large": [
@@ -1497,6 +1515,16 @@
     {
       "type": 0,
       "value": "Le tue ultime modifiche sono solo in questa pagina. Tienila aperta."
+    }
+  ],
+  "save-status.refused": [
+    {
+      "type": 0,
+      "value": "Impossibile salvare la mappa: "
+    },
+    {
+      "type": 1,
+      "value": "reason"
     }
   ],
   "save-status.saved": [

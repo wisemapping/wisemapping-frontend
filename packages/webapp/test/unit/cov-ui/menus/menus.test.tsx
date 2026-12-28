@@ -139,12 +139,14 @@ describe('LanguageMenu', () => {
 });
 
 describe('AccountMenu', () => {
-  const setup = (info: AccountInfo = account()) => {
+  const setup = (info: AccountInfo = account(), beforeLogout?: () => Promise<void>) => {
     const client = {
       fetchAccountInfo: jest.fn(() => Promise.resolve(info)),
       logout: jest.fn(() => Promise.resolve()),
     };
-    renderWithProviders(<AccountMenu />, { client: client as unknown as Client });
+    renderWithProviders(<AccountMenu {...(beforeLogout && { beforeLogout })} />, {
+      client: client as unknown as Client,
+    });
     return client;
   };
 
@@ -196,8 +198,19 @@ describe('AccountMenu', () => {
     // item, and the handler used to sit on a link inside it.
     fireEvent.click(within(menu).getByRole('menuitem', { name: 'Sign Out' }));
 
-    expect(client.logout).toHaveBeenCalledTimes(1);
+    await waitFor(() => expect(client.logout).toHaveBeenCalledTimes(1));
     expect(routerState.navigate).toHaveBeenCalledWith('/c/login');
+  });
+
+  test('Sign Out from the editor waits for the map to be saved', async () => {
+    let saved: () => void = () => undefined;
+    const client = setup(account(), () => new Promise((resolve) => (saved = resolve)));
+    const menu = await openMenu();
+    fireEvent.click(within(menu).getByRole('menuitem', { name: 'Sign Out' }));
+    await waitFor(() => expect(screen.queryByRole('menu')).toBeNull());
+    expect(client.logout).not.toHaveBeenCalled();
+    saved();
+    await waitFor(() => expect(client.logout).toHaveBeenCalledTimes(1));
   });
 });
 

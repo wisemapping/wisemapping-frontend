@@ -2237,6 +2237,12 @@
       "value": "Duplicar"
     }
   ],
+  "editor.leaving": [
+    {
+      "type": 0,
+      "value": "Guardando tus últimos cambios…"
+    }
+  ],
   "error.contact-support": [
     {
       "type": 0,
@@ -2337,10 +2343,22 @@
       "value": "Tu sesión actual ha caducado. Inicia sesión e inténtalo de nuevo."
     }
   ],
+  "expired.new-tab": [
+    {
+      "type": 0,
+      "value": "Iniciar sesión en otra pestaña"
+    }
+  ],
   "expired.title": [
     {
       "type": 0,
       "value": "Tu sesión ha caducado"
+    }
+  ],
+  "expired.unsaved": [
+    {
+      "type": 0,
+      "value": "Tus últimos cambios están solo en esta página: no la cierres. Inicia sesión en otra pestaña y vuelve aquí: se guardarán."
     }
   ],
   "export.desc": [

@@ -41,6 +41,12 @@
       "value": "共有"
     }
   ],
+  "appbar.title-not-renamed": [
+    {
+      "type": 0,
+      "value": "マインドマップの名前を変更できませんでした。後でもう一度お試しください。"
+    }
+  ],
   "appbar.title-renamed": [
     {
       "type": 0,
@@ -225,6 +231,18 @@
     {
       "type": 0,
       "value": "ほかに編集中の人はいないため、このマップを編集できるようになりました。"
+    }
+  ],
+  "collaboration.change-not-allowed": [
+    {
+      "type": 0,
+      "value": "最後の変更は取り消されました。その内容はマップでは許可されていません。"
+    }
+  ],
+  "collaboration.change-not-permitted": [
+    {
+      "type": 0,
+      "value": "最後の変更は取り消されました。このマップはもう編集できません。"
     }
   ],
   "collaboration.change-too-large": [
@@ -1475,6 +1493,16 @@
     {
       "type": 0,
       "value": "最後の変更はこのページにしかありません。開いたままにしてください。"
+    }
+  ],
+  "save-status.refused": [
+    {
+      "type": 0,
+      "value": "マップを保存できません: "
+    },
+    {
+      "type": 1,
+      "value": "reason"
     }
   ],
   "save-status.saved": [

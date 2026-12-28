@@ -215,9 +215,9 @@ export class MapSession {
           this.sync?.liveEnded(live);
         },
         action: (action) => this.sync?.addAction(action),
-        rejected: ({ copy, number }) => {
+        rejected: ({ copy, number, reason }) => {
           if (copy === this.copyId) {
-            this.sync?.rejected(number);
+            this.sync?.rejected(number, reason);
           }
         },
         locks: (locks) => this.onLocks(locks),
@@ -299,6 +299,7 @@ export class MapSession {
           sendAction: (action) => this.connection?.sendAction(action) ?? false,
           onFailed: () => void this.openAgain(generation),
           onRefused: (reason) => this.tellRefusal(reason),
+          reconnect: () => this.connection?.reconnect(),
         },
         this.liveEpoch,
       );

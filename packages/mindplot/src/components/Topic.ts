@@ -1192,12 +1192,11 @@ abstract class Topic extends NodeGraph {
       const sourceTopic = relationship.getSourceTopic();
       const targetTopic = relationship.getTargetTopic();
 
-      const targetParent = targetTopic.getModel().getParent();
-      const sourceParent = sourceTopic.getModel().getParent();
+      // Whichever of the topics above them is the collapsed one.
       relationship.setVisibility(
         value &&
-          (!targetParent || !targetParent.areChildrenShrunken()) &&
-          (!sourceParent || !sourceParent.areChildrenShrunken()) &&
+          !sourceTopic.isCollapsed() &&
+          !targetTopic.isCollapsed() &&
           !sourceTopic.isInHiddenBranch() &&
           !targetTopic.isInHiddenBranch(),
         fade,
@@ -1379,10 +1378,10 @@ abstract class Topic extends NodeGraph {
     this._outgoingLine = outgoingLine;
     canvas.append(outgoingLine);
 
-    // Display connection node...
+    // Display connection node, unless the topic itself is in a collapsed branch ...
     const connector = targetTopic.getShrinkConnector();
     if (connector) {
-      connector.setVisibility(true);
+      connector.setVisibility(targetTopic.isVisible());
     }
 
     // Fire connection event ...

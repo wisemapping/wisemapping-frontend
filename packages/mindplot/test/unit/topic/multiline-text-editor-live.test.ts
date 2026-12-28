@@ -98,6 +98,45 @@ describe('MultilineTextEditor on a live designer', () => {
     expect(harness.save()).toEqual(before);
   });
 
+  it('puts the text on the map without closing, and Escape brings back the first one', async () => {
+    const harness = await open();
+    const before = harness.save();
+    const editor = editorOf(harness);
+    expect(editor.hasChanges()).toBe(false);
+    editor.keepText();
+    harness.topic(3).showTextEditor('');
+    type('Half');
+    expect(editor.hasChanges()).toBe(true);
+
+    editor.keepText();
+    expect(editor.isActive()).toBe(true);
+    expect(textarea()!.value).toBe('Half');
+    expect(harness.topic(3).getModel().getText()).toBe('Half');
+    expect(harness.topic(3).getOrBuildTextShape().isVisible()).toBe(false);
+    expect(editor.hasChanges()).toBe(false);
+
+    type('Half more');
+    expect(editor.hasChanges()).toBe(true);
+    keydown({ code: 'Escape', key: 'Escape' });
+    expect(editor.isActive()).toBe(false);
+    expect(editor.hasChanges()).toBe(false);
+    expect(harness.save()).toEqual(before);
+  });
+
+  it('goes on from the text kept', async () => {
+    const harness = await open();
+    harness.topic(3).showTextEditor('');
+    type('Half');
+    editorOf(harness).keepText();
+    type('Whole');
+    keydown({ code: 'Enter', key: 'Enter' });
+    expect(harness.topic(3).getModel().getText()).toBe('Whole');
+    harness.designer.undo();
+    expect(harness.topic(3).getModel().getText()).toBe('Half');
+    harness.designer.undo();
+    expect(harness.topic(3).getModel().getText()).toBe('B');
+  });
+
   it.each([{ ctrlKey: true }, { metaKey: true }])(
     'inserts a line break at the cursor on Enter with %j',
     async (modifier) => {

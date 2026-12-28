@@ -30,11 +30,14 @@ import type {
   RoomLive,
   RoomLock,
   RoomLocks,
+  RejectionReason,
 } from './room';
 
 const HEARTBEAT_MS = 10000;
 const RECONNECT_MS = 1000;
 const MAX_RECONNECT_MS = 30000;
+/** How long the API may take to answer who connects, and who enters the room. */
+export const ANSWER_MS = 15000;
 
 /** Where the socket never opens (a proxy without WebSocket, an older API), it stops trying. */
 const MAX_FIRST_ATTEMPTS = 4;
@@ -83,7 +86,8 @@ type RoomMessage =
   | ({ type: 'saved' } & SavedMessage)
   | ({ type: 'live' | 'live-ended' } & RoomLive)
   | ({ type: 'locks' } & LocksMessage);
-type ActionMessage = RoomAction | { copy: string; number: number; rejected: true };
+type RejectedMessage = { copy: string; number: number; rejected: true; reason?: string | null };
+type ActionMessage = RoomAction | RejectedMessage;
 type CursorMessage = Omit<RoomCursor, 'position'> & { x: number | null; y: number | null };
 
 const toPresence = (message: PresenceMessage): Presence => ({
@@ -93,6 +97,12 @@ const toPresence = (message: PresenceMessage): Presence => ({
   editor: message.editor ?? undefined,
   shared: message.shared ?? false,
 });
+
+const toReason = (reason: string | null | undefined): RejectionReason => {
+  const known = reason?.toLowerCase();
+  // An older API does not tell it: most often somebody else works there.
+  return known === 'content' || known === 'size' || known === 'permission' ? known : 'locked';
+};
 
 const toLocks = ({ version, locks, refused }: LocksMessage): RoomLocks => ({
   version,
@@ -137,8 +147,10 @@ export const connectToRoom: ConnectToRoom = (mapId, events, arrival) => {
   let left = false;
   let joinedOnce = false;
   let attempts = 0;
+  let answerTimer: number | undefined;
 
   const close = async (): Promise<void> => {
+    window.clearTimeout(answerTimer);
     try {
       await client?.deactivate();
     } catch (error) {
@@ -174,7 +186,9 @@ export const connectToRoom: ConnectToRoom = (mapId, events, arrival) => {
       heartbeatOutgoing: HEARTBEAT_MS,
       // Browsers slow down the timers of a hidden tab: the connection would be taken for lost.
       heartbeatStrategy: TickerStrategy.Worker,
-      reconnectDelay: RECONNECT_MS,
+      connectionTimeout: ANSWER_MS,
+      // Not the same for everybody: as the API starts again, all the maps come back to it.
+      reconnectDelay: RECONNECT_MS * (0.5 + Math.random()),
       maxReconnectDelay: MAX_RECONNECT_MS,
       reconnectTimeMode: ReconnectionTimeMode.EXPONENTIAL,
     });
@@ -216,7 +230,7 @@ export const connectToRoom: ConnectToRoom = (mapId, events, arrival) => {
       opened.subscribe(`/topic/maps/${mapId}/actions`, (message) => {
         const body = bodyOf<ActionMessage>(message);
         if ('rejected' in body) {
-          events.rejected(body);
+          events.rejected({ copy: body.copy, number: body.number, reason: toReason(body.reason) });
         } else if (body.seq !== undefined) {
           // An API from before sends here changes that were not accepted by anybody.
           events.action(body);
@@ -235,10 +249,14 @@ export const connectToRoom: ConnectToRoom = (mapId, events, arrival) => {
           position: x === null || y === null ? undefined : { x, y },
         });
       });
+      // The API may fail as it lets somebody in, and then it does not say so.
+      window.clearTimeout(answerTimer);
+      answerTimer = window.setTimeout(() => opened.forceDisconnect(), ANSWER_MS);
       const { copy, position } = arrival();
       opened.subscribe(
         `/app/maps/${mapId}/room`,
         (message) => {
+          window.clearTimeout(answerTimer);
           joinedOnce = true;
           events.joined(toJoined(bodyOf<JoinedMessage>(message)));
         },
@@ -256,6 +274,7 @@ export const connectToRoom: ConnectToRoom = (mapId, events, arrival) => {
       events.closed();
     };
     opened.onWebSocketClose = () => {
+      window.clearTimeout(answerTimer);
       if (left) {
         return;
       }
@@ -296,6 +315,11 @@ export const connectToRoom: ConnectToRoom = (mapId, events, arrival) => {
         { topics, editing: typing?.topicId ?? null, text: typing?.text ?? null },
         MAX_ACTIVITY_BYTES,
       );
+    },
+    reconnect: () => {
+      if (client?.connected && !left) {
+        client.forceDisconnect();
+      }
     },
     claim: () => send('claim'),
     leave: async () => {

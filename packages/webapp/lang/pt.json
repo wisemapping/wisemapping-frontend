@@ -1705,5 +1705,14 @@
   },
   "oauth.missing-code": {
     "defaultMessage": "A resposta do login não incluiu um código nem um token."
+  },
+  "editor.leaving": {
+    "defaultMessage": "Salvando suas últimas alterações…"
+  },
+  "expired.new-tab": {
+    "defaultMessage": "Entrar em uma nova aba"
+  },
+  "expired.unsaved": {
+    "defaultMessage": "Suas últimas alterações estão só nesta página: mantenha-a aberta. Entre em outra aba e volte aqui, e elas serão salvas."
   }
 }

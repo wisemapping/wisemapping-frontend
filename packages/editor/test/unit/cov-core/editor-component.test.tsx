@@ -114,6 +114,7 @@ const createModel = (loaded = true) => {
   const designer = {
     initializeThemeVariant: jest.fn(),
     setThemeVariant: jest.fn(),
+    isReadOnly: () => false,
     getWidgetManager: () => widgetManager,
     addEvent: jest.fn((type: string, l: Listener) => {
       listeners[type] = [...(listeners[type] ?? []), l];

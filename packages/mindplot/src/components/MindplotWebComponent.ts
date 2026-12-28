@@ -346,8 +346,13 @@ class MindplotWebComponent extends HTMLElementBase {
           designer.getMindmapProperties(),
           {
             onSuccess: () => {
-              designer.getEditedMap()?.acceptOwn(lastSaved);
-              resolve();
+              try {
+                designer.getEditedMap()?.acceptOwn(lastSaved);
+                resolve();
+              } catch (error) {
+                // It ends in any case: no other save starts before this one does.
+                reject(error);
+              }
             },
             onDiscarded: resolve,
             onError: reject,

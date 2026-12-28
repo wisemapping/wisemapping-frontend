@@ -88,10 +88,12 @@ class EditedMap {
 
   /** Adds a change done here. */
   add(action: RemoteAction): OwnAction {
+    // First of all, as it throws when the action can not be played: it is not a change then.
+    const shown = playActions(this._shown, [action]);
     lastNumber += 1;
     const result = { number: lastNumber, action };
     this._pending.push(result);
-    this._shown = playActions(this._shown, [action]);
+    this._shown = shown;
     return result;
   }
 
@@ -103,17 +105,18 @@ class EditedMap {
   /** This browser saved the map, with its changes up to that number. */
   acceptOwn(lastSaved: number): void {
     const saved = this._pending.filter(({ number }) => number <= lastSaved);
-    this._pending = this._pending.filter(({ number }) => number > lastSaved);
-    if (this._pending.length === 0) {
-      this._accepted = this._shown;
-    } else {
-      const actions = saved.map(({ action }) => action);
-      this._accepted = playActions(this._accepted, actions);
-    }
+    const left = this._pending.filter(({ number }) => number > lastSaved);
+    const actions = saved.map(({ action }) => action);
+    this._accepted = left.length === 0 ? this._shown : playActions(this._accepted, actions);
+    this._pending = left;
   }
 
   /** Adds what the API accepted, in its order. */
   accept(actions: readonly AcceptedAction[]): void {
+    const accepted = playActions(
+      this._accepted,
+      actions.map(({ action }) => action),
+    );
     let inOrder = true;
     actions.forEach(({ number, seq, action }) => {
       const index = this._pending.findIndex((own) => own.number === number);
@@ -125,10 +128,7 @@ class EditedMap {
       }
       inOrder &&= index === 0;
     });
-    this._accepted = playActions(
-      this._accepted,
-      actions.map(({ action }) => action),
-    );
+    this._accepted = accepted;
     // Its own first pending changes were accepted as they were: they show already.
     if (!inOrder) {
       this.playPending();

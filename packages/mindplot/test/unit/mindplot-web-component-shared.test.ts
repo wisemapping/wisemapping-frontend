@@ -123,6 +123,18 @@ describe('MindplotWebComponent, with other people', () => {
     expect(pending()).toHaveLength(2);
   });
 
+  it('ends the save when what was saved can not be put aside', async () => {
+    setText(1, 'Saved');
+    const edited = component.getDesigner().getEditedMap()!;
+    jest.spyOn(edited, 'acceptOwn').mockImplementationOnce(() => {
+      throw new Error('Broken');
+    });
+    await expect(component.save()).rejects.toThrow('Broken');
+    // Another one can start.
+    await component.save();
+    expect(pending()).toEqual([]);
+  });
+
   it('goes on from a new version with what was not accepted, unless it is refused', async () => {
     setText(1, 'Pending');
     persistence.xml = SAMPLE_MAP.replace('text="B"', 'text="Restored"');

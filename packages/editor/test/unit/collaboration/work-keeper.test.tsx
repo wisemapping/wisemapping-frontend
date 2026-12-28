@@ -200,6 +200,11 @@ describe('useTopicWork', () => {
     expect($notify).toHaveBeenLastCalledWith(expect.stringContaining('somebody else'));
     act(() => refuse('size'));
     expect($notify).toHaveBeenLastCalledWith(expect.stringContaining('too large'));
+    act(() => refuse('content'));
+    expect($notify).toHaveBeenLastCalledWith(expect.stringContaining('not allowed in a map'));
+    act(() => refuse('permission'));
+    expect($notify).toHaveBeenLastCalledWith(expect.stringContaining('can not edit this map'));
+    expect(cancel).toHaveBeenCalledTimes(1);
   });
 
   it('gives the map what the others work on, and takes it off', () => {

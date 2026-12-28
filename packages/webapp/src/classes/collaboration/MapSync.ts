@@ -17,10 +17,21 @@
  */
 
 import type { AcceptedAction, OwnAction, RefreshResult, Saver } from '@wisemapping/editor';
-import type { Joined, RoomAction, RoomConnection, RoomLive, RoomSave } from './room';
+import type {
+  Joined,
+  RejectionReason,
+  RoomAction,
+  RoomConnection,
+  RoomLive,
+  RoomSave,
+} from './room';
 
 /** How long to wait to download the map again when it could not be. */
 export const RETRY_MS = 3000;
+const MAX_RETRY_MS = 30000;
+
+/** How long a change may go without an answer. A large one takes a while to be sent. */
+export const UNANSWERED_MS = 20000;
 
 /** How long a missing change is waited for before the map is downloaded instead. */
 export const GAP_MS = 1000;
@@ -58,6 +69,9 @@ export type SyncedMap = {
 /** A place in the changes of the map: see RoomAction. */
 type Position = { epoch: number; seq: number };
 
+/** Somebody else works there, it is too large, what it has is not allowed, or the user can not edit. */
+type RefusedChange = 'change' | 'size' | 'content' | 'permission';
+
 type SyncOptions = {
   model: SyncedMap;
   mapId: string;
@@ -68,7 +82,9 @@ type SyncOptions = {
   /** The canvas can not show the map any more: it has to be opened again. */
   onFailed: () => void;
   /** A change made here was taken back. */
-  onRefused: (reason: 'change' | 'size') => void;
+  onRefused: (reason: RefusedChange) => void;
+  /** The server does not answer: the connection has to be opened again. */
+  reconnect: () => void;
 };
 
 const wait = (ms: number): Promise<void> =>
@@ -130,6 +146,11 @@ export class MapSync {
 
   private gapTimer: number | undefined;
 
+  /** The first change that has no answer yet, and how many times the connection was opened again for it. */
+  private unanswered = { number: 0, tries: 0 };
+
+  private answerTimer: number | undefined;
+
   private conflicts = { count: 0, last: 0 };
 
   private readonly stopFollowing: () => void;
@@ -161,6 +182,7 @@ export class MapSync {
     this.stopFollowing();
     window.clearTimeout(this.sendTimer);
     window.clearTimeout(this.gapTimer);
+    window.clearTimeout(this.answerTimer);
   }
 
   getPosition(): Position | undefined {
@@ -221,6 +243,7 @@ export class MapSync {
       return;
     }
     this.liveEpoch = undefined;
+    this.stopWaitingForAnswers();
     this.enqueue(async () => {
       await this.playWaiting();
       if (this.position?.epoch === epoch && this.position.seq >= seq) {
@@ -256,12 +279,13 @@ export class MapSync {
     this.enqueue(() => this.playWaiting());
   }
 
-  rejected(number: number): void {
-    this.refuse(number, 'change');
+  rejected(number: number, reason: RejectionReason): void {
+    this.refuse(number, reason === 'locked' ? 'change' : reason);
   }
 
   disconnected(): void {
     this.connected = false;
+    this.stopWaitingForAnswers();
     if (this.isLive()) {
       this.chooseSaver();
     }
@@ -269,6 +293,7 @@ export class MapSync {
 
   /** There is no room any more: the browser saves the map, as without others. */
   closed(): void {
+    this.stopWaitingForAnswers();
     this.liveEpoch = undefined;
     this.chooseSaver();
   }
@@ -358,18 +383,23 @@ export class MapSync {
     if (!this.isLive()) {
       model.setSaver('server');
     }
-    for (;;) {
+    for (let tries = 0; ; tries += 1) {
       const { result, sequence } = await model.refreshMap(mapId);
       if (this.stopped) {
         return;
       }
       if (result !== 'unreachable') {
+        if (tries > 0 && this.isLive()) {
+          this.chooseSaver();
+        }
         this.position = toPosition(sequence);
         await this.includeAccepted();
         this.check(result);
         return;
       }
-      await wait(RETRY_MS);
+      // The user is told: what they do is not being saved.
+      model.setSaver('unreachable');
+      await wait(Math.min(RETRY_MS * 2 ** tries, MAX_RETRY_MS));
       if (this.stopped) {
         return;
       }
@@ -497,6 +527,7 @@ export class MapSync {
     window.clearTimeout(this.sendTimer);
     const pending = model.getPendingActions();
     let inFlight = pending.filter(({ number }) => number <= this.sentUpTo).length;
+    this.waitForAnswers(pending[0]?.number);
     for (const { number, action } of pending) {
       if (number > this.sentUpTo) {
         // The answers to those in flight send the rest.
@@ -516,6 +547,34 @@ export class MapSync {
     }
   }
 
+  /**
+   * Every change is answered. Without an answer for a while the server lost it, or the answer was lost:
+   * coming back to the room tells which.
+   */
+  private waitForAnswers(first: number | undefined): void {
+    if (first === undefined) {
+      this.stopWaitingForAnswers();
+      return;
+    }
+    if (first !== this.unanswered.number) {
+      this.stopWaitingForAnswers();
+      this.unanswered = { number: first, tries: 0 };
+    }
+    this.answerTimer ??= window.setTimeout(
+      () => {
+        this.answerTimer = undefined;
+        this.unanswered.tries += 1;
+        this.options.reconnect();
+      },
+      UNANSWERED_MS * 2 ** Math.min(this.unanswered.tries, 3),
+    );
+  }
+
+  private stopWaitingForAnswers(): void {
+    window.clearTimeout(this.answerTimer);
+    this.answerTimer = undefined;
+  }
+
   private takeTurn(): boolean {
     const now = Date.now();
     if (now - this.slice.start >= SLICE_MS) {
@@ -525,7 +584,7 @@ export class MapSync {
     return this.slice.sent <= MAX_PER_SLICE;
   }
 
-  private refuse(number: number, reason: 'change' | 'size'): void {
+  private refuse(number: number, reason: RefusedChange): void {
     this.enqueue(async () => {
       if (this.options.model.getPendingActions().some((own) => own.number === number)) {
         this.check(await this.options.model.refuseAction(number));

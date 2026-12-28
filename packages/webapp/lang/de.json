@@ -1705,5 +1705,14 @@
   },
   "oauth.missing-code": {
     "defaultMessage": "Die Anmeldeantwort enthielt weder einen Code noch ein Token."
+  },
+  "editor.leaving": {
+    "defaultMessage": "Deine letzten Änderungen werden gespeichert…"
+  },
+  "expired.new-tab": {
+    "defaultMessage": "In einem neuen Tab anmelden"
+  },
+  "expired.unsaved": {
+    "defaultMessage": "Deine letzten Änderungen sind nur auf dieser Seite: Lass sie geöffnet. Melde dich in einem anderen Tab an und komm hierher zurück, dann werden sie gespeichert."
   }
 }
