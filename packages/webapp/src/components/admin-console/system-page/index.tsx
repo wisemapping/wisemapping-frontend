@@ -40,6 +40,7 @@ import AssessmentIcon from '@mui/icons-material/Assessment';
 import QueryStatsIcon from '@mui/icons-material/QueryStats';
 import Button from '@mui/material/Button';
 import Tooltip from '@mui/material/Tooltip';
+import { formatDuration } from '../shared/formatDuration';
 import { SectionHeader } from '../styled';
 import { InfoCard, InfoCards, StatTile } from './styled';
 
@@ -101,39 +102,6 @@ const SystemInformation = (): ReactElement => {
       minimumFractionDigits: 1,
       maximumFractionDigits: 1,
     });
-
-  const formatUptime = (uptime: number): string => {
-    const seconds = Math.floor(uptime / 1000);
-    const minutes = Math.floor(seconds / 60);
-    const hours = Math.floor(minutes / 60);
-    const days = Math.floor(hours / 24);
-
-    const parts: [number, string][] =
-      days > 0
-        ? [
-            [days, 'day'],
-            [hours % 24, 'hour'],
-            [minutes % 60, 'minute'],
-          ]
-        : hours > 0
-          ? [
-              [hours, 'hour'],
-              [minutes % 60, 'minute'],
-            ]
-          : minutes > 0
-            ? [
-                [minutes, 'minute'],
-                [seconds % 60, 'second'],
-              ]
-            : [[seconds, 'second']];
-    // 2d 3h 4m in English.
-    return intl.formatList(
-      parts.map(([value, unit]) =>
-        intl.formatNumber(value, { style: 'unit', unit, unitDisplay: 'narrow' }),
-      ),
-      { type: 'unit', style: 'narrow' },
-    );
-  };
 
   const formatDate = (timestamp: number): string => date(timestamp).format('LLL');
 
@@ -480,7 +448,9 @@ const SystemInformation = (): ReactElement => {
                           defaultMessage: 'Uptime',
                         })}
                       </Typography>
-                      <Typography variant="body2">{formatUptime(systemInfo.jvm.uptime)}</Typography>
+                      <Typography variant="body2">
+                        {formatDuration(intl, systemInfo.jvm.uptime)}
+                      </Typography>
                     </Box>
                     <Box>
                       <Typography

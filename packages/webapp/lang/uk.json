@@ -1088,6 +1088,132 @@
   "admin.menu.maps": {
     "defaultMessage": "Карти"
   },
+  "admin.menu.jobs": {
+    "defaultMessage": "Завдання"
+  },
+  "admin.jobs.title": {
+    "defaultMessage": "Заплановані завдання"
+  },
+  "admin.jobs.all": {
+    "defaultMessage": "Усі завдання"
+  },
+  "admin.jobs.confirm.title": {
+    "defaultMessage": "Запустити це завдання зараз?"
+  },
+  "admin.jobs.disabled": {
+    "defaultMessage": "Вимкнено"
+  },
+  "admin.jobs.error": {
+    "defaultMessage": "Не вдалося завантажити завдання"
+  },
+  "admin.jobs.start-error": {
+    "defaultMessage": "Завдання не запущено. Можливо, воно вже виконується."
+  },
+  "admin.jobs.history": {
+    "defaultMessage": "Історія запусків"
+  },
+  "admin.jobs.never": {
+    "defaultMessage": "Ніколи"
+  },
+  "admin.jobs.no-runs": {
+    "defaultMessage": "Запусків ще немає"
+  },
+  "admin.jobs.run-now": {
+    "defaultMessage": "Запустити зараз"
+  },
+  "admin.jobs.name.spam-detection": {
+    "defaultMessage": "Виявлення спаму"
+  },
+  "admin.jobs.name.spam-user-suspension": {
+    "defaultMessage": "Блокування спам-акаунтів"
+  },
+  "admin.jobs.name.inactive-user-suspension": {
+    "defaultMessage": "Блокування неактивних акаунтів"
+  },
+  "admin.jobs.name.inactive-mindmap-migration": {
+    "defaultMessage": "Архівація неактивних карт"
+  },
+  "admin.jobs.name.history-cleanup": {
+    "defaultMessage": "Очищення історії"
+  },
+  "admin.jobs.description.spam-detection": {
+    "defaultMessage": "Перевіряє ще не перевірені публічні карти та позначає спам."
+  },
+  "admin.jobs.description.spam-user-suspension": {
+    "defaultMessage": "Блокує нещодавні акаунти з кількома спам-картами або з переважанням спаму серед публічних карт."
+  },
+  "admin.jobs.description.inactive-user-suspension": {
+    "defaultMessage": "Блокує акаунти, якими не користуються роками."
+  },
+  "admin.jobs.description.inactive-mindmap-migration": {
+    "defaultMessage": "Переносить до архіву карти акаунтів, заблокованих через неактивність."
+  },
+  "admin.jobs.description.history-cleanup": {
+    "defaultMessage": "Видаляє старі версії з історії карт."
+  },
+  "admin.jobs.result.spam-detection": {
+    "defaultMessage": "Позначено як спам: {changed}. Перевірено карт: {processed}."
+  },
+  "admin.jobs.result.spam-user-suspension": {
+    "defaultMessage": "Заблоковано акаунтів: {changed}"
+  },
+  "admin.jobs.result.inactive-user-suspension": {
+    "defaultMessage": "Заблоковано акаунтів: {changed}. Перевірено акаунтів: {processed}."
+  },
+  "admin.jobs.result.inactive-mindmap-migration": {
+    "defaultMessage": "Архівовано карт: {changed}. Перевірено акаунтів: {processed}."
+  },
+  "admin.jobs.result.history-cleanup": {
+    "defaultMessage": "Видалено версій: {changed}"
+  },
+  "admin.jobs.status.queued": {
+    "defaultMessage": "Очікує"
+  },
+  "admin.jobs.status.running": {
+    "defaultMessage": "Виконується"
+  },
+  "admin.jobs.status.succeeded": {
+    "defaultMessage": "Завершено"
+  },
+  "admin.jobs.status.failed": {
+    "defaultMessage": "Помилка"
+  },
+  "admin.jobs.status.interrupted": {
+    "defaultMessage": "Перервано"
+  },
+  "admin.jobs.trigger.schedule": {
+    "defaultMessage": "Розклад"
+  },
+  "admin.jobs.trigger.startup": {
+    "defaultMessage": "Запуск сервера"
+  },
+  "admin.jobs.trigger.manual": {
+    "defaultMessage": "Адміністратор"
+  },
+  "admin.jobs.table.job": {
+    "defaultMessage": "Завдання"
+  },
+  "admin.jobs.table.next-run": {
+    "defaultMessage": "Наступний запуск"
+  },
+  "admin.jobs.table.last-run": {
+    "defaultMessage": "Останній запуск"
+  },
+  "admin.jobs.table.started": {
+    "defaultMessage": "Початок"
+  },
+  "admin.jobs.table.duration": {
+    "defaultMessage": "Тривалість"
+  },
+  "admin.jobs.table.trigger": {
+    "defaultMessage": "Ким запущено"
+  },
+  "admin.jobs.table.status": {
+    "defaultMessage": "Статус"
+  },
+  "admin.jobs.table.result": {
+    "defaultMessage": "Результат"
+  },
   "admin.menu.system": {
     "defaultMessage": "Система"
   },

@@ -1088,6 +1088,132 @@
   "admin.menu.maps": {
     "defaultMessage": "Cartes"
   },
+  "admin.menu.jobs": {
+    "defaultMessage": "Tâches"
+  },
+  "admin.jobs.title": {
+    "defaultMessage": "Tâches planifiées"
+  },
+  "admin.jobs.all": {
+    "defaultMessage": "Toutes les tâches"
+  },
+  "admin.jobs.confirm.title": {
+    "defaultMessage": "Exécuter cette tâche maintenant ?"
+  },
+  "admin.jobs.disabled": {
+    "defaultMessage": "Désactivée"
+  },
+  "admin.jobs.error": {
+    "defaultMessage": "Impossible de charger les tâches"
+  },
+  "admin.jobs.start-error": {
+    "defaultMessage": "La tâche n’a pas été lancée. Elle est peut-être déjà en cours."
+  },
+  "admin.jobs.history": {
+    "defaultMessage": "Historique des exécutions"
+  },
+  "admin.jobs.never": {
+    "defaultMessage": "Jamais"
+  },
+  "admin.jobs.no-runs": {
+    "defaultMessage": "Aucune exécution pour le moment"
+  },
+  "admin.jobs.run-now": {
+    "defaultMessage": "Exécuter maintenant"
+  },
+  "admin.jobs.name.spam-detection": {
+    "defaultMessage": "Détection du spam"
+  },
+  "admin.jobs.name.spam-user-suspension": {
+    "defaultMessage": "Suspension des comptes de spam"
+  },
+  "admin.jobs.name.inactive-user-suspension": {
+    "defaultMessage": "Suspension des comptes inactifs"
+  },
+  "admin.jobs.name.inactive-mindmap-migration": {
+    "defaultMessage": "Archivage des cartes inactives"
+  },
+  "admin.jobs.name.history-cleanup": {
+    "defaultMessage": "Nettoyage de l’historique"
+  },
+  "admin.jobs.description.spam-detection": {
+    "defaultMessage": "Vérifie les cartes publiques pas encore vérifiées et marque celles qui sont du spam."
+  },
+  "admin.jobs.description.spam-user-suspension": {
+    "defaultMessage": "Suspend les comptes récents ayant plusieurs cartes de spam, ou une majorité de spam parmi leurs cartes publiques."
+  },
+  "admin.jobs.description.inactive-user-suspension": {
+    "defaultMessage": "Suspend les comptes inutilisés depuis des années."
+  },
+  "admin.jobs.description.inactive-mindmap-migration": {
+    "defaultMessage": "Déplace vers l’archive les cartes des comptes suspendus pour inactivité."
+  },
+  "admin.jobs.description.history-cleanup": {
+    "defaultMessage": "Supprime les anciennes versions de l’historique des cartes."
+  },
+  "admin.jobs.result.spam-detection": {
+    "defaultMessage": "Marquées comme spam : {changed}. Cartes vérifiées : {processed}."
+  },
+  "admin.jobs.result.spam-user-suspension": {
+    "defaultMessage": "Comptes suspendus : {changed}"
+  },
+  "admin.jobs.result.inactive-user-suspension": {
+    "defaultMessage": "Comptes suspendus : {changed}. Comptes vérifiés : {processed}."
+  },
+  "admin.jobs.result.inactive-mindmap-migration": {
+    "defaultMessage": "Cartes archivées : {changed}. Comptes vérifiés : {processed}."
+  },
+  "admin.jobs.result.history-cleanup": {
+    "defaultMessage": "Versions supprimées : {changed}"
+  },
+  "admin.jobs.status.queued": {
+    "defaultMessage": "En attente"
+  },
+  "admin.jobs.status.running": {
+    "defaultMessage": "En cours"
+  },
+  "admin.jobs.status.succeeded": {
+    "defaultMessage": "Terminée"
+  },
+  "admin.jobs.status.failed": {
+    "defaultMessage": "Échouée"
+  },
+  "admin.jobs.status.interrupted": {
+    "defaultMessage": "Interrompue"
+  },
+  "admin.jobs.trigger.schedule": {
+    "defaultMessage": "Planification"
+  },
+  "admin.jobs.trigger.startup": {
+    "defaultMessage": "Démarrage du serveur"
+  },
+  "admin.jobs.trigger.manual": {
+    "defaultMessage": "Administrateur"
+  },
+  "admin.jobs.table.job": {
+    "defaultMessage": "Tâche"
+  },
+  "admin.jobs.table.next-run": {
+    "defaultMessage": "Prochaine exécution"
+  },
+  "admin.jobs.table.last-run": {
+    "defaultMessage": "Dernière exécution"
+  },
+  "admin.jobs.table.started": {
+    "defaultMessage": "Début"
+  },
+  "admin.jobs.table.duration": {
+    "defaultMessage": "Durée"
+  },
+  "admin.jobs.table.trigger": {
+    "defaultMessage": "Lancée par"
+  },
+  "admin.jobs.table.status": {
+    "defaultMessage": "État"
+  },
+  "admin.jobs.table.result": {
+    "defaultMessage": "Résultat"
+  },
   "admin.menu.system": {
     "defaultMessage": "Système"
   },

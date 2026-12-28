@@ -26,11 +26,61 @@ import {
   AdminClientInterface,
   SystemInfo,
   SystemHealth,
+  AdminJob,
+  AdminJobRun,
+  AdminJobRunsParams,
+  AdminJobRunsResponse,
 } from '../admin-client';
 import { AuthenticationType } from '..';
 import { appLogger as log } from '../../../utils/logger';
 
+const JOB_IDS = [
+  'spam-detection',
+  'spam-user-suspension',
+  'inactive-user-suspension',
+  'inactive-mindmap-migration',
+  'history-cleanup',
+];
+
+// How long a job started in the mock runs.
+const MOCK_JOB_MS = 2000;
+
 class MockAdminClient implements AdminClientInterface {
+  /** The last one first. */
+  private jobRuns: AdminJobRun[] = [
+    {
+      id: 3,
+      jobId: 'spam-detection',
+      status: 'SUCCEEDED',
+      trigger: 'SCHEDULE',
+      requestedAt: '2026-01-03T00:00:00Z',
+      startedAt: '2026-01-03T00:00:00Z',
+      durationMs: 189000,
+      itemsProcessed: 1240,
+      itemsChanged: 37,
+    },
+    {
+      id: 2,
+      jobId: 'history-cleanup',
+      status: 'FAILED',
+      trigger: 'MANUAL',
+      requestedAt: '2026-01-02T12:00:00Z',
+      startedAt: '2026-01-02T12:00:00Z',
+      durationMs: 850,
+      errorMessage: 'Database connection failed',
+    },
+    {
+      id: 1,
+      jobId: 'spam-user-suspension',
+      status: 'SUCCEEDED',
+      trigger: 'SCHEDULE',
+      requestedAt: '2026-01-01T21:00:00Z',
+      startedAt: '2026-01-01T21:00:00Z',
+      durationMs: 4200,
+      itemsChanged: 5,
+    },
+  ];
+
   private adminUsers: AdminUser[] = [
     {
       id: 1,
@@ -755,6 +805,69 @@ class MockAdminClient implements AdminClientInterface {
       memory: 'UP',
       memoryUsagePercent: 50.0,
     });
+  }
+
+  /** What a run started here is by now. */
+  private settledRuns(): AdminJobRun[] {
+    this.jobRuns = this.jobRuns.map((run) =>
+      run.status === 'RUNNING' && Date.now() - Date.parse(run.requestedAt) >= MOCK_JOB_MS
+        ? {
+            ...run,
+            status: 'SUCCEEDED',
+            durationMs: MOCK_JOB_MS,
+            itemsProcessed: 10,
+            itemsChanged: 1,
+          }
+        : run,
+    );
+    return this.jobRuns;
+  }
+
+  getAdminJobs(): Promise<AdminJob[]> {
+    const runs = this.settledRuns();
+    return Promise.resolve(
+      JOB_IDS.map((id) => {
+        const lastRun = runs.find((run) => run.jobId === id);
+        const enabled = id !== 'inactive-mindmap-migration';
+        return {
+          id,
+          enabled,
+          ...(enabled && { nextRun: '2027-01-01T00:00:00Z' }),
+          ...(lastRun && { lastRun }),
+        };
+      }),
+    );
+  }
+
+  getAdminJobRuns({ jobId, page, pageSize }: AdminJobRunsParams): Promise<AdminJobRunsResponse> {
+    const runs = this.settledRuns().filter((run) => !jobId || run.jobId === jobId);
+    const totalPages = Math.ceil(runs.length / pageSize);
+    return Promise.resolve({
+      data: runs.slice(page * pageSize, (page + 1) * pageSize),
+      page,
+      pageSize,
+      totalElements: runs.length,
+      totalPages,
+      hasNext: page < totalPages - 1,
+      hasPrevious: page > 0,
+    });
+  }
+
+  startAdminJob(jobId: string): Promise<AdminJobRun> {
+    if (this.settledRuns().some((run) => run.jobId === jobId && run.status === 'RUNNING')) {
+      return Promise.reject(new Error(`Job ${jobId} is running already`));
+    }
+    const now = new Date().toISOString();
+    const run: AdminJobRun = {
+      id: this.jobRuns.length + 1,
+      jobId,
+      status: 'RUNNING',
+      trigger: 'MANUAL',
+      requestedAt: now,
+      startedAt: now,
+    };
+    this.jobRuns = [run, ...this.jobRuns];
+    return Promise.resolve(run);
   }
 
   updateUserSuspension(

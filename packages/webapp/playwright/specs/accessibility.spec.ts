@@ -49,6 +49,7 @@ const PAGES: {
   },
   { name: 'Maps', path: '/c/maps', ready: 'tbody tr >> nth=9' },
   { name: 'Admin accounts', path: '/c/admin/accounts', ready: '.MuiTableBody-root' },
+  { name: 'Admin jobs', path: '/c/admin/jobs', ready: '#job-filter-label' },
 ];
 
 for (const mode of ['light', 'dark'] as const) {

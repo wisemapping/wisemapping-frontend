@@ -947,6 +947,132 @@
   "admin.menu.maps": {
     "defaultMessage": "الخرائط"
   },
+  "admin.menu.jobs": {
+    "defaultMessage": "المهام"
+  },
+  "admin.jobs.title": {
+    "defaultMessage": "المهام المجدولة"
+  },
+  "admin.jobs.all": {
+    "defaultMessage": "كل المهام"
+  },
+  "admin.jobs.confirm.title": {
+    "defaultMessage": "هل تريد تشغيل هذه المهمة الآن؟"
+  },
+  "admin.jobs.disabled": {
+    "defaultMessage": "معطّلة"
+  },
+  "admin.jobs.error": {
+    "defaultMessage": "تعذّر تحميل المهام"
+  },
+  "admin.jobs.start-error": {
+    "defaultMessage": "لم تبدأ المهمة. ربما تكون قيد التشغيل بالفعل."
+  },
+  "admin.jobs.history": {
+    "defaultMessage": "سجل عمليات التشغيل"
+  },
+  "admin.jobs.never": {
+    "defaultMessage": "أبدًا"
+  },
+  "admin.jobs.no-runs": {
+    "defaultMessage": "لا توجد عمليات تشغيل بعد"
+  },
+  "admin.jobs.run-now": {
+    "defaultMessage": "تشغيل الآن"
+  },
+  "admin.jobs.name.spam-detection": {
+    "defaultMessage": "كشف المحتوى المزعج"
+  },
+  "admin.jobs.name.spam-user-suspension": {
+    "defaultMessage": "تعليق حسابات المحتوى المزعج"
+  },
+  "admin.jobs.name.inactive-user-suspension": {
+    "defaultMessage": "تعليق الحسابات غير النشطة"
+  },
+  "admin.jobs.name.inactive-mindmap-migration": {
+    "defaultMessage": "أرشفة الخرائط غير النشطة"
+  },
+  "admin.jobs.name.history-cleanup": {
+    "defaultMessage": "تنظيف السجل"
+  },
+  "admin.jobs.description.spam-detection": {
+    "defaultMessage": "تفحص الخرائط العامة التي لم تُفحص بعد وتضع علامة على المزعج منها."
+  },
+  "admin.jobs.description.spam-user-suspension": {
+    "defaultMessage": "تعلّق الحسابات الحديثة التي لديها عدة خرائط مزعجة، أو التي معظم خرائطها العامة مزعجة."
+  },
+  "admin.jobs.description.inactive-user-suspension": {
+    "defaultMessage": "تعلّق الحسابات غير المستخدمة منذ سنوات."
+  },
+  "admin.jobs.description.inactive-mindmap-migration": {
+    "defaultMessage": "تنقل خرائط الحسابات المعلّقة لعدم النشاط إلى الأرشيف."
+  },
+  "admin.jobs.description.history-cleanup": {
+    "defaultMessage": "تحذف الإصدارات القديمة من سجل الخرائط."
+  },
+  "admin.jobs.result.spam-detection": {
+    "defaultMessage": "تم تمييزها كمحتوى مزعج: {changed}. الخرائط المفحوصة: {processed}."
+  },
+  "admin.jobs.result.spam-user-suspension": {
+    "defaultMessage": "الحسابات المعلّقة: {changed}"
+  },
+  "admin.jobs.result.inactive-user-suspension": {
+    "defaultMessage": "الحسابات المعلّقة: {changed}. الحسابات المفحوصة: {processed}."
+  },
+  "admin.jobs.result.inactive-mindmap-migration": {
+    "defaultMessage": "الخرائط المؤرشفة: {changed}. الحسابات المفحوصة: {processed}."
+  },
+  "admin.jobs.result.history-cleanup": {
+    "defaultMessage": "الإصدارات المحذوفة: {changed}"
+  },
+  "admin.jobs.status.queued": {
+    "defaultMessage": "في الانتظار"
+  },
+  "admin.jobs.status.running": {
+    "defaultMessage": "قيد التشغيل"
+  },
+  "admin.jobs.status.succeeded": {
+    "defaultMessage": "اكتملت"
+  },
+  "admin.jobs.status.failed": {
+    "defaultMessage": "فشلت"
+  },
+  "admin.jobs.status.interrupted": {
+    "defaultMessage": "توقفت"
+  },
+  "admin.jobs.trigger.schedule": {
+    "defaultMessage": "الجدول الزمني"
+  },
+  "admin.jobs.trigger.startup": {
+    "defaultMessage": "بدء تشغيل الخادم"
+  },
+  "admin.jobs.trigger.manual": {
+    "defaultMessage": "المسؤول"
+  },
+  "admin.jobs.table.job": {
+    "defaultMessage": "المهمة"
+  },
+  "admin.jobs.table.next-run": {
+    "defaultMessage": "التشغيل التالي"
+  },
+  "admin.jobs.table.last-run": {
+    "defaultMessage": "آخر تشغيل"
+  },
+  "admin.jobs.table.started": {
+    "defaultMessage": "البداية"
+  },
+  "admin.jobs.table.duration": {
+    "defaultMessage": "المدة"
+  },
+  "admin.jobs.table.trigger": {
+    "defaultMessage": "بدأها"
+  },
+  "admin.jobs.table.status": {
+    "defaultMessage": "الحالة"
+  },
+  "admin.jobs.table.result": {
+    "defaultMessage": "النتيجة"
+  },
   "admin.menu.system": {
     "defaultMessage": "النظام"
   },
