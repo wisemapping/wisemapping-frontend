@@ -1,5 +1,7 @@
 // The map each chapter starts from. The chapters record on their own, in parallel, so each one
 // starts where the previous one left the map.
+export const title = 'Trip to Japan';
+
 export const buildMaps = (word) => {
   const topic = (id, text, order, children = [], inner = '', attrs = '') =>
     `<topic id="${id}" text="${word(text)}" order="${order}" position="0,0" ${attrs}>${inner}${children.join('')}</topic>`;
