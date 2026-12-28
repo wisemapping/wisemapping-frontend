@@ -136,12 +136,12 @@ const loadMapFor = (pageMode: PageModeType, bootstrap: boolean) => {
           editorMode: 'showcase',
           mapMetadata: {
             id: mapId,
-            title: 'What is WiseMapping ?',
+            title: 'Welcome',
             creatorFullName: 'Paulo Gustavo Veiga',
-            jsonProps: '{ "zoom": 0.8 }',
+            jsonProps: '{ "zoom": 1.2 }',
             role: 'owner' as const,
           },
-          zoom: 0.8,
+          zoom: 1.2,
         });
         result = createJsonResponse(value);
         break;

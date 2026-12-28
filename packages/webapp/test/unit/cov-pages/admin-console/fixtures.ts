@@ -96,4 +96,7 @@ export const buildAdminClient = (): MockAdminClient => ({
   getAdminMapXml: jest.fn().mockResolvedValue(''),
   getSystemInfo: jest.fn(),
   getSystemHealth: jest.fn(),
+  getAdminJobs: jest.fn().mockResolvedValue([]),
+  getAdminJobRuns: jest.fn().mockResolvedValue(page([])),
+  startAdminJob: jest.fn().mockResolvedValue({}),
 });

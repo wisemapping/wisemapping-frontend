@@ -68,9 +68,6 @@
   "action.print": {
     "defaultMessage": "Друк"
   },
-  "action.publish": {
-    "defaultMessage": "Опублікувати"
-  },
   "action.rename": {
     "defaultMessage": "Перейменувати"
   },
@@ -517,30 +514,6 @@
   },
   "menu.signout": {
     "defaultMessage": "Вийти"
-  },
-  "publish.checkbox": {
-    "defaultMessage": "Увімкнути публічне спільне використання"
-  },
-  "publish.copied": {
-    "defaultMessage": "Скопійовано в буфер обміну!"
-  },
-  "publish.description": {
-    "defaultMessage": "Зробіть карту публічною. Її зможе переглядати будь-хто, хто має посилання."
-  },
-  "publish.embedded": {
-    "defaultMessage": "Вбудована"
-  },
-  "publish.embedded-msg": {
-    "defaultMessage": "Натисніть на код, щоб скопіювати його в буфер обміну:"
-  },
-  "publish.public-url": {
-    "defaultMessage": "Публічне посилання"
-  },
-  "publish.public-url-msg": {
-    "defaultMessage": "Натисніть на посилання, щоб скопіювати його в буфер обміну:"
-  },
-  "publish.title": {
-    "defaultMessage": "Опублікувати"
   },
   "registation.success-title": {
     "defaultMessage": "Успішна реєстрація | WiseMapping"
@@ -1118,6 +1091,132 @@
   "admin.menu.maps": {
     "defaultMessage": "Карти"
   },
+  "admin.menu.jobs": {
+    "defaultMessage": "Завдання"
+  },
+  "admin.jobs.title": {
+    "defaultMessage": "Заплановані завдання"
+  },
+  "admin.jobs.all": {
+    "defaultMessage": "Усі завдання"
+  },
+  "admin.jobs.confirm.title": {
+    "defaultMessage": "Запустити це завдання зараз?"
+  },
+  "admin.jobs.disabled": {
+    "defaultMessage": "Вимкнено"
+  },
+  "admin.jobs.error": {
+    "defaultMessage": "Не вдалося завантажити завдання"
+  },
+  "admin.jobs.start-error": {
+    "defaultMessage": "Завдання не запущено. Можливо, воно вже виконується."
+  },
+  "admin.jobs.history": {
+    "defaultMessage": "Історія запусків"
+  },
+  "admin.jobs.never": {
+    "defaultMessage": "Ніколи"
+  },
+  "admin.jobs.no-runs": {
+    "defaultMessage": "Запусків ще немає"
+  },
+  "admin.jobs.run-now": {
+    "defaultMessage": "Запустити зараз"
+  },
+  "admin.jobs.name.spam-detection": {
+    "defaultMessage": "Виявлення спаму"
+  },
+  "admin.jobs.name.spam-user-suspension": {
+    "defaultMessage": "Блокування спам-акаунтів"
+  },
+  "admin.jobs.name.inactive-user-suspension": {
+    "defaultMessage": "Блокування неактивних акаунтів"
+  },
+  "admin.jobs.name.inactive-mindmap-migration": {
+    "defaultMessage": "Архівація неактивних карт"
+  },
+  "admin.jobs.name.history-cleanup": {
+    "defaultMessage": "Очищення історії"
+  },
+  "admin.jobs.description.spam-detection": {
+    "defaultMessage": "Перевіряє ще не перевірені публічні карти та позначає спам."
+  },
+  "admin.jobs.description.spam-user-suspension": {
+    "defaultMessage": "Блокує нещодавні акаунти з кількома спам-картами або з переважанням спаму серед публічних карт."
+  },
+  "admin.jobs.description.inactive-user-suspension": {
+    "defaultMessage": "Блокує акаунти, якими не користуються роками."
+  },
+  "admin.jobs.description.inactive-mindmap-migration": {
+    "defaultMessage": "Переносить до архіву карти акаунтів, заблокованих через неактивність."
+  },
+  "admin.jobs.description.history-cleanup": {
+    "defaultMessage": "Видаляє старі версії з історії карт."
+  },
+  "admin.jobs.result.spam-detection": {
+    "defaultMessage": "Позначено як спам: {changed}. Перевірено карт: {processed}."
+  },
+  "admin.jobs.result.spam-user-suspension": {
+    "defaultMessage": "Заблоковано акаунтів: {changed}"
+  },
+  "admin.jobs.result.inactive-user-suspension": {
+    "defaultMessage": "Заблоковано акаунтів: {changed}. Перевірено акаунтів: {processed}."
+  },
+  "admin.jobs.result.inactive-mindmap-migration": {
+    "defaultMessage": "Архівовано карт: {changed}. Перевірено акаунтів: {processed}."
+  },
+  "admin.jobs.result.history-cleanup": {
+    "defaultMessage": "Видалено версій: {changed}"
+  },
+  "admin.jobs.status.queued": {
+    "defaultMessage": "Очікує"
+  },
+  "admin.jobs.status.running": {
+    "defaultMessage": "Виконується"
+  },
+  "admin.jobs.status.succeeded": {
+    "defaultMessage": "Завершено"
+  },
+  "admin.jobs.status.failed": {
+    "defaultMessage": "Помилка"
+  },
+  "admin.jobs.status.interrupted": {
+    "defaultMessage": "Перервано"
+  },
+  "admin.jobs.trigger.schedule": {
+    "defaultMessage": "Розклад"
+  },
+  "admin.jobs.trigger.startup": {
+    "defaultMessage": "Запуск сервера"
+  },
+  "admin.jobs.trigger.manual": {
+    "defaultMessage": "Адміністратор"
+  },
+  "admin.jobs.table.job": {
+    "defaultMessage": "Завдання"
+  },
+  "admin.jobs.table.next-run": {
+    "defaultMessage": "Наступний запуск"
+  },
+  "admin.jobs.table.last-run": {
+    "defaultMessage": "Останній запуск"
+  },
+  "admin.jobs.table.started": {
+    "defaultMessage": "Початок"
+  },
+  "admin.jobs.table.duration": {
+    "defaultMessage": "Тривалість"
+  },
+  "admin.jobs.table.trigger": {
+    "defaultMessage": "Ким запущено"
+  },
+  "admin.jobs.table.status": {
+    "defaultMessage": "Статус"
+  },
+  "admin.jobs.table.result": {
+    "defaultMessage": "Результат"
+  },
   "admin.menu.system": {
     "defaultMessage": "Система"
   },
@@ -1649,6 +1748,36 @@
   "share.people-with-access": {
     "defaultMessage": "Люди з доступом"
   },
+  "share.access-link": {
+    "defaultMessage": "Усі, хто має посилання"
+  },
+  "share.access-link-help": {
+    "defaultMessage": "Переглядати карту може будь-хто, хто має посилання, без входу в систему."
+  },
+  "share.access-restricted": {
+    "defaultMessage": "Обмежений"
+  },
+  "share.access-restricted-help": {
+    "defaultMessage": "Відкрити карту можуть лише люди з доступом."
+  },
+  "share.access-title": {
+    "defaultMessage": "Загальний доступ"
+  },
+  "share.copied": {
+    "defaultMessage": "Скопійовано в буфер обміну!"
+  },
+  "share.embed": {
+    "defaultMessage": "Вбудувати"
+  },
+  "share.embed-msg": {
+    "defaultMessage": "Натисніть на код, щоб скопіювати його в буфер обміну:"
+  },
+  "share.link": {
+    "defaultMessage": "Посилання"
+  },
+  "share.link-msg": {
+    "defaultMessage": "Натисніть на посилання, щоб скопіювати його в буфер обміну:"
+  },
   "info.subtitle": {
     "defaultMessage": "Відомості про цю карту та людей, які над нею працюють."
   },
@@ -1717,5 +1846,101 @@
   },
   "expired.unsaved": {
     "defaultMessage": "Останні зміни є лише на цій сторінці: не закривайте її. Увійдіть в іншій вкладці й поверніться сюди — зміни буде збережено."
+  },
+  "welcome-map.center": {
+    "defaultMessage": "Ласкаво просимо до WiseMapping"
+  },
+  "welcome-map.start": {
+    "defaultMessage": "Почніть тут"
+  },
+  "welcome-map.open": {
+    "defaultMessage": "Відкрийте свою першу карту"
+  },
+  "welcome-map.edit": {
+    "defaultMessage": "Двічі клацніть тему, щоб змінити її"
+  },
+  "welcome-map.sibling": {
+    "defaultMessage": "Натисніть Enter, щоб додати тему поруч"
+  },
+  "welcome-map.child": {
+    "defaultMessage": "Натисніть Tab, щоб додати підтему"
+  },
+  "welcome-map.drag": {
+    "defaultMessage": "Перетягніть тему, щоб перемістити її"
+  },
+  "welcome-map.style": {
+    "defaultMessage": "Оформте по-своєму"
+  },
+  "welcome-map.colors": {
+    "defaultMessage": "Теми оформлення, кольори й форми"
+  },
+  "welcome-map.icons": {
+    "defaultMessage": "Значки та емодзі"
+  },
+  "welcome-map.note": {
+    "defaultMessage": "Додавайте нотатки"
+  },
+  "welcome-map.note-text": {
+    "defaultMessage": "Зберігайте подробиці в нотатці, щоб карту було легко читати. У нотатці можуть бути:"
+  },
+  "welcome-map.note-format": {
+    "defaultMessage": "Жирний шрифт, курсив і списки"
+  },
+  "welcome-map.note-links": {
+    "defaultMessage": "Посилання на вебсторінки"
+  },
+  "welcome-map.link": {
+    "defaultMessage": "Посилання на вебсторінки та інші карти"
+  },
+  "welcome-map.plan": {
+    "defaultMessage": "Плануйте роботу"
+  },
+  "welcome-map.tasks": {
+    "defaultMessage": "Перетворюйте теми на завдання"
+  },
+  "welcome-map.priority": {
+    "defaultMessage": "Задавайте пріоритет і термін"
+  },
+  "welcome-map.progress": {
+    "defaultMessage": "Стежте за прогресом усієї гілки"
+  },
+  "welcome-map.view": {
+    "defaultMessage": "Дивіться так, як зручно"
+  },
+  "welcome-map.present": {
+    "defaultMessage": "Показуйте на весь екран"
+  },
+  "welcome-map.outline": {
+    "defaultMessage": "Редагуйте як список (Ctrl/⌘ + O)"
+  },
+  "welcome-map.layout": {
+    "defaultMessage": "Вигляд карти, дерева або списку"
+  },
+  "welcome-map.find": {
+    "defaultMessage": "Знаходьте будь-яку тему (Ctrl/⌘ + F)"
+  },
+  "welcome-map.share": {
+    "defaultMessage": "Працюйте разом"
+  },
+  "welcome-map.invite": {
+    "defaultMessage": "Запрошуйте людей редагувати разом з вами"
+  },
+  "welcome-map.anyone": {
+    "defaultMessage": "Відкрийте перегляд усім, хто має посилання"
+  },
+  "welcome-map.embed": {
+    "defaultMessage": "Вбудуйте карту у свій сайт"
+  },
+  "welcome-map.files": {
+    "defaultMessage": "Імпорт та експорт"
+  },
+  "welcome-map.import": {
+    "defaultMessage": "Імпорт з XMind, FreeMind або MindManager"
+  },
+  "welcome-map.export": {
+    "defaultMessage": "Експорт у PDF, зображення або Markdown"
+  },
+  "welcome-map.history": {
+    "defaultMessage": "Повертайтеся до попередньої версії"
   }
 }

@@ -45,7 +45,7 @@
     "defaultMessage": "{current} из {total}"
   },
   "editor-tour.share.description": {
-    "defaultMessage": "Пригласите других просматривать или редактировать вашу карту. Рядом её также можно распечатать и опубликовать в интернете."
+    "defaultMessage": "Пригласите других просматривать или редактировать вашу карту или разрешите просмотр всем, у кого есть ссылка. Рядом её также можно распечатать."
   },
   "editor-tour.share.title": {
     "defaultMessage": "Поделитесь картой"
@@ -97,9 +97,6 @@
   },
   "appbar.tooltip-print": {
     "defaultMessage": "Печать"
-  },
-  "appbar.tooltip-publish": {
-    "defaultMessage": "Опубликовать"
   },
   "appbar.tooltip-redo": {
     "defaultMessage": "Повторить"

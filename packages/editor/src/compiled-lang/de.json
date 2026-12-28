@@ -83,12 +83,6 @@
       "value": "Drucken"
     }
   ],
-  "appbar.tooltip-publish": [
-    {
-      "type": 0,
-      "value": "Veröffentlichen"
-    }
-  ],
   "appbar.tooltip-redo": [
     {
       "type": 0,
@@ -674,7 +668,7 @@
   "editor-tour.share.description": [
     {
       "type": 0,
-      "value": "Lade andere ein, deine Mindmap anzusehen oder zu bearbeiten. Daneben kannst du sie auch drucken und im Web veröffentlichen."
+      "value": "Lade andere ein, deine Mindmap anzusehen oder zu bearbeiten, oder lass jeden mit dem Link sie ansehen. Daneben kannst du sie auch drucken."
     }
   ],
   "editor-tour.share.title": [

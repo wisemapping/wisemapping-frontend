@@ -26,9 +26,6 @@
   "appbar.tooltip-print": {
     "defaultMessage": "प्रिंट"
   },
-  "appbar.tooltip-publish": {
-    "defaultMessage": "प्रकाशित करें"
-  },
   "appbar.tooltip-redo": {
     "defaultMessage": "फिर से करें"
   },
@@ -111,7 +108,7 @@
     "defaultMessage": "{total} में से {current}"
   },
   "editor-tour.share.description": {
-    "defaultMessage": "दूसरों को अपना मैप देखने या संपादित करने के लिए आमंत्रित करें। इसके पास से आप इसे प्रिंट और वेब पर प्रकाशित भी कर सकते हैं।"
+    "defaultMessage": "दूसरों को अपना मैप देखने या संपादित करने के लिए आमंत्रित करें, या लिंक वाले किसी भी व्यक्ति को इसे देखने दें। इसके पास से आप इसे प्रिंट भी कर सकते हैं।"
   },
   "editor-tour.share.title": {
     "defaultMessage": "अपना मैप साझा करें"

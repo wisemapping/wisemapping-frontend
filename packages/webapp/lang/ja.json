@@ -68,9 +68,6 @@
   "action.print": {
     "defaultMessage": "印刷"
   },
-  "action.publish": {
-    "defaultMessage": "公開"
-  },
   "action.rename": {
     "defaultMessage": "名前を変更"
   },
@@ -514,30 +511,6 @@
   },
   "menu.signout": {
     "defaultMessage": "サインアウト"
-  },
-  "publish.checkbox": {
-    "defaultMessage": "公開共有を有効にする"
-  },
-  "publish.copied": {
-    "defaultMessage": "クリップボードにコピーしました！"
-  },
-  "publish.description": {
-    "defaultMessage": "マップを公開します。リンクを知っている人は誰でも閲覧できます。"
-  },
-  "publish.embedded": {
-    "defaultMessage": "埋め込み"
-  },
-  "publish.embedded-msg": {
-    "defaultMessage": "コードをクリックするとクリップボードにコピーされます："
-  },
-  "publish.public-url": {
-    "defaultMessage": "公開URL"
-  },
-  "publish.public-url-msg": {
-    "defaultMessage": "リンクをクリックするとクリップボードにコピーされます："
-  },
-  "publish.title": {
-    "defaultMessage": "公開"
   },
   "registation.success-title": {
     "defaultMessage": "登録成功 | WiseMapping"
@@ -1118,6 +1091,132 @@
   "admin.menu.maps": {
     "defaultMessage": "マップ"
   },
+  "admin.menu.jobs": {
+    "defaultMessage": "ジョブ"
+  },
+  "admin.jobs.title": {
+    "defaultMessage": "スケジュールされたジョブ"
+  },
+  "admin.jobs.all": {
+    "defaultMessage": "すべてのジョブ"
+  },
+  "admin.jobs.confirm.title": {
+    "defaultMessage": "このジョブを今すぐ実行しますか？"
+  },
+  "admin.jobs.disabled": {
+    "defaultMessage": "無効"
+  },
+  "admin.jobs.error": {
+    "defaultMessage": "ジョブを読み込めませんでした"
+  },
+  "admin.jobs.start-error": {
+    "defaultMessage": "ジョブを開始できませんでした。すでに実行中の可能性があります。"
+  },
+  "admin.jobs.history": {
+    "defaultMessage": "実行履歴"
+  },
+  "admin.jobs.never": {
+    "defaultMessage": "なし"
+  },
+  "admin.jobs.no-runs": {
+    "defaultMessage": "実行履歴はまだありません"
+  },
+  "admin.jobs.run-now": {
+    "defaultMessage": "今すぐ実行"
+  },
+  "admin.jobs.name.spam-detection": {
+    "defaultMessage": "スパムの検出"
+  },
+  "admin.jobs.name.spam-user-suspension": {
+    "defaultMessage": "スパムアカウントの停止"
+  },
+  "admin.jobs.name.inactive-user-suspension": {
+    "defaultMessage": "非アクティブなアカウントの停止"
+  },
+  "admin.jobs.name.inactive-mindmap-migration": {
+    "defaultMessage": "非アクティブなマップのアーカイブ"
+  },
+  "admin.jobs.name.history-cleanup": {
+    "defaultMessage": "履歴の整理"
+  },
+  "admin.jobs.description.spam-detection": {
+    "defaultMessage": "未確認の公開マップを確認し、スパムに印を付けます。"
+  },
+  "admin.jobs.description.spam-user-suspension": {
+    "defaultMessage": "複数のスパムマップがある、または公開マップの大半がスパムである最近のアカウントを停止します。"
+  },
+  "admin.jobs.description.inactive-user-suspension": {
+    "defaultMessage": "何年も使われていないアカウントを停止します。"
+  },
+  "admin.jobs.description.inactive-mindmap-migration": {
+    "defaultMessage": "非アクティブのため停止されたアカウントのマップをアーカイブに移動します。"
+  },
+  "admin.jobs.description.history-cleanup": {
+    "defaultMessage": "マップの履歴から古いバージョンを削除します。"
+  },
+  "admin.jobs.result.spam-detection": {
+    "defaultMessage": "スパムと判定: {changed}、確認したマップ: {processed}"
+  },
+  "admin.jobs.result.spam-user-suspension": {
+    "defaultMessage": "停止したアカウント: {changed}"
+  },
+  "admin.jobs.result.inactive-user-suspension": {
+    "defaultMessage": "停止したアカウント: {changed}、確認したアカウント: {processed}"
+  },
+  "admin.jobs.result.inactive-mindmap-migration": {
+    "defaultMessage": "アーカイブしたマップ: {changed}、確認したアカウント: {processed}"
+  },
+  "admin.jobs.result.history-cleanup": {
+    "defaultMessage": "削除したバージョン: {changed}"
+  },
+  "admin.jobs.status.queued": {
+    "defaultMessage": "待機中"
+  },
+  "admin.jobs.status.running": {
+    "defaultMessage": "実行中"
+  },
+  "admin.jobs.status.succeeded": {
+    "defaultMessage": "完了"
+  },
+  "admin.jobs.status.failed": {
+    "defaultMessage": "失敗"
+  },
+  "admin.jobs.status.interrupted": {
+    "defaultMessage": "中断"
+  },
+  "admin.jobs.trigger.schedule": {
+    "defaultMessage": "スケジュール"
+  },
+  "admin.jobs.trigger.startup": {
+    "defaultMessage": "サーバーの起動"
+  },
+  "admin.jobs.trigger.manual": {
+    "defaultMessage": "管理者"
+  },
+  "admin.jobs.table.job": {
+    "defaultMessage": "ジョブ"
+  },
+  "admin.jobs.table.next-run": {
+    "defaultMessage": "次回の実行"
+  },
+  "admin.jobs.table.last-run": {
+    "defaultMessage": "前回の実行"
+  },
+  "admin.jobs.table.started": {
+    "defaultMessage": "開始"
+  },
+  "admin.jobs.table.duration": {
+    "defaultMessage": "所要時間"
+  },
+  "admin.jobs.table.trigger": {
+    "defaultMessage": "実行者"
+  },
+  "admin.jobs.table.status": {
+    "defaultMessage": "状態"
+  },
+  "admin.jobs.table.result": {
+    "defaultMessage": "結果"
+  },
   "admin.menu.system": {
     "defaultMessage": "システム"
   },
@@ -1649,6 +1748,36 @@
   "share.people-with-access": {
     "defaultMessage": "アクセスできるユーザー"
   },
+  "share.access-link": {
+    "defaultMessage": "リンクを知っている全員"
+  },
+  "share.access-link-help": {
+    "defaultMessage": "リンクを知っている人は誰でも、ログインせずにマップを閲覧できます。"
+  },
+  "share.access-restricted": {
+    "defaultMessage": "制限付き"
+  },
+  "share.access-restricted-help": {
+    "defaultMessage": "アクセスできるユーザーのみがマップを開けます。"
+  },
+  "share.access-title": {
+    "defaultMessage": "一般的なアクセス"
+  },
+  "share.copied": {
+    "defaultMessage": "クリップボードにコピーしました！"
+  },
+  "share.embed": {
+    "defaultMessage": "埋め込み"
+  },
+  "share.embed-msg": {
+    "defaultMessage": "コードをクリックするとクリップボードにコピーされます："
+  },
+  "share.link": {
+    "defaultMessage": "リンク"
+  },
+  "share.link-msg": {
+    "defaultMessage": "リンクをクリックするとクリップボードにコピーされます："
+  },
   "info.subtitle": {
     "defaultMessage": "このマップと、作業しているユーザーの詳細です。"
   },
@@ -1717,5 +1846,101 @@
   },
   "expired.unsaved": {
     "defaultMessage": "最後の変更はこのページにしかありません。開いたままにしてください。別のタブでログインしてここに戻ると、保存されます。"
+  },
+  "welcome-map.center": {
+    "defaultMessage": "WiseMapping へようこそ"
+  },
+  "welcome-map.start": {
+    "defaultMessage": "ここから始めましょう"
+  },
+  "welcome-map.open": {
+    "defaultMessage": "最初のマップを開く"
+  },
+  "welcome-map.edit": {
+    "defaultMessage": "トピックをダブルクリックして編集"
+  },
+  "welcome-map.sibling": {
+    "defaultMessage": "Enter キーで隣にトピックを追加"
+  },
+  "welcome-map.child": {
+    "defaultMessage": "Tab キーで下にトピックを追加"
+  },
+  "welcome-map.drag": {
+    "defaultMessage": "トピックをドラッグして移動"
+  },
+  "welcome-map.style": {
+    "defaultMessage": "自分らしくデザイン"
+  },
+  "welcome-map.colors": {
+    "defaultMessage": "テーマ、色、形"
+  },
+  "welcome-map.icons": {
+    "defaultMessage": "アイコンと絵文字"
+  },
+  "welcome-map.note": {
+    "defaultMessage": "ノートを追加"
+  },
+  "welcome-map.note-text": {
+    "defaultMessage": "詳しい内容はノートに書いて、マップを読みやすく保ちましょう。ノートに書けるもの："
+  },
+  "welcome-map.note-format": {
+    "defaultMessage": "太字、斜体、リスト"
+  },
+  "welcome-map.note-links": {
+    "defaultMessage": "Web ページへのリンク"
+  },
+  "welcome-map.link": {
+    "defaultMessage": "Web ページや他のマップへのリンク"
+  },
+  "welcome-map.plan": {
+    "defaultMessage": "仕事を計画する"
+  },
+  "welcome-map.tasks": {
+    "defaultMessage": "トピックをタスクにする"
+  },
+  "welcome-map.priority": {
+    "defaultMessage": "優先度と期限を設定する"
+  },
+  "welcome-map.progress": {
+    "defaultMessage": "枝全体の進捗を見る"
+  },
+  "welcome-map.view": {
+    "defaultMessage": "好きな形で見る"
+  },
+  "welcome-map.present": {
+    "defaultMessage": "全画面でプレゼンテーション"
+  },
+  "welcome-map.outline": {
+    "defaultMessage": "アウトラインとして編集 (Ctrl/⌘ + O)"
+  },
+  "welcome-map.layout": {
+    "defaultMessage": "マップ、ツリー、リストのレイアウト"
+  },
+  "welcome-map.find": {
+    "defaultMessage": "トピックを検索 (Ctrl/⌘ + F)"
+  },
+  "welcome-map.share": {
+    "defaultMessage": "一緒に作業する"
+  },
+  "welcome-map.invite": {
+    "defaultMessage": "他の人を招待してリアルタイムで編集"
+  },
+  "welcome-map.anyone": {
+    "defaultMessage": "リンクを知っている全員に閲覧を許可"
+  },
+  "welcome-map.embed": {
+    "defaultMessage": "Web サイトに埋め込む"
+  },
+  "welcome-map.files": {
+    "defaultMessage": "取り込みと書き出し"
+  },
+  "welcome-map.import": {
+    "defaultMessage": "XMind、FreeMind、MindManager からインポート"
+  },
+  "welcome-map.export": {
+    "defaultMessage": "PDF、画像、Markdown にエクスポート"
+  },
+  "welcome-map.history": {
+    "defaultMessage": "以前のバージョンに戻す"
   }
 }

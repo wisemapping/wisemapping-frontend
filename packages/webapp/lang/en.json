@@ -119,9 +119,6 @@
   "action.print": {
     "defaultMessage": "Print"
   },
-  "action.publish": {
-    "defaultMessage": "Publish"
-  },
   "action.rename": {
     "defaultMessage": "Rename"
   },
@@ -413,6 +410,129 @@
   "admin.filter.all": {
     "defaultMessage": "All"
   },
+  "admin.jobs.all": {
+    "defaultMessage": "All jobs"
+  },
+  "admin.jobs.confirm.title": {
+    "defaultMessage": "Run this job now?"
+  },
+  "admin.jobs.description.history-cleanup": {
+    "defaultMessage": "Deletes old versions from the history of the maps."
+  },
+  "admin.jobs.description.inactive-mindmap-migration": {
+    "defaultMessage": "Moves the maps of the accounts suspended for inactivity to the archive."
+  },
+  "admin.jobs.description.inactive-user-suspension": {
+    "defaultMessage": "Suspends the accounts not used for years."
+  },
+  "admin.jobs.description.spam-detection": {
+    "defaultMessage": "Checks the public maps not checked yet and marks the ones that are spam."
+  },
+  "admin.jobs.description.spam-user-suspension": {
+    "defaultMessage": "Suspends the recent accounts with several spam maps, or with mostly spam among their public ones."
+  },
+  "admin.jobs.disabled": {
+    "defaultMessage": "Disabled"
+  },
+  "admin.jobs.error": {
+    "defaultMessage": "Failed to load the jobs"
+  },
+  "admin.jobs.history": {
+    "defaultMessage": "Run history"
+  },
+  "admin.jobs.name.history-cleanup": {
+    "defaultMessage": "History cleanup"
+  },
+  "admin.jobs.name.inactive-mindmap-migration": {
+    "defaultMessage": "Archive of inactive maps"
+  },
+  "admin.jobs.name.inactive-user-suspension": {
+    "defaultMessage": "Suspension of inactive accounts"
+  },
+  "admin.jobs.name.spam-detection": {
+    "defaultMessage": "Spam detection"
+  },
+  "admin.jobs.name.spam-user-suspension": {
+    "defaultMessage": "Suspension of spam accounts"
+  },
+  "admin.jobs.never": {
+    "defaultMessage": "Never"
+  },
+  "admin.jobs.no-runs": {
+    "defaultMessage": "No runs yet"
+  },
+  "admin.jobs.result.history-cleanup": {
+    "defaultMessage": "Versions deleted: {changed}"
+  },
+  "admin.jobs.result.inactive-mindmap-migration": {
+    "defaultMessage": "Maps archived: {changed}. Accounts checked: {processed}."
+  },
+  "admin.jobs.result.inactive-user-suspension": {
+    "defaultMessage": "Accounts suspended: {changed}. Accounts checked: {processed}."
+  },
+  "admin.jobs.result.spam-detection": {
+    "defaultMessage": "Marked as spam: {changed}. Maps checked: {processed}."
+  },
+  "admin.jobs.result.spam-user-suspension": {
+    "defaultMessage": "Accounts suspended: {changed}"
+  },
+  "admin.jobs.run-now": {
+    "defaultMessage": "Run now"
+  },
+  "admin.jobs.start-error": {
+    "defaultMessage": "The job was not started. It may be running already."
+  },
+  "admin.jobs.status.failed": {
+    "defaultMessage": "Failed"
+  },
+  "admin.jobs.status.interrupted": {
+    "defaultMessage": "Interrupted"
+  },
+  "admin.jobs.status.queued": {
+    "defaultMessage": "Waiting"
+  },
+  "admin.jobs.status.running": {
+    "defaultMessage": "Running"
+  },
+  "admin.jobs.status.succeeded": {
+    "defaultMessage": "Finished"
+  },
+  "admin.jobs.table.duration": {
+    "defaultMessage": "Duration"
+  },
+  "admin.jobs.table.job": {
+    "defaultMessage": "Job"
+  },
+  "admin.jobs.table.last-run": {
+    "defaultMessage": "Last run"
+  },
+  "admin.jobs.table.next-run": {
+    "defaultMessage": "Next run"
+  },
+  "admin.jobs.table.result": {
+    "defaultMessage": "Result"
+  },
+  "admin.jobs.table.started": {
+    "defaultMessage": "Started"
+  },
+  "admin.jobs.table.status": {
+    "defaultMessage": "Status"
+  },
+  "admin.jobs.table.trigger": {
+    "defaultMessage": "Started by"
+  },
+  "admin.jobs.title": {
+    "defaultMessage": "Scheduled Jobs"
+  },
+  "admin.jobs.trigger.manual": {
+    "defaultMessage": "Administrator"
+  },
+  "admin.jobs.trigger.schedule": {
+    "defaultMessage": "Schedule"
+  },
+  "admin.jobs.trigger.startup": {
+    "defaultMessage": "Server start"
+  },
   "admin.maps.clean-tooltip": {
     "defaultMessage": "Not marked as spam"
   },
@@ -568,6 +688,9 @@
   },
   "admin.menu.accounts": {
     "defaultMessage": "Accounts"
+  },
+  "admin.menu.jobs": {
+    "defaultMessage": "Jobs"
   },
   "admin.menu.maps": {
     "defaultMessage": "Maps"
@@ -1478,30 +1601,6 @@
   "oauth.missing-code": {
     "defaultMessage": "The sign-in response did not include a code or a token."
   },
-  "publish.checkbox": {
-    "defaultMessage": "Enable public sharing"
-  },
-  "publish.copied": {
-    "defaultMessage": "Copied to clipboard!"
-  },
-  "publish.description": {
-    "defaultMessage": "Make your map public. Anyone with the link can view it."
-  },
-  "publish.embedded": {
-    "defaultMessage": "Embedded"
-  },
-  "publish.embedded-msg": {
-    "defaultMessage": "Click the code below to copy it to your clipboard:"
-  },
-  "publish.public-url": {
-    "defaultMessage": "Public URL"
-  },
-  "publish.public-url-msg": {
-    "defaultMessage": "Click the link below to copy it to your clipboard:"
-  },
-  "publish.title": {
-    "defaultMessage": "Publish"
-  },
   "registation.success-title": {
     "defaultMessage": "Registation Success | WiseMapping"
   },
@@ -1676,6 +1775,21 @@
   "seo.reset-password.description": {
     "defaultMessage": "Set a new password for your WiseMapping account."
   },
+  "share.access-link": {
+    "defaultMessage": "Anyone with the link"
+  },
+  "share.access-link-help": {
+    "defaultMessage": "Anyone who has the link can view the map, without signing in."
+  },
+  "share.access-restricted": {
+    "defaultMessage": "Restricted"
+  },
+  "share.access-restricted-help": {
+    "defaultMessage": "Only the people with access can open the map."
+  },
+  "share.access-title": {
+    "defaultMessage": "General access"
+  },
   "share.add-button": {
     "defaultMessage": "Share"
   },
@@ -1688,6 +1802,9 @@
   "share.can-edit": {
     "defaultMessage": "Can edit"
   },
+  "share.copied": {
+    "defaultMessage": "Copied to clipboard!"
+  },
   "share.delete": {
     "defaultMessage": "Delete collaborator"
   },
@@ -1699,6 +1816,18 @@
   },
   "share.emails-placeholder": {
     "defaultMessage": "Add people by email, separated by commas"
+  },
+  "share.embed": {
+    "defaultMessage": "Embed"
+  },
+  "share.embed-msg": {
+    "defaultMessage": "Click the code below to copy it to your clipboard:"
+  },
+  "share.link": {
+    "defaultMessage": "Link"
+  },
+  "share.link-msg": {
+    "defaultMessage": "Click the link below to copy it to your clipboard:"
   },
   "share.message": {
     "defaultMessage": "Message"
@@ -1717,5 +1846,101 @@
   },
   "validation.title-required": {
     "defaultMessage": "Title is required"
+  },
+  "welcome-map.anyone": {
+    "defaultMessage": "Let anyone with the link view it"
+  },
+  "welcome-map.center": {
+    "defaultMessage": "Welcome to WiseMapping"
+  },
+  "welcome-map.child": {
+    "defaultMessage": "Press Tab to add a topic under it"
+  },
+  "welcome-map.colors": {
+    "defaultMessage": "Themes, colors and shapes"
+  },
+  "welcome-map.drag": {
+    "defaultMessage": "Drag a topic to move it"
+  },
+  "welcome-map.edit": {
+    "defaultMessage": "Double-click a topic to edit it"
+  },
+  "welcome-map.embed": {
+    "defaultMessage": "Embed it in your website"
+  },
+  "welcome-map.export": {
+    "defaultMessage": "Export to PDF, image or Markdown"
+  },
+  "welcome-map.files": {
+    "defaultMessage": "Bring it in, take it out"
+  },
+  "welcome-map.find": {
+    "defaultMessage": "Find any topic (Ctrl/⌘ + F)"
+  },
+  "welcome-map.history": {
+    "defaultMessage": "Go back to an earlier version"
+  },
+  "welcome-map.icons": {
+    "defaultMessage": "Icons and emojis"
+  },
+  "welcome-map.import": {
+    "defaultMessage": "Import from XMind, FreeMind or MindManager"
+  },
+  "welcome-map.invite": {
+    "defaultMessage": "Invite people to edit with you, live"
+  },
+  "welcome-map.layout": {
+    "defaultMessage": "Map, tree or list layout"
+  },
+  "welcome-map.link": {
+    "defaultMessage": "Link web pages and other maps"
+  },
+  "welcome-map.note": {
+    "defaultMessage": "Add notes"
+  },
+  "welcome-map.note-format": {
+    "defaultMessage": "Bold, italic and lists"
+  },
+  "welcome-map.note-links": {
+    "defaultMessage": "Links to web pages"
+  },
+  "welcome-map.note-text": {
+    "defaultMessage": "Keep the details in a note, so the map stays easy to read. A note can have:"
+  },
+  "welcome-map.open": {
+    "defaultMessage": "Open your first map"
+  },
+  "welcome-map.outline": {
+    "defaultMessage": "Edit it as an outline (Ctrl/⌘ + O)"
+  },
+  "welcome-map.plan": {
+    "defaultMessage": "Plan your work"
+  },
+  "welcome-map.present": {
+    "defaultMessage": "Present it in full screen"
+  },
+  "welcome-map.priority": {
+    "defaultMessage": "Set a priority and a due date"
+  },
+  "welcome-map.progress": {
+    "defaultMessage": "See the progress of a whole branch"
+  },
+  "welcome-map.share": {
+    "defaultMessage": "Work together"
+  },
+  "welcome-map.sibling": {
+    "defaultMessage": "Press Enter to add a topic beside it"
+  },
+  "welcome-map.start": {
+    "defaultMessage": "Start here"
+  },
+  "welcome-map.style": {
+    "defaultMessage": "Make it yours"
+  },
+  "welcome-map.tasks": {
+    "defaultMessage": "Turn topics into tasks"
+  },
+  "welcome-map.view": {
+    "defaultMessage": "See it your way"
   }
 }

@@ -263,12 +263,6 @@
       "value": "打印"
     }
   ],
-  "action.publish": [
-    {
-      "type": 0,
-      "value": "发布"
-    }
-  ],
   "action.rename": [
     {
       "type": 0,
@@ -923,6 +917,308 @@
       "value": "全部"
     }
   ],
+  "admin.jobs.all": [
+    {
+      "type": 0,
+      "value": "所有任务"
+    }
+  ],
+  "admin.jobs.confirm.title": [
+    {
+      "type": 0,
+      "value": "立即运行此任务？"
+    }
+  ],
+  "admin.jobs.description.history-cleanup": [
+    {
+      "type": 0,
+      "value": "删除脑图历史记录中的旧版本。"
+    }
+  ],
+  "admin.jobs.description.inactive-mindmap-migration": [
+    {
+      "type": 0,
+      "value": "将因不活跃而停用的账户的脑图移至归档。"
+    }
+  ],
+  "admin.jobs.description.inactive-user-suspension": [
+    {
+      "type": 0,
+      "value": "停用多年未使用的账户。"
+    }
+  ],
+  "admin.jobs.description.spam-detection": [
+    {
+      "type": 0,
+      "value": "检查尚未检查的公开脑图，并标记其中的垃圾内容。"
+    }
+  ],
+  "admin.jobs.description.spam-user-suspension": [
+    {
+      "type": 0,
+      "value": "停用拥有多个垃圾脑图，或公开脑图大多为垃圾内容的近期账户。"
+    }
+  ],
+  "admin.jobs.disabled": [
+    {
+      "type": 0,
+      "value": "已禁用"
+    }
+  ],
+  "admin.jobs.error": [
+    {
+      "type": 0,
+      "value": "无法加载任务"
+    }
+  ],
+  "admin.jobs.history": [
+    {
+      "type": 0,
+      "value": "运行历史"
+    }
+  ],
+  "admin.jobs.name.history-cleanup": [
+    {
+      "type": 0,
+      "value": "清理历史记录"
+    }
+  ],
+  "admin.jobs.name.inactive-mindmap-migration": [
+    {
+      "type": 0,
+      "value": "归档不活跃的脑图"
+    }
+  ],
+  "admin.jobs.name.inactive-user-suspension": [
+    {
+      "type": 0,
+      "value": "停用不活跃账户"
+    }
+  ],
+  "admin.jobs.name.spam-detection": [
+    {
+      "type": 0,
+      "value": "垃圾内容检测"
+    }
+  ],
+  "admin.jobs.name.spam-user-suspension": [
+    {
+      "type": 0,
+      "value": "停用垃圾内容账户"
+    }
+  ],
+  "admin.jobs.never": [
+    {
+      "type": 0,
+      "value": "从未"
+    }
+  ],
+  "admin.jobs.no-runs": [
+    {
+      "type": 0,
+      "value": "尚无运行记录"
+    }
+  ],
+  "admin.jobs.result.history-cleanup": [
+    {
+      "type": 0,
+      "value": "已删除版本："
+    },
+    {
+      "type": 1,
+      "value": "changed"
+    }
+  ],
+  "admin.jobs.result.inactive-mindmap-migration": [
+    {
+      "type": 0,
+      "value": "已归档脑图："
+    },
+    {
+      "type": 1,
+      "value": "changed"
+    },
+    {
+      "type": 0,
+      "value": "。已检查账户："
+    },
+    {
+      "type": 1,
+      "value": "processed"
+    },
+    {
+      "type": 0,
+      "value": "。"
+    }
+  ],
+  "admin.jobs.result.inactive-user-suspension": [
+    {
+      "type": 0,
+      "value": "已停用账户："
+    },
+    {
+      "type": 1,
+      "value": "changed"
+    },
+    {
+      "type": 0,
+      "value": "。已检查账户："
+    },
+    {
+      "type": 1,
+      "value": "processed"
+    },
+    {
+      "type": 0,
+      "value": "。"
+    }
+  ],
+  "admin.jobs.result.spam-detection": [
+    {
+      "type": 0,
+      "value": "标记为垃圾内容："
+    },
+    {
+      "type": 1,
+      "value": "changed"
+    },
+    {
+      "type": 0,
+      "value": "。已检查脑图："
+    },
+    {
+      "type": 1,
+      "value": "processed"
+    },
+    {
+      "type": 0,
+      "value": "。"
+    }
+  ],
+  "admin.jobs.result.spam-user-suspension": [
+    {
+      "type": 0,
+      "value": "已停用账户："
+    },
+    {
+      "type": 1,
+      "value": "changed"
+    }
+  ],
+  "admin.jobs.run-now": [
+    {
+      "type": 0,
+      "value": "立即运行"
+    }
+  ],
+  "admin.jobs.start-error": [
+    {
+      "type": 0,
+      "value": "任务未启动，可能已在运行。"
+    }
+  ],
+  "admin.jobs.status.failed": [
+    {
+      "type": 0,
+      "value": "失败"
+    }
+  ],
+  "admin.jobs.status.interrupted": [
+    {
+      "type": 0,
+      "value": "已中断"
+    }
+  ],
+  "admin.jobs.status.queued": [
+    {
+      "type": 0,
+      "value": "等待中"
+    }
+  ],
+  "admin.jobs.status.running": [
+    {
+      "type": 0,
+      "value": "运行中"
+    }
+  ],
+  "admin.jobs.status.succeeded": [
+    {
+      "type": 0,
+      "value": "已完成"
+    }
+  ],
+  "admin.jobs.table.duration": [
+    {
+      "type": 0,
+      "value": "耗时"
+    }
+  ],
+  "admin.jobs.table.job": [
+    {
+      "type": 0,
+      "value": "任务"
+    }
+  ],
+  "admin.jobs.table.last-run": [
+    {
+      "type": 0,
+      "value": "上次运行"
+    }
+  ],
+  "admin.jobs.table.next-run": [
+    {
+      "type": 0,
+      "value": "下次运行"
+    }
+  ],
+  "admin.jobs.table.result": [
+    {
+      "type": 0,
+      "value": "结果"
+    }
+  ],
+  "admin.jobs.table.started": [
+    {
+      "type": 0,
+      "value": "开始时间"
+    }
+  ],
+  "admin.jobs.table.status": [
+    {
+      "type": 0,
+      "value": "状态"
+    }
+  ],
+  "admin.jobs.table.trigger": [
+    {
+      "type": 0,
+      "value": "启动者"
+    }
+  ],
+  "admin.jobs.title": [
+    {
+      "type": 0,
+      "value": "计划任务"
+    }
+  ],
+  "admin.jobs.trigger.manual": [
+    {
+      "type": 0,
+      "value": "管理员"
+    }
+  ],
+  "admin.jobs.trigger.schedule": [
+    {
+      "type": 0,
+      "value": "计划"
+    }
+  ],
+  "admin.jobs.trigger.startup": [
+    {
+      "type": 0,
+      "value": "服务器启动"
+    }
+  ],
   "admin.maps.clean-tooltip": [
     {
       "type": 0,
@@ -1300,6 +1596,12 @@
     {
       "type": 0,
       "value": "账号"
+    }
+  ],
+  "admin.menu.jobs": [
+    {
+      "type": 0,
+      "value": "任务"
     }
   ],
   "admin.menu.maps": [
@@ -3267,54 +3569,6 @@
       "value": "登录响应中没有代码或令牌。"
     }
   ],
-  "publish.checkbox": [
-    {
-      "type": 0,
-      "value": "开启公共分享"
-    }
-  ],
-  "publish.copied": [
-    {
-      "type": 0,
-      "value": "已复制到剪贴板！"
-    }
-  ],
-  "publish.description": [
-    {
-      "type": 0,
-      "value": "公开您的思维导图。任何拥有链接的人都可以查看。"
-    }
-  ],
-  "publish.embedded": [
-    {
-      "type": 0,
-      "value": "嵌入"
-    }
-  ],
-  "publish.embedded-msg": [
-    {
-      "type": 0,
-      "value": "点击下方代码将其复制到剪贴板："
-    }
-  ],
-  "publish.public-url": [
-    {
-      "type": 0,
-      "value": "公共URL"
-    }
-  ],
-  "publish.public-url-msg": [
-    {
-      "type": 0,
-      "value": "点击下方链接将其复制到剪贴板："
-    }
-  ],
-  "publish.title": [
-    {
-      "type": 0,
-      "value": "发布"
-    }
-  ],
   "registation.success-title": [
     {
       "type": 0,
@@ -3747,6 +4001,36 @@
       "value": "为您的 WiseMapping 账户设置新密码。"
     }
   ],
+  "share.access-link": [
+    {
+      "type": 0,
+      "value": "知道链接的任何人"
+    }
+  ],
+  "share.access-link-help": [
+    {
+      "type": 0,
+      "value": "任何拥有链接的人无需登录即可查看此导图。"
+    }
+  ],
+  "share.access-restricted": [
+    {
+      "type": 0,
+      "value": "受限"
+    }
+  ],
+  "share.access-restricted-help": [
+    {
+      "type": 0,
+      "value": "只有获得访问权限的人员才能打开此导图。"
+    }
+  ],
+  "share.access-title": [
+    {
+      "type": 0,
+      "value": "常规访问权限"
+    }
+  ],
   "share.add-button": [
     {
       "type": 0,
@@ -3771,6 +4055,12 @@
       "value": "可编辑"
     }
   ],
+  "share.copied": [
+    {
+      "type": 0,
+      "value": "已复制到剪贴板！"
+    }
+  ],
   "share.delete": [
     {
       "type": 0,
@@ -3793,6 +4083,30 @@
     {
       "type": 0,
       "value": "通过电子邮件添加人员，用逗号分隔"
+    }
+  ],
+  "share.embed": [
+    {
+      "type": 0,
+      "value": "嵌入"
+    }
+  ],
+  "share.embed-msg": [
+    {
+      "type": 0,
+      "value": "点击下方代码将其复制到剪贴板："
+    }
+  ],
+  "share.link": [
+    {
+      "type": 0,
+      "value": "链接"
+    }
+  ],
+  "share.link-msg": [
+    {
+      "type": 0,
+      "value": "点击下方链接将其复制到剪贴板："
     }
   ],
   "share.message": [
@@ -3829,6 +4143,198 @@
     {
       "type": 0,
       "value": "标题是必需的"
+    }
+  ],
+  "welcome-map.anyone": [
+    {
+      "type": 0,
+      "value": "让任何拥有链接的人查看"
+    }
+  ],
+  "welcome-map.center": [
+    {
+      "type": 0,
+      "value": "欢迎使用 WiseMapping"
+    }
+  ],
+  "welcome-map.child": [
+    {
+      "type": 0,
+      "value": "按 Tab 键添加子主题"
+    }
+  ],
+  "welcome-map.colors": [
+    {
+      "type": 0,
+      "value": "主题风格、颜色和形状"
+    }
+  ],
+  "welcome-map.drag": [
+    {
+      "type": 0,
+      "value": "拖动主题来移动它"
+    }
+  ],
+  "welcome-map.edit": [
+    {
+      "type": 0,
+      "value": "双击主题进行编辑"
+    }
+  ],
+  "welcome-map.embed": [
+    {
+      "type": 0,
+      "value": "嵌入到您的网站"
+    }
+  ],
+  "welcome-map.export": [
+    {
+      "type": 0,
+      "value": "导出为 PDF、图片或 Markdown"
+    }
+  ],
+  "welcome-map.files": [
+    {
+      "type": 0,
+      "value": "导入与导出"
+    }
+  ],
+  "welcome-map.find": [
+    {
+      "type": 0,
+      "value": "查找任意主题 (Ctrl/⌘ + F)"
+    }
+  ],
+  "welcome-map.history": [
+    {
+      "type": 0,
+      "value": "恢复到早期版本"
+    }
+  ],
+  "welcome-map.icons": [
+    {
+      "type": 0,
+      "value": "图标和表情符号"
+    }
+  ],
+  "welcome-map.import": [
+    {
+      "type": 0,
+      "value": "从 XMind、FreeMind 或 MindManager 导入"
+    }
+  ],
+  "welcome-map.invite": [
+    {
+      "type": 0,
+      "value": "邀请他人与您实时编辑"
+    }
+  ],
+  "welcome-map.layout": [
+    {
+      "type": 0,
+      "value": "导图、树状或列表布局"
+    }
+  ],
+  "welcome-map.link": [
+    {
+      "type": 0,
+      "value": "链接网页和其他导图"
+    }
+  ],
+  "welcome-map.note": [
+    {
+      "type": 0,
+      "value": "添加注释"
+    }
+  ],
+  "welcome-map.note-format": [
+    {
+      "type": 0,
+      "value": "粗体、斜体和列表"
+    }
+  ],
+  "welcome-map.note-links": [
+    {
+      "type": 0,
+      "value": "网页链接"
+    }
+  ],
+  "welcome-map.note-text": [
+    {
+      "type": 0,
+      "value": "把细节写在注释里，让导图保持清晰易读。注释可以包含："
+    }
+  ],
+  "welcome-map.open": [
+    {
+      "type": 0,
+      "value": "打开您的第一张导图"
+    }
+  ],
+  "welcome-map.outline": [
+    {
+      "type": 0,
+      "value": "以大纲方式编辑 (Ctrl/⌘ + O)"
+    }
+  ],
+  "welcome-map.plan": [
+    {
+      "type": 0,
+      "value": "规划您的工作"
+    }
+  ],
+  "welcome-map.present": [
+    {
+      "type": 0,
+      "value": "全屏演示"
+    }
+  ],
+  "welcome-map.priority": [
+    {
+      "type": 0,
+      "value": "设置优先级和截止日期"
+    }
+  ],
+  "welcome-map.progress": [
+    {
+      "type": 0,
+      "value": "查看整个分支的进度"
+    }
+  ],
+  "welcome-map.share": [
+    {
+      "type": 0,
+      "value": "协同工作"
+    }
+  ],
+  "welcome-map.sibling": [
+    {
+      "type": 0,
+      "value": "按 Enter 键在旁边添加主题"
+    }
+  ],
+  "welcome-map.start": [
+    {
+      "type": 0,
+      "value": "从这里开始"
+    }
+  ],
+  "welcome-map.style": [
+    {
+      "type": 0,
+      "value": "打造您的风格"
+    }
+  ],
+  "welcome-map.tasks": [
+    {
+      "type": 0,
+      "value": "把主题变成任务"
+    }
+  ],
+  "welcome-map.view": [
+    {
+      "type": 0,
+      "value": "用您喜欢的方式查看"
     }
   ]
 }

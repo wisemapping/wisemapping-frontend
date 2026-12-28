@@ -263,12 +263,6 @@
       "value": "प्रिंट"
     }
   ],
-  "action.publish": [
-    {
-      "type": 0,
-      "value": "प्रकाशित करें"
-    }
-  ],
   "action.rename": [
     {
       "type": 0,
@@ -923,6 +917,308 @@
       "value": "सभी"
     }
   ],
+  "admin.jobs.all": [
+    {
+      "type": 0,
+      "value": "सभी कार्य"
+    }
+  ],
+  "admin.jobs.confirm.title": [
+    {
+      "type": 0,
+      "value": "यह कार्य अभी चलाएँ?"
+    }
+  ],
+  "admin.jobs.description.history-cleanup": [
+    {
+      "type": 0,
+      "value": "मैप के इतिहास से पुराने संस्करण हटाता है।"
+    }
+  ],
+  "admin.jobs.description.inactive-mindmap-migration": [
+    {
+      "type": 0,
+      "value": "निष्क्रियता के कारण निलंबित खातों के मैप संग्रह में ले जाता है।"
+    }
+  ],
+  "admin.jobs.description.inactive-user-suspension": [
+    {
+      "type": 0,
+      "value": "वर्षों से उपयोग न किए गए खातों को निलंबित करता है।"
+    }
+  ],
+  "admin.jobs.description.spam-detection": [
+    {
+      "type": 0,
+      "value": "अब तक न जाँचे गए सार्वजनिक मैप जाँचता है और स्पैम को चिह्नित करता है।"
+    }
+  ],
+  "admin.jobs.description.spam-user-suspension": [
+    {
+      "type": 0,
+      "value": "कई स्पैम मैप वाले, या जिनके अधिकांश सार्वजनिक मैप स्पैम हैं, ऐसे हाल के खातों को निलंबित करता है।"
+    }
+  ],
+  "admin.jobs.disabled": [
+    {
+      "type": 0,
+      "value": "अक्षम"
+    }
+  ],
+  "admin.jobs.error": [
+    {
+      "type": 0,
+      "value": "कार्य लोड नहीं हो सके"
+    }
+  ],
+  "admin.jobs.history": [
+    {
+      "type": 0,
+      "value": "चलने का इतिहास"
+    }
+  ],
+  "admin.jobs.name.history-cleanup": [
+    {
+      "type": 0,
+      "value": "इतिहास की सफ़ाई"
+    }
+  ],
+  "admin.jobs.name.inactive-mindmap-migration": [
+    {
+      "type": 0,
+      "value": "निष्क्रिय मैप का संग्रह"
+    }
+  ],
+  "admin.jobs.name.inactive-user-suspension": [
+    {
+      "type": 0,
+      "value": "निष्क्रिय खातों का निलंबन"
+    }
+  ],
+  "admin.jobs.name.spam-detection": [
+    {
+      "type": 0,
+      "value": "स्पैम की पहचान"
+    }
+  ],
+  "admin.jobs.name.spam-user-suspension": [
+    {
+      "type": 0,
+      "value": "स्पैम खातों का निलंबन"
+    }
+  ],
+  "admin.jobs.never": [
+    {
+      "type": 0,
+      "value": "कभी नहीं"
+    }
+  ],
+  "admin.jobs.no-runs": [
+    {
+      "type": 0,
+      "value": "अभी तक कोई रन नहीं"
+    }
+  ],
+  "admin.jobs.result.history-cleanup": [
+    {
+      "type": 0,
+      "value": "हटाए गए संस्करण: "
+    },
+    {
+      "type": 1,
+      "value": "changed"
+    }
+  ],
+  "admin.jobs.result.inactive-mindmap-migration": [
+    {
+      "type": 0,
+      "value": "संग्रहीत मैप: "
+    },
+    {
+      "type": 1,
+      "value": "changed"
+    },
+    {
+      "type": 0,
+      "value": ". जाँचे गए खाते: "
+    },
+    {
+      "type": 1,
+      "value": "processed"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "admin.jobs.result.inactive-user-suspension": [
+    {
+      "type": 0,
+      "value": "निलंबित खाते: "
+    },
+    {
+      "type": 1,
+      "value": "changed"
+    },
+    {
+      "type": 0,
+      "value": ". जाँचे गए खाते: "
+    },
+    {
+      "type": 1,
+      "value": "processed"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "admin.jobs.result.spam-detection": [
+    {
+      "type": 0,
+      "value": "स्पैम के रूप में चिह्नित: "
+    },
+    {
+      "type": 1,
+      "value": "changed"
+    },
+    {
+      "type": 0,
+      "value": ". जाँचे गए मैप: "
+    },
+    {
+      "type": 1,
+      "value": "processed"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "admin.jobs.result.spam-user-suspension": [
+    {
+      "type": 0,
+      "value": "निलंबित खाते: "
+    },
+    {
+      "type": 1,
+      "value": "changed"
+    }
+  ],
+  "admin.jobs.run-now": [
+    {
+      "type": 0,
+      "value": "अभी चलाएँ"
+    }
+  ],
+  "admin.jobs.start-error": [
+    {
+      "type": 0,
+      "value": "कार्य शुरू नहीं हुआ। हो सकता है कि यह पहले से चल रहा हो।"
+    }
+  ],
+  "admin.jobs.status.failed": [
+    {
+      "type": 0,
+      "value": "विफल"
+    }
+  ],
+  "admin.jobs.status.interrupted": [
+    {
+      "type": 0,
+      "value": "बाधित"
+    }
+  ],
+  "admin.jobs.status.queued": [
+    {
+      "type": 0,
+      "value": "प्रतीक्षा में"
+    }
+  ],
+  "admin.jobs.status.running": [
+    {
+      "type": 0,
+      "value": "चल रहा है"
+    }
+  ],
+  "admin.jobs.status.succeeded": [
+    {
+      "type": 0,
+      "value": "पूर्ण"
+    }
+  ],
+  "admin.jobs.table.duration": [
+    {
+      "type": 0,
+      "value": "अवधि"
+    }
+  ],
+  "admin.jobs.table.job": [
+    {
+      "type": 0,
+      "value": "कार्य"
+    }
+  ],
+  "admin.jobs.table.last-run": [
+    {
+      "type": 0,
+      "value": "पिछला रन"
+    }
+  ],
+  "admin.jobs.table.next-run": [
+    {
+      "type": 0,
+      "value": "अगला रन"
+    }
+  ],
+  "admin.jobs.table.result": [
+    {
+      "type": 0,
+      "value": "परिणाम"
+    }
+  ],
+  "admin.jobs.table.started": [
+    {
+      "type": 0,
+      "value": "शुरुआत"
+    }
+  ],
+  "admin.jobs.table.status": [
+    {
+      "type": 0,
+      "value": "स्थिति"
+    }
+  ],
+  "admin.jobs.table.trigger": [
+    {
+      "type": 0,
+      "value": "किसने शुरू किया"
+    }
+  ],
+  "admin.jobs.title": [
+    {
+      "type": 0,
+      "value": "निर्धारित कार्य"
+    }
+  ],
+  "admin.jobs.trigger.manual": [
+    {
+      "type": 0,
+      "value": "व्यवस्थापक"
+    }
+  ],
+  "admin.jobs.trigger.schedule": [
+    {
+      "type": 0,
+      "value": "समय-सारणी"
+    }
+  ],
+  "admin.jobs.trigger.startup": [
+    {
+      "type": 0,
+      "value": "सर्वर प्रारंभ"
+    }
+  ],
   "admin.maps.clean-tooltip": [
     {
       "type": 0,
@@ -1311,6 +1607,12 @@
     {
       "type": 0,
       "value": "खाते"
+    }
+  ],
+  "admin.menu.jobs": [
+    {
+      "type": 0,
+      "value": "कार्य"
     }
   ],
   "admin.menu.maps": [
@@ -3281,54 +3583,6 @@
       "value": "साइन इन के उत्तर में कोई कोड या टोकन नहीं था।"
     }
   ],
-  "publish.checkbox": [
-    {
-      "type": 0,
-      "value": "सार्वजनिक साझाकरण सक्षम करें"
-    }
-  ],
-  "publish.copied": [
-    {
-      "type": 0,
-      "value": "क्लिपबोर्ड पर कॉपी किया गया!"
-    }
-  ],
-  "publish.description": [
-    {
-      "type": 0,
-      "value": "अपना मानचित्र सार्वजनिक करें। लिंक वाला कोई भी व्यक्ति इसे देख सकता है।"
-    }
-  ],
-  "publish.embedded": [
-    {
-      "type": 0,
-      "value": "एम्बेडेड"
-    }
-  ],
-  "publish.embedded-msg": [
-    {
-      "type": 0,
-      "value": "क्लिपबोर्ड पर कॉपी करने के लिए नीचे दिए गए कोड पर क्लिक करें:"
-    }
-  ],
-  "publish.public-url": [
-    {
-      "type": 0,
-      "value": "सार्वजनिक URL"
-    }
-  ],
-  "publish.public-url-msg": [
-    {
-      "type": 0,
-      "value": "क्लिपबोर्ड पर कॉपी करने के लिए नीचे दिए गए लिंक पर क्लिक करें:"
-    }
-  ],
-  "publish.title": [
-    {
-      "type": 0,
-      "value": "प्रकाशित करें"
-    }
-  ],
   "registation.success-title": [
     {
       "type": 0,
@@ -3757,6 +4011,36 @@
       "value": "अपने WiseMapping खाते के लिए नया पासवर्ड सेट करें।"
     }
   ],
+  "share.access-link": [
+    {
+      "type": 0,
+      "value": "लिंक वाला कोई भी व्यक्ति"
+    }
+  ],
+  "share.access-link-help": [
+    {
+      "type": 0,
+      "value": "जिसके पास लिंक है, वह साइन इन किए बिना मैप देख सकता है।"
+    }
+  ],
+  "share.access-restricted": [
+    {
+      "type": 0,
+      "value": "प्रतिबंधित"
+    }
+  ],
+  "share.access-restricted-help": [
+    {
+      "type": 0,
+      "value": "केवल पहुँच वाले लोग ही मैप खोल सकते हैं।"
+    }
+  ],
+  "share.access-title": [
+    {
+      "type": 0,
+      "value": "सामान्य पहुँच"
+    }
+  ],
   "share.add-button": [
     {
       "type": 0,
@@ -3781,6 +4065,12 @@
       "value": "संपादित कर सकते हैं"
     }
   ],
+  "share.copied": [
+    {
+      "type": 0,
+      "value": "क्लिपबोर्ड पर कॉपी किया गया!"
+    }
+  ],
   "share.delete": [
     {
       "type": 0,
@@ -3803,6 +4093,30 @@
     {
       "type": 0,
       "value": "ईमेल से लोगों को जोड़ें, अल्पविराम से अलग करें"
+    }
+  ],
+  "share.embed": [
+    {
+      "type": 0,
+      "value": "एम्बेड करें"
+    }
+  ],
+  "share.embed-msg": [
+    {
+      "type": 0,
+      "value": "क्लिपबोर्ड पर कॉपी करने के लिए नीचे दिए गए कोड पर क्लिक करें:"
+    }
+  ],
+  "share.link": [
+    {
+      "type": 0,
+      "value": "लिंक"
+    }
+  ],
+  "share.link-msg": [
+    {
+      "type": 0,
+      "value": "क्लिपबोर्ड पर कॉपी करने के लिए नीचे दिए गए लिंक पर क्लिक करें:"
     }
   ],
   "share.message": [
@@ -3839,6 +4153,198 @@
     {
       "type": 0,
       "value": "शीर्षक आवश्यक है"
+    }
+  ],
+  "welcome-map.anyone": [
+    {
+      "type": 0,
+      "value": "लिंक वाले किसी भी व्यक्ति को इसे देखने दें"
+    }
+  ],
+  "welcome-map.center": [
+    {
+      "type": 0,
+      "value": "WiseMapping में आपका स्वागत है"
+    }
+  ],
+  "welcome-map.child": [
+    {
+      "type": 0,
+      "value": "नीचे विषय जोड़ने के लिए Tab दबाएँ"
+    }
+  ],
+  "welcome-map.colors": [
+    {
+      "type": 0,
+      "value": "थीम, रंग और आकार"
+    }
+  ],
+  "welcome-map.drag": [
+    {
+      "type": 0,
+      "value": "विषय को खींचकर उसकी जगह बदलें"
+    }
+  ],
+  "welcome-map.edit": [
+    {
+      "type": 0,
+      "value": "संपादित करने के लिए विषय पर डबल-क्लिक करें"
+    }
+  ],
+  "welcome-map.embed": [
+    {
+      "type": 0,
+      "value": "इसे अपनी वेबसाइट में एम्बेड करें"
+    }
+  ],
+  "welcome-map.export": [
+    {
+      "type": 0,
+      "value": "PDF, चित्र या Markdown में निर्यात करें"
+    }
+  ],
+  "welcome-map.files": [
+    {
+      "type": 0,
+      "value": "आयात और निर्यात करें"
+    }
+  ],
+  "welcome-map.find": [
+    {
+      "type": 0,
+      "value": "कोई भी विषय खोजें (Ctrl/⌘ + F)"
+    }
+  ],
+  "welcome-map.history": [
+    {
+      "type": 0,
+      "value": "पिछले संस्करण पर वापस जाएँ"
+    }
+  ],
+  "welcome-map.icons": [
+    {
+      "type": 0,
+      "value": "आइकन और इमोजी"
+    }
+  ],
+  "welcome-map.import": [
+    {
+      "type": 0,
+      "value": "XMind, FreeMind या MindManager से आयात करें"
+    }
+  ],
+  "welcome-map.invite": [
+    {
+      "type": 0,
+      "value": "लोगों को अपने साथ लाइव संपादन के लिए बुलाएँ"
+    }
+  ],
+  "welcome-map.layout": [
+    {
+      "type": 0,
+      "value": "मैप, ट्री या सूची लेआउट"
+    }
+  ],
+  "welcome-map.link": [
+    {
+      "type": 0,
+      "value": "वेब पेज और दूसरे मैप लिंक करें"
+    }
+  ],
+  "welcome-map.note": [
+    {
+      "type": 0,
+      "value": "नोट जोड़ें"
+    }
+  ],
+  "welcome-map.note-format": [
+    {
+      "type": 0,
+      "value": "बोल्ड, इटैलिक और सूचियाँ"
+    }
+  ],
+  "welcome-map.note-links": [
+    {
+      "type": 0,
+      "value": "वेब पेजों के लिंक"
+    }
+  ],
+  "welcome-map.note-text": [
+    {
+      "type": 0,
+      "value": "विवरण नोट में रखें, ताकि मैप पढ़ने में आसान रहे। नोट में हो सकते हैं:"
+    }
+  ],
+  "welcome-map.open": [
+    {
+      "type": 0,
+      "value": "अपना पहला मैप खोलें"
+    }
+  ],
+  "welcome-map.outline": [
+    {
+      "type": 0,
+      "value": "इसे आउटलाइन के रूप में संपादित करें (Ctrl/⌘ + O)"
+    }
+  ],
+  "welcome-map.plan": [
+    {
+      "type": 0,
+      "value": "अपने काम की योजना बनाएँ"
+    }
+  ],
+  "welcome-map.present": [
+    {
+      "type": 0,
+      "value": "पूरी स्क्रीन पर प्रस्तुत करें"
+    }
+  ],
+  "welcome-map.priority": [
+    {
+      "type": 0,
+      "value": "प्राथमिकता और नियत तिथि तय करें"
+    }
+  ],
+  "welcome-map.progress": [
+    {
+      "type": 0,
+      "value": "पूरी शाखा की प्रगति देखें"
+    }
+  ],
+  "welcome-map.share": [
+    {
+      "type": 0,
+      "value": "साथ मिलकर काम करें"
+    }
+  ],
+  "welcome-map.sibling": [
+    {
+      "type": 0,
+      "value": "बगल में विषय जोड़ने के लिए Enter दबाएँ"
+    }
+  ],
+  "welcome-map.start": [
+    {
+      "type": 0,
+      "value": "यहाँ से शुरू करें"
+    }
+  ],
+  "welcome-map.style": [
+    {
+      "type": 0,
+      "value": "इसे अपना बनाएँ"
+    }
+  ],
+  "welcome-map.tasks": [
+    {
+      "type": 0,
+      "value": "विषयों को कार्यों में बदलें"
+    }
+  ],
+  "welcome-map.view": [
+    {
+      "type": 0,
+      "value": "इसे अपने तरीके से देखें"
     }
   ]
 }

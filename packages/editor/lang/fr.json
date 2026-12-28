@@ -45,7 +45,7 @@
     "defaultMessage": "{current} sur {total}"
   },
   "editor-tour.share.description": {
-    "defaultMessage": "Invitez d’autres personnes à consulter ou à modifier votre carte. À côté, vous pouvez aussi l’imprimer et la publier sur le web."
+    "defaultMessage": "Invitez d’autres personnes à consulter ou à modifier votre carte, ou laissez toute personne ayant le lien la voir. À côté, vous pouvez aussi l’imprimer."
   },
   "editor-tour.share.title": {
     "defaultMessage": "Partagez votre carte"
@@ -94,9 +94,6 @@
   },
   "appbar.tooltip-print": {
     "defaultMessage": "Imprimer"
-  },
-  "appbar.tooltip-publish": {
-    "defaultMessage": "Publier"
   },
   "appbar.tooltip-redo": {
     "defaultMessage": "Rétablir"

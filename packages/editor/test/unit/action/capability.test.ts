@@ -44,7 +44,6 @@ const ACTIONS: ActionType[] = [
   'history',
   'print',
   'export',
-  'publish',
   'share',
   'info',
   'account',
@@ -108,7 +107,6 @@ describe('Capability.isHidden', () => {
       'redo-changes',
       'print',
       'export',
-      'publish',
       'share',
       'info',
       'account',
@@ -136,7 +134,6 @@ describe('Capability.isHidden', () => {
     it.each([
       'undo-changes',
       'redo-changes',
-      'publish',
       'share',
       'edition-toolbar',
       'keyboard-shortcuts',
@@ -209,14 +206,6 @@ describe('Capability.isHidden', () => {
       'redo-changes': ['viewonly-public', 'viewonly-private', 'edition-viewer'],
       'undo-changes': ['viewonly-public', 'viewonly-private', 'edition-viewer'],
       print: ['showcase', 'desktop'],
-      publish: [
-        'showcase',
-        'viewonly-public',
-        'viewonly-private',
-        'edition-viewer',
-        'edition-editor',
-        'desktop',
-      ],
       share: [
         'showcase',
         'viewonly-public',
@@ -252,15 +241,6 @@ describe('Capability.isHidden', () => {
 
     const HIDDEN_MOBILE_EXTRA: Partial<Record<ActionType, EditorRenderMode[]>> = {
       print: [
-        'viewonly-public',
-        'viewonly-private',
-        'showcase',
-        'edition-viewer',
-        'edition-editor',
-        'edition-owner',
-        'desktop',
-      ],
-      publish: [
         'viewonly-public',
         'viewonly-private',
         'showcase',

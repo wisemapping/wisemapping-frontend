@@ -68,9 +68,6 @@
   "action.print": {
     "defaultMessage": "Imprimir"
   },
-  "action.publish": {
-    "defaultMessage": "Publicar"
-  },
   "action.rename": {
     "defaultMessage": "Renomear"
   },
@@ -514,30 +511,6 @@
   },
   "menu.signout": {
     "defaultMessage": "Sair"
-  },
-  "publish.checkbox": {
-    "defaultMessage": "Habilitar compartilhamento público"
-  },
-  "publish.copied": {
-    "defaultMessage": "Copiado para a área de transferência!"
-  },
-  "publish.description": {
-    "defaultMessage": "Torne seu mapa público. Qualquer pessoa com o link pode visualizá-lo."
-  },
-  "publish.embedded": {
-    "defaultMessage": "Incorporado"
-  },
-  "publish.embedded-msg": {
-    "defaultMessage": "Clique no código para copiá-lo para a área de transferência:"
-  },
-  "publish.public-url": {
-    "defaultMessage": "URL pública"
-  },
-  "publish.public-url-msg": {
-    "defaultMessage": "Clique no link para copiá-lo para a área de transferência:"
-  },
-  "publish.title": {
-    "defaultMessage": "Publicar"
   },
   "registation.success-title": {
     "defaultMessage": "Cadastro bem-sucedido | WiseMapping"
@@ -1118,6 +1091,132 @@
   "admin.menu.maps": {
     "defaultMessage": "Mapas"
   },
+  "admin.menu.jobs": {
+    "defaultMessage": "Tarefas"
+  },
+  "admin.jobs.title": {
+    "defaultMessage": "Tarefas agendadas"
+  },
+  "admin.jobs.all": {
+    "defaultMessage": "Todas as tarefas"
+  },
+  "admin.jobs.confirm.title": {
+    "defaultMessage": "Executar esta tarefa agora?"
+  },
+  "admin.jobs.disabled": {
+    "defaultMessage": "Desativada"
+  },
+  "admin.jobs.error": {
+    "defaultMessage": "Não foi possível carregar as tarefas"
+  },
+  "admin.jobs.start-error": {
+    "defaultMessage": "A tarefa não foi iniciada. Talvez já esteja em execução."
+  },
+  "admin.jobs.history": {
+    "defaultMessage": "Histórico de execuções"
+  },
+  "admin.jobs.never": {
+    "defaultMessage": "Nunca"
+  },
+  "admin.jobs.no-runs": {
+    "defaultMessage": "Ainda não há execuções"
+  },
+  "admin.jobs.run-now": {
+    "defaultMessage": "Executar agora"
+  },
+  "admin.jobs.name.spam-detection": {
+    "defaultMessage": "Detecção de spam"
+  },
+  "admin.jobs.name.spam-user-suspension": {
+    "defaultMessage": "Suspensão de contas de spam"
+  },
+  "admin.jobs.name.inactive-user-suspension": {
+    "defaultMessage": "Suspensão de contas inativas"
+  },
+  "admin.jobs.name.inactive-mindmap-migration": {
+    "defaultMessage": "Arquivamento de mapas inativos"
+  },
+  "admin.jobs.name.history-cleanup": {
+    "defaultMessage": "Limpeza do histórico"
+  },
+  "admin.jobs.description.spam-detection": {
+    "defaultMessage": "Verifica os mapas públicos ainda não verificados e marca os que são spam."
+  },
+  "admin.jobs.description.spam-user-suspension": {
+    "defaultMessage": "Suspende as contas recentes com vários mapas de spam, ou com maioria de spam entre os públicos."
+  },
+  "admin.jobs.description.inactive-user-suspension": {
+    "defaultMessage": "Suspende as contas não usadas há anos."
+  },
+  "admin.jobs.description.inactive-mindmap-migration": {
+    "defaultMessage": "Move para o arquivo os mapas das contas suspensas por inatividade."
+  },
+  "admin.jobs.description.history-cleanup": {
+    "defaultMessage": "Exclui versões antigas do histórico dos mapas."
+  },
+  "admin.jobs.result.spam-detection": {
+    "defaultMessage": "Marcados como spam: {changed}. Mapas verificados: {processed}."
+  },
+  "admin.jobs.result.spam-user-suspension": {
+    "defaultMessage": "Contas suspensas: {changed}"
+  },
+  "admin.jobs.result.inactive-user-suspension": {
+    "defaultMessage": "Contas suspensas: {changed}. Contas verificadas: {processed}."
+  },
+  "admin.jobs.result.inactive-mindmap-migration": {
+    "defaultMessage": "Mapas arquivados: {changed}. Contas verificadas: {processed}."
+  },
+  "admin.jobs.result.history-cleanup": {
+    "defaultMessage": "Versões excluídas: {changed}"
+  },
+  "admin.jobs.status.queued": {
+    "defaultMessage": "Aguardando"
+  },
+  "admin.jobs.status.running": {
+    "defaultMessage": "Em execução"
+  },
+  "admin.jobs.status.succeeded": {
+    "defaultMessage": "Concluída"
+  },
+  "admin.jobs.status.failed": {
+    "defaultMessage": "Falhou"
+  },
+  "admin.jobs.status.interrupted": {
+    "defaultMessage": "Interrompida"
+  },
+  "admin.jobs.trigger.schedule": {
+    "defaultMessage": "Agendamento"
+  },
+  "admin.jobs.trigger.startup": {
+    "defaultMessage": "Início do servidor"
+  },
+  "admin.jobs.trigger.manual": {
+    "defaultMessage": "Administrador"
+  },
+  "admin.jobs.table.job": {
+    "defaultMessage": "Tarefa"
+  },
+  "admin.jobs.table.next-run": {
+    "defaultMessage": "Próxima execução"
+  },
+  "admin.jobs.table.last-run": {
+    "defaultMessage": "Última execução"
+  },
+  "admin.jobs.table.started": {
+    "defaultMessage": "Início"
+  },
+  "admin.jobs.table.duration": {
+    "defaultMessage": "Duração"
+  },
+  "admin.jobs.table.trigger": {
+    "defaultMessage": "Iniciada por"
+  },
+  "admin.jobs.table.status": {
+    "defaultMessage": "Situação"
+  },
+  "admin.jobs.table.result": {
+    "defaultMessage": "Resultado"
+  },
   "admin.menu.system": {
     "defaultMessage": "Sistema"
   },
@@ -1649,6 +1748,36 @@
   "share.people-with-access": {
     "defaultMessage": "Pessoas com acesso"
   },
+  "share.access-link": {
+    "defaultMessage": "Qualquer pessoa com o link"
+  },
+  "share.access-link-help": {
+    "defaultMessage": "Qualquer pessoa que tenha o link pode ver o mapa, sem fazer login."
+  },
+  "share.access-restricted": {
+    "defaultMessage": "Restrito"
+  },
+  "share.access-restricted-help": {
+    "defaultMessage": "Somente as pessoas com acesso podem abrir o mapa."
+  },
+  "share.access-title": {
+    "defaultMessage": "Acesso geral"
+  },
+  "share.copied": {
+    "defaultMessage": "Copiado para a área de transferência!"
+  },
+  "share.embed": {
+    "defaultMessage": "Incorporar"
+  },
+  "share.embed-msg": {
+    "defaultMessage": "Clique no código para copiá-lo para a área de transferência:"
+  },
+  "share.link": {
+    "defaultMessage": "Link"
+  },
+  "share.link-msg": {
+    "defaultMessage": "Clique no link para copiá-lo para a área de transferência:"
+  },
   "info.subtitle": {
     "defaultMessage": "Detalhes deste mapa e das pessoas que trabalham nele."
   },
@@ -1717,5 +1846,101 @@
   },
   "expired.unsaved": {
     "defaultMessage": "Suas últimas alterações estão só nesta página: mantenha-a aberta. Entre em outra aba e volte aqui, e elas serão salvas."
+  },
+  "welcome-map.center": {
+    "defaultMessage": "Boas-vindas ao WiseMapping"
+  },
+  "welcome-map.start": {
+    "defaultMessage": "Comece aqui"
+  },
+  "welcome-map.open": {
+    "defaultMessage": "Abra seu primeiro mapa"
+  },
+  "welcome-map.edit": {
+    "defaultMessage": "Clique duas vezes em um tópico para editá-lo"
+  },
+  "welcome-map.sibling": {
+    "defaultMessage": "Pressione Enter para adicionar um tópico ao lado"
+  },
+  "welcome-map.child": {
+    "defaultMessage": "Pressione Tab para adicionar um tópico abaixo"
+  },
+  "welcome-map.drag": {
+    "defaultMessage": "Arraste um tópico para movê-lo"
+  },
+  "welcome-map.style": {
+    "defaultMessage": "Deixe com a sua cara"
+  },
+  "welcome-map.colors": {
+    "defaultMessage": "Temas, cores e formas"
+  },
+  "welcome-map.icons": {
+    "defaultMessage": "Ícones e emojis"
+  },
+  "welcome-map.note": {
+    "defaultMessage": "Adicione notas"
+  },
+  "welcome-map.note-text": {
+    "defaultMessage": "Guarde os detalhes em uma nota, para que o mapa continue fácil de ler. Uma nota pode ter:"
+  },
+  "welcome-map.note-format": {
+    "defaultMessage": "Negrito, itálico e listas"
+  },
+  "welcome-map.note-links": {
+    "defaultMessage": "Links para páginas web"
+  },
+  "welcome-map.link": {
+    "defaultMessage": "Vincule páginas web e outros mapas"
+  },
+  "welcome-map.plan": {
+    "defaultMessage": "Planeje seu trabalho"
+  },
+  "welcome-map.tasks": {
+    "defaultMessage": "Transforme tópicos em tarefas"
+  },
+  "welcome-map.priority": {
+    "defaultMessage": "Defina uma prioridade e um prazo"
+  },
+  "welcome-map.progress": {
+    "defaultMessage": "Veja o progresso de um ramo inteiro"
+  },
+  "welcome-map.view": {
+    "defaultMessage": "Veja do seu jeito"
+  },
+  "welcome-map.present": {
+    "defaultMessage": "Apresente em tela cheia"
+  },
+  "welcome-map.outline": {
+    "defaultMessage": "Edite como uma estrutura de tópicos (Ctrl/⌘ + O)"
+  },
+  "welcome-map.layout": {
+    "defaultMessage": "Layout de mapa, árvore ou lista"
+  },
+  "welcome-map.find": {
+    "defaultMessage": "Encontre qualquer tópico (Ctrl/⌘ + F)"
+  },
+  "welcome-map.share": {
+    "defaultMessage": "Trabalhe em equipe"
+  },
+  "welcome-map.invite": {
+    "defaultMessage": "Convide pessoas para editar com você, ao vivo"
+  },
+  "welcome-map.anyone": {
+    "defaultMessage": "Deixe que qualquer pessoa com o link o veja"
+  },
+  "welcome-map.embed": {
+    "defaultMessage": "Incorpore no seu site"
+  },
+  "welcome-map.files": {
+    "defaultMessage": "Importe e exporte"
+  },
+  "welcome-map.import": {
+    "defaultMessage": "Importe do XMind, FreeMind ou MindManager"
+  },
+  "welcome-map.export": {
+    "defaultMessage": "Exporte para PDF, imagem ou Markdown"
+  },
+  "welcome-map.history": {
+    "defaultMessage": "Volte a uma versão anterior"
   }
 }

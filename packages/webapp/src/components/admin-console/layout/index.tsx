@@ -35,6 +35,7 @@ import CardContent from '@mui/material/CardContent';
 import PersonIcon from '@mui/icons-material/Person';
 import SettingsIcon from '@mui/icons-material/Settings';
 import MapIcon from '@mui/icons-material/Map';
+import ScheduleIcon from '@mui/icons-material/Schedule';
 import AdminIcon from '@mui/icons-material/AdminPanelSettings';
 import { AdminAppBar, AdminDrawer, LoadingBox, MainContent, NavigationButton } from './styled';
 import { useAdminPermissions } from '../../../classes/hooks/useAdminPermissions';
@@ -77,6 +78,15 @@ const AdminLayout = (): ReactElement => {
       }),
       icon: <MapIcon />,
       path: '/c/admin/maps',
+    },
+    {
+      id: 'jobs',
+      label: intl.formatMessage({
+        id: 'admin.menu.jobs',
+        defaultMessage: 'Jobs',
+      }),
+      icon: <ScheduleIcon />,
+      path: '/c/admin/jobs',
     },
     {
       id: 'system',

@@ -263,12 +263,6 @@
       "value": "Imprimir"
     }
   ],
-  "action.publish": [
-    {
-      "type": 0,
-      "value": "Publicar"
-    }
-  ],
   "action.rename": [
     {
       "type": 0,
@@ -923,6 +917,308 @@
       "value": "Todos"
     }
   ],
+  "admin.jobs.all": [
+    {
+      "type": 0,
+      "value": "Todas as tarefas"
+    }
+  ],
+  "admin.jobs.confirm.title": [
+    {
+      "type": 0,
+      "value": "Executar esta tarefa agora?"
+    }
+  ],
+  "admin.jobs.description.history-cleanup": [
+    {
+      "type": 0,
+      "value": "Exclui versões antigas do histórico dos mapas."
+    }
+  ],
+  "admin.jobs.description.inactive-mindmap-migration": [
+    {
+      "type": 0,
+      "value": "Move para o arquivo os mapas das contas suspensas por inatividade."
+    }
+  ],
+  "admin.jobs.description.inactive-user-suspension": [
+    {
+      "type": 0,
+      "value": "Suspende as contas não usadas há anos."
+    }
+  ],
+  "admin.jobs.description.spam-detection": [
+    {
+      "type": 0,
+      "value": "Verifica os mapas públicos ainda não verificados e marca os que são spam."
+    }
+  ],
+  "admin.jobs.description.spam-user-suspension": [
+    {
+      "type": 0,
+      "value": "Suspende as contas recentes com vários mapas de spam, ou com maioria de spam entre os públicos."
+    }
+  ],
+  "admin.jobs.disabled": [
+    {
+      "type": 0,
+      "value": "Desativada"
+    }
+  ],
+  "admin.jobs.error": [
+    {
+      "type": 0,
+      "value": "Não foi possível carregar as tarefas"
+    }
+  ],
+  "admin.jobs.history": [
+    {
+      "type": 0,
+      "value": "Histórico de execuções"
+    }
+  ],
+  "admin.jobs.name.history-cleanup": [
+    {
+      "type": 0,
+      "value": "Limpeza do histórico"
+    }
+  ],
+  "admin.jobs.name.inactive-mindmap-migration": [
+    {
+      "type": 0,
+      "value": "Arquivamento de mapas inativos"
+    }
+  ],
+  "admin.jobs.name.inactive-user-suspension": [
+    {
+      "type": 0,
+      "value": "Suspensão de contas inativas"
+    }
+  ],
+  "admin.jobs.name.spam-detection": [
+    {
+      "type": 0,
+      "value": "Detecção de spam"
+    }
+  ],
+  "admin.jobs.name.spam-user-suspension": [
+    {
+      "type": 0,
+      "value": "Suspensão de contas de spam"
+    }
+  ],
+  "admin.jobs.never": [
+    {
+      "type": 0,
+      "value": "Nunca"
+    }
+  ],
+  "admin.jobs.no-runs": [
+    {
+      "type": 0,
+      "value": "Ainda não há execuções"
+    }
+  ],
+  "admin.jobs.result.history-cleanup": [
+    {
+      "type": 0,
+      "value": "Versões excluídas: "
+    },
+    {
+      "type": 1,
+      "value": "changed"
+    }
+  ],
+  "admin.jobs.result.inactive-mindmap-migration": [
+    {
+      "type": 0,
+      "value": "Mapas arquivados: "
+    },
+    {
+      "type": 1,
+      "value": "changed"
+    },
+    {
+      "type": 0,
+      "value": ". Contas verificadas: "
+    },
+    {
+      "type": 1,
+      "value": "processed"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "admin.jobs.result.inactive-user-suspension": [
+    {
+      "type": 0,
+      "value": "Contas suspensas: "
+    },
+    {
+      "type": 1,
+      "value": "changed"
+    },
+    {
+      "type": 0,
+      "value": ". Contas verificadas: "
+    },
+    {
+      "type": 1,
+      "value": "processed"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "admin.jobs.result.spam-detection": [
+    {
+      "type": 0,
+      "value": "Marcados como spam: "
+    },
+    {
+      "type": 1,
+      "value": "changed"
+    },
+    {
+      "type": 0,
+      "value": ". Mapas verificados: "
+    },
+    {
+      "type": 1,
+      "value": "processed"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "admin.jobs.result.spam-user-suspension": [
+    {
+      "type": 0,
+      "value": "Contas suspensas: "
+    },
+    {
+      "type": 1,
+      "value": "changed"
+    }
+  ],
+  "admin.jobs.run-now": [
+    {
+      "type": 0,
+      "value": "Executar agora"
+    }
+  ],
+  "admin.jobs.start-error": [
+    {
+      "type": 0,
+      "value": "A tarefa não foi iniciada. Talvez já esteja em execução."
+    }
+  ],
+  "admin.jobs.status.failed": [
+    {
+      "type": 0,
+      "value": "Falhou"
+    }
+  ],
+  "admin.jobs.status.interrupted": [
+    {
+      "type": 0,
+      "value": "Interrompida"
+    }
+  ],
+  "admin.jobs.status.queued": [
+    {
+      "type": 0,
+      "value": "Aguardando"
+    }
+  ],
+  "admin.jobs.status.running": [
+    {
+      "type": 0,
+      "value": "Em execução"
+    }
+  ],
+  "admin.jobs.status.succeeded": [
+    {
+      "type": 0,
+      "value": "Concluída"
+    }
+  ],
+  "admin.jobs.table.duration": [
+    {
+      "type": 0,
+      "value": "Duração"
+    }
+  ],
+  "admin.jobs.table.job": [
+    {
+      "type": 0,
+      "value": "Tarefa"
+    }
+  ],
+  "admin.jobs.table.last-run": [
+    {
+      "type": 0,
+      "value": "Última execução"
+    }
+  ],
+  "admin.jobs.table.next-run": [
+    {
+      "type": 0,
+      "value": "Próxima execução"
+    }
+  ],
+  "admin.jobs.table.result": [
+    {
+      "type": 0,
+      "value": "Resultado"
+    }
+  ],
+  "admin.jobs.table.started": [
+    {
+      "type": 0,
+      "value": "Início"
+    }
+  ],
+  "admin.jobs.table.status": [
+    {
+      "type": 0,
+      "value": "Situação"
+    }
+  ],
+  "admin.jobs.table.trigger": [
+    {
+      "type": 0,
+      "value": "Iniciada por"
+    }
+  ],
+  "admin.jobs.title": [
+    {
+      "type": 0,
+      "value": "Tarefas agendadas"
+    }
+  ],
+  "admin.jobs.trigger.manual": [
+    {
+      "type": 0,
+      "value": "Administrador"
+    }
+  ],
+  "admin.jobs.trigger.schedule": [
+    {
+      "type": 0,
+      "value": "Agendamento"
+    }
+  ],
+  "admin.jobs.trigger.startup": [
+    {
+      "type": 0,
+      "value": "Início do servidor"
+    }
+  ],
   "admin.maps.clean-tooltip": [
     {
       "type": 0,
@@ -1311,6 +1607,12 @@
     {
       "type": 0,
       "value": "Contas"
+    }
+  ],
+  "admin.menu.jobs": [
+    {
+      "type": 0,
+      "value": "Tarefas"
     }
   ],
   "admin.menu.maps": [
@@ -3281,54 +3583,6 @@
       "value": "A resposta do login não incluiu um código nem um token."
     }
   ],
-  "publish.checkbox": [
-    {
-      "type": 0,
-      "value": "Habilitar compartilhamento público"
-    }
-  ],
-  "publish.copied": [
-    {
-      "type": 0,
-      "value": "Copiado para a área de transferência!"
-    }
-  ],
-  "publish.description": [
-    {
-      "type": 0,
-      "value": "Torne seu mapa público. Qualquer pessoa com o link pode visualizá-lo."
-    }
-  ],
-  "publish.embedded": [
-    {
-      "type": 0,
-      "value": "Incorporado"
-    }
-  ],
-  "publish.embedded-msg": [
-    {
-      "type": 0,
-      "value": "Clique no código para copiá-lo para a área de transferência:"
-    }
-  ],
-  "publish.public-url": [
-    {
-      "type": 0,
-      "value": "URL pública"
-    }
-  ],
-  "publish.public-url-msg": [
-    {
-      "type": 0,
-      "value": "Clique no link para copiá-lo para a área de transferência:"
-    }
-  ],
-  "publish.title": [
-    {
-      "type": 0,
-      "value": "Publicar"
-    }
-  ],
   "registation.success-title": [
     {
       "type": 0,
@@ -3757,6 +4011,36 @@
       "value": "Defina uma nova senha para a sua conta do WiseMapping."
     }
   ],
+  "share.access-link": [
+    {
+      "type": 0,
+      "value": "Qualquer pessoa com o link"
+    }
+  ],
+  "share.access-link-help": [
+    {
+      "type": 0,
+      "value": "Qualquer pessoa que tenha o link pode ver o mapa, sem fazer login."
+    }
+  ],
+  "share.access-restricted": [
+    {
+      "type": 0,
+      "value": "Restrito"
+    }
+  ],
+  "share.access-restricted-help": [
+    {
+      "type": 0,
+      "value": "Somente as pessoas com acesso podem abrir o mapa."
+    }
+  ],
+  "share.access-title": [
+    {
+      "type": 0,
+      "value": "Acesso geral"
+    }
+  ],
   "share.add-button": [
     {
       "type": 0,
@@ -3781,6 +4065,12 @@
       "value": "Pode editar"
     }
   ],
+  "share.copied": [
+    {
+      "type": 0,
+      "value": "Copiado para a área de transferência!"
+    }
+  ],
   "share.delete": [
     {
       "type": 0,
@@ -3803,6 +4093,30 @@
     {
       "type": 0,
       "value": "Adicione pessoas por e-mail, separadas por vírgulas"
+    }
+  ],
+  "share.embed": [
+    {
+      "type": 0,
+      "value": "Incorporar"
+    }
+  ],
+  "share.embed-msg": [
+    {
+      "type": 0,
+      "value": "Clique no código para copiá-lo para a área de transferência:"
+    }
+  ],
+  "share.link": [
+    {
+      "type": 0,
+      "value": "Link"
+    }
+  ],
+  "share.link-msg": [
+    {
+      "type": 0,
+      "value": "Clique no link para copiá-lo para a área de transferência:"
     }
   ],
   "share.message": [
@@ -3839,6 +4153,198 @@
     {
       "type": 0,
       "value": "Título é obrigatório"
+    }
+  ],
+  "welcome-map.anyone": [
+    {
+      "type": 0,
+      "value": "Deixe que qualquer pessoa com o link o veja"
+    }
+  ],
+  "welcome-map.center": [
+    {
+      "type": 0,
+      "value": "Boas-vindas ao WiseMapping"
+    }
+  ],
+  "welcome-map.child": [
+    {
+      "type": 0,
+      "value": "Pressione Tab para adicionar um tópico abaixo"
+    }
+  ],
+  "welcome-map.colors": [
+    {
+      "type": 0,
+      "value": "Temas, cores e formas"
+    }
+  ],
+  "welcome-map.drag": [
+    {
+      "type": 0,
+      "value": "Arraste um tópico para movê-lo"
+    }
+  ],
+  "welcome-map.edit": [
+    {
+      "type": 0,
+      "value": "Clique duas vezes em um tópico para editá-lo"
+    }
+  ],
+  "welcome-map.embed": [
+    {
+      "type": 0,
+      "value": "Incorpore no seu site"
+    }
+  ],
+  "welcome-map.export": [
+    {
+      "type": 0,
+      "value": "Exporte para PDF, imagem ou Markdown"
+    }
+  ],
+  "welcome-map.files": [
+    {
+      "type": 0,
+      "value": "Importe e exporte"
+    }
+  ],
+  "welcome-map.find": [
+    {
+      "type": 0,
+      "value": "Encontre qualquer tópico (Ctrl/⌘ + F)"
+    }
+  ],
+  "welcome-map.history": [
+    {
+      "type": 0,
+      "value": "Volte a uma versão anterior"
+    }
+  ],
+  "welcome-map.icons": [
+    {
+      "type": 0,
+      "value": "Ícones e emojis"
+    }
+  ],
+  "welcome-map.import": [
+    {
+      "type": 0,
+      "value": "Importe do XMind, FreeMind ou MindManager"
+    }
+  ],
+  "welcome-map.invite": [
+    {
+      "type": 0,
+      "value": "Convide pessoas para editar com você, ao vivo"
+    }
+  ],
+  "welcome-map.layout": [
+    {
+      "type": 0,
+      "value": "Layout de mapa, árvore ou lista"
+    }
+  ],
+  "welcome-map.link": [
+    {
+      "type": 0,
+      "value": "Vincule páginas web e outros mapas"
+    }
+  ],
+  "welcome-map.note": [
+    {
+      "type": 0,
+      "value": "Adicione notas"
+    }
+  ],
+  "welcome-map.note-format": [
+    {
+      "type": 0,
+      "value": "Negrito, itálico e listas"
+    }
+  ],
+  "welcome-map.note-links": [
+    {
+      "type": 0,
+      "value": "Links para páginas web"
+    }
+  ],
+  "welcome-map.note-text": [
+    {
+      "type": 0,
+      "value": "Guarde os detalhes em uma nota, para que o mapa continue fácil de ler. Uma nota pode ter:"
+    }
+  ],
+  "welcome-map.open": [
+    {
+      "type": 0,
+      "value": "Abra seu primeiro mapa"
+    }
+  ],
+  "welcome-map.outline": [
+    {
+      "type": 0,
+      "value": "Edite como uma estrutura de tópicos (Ctrl/⌘ + O)"
+    }
+  ],
+  "welcome-map.plan": [
+    {
+      "type": 0,
+      "value": "Planeje seu trabalho"
+    }
+  ],
+  "welcome-map.present": [
+    {
+      "type": 0,
+      "value": "Apresente em tela cheia"
+    }
+  ],
+  "welcome-map.priority": [
+    {
+      "type": 0,
+      "value": "Defina uma prioridade e um prazo"
+    }
+  ],
+  "welcome-map.progress": [
+    {
+      "type": 0,
+      "value": "Veja o progresso de um ramo inteiro"
+    }
+  ],
+  "welcome-map.share": [
+    {
+      "type": 0,
+      "value": "Trabalhe em equipe"
+    }
+  ],
+  "welcome-map.sibling": [
+    {
+      "type": 0,
+      "value": "Pressione Enter para adicionar um tópico ao lado"
+    }
+  ],
+  "welcome-map.start": [
+    {
+      "type": 0,
+      "value": "Comece aqui"
+    }
+  ],
+  "welcome-map.style": [
+    {
+      "type": 0,
+      "value": "Deixe com a sua cara"
+    }
+  ],
+  "welcome-map.tasks": [
+    {
+      "type": 0,
+      "value": "Transforme tópicos em tarefas"
+    }
+  ],
+  "welcome-map.view": [
+    {
+      "type": 0,
+      "value": "Veja do seu jeito"
     }
   ]
 }

@@ -18,6 +18,7 @@
 
 import { render } from '@testing-library/react';
 import SEOHead from '../../../src/components/seo/SEOHead';
+import PublicMapSEO from '../../../src/components/seo/PublicMapSEO';
 
 const head = (selector: string) => document.head.querySelector(selector);
 
@@ -61,6 +62,12 @@ describe('SEOHead', () => {
 
     expect(head('meta[name="description"]')).toBeNull();
     expect(document.title).toBe('WiseMapping - Free & Open-Source Mind Mapping');
+  });
+
+  test('a map shared by its link asks search engines not to list it', () => {
+    render(<PublicMapSEO mapTitle="Plans" mapId="0123456789abcdef0123456789abcdef" />);
+
+    expect(head('meta[name="robots"]')?.getAttribute('content')).toBe('noindex');
   });
 
   test('renders the structured data as JSON-LD', () => {

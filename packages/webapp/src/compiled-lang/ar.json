@@ -263,12 +263,6 @@
       "value": "طباعة"
     }
   ],
-  "action.publish": [
-    {
-      "type": 0,
-      "value": "نشر"
-    }
-  ],
   "action.rename": [
     {
       "type": 0,
@@ -923,6 +917,308 @@
       "value": "الكل"
     }
   ],
+  "admin.jobs.all": [
+    {
+      "type": 0,
+      "value": "كل المهام"
+    }
+  ],
+  "admin.jobs.confirm.title": [
+    {
+      "type": 0,
+      "value": "هل تريد تشغيل هذه المهمة الآن؟"
+    }
+  ],
+  "admin.jobs.description.history-cleanup": [
+    {
+      "type": 0,
+      "value": "تحذف الإصدارات القديمة من سجل الخرائط."
+    }
+  ],
+  "admin.jobs.description.inactive-mindmap-migration": [
+    {
+      "type": 0,
+      "value": "تنقل خرائط الحسابات المعلّقة لعدم النشاط إلى الأرشيف."
+    }
+  ],
+  "admin.jobs.description.inactive-user-suspension": [
+    {
+      "type": 0,
+      "value": "تعلّق الحسابات غير المستخدمة منذ سنوات."
+    }
+  ],
+  "admin.jobs.description.spam-detection": [
+    {
+      "type": 0,
+      "value": "تفحص الخرائط العامة التي لم تُفحص بعد وتضع علامة على المزعج منها."
+    }
+  ],
+  "admin.jobs.description.spam-user-suspension": [
+    {
+      "type": 0,
+      "value": "تعلّق الحسابات الحديثة التي لديها عدة خرائط مزعجة، أو التي معظم خرائطها العامة مزعجة."
+    }
+  ],
+  "admin.jobs.disabled": [
+    {
+      "type": 0,
+      "value": "معطّلة"
+    }
+  ],
+  "admin.jobs.error": [
+    {
+      "type": 0,
+      "value": "تعذّر تحميل المهام"
+    }
+  ],
+  "admin.jobs.history": [
+    {
+      "type": 0,
+      "value": "سجل عمليات التشغيل"
+    }
+  ],
+  "admin.jobs.name.history-cleanup": [
+    {
+      "type": 0,
+      "value": "تنظيف السجل"
+    }
+  ],
+  "admin.jobs.name.inactive-mindmap-migration": [
+    {
+      "type": 0,
+      "value": "أرشفة الخرائط غير النشطة"
+    }
+  ],
+  "admin.jobs.name.inactive-user-suspension": [
+    {
+      "type": 0,
+      "value": "تعليق الحسابات غير النشطة"
+    }
+  ],
+  "admin.jobs.name.spam-detection": [
+    {
+      "type": 0,
+      "value": "كشف المحتوى المزعج"
+    }
+  ],
+  "admin.jobs.name.spam-user-suspension": [
+    {
+      "type": 0,
+      "value": "تعليق حسابات المحتوى المزعج"
+    }
+  ],
+  "admin.jobs.never": [
+    {
+      "type": 0,
+      "value": "أبدًا"
+    }
+  ],
+  "admin.jobs.no-runs": [
+    {
+      "type": 0,
+      "value": "لا توجد عمليات تشغيل بعد"
+    }
+  ],
+  "admin.jobs.result.history-cleanup": [
+    {
+      "type": 0,
+      "value": "الإصدارات المحذوفة: "
+    },
+    {
+      "type": 1,
+      "value": "changed"
+    }
+  ],
+  "admin.jobs.result.inactive-mindmap-migration": [
+    {
+      "type": 0,
+      "value": "الخرائط المؤرشفة: "
+    },
+    {
+      "type": 1,
+      "value": "changed"
+    },
+    {
+      "type": 0,
+      "value": ". الحسابات المفحوصة: "
+    },
+    {
+      "type": 1,
+      "value": "processed"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "admin.jobs.result.inactive-user-suspension": [
+    {
+      "type": 0,
+      "value": "الحسابات المعلّقة: "
+    },
+    {
+      "type": 1,
+      "value": "changed"
+    },
+    {
+      "type": 0,
+      "value": ". الحسابات المفحوصة: "
+    },
+    {
+      "type": 1,
+      "value": "processed"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "admin.jobs.result.spam-detection": [
+    {
+      "type": 0,
+      "value": "تم تمييزها كمحتوى مزعج: "
+    },
+    {
+      "type": 1,
+      "value": "changed"
+    },
+    {
+      "type": 0,
+      "value": ". الخرائط المفحوصة: "
+    },
+    {
+      "type": 1,
+      "value": "processed"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "admin.jobs.result.spam-user-suspension": [
+    {
+      "type": 0,
+      "value": "الحسابات المعلّقة: "
+    },
+    {
+      "type": 1,
+      "value": "changed"
+    }
+  ],
+  "admin.jobs.run-now": [
+    {
+      "type": 0,
+      "value": "تشغيل الآن"
+    }
+  ],
+  "admin.jobs.start-error": [
+    {
+      "type": 0,
+      "value": "لم تبدأ المهمة. ربما تكون قيد التشغيل بالفعل."
+    }
+  ],
+  "admin.jobs.status.failed": [
+    {
+      "type": 0,
+      "value": "فشلت"
+    }
+  ],
+  "admin.jobs.status.interrupted": [
+    {
+      "type": 0,
+      "value": "توقفت"
+    }
+  ],
+  "admin.jobs.status.queued": [
+    {
+      "type": 0,
+      "value": "في الانتظار"
+    }
+  ],
+  "admin.jobs.status.running": [
+    {
+      "type": 0,
+      "value": "قيد التشغيل"
+    }
+  ],
+  "admin.jobs.status.succeeded": [
+    {
+      "type": 0,
+      "value": "اكتملت"
+    }
+  ],
+  "admin.jobs.table.duration": [
+    {
+      "type": 0,
+      "value": "المدة"
+    }
+  ],
+  "admin.jobs.table.job": [
+    {
+      "type": 0,
+      "value": "المهمة"
+    }
+  ],
+  "admin.jobs.table.last-run": [
+    {
+      "type": 0,
+      "value": "آخر تشغيل"
+    }
+  ],
+  "admin.jobs.table.next-run": [
+    {
+      "type": 0,
+      "value": "التشغيل التالي"
+    }
+  ],
+  "admin.jobs.table.result": [
+    {
+      "type": 0,
+      "value": "النتيجة"
+    }
+  ],
+  "admin.jobs.table.started": [
+    {
+      "type": 0,
+      "value": "البداية"
+    }
+  ],
+  "admin.jobs.table.status": [
+    {
+      "type": 0,
+      "value": "الحالة"
+    }
+  ],
+  "admin.jobs.table.trigger": [
+    {
+      "type": 0,
+      "value": "بدأها"
+    }
+  ],
+  "admin.jobs.title": [
+    {
+      "type": 0,
+      "value": "المهام المجدولة"
+    }
+  ],
+  "admin.jobs.trigger.manual": [
+    {
+      "type": 0,
+      "value": "المسؤول"
+    }
+  ],
+  "admin.jobs.trigger.schedule": [
+    {
+      "type": 0,
+      "value": "الجدول الزمني"
+    }
+  ],
+  "admin.jobs.trigger.startup": [
+    {
+      "type": 0,
+      "value": "بدء تشغيل الخادم"
+    }
+  ],
   "admin.maps.clean-tooltip": [
     {
       "type": 0,
@@ -1357,6 +1653,12 @@
     {
       "type": 0,
       "value": "الحسابات"
+    }
+  ],
+  "admin.menu.jobs": [
+    {
+      "type": 0,
+      "value": "المهام"
     }
   ],
   "admin.menu.maps": [
@@ -3378,54 +3680,6 @@
       "value": "لم تتضمن استجابة تسجيل الدخول رمزًا ولا توكن."
     }
   ],
-  "publish.checkbox": [
-    {
-      "type": 0,
-      "value": "تفعيل المشاركة العامة"
-    }
-  ],
-  "publish.copied": [
-    {
-      "type": 0,
-      "value": "تم النسخ إلى الحافظة!"
-    }
-  ],
-  "publish.description": [
-    {
-      "type": 0,
-      "value": "اجعل خريطتك عامة. يمكن لأي شخص لديه الرابط مشاهدتها."
-    }
-  ],
-  "publish.embedded": [
-    {
-      "type": 0,
-      "value": "مضمّنة"
-    }
-  ],
-  "publish.embedded-msg": [
-    {
-      "type": 0,
-      "value": "انقر على الرمز أدناه لنسخه إلى الحافظة:"
-    }
-  ],
-  "publish.public-url": [
-    {
-      "type": 0,
-      "value": "الرابط العام"
-    }
-  ],
-  "publish.public-url-msg": [
-    {
-      "type": 0,
-      "value": "انقر على الرابط أدناه لنسخه إلى الحافظة:"
-    }
-  ],
-  "publish.title": [
-    {
-      "type": 0,
-      "value": "نشر"
-    }
-  ],
   "registation.success-title": [
     {
       "type": 0,
@@ -3854,6 +4108,36 @@
       "value": "عيّن كلمة مرور جديدة لحسابك في WiseMapping."
     }
   ],
+  "share.access-link": [
+    {
+      "type": 0,
+      "value": "أي شخص لديه الرابط"
+    }
+  ],
+  "share.access-link-help": [
+    {
+      "type": 0,
+      "value": "يمكن لأي شخص لديه الرابط مشاهدة الخريطة دون تسجيل الدخول."
+    }
+  ],
+  "share.access-restricted": [
+    {
+      "type": 0,
+      "value": "مقيّد"
+    }
+  ],
+  "share.access-restricted-help": [
+    {
+      "type": 0,
+      "value": "لا يمكن فتح الخريطة إلا للأشخاص الذين لديهم حق الوصول."
+    }
+  ],
+  "share.access-title": [
+    {
+      "type": 0,
+      "value": "الوصول العام"
+    }
+  ],
   "share.add-button": [
     {
       "type": 0,
@@ -3878,6 +4162,12 @@
       "value": "يمكن التعديل"
     }
   ],
+  "share.copied": [
+    {
+      "type": 0,
+      "value": "تم النسخ إلى الحافظة!"
+    }
+  ],
   "share.delete": [
     {
       "type": 0,
@@ -3900,6 +4190,30 @@
     {
       "type": 0,
       "value": "أضف أشخاصًا عبر البريد الإلكتروني، مفصولين بفواصل"
+    }
+  ],
+  "share.embed": [
+    {
+      "type": 0,
+      "value": "تضمين"
+    }
+  ],
+  "share.embed-msg": [
+    {
+      "type": 0,
+      "value": "انقر على الرمز أدناه لنسخه إلى الحافظة:"
+    }
+  ],
+  "share.link": [
+    {
+      "type": 0,
+      "value": "الرابط"
+    }
+  ],
+  "share.link-msg": [
+    {
+      "type": 0,
+      "value": "انقر على الرابط أدناه لنسخه إلى الحافظة:"
     }
   ],
   "share.message": [
@@ -3936,6 +4250,198 @@
     {
       "type": 0,
       "value": "العنوان مطلوب"
+    }
+  ],
+  "welcome-map.anyone": [
+    {
+      "type": 0,
+      "value": "اسمح لأي شخص لديه الرابط بمشاهدتها"
+    }
+  ],
+  "welcome-map.center": [
+    {
+      "type": 0,
+      "value": "⁧مرحبًا بك في WiseMapping⁩"
+    }
+  ],
+  "welcome-map.child": [
+    {
+      "type": 0,
+      "value": "⁧اضغط Tab لإضافة موضوع تحته⁩"
+    }
+  ],
+  "welcome-map.colors": [
+    {
+      "type": 0,
+      "value": "السمات والألوان والأشكال"
+    }
+  ],
+  "welcome-map.drag": [
+    {
+      "type": 0,
+      "value": "اسحب موضوعًا لنقله"
+    }
+  ],
+  "welcome-map.edit": [
+    {
+      "type": 0,
+      "value": "انقر نقرًا مزدوجًا على موضوع لتحريره"
+    }
+  ],
+  "welcome-map.embed": [
+    {
+      "type": 0,
+      "value": "ضمّنها في موقعك"
+    }
+  ],
+  "welcome-map.export": [
+    {
+      "type": 0,
+      "value": "⁧صدّر إلى PDF أو صورة أو Markdown⁩"
+    }
+  ],
+  "welcome-map.files": [
+    {
+      "type": 0,
+      "value": "استورد وصدّر"
+    }
+  ],
+  "welcome-map.find": [
+    {
+      "type": 0,
+      "value": "⁧ابحث عن أي موضوع (Ctrl/⌘ + F)⁩"
+    }
+  ],
+  "welcome-map.history": [
+    {
+      "type": 0,
+      "value": "ارجع إلى إصدار سابق"
+    }
+  ],
+  "welcome-map.icons": [
+    {
+      "type": 0,
+      "value": "الأيقونات والرموز التعبيرية"
+    }
+  ],
+  "welcome-map.import": [
+    {
+      "type": 0,
+      "value": "⁧استورد من XMind أو FreeMind أو MindManager⁩"
+    }
+  ],
+  "welcome-map.invite": [
+    {
+      "type": 0,
+      "value": "ادعُ أشخاصًا للتحرير معك مباشرةً"
+    }
+  ],
+  "welcome-map.layout": [
+    {
+      "type": 0,
+      "value": "تخطيط خريطة أو شجرة أو قائمة"
+    }
+  ],
+  "welcome-map.link": [
+    {
+      "type": 0,
+      "value": "اربط صفحات الويب والخرائط الأخرى"
+    }
+  ],
+  "welcome-map.note": [
+    {
+      "type": 0,
+      "value": "أضف ملاحظات"
+    }
+  ],
+  "welcome-map.note-format": [
+    {
+      "type": 0,
+      "value": "خط غامق ومائل وقوائم"
+    }
+  ],
+  "welcome-map.note-links": [
+    {
+      "type": 0,
+      "value": "روابط إلى صفحات الويب"
+    }
+  ],
+  "welcome-map.note-text": [
+    {
+      "type": 0,
+      "value": "احتفظ بالتفاصيل في ملاحظة لتبقى الخريطة سهلة القراءة. يمكن أن تحتوي الملاحظة على:"
+    }
+  ],
+  "welcome-map.open": [
+    {
+      "type": 0,
+      "value": "افتح خريطتك الأولى"
+    }
+  ],
+  "welcome-map.outline": [
+    {
+      "type": 0,
+      "value": "⁧حرّرها كمخطط تفصيلي (Ctrl/⌘ + O)⁩"
+    }
+  ],
+  "welcome-map.plan": [
+    {
+      "type": 0,
+      "value": "خطط لعملك"
+    }
+  ],
+  "welcome-map.present": [
+    {
+      "type": 0,
+      "value": "قدّمها بملء الشاشة"
+    }
+  ],
+  "welcome-map.priority": [
+    {
+      "type": 0,
+      "value": "حدد أولوية وتاريخ استحقاق"
+    }
+  ],
+  "welcome-map.progress": [
+    {
+      "type": 0,
+      "value": "تابع تقدم فرع كامل"
+    }
+  ],
+  "welcome-map.share": [
+    {
+      "type": 0,
+      "value": "اعملوا معًا"
+    }
+  ],
+  "welcome-map.sibling": [
+    {
+      "type": 0,
+      "value": "⁧اضغط Enter لإضافة موضوع بجانبه⁩"
+    }
+  ],
+  "welcome-map.start": [
+    {
+      "type": 0,
+      "value": "ابدأ من هنا"
+    }
+  ],
+  "welcome-map.style": [
+    {
+      "type": 0,
+      "value": "اجعلها خاصة بك"
+    }
+  ],
+  "welcome-map.tasks": [
+    {
+      "type": 0,
+      "value": "حوّل المواضيع إلى مهام"
+    }
+  ],
+  "welcome-map.view": [
+    {
+      "type": 0,
+      "value": "اعرضها بطريقتك"
     }
   ]
 }

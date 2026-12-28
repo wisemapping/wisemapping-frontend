@@ -25,6 +25,7 @@ import JA from './ja';
 import PT from './pt';
 import IT from './it';
 import HI from './hi';
+import VI from './vi';
 import type { LocaleMessages } from './en';
 
 // Looked up by the user locale, so any other locale is missing. English is the fallback.
@@ -44,6 +45,7 @@ const Bundle: LanguageBundle = {
   pt: PT,
   it: IT,
   hi: HI,
+  vi: VI,
 };
 
 export default Bundle;

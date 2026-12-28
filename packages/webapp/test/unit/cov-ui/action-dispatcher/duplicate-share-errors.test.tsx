@@ -27,6 +27,7 @@ import DuplicateDialog from '../../../../src/components/maps-page/action-dispatc
 import ShareDialog from '../../../../src/components/maps-page/action-dispatcher/share-dialog';
 import Client, { MapInfo, Permission } from '../../../../src/classes/client';
 import { renderWithProviders } from '../../helpers/render';
+import { initAppConfig } from '../helpers';
 
 const map = (title: string): MapInfo => ({
   id: '4',
@@ -83,6 +84,15 @@ describe('DuplicateDialog errors', () => {
 });
 
 describe('ShareDialog errors', () => {
+  beforeAll(async () => {
+    await initAppConfig();
+    mockUseFetchMapById.mockReturnValue({
+      isLoading: false,
+      error: undefined,
+      data: map('A map'),
+    });
+  });
+
   test('shows why a collaborator could not be removed', async () => {
     const permissions: Permission[] = [
       { email: 'ana@wisemapping.com', name: 'Ana', role: 'owner' },

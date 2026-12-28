@@ -88,6 +88,8 @@ const PublicMapSEO: React.FC<PublicMapSEOProps> = ({
       twitterDescription={description}
       twitterImage={`${baseUrl}/api/maps/${mapId}/thumbnail`}
       structuredData={structuredData}
+      // Shared with whoever has the link, not with whoever searches.
+      robots="noindex"
       {...seoProps}
     />
   );

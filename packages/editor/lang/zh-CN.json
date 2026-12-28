@@ -26,9 +26,6 @@
   "appbar.tooltip-print": {
     "defaultMessage": "打印"
   },
-  "appbar.tooltip-publish": {
-    "defaultMessage": "发布"
-  },
   "appbar.tooltip-redo": {
     "defaultMessage": "重做"
   },
@@ -111,7 +108,7 @@
     "defaultMessage": "{current} / {total}"
   },
   "editor-tour.share.description": {
-    "defaultMessage": "邀请他人查看或编辑您的导图。旁边的按钮还可以打印导图并将其发布到网上。"
+    "defaultMessage": "邀请他人查看或编辑您的导图，或让任何拥有链接的人查看。旁边的按钮还可以打印导图。"
   },
   "editor-tour.share.title": {
     "defaultMessage": "分享您的导图"
