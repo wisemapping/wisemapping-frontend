@@ -32,12 +32,12 @@ import { useFetchMapById } from '../../../../classes/middleware';
 import { ClientContext } from '../../../../classes/provider/client-context';
 
 export type RenameModel = {
-  id: number;
+  id: string;
   title?: string;
   description?: string;
 };
 
-const defaultModel: RenameModel = { title: '', description: '', id: -1 };
+const defaultModel: RenameModel = { title: '', description: '', id: '' };
 const RenameDialog = ({ mapId, onClose }: SimpleDialogProps): React.ReactElement => {
   const client = use(ClientContext);
   const [model, setModel] = React.useState<RenameModel>(defaultModel);
@@ -71,8 +71,8 @@ const RenameDialog = ({ mapId, onClose }: SimpleDialogProps): React.ReactElement
     event.preventDefault();
     setError(undefined);
 
-    // Validate that mapId is valid (0 is a valid ID)
-    if (Number.isNaN(mapId)) {
+    // Validate that mapId is valid
+    if (!mapId) {
       setError({
         msg: intl.formatMessage({
           id: 'error.invalid-map-id',
@@ -116,7 +116,7 @@ const RenameDialog = ({ mapId, onClose }: SimpleDialogProps): React.ReactElement
 
   // An invalid id (0 is a valid one) is an error for as long as it is invalid: derived, so typing
   // in the form can not clear it.
-  const invalidMapIdError: ErrorInfo | undefined = Number.isNaN(mapId)
+  const invalidMapIdError: ErrorInfo | undefined = !mapId
     ? {
         msg: intl.formatMessage({ id: 'error.invalid-map-id', defaultMessage: 'Invalid map ID' }),
       }

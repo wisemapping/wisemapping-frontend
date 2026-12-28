@@ -15,7 +15,7 @@ Each package declares every dependency its code, configs and scripts use (ESLint
 
 Top-level extras:
 
-- `middleware.ts` — Vercel Edge middleware that intercepts `/c/maps/:id/public` and proxies/handles 410 (deleted map) responses against `API_URL`.
+- `middleware.ts` — Vercel Edge middleware that intercepts `/c/maps/:id/public` and proxies/handles 410 (deleted map) responses against `API_URL`; an old link with the number of a map goes on to its hash.
 - `api/sitemap.ts` — Vercel serverless sitemap.
 - `vercel.json` — deploy config; the webapp is the deployable unit.
 
@@ -81,7 +81,7 @@ While several tabs have a map open, the API (`wisemapping-open-source`) receives
 | `model/NodeModel.ts`, `model/INodeModel.ts`                                                                                                                                                                                     | `LiveTopic`                                                   |
 | `CONTENT_KEYS` of `model/MindmapDiff.ts`                                                                                                                                                                                        | `ContentKey`                                                  |
 | `model/CanvasStyleType.ts`, `Mindmap.setCanvasStyle`                                                                                                                                                                            | `CanvasStyle`                                                 |
-| `model/{Feature,Note,Link,Task,SvgIcon,EmojiIcon}Model.ts`, `model/FeatureModelFactory.ts`                                                                                                                                      | `LiveFeature`                                                 |
+| `model/{Feature,Note,Link,Task,SvgIcon,EmojiIcon}Model.ts`, `model/FeatureModelFactory.ts`, `isMapId` of `model/mapLink.ts`                                                                                                     | `LiveFeature`                                                 |
 | `model/RelationshipModel.ts`, `relationshipKey` of `model/MindmapDiff.ts`                                                                                                                                                       | `LiveRelationship`                                            |
 | `persistence/XMLSerializerTango.ts` (`loadFromDom`), `Pela2TangoMigrator.ts`, `TopicAttributeTypes.ts` and the lists it uses (themes, layouts, shapes, fonts, `LineType`, strokes), `progressOfIcon` of `model/taskProgress.ts` | `MindmapReader`                                               |
 | `persistence/XMLSerializerTango.ts` (`toXML`)                                                                                                                                                                                   | `MindmapWriter`                                               |
@@ -101,7 +101,7 @@ While several tabs have a map open, the API (`wisemapping-open-source`) receives
 7. **`undefined` here is `null` there**, and an absent property is a key that is not in the topic's content. An empty string is not the same as an absent one where the serializer tells them apart.
 8. **One place for each thing.** Each Java class names in its javadoc the TypeScript it copies. Keep that, and the same names for the same things, so that both can be read side by side.
 
-Known difference: only the browser turns the full url of a map of its own server into a link by id (`ownMapIdOfUrl`), as the API does not know that address.
+Known difference: only the browser turns the full url of a map of its own server into a link by id (`ownMapIdOfUrl`; for now only for the number of an old map), as the API does not know that address.
 
 **How to bring a change to the API.** Follow this as a prompt:
 

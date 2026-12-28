@@ -47,7 +47,7 @@ import { MapsList } from '../../../src/components/maps-page/maps-list';
 import { MapInfo } from '../../../src/classes/client';
 import { renderWithWrapper } from '../cov-pages/providers';
 
-const map = (id: number, title: string): MapInfo => ({
+const map = (id: string, title: string): MapInfo => ({
   id,
   title,
   starred: false,
@@ -62,7 +62,7 @@ const map = (id: number, title: string): MapInfo => ({
 });
 
 // Every title has an "a": a search for it lists them all.
-const maps = [map(1, 'Alpha plan'), map(2, 'Beta notes'), map(3, 'Gamma ideas')];
+const maps = [map('1', 'Alpha plan'), map('2', 'Beta notes'), map('3', 'Gamma ideas')];
 
 /** How many times each map's row (or card) has rendered so far. */
 const renders = (): Record<string, number> =>
@@ -146,7 +146,7 @@ describe('MapsList rows are memoized', () => {
     );
 
     // The optimistic star, then the list reloaded once the server has answered.
-    await waitFor(() => expect(client.updateStarred).toHaveBeenCalledWith(3, true));
+    await waitFor(() => expect(client.updateStarred).toHaveBeenCalledWith('3', true));
     await waitFor(() => expect(client.fetchAllMaps).toHaveBeenCalledTimes(2));
     await waitFor(() =>
       expect(renders()['Gamma ideas']).toBeGreaterThan(before['Gamma ideas'] ?? 0),

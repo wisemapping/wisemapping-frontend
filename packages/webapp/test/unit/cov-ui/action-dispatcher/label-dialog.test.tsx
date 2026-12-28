@@ -27,7 +27,7 @@ import { defined } from '../../defined';
 const work: Label = { id: 1, title: 'Work', color: '#0565ff' };
 const home: Label = { id: 2, title: 'Home', color: '#ff6600' };
 
-const mapWith = (id: number, title: string, labels: Label[]): MapInfo => ({
+const mapWith = (id: string, title: string, labels: Label[]): MapInfo => ({
   id,
   title,
   description: '',
@@ -42,18 +42,18 @@ const mapWith = (id: number, title: string, labels: Label[]): MapInfo => ({
 });
 
 const maps = [
-  mapWith(1, 'Alpha', [work]),
-  mapWith(2, 'Beta', [work, home]),
-  mapWith(3, 'Gamma', []),
+  mapWith('1', 'Alpha', [work]),
+  mapWith('2', 'Beta', [work, home]),
+  mapWith('3', 'Gamma', []),
 ];
 
-const setup = (mapsId: number[]) => {
+const setup = (mapsId: string[]) => {
   const client = {
     fetchAllMaps: jest.fn(() => Promise.resolve(maps)),
     fetchLabels: jest.fn(() => Promise.resolve([work, home])),
     createLabel: jest.fn<Promise<number>, [string, string]>(() => Promise.resolve(50)),
-    addLabelToMap: jest.fn<Promise<void>, [number, number]>(() => Promise.resolve()),
-    deleteLabelFromMap: jest.fn<Promise<void>, [number, number]>(() => Promise.resolve()),
+    addLabelToMap: jest.fn<Promise<void>, [number, string]>(() => Promise.resolve()),
+    deleteLabelFromMap: jest.fn<Promise<void>, [number, string]>(() => Promise.resolve()),
   };
   const onClose = jest.fn();
   renderWithProviders(<LabelDialog mapsId={mapsId} onClose={onClose} />, {
@@ -67,7 +67,7 @@ const labelCheckbox = (title: string): HTMLInputElement =>
 
 describe('LabelDialog', () => {
   test('names the single map being labelled and ticks the labels it has', async () => {
-    setup([2]);
+    setup(['2']);
 
     expect(await screen.findByText(/Editing labels for/)).toBeTruthy();
     expect(screen.getByText(/Beta/)).toBeTruthy();
@@ -77,7 +77,7 @@ describe('LabelDialog', () => {
   });
 
   test('with several maps, counts them and ticks only labels they all share', async () => {
-    setup([1, 2]);
+    setup(['1', '2']);
 
     expect(await screen.findByText(/2 maps/)).toBeTruthy();
     await screen.findByRole('checkbox', { name: 'Work' });
@@ -86,30 +86,30 @@ describe('LabelDialog', () => {
   });
 
   test('ticking a label adds it to the maps that do not have it yet', async () => {
-    const { client } = setup([1, 2, 3]);
+    const { client } = setup(['1', '2', '3']);
     await screen.findByRole('checkbox', { name: 'Home' });
 
     fireEvent.click(labelCheckbox('Home'));
 
     await waitFor(() => expect(client.addLabelToMap).toHaveBeenCalledTimes(2));
-    expect(client.addLabelToMap).toHaveBeenCalledWith(2, 1);
-    expect(client.addLabelToMap).toHaveBeenCalledWith(2, 3);
+    expect(client.addLabelToMap).toHaveBeenCalledWith(2, '1');
+    expect(client.addLabelToMap).toHaveBeenCalledWith(2, '3');
   });
 
   test('unticking a label removes it from the maps that have it', async () => {
-    const { client } = setup([1, 2]);
+    const { client } = setup(['1', '2']);
     await screen.findByRole('checkbox', { name: 'Work' });
 
     fireEvent.click(labelCheckbox('Work'));
 
     await waitFor(() => expect(client.deleteLabelFromMap).toHaveBeenCalledTimes(2));
-    expect(client.deleteLabelFromMap).toHaveBeenCalledWith(1, 1);
-    expect(client.deleteLabelFromMap).toHaveBeenCalledWith(1, 2);
+    expect(client.deleteLabelFromMap).toHaveBeenCalledWith(1, '1');
+    expect(client.deleteLabelFromMap).toHaveBeenCalledWith(1, '2');
   });
 
   test('a new label is created and then added to the map', async () => {
     jest.spyOn(Math, 'random').mockReturnValue(0);
-    const { client } = setup([3]);
+    const { client } = setup(['3']);
     await screen.findByText(/Gamma/);
 
     fireEvent.change(screen.getByRole('textbox', { name: 'Label title' }), {
@@ -118,12 +118,12 @@ describe('LabelDialog', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Add label' }));
 
     await waitFor(() => expect(client.createLabel).toHaveBeenCalledWith('Urgent', '#00b327'));
-    await waitFor(() => expect(client.addLabelToMap).toHaveBeenCalledWith(50, 3));
+    await waitFor(() => expect(client.addLabelToMap).toHaveBeenCalledWith(50, '3'));
   });
 
   test('takes 200 characters typed in one burst', async () => {
     jest.spyOn(Math, 'random').mockReturnValue(0);
-    const { client } = setup([3]);
+    const { client } = setup(['3']);
     await screen.findByText(/Gamma/);
     const title = screen.getByRole('textbox', { name: 'Label title' }) as HTMLInputElement;
 
@@ -137,7 +137,7 @@ describe('LabelDialog', () => {
   });
 
   test('shows the error when a label can not be changed', async () => {
-    const { client } = setup([3]);
+    const { client } = setup(['3']);
     client.addLabelToMap.mockRejectedValue({ msg: 'Label could not be added' });
     await screen.findByRole('checkbox', { name: 'Work' });
 
@@ -147,7 +147,7 @@ describe('LabelDialog', () => {
   });
 
   test('close button closes the dialog', async () => {
-    const { onClose } = setup([1]);
+    const { onClose } = setup(['1']);
     fireEvent.click(screen.getByRole('button', { name: 'Close' }));
     expect(onClose).toHaveBeenCalledTimes(1);
   });

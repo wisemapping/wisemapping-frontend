@@ -15,6 +15,7 @@
  *   limitations under the License.
  */
 
+import { mockMapId } from '../mock-map-id';
 import {
   AdminUser,
   AdminUsersResponse,
@@ -204,6 +205,7 @@ class MockAdminClient implements AdminClientInterface {
   private adminMaps: AdminMap[] = [
     {
       id: 1,
+      hash: mockMapId(1),
       title: 'Sample Mind Map',
       description: 'A sample mind map for demonstration purposes',
       createdBy: 'admin@wisemapping.com',
@@ -221,6 +223,7 @@ class MockAdminClient implements AdminClientInterface {
     },
     {
       id: 2,
+      hash: mockMapId(2),
       title: 'Private Project Map',
       description: 'Internal project planning mind map',
       createdBy: 'user@wisemapping.com',
@@ -238,6 +241,7 @@ class MockAdminClient implements AdminClientInterface {
     },
     {
       id: 3,
+      hash: mockMapId(3),
       title: 'Research Map',
       description: 'Research findings that are currently being edited',
       createdBy: 'john.doe@example.com',
@@ -255,6 +259,7 @@ class MockAdminClient implements AdminClientInterface {
     },
     {
       id: 4,
+      hash: mockMapId(4),
       title: 'Public Knowledge Base',
       description: 'Shared knowledge base available to everyone',
       createdBy: 'admin@wisemapping.com',
@@ -272,6 +277,7 @@ class MockAdminClient implements AdminClientInterface {
     },
     {
       id: 5,
+      hash: mockMapId(5),
       title: 'Buy Cheap Products Now!',
       description: 'Get the best deals on amazing products. Call now!',
       createdBy: 'spammer@fake.com',
@@ -292,6 +298,7 @@ class MockAdminClient implements AdminClientInterface {
     },
     {
       id: 6,
+      hash: mockMapId(6),
       title: 'Marketing Strategy Map',
       description: 'Comprehensive marketing strategy for Q4',
       createdBy: 'marketing@wisemapping.com',
@@ -309,6 +316,7 @@ class MockAdminClient implements AdminClientInterface {
     },
     {
       id: 7,
+      hash: mockMapId(7),
       title: 'Product Roadmap',
       description: 'Future product development roadmap',
       createdBy: 'product@wisemapping.com',
@@ -326,6 +334,7 @@ class MockAdminClient implements AdminClientInterface {
     },
     {
       id: 8,
+      hash: mockMapId(8),
       title: 'Team Organization',
       description: 'Company team structure and responsibilities',
       createdBy: 'hr@wisemapping.com',
@@ -343,6 +352,7 @@ class MockAdminClient implements AdminClientInterface {
     },
     {
       id: 9,
+      hash: mockMapId(9),
       title: 'Financial Planning',
       description: 'Annual financial planning and budgeting',
       createdBy: 'finance@wisemapping.com',
@@ -360,6 +370,7 @@ class MockAdminClient implements AdminClientInterface {
     },
     {
       id: 10,
+      hash: mockMapId(10),
       title: 'Customer Feedback Analysis',
       description: 'Analysis of customer feedback and satisfaction',
       createdBy: 'support@wisemapping.com',
@@ -377,6 +388,7 @@ class MockAdminClient implements AdminClientInterface {
     },
     {
       id: 11,
+      hash: mockMapId(11),
       title: 'Technical Architecture',
       description: 'System architecture and technical specifications',
       createdBy: 'tech@wisemapping.com',
@@ -394,6 +406,7 @@ class MockAdminClient implements AdminClientInterface {
     },
     {
       id: 12,
+      hash: mockMapId(12),
       title: 'Another Spam Map',
       description: 'Click here for amazing offers!',
       createdBy: 'spammer2@fake.com',

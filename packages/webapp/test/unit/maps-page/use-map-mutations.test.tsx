@@ -30,7 +30,7 @@ import { defined } from '../defined';
 const research: Label = { id: 7, title: 'Research', color: '#ff0000' };
 const travel: Label = { id: 8, title: 'Travel', color: '#00ff00' };
 
-const map = (id: number, overrides: Partial<MapInfo> = {}): MapInfo => ({
+const map = (id: string, overrides: Partial<MapInfo> = {}): MapInfo => ({
   id,
   title: `Map ${id}`,
   starred: false,
@@ -83,17 +83,17 @@ const setup = <T,>(hook: () => T, maps: MapInfo[] | undefined) => {
 const copy = <T,>(value: T): T => JSON.parse(JSON.stringify(value)) as T;
 
 describe('useStarMap', () => {
-  const maps = () => [map(1), map(2, { starred: true }), map(3)];
+  const maps = () => [map('1'), map('2', { starred: true }), map('3')];
 
   test('shows the star at once, with new objects: the cached ones are not changed', async () => {
     const { result, client, cached } = setup(useStarMap, maps());
     const before = defined(cached());
     const beforeCopy = copy(before);
 
-    act(() => result.current.mutate({ id: 1, starred: true }));
+    act(() => result.current.mutate({ id: '1', starred: true }));
 
     await waitFor(() => expect(cached()?.[0]?.starred).toBe(true));
-    expect(client.updateStarred).toHaveBeenCalledWith(1, true);
+    expect(client.updateStarred).toHaveBeenCalledWith('1', true);
     const after = defined(cached());
     // A new list and a new map for the change...
     expect(after).not.toBe(before);
@@ -112,7 +112,7 @@ describe('useStarMap', () => {
     const before = defined(cached());
     const beforeCopy = copy(before);
 
-    act(() => result.current.mutate({ id: 2, starred: false }));
+    act(() => result.current.mutate({ id: '2', starred: false }));
     await waitFor(() => expect(cached()?.[1]?.starred).toBe(false));
 
     act(() => server.reject({ msg: 'boom' }));
@@ -131,7 +131,7 @@ describe('useStarMap', () => {
   test('reloads the list once the server has answered', async () => {
     const { result, server, invalidate, client } = setup(useStarMap, maps());
 
-    act(() => result.current.mutate({ id: 3, starred: true }));
+    act(() => result.current.mutate({ id: '3', starred: true }));
     await waitFor(() => expect(client.updateStarred).toHaveBeenCalled());
     expect(invalidate).not.toHaveBeenCalled();
 
@@ -144,8 +144,8 @@ describe('useStarMap', () => {
   test('a list not loaded yet stays unloaded', async () => {
     const { result, server, cached, client } = setup(useStarMap, undefined);
 
-    act(() => result.current.mutate({ id: 1, starred: true }));
-    await waitFor(() => expect(client.updateStarred).toHaveBeenCalledWith(1, true));
+    act(() => result.current.mutate({ id: '1', starred: true }));
+    await waitFor(() => expect(client.updateStarred).toHaveBeenCalledWith('1', true));
     expect(cached()).toBeUndefined();
     act(() => server.resolve());
     await waitFor(() => expect(result.current.isSuccess).toBe(true));
@@ -153,7 +153,7 @@ describe('useStarMap', () => {
 });
 
 describe('useRemoveLabel', () => {
-  const maps = () => [map(1, { labels: [research, travel] }), map(2, { labels: [research] })];
+  const maps = () => [map('1', { labels: [research, travel] }), map('2', { labels: [research] })];
 
   test('takes the label off at once, with new objects: the cached ones are not changed', async () => {
     const { result, client, cached } = setup(useRemoveLabel, maps());
@@ -161,10 +161,10 @@ describe('useRemoveLabel', () => {
     const beforeCopy = copy(before);
     const beforeLabels = before[0]?.labels;
 
-    act(() => result.current.mutate({ mapId: 1, labelId: 7 }));
+    act(() => result.current.mutate({ mapId: '1', labelId: 7 }));
 
     await waitFor(() => expect(cached()?.[0]?.labels).toEqual([travel]));
-    expect(client.deleteLabelFromMap).toHaveBeenCalledWith(7, 1);
+    expect(client.deleteLabelFromMap).toHaveBeenCalledWith(7, '1');
     const after = defined(cached());
     expect(after).not.toBe(before);
     expect(after[0]).not.toBe(before[0]);
@@ -181,7 +181,7 @@ describe('useRemoveLabel', () => {
     const before = defined(cached());
     const beforeCopy = copy(before);
 
-    act(() => result.current.mutate({ mapId: 2, labelId: 7 }));
+    act(() => result.current.mutate({ mapId: '2', labelId: 7 }));
     await waitFor(() => expect(cached()?.[1]?.labels).toEqual([]));
 
     act(() => server.reject({ msg: 'nope' }));
@@ -198,7 +198,7 @@ describe('useRemoveLabel', () => {
   test('reloads the list once the server has answered', async () => {
     const { result, server, invalidate } = setup(useRemoveLabel, maps());
 
-    act(() => result.current.mutate({ mapId: 1, labelId: 8 }));
+    act(() => result.current.mutate({ mapId: '1', labelId: 8 }));
     act(() => server.resolve());
 
     await waitFor(() => expect(result.current.isSuccess).toBe(true));

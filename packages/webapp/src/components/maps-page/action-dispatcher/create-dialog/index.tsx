@@ -47,11 +47,11 @@ const CreateDialog = ({ onClose }: CreateProps): React.ReactElement => {
   const [error, setError] = React.useState<ErrorInfo>();
   const intl = useIntl();
 
-  const mutation = useMutation<number, ErrorInfo, CreateModel>({
+  const mutation = useMutation<string, ErrorInfo, CreateModel>({
     mutationFn: (model: CreateModel) => {
       return client.createMap(model);
     },
-    onSuccess: (mapId: number) => {
+    onSuccess: (mapId: string) => {
       window.location.href = `/c/maps/${mapId}/edit`;
     },
     onError: (error) => {

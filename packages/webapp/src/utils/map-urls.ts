@@ -18,7 +18,7 @@
 import AppConfig from '../classes/app-config';
 
 /** Absolute URL that opens a map in the editor. */
-const getMapUrl = (mapId: number | string): string => {
+const getMapUrl = (mapId: string): string => {
   // A server that was not told its address sends none: it is the one this page was loaded from.
   const base = AppConfig.getUiBaseUrl() || window.location.origin;
   return `${base.replace(/\/+$/, '')}/c/maps/${mapId}/edit`;
@@ -31,7 +31,7 @@ const getMapUrl = (mapId: number | string): string => {
  * The host comes from the server-supplied UI base URL, the same source the
  * publish dialog uses for its public/embed links.
  */
-const getMapNodeDeepLink = (mapId: number | string, nodeId: number): string =>
+const getMapNodeDeepLink = (mapId: string, nodeId: number): string =>
   `${getMapUrl(mapId)}?node=${nodeId}`;
 
 export default getMapNodeDeepLink;

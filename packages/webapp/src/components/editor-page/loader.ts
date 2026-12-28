@@ -18,7 +18,7 @@
 
 import { ErrorInfo, MapMetadata, Role } from '../../classes/client';
 import type { EditorRenderMode } from '@wisemapping/mindplot';
-import type { LoaderFunctionArgs } from 'react-router';
+import { redirect, type LoaderFunctionArgs } from 'react-router';
 import AppConfig from '../../classes/app-config';
 import queryClient from '../../queryClient';
 import Client from '../../classes/client';
@@ -46,7 +46,7 @@ export type PageModeType = 'edit' | 'try' | 'view-public' | 'view-private';
  * @returns Promise resolving to MapMetadata
  */
 async function fetchMapMetadataWithCache(
-  mapId: number,
+  mapId: string,
   client: Client,
   includeXml = false,
 ): Promise<MapMetadata> {
@@ -81,12 +81,25 @@ export const loader = (pageMode: PageModeType, bootstrap = false) => {
   };
 };
 
+const MAP_ID = /^[0-9a-f]{32}$/;
+const LEGACY_ID = /^\d{1,10}$/;
+
+/** To the login, which comes back to this page. */
+const redirectToLogin = (): Response => {
+  const url = window.location.pathname + window.location.search;
+  return new Response('Map could not be loaded, redirect to login.', {
+    status: 302,
+    headers: {
+      Location: `/c/login?redirect=${encodeURIComponent(url)}`,
+    },
+  });
+};
+
 const loadMapFor = (pageMode: PageModeType, bootstrap: boolean) => {
-  return async ({ params }: LoaderFunctionArgs): Promise<Response> => {
+  return async ({ params, request }: LoaderFunctionArgs): Promise<Response> => {
     const client = AppConfig.getClient();
     let result: Response | undefined;
 
-    // Validate that params.id exists and is a valid number
     if (!params['id'] || params['id'] === 'undefined') {
       return new Response('Map ID is required', {
         status: 400,
@@ -94,12 +107,27 @@ const loadMapFor = (pageMode: PageModeType, bootstrap: boolean) => {
       });
     }
 
-    const mapId = Number.parseInt(params['id'], 10);
-    if (Number.isNaN(mapId)) {
+    const mapId = params['id'];
+    if (!MAP_ID.test(mapId) && !LEGACY_ID.test(mapId)) {
       return new Response('Invalid map ID', {
         status: 400,
         statusText: 'Bad Request',
       });
+    }
+
+    // A link from when maps were known by a number: it goes on to the address the map has now.
+    // The try page opens no map of the backend.
+    if (pageMode !== 'try' && LEGACY_ID.test(mapId)) {
+      try {
+        const id = await client.fetchLegacyMapId(mapId);
+        const { pathname, search } = new URL(request.url);
+        return redirect(`${pathname.replace(`/c/maps/${mapId}/`, `/c/maps/${id}/`)}${search}`);
+      } catch (error) {
+        if (isErrorInfo(error) && error.isAuth) {
+          return redirectToLogin();
+        }
+        throw error;
+      }
     }
 
     switch (pageMode) {
@@ -211,16 +239,6 @@ const loadMapFor = (pageMode: PageModeType, bootstrap: boolean) => {
     }
 
     // If result has not been set, redict to the login with the original url
-    if (!result) {
-      const url = window.location.pathname + window.location.search;
-      result = new Response('Map could not be loaded, redirect to login.', {
-        status: 302,
-        headers: {
-          Location: `/c/login?redirect=${encodeURIComponent(url)}`,
-        },
-      });
-    }
-
-    return result;
+    return result ?? redirectToLogin();
   };
 };

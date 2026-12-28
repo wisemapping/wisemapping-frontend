@@ -54,7 +54,7 @@ const fileExtension = (format: ExportFormat): string => (format === 'mmx' ? 'mm'
 type ExportGroup = 'image' | 'document' | 'mindmap-tool';
 
 type ExportDialogProps = {
-  mapId: number;
+  mapId: string;
   enableImgExport: boolean;
   svgXml?: string;
   /** The designer of the editor the dialog was opened from; none from the map list. */

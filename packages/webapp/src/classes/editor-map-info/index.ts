@@ -20,14 +20,14 @@ import Client from '../client';
 
 class MapInfoImpl implements MapInfo {
   private client: Client;
-  private id: number;
+  private id: string;
   private title: string;
   private zoom: number;
   private creatorFullName: string;
   private starred: boolean | undefined;
 
   constructor(
-    id: number,
+    id: string,
     client: Client,
     title: string,
     creatorFullName: string,
@@ -70,7 +70,7 @@ class MapInfoImpl implements MapInfo {
   }
 
   updateTitle(title: string): Promise<void> {
-    if (Number.isNaN(this.id)) {
+    if (this.id === '') {
       return Promise.reject(new Error(`Invalid map ID: ${this.id}`));
     }
 

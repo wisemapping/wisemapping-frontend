@@ -92,7 +92,7 @@ describe('ExportDialog options', () => {
   });
 
   test('from the map list, image formats are disabled and explained', () => {
-    renderWithProviders(<ExportDialog mapId={3} enableImgExport={false} onClose={jest.fn()} />, {
+    renderWithProviders(<ExportDialog mapId="3" enableImgExport={false} onClose={jest.fn()} />, {
       client,
     });
 
@@ -108,7 +108,7 @@ describe('ExportDialog options', () => {
   test('switching group picks that group default format', async () => {
     const own = fakeDesigner();
     renderWithProviders(
-      <ExportDialog mapId={3} enableImgExport={true} designer={own.designer} onClose={jest.fn()} />,
+      <ExportDialog mapId="3" enableImgExport={true} designer={own.designer} onClose={jest.fn()} />,
       { client },
     );
     expect(screen.getByRole('combobox').textContent).toBe('Scalable Vector Graphics (SVG)');
@@ -128,7 +128,7 @@ describe('ExportDialog options', () => {
     const own = fakeDesigner('rgb(10, 20, 30)');
     const onClose = jest.fn();
     renderWithProviders(
-      <ExportDialog mapId={3} enableImgExport={true} designer={own.designer} onClose={onClose} />,
+      <ExportDialog mapId="3" enableImgExport={true} designer={own.designer} onClose={onClose} />,
       { client },
     );
 
@@ -149,7 +149,7 @@ describe('ExportDialog options', () => {
   test('a transparent canvas exports on white', async () => {
     const own = fakeDesigner('transparent');
     renderWithProviders(
-      <ExportDialog mapId={3} enableImgExport={true} designer={own.designer} onClose={jest.fn()} />,
+      <ExportDialog mapId="3" enableImgExport={true} designer={own.designer} onClose={jest.fn()} />,
       { client },
     );
 
@@ -162,7 +162,7 @@ describe('ExportDialog options', () => {
   test('from the map list, a map in another theme is exported in the export theme', async () => {
     const mindmap = fakeMindmap('classic');
     mockFetchMindmap.mockResolvedValue(mindmap);
-    renderWithProviders(<ExportDialog mapId={3} enableImgExport={false} onClose={jest.fn()} />, {
+    renderWithProviders(<ExportDialog mapId="3" enableImgExport={false} onClose={jest.fn()} />, {
       client,
     });
 
@@ -182,11 +182,11 @@ describe('ExportDialog options', () => {
     ) {
       names.push(`${this.download} ${this.href}`);
     });
-    renderWithProviders(<ExportDialog mapId={3} enableImgExport={false} onClose={jest.fn()} />, {
+    renderWithProviders(<ExportDialog mapId="3" enableImgExport={false} onClose={jest.fn()} />, {
       client,
     });
     // Let the map metadata (its title) load.
-    await waitFor(() => expect(mockFetchMapMetadata).toHaveBeenCalledWith(3));
+    await waitFor(() => expect(mockFetchMapMetadata).toHaveBeenCalledWith('3'));
     await act(() => new Promise((resolve) => setTimeout(resolve, 20)));
 
     submit();
@@ -197,7 +197,7 @@ describe('ExportDialog options', () => {
 
   test('cancel closes without exporting', () => {
     const onClose = jest.fn();
-    renderWithProviders(<ExportDialog mapId={3} enableImgExport={false} onClose={onClose} />, {
+    renderWithProviders(<ExportDialog mapId="3" enableImgExport={false} onClose={onClose} />, {
       client,
     });
 

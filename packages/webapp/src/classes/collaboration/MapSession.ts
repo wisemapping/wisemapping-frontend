@@ -92,7 +92,7 @@ export type SessionState = {
 };
 
 type SessionOptions = {
-  mapId: number;
+  mapId: string;
   /** Whether the role of the user on the map lets them edit it: used while there is no room. */
   canEdit: boolean;
   /** The version of the map that came with the page. */
@@ -293,7 +293,7 @@ export class MapSession {
       this.sync = new MapSync(
         {
           model,
-          mapId: String(this.options.mapId),
+          mapId: this.options.mapId,
           copy: this.copyId,
           editing,
           sendAction: (action) => this.connection?.sendAction(action) ?? false,

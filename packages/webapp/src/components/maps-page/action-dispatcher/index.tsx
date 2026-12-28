@@ -45,7 +45,7 @@ export type BasicMapInfo = {
 
 type ActionDialogProps = {
   action?: ActionType;
-  mapsId: number[];
+  mapsId: string[];
   onClose: (success?: boolean) => void;
   fromEditor?: boolean;
   pageMode?: PageModeType;
@@ -141,12 +141,12 @@ export const handleOnMutationSuccess = (onClose: () => void, queryClient: QueryC
 };
 
 export type SimpleDialogProps = {
-  mapId: number;
+  mapId: string;
   onClose: (success?: boolean) => void;
 };
 
 export type MultiDialogProps = {
-  mapsId: number[];
+  mapsId: string[];
   onClose: (success?: boolean) => void;
 };
 

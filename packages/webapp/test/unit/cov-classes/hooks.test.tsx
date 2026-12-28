@@ -59,19 +59,19 @@ afterAll(() => {
 describe('useFetchMapById', () => {
   it('fills the MapInfo defaults for metadata without the extended fields', async () => {
     const fetchMapMetadata = jest.fn().mockResolvedValue({
-      id: 3,
+      id: '3',
       title: 'Bare',
       creatorFullName: 'Ana Li',
       role: 'viewer',
     } as MapMetadata);
-    const { result } = renderHook(() => useFetchMapById(3), {
+    const { result } = renderHook(() => useFetchMapById('3'), {
       wrapper: wrapperFor({ fetchMapMetadata }),
     });
 
     await waitFor(() => expect(result.current.data).toBeDefined());
 
     expect(result.current.data).toEqual({
-      id: 3,
+      id: '3',
       title: 'Bare',
       starred: false,
       labels: [],
@@ -89,7 +89,7 @@ describe('useFetchMapById', () => {
 
   it('copies the extended metadata fields', async () => {
     const fetchMapMetadata = jest.fn().mockResolvedValue({
-      id: 3,
+      id: '3',
       title: 'Full',
       creatorFullName: 'Ana Li',
       createdBy: 'ana@x.y',
@@ -101,7 +101,7 @@ describe('useFetchMapById', () => {
       public: true,
       role: 'owner',
     });
-    const { result } = renderHook(() => useFetchMapById(3), {
+    const { result } = renderHook(() => useFetchMapById('3'), {
       wrapper: wrapperFor({ fetchMapMetadata }),
     });
 
@@ -120,7 +120,7 @@ describe('useFetchMapById', () => {
 
   it('does not fetch an invalid id', () => {
     const fetchMapMetadata = jest.fn();
-    const { result } = renderHook(() => useFetchMapById(Number.NaN), {
+    const { result } = renderHook(() => useFetchMapById(''), {
       wrapper: wrapperFor({ fetchMapMetadata }),
     });
 
@@ -129,18 +129,18 @@ describe('useFetchMapById', () => {
   });
 
   it('fetches map 0, a valid id', async () => {
-    const fetchMapMetadata = jest.fn().mockResolvedValue({ id: 0, title: 'Zero', role: 'owner' });
-    const { result } = renderHook(() => useFetchMapById(0), {
+    const fetchMapMetadata = jest.fn().mockResolvedValue({ id: '0', title: 'Zero', role: 'owner' });
+    const { result } = renderHook(() => useFetchMapById('0'), {
       wrapper: wrapperFor({ fetchMapMetadata }),
     });
 
     await waitFor(() => expect(result.current.data?.title).toBe('Zero'));
-    expect(fetchMapMetadata).toHaveBeenCalledWith(0);
+    expect(fetchMapMetadata).toHaveBeenCalledWith('0');
   });
 
   it('reports the client error', async () => {
     const error = { msg: 'Gone', status: 404 };
-    const { result } = renderHook(() => useFetchMapById(3), {
+    const { result } = renderHook(() => useFetchMapById('3'), {
       wrapper: wrapperFor({ fetchMapMetadata: jest.fn().mockRejectedValue(error) }),
     });
 
@@ -151,14 +151,14 @@ describe('useFetchMapById', () => {
 
 describe('useFetchMapMetadata', () => {
   it('returns the raw metadata', async () => {
-    const metadata = { id: 9, title: 'Raw', jsonProps: '{}' };
+    const metadata = { id: '9', title: 'Raw', jsonProps: '{}' };
     const fetchMapMetadata = jest.fn().mockResolvedValue(metadata);
-    const { result } = renderHook(() => useFetchMapMetadata(9), {
+    const { result } = renderHook(() => useFetchMapMetadata('9'), {
       wrapper: wrapperFor({ fetchMapMetadata }),
     });
 
     await waitFor(() => expect(result.current.data).toEqual(metadata));
-    expect(fetchMapMetadata).toHaveBeenCalledWith(9);
+    expect(fetchMapMetadata).toHaveBeenCalledWith('9');
   });
 });
 

@@ -58,7 +58,7 @@ export type ActionType =
 interface ActionProps {
   onClose: (action: ActionType) => void;
   anchor?: HTMLElement | undefined;
-  mapId: number;
+  mapId: string;
 }
 
 const ActionChooser = (props: ActionProps): React.ReactElement => {

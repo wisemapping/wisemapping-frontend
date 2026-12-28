@@ -38,7 +38,7 @@ export type SharedMap = {
 };
 
 type SharedEditorPageProps = {
-  mapId: number;
+  mapId: string;
   editorMetadata: EditorMetadata;
   connect?: ConnectToRoom;
   children: (editorMetadata: EditorMetadata, shared: SharedMap) => React.ReactElement;

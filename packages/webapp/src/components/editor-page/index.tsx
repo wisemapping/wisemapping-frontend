@@ -99,7 +99,7 @@ const buildPersistenceManagerForEditor = (
 };
 
 export type EditorPropsType = {
-  mapId: number;
+  mapId: string;
   hid?: number | undefined;
   pageMode: PageModeType;
   zoom?: number | undefined;
@@ -230,7 +230,7 @@ const LoadedEditorPage = ({
   );
 
   const existingMapInfo = mapInfoRef.current;
-  if (!existingMapInfo || existingMapInfo.getId() !== mapId.toString()) {
+  if (!existingMapInfo || existingMapInfo.getId() !== mapId) {
     mapInfoRef.current = new MapInfoImpl(
       mapId,
       client,
@@ -310,7 +310,7 @@ const LoadedEditorPage = ({
         <PublicMapSEO
           mapTitle={mapInfo?.getTitle() || 'Mind Map'}
           mapCreator={mapInfo?.getCreatorFullName()}
-          mapId={mapId.toString()}
+          mapId={mapId}
         />
       ) : (
         <SEOHead

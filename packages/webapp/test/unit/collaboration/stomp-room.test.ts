@@ -101,7 +101,7 @@ describe('connectToRoom', () => {
     };
     FakeClient.last = undefined;
     arrival = { copy: 'c-1', position: undefined };
-    room = connectToRoom(7, events, () => arrival);
+    room = connectToRoom('7', events, () => arrival);
     while (!FakeClient.last) {
       await new Promise((resolve) => setTimeout(resolve, 0));
     }

@@ -104,7 +104,7 @@ describe('MapSession', () => {
       leave: jest.fn(() => Promise.resolve()),
     };
     session = new MapSession({
-      mapId: 1,
+      mapId: '1',
       canEdit,
       loadedVersion: 'v1',
       connect: (_mapId, given, givenArrival) => {

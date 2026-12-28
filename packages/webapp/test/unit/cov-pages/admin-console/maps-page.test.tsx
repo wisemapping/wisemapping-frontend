@@ -102,7 +102,7 @@ describe('MapsManagement', () => {
     const plain = rowOf('Plain map');
     expect(within(plain).getByRole('link', { name: '#11' })).toHaveProperty(
       'href',
-      expect.stringContaining('/c/maps/11/public'),
+      expect.stringContaining(`/c/maps/${plainMap.hash}/public`),
     );
     expect(within(plain).getByText('No description')).toBeTruthy();
     expect(within(plain).getByText('3')).toBeTruthy();

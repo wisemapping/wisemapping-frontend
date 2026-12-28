@@ -30,7 +30,7 @@ import { renderWithProviders } from '../../helpers/render';
 import { initAppConfig } from '../helpers';
 
 const map = (isPublic: boolean): MapInfo => ({
-  id: 12,
+  id: '12',
   title: 'Public map',
   description: '',
   starred: false,
@@ -49,7 +49,7 @@ const setup = (isPublic = false) => {
   mockUseFetchMapById.mockReturnValue({ isLoading: false, error: undefined, data: map(isPublic) });
   const updateMapToPublic = jest.fn<Promise<void>, [number, boolean]>(() => Promise.resolve());
   const onClose = jest.fn();
-  renderWithProviders(<PublishDialog mapId={12} onClose={onClose} />, {
+  renderWithProviders(<PublishDialog mapId="12" onClose={onClose} />, {
     client: { updateMapToPublic } as unknown as Client,
   });
   return { updateMapToPublic, onClose };
@@ -100,7 +100,7 @@ describe('PublishDialog', () => {
 
     fireEvent.click(publicSwitch());
 
-    await waitFor(() => expect(updateMapToPublic).toHaveBeenCalledWith(12, true));
+    await waitFor(() => expect(updateMapToPublic).toHaveBeenCalledWith('12', true));
     await waitFor(() => expect(publicSwitch().checked).toBe(true));
     expect(sharingHidden()).toBe(false);
     expect(screen.getByDisplayValue(PUBLIC_URL)).toBeTruthy();
@@ -114,7 +114,7 @@ describe('PublishDialog', () => {
 
     fireEvent.click(publicSwitch());
 
-    await waitFor(() => expect(updateMapToPublic).toHaveBeenCalledWith(12, false));
+    await waitFor(() => expect(updateMapToPublic).toHaveBeenCalledWith('12', false));
   });
 
   test('a failed update shows the error and puts the switch back', async () => {
@@ -195,7 +195,7 @@ describe('PublishDialog', () => {
 
   test('while the map is loading it is shown as private', () => {
     mockUseFetchMapById.mockReturnValue({ isLoading: true, error: undefined, data: undefined });
-    renderWithProviders(<PublishDialog mapId={12} onClose={jest.fn()} />, {
+    renderWithProviders(<PublishDialog mapId="12" onClose={jest.fn()} />, {
       client: {} as Client,
     });
 
@@ -209,7 +209,7 @@ describe('PublishDialog', () => {
     const Host = (): React.ReactElement => {
       const [, forceRender] = React.useReducer((renders: number) => renders + 1, 0);
       rerenderDialog = () => act(() => forceRender());
-      return <PublishDialog mapId={12} onClose={jest.fn()} />;
+      return <PublishDialog mapId="12" onClose={jest.fn()} />;
     };
     renderWithProviders(<Host />, { client: {} as Client });
     expect(publicSwitch().checked).toBe(false);

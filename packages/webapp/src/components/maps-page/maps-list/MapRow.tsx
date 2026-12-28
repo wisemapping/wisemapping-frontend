@@ -34,16 +34,16 @@ import { BodyCell, CellText, LabelsBodyCell, SelectCheckbox, StarIcon, TitleLink
  */
 export interface MapItemHandlers {
   /** `starred` is the new value. */
-  onStar: (mapId: number, starred: boolean) => void;
+  onStar: (mapId: string, starred: boolean) => void;
   /** Opens the row menu of the map next to `anchor`. */
-  onOpenMenu: (mapId: number, anchor: HTMLElement) => void;
+  onOpenMenu: (mapId: string, anchor: HTMLElement) => void;
 }
 
 interface MapRowProps extends MapItemHandlers {
   map: MapInfo;
   selected: boolean;
-  onToggleSelected: (mapId: number) => void;
-  onRemoveLabel: (mapId: number, labelId: number) => void;
+  onToggleSelected: (mapId: string) => void;
+  onRemoveLabel: (mapId: string, labelId: number) => void;
 }
 
 /** A map in the table: clicking the row (anywhere but its controls) selects it. */

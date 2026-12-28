@@ -125,6 +125,7 @@ const formatXml = (xml: string): string => {
 // Types for maps management
 interface AdminMap {
   id: number;
+  hash: string;
   title: string;
   description: string;
   createdBy: string;
@@ -855,7 +856,7 @@ const MapsManagement = (): ReactElement => {
                       variant="body2"
                       color="primary"
                       component="a"
-                      href={`/c/maps/${map.id}/public`}
+                      href={`/c/maps/${map.hash}/public`}
                       target="_blank"
                       rel="noopener noreferrer"
                     >

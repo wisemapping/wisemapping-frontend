@@ -16,6 +16,7 @@
  *   limitations under the License.
  */
 
+import { mockMapId } from '../../../../src/classes/client/mock-map-id';
 import { AuthenticationType } from '../../../../src/classes/client';
 import type {
   AdminMap,
@@ -38,6 +39,7 @@ export const makeUser = (overrides: Partial<AdminUser> & { id: number }): AdminU
 });
 
 export const makeAdminMap = (overrides: Partial<AdminMap> & { id: number }): AdminMap => ({
+  hash: mockMapId(overrides.id),
   title: `Map ${overrides.id}`,
   description: `Description ${overrides.id}`,
   createdBy: 'owner@example.com',

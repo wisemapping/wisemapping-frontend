@@ -1,5 +1,6 @@
 /* Changes of any kind on a map, chosen at random. */
 import type { CanvasStyleType } from '../../../src/components/model/CanvasStyleType';
+import { mapUrlOf } from '../../../src/components/model/mapLink';
 import type { Harness } from '../commands/designer-harness';
 
 // The same numbers each time: a failure can be repeated.
@@ -78,7 +79,12 @@ export const randomEdit = (editor: Harness, random: (max: number) => number): vo
     }
     case 12: {
       const link = topic.getModel().findFeatureByType('link')[0];
-      const url = `https://example.org/?a=1&b=${random(9)}`;
+      const n = random(9);
+      // Another page, or a map of this server: by its hash, or by the number it had before.
+      const url =
+        n < 5
+          ? `https://example.org/?a=1&b=${n}`
+          : mapUrlOf(n < 7 ? `${n}`.padStart(32, 'c0ffee') : `${n}`);
       if (link) {
         actions.changeFeatureToTopic(id, link.getId(), { url });
       } else {
