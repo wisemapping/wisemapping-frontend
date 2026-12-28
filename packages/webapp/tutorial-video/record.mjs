@@ -1,9 +1,9 @@
 /**
- * Records a video, the tutorial or the one in alternative/: it drives the real webapp (built with the mock client) with real
+ * Records a video, the tutorial or the one in introduction/: it drives the real webapp (built with the mock client) with real
  * mouse and keyboard input inside stage.html, which adds the captions, the pointer, the key caps
  * and the zoom. The dialogue that voice.py reads aloud sets the pace, and is mixed in at the end.
  *
- *   node tutorial-video/record.mjs [--video=tutorial|alternative] [--only=style,share]
+ *   node tutorial-video/record.mjs [--video=tutorial|introduction] [--only=style,share]
  *                                  [--layout=below|side] [--locale=en|es] [--out=<folder>] [--app=<built webapp>]
  *
  * Needs ffmpeg, uv and Google Chrome. See README.md.
@@ -27,7 +27,7 @@ const readJson = (...parts) => JSON.parse(readFileSync(path.join(here, ...parts)
 const video = options.video ?? 'tutorial';
 const folder = video === 'tutorial' ? '.' : video;
 const { chapters } = await import(`./${folder}/chapters.mjs`);
-const { buildMaps, title: mapTitle } = await import(`./${folder}/maps.mjs`);
+const { buildMaps, title: mapTitle, titles = {} } = await import(`./${folder}/maps.mjs`);
 const captions = readJson(folder, `captions.${locale}.json`);
 const dialogue = readJson(folder, `dialogue.${locale}.json`);
 const clips = path.join(out, folder, `${layout}-${locale}`);
@@ -64,8 +64,11 @@ const label = (english) => {
   return found[1];
 };
 const names = ['intro', ...Object.keys(chapters), 'outro'];
+/** The number shown: a chapter with `sameStep` goes on with the one before. */
+const stepOf = (name) =>
+  names.slice(1, names.indexOf(name) + 1).filter((other) => !chapters[other].sameStep).length;
 const only = options.only?.split(',') ?? names;
-const PARALLEL = 3;
+const PARALLEL = Number(options.parallel ?? 3);
 const FPS = 30;
 const FADE = 0.35;
 
@@ -121,7 +124,7 @@ const EDITS = [
     () => 'firstname:"Alex",lastname:"Rivera",email:"alex@example.com"',
   ],
   [/isAdmin:!0/, () => 'isAdmin:!1'],
-  [/title:"my map"/, () => `title:${JSON.stringify(word(mapTitle))}`],
+  [/title:"my map"/, () => 'title:window.tutorialTitle'],
   [/`<map name="[\s\S]*?<\/map>`/, () => 'window.tutorialMap'],
 ];
 const withDemoData = (source) =>
@@ -146,6 +149,9 @@ const startServer = () =>
       const { pathname } = new URL(request.url, 'http://localhost');
       let file =
         pathname === '/stage.html' ? path.join(here, 'stage.html') : path.join(appDir, pathname);
+      if (pathname.startsWith('/pictures/')) {
+        file = path.join(clips, path.basename(pathname));
+      }
       if (!existsSync(file) || statSync(file).isDirectory()) {
         file = path.join(appDir, 'index.html');
       }
@@ -248,6 +254,15 @@ class Director {
       await sleep(this.speak('card', who));
     }
     await sleep(this.name === 'outro' ? 2000 : 300);
+  }
+
+  /** The slides of a card: each one stays while it is said, over a picture of the app. */
+  async slides(list) {
+    for (const [key, slide] of Object.entries(list)) {
+      await this.stage('card', slideOf(slide));
+      await sleep(350);
+      await sleep(Math.max(2600, this.speak(key, 'guide')) + 250);
+    }
   }
 
   async centre(locator, { dx = 0, dy = 0 } = {}) {
@@ -358,6 +373,9 @@ const cards = {
   outro: ({ title, body, url, keys = [] }) =>
     `<img src="/logo.svg" alt=""><h1>${title}</h1>${url ? `<strong>${url}</strong>` : ''}${keys.length > 0 ? `<ul>${keys.map(([key, does]) => `<li><kbd>${key}</kbd>${does}</li>`).join('')}</ul>` : ''}<p>${body}</p>`,
 };
+/** A slide with the last picture of another chapter. */
+const slideOf = ({ tag, title, body, picture }) =>
+  `<div class="slide"><div><kbd>${tag}</kbd><h1>${title}</h1><p>${body}</p></div><img src="/pictures/${picture}.png" alt=""></div>`;
 /** A chapter can be a card too, drawn as the last one. */
 const cardOf = (name) => cards[name] ?? (chapters[name].card ? cards.outro : undefined);
 
@@ -365,6 +383,8 @@ const cardOf = (name) => cards[name] ?? (chapters[name].card ? cards.outro : und
 
 const ffmpeg = (...args) => execFileSync('ffmpeg', ['-loglevel', 'error', '-y', ...args]);
 const clipOf = (name) => path.join(clips, `${name}.mp4`);
+/** How a chapter ends: what the slides show. */
+const pictureOf = (name) => path.join(clips, `${name}.png`);
 const spokenOf = (name) => path.join(clips, `${name}.json`);
 
 /** The clips to write once nothing is being recorded: ffmpeg would hold up the other chapters. */
@@ -378,13 +398,14 @@ const record = async (browser, base, name) => {
   });
   await context.addCookies([{ name: 'jwt-auth-token', value: 'tutorial', url: base }]);
   await context.addInitScript(
-    ([map, language]) => {
+    ([map, title, language]) => {
       window.tutorialMap = map;
+      window.tutorialTitle = title;
       localStorage.setItem('locale', language);
       localStorage.setItem('guidedTour.maps', 'done');
       localStorage.setItem('guidedTour.editor', 'done');
     },
-    [maps[name], locale],
+    [maps[name], word(titles[name] ?? mapTitle), locale],
   );
   const page = await context.newPage();
   page.setDefaultTimeout(5_000);
@@ -401,9 +422,12 @@ const record = async (browser, base, name) => {
       await director.stage('card', card(captions[name]));
     } else {
       await chapters[name].setup(director);
-      await director.stage('step', names.indexOf(name));
+      await director.stage('step', stepOf(name));
     }
-    await page.evaluate(() => document.fonts.ready);
+    // Only the weights in use are loaded, so a card could be recorded before its own arrive.
+    await page.evaluate(() =>
+      Promise.all([500, 700, 800].map((weight) => document.fonts.load(`${weight} 40px Figtree`))),
+    );
     const shots = [];
     await page.screencast.start({
       size: { width: 1920, height: 1080 },
@@ -418,12 +442,16 @@ const record = async (browser, base, name) => {
     director.from = from;
     if (card) {
       await director.sayCard();
+      await director.slides(captions[name].slides ?? {});
     } else {
       await chapters[name].run(director);
       await director.finish();
     }
     const seconds = (Date.now() - from) / 1000;
     await page.screencast.stop();
+    if (!card) {
+      await page.locator('#window').screenshot({ path: pictureOf(name) });
+    }
     // A frame comes only when the page changes: each one lasts until the next.
     const start = shots[0].timestamp;
     const scale = shots.at(-1).timestamp - start > seconds * 10 ? 1000 : 1;
@@ -570,16 +598,21 @@ mkdirSync(clips, { recursive: true });
 const server = await startServer();
 const browser = await chromium.launch({ channel: 'chrome' });
 const queue = names.filter((name) => only.includes(name));
+const withSlides = queue.filter((name) => captions[name].slides);
 const failures = [];
-await Promise.all(
-  Array.from({ length: PARALLEL }, async () => {
-    for (let name = queue.shift(); name; name = queue.shift()) {
-      await record(browser, `http://127.0.0.1:${server.address().port}`, name).catch((error) =>
-        failures.push(error.message),
-      );
-    }
-  }),
-);
+const recordAll = (list) =>
+  Promise.all(
+    Array.from({ length: PARALLEL }, async () => {
+      for (let name = list.shift(); name; name = list.shift()) {
+        await record(browser, `http://127.0.0.1:${server.address().port}`, name).catch((error) =>
+          failures.push(error.message),
+        );
+      }
+    }),
+  );
+await recordAll(queue.filter((name) => !withSlides.includes(name)));
+// The slides show pictures of the other chapters.
+await recordAll(withSlides);
 await browser.close();
 server.close();
 encode.forEach((write) => write());

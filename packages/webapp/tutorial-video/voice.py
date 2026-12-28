@@ -5,7 +5,7 @@
 """Reads <folder>/dialogue.<locale>.json aloud, into out/voice/<folder>/<locale>/<chapter>-<cue>-<who>.wav.
 
     uv run voice.py . en es
-    uv run voice.py alternative en es
+    uv run voice.py introduction en es
 
 It runs on this computer, with the open Kokoro model (Apache 2.0): the first time it downloads it,
 about 350 MB. A line is only read again when its text or its voice changes.

@@ -218,6 +218,42 @@
         font-weight: 500;
         margin-top: 32px;
       }
+      #card .slide {
+        display: grid;
+        grid-template-columns: 660px 1020px;
+        gap: 60px;
+        align-items: center;
+        text-align: left;
+      }
+      #card .slide > div {
+        animation: rise 0.5s ease-out both;
+      }
+      #card .slide kbd {
+        display: inline-block;
+      }
+      #card .slide h1 {
+        font-size: 84px;
+        margin-top: 44px;
+      }
+      #card .slide img {
+        width: 100%;
+        height: auto;
+        margin: 0;
+        border-radius: 18px;
+        animation: arrive 0.6s ease-out both;
+      }
+      @keyframes rise {
+        from {
+          opacity: 0;
+          transform: translateY(40px);
+        }
+      }
+      @keyframes arrive {
+        from {
+          opacity: 0;
+          transform: translateX(120px);
+        }
+      }
       #card strong {
         margin-top: 56px;
         padding: 20px 56px 24px;

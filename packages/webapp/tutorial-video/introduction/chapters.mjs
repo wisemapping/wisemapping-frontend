@@ -2,57 +2,81 @@ import { expect } from '@playwright/test';
 import { freeMindFile, title } from './maps.mjs';
 
 // What happens on screen in each chapter, as in ../chapters.mjs. A chapter that is only a card has
-// its texts in captions.<locale>.json.
+// its texts in captions.<locale>.json. It explains mind maps, presents WiseMapping, and then shows it.
 const inEditor = (d) => d.openEditor();
 const inMapsList = async (d) => {
   await d.open('/c/maps');
   await d.app.locator('tbody tr').nth(3).waitFor();
 };
 
+/** Points at some topics while the guide speaks. */
+const lookAt = async (d, topics) => {
+  for (const topic of topics) {
+    await d.moveTo(d.text(topic), 900);
+    await d.pause(900);
+  }
+};
+
 export const chapters = {
-  free: {
-    setup: inMapsList,
+  what: {
+    setup: inEditor,
     async run(d) {
-      const rows = d.app.locator('tbody tr');
-      await d.say('maps');
-      for (const row of [0, 2, 4, 6]) {
-        await d.moveTo(rows.nth(row), 700);
-        await d.pause(350);
-      }
-      await d.say('find');
-      const all = await rows.count();
-      await d.click(d.app.getByRole('textbox', { name: d.label('Search maps') }));
-      await d.type(d.word('Team roadmap').split(' ')[0]);
-      await expect.poll(() => rows.count()).toBeLessThan(all);
-      await d.pause(900);
+      await d.say('centre');
+      await d.zoom(1.3, d.topic(1));
+      await d.moveTo(d.topic(1), 900);
+      await d.say('branch');
+      await lookAt(d, ['Cities', 'Tokyo', 'Food']);
     },
   },
 
-  import: {
+  study: {
+    sameStep: true,
+    setup: inEditor,
+    async run(d) {
+      await d.say('use');
+      await d.zoom(1.3, d.topic(1), { dx: 60 });
+      await lookAt(d, ['Nucleus', 'Genes']);
+    },
+  },
+
+  project: {
+    sameStep: true,
+    setup: inEditor,
+    async run(d) {
+      await d.say('use');
+      await d.zoom(1.3, d.topic(1), { dx: 60 });
+      await lookAt(d, ['Newsletter', 'Students']);
+    },
+  },
+
+  meeting: {
+    sameStep: true,
+    setup: inEditor,
+    async run(d) {
+      await d.say('use');
+      await lookAt(d, ['New logo', 'Book the room']);
+    },
+  },
+
+  solution: { card: true, sameStep: true },
+
+  start: {
     setup: inMapsList,
     async run(d) {
-      await d.say('file');
-      await d.pause(1500);
-      await d.click(d.app.getByTestId('import'));
-      const dialog = d.app.getByRole('dialog');
-      await d.pause(900);
-      const chooser = d.page.waitForEvent('filechooser');
-      await d.click(dialog.getByText(d.label('Choose a file')));
-      await (
-        await chooser
-      ).setFiles({
-        name: `${d.word(title)}.mm`,
-        mimeType: 'application/xml',
-        buffer: Buffer.from(freeMindFile(d.word)),
-      });
-      await expect(dialog.locator('input[name="title"]')).toHaveValue(d.word(title));
-      await expect(dialog.getByRole('alert')).toHaveCount(0);
-      await d.pause(900);
-      await d.click(dialog.getByRole('button', { name: d.label('Import'), exact: true }));
+      await d.say('new');
+      await d.click(d.app.getByTestId('create'));
+      await d.click(d.app.locator('input[name="title"]'));
+      await d.type(d.word(title));
+      await d.pause(400);
+      await d.click(d.app.getByRole('dialog').getByRole('button', { name: d.label('Create') }));
       await d.topic(1).waitFor();
-      await expect(d.text('Newsletter')).toBeVisible();
-      await d.say('opened');
-      await d.moveTo(d.text('Newsletter'));
+      await d.say('branch');
+      await d.zoom(1.35, d.topic(1), { dx: 170 });
+      await d.click(d.text(title));
+      await d.moveAside(-190, 150);
+      await d.addTopic('Tab', 'Design');
+      await d.addTopic('Tab', 'Logo');
+      await d.addTopic('Enter', 'Photos');
     },
   },
 
@@ -144,5 +168,31 @@ export const chapters = {
     },
   },
 
-  open: { card: true },
+  import: {
+    setup: inMapsList,
+    async run(d) {
+      await d.say('file');
+      await d.pause(1500);
+      await d.click(d.app.getByTestId('import'));
+      const dialog = d.app.getByRole('dialog');
+      await d.pause(900);
+      const chooser = d.page.waitForEvent('filechooser');
+      await d.click(dialog.getByText(d.label('Choose a file')));
+      await (
+        await chooser
+      ).setFiles({
+        name: `${d.word(title)}.mm`,
+        mimeType: 'application/xml',
+        buffer: Buffer.from(freeMindFile(d.word)),
+      });
+      await expect(dialog.locator('input[name="title"]')).toHaveValue(d.word(title));
+      await expect(dialog.getByRole('alert')).toHaveCount(0);
+      await d.pause(900);
+      await d.click(dialog.getByRole('button', { name: d.label('Import'), exact: true }));
+      await d.topic(1).waitFor();
+      await expect(d.text('Newsletter')).toBeVisible();
+      await d.say('opened');
+      await d.moveTo(d.text('Newsletter'));
+    },
+  },
 };
