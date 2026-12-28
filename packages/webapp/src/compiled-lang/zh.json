@@ -3830,5 +3830,197 @@
       "type": 0,
       "value": "标题是必需的"
     }
+  ],
+  "welcome-map.anyone": [
+    {
+      "type": 0,
+      "value": "让任何拥有链接的人查看"
+    }
+  ],
+  "welcome-map.center": [
+    {
+      "type": 0,
+      "value": "欢迎使用 WiseMapping"
+    }
+  ],
+  "welcome-map.child": [
+    {
+      "type": 0,
+      "value": "按 Tab 键添加子主题"
+    }
+  ],
+  "welcome-map.colors": [
+    {
+      "type": 0,
+      "value": "主题风格、颜色和形状"
+    }
+  ],
+  "welcome-map.drag": [
+    {
+      "type": 0,
+      "value": "拖动主题来移动它"
+    }
+  ],
+  "welcome-map.edit": [
+    {
+      "type": 0,
+      "value": "双击主题进行编辑"
+    }
+  ],
+  "welcome-map.embed": [
+    {
+      "type": 0,
+      "value": "嵌入到您的网站"
+    }
+  ],
+  "welcome-map.export": [
+    {
+      "type": 0,
+      "value": "导出为 PDF、图片或 Markdown"
+    }
+  ],
+  "welcome-map.files": [
+    {
+      "type": 0,
+      "value": "导入与导出"
+    }
+  ],
+  "welcome-map.find": [
+    {
+      "type": 0,
+      "value": "查找任意主题 (Ctrl/⌘ + F)"
+    }
+  ],
+  "welcome-map.history": [
+    {
+      "type": 0,
+      "value": "恢复到早期版本"
+    }
+  ],
+  "welcome-map.icons": [
+    {
+      "type": 0,
+      "value": "图标和表情符号"
+    }
+  ],
+  "welcome-map.import": [
+    {
+      "type": 0,
+      "value": "从 XMind、FreeMind 或 MindManager 导入"
+    }
+  ],
+  "welcome-map.invite": [
+    {
+      "type": 0,
+      "value": "邀请他人与您实时编辑"
+    }
+  ],
+  "welcome-map.layout": [
+    {
+      "type": 0,
+      "value": "导图、树状或列表布局"
+    }
+  ],
+  "welcome-map.link": [
+    {
+      "type": 0,
+      "value": "链接网页和其他导图"
+    }
+  ],
+  "welcome-map.note": [
+    {
+      "type": 0,
+      "value": "添加注释"
+    }
+  ],
+  "welcome-map.note-format": [
+    {
+      "type": 0,
+      "value": "粗体、斜体和列表"
+    }
+  ],
+  "welcome-map.note-links": [
+    {
+      "type": 0,
+      "value": "网页链接"
+    }
+  ],
+  "welcome-map.note-text": [
+    {
+      "type": 0,
+      "value": "把细节写在注释里，让导图保持清晰易读。注释可以包含："
+    }
+  ],
+  "welcome-map.open": [
+    {
+      "type": 0,
+      "value": "打开您的第一张导图"
+    }
+  ],
+  "welcome-map.outline": [
+    {
+      "type": 0,
+      "value": "以大纲方式编辑 (Ctrl/⌘ + O)"
+    }
+  ],
+  "welcome-map.plan": [
+    {
+      "type": 0,
+      "value": "规划您的工作"
+    }
+  ],
+  "welcome-map.present": [
+    {
+      "type": 0,
+      "value": "全屏演示"
+    }
+  ],
+  "welcome-map.priority": [
+    {
+      "type": 0,
+      "value": "设置优先级和截止日期"
+    }
+  ],
+  "welcome-map.progress": [
+    {
+      "type": 0,
+      "value": "查看整个分支的进度"
+    }
+  ],
+  "welcome-map.share": [
+    {
+      "type": 0,
+      "value": "协同工作"
+    }
+  ],
+  "welcome-map.sibling": [
+    {
+      "type": 0,
+      "value": "按 Enter 键在旁边添加主题"
+    }
+  ],
+  "welcome-map.start": [
+    {
+      "type": 0,
+      "value": "从这里开始"
+    }
+  ],
+  "welcome-map.style": [
+    {
+      "type": 0,
+      "value": "打造您的风格"
+    }
+  ],
+  "welcome-map.tasks": [
+    {
+      "type": 0,
+      "value": "把主题变成任务"
+    }
+  ],
+  "welcome-map.view": [
+    {
+      "type": 0,
+      "value": "用您喜欢的方式查看"
+    }
   ]
 }

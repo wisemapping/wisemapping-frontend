@@ -1717,5 +1717,101 @@
   },
   "expired.unsaved": {
     "defaultMessage": "您最近的更改仅在此页面上，请不要关闭。请在另一个标签页中登录，然后返回此处，更改将会保存。"
+  },
+  "welcome-map.center": {
+    "defaultMessage": "欢迎使用 WiseMapping"
+  },
+  "welcome-map.start": {
+    "defaultMessage": "从这里开始"
+  },
+  "welcome-map.open": {
+    "defaultMessage": "打开您的第一张导图"
+  },
+  "welcome-map.edit": {
+    "defaultMessage": "双击主题进行编辑"
+  },
+  "welcome-map.sibling": {
+    "defaultMessage": "按 Enter 键在旁边添加主题"
+  },
+  "welcome-map.child": {
+    "defaultMessage": "按 Tab 键添加子主题"
+  },
+  "welcome-map.drag": {
+    "defaultMessage": "拖动主题来移动它"
+  },
+  "welcome-map.style": {
+    "defaultMessage": "打造您的风格"
+  },
+  "welcome-map.colors": {
+    "defaultMessage": "主题风格、颜色和形状"
+  },
+  "welcome-map.icons": {
+    "defaultMessage": "图标和表情符号"
+  },
+  "welcome-map.note": {
+    "defaultMessage": "添加注释"
+  },
+  "welcome-map.note-text": {
+    "defaultMessage": "把细节写在注释里，让导图保持清晰易读。注释可以包含："
+  },
+  "welcome-map.note-format": {
+    "defaultMessage": "粗体、斜体和列表"
+  },
+  "welcome-map.note-links": {
+    "defaultMessage": "网页链接"
+  },
+  "welcome-map.link": {
+    "defaultMessage": "链接网页和其他导图"
+  },
+  "welcome-map.plan": {
+    "defaultMessage": "规划您的工作"
+  },
+  "welcome-map.tasks": {
+    "defaultMessage": "把主题变成任务"
+  },
+  "welcome-map.priority": {
+    "defaultMessage": "设置优先级和截止日期"
+  },
+  "welcome-map.progress": {
+    "defaultMessage": "查看整个分支的进度"
+  },
+  "welcome-map.view": {
+    "defaultMessage": "用您喜欢的方式查看"
+  },
+  "welcome-map.present": {
+    "defaultMessage": "全屏演示"
+  },
+  "welcome-map.outline": {
+    "defaultMessage": "以大纲方式编辑 (Ctrl/⌘ + O)"
+  },
+  "welcome-map.layout": {
+    "defaultMessage": "导图、树状或列表布局"
+  },
+  "welcome-map.find": {
+    "defaultMessage": "查找任意主题 (Ctrl/⌘ + F)"
+  },
+  "welcome-map.share": {
+    "defaultMessage": "协同工作"
+  },
+  "welcome-map.invite": {
+    "defaultMessage": "邀请他人与您实时编辑"
+  },
+  "welcome-map.anyone": {
+    "defaultMessage": "让任何拥有链接的人查看"
+  },
+  "welcome-map.embed": {
+    "defaultMessage": "嵌入到您的网站"
+  },
+  "welcome-map.files": {
+    "defaultMessage": "导入与导出"
+  },
+  "welcome-map.import": {
+    "defaultMessage": "从 XMind、FreeMind 或 MindManager 导入"
+  },
+  "welcome-map.export": {
+    "defaultMessage": "导出为 PDF、图片或 Markdown"
+  },
+  "welcome-map.history": {
+    "defaultMessage": "恢复到早期版本"
   }
 }

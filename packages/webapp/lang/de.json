@@ -1717,5 +1717,101 @@
   },
   "expired.unsaved": {
     "defaultMessage": "Deine letzten Änderungen sind nur auf dieser Seite: Lass sie geöffnet. Melde dich in einem anderen Tab an und komm hierher zurück, dann werden sie gespeichert."
+  },
+  "welcome-map.center": {
+    "defaultMessage": "Willkommen bei WiseMapping"
+  },
+  "welcome-map.start": {
+    "defaultMessage": "Hier beginnen"
+  },
+  "welcome-map.open": {
+    "defaultMessage": "Öffne deine erste Mindmap"
+  },
+  "welcome-map.edit": {
+    "defaultMessage": "Doppelklicke auf ein Thema, um es zu bearbeiten"
+  },
+  "welcome-map.sibling": {
+    "defaultMessage": "Drücke Enter für ein Thema daneben"
+  },
+  "welcome-map.child": {
+    "defaultMessage": "Drücke Tab für ein Thema darunter"
+  },
+  "welcome-map.drag": {
+    "defaultMessage": "Ziehe ein Thema, um es zu verschieben"
+  },
+  "welcome-map.style": {
+    "defaultMessage": "Mach sie zu deiner"
+  },
+  "welcome-map.colors": {
+    "defaultMessage": "Designs, Farben und Formen"
+  },
+  "welcome-map.icons": {
+    "defaultMessage": "Symbole und Emojis"
+  },
+  "welcome-map.note": {
+    "defaultMessage": "Füge Notizen hinzu"
+  },
+  "welcome-map.note-text": {
+    "defaultMessage": "Halte Details in einer Notiz fest, damit die Mindmap übersichtlich bleibt. Eine Notiz kann enthalten:"
+  },
+  "welcome-map.note-format": {
+    "defaultMessage": "Fett, kursiv und Listen"
+  },
+  "welcome-map.note-links": {
+    "defaultMessage": "Links zu Webseiten"
+  },
+  "welcome-map.link": {
+    "defaultMessage": "Verlinke Webseiten und andere Mindmaps"
+  },
+  "welcome-map.plan": {
+    "defaultMessage": "Plane deine Arbeit"
+  },
+  "welcome-map.tasks": {
+    "defaultMessage": "Mach Themen zu Aufgaben"
+  },
+  "welcome-map.priority": {
+    "defaultMessage": "Lege Priorität und Fälligkeit fest"
+  },
+  "welcome-map.progress": {
+    "defaultMessage": "Sieh den Fortschritt eines ganzen Zweigs"
+  },
+  "welcome-map.view": {
+    "defaultMessage": "Zeig sie, wie du willst"
+  },
+  "welcome-map.present": {
+    "defaultMessage": "Präsentiere sie im Vollbild"
+  },
+  "welcome-map.outline": {
+    "defaultMessage": "Bearbeite sie als Gliederung (Ctrl/⌘ + O)"
+  },
+  "welcome-map.layout": {
+    "defaultMessage": "Als Mindmap, Baum oder Liste"
+  },
+  "welcome-map.find": {
+    "defaultMessage": "Finde jedes Thema (Ctrl/⌘ + F)"
+  },
+  "welcome-map.share": {
+    "defaultMessage": "Arbeitet zusammen"
+  },
+  "welcome-map.invite": {
+    "defaultMessage": "Lade andere ein, live mit dir zu bearbeiten"
+  },
+  "welcome-map.anyone": {
+    "defaultMessage": "Lass jeden mit dem Link sie ansehen"
+  },
+  "welcome-map.embed": {
+    "defaultMessage": "Bette sie in deine Website ein"
+  },
+  "welcome-map.files": {
+    "defaultMessage": "Importieren und exportieren"
+  },
+  "welcome-map.import": {
+    "defaultMessage": "Importiere aus XMind, FreeMind oder MindManager"
+  },
+  "welcome-map.export": {
+    "defaultMessage": "Exportiere als PDF, Bild oder Markdown"
+  },
+  "welcome-map.history": {
+    "defaultMessage": "Kehre zu einer früheren Version zurück"
   }
 }

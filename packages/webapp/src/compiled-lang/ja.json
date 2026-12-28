@@ -3806,5 +3806,197 @@
       "type": 0,
       "value": "タイトルは必須です"
     }
+  ],
+  "welcome-map.anyone": [
+    {
+      "type": 0,
+      "value": "リンクを知っている全員に閲覧を許可"
+    }
+  ],
+  "welcome-map.center": [
+    {
+      "type": 0,
+      "value": "WiseMapping へようこそ"
+    }
+  ],
+  "welcome-map.child": [
+    {
+      "type": 0,
+      "value": "Tab キーで下にトピックを追加"
+    }
+  ],
+  "welcome-map.colors": [
+    {
+      "type": 0,
+      "value": "テーマ、色、形"
+    }
+  ],
+  "welcome-map.drag": [
+    {
+      "type": 0,
+      "value": "トピックをドラッグして移動"
+    }
+  ],
+  "welcome-map.edit": [
+    {
+      "type": 0,
+      "value": "トピックをダブルクリックして編集"
+    }
+  ],
+  "welcome-map.embed": [
+    {
+      "type": 0,
+      "value": "Web サイトに埋め込む"
+    }
+  ],
+  "welcome-map.export": [
+    {
+      "type": 0,
+      "value": "PDF、画像、Markdown にエクスポート"
+    }
+  ],
+  "welcome-map.files": [
+    {
+      "type": 0,
+      "value": "取り込みと書き出し"
+    }
+  ],
+  "welcome-map.find": [
+    {
+      "type": 0,
+      "value": "トピックを検索 (Ctrl/⌘ + F)"
+    }
+  ],
+  "welcome-map.history": [
+    {
+      "type": 0,
+      "value": "以前のバージョンに戻す"
+    }
+  ],
+  "welcome-map.icons": [
+    {
+      "type": 0,
+      "value": "アイコンと絵文字"
+    }
+  ],
+  "welcome-map.import": [
+    {
+      "type": 0,
+      "value": "XMind、FreeMind、MindManager からインポート"
+    }
+  ],
+  "welcome-map.invite": [
+    {
+      "type": 0,
+      "value": "他の人を招待してリアルタイムで編集"
+    }
+  ],
+  "welcome-map.layout": [
+    {
+      "type": 0,
+      "value": "マップ、ツリー、リストのレイアウト"
+    }
+  ],
+  "welcome-map.link": [
+    {
+      "type": 0,
+      "value": "Web ページや他のマップへのリンク"
+    }
+  ],
+  "welcome-map.note": [
+    {
+      "type": 0,
+      "value": "ノートを追加"
+    }
+  ],
+  "welcome-map.note-format": [
+    {
+      "type": 0,
+      "value": "太字、斜体、リスト"
+    }
+  ],
+  "welcome-map.note-links": [
+    {
+      "type": 0,
+      "value": "Web ページへのリンク"
+    }
+  ],
+  "welcome-map.note-text": [
+    {
+      "type": 0,
+      "value": "詳しい内容はノートに書いて、マップを読みやすく保ちましょう。ノートに書けるもの："
+    }
+  ],
+  "welcome-map.open": [
+    {
+      "type": 0,
+      "value": "最初のマップを開く"
+    }
+  ],
+  "welcome-map.outline": [
+    {
+      "type": 0,
+      "value": "アウトラインとして編集 (Ctrl/⌘ + O)"
+    }
+  ],
+  "welcome-map.plan": [
+    {
+      "type": 0,
+      "value": "仕事を計画する"
+    }
+  ],
+  "welcome-map.present": [
+    {
+      "type": 0,
+      "value": "全画面でプレゼンテーション"
+    }
+  ],
+  "welcome-map.priority": [
+    {
+      "type": 0,
+      "value": "優先度と期限を設定する"
+    }
+  ],
+  "welcome-map.progress": [
+    {
+      "type": 0,
+      "value": "枝全体の進捗を見る"
+    }
+  ],
+  "welcome-map.share": [
+    {
+      "type": 0,
+      "value": "一緒に作業する"
+    }
+  ],
+  "welcome-map.sibling": [
+    {
+      "type": 0,
+      "value": "Enter キーで隣にトピックを追加"
+    }
+  ],
+  "welcome-map.start": [
+    {
+      "type": 0,
+      "value": "ここから始めましょう"
+    }
+  ],
+  "welcome-map.style": [
+    {
+      "type": 0,
+      "value": "自分らしくデザイン"
+    }
+  ],
+  "welcome-map.tasks": [
+    {
+      "type": 0,
+      "value": "トピックをタスクにする"
+    }
+  ],
+  "welcome-map.view": [
+    {
+      "type": 0,
+      "value": "好きな形で見る"
+    }
   ]
 }

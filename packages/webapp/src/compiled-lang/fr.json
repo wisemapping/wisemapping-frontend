@@ -3844,5 +3844,197 @@
       "type": 0,
       "value": "Le titre est requis"
     }
+  ],
+  "welcome-map.anyone": [
+    {
+      "type": 0,
+      "value": "Laissez toute personne ayant le lien la voir"
+    }
+  ],
+  "welcome-map.center": [
+    {
+      "type": 0,
+      "value": "Bienvenue sur WiseMapping"
+    }
+  ],
+  "welcome-map.child": [
+    {
+      "type": 0,
+      "value": "Appuyez sur Tab pour ajouter un sujet en dessous"
+    }
+  ],
+  "welcome-map.colors": [
+    {
+      "type": 0,
+      "value": "Thèmes, couleurs et formes"
+    }
+  ],
+  "welcome-map.drag": [
+    {
+      "type": 0,
+      "value": "Faites glisser un sujet pour le déplacer"
+    }
+  ],
+  "welcome-map.edit": [
+    {
+      "type": 0,
+      "value": "Double-cliquez sur un sujet pour le modifier"
+    }
+  ],
+  "welcome-map.embed": [
+    {
+      "type": 0,
+      "value": "Intégrez-la à votre site web"
+    }
+  ],
+  "welcome-map.export": [
+    {
+      "type": 0,
+      "value": "Exportez en PDF, image ou Markdown"
+    }
+  ],
+  "welcome-map.files": [
+    {
+      "type": 0,
+      "value": "Importez et exportez"
+    }
+  ],
+  "welcome-map.find": [
+    {
+      "type": 0,
+      "value": "Trouvez un sujet (Ctrl/⌘ + F)"
+    }
+  ],
+  "welcome-map.history": [
+    {
+      "type": 0,
+      "value": "Revenez à une version antérieure"
+    }
+  ],
+  "welcome-map.icons": [
+    {
+      "type": 0,
+      "value": "Icônes et emojis"
+    }
+  ],
+  "welcome-map.import": [
+    {
+      "type": 0,
+      "value": "Importez depuis XMind, FreeMind ou MindManager"
+    }
+  ],
+  "welcome-map.invite": [
+    {
+      "type": 0,
+      "value": "Invitez des personnes à modifier avec vous, en direct"
+    }
+  ],
+  "welcome-map.layout": [
+    {
+      "type": 0,
+      "value": "Disposition en carte, arbre ou liste"
+    }
+  ],
+  "welcome-map.link": [
+    {
+      "type": 0,
+      "value": "Liez des pages web et d’autres cartes"
+    }
+  ],
+  "welcome-map.note": [
+    {
+      "type": 0,
+      "value": "Ajoutez des notes"
+    }
+  ],
+  "welcome-map.note-format": [
+    {
+      "type": 0,
+      "value": "Du gras, de l’italique et des listes"
+    }
+  ],
+  "welcome-map.note-links": [
+    {
+      "type": 0,
+      "value": "Des liens vers des pages web"
+    }
+  ],
+  "welcome-map.note-text": [
+    {
+      "type": 0,
+      "value": "Gardez les détails dans une note pour que la carte reste facile à lire. Une note peut contenir :"
+    }
+  ],
+  "welcome-map.open": [
+    {
+      "type": 0,
+      "value": "Ouvrez votre première carte"
+    }
+  ],
+  "welcome-map.outline": [
+    {
+      "type": 0,
+      "value": "Modifiez-la comme un plan (Ctrl/⌘ + O)"
+    }
+  ],
+  "welcome-map.plan": [
+    {
+      "type": 0,
+      "value": "Planifiez votre travail"
+    }
+  ],
+  "welcome-map.present": [
+    {
+      "type": 0,
+      "value": "Présentez-la en plein écran"
+    }
+  ],
+  "welcome-map.priority": [
+    {
+      "type": 0,
+      "value": "Définissez une priorité et une échéance"
+    }
+  ],
+  "welcome-map.progress": [
+    {
+      "type": 0,
+      "value": "Suivez la progression de toute une branche"
+    }
+  ],
+  "welcome-map.share": [
+    {
+      "type": 0,
+      "value": "Travaillez ensemble"
+    }
+  ],
+  "welcome-map.sibling": [
+    {
+      "type": 0,
+      "value": "Appuyez sur Entrée pour ajouter un sujet à côté"
+    }
+  ],
+  "welcome-map.start": [
+    {
+      "type": 0,
+      "value": "Commencez ici"
+    }
+  ],
+  "welcome-map.style": [
+    {
+      "type": 0,
+      "value": "Personnalisez-la"
+    }
+  ],
+  "welcome-map.tasks": [
+    {
+      "type": 0,
+      "value": "Transformez des sujets en tâches"
+    }
+  ],
+  "welcome-map.view": [
+    {
+      "type": 0,
+      "value": "Affichez-la à votre façon"
+    }
   ]
 }

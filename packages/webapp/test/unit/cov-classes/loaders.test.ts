@@ -206,8 +206,8 @@ describe('editor page loader', () => {
 
     await expect(response.json()).resolves.toMatchObject({
       editorMode: 'showcase',
-      zoom: 0.8,
-      mapMetadata: { id: '3', title: 'What is WiseMapping ?' },
+      zoom: 1.2,
+      mapMetadata: { id: '3', title: 'Welcome' },
     });
     expect(fetchMapMetadata).not.toHaveBeenCalled();
   });

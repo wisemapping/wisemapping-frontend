@@ -3844,5 +3844,197 @@
       "type": 0,
       "value": "Title is required"
     }
+  ],
+  "welcome-map.anyone": [
+    {
+      "type": 0,
+      "value": "Let anyone with the link view it"
+    }
+  ],
+  "welcome-map.center": [
+    {
+      "type": 0,
+      "value": "Welcome to WiseMapping"
+    }
+  ],
+  "welcome-map.child": [
+    {
+      "type": 0,
+      "value": "Press Tab to add a topic under it"
+    }
+  ],
+  "welcome-map.colors": [
+    {
+      "type": 0,
+      "value": "Themes, colors and shapes"
+    }
+  ],
+  "welcome-map.drag": [
+    {
+      "type": 0,
+      "value": "Drag a topic to move it"
+    }
+  ],
+  "welcome-map.edit": [
+    {
+      "type": 0,
+      "value": "Double-click a topic to edit it"
+    }
+  ],
+  "welcome-map.embed": [
+    {
+      "type": 0,
+      "value": "Embed it in your website"
+    }
+  ],
+  "welcome-map.export": [
+    {
+      "type": 0,
+      "value": "Export to PDF, image or Markdown"
+    }
+  ],
+  "welcome-map.files": [
+    {
+      "type": 0,
+      "value": "Bring it in, take it out"
+    }
+  ],
+  "welcome-map.find": [
+    {
+      "type": 0,
+      "value": "Find any topic (Ctrl/⌘ + F)"
+    }
+  ],
+  "welcome-map.history": [
+    {
+      "type": 0,
+      "value": "Go back to an earlier version"
+    }
+  ],
+  "welcome-map.icons": [
+    {
+      "type": 0,
+      "value": "Icons and emojis"
+    }
+  ],
+  "welcome-map.import": [
+    {
+      "type": 0,
+      "value": "Import from XMind, FreeMind or MindManager"
+    }
+  ],
+  "welcome-map.invite": [
+    {
+      "type": 0,
+      "value": "Invite people to edit with you, live"
+    }
+  ],
+  "welcome-map.layout": [
+    {
+      "type": 0,
+      "value": "Map, tree or list layout"
+    }
+  ],
+  "welcome-map.link": [
+    {
+      "type": 0,
+      "value": "Link web pages and other maps"
+    }
+  ],
+  "welcome-map.note": [
+    {
+      "type": 0,
+      "value": "Add notes"
+    }
+  ],
+  "welcome-map.note-format": [
+    {
+      "type": 0,
+      "value": "Bold, italic and lists"
+    }
+  ],
+  "welcome-map.note-links": [
+    {
+      "type": 0,
+      "value": "Links to web pages"
+    }
+  ],
+  "welcome-map.note-text": [
+    {
+      "type": 0,
+      "value": "Keep the details in a note, so the map stays easy to read. A note can have:"
+    }
+  ],
+  "welcome-map.open": [
+    {
+      "type": 0,
+      "value": "Open your first map"
+    }
+  ],
+  "welcome-map.outline": [
+    {
+      "type": 0,
+      "value": "Edit it as an outline (Ctrl/⌘ + O)"
+    }
+  ],
+  "welcome-map.plan": [
+    {
+      "type": 0,
+      "value": "Plan your work"
+    }
+  ],
+  "welcome-map.present": [
+    {
+      "type": 0,
+      "value": "Present it in full screen"
+    }
+  ],
+  "welcome-map.priority": [
+    {
+      "type": 0,
+      "value": "Set a priority and a due date"
+    }
+  ],
+  "welcome-map.progress": [
+    {
+      "type": 0,
+      "value": "See the progress of a whole branch"
+    }
+  ],
+  "welcome-map.share": [
+    {
+      "type": 0,
+      "value": "Work together"
+    }
+  ],
+  "welcome-map.sibling": [
+    {
+      "type": 0,
+      "value": "Press Enter to add a topic beside it"
+    }
+  ],
+  "welcome-map.start": [
+    {
+      "type": 0,
+      "value": "Start here"
+    }
+  ],
+  "welcome-map.style": [
+    {
+      "type": 0,
+      "value": "Make it yours"
+    }
+  ],
+  "welcome-map.tasks": [
+    {
+      "type": 0,
+      "value": "Turn topics into tasks"
+    }
+  ],
+  "welcome-map.view": [
+    {
+      "type": 0,
+      "value": "See it your way"
+    }
   ]
 }

@@ -3856,5 +3856,197 @@
       "type": 0,
       "value": "Titel ist erforderlich"
     }
+  ],
+  "welcome-map.anyone": [
+    {
+      "type": 0,
+      "value": "Lass jeden mit dem Link sie ansehen"
+    }
+  ],
+  "welcome-map.center": [
+    {
+      "type": 0,
+      "value": "Willkommen bei WiseMapping"
+    }
+  ],
+  "welcome-map.child": [
+    {
+      "type": 0,
+      "value": "Drücke Tab für ein Thema darunter"
+    }
+  ],
+  "welcome-map.colors": [
+    {
+      "type": 0,
+      "value": "Designs, Farben und Formen"
+    }
+  ],
+  "welcome-map.drag": [
+    {
+      "type": 0,
+      "value": "Ziehe ein Thema, um es zu verschieben"
+    }
+  ],
+  "welcome-map.edit": [
+    {
+      "type": 0,
+      "value": "Doppelklicke auf ein Thema, um es zu bearbeiten"
+    }
+  ],
+  "welcome-map.embed": [
+    {
+      "type": 0,
+      "value": "Bette sie in deine Website ein"
+    }
+  ],
+  "welcome-map.export": [
+    {
+      "type": 0,
+      "value": "Exportiere als PDF, Bild oder Markdown"
+    }
+  ],
+  "welcome-map.files": [
+    {
+      "type": 0,
+      "value": "Importieren und exportieren"
+    }
+  ],
+  "welcome-map.find": [
+    {
+      "type": 0,
+      "value": "Finde jedes Thema (Ctrl/⌘ + F)"
+    }
+  ],
+  "welcome-map.history": [
+    {
+      "type": 0,
+      "value": "Kehre zu einer früheren Version zurück"
+    }
+  ],
+  "welcome-map.icons": [
+    {
+      "type": 0,
+      "value": "Symbole und Emojis"
+    }
+  ],
+  "welcome-map.import": [
+    {
+      "type": 0,
+      "value": "Importiere aus XMind, FreeMind oder MindManager"
+    }
+  ],
+  "welcome-map.invite": [
+    {
+      "type": 0,
+      "value": "Lade andere ein, live mit dir zu bearbeiten"
+    }
+  ],
+  "welcome-map.layout": [
+    {
+      "type": 0,
+      "value": "Als Mindmap, Baum oder Liste"
+    }
+  ],
+  "welcome-map.link": [
+    {
+      "type": 0,
+      "value": "Verlinke Webseiten und andere Mindmaps"
+    }
+  ],
+  "welcome-map.note": [
+    {
+      "type": 0,
+      "value": "Füge Notizen hinzu"
+    }
+  ],
+  "welcome-map.note-format": [
+    {
+      "type": 0,
+      "value": "Fett, kursiv und Listen"
+    }
+  ],
+  "welcome-map.note-links": [
+    {
+      "type": 0,
+      "value": "Links zu Webseiten"
+    }
+  ],
+  "welcome-map.note-text": [
+    {
+      "type": 0,
+      "value": "Halte Details in einer Notiz fest, damit die Mindmap übersichtlich bleibt. Eine Notiz kann enthalten:"
+    }
+  ],
+  "welcome-map.open": [
+    {
+      "type": 0,
+      "value": "Öffne deine erste Mindmap"
+    }
+  ],
+  "welcome-map.outline": [
+    {
+      "type": 0,
+      "value": "Bearbeite sie als Gliederung (Ctrl/⌘ + O)"
+    }
+  ],
+  "welcome-map.plan": [
+    {
+      "type": 0,
+      "value": "Plane deine Arbeit"
+    }
+  ],
+  "welcome-map.present": [
+    {
+      "type": 0,
+      "value": "Präsentiere sie im Vollbild"
+    }
+  ],
+  "welcome-map.priority": [
+    {
+      "type": 0,
+      "value": "Lege Priorität und Fälligkeit fest"
+    }
+  ],
+  "welcome-map.progress": [
+    {
+      "type": 0,
+      "value": "Sieh den Fortschritt eines ganzen Zweigs"
+    }
+  ],
+  "welcome-map.share": [
+    {
+      "type": 0,
+      "value": "Arbeitet zusammen"
+    }
+  ],
+  "welcome-map.sibling": [
+    {
+      "type": 0,
+      "value": "Drücke Enter für ein Thema daneben"
+    }
+  ],
+  "welcome-map.start": [
+    {
+      "type": 0,
+      "value": "Hier beginnen"
+    }
+  ],
+  "welcome-map.style": [
+    {
+      "type": 0,
+      "value": "Mach sie zu deiner"
+    }
+  ],
+  "welcome-map.tasks": [
+    {
+      "type": 0,
+      "value": "Mach Themen zu Aufgaben"
+    }
+  ],
+  "welcome-map.view": [
+    {
+      "type": 0,
+      "value": "Zeig sie, wie du willst"
+    }
   ]
 }
