@@ -2641,6 +2641,12 @@
       "value": "Пройти тур"
     }
   ],
+  "help.video-tutorial": [
+    {
+      "type": 0,
+      "value": "Відеоурок"
+    }
+  ],
   "history.no-changes": [
     {
       "type": 0,

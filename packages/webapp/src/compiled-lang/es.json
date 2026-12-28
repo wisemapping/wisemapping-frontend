@@ -2585,6 +2585,12 @@
       "value": "Hacer el recorrido"
     }
   ],
+  "help.video-tutorial": [
+    {
+      "type": 0,
+      "value": "Tutorial en video"
+    }
+  ],
   "history.no-changes": [
     {
       "type": 0,

@@ -242,6 +242,9 @@
   "help.take-tour": {
     "defaultMessage": "ツアーを開始"
   },
+  "help.video-tutorial": {
+    "defaultMessage": "動画チュートリアル"
+  },
   "history.no-changes": {
     "defaultMessage": "利用可能な変更はありません"
   },

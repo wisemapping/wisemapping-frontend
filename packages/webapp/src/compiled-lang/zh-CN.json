@@ -2555,6 +2555,12 @@
       "value": "开始导览"
     }
   ],
+  "help.video-tutorial": [
+    {
+      "type": 0,
+      "value": "视频教程"
+    }
+  ],
   "history.no-changes": [
     {
       "type": 0,

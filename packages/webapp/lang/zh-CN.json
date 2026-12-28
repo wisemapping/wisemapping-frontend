@@ -242,6 +242,9 @@
   "help.take-tour": {
     "defaultMessage": "开始导览"
   },
+  "help.video-tutorial": {
+    "defaultMessage": "视频教程"
+  },
   "history.no-changes": {
     "defaultMessage": "没有可用的更改"
   },

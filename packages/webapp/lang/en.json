@@ -1148,6 +1148,9 @@
   "help.take-tour": {
     "defaultMessage": "Take the tour"
   },
+  "help.video-tutorial": {
+    "defaultMessage": "Video tutorial"
+  },
   "history.no-changes": {
     "defaultMessage": "There is no changes available"
   },

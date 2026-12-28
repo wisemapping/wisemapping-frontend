@@ -27,10 +27,17 @@ import FeedbackOutlined from '@mui/icons-material/FeedbackOutlined';
 import EmojiPeopleOutlined from '@mui/icons-material/EmailOutlined';
 import EmailOutlined from '@mui/icons-material/EmailOutlined';
 import TourOutlined from '@mui/icons-material/TourOutlined';
+import OndemandVideoOutlined from '@mui/icons-material/OndemandVideoOutlined';
 import MenuItem from '@mui/material/MenuItem';
 import ListItemIcon from '@mui/material/ListItemIcon';
 import Tooltip from '@mui/material/Tooltip';
 import { HelpFab, HelpMenuList } from './styled';
+
+// Recorded with tutorial-video/record.mjs.
+const TUTORIAL_VIDEO = {
+  en: 'https://youtu.be/AiU1V-KnPW4',
+  es: 'https://youtu.be/NllckfH6Wyc',
+};
 
 type HelpMenuProps = {
   /** Starts the guided tour again (the maps list's now, the editor's on the next map). */
@@ -41,6 +48,7 @@ const HelpMenu = ({ onStartTour }: HelpMenuProps): React.ReactElement => {
   const [anchorEl, setAnchorEl] = React.useState<HTMLElement>();
   const open = Boolean(anchorEl);
   const intl = useIntl();
+  const tutorialVideo = intl.locale.startsWith('es') ? TUTORIAL_VIDEO.es : TUTORIAL_VIDEO.en;
 
   const handleMenu = (event: React.MouseEvent<HTMLElement>) => {
     setAnchorEl(event.currentTarget);
@@ -93,6 +101,19 @@ const HelpMenu = ({ onStartTour }: HelpMenuProps): React.ReactElement => {
             <FormattedMessage id="help.take-tour" defaultMessage="Take the tour" />
           </MenuItem>
         )}
+
+        <MenuItem
+          component="a"
+          href={tutorialVideo}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={handleClose}
+        >
+          <ListItemIcon>
+            <OndemandVideoOutlined fontSize="small" />
+          </ListItemIcon>
+          <FormattedMessage id="help.video-tutorial" defaultMessage="Video tutorial" />
+        </MenuItem>
 
         <MenuItem
           component="a"

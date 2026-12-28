@@ -2547,6 +2547,12 @@
       "value": "ツアーを開始"
     }
   ],
+  "help.video-tutorial": [
+    {
+      "type": 0,
+      "value": "動画チュートリアル"
+    }
+  ],
   "history.no-changes": [
     {
       "type": 0,

@@ -242,6 +242,9 @@
   "help.take-tour": {
     "defaultMessage": "ابدأ الجولة"
   },
+  "help.video-tutorial": {
+    "defaultMessage": "فيديو تعليمي"
+  },
   "history.no-changes": {
     "defaultMessage": "لا توجد تغييرات متاحة"
   },

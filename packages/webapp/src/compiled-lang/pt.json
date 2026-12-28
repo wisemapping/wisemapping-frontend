@@ -2573,6 +2573,12 @@
       "value": "Fazer o tour"
     }
   ],
+  "help.video-tutorial": [
+    {
+      "type": 0,
+      "value": "Tutorial em vídeo"
+    }
+  ],
   "history.no-changes": [
     {
       "type": 0,

@@ -2581,6 +2581,12 @@
       "value": "Fai il tour"
     }
   ],
+  "help.video-tutorial": [
+    {
+      "type": 0,
+      "value": "Tutorial video"
+    }
+  ],
   "history.no-changes": [
     {
       "type": 0,

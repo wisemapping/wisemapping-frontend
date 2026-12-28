@@ -242,6 +242,9 @@
   "help.take-tour": {
     "defaultMessage": "टूर देखें"
   },
+  "help.video-tutorial": {
+    "defaultMessage": "वीडियो ट्यूटोरियल"
+  },
   "history.no-changes": {
     "defaultMessage": "कोई परिवर्तन उपलब्ध नहीं है"
   },

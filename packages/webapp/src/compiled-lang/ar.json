@@ -2670,6 +2670,12 @@
       "value": "ابدأ الجولة"
     }
   ],
+  "help.video-tutorial": [
+    {
+      "type": 0,
+      "value": "فيديو تعليمي"
+    }
+  ],
   "history.no-changes": [
     {
       "type": 0,

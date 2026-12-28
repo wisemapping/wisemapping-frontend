@@ -242,6 +242,9 @@
   "help.take-tour": {
     "defaultMessage": "Fai il tour"
   },
+  "help.video-tutorial": {
+    "defaultMessage": "Tutorial video"
+  },
   "history.no-changes": {
     "defaultMessage": "Non ci sono modifiche disponibili"
   },
