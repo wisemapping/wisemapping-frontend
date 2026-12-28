@@ -1,0 +1,4318 @@
+{
+  "account.delete-challenge": [
+    {
+      "type": 0,
+      "value": "XÓA TÀI KHOẢN CỦA TÔI"
+    }
+  ],
+  "account.delete-challenge-error": [
+    {
+      "type": 0,
+      "value": "Vui lòng nhập \""
+    },
+    {
+      "type": 1,
+      "value": "challengePhrase"
+    },
+    {
+      "type": 0,
+      "value": "\" để xác nhận xóa tài khoản."
+    }
+  ],
+  "account.delete-confirm": [
+    {
+      "type": 0,
+      "value": "Xóa tài khoản"
+    }
+  ],
+  "account.delete-confirmation-instruction": [
+    {
+      "type": 0,
+      "value": "Vui lòng nhập "
+    },
+    {
+      "type": 1,
+      "value": "challengePhrase"
+    },
+    {
+      "type": 0,
+      "value": " để xác nhận:"
+    }
+  ],
+  "account.delete-confirmation-label": [
+    {
+      "type": 0,
+      "value": "Nhập \""
+    },
+    {
+      "type": 1,
+      "value": "challengePhrase"
+    },
+    {
+      "type": 0,
+      "value": "\" để xác nhận"
+    }
+  ],
+  "account.delete-confirmation-title": [
+    {
+      "type": 0,
+      "value": "Bạn có hoàn toàn chắc chắn không?"
+    }
+  ],
+  "account.delete-confirmation-warning": [
+    {
+      "type": 0,
+      "value": "Không thể hoàn tác thao tác này. Tài khoản của bạn sẽ bị xóa vĩnh viễn và mọi dữ liệu sẽ bị gỡ khỏi máy chủ của chúng tôi."
+    }
+  ],
+  "account.delete-warning-collaborations": [
+    {
+      "type": 0,
+      "value": "Mọi sơ đồ tư duy được chia sẻ và cộng tác"
+    }
+  ],
+  "account.delete-warning-consequences": [
+    {
+      "type": 0,
+      "value": "Thao tác này sẽ xóa vĩnh viễn:"
+    }
+  ],
+  "account.delete-warning-data": [
+    {
+      "type": 0,
+      "value": "Mọi dữ liệu cá nhân và thông tin tài khoản của bạn"
+    }
+  ],
+  "account.delete-warning-description": [
+    {
+      "type": 0,
+      "value": "Khi đã xóa tài khoản, bạn không thể khôi phục lại. Hãy chắc chắn trước khi thực hiện."
+    }
+  ],
+  "account.delete-warning-history": [
+    {
+      "type": 0,
+      "value": "Toàn bộ lịch sử tài khoản và nhật ký hoạt động"
+    }
+  ],
+  "account.delete-warning-mindmaps": [
+    {
+      "type": 0,
+      "value": "Mọi sơ đồ tư duy của bạn và nội dung của chúng"
+    }
+  ],
+  "account.delete-warning-title": [
+    {
+      "type": 0,
+      "value": "Xóa tài khoản"
+    }
+  ],
+  "accountinfo.account-settings": [
+    {
+      "type": 0,
+      "value": "Cài đặt tài khoản"
+    }
+  ],
+  "accountinfo.button": [
+    {
+      "type": 0,
+      "value": "Lưu thay đổi"
+    }
+  ],
+  "accountinfo.deleteaccount": [
+    {
+      "type": 0,
+      "value": "Xóa tài khoản"
+    }
+  ],
+  "accountinfo.email": [
+    {
+      "type": 0,
+      "value": "Địa chỉ email"
+    }
+  ],
+  "accountinfo.firstname": [
+    {
+      "type": 0,
+      "value": "Tên"
+    }
+  ],
+  "accountinfo.lastname": [
+    {
+      "type": 0,
+      "value": "Họ"
+    }
+  ],
+  "accountinfo.personal-details": [
+    {
+      "type": 0,
+      "value": "Chi tiết cá nhân"
+    }
+  ],
+  "accountinfo.personal-info": [
+    {
+      "type": 0,
+      "value": "Thông tin cá nhân"
+    }
+  ],
+  "accountinfo.tabs": [
+    {
+      "type": 0,
+      "value": "Các mục cài đặt tài khoản"
+    }
+  ],
+  "accountinfo.title": [
+    {
+      "type": 0,
+      "value": "Cài đặt tài khoản"
+    }
+  ],
+  "action.cancel-button": [
+    {
+      "type": 0,
+      "value": "Hủy"
+    }
+  ],
+  "action.close-button": [
+    {
+      "type": 0,
+      "value": "Đóng"
+    }
+  ],
+  "action.delete": [
+    {
+      "type": 0,
+      "value": "Xóa"
+    }
+  ],
+  "action.delete-description": [
+    {
+      "type": 0,
+      "value": "Không thể khôi phục sơ đồ tư duy đã xóa. Bạn có muốn tiếp tục không?"
+    }
+  ],
+  "action.delete-title": [
+    {
+      "type": 0,
+      "value": "Xóa"
+    }
+  ],
+  "action.duplicate": [
+    {
+      "type": 0,
+      "value": "Nhân bản"
+    }
+  ],
+  "action.export": [
+    {
+      "type": 0,
+      "value": "Xuất"
+    }
+  ],
+  "action.history": [
+    {
+      "type": 0,
+      "value": "Lịch sử"
+    }
+  ],
+  "action.history-description": [
+    {
+      "type": 0,
+      "value": "Danh sách các thay đổi trong 90 ngày qua."
+    }
+  ],
+  "action.history-title": [
+    {
+      "type": 0,
+      "value": "Lịch sử phiên bản"
+    }
+  ],
+  "action.import": [
+    {
+      "type": 0,
+      "value": "Nhập"
+    }
+  ],
+  "action.info": [
+    {
+      "type": 0,
+      "value": "Thông tin"
+    }
+  ],
+  "action.label": [
+    {
+      "type": 0,
+      "value": "Thêm nhãn"
+    }
+  ],
+  "action.new": [
+    {
+      "type": 0,
+      "value": "Sơ đồ mới"
+    }
+  ],
+  "action.open": [
+    {
+      "type": 0,
+      "value": "Mở"
+    }
+  ],
+  "action.print": [
+    {
+      "type": 0,
+      "value": "In"
+    }
+  ],
+  "action.rename": [
+    {
+      "type": 0,
+      "value": "Đổi tên"
+    }
+  ],
+  "action.rename-description-placeholder": [
+    {
+      "type": 0,
+      "value": "Mô tả"
+    }
+  ],
+  "action.rename-name-placeholder": [
+    {
+      "type": 0,
+      "value": "Tên"
+    }
+  ],
+  "action.share": [
+    {
+      "type": 0,
+      "value": "Chia sẻ"
+    }
+  ],
+  "activation.error.message": [
+    {
+      "type": 0,
+      "value": "Chúng tôi không thể kích hoạt tài khoản của bạn. Liên kết kích hoạt có thể không hợp lệ hoặc đã hết hạn. Vui lòng liên hệ bộ phận hỗ trợ."
+    }
+  ],
+  "activation.error.title": [
+    {
+      "type": 0,
+      "value": "Kích hoạt không thành công"
+    }
+  ],
+  "activation.invalid-link": [
+    {
+      "type": 0,
+      "value": "Liên kết kích hoạt không hợp lệ"
+    }
+  ],
+  "activation.loading.desc": [
+    {
+      "type": 0,
+      "value": "Vui lòng chờ trong khi chúng tôi kích hoạt tài khoản của bạn..."
+    }
+  ],
+  "activation.loading.title": [
+    {
+      "type": 0,
+      "value": "Đang kích hoạt tài khoản của bạn"
+    }
+  ],
+  "activation.page-title": [
+    {
+      "type": 0,
+      "value": "Kích hoạt tài khoản | WiseMapping"
+    }
+  ],
+  "activation.success.message": [
+    {
+      "type": 0,
+      "value": "Tài khoản của bạn đã được kích hoạt. Giờ bạn có thể đăng nhập và bắt đầu tạo sơ đồ tư duy."
+    }
+  ],
+  "activation.success.title": [
+    {
+      "type": 0,
+      "value": "Đã kích hoạt tài khoản thành công"
+    }
+  ],
+  "admin.accounts.activate-dialog.button": [
+    {
+      "type": 0,
+      "value": "Kích hoạt người dùng"
+    }
+  ],
+  "admin.accounts.activate-dialog.confirm": [
+    {
+      "type": 0,
+      "value": "Bạn có chắc chắn muốn kích hoạt thủ công người dùng \""
+    },
+    {
+      "type": 1,
+      "value": "email"
+    },
+    {
+      "type": 0,
+      "value": "\" không?"
+    }
+  ],
+  "admin.accounts.activate-dialog.info": [
+    {
+      "type": 0,
+      "value": "Người dùng sẽ có thể đăng nhập ngay mà không cần xác nhận email."
+    }
+  ],
+  "admin.accounts.activate-dialog.pending": [
+    {
+      "type": 0,
+      "value": "Đang kích hoạt..."
+    }
+  ],
+  "admin.accounts.activate-dialog.title": [
+    {
+      "type": 0,
+      "value": "Kích hoạt người dùng"
+    }
+  ],
+  "admin.accounts.add-user": [
+    {
+      "type": 0,
+      "value": "Thêm người dùng mới"
+    }
+  ],
+  "admin.accounts.create": [
+    {
+      "type": 0,
+      "value": "Tạo người dùng"
+    }
+  ],
+  "admin.accounts.create-user": [
+    {
+      "type": 0,
+      "value": "Tạo người dùng"
+    }
+  ],
+  "admin.accounts.delete-dialog.button": [
+    {
+      "type": 0,
+      "value": "Xóa người dùng"
+    }
+  ],
+  "admin.accounts.delete-dialog.confirm": [
+    {
+      "type": 0,
+      "value": "Bạn có chắc chắn muốn xóa người dùng \""
+    },
+    {
+      "type": 1,
+      "value": "email"
+    },
+    {
+      "type": 0,
+      "value": "\" không?"
+    }
+  ],
+  "admin.accounts.delete-dialog.pending": [
+    {
+      "type": 0,
+      "value": "Đang xóa..."
+    }
+  ],
+  "admin.accounts.delete-dialog.title": [
+    {
+      "type": 0,
+      "value": "Xóa người dùng"
+    }
+  ],
+  "admin.accounts.delete-dialog.warning": [
+    {
+      "type": 0,
+      "value": "Không thể hoàn tác thao tác này!"
+    }
+  ],
+  "admin.accounts.edit-user": [
+    {
+      "type": 0,
+      "value": "Sửa người dùng"
+    }
+  ],
+  "admin.accounts.filter.not-suspended": [
+    {
+      "type": 0,
+      "value": "Không bị tạm ngưng"
+    }
+  ],
+  "admin.accounts.filter.suspended-only": [
+    {
+      "type": 0,
+      "value": "Chỉ tài khoản bị tạm ngưng"
+    }
+  ],
+  "admin.accounts.filter.suspension-all": [
+    {
+      "type": 0,
+      "value": "Tất cả (Bị tạm ngưng + Đang hoạt động)"
+    }
+  ],
+  "admin.accounts.filters": [
+    {
+      "type": 0,
+      "value": "Tìm kiếm và bộ lọc"
+    }
+  ],
+  "admin.accounts.no-users": [
+    {
+      "type": 0,
+      "value": "Không tìm thấy người dùng nào"
+    }
+  ],
+  "admin.accounts.refresh": [
+    {
+      "type": 0,
+      "value": "Làm mới"
+    }
+  ],
+  "admin.accounts.refresh-tooltip": [
+    {
+      "type": 0,
+      "value": "Làm mới dữ liệu"
+    }
+  ],
+  "admin.accounts.search": [
+    {
+      "type": 0,
+      "value": "Tìm người dùng..."
+    }
+  ],
+  "admin.accounts.subtitle": [
+    {
+      "type": 0,
+      "value": "Quản lý tài khoản người dùng, quyền và cài đặt"
+    }
+  ],
+  "admin.accounts.suspend-dialog.button": [
+    {
+      "type": 0,
+      "value": "Tạm ngưng người dùng"
+    }
+  ],
+  "admin.accounts.suspend-dialog.confirm": [
+    {
+      "type": 0,
+      "value": "Bạn có chắc chắn muốn tạm ngưng người dùng \""
+    },
+    {
+      "type": 1,
+      "value": "email"
+    },
+    {
+      "type": 0,
+      "value": "\" không?"
+    }
+  ],
+  "admin.accounts.suspend-dialog.pending": [
+    {
+      "type": 0,
+      "value": "Đang tạm ngưng..."
+    }
+  ],
+  "admin.accounts.suspend-dialog.title": [
+    {
+      "type": 0,
+      "value": "Tạm ngưng người dùng"
+    }
+  ],
+  "admin.accounts.table.actions": [
+    {
+      "type": 0,
+      "value": "Thao tác"
+    }
+  ],
+  "admin.accounts.table.auth": [
+    {
+      "type": 0,
+      "value": "Xác thực"
+    }
+  ],
+  "admin.accounts.table.created": [
+    {
+      "type": 0,
+      "value": "Ngày tạo"
+    }
+  ],
+  "admin.accounts.table.id": [
+    {
+      "type": 0,
+      "value": "ID"
+    }
+  ],
+  "admin.accounts.table.name": [
+    {
+      "type": 0,
+      "value": "Tên"
+    }
+  ],
+  "admin.accounts.table.status": [
+    {
+      "type": 0,
+      "value": "Trạng thái"
+    }
+  ],
+  "admin.accounts.title": [
+    {
+      "type": 0,
+      "value": "Quản lý người dùng"
+    }
+  ],
+  "admin.accounts.unsuspend-dialog.button": [
+    {
+      "type": 0,
+      "value": "Bỏ tạm ngưng người dùng"
+    }
+  ],
+  "admin.accounts.unsuspend-dialog.confirm": [
+    {
+      "type": 0,
+      "value": "Bạn có chắc chắn muốn bỏ tạm ngưng người dùng \""
+    },
+    {
+      "type": 1,
+      "value": "email"
+    },
+    {
+      "type": 0,
+      "value": "\" không?"
+    }
+  ],
+  "admin.accounts.unsuspend-dialog.pending": [
+    {
+      "type": 0,
+      "value": "Đang bỏ tạm ngưng..."
+    }
+  ],
+  "admin.accounts.unsuspend-dialog.reason": [
+    {
+      "type": 0,
+      "value": "Lý do tạm ngưng hiện tại: "
+    },
+    {
+      "type": 1,
+      "value": "reason"
+    }
+  ],
+  "admin.accounts.unsuspend-dialog.title": [
+    {
+      "type": 0,
+      "value": "Bỏ tạm ngưng người dùng"
+    }
+  ],
+  "admin.action.mark-as-not-spam": [
+    {
+      "type": 0,
+      "value": "đánh dấu không phải spam"
+    }
+  ],
+  "admin.action.mark-as-spam": [
+    {
+      "type": 0,
+      "value": "đánh dấu là spam"
+    }
+  ],
+  "admin.activate-user": [
+    {
+      "type": 0,
+      "value": "Kích hoạt người dùng"
+    }
+  ],
+  "admin.auth-type": [
+    {
+      "type": 0,
+      "value": "Loại xác thực"
+    }
+  ],
+  "admin.auth.database": [
+    {
+      "type": 0,
+      "value": "Cơ sở dữ liệu"
+    }
+  ],
+  "admin.auth.facebook": [
+    {
+      "type": 0,
+      "value": "Facebook"
+    }
+  ],
+  "admin.auth.google": [
+    {
+      "type": 0,
+      "value": "Google"
+    }
+  ],
+  "admin.auth.ldap": [
+    {
+      "type": 0,
+      "value": "LDAP"
+    }
+  ],
+  "admin.button.creating": [
+    {
+      "type": 0,
+      "value": "Đang tạo..."
+    }
+  ],
+  "admin.button.update-user": [
+    {
+      "type": 0,
+      "value": "Cập nhật người dùng"
+    }
+  ],
+  "admin.button.updating": [
+    {
+      "type": 0,
+      "value": "Đang cập nhật..."
+    }
+  ],
+  "admin.cancel": [
+    {
+      "type": 0,
+      "value": "Hủy"
+    }
+  ],
+  "admin.change-password": [
+    {
+      "type": 0,
+      "value": "Đổi mật khẩu"
+    }
+  ],
+  "admin.change-password-button": [
+    {
+      "type": 0,
+      "value": "Đổi mật khẩu"
+    }
+  ],
+  "admin.change-password-description": [
+    {
+      "type": 0,
+      "value": "Đổi mật khẩu cho người dùng: "
+    },
+    {
+      "type": 1,
+      "value": "email"
+    }
+  ],
+  "admin.change-password-title": [
+    {
+      "type": 0,
+      "value": "Đổi mật khẩu"
+    }
+  ],
+  "admin.close": [
+    {
+      "type": 0,
+      "value": "Đóng"
+    }
+  ],
+  "admin.confirm-password": [
+    {
+      "type": 0,
+      "value": "Xác nhận mật khẩu"
+    }
+  ],
+  "admin.confirm.delete-map": [
+    {
+      "type": 0,
+      "value": "Bạn có chắc chắn muốn xóa sơ đồ \""
+    },
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": "\" không?"
+    }
+  ],
+  "admin.confirm.spam-action": [
+    {
+      "type": 0,
+      "value": "Bạn có chắc chắn muốn "
+    },
+    {
+      "type": 1,
+      "value": "action"
+    },
+    {
+      "type": 0,
+      "value": " cho sơ đồ này không?"
+    }
+  ],
+  "admin.console.description": [
+    {
+      "type": 0,
+      "value": "Quản lý người dùng, cài đặt hệ thống và cấu hình ứng dụng."
+    }
+  ],
+  "admin.console.page-title": [
+    {
+      "type": 0,
+      "value": "Bảng điều khiển quản trị | WiseMapping"
+    }
+  ],
+  "admin.console.subtitle": [
+    {
+      "type": 0,
+      "value": "Quản trị hệ thống"
+    }
+  ],
+  "admin.console.title": [
+    {
+      "type": 0,
+      "value": "Bảng điều khiển quản trị"
+    }
+  ],
+  "admin.delete": [
+    {
+      "type": 0,
+      "value": "Xóa"
+    }
+  ],
+  "admin.delete-user": [
+    {
+      "type": 0,
+      "value": "Xóa người dùng"
+    }
+  ],
+  "admin.edit": [
+    {
+      "type": 0,
+      "value": "Sửa"
+    }
+  ],
+  "admin.edit-user": [
+    {
+      "type": 0,
+      "value": "Sửa người dùng"
+    }
+  ],
+  "admin.error.access-denied": [
+    {
+      "type": 0,
+      "value": "Truy cập bị từ chối. Cần có quyền quản trị viên."
+    }
+  ],
+  "admin.error.create-user-failed": [
+    {
+      "type": 0,
+      "value": "Không thể tạo người dùng. Vui lòng thử lại."
+    }
+  ],
+  "admin.error.load-maps": [
+    {
+      "type": 0,
+      "value": "Không thể tải các sơ đồ: "
+    },
+    {
+      "type": 1,
+      "value": "message"
+    }
+  ],
+  "admin.error.load-users": [
+    {
+      "type": 0,
+      "value": "Không thể tải danh sách người dùng: "
+    },
+    {
+      "type": 1,
+      "value": "message"
+    }
+  ],
+  "admin.error.unknown": [
+    {
+      "type": 0,
+      "value": "Lỗi không xác định"
+    }
+  ],
+  "admin.error.update-map-failed": [
+    {
+      "type": 0,
+      "value": "Không thể cập nhật sơ đồ. Vui lòng thử lại."
+    }
+  ],
+  "admin.error.update-user-failed": [
+    {
+      "type": 0,
+      "value": "Không thể cập nhật người dùng. Vui lòng thử lại."
+    }
+  ],
+  "admin.facebook.filter-tooltip": [
+    {
+      "type": 0,
+      "value": "Tra cứu yêu cầu xóa dữ liệu Facebook"
+    }
+  ],
+  "admin.facebook.id-label": [
+    {
+      "type": 0,
+      "value": "ID người dùng Facebook"
+    }
+  ],
+  "admin.facebook.lookup-button": [
+    {
+      "type": 0,
+      "value": "Tìm tài khoản"
+    }
+  ],
+  "admin.facebook.lookup-not-found": [
+    {
+      "type": 0,
+      "value": "Không tìm thấy tài khoản nào cho ID người dùng Facebook này."
+    }
+  ],
+  "admin.facebook.remove": [
+    {
+      "type": 0,
+      "value": "Gỡ"
+    }
+  ],
+  "admin.facebook.remove-button": [
+    {
+      "type": 0,
+      "value": "Gỡ tài khoản Facebook"
+    }
+  ],
+  "admin.facebook.remove-confirm": [
+    {
+      "type": 0,
+      "value": "Gỡ liên kết Facebook của \""
+    },
+    {
+      "type": 1,
+      "value": "email"
+    },
+    {
+      "type": 0,
+      "value": "\"?"
+    }
+  ],
+  "admin.facebook.remove-dialog-title": [
+    {
+      "type": 0,
+      "value": "Gỡ tài khoản Facebook"
+    }
+  ],
+  "admin.facebook.remove-warning": [
+    {
+      "type": 0,
+      "value": "Thao tác này sẽ ngắt xác thực Facebook khỏi tài khoản. Người dùng sẽ nhận được email đặt lại mật khẩu để lấy lại quyền truy cập."
+    }
+  ],
+  "admin.facebook.removing": [
+    {
+      "type": 0,
+      "value": "Đang gỡ..."
+    }
+  ],
+  "admin.filter.all": [
+    {
+      "type": 0,
+      "value": "Tất cả"
+    }
+  ],
+  "admin.jobs.all": [
+    {
+      "type": 0,
+      "value": "Tất cả tác vụ"
+    }
+  ],
+  "admin.jobs.confirm.title": [
+    {
+      "type": 0,
+      "value": "Chạy tác vụ này ngay bây giờ?"
+    }
+  ],
+  "admin.jobs.description.history-cleanup": [
+    {
+      "type": 0,
+      "value": "Xóa các phiên bản cũ khỏi lịch sử của các sơ đồ."
+    }
+  ],
+  "admin.jobs.description.inactive-mindmap-migration": [
+    {
+      "type": 0,
+      "value": "Chuyển sơ đồ của các tài khoản bị tạm ngưng do không hoạt động vào kho lưu trữ."
+    }
+  ],
+  "admin.jobs.description.inactive-user-suspension": [
+    {
+      "type": 0,
+      "value": "Tạm ngưng các tài khoản không được sử dụng trong nhiều năm."
+    }
+  ],
+  "admin.jobs.description.spam-detection": [
+    {
+      "type": 0,
+      "value": "Kiểm tra các sơ đồ công khai chưa được kiểm tra và đánh dấu những sơ đồ là spam."
+    }
+  ],
+  "admin.jobs.description.spam-user-suspension": [
+    {
+      "type": 0,
+      "value": "Tạm ngưng các tài khoản mới có nhiều sơ đồ spam, hoặc có phần lớn sơ đồ công khai là spam."
+    }
+  ],
+  "admin.jobs.disabled": [
+    {
+      "type": 0,
+      "value": "Đã tắt"
+    }
+  ],
+  "admin.jobs.error": [
+    {
+      "type": 0,
+      "value": "Không thể tải các tác vụ"
+    }
+  ],
+  "admin.jobs.history": [
+    {
+      "type": 0,
+      "value": "Lịch sử chạy"
+    }
+  ],
+  "admin.jobs.name.history-cleanup": [
+    {
+      "type": 0,
+      "value": "Dọn dẹp lịch sử"
+    }
+  ],
+  "admin.jobs.name.inactive-mindmap-migration": [
+    {
+      "type": 0,
+      "value": "Lưu trữ sơ đồ không hoạt động"
+    }
+  ],
+  "admin.jobs.name.inactive-user-suspension": [
+    {
+      "type": 0,
+      "value": "Tạm ngưng tài khoản không hoạt động"
+    }
+  ],
+  "admin.jobs.name.spam-detection": [
+    {
+      "type": 0,
+      "value": "Phát hiện spam"
+    }
+  ],
+  "admin.jobs.name.spam-user-suspension": [
+    {
+      "type": 0,
+      "value": "Tạm ngưng tài khoản spam"
+    }
+  ],
+  "admin.jobs.never": [
+    {
+      "type": 0,
+      "value": "Chưa bao giờ"
+    }
+  ],
+  "admin.jobs.no-runs": [
+    {
+      "type": 0,
+      "value": "Chưa có lần chạy nào"
+    }
+  ],
+  "admin.jobs.result.history-cleanup": [
+    {
+      "type": 0,
+      "value": "Số phiên bản đã xóa: "
+    },
+    {
+      "type": 1,
+      "value": "changed"
+    }
+  ],
+  "admin.jobs.result.inactive-mindmap-migration": [
+    {
+      "type": 0,
+      "value": "Số sơ đồ đã lưu trữ: "
+    },
+    {
+      "type": 1,
+      "value": "changed"
+    },
+    {
+      "type": 0,
+      "value": ". Số tài khoản đã kiểm tra: "
+    },
+    {
+      "type": 1,
+      "value": "processed"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "admin.jobs.result.inactive-user-suspension": [
+    {
+      "type": 0,
+      "value": "Số tài khoản đã tạm ngưng: "
+    },
+    {
+      "type": 1,
+      "value": "changed"
+    },
+    {
+      "type": 0,
+      "value": ". Số tài khoản đã kiểm tra: "
+    },
+    {
+      "type": 1,
+      "value": "processed"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "admin.jobs.result.spam-detection": [
+    {
+      "type": 0,
+      "value": "Đã đánh dấu là spam: "
+    },
+    {
+      "type": 1,
+      "value": "changed"
+    },
+    {
+      "type": 0,
+      "value": ". Số sơ đồ đã kiểm tra: "
+    },
+    {
+      "type": 1,
+      "value": "processed"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "admin.jobs.result.spam-user-suspension": [
+    {
+      "type": 0,
+      "value": "Số tài khoản đã tạm ngưng: "
+    },
+    {
+      "type": 1,
+      "value": "changed"
+    }
+  ],
+  "admin.jobs.run-now": [
+    {
+      "type": 0,
+      "value": "Chạy ngay"
+    }
+  ],
+  "admin.jobs.start-error": [
+    {
+      "type": 0,
+      "value": "Tác vụ chưa được khởi chạy. Có thể tác vụ đang chạy."
+    }
+  ],
+  "admin.jobs.status.failed": [
+    {
+      "type": 0,
+      "value": "Thất bại"
+    }
+  ],
+  "admin.jobs.status.interrupted": [
+    {
+      "type": 0,
+      "value": "Bị gián đoạn"
+    }
+  ],
+  "admin.jobs.status.queued": [
+    {
+      "type": 0,
+      "value": "Đang chờ"
+    }
+  ],
+  "admin.jobs.status.running": [
+    {
+      "type": 0,
+      "value": "Đang chạy"
+    }
+  ],
+  "admin.jobs.status.succeeded": [
+    {
+      "type": 0,
+      "value": "Đã hoàn thành"
+    }
+  ],
+  "admin.jobs.table.duration": [
+    {
+      "type": 0,
+      "value": "Thời lượng"
+    }
+  ],
+  "admin.jobs.table.job": [
+    {
+      "type": 0,
+      "value": "Tác vụ"
+    }
+  ],
+  "admin.jobs.table.last-run": [
+    {
+      "type": 0,
+      "value": "Lần chạy gần nhất"
+    }
+  ],
+  "admin.jobs.table.next-run": [
+    {
+      "type": 0,
+      "value": "Lần chạy tiếp theo"
+    }
+  ],
+  "admin.jobs.table.result": [
+    {
+      "type": 0,
+      "value": "Kết quả"
+    }
+  ],
+  "admin.jobs.table.started": [
+    {
+      "type": 0,
+      "value": "Bắt đầu lúc"
+    }
+  ],
+  "admin.jobs.table.status": [
+    {
+      "type": 0,
+      "value": "Trạng thái"
+    }
+  ],
+  "admin.jobs.table.trigger": [
+    {
+      "type": 0,
+      "value": "Khởi chạy bởi"
+    }
+  ],
+  "admin.jobs.title": [
+    {
+      "type": 0,
+      "value": "Tác vụ theo lịch"
+    }
+  ],
+  "admin.jobs.trigger.manual": [
+    {
+      "type": 0,
+      "value": "Quản trị viên"
+    }
+  ],
+  "admin.jobs.trigger.schedule": [
+    {
+      "type": 0,
+      "value": "Lịch"
+    }
+  ],
+  "admin.jobs.trigger.startup": [
+    {
+      "type": 0,
+      "value": "Khởi động máy chủ"
+    }
+  ],
+  "admin.maps.clean-tooltip": [
+    {
+      "type": 0,
+      "value": "Không bị đánh dấu là spam"
+    }
+  ],
+  "admin.maps.creator-suspended-tooltip": [
+    {
+      "type": 0,
+      "value": "Tài khoản của người tạo sơ đồ đã bị quản trị viên tạm ngưng"
+    }
+  ],
+  "admin.maps.delete": [
+    {
+      "type": 0,
+      "value": "Xóa sơ đồ"
+    }
+  ],
+  "admin.maps.description": [
+    {
+      "type": 0,
+      "value": "Mô tả"
+    }
+  ],
+  "admin.maps.edit": [
+    {
+      "type": 0,
+      "value": "Sửa sơ đồ"
+    }
+  ],
+  "admin.maps.edit-title": [
+    {
+      "type": 0,
+      "value": "Sửa sơ đồ"
+    }
+  ],
+  "admin.maps.filter.all-time": [
+    {
+      "type": 0,
+      "value": "Toàn bộ thời gian"
+    }
+  ],
+  "admin.maps.filter.date": [
+    {
+      "type": 0,
+      "value": "Khoảng thời gian"
+    }
+  ],
+  "admin.maps.filter.last-months": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " tháng qua"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "admin.maps.filter.not-spam": [
+    {
+      "type": 0,
+      "value": "Không phải spam"
+    }
+  ],
+  "admin.maps.filter.spam": [
+    {
+      "type": 0,
+      "value": "Spam"
+    }
+  ],
+  "admin.maps.mark-as-not-spam": [
+    {
+      "type": 0,
+      "value": "Đánh dấu không phải spam"
+    }
+  ],
+  "admin.maps.mark-as-spam": [
+    {
+      "type": 0,
+      "value": "Đánh dấu là spam"
+    }
+  ],
+  "admin.maps.no-description": [
+    {
+      "type": 0,
+      "value": "Không có mô tả"
+    }
+  ],
+  "admin.maps.no-maps": [
+    {
+      "type": 0,
+      "value": "Không tìm thấy sơ đồ nào"
+    }
+  ],
+  "admin.maps.page-title": [
+    {
+      "type": 0,
+      "value": "Quản lý sơ đồ"
+    }
+  ],
+  "admin.maps.private-tooltip": [
+    {
+      "type": 0,
+      "value": "Chỉ cộng tác viên mới có thể xem sơ đồ này"
+    }
+  ],
+  "admin.maps.public-tooltip": [
+    {
+      "type": 0,
+      "value": "Bất kỳ ai cũng có thể xem sơ đồ này"
+    }
+  ],
+  "admin.maps.search": [
+    {
+      "type": 0,
+      "value": "Tìm sơ đồ... (#123 cho ID, email cho người tạo)"
+    }
+  ],
+  "admin.maps.search-by-email": [
+    {
+      "type": 0,
+      "value": "🔍 Đang tìm theo email người tạo"
+    }
+  ],
+  "admin.maps.search-by-id": [
+    {
+      "type": 0,
+      "value": "🔍 Đang tìm theo ID sơ đồ"
+    }
+  ],
+  "admin.maps.search-by-text": [
+    {
+      "type": 0,
+      "value": "🔍 Đang tìm trong tiêu đề và mô tả"
+    }
+  ],
+  "admin.maps.spam-label": [
+    {
+      "type": 0,
+      "value": "Spam ("
+    },
+    {
+      "type": 1,
+      "value": "type"
+    },
+    {
+      "type": 0,
+      "value": ")"
+    }
+  ],
+  "admin.maps.spam-tooltip": [
+    {
+      "type": 0,
+      "value": "Bị phát hiện là spam vào "
+    },
+    {
+      "type": 1,
+      "value": "date"
+    }
+  ],
+  "admin.maps.spam-tooltip-no-date": [
+    {
+      "type": 0,
+      "value": "Đã đánh dấu là spam"
+    }
+  ],
+  "admin.maps.spam-type-unknown": [
+    {
+      "type": 0,
+      "value": "Không xác định"
+    }
+  ],
+  "admin.maps.suspend-user": [
+    {
+      "type": 0,
+      "value": "Tạm ngưng tài khoản người dùng"
+    }
+  ],
+  "admin.maps.suspend-user.confirm": [
+    {
+      "type": 0,
+      "value": "Bạn có chắc chắn muốn tạm ngưng tài khoản của người dùng \""
+    },
+    {
+      "type": 1,
+      "value": "userName"
+    },
+    {
+      "type": 0,
+      "value": "\" (ID: "
+    },
+    {
+      "type": 1,
+      "value": "userId"
+    },
+    {
+      "type": 0,
+      "value": ") không? Lý do sẽ được ghi là xem xét thủ công."
+    }
+  ],
+  "admin.maps.suspend-user.confirm-button": [
+    {
+      "type": 0,
+      "value": "Tạm ngưng người dùng"
+    }
+  ],
+  "admin.maps.suspend-user.title": [
+    {
+      "type": 0,
+      "value": "Tạm ngưng tài khoản người dùng"
+    }
+  ],
+  "admin.maps.suspend-user.warning": [
+    {
+      "type": 0,
+      "value": "Thao tác này sẽ tạm ngưng tài khoản người dùng và ngăn họ truy cập hệ thống."
+    }
+  ],
+  "admin.maps.table.actions": [
+    {
+      "type": 0,
+      "value": "Thao tác"
+    }
+  ],
+  "admin.maps.table.collaborators": [
+    {
+      "type": 0,
+      "value": "Cộng tác viên"
+    }
+  ],
+  "admin.maps.table.created": [
+    {
+      "type": 0,
+      "value": "Ngày tạo"
+    }
+  ],
+  "admin.maps.table.created-by": [
+    {
+      "type": 0,
+      "value": "Người tạo"
+    }
+  ],
+  "admin.maps.table.description": [
+    {
+      "type": 0,
+      "value": "Mô tả"
+    }
+  ],
+  "admin.maps.table.id": [
+    {
+      "type": 0,
+      "value": "ID sơ đồ"
+    }
+  ],
+  "admin.maps.table.modified": [
+    {
+      "type": 0,
+      "value": "Ngày sửa đổi"
+    }
+  ],
+  "admin.maps.table.spam": [
+    {
+      "type": 0,
+      "value": "Spam"
+    }
+  ],
+  "admin.maps.table.spam-status": [
+    {
+      "type": 0,
+      "value": "Trạng thái spam"
+    }
+  ],
+  "admin.maps.table.status": [
+    {
+      "type": 0,
+      "value": "Trạng thái"
+    }
+  ],
+  "admin.maps.table.title": [
+    {
+      "type": 0,
+      "value": "Tiêu đề"
+    }
+  ],
+  "admin.maps.title": [
+    {
+      "type": 0,
+      "value": "Tiêu đề"
+    }
+  ],
+  "admin.maps.view-xml": [
+    {
+      "type": 0,
+      "value": "Xem XML"
+    }
+  ],
+  "admin.maps.xml-viewer.copy": [
+    {
+      "type": 0,
+      "value": "Sao chép XML đã định dạng"
+    }
+  ],
+  "admin.maps.xml-viewer.error": [
+    {
+      "type": 0,
+      "value": "Lỗi khi tải XML: "
+    },
+    {
+      "type": 1,
+      "value": "message"
+    }
+  ],
+  "admin.maps.xml-viewer.info": [
+    {
+      "type": 0,
+      "value": "Đây là nội dung XML thô của sơ đồ tư duy. Bạn có thể sao chép nội dung này để sao lưu hoặc phân tích."
+    }
+  ],
+  "admin.maps.xml-viewer.loading": [
+    {
+      "type": 0,
+      "value": "Đang tải nội dung XML..."
+    }
+  ],
+  "admin.maps.xml-viewer.no-content": [
+    {
+      "type": 0,
+      "value": "Không có nội dung XML"
+    }
+  ],
+  "admin.maps.xml-viewer.subtitle": [
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": " (ID: "
+    },
+    {
+      "type": 1,
+      "value": "id"
+    },
+    {
+      "type": 0,
+      "value": ")"
+    }
+  ],
+  "admin.maps.xml-viewer.title": [
+    {
+      "type": 0,
+      "value": "Nội dung XML của sơ đồ"
+    }
+  ],
+  "admin.menu.accounts": [
+    {
+      "type": 0,
+      "value": "Tài khoản"
+    }
+  ],
+  "admin.menu.jobs": [
+    {
+      "type": 0,
+      "value": "Tác vụ"
+    }
+  ],
+  "admin.menu.maps": [
+    {
+      "type": 0,
+      "value": "Sơ đồ"
+    }
+  ],
+  "admin.menu.system": [
+    {
+      "type": 0,
+      "value": "Hệ thống"
+    }
+  ],
+  "admin.new-password": [
+    {
+      "type": 0,
+      "value": "Mật khẩu mới"
+    }
+  ],
+  "admin.password-error-facebook": [
+    {
+      "type": 0,
+      "value": "Người dùng này được xác thực qua Facebook. Không thể đổi mật khẩu cho tài khoản Facebook. Hãy yêu cầu người dùng quản lý mật khẩu trong tài khoản Facebook của họ."
+    }
+  ],
+  "admin.password-error-failed": [
+    {
+      "type": 0,
+      "value": "Không thể đổi mật khẩu"
+    }
+  ],
+  "admin.password-error-google": [
+    {
+      "type": 0,
+      "value": "Người dùng này được xác thực qua Google. Không thể đổi mật khẩu cho tài khoản Google. Hãy yêu cầu người dùng quản lý mật khẩu trong tài khoản Google của họ."
+    }
+  ],
+  "admin.password-error-length": [
+    {
+      "type": 0,
+      "value": "Mật khẩu phải có ít nhất 6 ký tự"
+    }
+  ],
+  "admin.password-error-mismatch": [
+    {
+      "type": 0,
+      "value": "Mật khẩu không khớp"
+    }
+  ],
+  "admin.private": [
+    {
+      "type": 0,
+      "value": "Riêng tư"
+    }
+  ],
+  "admin.prompt.new-user-password": [
+    {
+      "type": 0,
+      "value": "Nhập mật khẩu cho người dùng mới:"
+    }
+  ],
+  "admin.public": [
+    {
+      "type": 0,
+      "value": "Công khai"
+    }
+  ],
+  "admin.public-access": [
+    {
+      "type": 0,
+      "value": "Truy cập công khai"
+    }
+  ],
+  "admin.refresh": [
+    {
+      "type": 0,
+      "value": "Làm mới"
+    }
+  ],
+  "admin.status-active": [
+    {
+      "type": 0,
+      "value": "Đang hoạt động"
+    }
+  ],
+  "admin.status-active-tooltip": [
+    {
+      "type": 0,
+      "value": "Tài khoản đã được kích hoạt và ở trạng thái tốt"
+    }
+  ],
+  "admin.status-active-tooltip-interactive": [
+    {
+      "type": 0,
+      "value": "Tài khoản đã được kích hoạt và ở trạng thái tốt | Nhấp để đổi trạng thái"
+    }
+  ],
+  "admin.status-clean": [
+    {
+      "type": 0,
+      "value": "Không có spam"
+    }
+  ],
+  "admin.status-not-activated": [
+    {
+      "type": 0,
+      "value": "Chưa kích hoạt"
+    }
+  ],
+  "admin.status-not-activated-tooltip": [
+    {
+      "type": 0,
+      "value": "Người dùng chưa xác nhận địa chỉ email"
+    }
+  ],
+  "admin.status-not-activated-tooltip-interactive": [
+    {
+      "type": 0,
+      "value": "Người dùng chưa xác nhận địa chỉ email | Nhấp để đổi trạng thái"
+    }
+  ],
+  "admin.status-suspended": [
+    {
+      "type": 0,
+      "value": "Bị tạm ngưng"
+    }
+  ],
+  "admin.status.click-to-change": [
+    {
+      "type": 0,
+      "value": "Nhấp để đổi trạng thái"
+    }
+  ],
+  "admin.status.reason": [
+    {
+      "type": 0,
+      "value": "Lý do: "
+    },
+    {
+      "type": 1,
+      "value": "reason"
+    }
+  ],
+  "admin.status.suspended-on": [
+    {
+      "type": 0,
+      "value": "Tạm ngưng vào: "
+    },
+    {
+      "type": 1,
+      "value": "date"
+    }
+  ],
+  "admin.suspend-user": [
+    {
+      "type": 0,
+      "value": "Tạm ngưng người dùng"
+    }
+  ],
+  "admin.suspension-reason": [
+    {
+      "type": 0,
+      "value": "Lý do tạm ngưng"
+    }
+  ],
+  "admin.suspension-status": [
+    {
+      "type": 0,
+      "value": "Trạng thái tạm ngưng"
+    }
+  ],
+  "admin.suspension.abuse": [
+    {
+      "type": 0,
+      "value": "Lạm dụng"
+    }
+  ],
+  "admin.suspension.inactivity": [
+    {
+      "type": 0,
+      "value": "Không hoạt động"
+    }
+  ],
+  "admin.suspension.manual-review": [
+    {
+      "type": 0,
+      "value": "Xem xét thủ công"
+    }
+  ],
+  "admin.suspension.other": [
+    {
+      "type": 0,
+      "value": "Khác"
+    }
+  ],
+  "admin.suspension.security-concern": [
+    {
+      "type": 0,
+      "value": "Lo ngại về bảo mật"
+    }
+  ],
+  "admin.suspension.terms-violation": [
+    {
+      "type": 0,
+      "value": "Vi phạm điều khoản"
+    }
+  ],
+  "admin.system.app.name": [
+    {
+      "type": 0,
+      "value": "Tên"
+    }
+  ],
+  "admin.system.app.port": [
+    {
+      "type": 0,
+      "value": "Cổng"
+    }
+  ],
+  "admin.system.application": [
+    {
+      "type": 0,
+      "value": "Ứng dụng"
+    }
+  ],
+  "admin.system.database": [
+    {
+      "type": 0,
+      "value": "Cơ sở dữ liệu"
+    }
+  ],
+  "admin.system.database.info": [
+    {
+      "type": 0,
+      "value": "Cơ sở dữ liệu"
+    }
+  ],
+  "admin.system.db.ddl": [
+    {
+      "type": 0,
+      "value": "Hibernate DDL"
+    }
+  ],
+  "admin.system.db.driver": [
+    {
+      "type": 0,
+      "value": "Trình điều khiển"
+    }
+  ],
+  "admin.system.db.url": [
+    {
+      "type": 0,
+      "value": "URL"
+    }
+  ],
+  "admin.system.db.username": [
+    {
+      "type": 0,
+      "value": "Tên người dùng"
+    }
+  ],
+  "admin.system.error": [
+    {
+      "type": 0,
+      "value": "Không thể tải thông tin hệ thống"
+    }
+  ],
+  "admin.system.health": [
+    {
+      "type": 0,
+      "value": "Tình trạng hệ thống"
+    }
+  ],
+  "admin.system.health.down": [
+    {
+      "type": 0,
+      "value": "Ngừng hoạt động"
+    }
+  ],
+  "admin.system.health.unknown": [
+    {
+      "type": 0,
+      "value": "Không xác định"
+    }
+  ],
+  "admin.system.health.up": [
+    {
+      "type": 0,
+      "value": "Hoạt động"
+    }
+  ],
+  "admin.system.health.warning": [
+    {
+      "type": 0,
+      "value": "Cảnh báo"
+    }
+  ],
+  "admin.system.jvm": [
+    {
+      "type": 0,
+      "value": "JVM"
+    }
+  ],
+  "admin.system.jvm.load": [
+    {
+      "type": 0,
+      "value": "Tải hệ thống"
+    }
+  ],
+  "admin.system.jvm.processors": [
+    {
+      "type": 0,
+      "value": "Bộ xử lý"
+    }
+  ],
+  "admin.system.jvm.start": [
+    {
+      "type": 0,
+      "value": "Thời điểm khởi động"
+    }
+  ],
+  "admin.system.jvm.uptime": [
+    {
+      "type": 0,
+      "value": "Thời gian hoạt động"
+    }
+  ],
+  "admin.system.jvm.vendor": [
+    {
+      "type": 0,
+      "value": "Nhà cung cấp"
+    }
+  ],
+  "admin.system.jvm.version": [
+    {
+      "type": 0,
+      "value": "Phiên bản Java"
+    }
+  ],
+  "admin.system.loading": [
+    {
+      "type": 0,
+      "value": "Đang tải thông tin hệ thống..."
+    }
+  ],
+  "admin.system.memory": [
+    {
+      "type": 0,
+      "value": "Bộ nhớ"
+    }
+  ],
+  "admin.system.memory.info": [
+    {
+      "type": 0,
+      "value": "Bộ nhớ"
+    }
+  ],
+  "admin.system.memory.max": [
+    {
+      "type": 0,
+      "value": "Bộ nhớ tối đa"
+    }
+  ],
+  "admin.system.memory.total": [
+    {
+      "type": 0,
+      "value": "Tổng bộ nhớ"
+    }
+  ],
+  "admin.system.memory.usage": [
+    {
+      "type": 0,
+      "value": "Mức sử dụng bộ nhớ"
+    }
+  ],
+  "admin.system.memory.used": [
+    {
+      "type": 0,
+      "value": "Bộ nhớ đã dùng"
+    }
+  ],
+  "admin.system.mindmapMetrics.collaborations": [
+    {
+      "type": 0,
+      "value": "Số cộng tác được xét"
+    }
+  ],
+  "admin.system.mindmapMetrics.disabled": [
+    {
+      "type": 0,
+      "value": "Đặt `app.monitoring.performance.log-mindmap-listing` thành true để thu thập số liệu."
+    }
+  ],
+  "admin.system.mindmapMetrics.entityLoads": [
+    {
+      "type": 0,
+      "value": "Số thực thể đã tải"
+    }
+  ],
+  "admin.system.mindmapMetrics.executedStatements": [
+    {
+      "type": 0,
+      "value": "Số câu lệnh đã chuẩn bị"
+    }
+  ],
+  "admin.system.mindmapMetrics.lastUpdated": [
+    {
+      "type": 0,
+      "value": "Cập nhật lần cuối"
+    }
+  ],
+  "admin.system.mindmapMetrics.mapCount": [
+    {
+      "type": 0,
+      "value": "Số sơ đồ trả về"
+    }
+  ],
+  "admin.system.mindmapMetrics.pending": [
+    {
+      "type": 0,
+      "value": "Đang chờ yêu cầu liệt kê sơ đồ tư duy tiếp theo để thu thập số liệu."
+    }
+  ],
+  "admin.system.mindmapMetrics.segments": [
+    {
+      "type": 0,
+      "value": "Các phân đoạn thực thi"
+    }
+  ],
+  "admin.system.mindmapMetrics.title": [
+    {
+      "type": 0,
+      "value": "Hiệu năng liệt kê sơ đồ tư duy"
+    }
+  ],
+  "admin.system.mindmapMetrics.topQueries": [
+    {
+      "type": 0,
+      "value": "Các truy vấn hàng đầu"
+    }
+  ],
+  "admin.system.mindmapMetrics.totalTime": [
+    {
+      "type": 0,
+      "value": "Tổng thời gian (ms)"
+    }
+  ],
+  "admin.system.refresh": [
+    {
+      "type": 0,
+      "value": "Làm mới"
+    }
+  ],
+  "admin.system.statistics": [
+    {
+      "type": 0,
+      "value": "Thống kê"
+    }
+  ],
+  "admin.system.stats.mindmaps": [
+    {
+      "type": 0,
+      "value": "Tổng số sơ đồ tư duy"
+    }
+  ],
+  "admin.system.stats.users": [
+    {
+      "type": 0,
+      "value": "Tổng số người dùng"
+    }
+  ],
+  "admin.system.title": [
+    {
+      "type": 0,
+      "value": "Thông tin hệ thống"
+    }
+  ],
+  "admin.unsuspend-user": [
+    {
+      "type": 0,
+      "value": "Bỏ tạm ngưng người dùng"
+    }
+  ],
+  "admin.user-info.auth-type": [
+    {
+      "type": 0,
+      "value": "Xác thực"
+    }
+  ],
+  "admin.user-info.created": [
+    {
+      "type": 0,
+      "value": "Ngày tạo"
+    }
+  ],
+  "admin.user-info.status": [
+    {
+      "type": 0,
+      "value": "Trạng thái"
+    }
+  ],
+  "admin.user-info.suspension-reason-value": [
+    {
+      "type": 0,
+      "value": "Lý do tạm ngưng: "
+    },
+    {
+      "type": 1,
+      "value": "reason"
+    }
+  ],
+  "admin.user-info.title": [
+    {
+      "type": 0,
+      "value": "Thông tin người dùng"
+    }
+  ],
+  "admin.user-info.total-maps": [
+    {
+      "type": 0,
+      "value": "Tổng số sơ đồ"
+    }
+  ],
+  "admin.user-maps-dialog.loading": [
+    {
+      "type": 0,
+      "value": "Đang tải người dùng..."
+    }
+  ],
+  "admin.user-maps-dialog.no-maps": [
+    {
+      "type": 0,
+      "value": "Người dùng này không có sơ đồ nào."
+    }
+  ],
+  "admin.user-maps-dialog.title": [
+    {
+      "type": 0,
+      "value": "Các sơ đồ của "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " (ID: #"
+    },
+    {
+      "type": 1,
+      "value": "id"
+    },
+    {
+      "type": 0,
+      "value": ")"
+    }
+  ],
+  "admin.validation.email-invalid": [
+    {
+      "type": 0,
+      "value": "Định dạng email không hợp lệ"
+    }
+  ],
+  "admin.validation.email-required": [
+    {
+      "type": 0,
+      "value": "Cần nhập email"
+    }
+  ],
+  "admin.validation.firstname-required": [
+    {
+      "type": 0,
+      "value": "Cần nhập tên"
+    }
+  ],
+  "admin.validation.lastname-required": [
+    {
+      "type": 0,
+      "value": "Cần nhập họ"
+    }
+  ],
+  "admin.validation.title-required": [
+    {
+      "type": 0,
+      "value": "Cần nhập tiêu đề"
+    }
+  ],
+  "admin.view-user-maps": [
+    {
+      "type": 0,
+      "value": "Xem các sơ đồ của người dùng"
+    }
+  ],
+  "admin.view-xml": [
+    {
+      "type": 0,
+      "value": "Xem XML"
+    }
+  ],
+  "changepwd.confirm-password": [
+    {
+      "type": 0,
+      "value": "Xác nhận mật khẩu"
+    }
+  ],
+  "changepwd.description": [
+    {
+      "type": 0,
+      "value": "Vui lòng nhập mật khẩu mới cho tài khoản của bạn."
+    }
+  ],
+  "changepwd.password": [
+    {
+      "type": 0,
+      "value": "Mật khẩu"
+    }
+  ],
+  "changepwd.password-match": [
+    {
+      "type": 0,
+      "value": "Mật khẩu không khớp. Vui lòng thử lại."
+    }
+  ],
+  "changepwd.password-max-length": [
+    {
+      "type": 0,
+      "value": "Mật khẩu không được dài quá 39 ký tự."
+    }
+  ],
+  "changepwd.password-min-length": [
+    {
+      "type": 0,
+      "value": "Mật khẩu phải có ít nhất 8 ký tự."
+    }
+  ],
+  "changepwd.password-required": [
+    {
+      "type": 0,
+      "value": "Mật khẩu không được để trống."
+    }
+  ],
+  "changepwd.title": [
+    {
+      "type": 0,
+      "value": "Đổi mật khẩu"
+    }
+  ],
+  "common.allow-email-notifications": [
+    {
+      "type": 0,
+      "value": "Cho phép thông báo qua email"
+    }
+  ],
+  "common.cancel": [
+    {
+      "type": 0,
+      "value": "Hủy"
+    }
+  ],
+  "common.close": [
+    {
+      "type": 0,
+      "value": "Đóng"
+    }
+  ],
+  "common.delete": [
+    {
+      "type": 0,
+      "value": "Xóa"
+    }
+  ],
+  "common.delete-tag": [
+    {
+      "type": 0,
+      "value": "Xóa thẻ"
+    }
+  ],
+  "common.disabled": [
+    {
+      "type": 0,
+      "value": "Đã tắt"
+    }
+  ],
+  "common.email": [
+    {
+      "type": 0,
+      "value": "Địa chỉ email"
+    }
+  ],
+  "common.emails": [
+    {
+      "type": 0,
+      "value": "Các địa chỉ email"
+    }
+  ],
+  "common.enabled": [
+    {
+      "type": 0,
+      "value": "Đã bật"
+    }
+  ],
+  "common.first-name": [
+    {
+      "type": 0,
+      "value": "Tên"
+    }
+  ],
+  "common.last-name": [
+    {
+      "type": 0,
+      "value": "Họ"
+    }
+  ],
+  "common.loading": [
+    {
+      "type": 0,
+      "value": "Đang tải..."
+    }
+  ],
+  "common.locale": [
+    {
+      "type": 0,
+      "value": "Ngôn ngữ"
+    }
+  ],
+  "common.login-form": [
+    {
+      "type": 0,
+      "value": "Biểu mẫu đăng nhập"
+    }
+  ],
+  "common.logo": [
+    {
+      "type": 0,
+      "value": "Logo WiseMapping"
+    }
+  ],
+  "common.maps-list": [
+    {
+      "type": 0,
+      "value": "Danh sách sơ đồ"
+    }
+  ],
+  "common.na": [
+    {
+      "type": 0,
+      "value": "Không có"
+    }
+  ],
+  "common.open-drawer": [
+    {
+      "type": 0,
+      "value": "Mở ngăn điều hướng"
+    }
+  ],
+  "common.others": [
+    {
+      "type": 0,
+      "value": "Khác"
+    }
+  ],
+  "common.refresh": [
+    {
+      "type": 0,
+      "value": "Làm mới"
+    }
+  ],
+  "common.registration-form": [
+    {
+      "type": 0,
+      "value": "Biểu mẫu đăng ký"
+    }
+  ],
+  "common.retry": [
+    {
+      "type": 0,
+      "value": "Thử lại"
+    }
+  ],
+  "common.save": [
+    {
+      "type": 0,
+      "value": "Lưu"
+    }
+  ],
+  "common.settings": [
+    {
+      "type": 0,
+      "value": "Cài đặt"
+    }
+  ],
+  "common.terms-notice": [
+    {
+      "type": 0,
+      "value": "Khi tiếp tục, bạn đồng ý với "
+    },
+    {
+      "type": 8,
+      "value": "termsLink",
+      "children": [
+        {
+          "type": 0,
+          "value": "Điều khoản dịch vụ"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": " và "
+    },
+    {
+      "type": 8,
+      "value": "privacyLink",
+      "children": [
+        {
+          "type": 0,
+          "value": "Chính sách quyền riêng tư"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": " của chúng tôi."
+    }
+  ],
+  "common.wait": [
+    {
+      "type": 0,
+      "value": "Vui lòng chờ..."
+    }
+  ],
+  "create.button": [
+    {
+      "type": 0,
+      "value": "Tạo"
+    }
+  ],
+  "create.description": [
+    {
+      "type": 0,
+      "value": "Vui lòng nhập tên và mô tả của sơ đồ mới."
+    }
+  ],
+  "create.title": [
+    {
+      "type": 0,
+      "value": "Tạo sơ đồ tư duy mới"
+    }
+  ],
+  "deletem.count-title": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " sơ đồ sẽ bị xóa"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "deletem.more": [
+    {
+      "type": 0,
+      "value": "và "
+    },
+    {
+      "type": 1,
+      "value": "count"
+    },
+    {
+      "type": 0,
+      "value": " sơ đồ khác"
+    }
+  ],
+  "dialog.close": [
+    {
+      "type": 0,
+      "value": "Đóng hộp thoại"
+    }
+  ],
+  "duplicate.copy-title": [
+    {
+      "type": 0,
+      "value": "Bản sao của "
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
+  "duplicate.title": [
+    {
+      "type": 0,
+      "value": "Nhân bản"
+    }
+  ],
+  "editor.leaving": [
+    {
+      "type": 0,
+      "value": "Đang lưu các thay đổi gần nhất của bạn…"
+    }
+  ],
+  "error.contact-support": [
+    {
+      "type": 0,
+      "value": "Cần trợ giúp? Hãy liên hệ với chúng tôi qua "
+    },
+    {
+      "type": 1,
+      "value": "support"
+    }
+  ],
+  "error.generic-message": [
+    {
+      "type": 0,
+      "value": "Vui lòng thử lại sau hoặc liên hệ bộ phận hỗ trợ nếu sự cố vẫn tiếp diễn."
+    }
+  ],
+  "error.generic-title": [
+    {
+      "type": 0,
+      "value": "Rất tiếc, đã xảy ra lỗi."
+    }
+  ],
+  "error.go-back": [
+    {
+      "type": 0,
+      "value": "Quay lại"
+    }
+  ],
+  "error.go-home": [
+    {
+      "type": 0,
+      "value": "Về trang chủ"
+    }
+  ],
+  "error.go-to-login": [
+    {
+      "type": 0,
+      "value": "Đăng nhập"
+    }
+  ],
+  "error.invalid-map-id": [
+    {
+      "type": 0,
+      "value": "ID sơ đồ không hợp lệ"
+    }
+  ],
+  "error.map-title-required": [
+    {
+      "type": 0,
+      "value": "Cần có tiêu đề sơ đồ và không được để trống"
+    }
+  ],
+  "error.map-unavailable-message": [
+    {
+      "type": 0,
+      "value": "Sơ đồ tư duy này không thể hiển thị công khai vì vi phạm chính sách của trang web. Nếu cần hỗ trợ thêm, hãy liên hệ support@wisemapping.com."
+    }
+  ],
+  "error.map-unavailable-title": [
+    {
+      "type": 0,
+      "value": "Sơ đồ tư duy này không thể hiển thị công khai."
+    }
+  ],
+  "error.not-found-message": [
+    {
+      "type": 0,
+      "value": "Trang bạn tìm có thể đã bị gỡ, đã đổi tên hoặc tạm thời không truy cập được."
+    }
+  ],
+  "error.not-found-title": [
+    {
+      "type": 0,
+      "value": "Chúng tôi không tìm thấy trang này."
+    }
+  ],
+  "error.page-title": [
+    {
+      "type": 0,
+      "value": "Lỗi không mong muốn | WiseMapping"
+    }
+  ],
+  "error.permission-denied-message": [
+    {
+      "type": 0,
+      "value": "Nếu bạn cho rằng mình cần có quyền truy cập, vui lòng liên hệ quản trị viên."
+    }
+  ],
+  "error.permission-denied-title": [
+    {
+      "type": 0,
+      "value": "Bạn không có quyền truy cập trang này."
+    }
+  ],
+  "expired.description": [
+    {
+      "type": 0,
+      "value": "Phiên làm việc hiện tại của bạn đã hết hạn. Vui lòng đăng nhập và thử lại."
+    }
+  ],
+  "expired.new-tab": [
+    {
+      "type": 0,
+      "value": "Đăng nhập trong thẻ mới"
+    }
+  ],
+  "expired.title": [
+    {
+      "type": 0,
+      "value": "Phiên làm việc của bạn đã hết hạn"
+    }
+  ],
+  "expired.unsaved": [
+    {
+      "type": 0,
+      "value": "Các thay đổi gần nhất của bạn chỉ có trên trang này: hãy giữ trang mở. Đăng nhập trong một thẻ khác rồi quay lại đây, các thay đổi sẽ được lưu."
+    }
+  ],
+  "export.desc": [
+    {
+      "type": 0,
+      "value": "Xuất sơ đồ này theo định dạng bạn muốn và bắt đầu dùng nó trong bài thuyết trình hoặc chia sẻ qua email"
+    }
+  ],
+  "export.document": [
+    {
+      "type": 0,
+      "value": "Công cụ sơ đồ tư duy (WXML, MM): Xuất sơ đồ tư duy sang định dạng của các công cụ khác"
+    }
+  ],
+  "export.document-label": [
+    {
+      "type": 0,
+      "value": "Tài liệu (TXT, MD): Xuất sơ đồ tư duy thành một tài liệu hoàn chỉnh, sẵn sàng để chia sẻ"
+    }
+  ],
+  "export.image": [
+    {
+      "type": 0,
+      "value": "Hình ảnh (SVG, PNG, JPEG, PDF): Lấy hình ảnh sơ đồ của bạn với đầy đủ màu sắc và hình dạng."
+    }
+  ],
+  "export.img-center": [
+    {
+      "type": 0,
+      "value": "Căn giữa và thu phóng cho vừa"
+    }
+  ],
+  "export.title": [
+    {
+      "type": 0,
+      "value": "Xuất"
+    }
+  ],
+  "export.warning": [
+    {
+      "type": 0,
+      "value": "Chỉ có thể xuất ra hình ảnh (SVG, PNG, JPEG, PDF) từ thanh công cụ của trình chỉnh sửa."
+    }
+  ],
+  "footer.aboutus": [
+    {
+      "type": 0,
+      "value": "Về chúng tôi"
+    }
+  ],
+  "footer.col-community": [
+    {
+      "type": 0,
+      "value": "Cộng đồng"
+    }
+  ],
+  "footer.col-company": [
+    {
+      "type": 0,
+      "value": "Công ty"
+    }
+  ],
+  "footer.col-support": [
+    {
+      "type": 0,
+      "value": "Hỗ trợ"
+    }
+  ],
+  "footer.contactus": [
+    {
+      "type": 0,
+      "value": "Liên hệ"
+    }
+  ],
+  "footer.copyright": [
+    {
+      "type": 0,
+      "value": "© "
+    },
+    {
+      "type": 1,
+      "value": "year"
+    },
+    {
+      "type": 0,
+      "value": " WiseMapping LLC"
+    }
+  ],
+  "footer.donations": [
+    {
+      "type": 0,
+      "value": "Quyên góp"
+    }
+  ],
+  "footer.faq": [
+    {
+      "type": 0,
+      "value": "Câu hỏi thường gặp"
+    }
+  ],
+  "footer.feedback": [
+    {
+      "type": 0,
+      "value": "Góp ý"
+    }
+  ],
+  "footer.news": [
+    {
+      "type": 0,
+      "value": "Tin tức"
+    }
+  ],
+  "footer.opensource": [
+    {
+      "type": 0,
+      "value": "Mã nguồn mở"
+    }
+  ],
+  "footer.powered-by": [
+    {
+      "type": 0,
+      "value": "Được cung cấp bởi WiseMapping"
+    }
+  ],
+  "footer.privacypolicy": [
+    {
+      "type": 0,
+      "value": "Chính sách quyền riêng tư"
+    }
+  ],
+  "footer.termsandconditions": [
+    {
+      "type": 0,
+      "value": "Điều khoản và điều kiện"
+    }
+  ],
+  "footer.twitter": [
+    {
+      "type": 0,
+      "value": "X"
+    }
+  ],
+  "forgot.desc": [
+    {
+      "type": 0,
+      "value": "Chúng tôi sẽ gửi cho bạn một email để đặt lại mật khẩu."
+    }
+  ],
+  "forgot.email": [
+    {
+      "type": 0,
+      "value": "Địa chỉ email"
+    }
+  ],
+  "forgot.oauth.back": [
+    {
+      "type": 0,
+      "value": "Quay lại đăng nhập"
+    }
+  ],
+  "forgot.oauth.message": [
+    {
+      "type": 0,
+      "value": "Bạn không cần mật khẩu, vui lòng đăng nhập bằng Facebook hoặc Google."
+    }
+  ],
+  "forgot.page-title": [
+    {
+      "type": 0,
+      "value": "Quên mật khẩu | WiseMapping"
+    }
+  ],
+  "forgot.register": [
+    {
+      "type": 0,
+      "value": "Gửi liên kết khôi phục"
+    }
+  ],
+  "forgot.success.desc": [
+    {
+      "type": 0,
+      "value": "Chúng tôi đã gửi liên kết đặt lại mật khẩu đến email của bạn. Liên kết sẽ hết hạn sau 1 giờ. Mật khẩu hiện tại của bạn không thay đổi cho đến khi bạn sử dụng liên kết."
+    }
+  ],
+  "forgot.success.title": [
+    {
+      "type": 0,
+      "value": "Hãy kiểm tra email của bạn."
+    }
+  ],
+  "forgot.title": [
+    {
+      "type": 0,
+      "value": "Đặt lại mật khẩu của bạn"
+    }
+  ],
+  "forgotsuccess.page-title": [
+    {
+      "type": 0,
+      "value": "Đã khôi phục mật khẩu | WiseMapping"
+    }
+  ],
+  "header.donthaveaccount": [
+    {
+      "type": 0,
+      "value": "Bạn chưa có tài khoản?"
+    }
+  ],
+  "header.haveaccount": [
+    {
+      "type": 0,
+      "value": "Bạn đã có tài khoản?"
+    }
+  ],
+  "help.support": [
+    {
+      "type": 0,
+      "value": "Hỗ trợ"
+    }
+  ],
+  "help.take-tour": [
+    {
+      "type": 0,
+      "value": "Xem hướng dẫn"
+    }
+  ],
+  "history.no-changes": [
+    {
+      "type": 0,
+      "value": "Không có thay đổi nào"
+    }
+  ],
+  "import.button": [
+    {
+      "type": 0,
+      "value": "Nhập"
+    }
+  ],
+  "import.description": [
+    {
+      "type": 0,
+      "value": "Bạn có thể nhập sơ đồ WiseMapping, FreeMind, Freeplane, XMind, MindManager và OPML vào danh sách sơ đồ của mình. Chọn tệp bạn muốn nhập."
+    }
+  ],
+  "import.error-file": [
+    {
+      "type": 0,
+      "value": "Lỗi khi nhập "
+    },
+    {
+      "type": 1,
+      "value": "error"
+    }
+  ],
+  "import.error-unsupported-file": [
+    {
+      "type": 0,
+      "value": "Loại tệp này không được hỗ trợ. Bạn có thể nhập sơ đồ WiseMapping, FreeMind, Freeplane, XMind, MindManager và OPML."
+    }
+  ],
+  "import.title": [
+    {
+      "type": 0,
+      "value": "Nhập sơ đồ tư duy có sẵn"
+    }
+  ],
+  "info.basic-info": [
+    {
+      "type": 0,
+      "value": "Thông tin cơ bản"
+    }
+  ],
+  "info.creation-time": [
+    {
+      "type": 0,
+      "value": "Ngày tạo"
+    }
+  ],
+  "info.creator": [
+    {
+      "type": 0,
+      "value": "Người tạo"
+    }
+  ],
+  "info.modified-time": [
+    {
+      "type": 0,
+      "value": "Ngày sửa đổi gần nhất"
+    }
+  ],
+  "info.modified-tny": [
+    {
+      "type": 0,
+      "value": "Người sửa đổi gần nhất"
+    }
+  ],
+  "info.no-description": [
+    {
+      "type": 0,
+      "value": "Không có mô tả"
+    }
+  ],
+  "info.private": [
+    {
+      "type": 0,
+      "value": "Riêng tư"
+    }
+  ],
+  "info.public": [
+    {
+      "type": 0,
+      "value": "Công khai"
+    }
+  ],
+  "info.starred": [
+    {
+      "type": 0,
+      "value": "Đã gắn sao"
+    }
+  ],
+  "info.subtitle": [
+    {
+      "type": 0,
+      "value": "Thông tin chi tiết về sơ đồ này và những người làm việc trên đó."
+    }
+  ],
+  "info.title": [
+    {
+      "type": 0,
+      "value": "Thông tin"
+    }
+  ],
+  "label.add-button": [
+    {
+      "type": 0,
+      "value": "Thêm nhãn"
+    }
+  ],
+  "label.add-for": [
+    {
+      "type": 0,
+      "value": "Sửa nhãn cho "
+    }
+  ],
+  "label.add-placeholder": [
+    {
+      "type": 0,
+      "value": "Tên nhãn"
+    }
+  ],
+  "label.change-color": [
+    {
+      "type": 0,
+      "value": "Đổi màu nhãn"
+    }
+  ],
+  "label.delete-description": [
+    {
+      "type": 0,
+      "value": "sẽ bị xóa, cùng với các liên kết của nó đến mọi sơ đồ hiện có. Bạn có muốn tiếp tục không?"
+    }
+  ],
+  "label.delete-title": [
+    {
+      "type": 0,
+      "value": "Xác nhận xóa nhãn"
+    }
+  ],
+  "label.description": [
+    {
+      "type": 0,
+      "value": "Dùng nhãn để sắp xếp các sơ đồ của bạn."
+    }
+  ],
+  "label.maps-count": [
+    {
+      "type": 1,
+      "value": "count"
+    },
+    {
+      "type": 0,
+      "value": " sơ đồ"
+    }
+  ],
+  "label.title": [
+    {
+      "type": 0,
+      "value": "Thêm nhãn"
+    }
+  ],
+  "language.change": [
+    {
+      "type": 0,
+      "value": "Đổi ngôn ngữ"
+    }
+  ],
+  "language.help": [
+    {
+      "type": 0,
+      "value": "Giúp dịch thuật"
+    }
+  ],
+  "language.help-dialog.description": [
+    {
+      "type": 0,
+      "value": "Chúng tôi cần sự giúp đỡ của bạn! Nếu bạn quan tâm, hãy gửi email cho chúng tôi theo địa chỉ "
+    },
+    {
+      "type": 1,
+      "value": "email"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "language.help-dialog.title": [
+    {
+      "type": 0,
+      "value": "Hãy giúp chúng tôi hỗ trợ thêm nhiều ngôn ngữ!"
+    }
+  ],
+  "login.desc": [
+    {
+      "type": 0,
+      "value": "Đăng nhập vào tài khoản của bạn"
+    }
+  ],
+  "login.division": [
+    {
+      "type": 0,
+      "value": "hoặc"
+    }
+  ],
+  "login.email": [
+    {
+      "type": 0,
+      "value": "Địa chỉ email"
+    }
+  ],
+  "login.error": [
+    {
+      "type": 0,
+      "value": "Địa chỉ email hoặc mật khẩu bạn nhập không đúng."
+    }
+  ],
+  "login.facebook.button": [
+    {
+      "type": 0,
+      "value": "Đăng nhập bằng Facebook"
+    }
+  ],
+  "login.forgotpwd": [
+    {
+      "type": 0,
+      "value": "Quên mật khẩu?"
+    }
+  ],
+  "login.generic-error": [
+    {
+      "type": 0,
+      "value": "Đã xảy ra lỗi khi xác thực. Vui lòng thử lại."
+    }
+  ],
+  "login.google.button": [
+    {
+      "type": 0,
+      "value": "Đăng nhập bằng Google"
+    }
+  ],
+  "login.oauth-error": [
+    {
+      "type": 0,
+      "value": "Xác thực OAuth không thành công. Vui lòng thử lại hoặc dùng cách đăng nhập khác."
+    }
+  ],
+  "login.oidc.button": [
+    {
+      "type": 0,
+      "value": "Đăng nhập bằng "
+    },
+    {
+      "type": 1,
+      "value": "provider"
+    }
+  ],
+  "login.page-title": [
+    {
+      "type": 0,
+      "value": "Đăng nhập | WiseMapping"
+    }
+  ],
+  "login.password": [
+    {
+      "type": 0,
+      "value": "Mật khẩu"
+    }
+  ],
+  "login.server-error": [
+    {
+      "type": 0,
+      "value": "Đã xảy ra lỗi không mong muốn. Vui lòng thử lại sau."
+    }
+  ],
+  "login.shared-map-notice": [
+    {
+      "type": 0,
+      "value": "Một sơ đồ tư duy đã được chia sẻ với bạn. Vui lòng đăng nhập để truy cập. Bạn chưa có tài khoản? Hãy đăng ký miễn phí hoặc dùng tài khoản Google/Facebook của bạn."
+    }
+  ],
+  "login.shared-map-notice.signin-only": [
+    {
+      "type": 0,
+      "value": "Một sơ đồ tư duy đã được chia sẻ với bạn. Vui lòng đăng nhập để truy cập."
+    }
+  ],
+  "login.signin": [
+    {
+      "type": 0,
+      "value": "Đăng nhập"
+    }
+  ],
+  "login.signup": [
+    {
+      "type": 0,
+      "value": "Đăng ký"
+    }
+  ],
+  "login.title": [
+    {
+      "type": 0,
+      "value": "Chào mừng"
+    }
+  ],
+  "map.actions": [
+    {
+      "type": 0,
+      "value": "Thao tác"
+    }
+  ],
+  "map.creator": [
+    {
+      "type": 0,
+      "value": "Người tạo"
+    }
+  ],
+  "map.delete-selected": [
+    {
+      "type": 0,
+      "value": "Xóa mục đã chọn"
+    }
+  ],
+  "map.labels": [
+    {
+      "type": 0,
+      "value": "Nhãn"
+    }
+  ],
+  "map.last-update": [
+    {
+      "type": 0,
+      "value": "Cập nhật gần nhất"
+    }
+  ],
+  "map.more-actions": [
+    {
+      "type": 0,
+      "value": "Thao tác khác"
+    }
+  ],
+  "map.name": [
+    {
+      "type": 0,
+      "value": "Tên"
+    }
+  ],
+  "map.tooltip-add": [
+    {
+      "type": 0,
+      "value": "Thêm nhãn cho mục đã chọn"
+    }
+  ],
+  "maps-tour.close": [
+    {
+      "type": 0,
+      "value": "Đóng phần hướng dẫn"
+    }
+  ],
+  "maps-tour.create.description": [
+    {
+      "type": 0,
+      "value": "Bắt đầu một sơ đồ tư duy mới tại đây. Đặt tên cho nó và nó sẽ mở trong trình chỉnh sửa."
+    }
+  ],
+  "maps-tour.create.title": [
+    {
+      "type": 0,
+      "value": "Tạo sơ đồ"
+    }
+  ],
+  "maps-tour.done": [
+    {
+      "type": 0,
+      "value": "Xong"
+    }
+  ],
+  "maps-tour.filters.description": [
+    {
+      "type": 0,
+      "value": "Chỉ hiển thị sơ đồ của riêng bạn, sơ đồ đã gắn sao, sơ đồ được chia sẻ với bạn hoặc sơ đồ công khai, và sắp xếp chúng bằng nhãn."
+    }
+  ],
+  "maps-tour.filters.title": [
+    {
+      "type": 0,
+      "value": "Tìm sơ đồ của bạn"
+    }
+  ],
+  "maps-tour.help.description": [
+    {
+      "type": 0,
+      "value": "Tìm hỗ trợ tại đây và xem lại phần hướng dẫn này bất cứ khi nào bạn muốn."
+    }
+  ],
+  "maps-tour.help.title": [
+    {
+      "type": 0,
+      "value": "Cần trợ giúp?"
+    }
+  ],
+  "maps-tour.import.description": [
+    {
+      "type": 0,
+      "value": "Đưa vào các sơ đồ được tạo bằng công cụ khác như FreeMind, MindManager, XMind hoặc dàn ý OPML."
+    }
+  ],
+  "maps-tour.import.title": [
+    {
+      "type": 0,
+      "value": "Nhập sơ đồ của bạn"
+    }
+  ],
+  "maps-tour.list.description": [
+    {
+      "type": 0,
+      "value": "Các sơ đồ của bạn được liệt kê tại đây. Mở một sơ đồ để chỉnh sửa, hoặc dùng trình đơn của nó để chia sẻ, nhân bản, gắn nhãn hoặc xuất."
+    }
+  ],
+  "maps-tour.list.title": [
+    {
+      "type": 0,
+      "value": "Sơ đồ của bạn"
+    }
+  ],
+  "maps-tour.next": [
+    {
+      "type": 0,
+      "value": "Tiếp"
+    }
+  ],
+  "maps-tour.previous": [
+    {
+      "type": 0,
+      "value": "Quay lại"
+    }
+  ],
+  "maps-tour.progress": [
+    {
+      "type": 1,
+      "value": "current"
+    },
+    {
+      "type": 0,
+      "value": "/"
+    },
+    {
+      "type": 1,
+      "value": "total"
+    }
+  ],
+  "maps.auth-required-default-message": [
+    {
+      "type": 0,
+      "value": "Bạn cần đăng nhập để xem các sơ đồ của mình."
+    }
+  ],
+  "maps.auth-required-heading": [
+    {
+      "type": 0,
+      "value": "Đăng nhập để truy cập các sơ đồ của bạn"
+    }
+  ],
+  "maps.auth-required-login": [
+    {
+      "type": 0,
+      "value": "Đến trang đăng nhập"
+    }
+  ],
+  "maps.auth-required-title": [
+    {
+      "type": 0,
+      "value": "Cần đăng nhập | WiseMapping"
+    }
+  ],
+  "maps.choose-file": [
+    {
+      "type": 0,
+      "value": "Chọn tệp"
+    }
+  ],
+  "maps.copilot-button": [
+    {
+      "type": 0,
+      "value": "Trợ lý AI Copilot"
+    }
+  ],
+  "maps.copilot-deprecated": [
+    {
+      "type": 0,
+      "value": "AI Copilot cho ChatGPT đã ngừng hoạt động. Chúng tôi đang phát triển công cụ thay thế: một tích hợp MCP để tạo sơ đồ từ trợ lý AI của bạn, sắp ra mắt."
+    }
+  ],
+  "maps.copilot-dialog.continue": [
+    {
+      "type": 0,
+      "value": "Mở Copilot"
+    }
+  ],
+  "maps.copilot-dialog.description": [
+    {
+      "type": 0,
+      "value": "AI Copilot dùng ChatGPT là trợ lý động não giúp biến yêu cầu của bạn thành sơ đồ tư duy có cấu trúc. Chúng tôi sẽ mở nó trong thẻ mới để bạn mở rộng ý tưởng, tạo chủ đề và đưa những ý hay nhất trở lại WiseMapping."
+    }
+  ],
+  "maps.copilot-dialog.title": [
+    {
+      "type": 0,
+      "value": "Copilot sơ đồ tư duy dùng ChatGPT"
+    }
+  ],
+  "maps.copilot-tooltip": [
+    {
+      "type": 0,
+      "value": "Bắt đầu một sơ đồ tư duy với AI Copilot dùng ChatGPT"
+    }
+  ],
+  "maps.create-tooltip": [
+    {
+      "type": 0,
+      "value": "Tạo sơ đồ tư duy mới"
+    }
+  ],
+  "maps.empty-result": [
+    {
+      "type": 0,
+      "value": "Không tìm thấy sơ đồ tư duy nào phù hợp với bộ lọc hiện tại."
+    }
+  ],
+  "maps.import-desc": [
+    {
+      "type": 0,
+      "value": "Nhập từ công cụ khác"
+    }
+  ],
+  "maps.load-error": [
+    {
+      "type": 0,
+      "value": "Không thể tải các sơ đồ của bạn. Vui lòng thử lại sau."
+    }
+  ],
+  "maps.modified-by-desc": [
+    {
+      "type": 0,
+      "value": "Được "
+    },
+    {
+      "type": 1,
+      "value": "by"
+    },
+    {
+      "type": 0,
+      "value": " sửa đổi vào "
+    },
+    {
+      "type": 1,
+      "value": "on"
+    }
+  ],
+  "maps.nav-all": [
+    {
+      "type": 0,
+      "value": "Tất cả"
+    }
+  ],
+  "maps.nav-onwned": [
+    {
+      "type": 0,
+      "value": "Sơ đồ của tôi"
+    }
+  ],
+  "maps.nav-public": [
+    {
+      "type": 0,
+      "value": "Công khai"
+    }
+  ],
+  "maps.nav-shared": [
+    {
+      "type": 0,
+      "value": "Được chia sẻ với tôi"
+    }
+  ],
+  "maps.nav-starred": [
+    {
+      "type": 0,
+      "value": "Đã gắn sao"
+    }
+  ],
+  "maps.page-title": [
+    {
+      "type": 0,
+      "value": "Sơ đồ của tôi | WiseMapping"
+    }
+  ],
+  "maps.revert": [
+    {
+      "type": 0,
+      "value": "Khôi phục"
+    }
+  ],
+  "maps.search-action": [
+    {
+      "type": 0,
+      "value": "Tìm kiếm..."
+    }
+  ],
+  "maps.search-label": [
+    {
+      "type": 0,
+      "value": "Tìm sơ đồ"
+    }
+  ],
+  "maps.select-all": [
+    {
+      "type": 0,
+      "value": "Chọn tất cả"
+    }
+  ],
+  "maps.select-map": [
+    {
+      "type": 0,
+      "value": "Chọn "
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
+  "maps.sorted-ascending": [
+    {
+      "type": 0,
+      "value": "sắp xếp tăng dần"
+    }
+  ],
+  "maps.sorted-descending": [
+    {
+      "type": 0,
+      "value": "sắp xếp giảm dần"
+    }
+  ],
+  "maps.tooltip-open": [
+    {
+      "type": 0,
+      "value": "Mở để chỉnh sửa"
+    }
+  ],
+  "maps.tooltip-starred": [
+    {
+      "type": 0,
+      "value": "Đã gắn sao"
+    }
+  ],
+  "maps.view": [
+    {
+      "type": 0,
+      "value": "Xem"
+    }
+  ],
+  "menu.account": [
+    {
+      "type": 0,
+      "value": "Tài khoản"
+    }
+  ],
+  "menu.admin-console": [
+    {
+      "type": 0,
+      "value": "Bảng điều khiển quản trị"
+    }
+  ],
+  "menu.change-password": [
+    {
+      "type": 0,
+      "value": "Đổi mật khẩu"
+    }
+  ],
+  "menu.signout": [
+    {
+      "type": 0,
+      "value": "Đăng xuất"
+    }
+  ],
+  "oauth.error": [
+    {
+      "type": 0,
+      "value": "Lỗi OAuth: "
+    },
+    {
+      "type": 1,
+      "value": "error"
+    }
+  ],
+  "oauth.missing-code": [
+    {
+      "type": 0,
+      "value": "Phản hồi đăng nhập không có mã hoặc token."
+    }
+  ],
+  "registation.success-title": [
+    {
+      "type": 0,
+      "value": "Đăng ký thành công | WiseMapping"
+    }
+  ],
+  "registration.callback.back": [
+    {
+      "type": 0,
+      "value": "Quay lại đăng nhập"
+    }
+  ],
+  "registration.callback.confirm-signin.account": [
+    {
+      "type": 0,
+      "value": "Bạn sắp đăng nhập vào WiseMapping bằng "
+    },
+    {
+      "type": 1,
+      "value": "provider"
+    },
+    {
+      "type": 0,
+      "value": " với tài khoản "
+    },
+    {
+      "type": 1,
+      "value": "email"
+    },
+    {
+      "type": 0,
+      "value": ". Chỉ tiếp tục nếu chính bạn đã bắt đầu lần đăng nhập này."
+    }
+  ],
+  "registration.callback.confirm-signin.description": [
+    {
+      "type": 0,
+      "value": "Bạn sắp đăng nhập vào WiseMapping bằng "
+    },
+    {
+      "type": 1,
+      "value": "provider"
+    },
+    {
+      "type": 0,
+      "value": ". Chỉ tiếp tục nếu chính bạn đã bắt đầu lần đăng nhập này."
+    }
+  ],
+  "registration.callback.confirm-signin.title": [
+    {
+      "type": 0,
+      "value": "Tiếp tục đăng nhập?"
+    }
+  ],
+  "registration.callback.confirm.description": [
+    {
+      "type": 0,
+      "value": "Trước đây đã có tài khoản đăng ký bằng email này. Bạn có muốn liên kết tài khoản "
+    },
+    {
+      "type": 1,
+      "value": "provider"
+    },
+    {
+      "type": 0,
+      "value": " của mình với tài khoản WiseMapping đó không?"
+    }
+  ],
+  "registration.callback.confirm.title": [
+    {
+      "type": 0,
+      "value": "Xác nhận"
+    }
+  ],
+  "registration.callback.continue": [
+    {
+      "type": 0,
+      "value": "Tiếp tục"
+    }
+  ],
+  "registration.callback.invalid": [
+    {
+      "type": 0,
+      "value": "Liên kết đăng nhập này không hợp lệ. Vui lòng đăng nhập lại."
+    }
+  ],
+  "registration.callback.sync": [
+    {
+      "type": 0,
+      "value": "Đồng bộ tài khoản"
+    }
+  ],
+  "registration.callback.sync-not-active": [
+    {
+      "type": 0,
+      "value": "Không thể liên kết tài khoản "
+    },
+    {
+      "type": 1,
+      "value": "provider"
+    },
+    {
+      "type": 0,
+      "value": " của bạn vì tài khoản WiseMapping dùng email này chưa được kích hoạt. Nếu bạn đã đăng ký bằng mật khẩu, hãy mở liên kết kích hoạt chúng tôi đã gửi qua email, rồi đăng nhập lại bằng "
+    },
+    {
+      "type": 1,
+      "value": "provider"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "registration.callback.waiting.description": [
+    {
+      "type": 0,
+      "value": "Vui lòng chờ trong khi chúng tôi xác minh danh tính của bạn"
+    }
+  ],
+  "registration.callback.waiting.title": [
+    {
+      "type": 0,
+      "value": "Đang hoàn tất..."
+    }
+  ],
+  "registration.desc": [
+    {
+      "type": 0,
+      "value": "Đăng ký miễn phí và chỉ mất một chút thời gian "
+    }
+  ],
+  "registration.division": [
+    {
+      "type": 0,
+      "value": "hoặc"
+    }
+  ],
+  "registration.email": [
+    {
+      "type": 0,
+      "value": "Địa chỉ email"
+    }
+  ],
+  "registration.error.title": [
+    {
+      "type": 0,
+      "value": "Đăng ký không thành công"
+    }
+  ],
+  "registration.facebook.button": [
+    {
+      "type": 0,
+      "value": "Đăng ký bằng Facebook"
+    }
+  ],
+  "registration.firstname": [
+    {
+      "type": 0,
+      "value": "Tên"
+    }
+  ],
+  "registration.form-legend": [
+    {
+      "type": 0,
+      "value": "Thông tin tài khoản"
+    }
+  ],
+  "registration.google.button": [
+    {
+      "type": 0,
+      "value": "Đăng ký bằng Google"
+    }
+  ],
+  "registration.lastname": [
+    {
+      "type": 0,
+      "value": "Họ"
+    }
+  ],
+  "registration.oidc.button": [
+    {
+      "type": 0,
+      "value": "Đăng ký bằng "
+    },
+    {
+      "type": 1,
+      "value": "provider"
+    }
+  ],
+  "registration.page-title": [
+    {
+      "type": 0,
+      "value": "Đăng ký | WiseMapping"
+    }
+  ],
+  "registration.password": [
+    {
+      "type": 0,
+      "value": "Mật khẩu"
+    }
+  ],
+  "registration.recaptcha-notice": [
+    {
+      "type": 0,
+      "value": "Trang web này được bảo vệ bởi reCAPTCHA và áp dụng "
+    },
+    {
+      "type": 8,
+      "value": "privacyLink",
+      "children": [
+        {
+          "type": 0,
+          "value": "Chính sách quyền riêng tư"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": " cùng "
+    },
+    {
+      "type": 8,
+      "value": "termsLink",
+      "children": [
+        {
+          "type": 0,
+          "value": "Điều khoản dịch vụ"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": " của Google."
+    }
+  ],
+  "registration.register": [
+    {
+      "type": 0,
+      "value": "Đăng ký"
+    }
+  ],
+  "registration.success.already-activated": [
+    {
+      "type": 0,
+      "value": "Bạn đã kích hoạt tài khoản?"
+    }
+  ],
+  "registration.success.check-spam": [
+    {
+      "type": 0,
+      "value": "Nếu không thấy email, vui lòng kiểm tra thư mục thư rác."
+    }
+  ],
+  "registration.success.email-sent": [
+    {
+      "type": 0,
+      "value": "Chúng tôi đã gửi email kích hoạt đến hộp thư của bạn. Vui lòng kiểm tra email và nhấp vào liên kết để kích hoạt tài khoản."
+    }
+  ],
+  "registration.success.title": [
+    {
+      "type": 0,
+      "value": "Đăng ký thành công!"
+    }
+  ],
+  "registration.title": [
+    {
+      "type": 0,
+      "value": "Trở thành thành viên"
+    }
+  ],
+  "rename.description": [
+    {
+      "type": 0,
+      "value": "Vui lòng nhập tên và mô tả mới của sơ đồ."
+    }
+  ],
+  "rename.title": [
+    {
+      "type": 0,
+      "value": "Đổi tên"
+    }
+  ],
+  "reset-password.confirm-password": [
+    {
+      "type": 0,
+      "value": "Xác nhận mật khẩu mới"
+    }
+  ],
+  "reset-password.desc": [
+    {
+      "type": 0,
+      "value": "Nhập mật khẩu mới của bạn bên dưới."
+    }
+  ],
+  "reset-password.invalid-link": [
+    {
+      "type": 0,
+      "value": "Liên kết đặt lại mật khẩu không hợp lệ. Vui lòng yêu cầu liên kết mới."
+    }
+  ],
+  "reset-password.mismatch": [
+    {
+      "type": 0,
+      "value": "Mật khẩu không khớp."
+    }
+  ],
+  "reset-password.page-title": [
+    {
+      "type": 0,
+      "value": "Đặt lại mật khẩu | WiseMapping"
+    }
+  ],
+  "reset-password.password": [
+    {
+      "type": 0,
+      "value": "Mật khẩu mới"
+    }
+  ],
+  "reset-password.request-new": [
+    {
+      "type": 0,
+      "value": "Yêu cầu liên kết mới"
+    }
+  ],
+  "reset-password.submit": [
+    {
+      "type": 0,
+      "value": "Đặt mật khẩu mới"
+    }
+  ],
+  "reset-password.title": [
+    {
+      "type": 0,
+      "value": "Đặt mật khẩu mới"
+    }
+  ],
+  "reset-password.too-long": [
+    {
+      "type": 0,
+      "value": "Mật khẩu phải có ít hơn 40 ký tự."
+    }
+  ],
+  "reset-password.too-short": [
+    {
+      "type": 0,
+      "value": "Mật khẩu phải có ít nhất 8 ký tự."
+    }
+  ],
+  "role.editor": [
+    {
+      "type": 0,
+      "value": "Người chỉnh sửa"
+    }
+  ],
+  "role.owner": [
+    {
+      "type": 0,
+      "value": "Chủ sở hữu"
+    }
+  ],
+  "role.viewer": [
+    {
+      "type": 0,
+      "value": "Người xem"
+    }
+  ],
+  "seo.activation.description": [
+    {
+      "type": 0,
+      "value": "Kích hoạt tài khoản WiseMapping để bắt đầu tạo sơ đồ tư duy, sắp xếp ý tưởng và cộng tác với người khác. Hoàn tất thiết lập tài khoản chỉ trong vài giây."
+    }
+  ],
+  "seo.forgot-password-success.description": [
+    {
+      "type": 0,
+      "value": "Email khôi phục mật khẩu đã được gửi đến hộp thư của bạn. Hãy kiểm tra email để đặt lại mật khẩu WiseMapping và truy cập lại các sơ đồ tư duy."
+    }
+  ],
+  "seo.forgot-password.description": [
+    {
+      "type": 0,
+      "value": "Đặt lại mật khẩu tài khoản WiseMapping. Nhập địa chỉ email và chúng tôi sẽ gửi cho bạn liên kết khôi phục mật khẩu."
+    }
+  ],
+  "seo.login.description": [
+    {
+      "type": 0,
+      "value": "Đăng nhập vào tài khoản WiseMapping để truy cập các sơ đồ tư duy, tạo sơ đồ mới và cộng tác với người khác. Công cụ vẽ sơ đồ tư duy trực tuyến miễn phí."
+    }
+  ],
+  "seo.maps.description": [
+    {
+      "type": 0,
+      "value": "Truy cập và quản lý các sơ đồ tư duy của bạn trong WiseMapping. Tạo, chỉnh sửa, chia sẻ và cộng tác trên các dự án tư duy trực quan. Sắp xếp ý tưởng với công cụ sơ đồ tư duy mạnh mẽ của chúng tôi."
+    }
+  ],
+  "seo.maps.title": [
+    {
+      "type": 0,
+      "value": "Sơ đồ của tôi | WiseMapping"
+    }
+  ],
+  "seo.registration-success.description": [
+    {
+      "type": 0,
+      "value": "Bạn đã đăng ký tài khoản WiseMapping thành công. Hãy kiểm tra email để lấy liên kết kích hoạt, hoàn tất thiết lập tài khoản và bắt đầu tạo sơ đồ tư duy."
+    }
+  ],
+  "seo.registration-success.title": [
+    {
+      "type": 0,
+      "value": "Đăng ký thành công | WiseMapping"
+    }
+  ],
+  "seo.registration.description": [
+    {
+      "type": 0,
+      "value": "Tạo tài khoản WiseMapping miễn phí để bắt đầu tạo sơ đồ tư duy, sắp xếp ý tưởng và cộng tác với người khác. Tham gia cùng hàng nghìn người dùng trên toàn thế giới."
+    }
+  ],
+  "seo.reset-password.description": [
+    {
+      "type": 0,
+      "value": "Đặt mật khẩu mới cho tài khoản WiseMapping của bạn."
+    }
+  ],
+  "share.access-link": [
+    {
+      "type": 0,
+      "value": "Bất kỳ ai có liên kết"
+    }
+  ],
+  "share.access-link-help": [
+    {
+      "type": 0,
+      "value": "Bất kỳ ai có liên kết đều có thể xem sơ đồ mà không cần đăng nhập."
+    }
+  ],
+  "share.access-restricted": [
+    {
+      "type": 0,
+      "value": "Hạn chế"
+    }
+  ],
+  "share.access-restricted-help": [
+    {
+      "type": 0,
+      "value": "Chỉ những người có quyền truy cập mới có thể mở sơ đồ."
+    }
+  ],
+  "share.access-title": [
+    {
+      "type": 0,
+      "value": "Quyền truy cập chung"
+    }
+  ],
+  "share.add-button": [
+    {
+      "type": 0,
+      "value": "Chia sẻ"
+    }
+  ],
+  "share.add-message": [
+    {
+      "type": 0,
+      "value": "Tùy chỉnh lời nhắn chia sẻ"
+    }
+  ],
+  "share.adding-button": [
+    {
+      "type": 0,
+      "value": "Đang chia sẻ..."
+    }
+  ],
+  "share.can-edit": [
+    {
+      "type": 0,
+      "value": "Có thể chỉnh sửa"
+    }
+  ],
+  "share.copied": [
+    {
+      "type": 0,
+      "value": "Đã sao chép vào bộ nhớ tạm!"
+    }
+  ],
+  "share.delete": [
+    {
+      "type": 0,
+      "value": "Xóa cộng tác viên"
+    }
+  ],
+  "share.delete-description": [
+    {
+      "type": 0,
+      "value": "Thêm cộng tác viên. Họ sẽ nhận được email ngay để cùng chỉnh sửa."
+    }
+  ],
+  "share.delete-title": [
+    {
+      "type": 0,
+      "value": "Chia sẻ với mọi người"
+    }
+  ],
+  "share.emails-placeholder": [
+    {
+      "type": 0,
+      "value": "Thêm người bằng email, phân tách bằng dấu phẩy"
+    }
+  ],
+  "share.embed": [
+    {
+      "type": 0,
+      "value": "Nhúng"
+    }
+  ],
+  "share.embed-msg": [
+    {
+      "type": 0,
+      "value": "Nhấp vào mã bên dưới để sao chép vào bộ nhớ tạm:"
+    }
+  ],
+  "share.link": [
+    {
+      "type": 0,
+      "value": "Liên kết"
+    }
+  ],
+  "share.link-msg": [
+    {
+      "type": 0,
+      "value": "Nhấp vào liên kết bên dưới để sao chép vào bộ nhớ tạm:"
+    }
+  ],
+  "share.message": [
+    {
+      "type": 0,
+      "value": "Lời nhắn"
+    }
+  ],
+  "share.people-with-access": [
+    {
+      "type": 0,
+      "value": "Những người có quyền truy cập"
+    }
+  ],
+  "theme.dark": [
+    {
+      "type": 0,
+      "value": "Tối"
+    }
+  ],
+  "theme.light": [
+    {
+      "type": 0,
+      "value": "Sáng"
+    }
+  ],
+  "theme.toggle": [
+    {
+      "type": 0,
+      "value": "Chuyển giao diện sáng/tối"
+    }
+  ],
+  "validation.title-required": [
+    {
+      "type": 0,
+      "value": "Cần nhập tiêu đề"
+    }
+  ],
+  "welcome-map.anyone": [
+    {
+      "type": 0,
+      "value": "Cho phép bất kỳ ai có liên kết xem"
+    }
+  ],
+  "welcome-map.center": [
+    {
+      "type": 0,
+      "value": "Chào mừng đến với WiseMapping"
+    }
+  ],
+  "welcome-map.child": [
+    {
+      "type": 0,
+      "value": "Nhấn Tab để thêm chủ đề bên dưới"
+    }
+  ],
+  "welcome-map.colors": [
+    {
+      "type": 0,
+      "value": "Giao diện, màu sắc và hình dạng"
+    }
+  ],
+  "welcome-map.drag": [
+    {
+      "type": 0,
+      "value": "Kéo một chủ đề để di chuyển"
+    }
+  ],
+  "welcome-map.edit": [
+    {
+      "type": 0,
+      "value": "Nhấp đúp vào chủ đề để chỉnh sửa"
+    }
+  ],
+  "welcome-map.embed": [
+    {
+      "type": 0,
+      "value": "Nhúng vào trang web của bạn"
+    }
+  ],
+  "welcome-map.export": [
+    {
+      "type": 0,
+      "value": "Xuất ra PDF, hình ảnh hoặc Markdown"
+    }
+  ],
+  "welcome-map.files": [
+    {
+      "type": 0,
+      "value": "Nhập vào, xuất ra"
+    }
+  ],
+  "welcome-map.find": [
+    {
+      "type": 0,
+      "value": "Tìm bất kỳ chủ đề nào (Ctrl/⌘ + F)"
+    }
+  ],
+  "welcome-map.history": [
+    {
+      "type": 0,
+      "value": "Quay lại phiên bản trước đó"
+    }
+  ],
+  "welcome-map.icons": [
+    {
+      "type": 0,
+      "value": "Biểu tượng và biểu tượng cảm xúc"
+    }
+  ],
+  "welcome-map.import": [
+    {
+      "type": 0,
+      "value": "Nhập từ XMind, FreeMind hoặc MindManager"
+    }
+  ],
+  "welcome-map.invite": [
+    {
+      "type": 0,
+      "value": "Mời mọi người cùng chỉnh sửa trực tiếp"
+    }
+  ],
+  "welcome-map.layout": [
+    {
+      "type": 0,
+      "value": "Bố cục sơ đồ, cây hoặc danh sách"
+    }
+  ],
+  "welcome-map.link": [
+    {
+      "type": 0,
+      "value": "Liên kết trang web và sơ đồ khác"
+    }
+  ],
+  "welcome-map.note": [
+    {
+      "type": 0,
+      "value": "Thêm ghi chú"
+    }
+  ],
+  "welcome-map.note-format": [
+    {
+      "type": 0,
+      "value": "Chữ đậm, chữ nghiêng và danh sách"
+    }
+  ],
+  "welcome-map.note-links": [
+    {
+      "type": 0,
+      "value": "Liên kết đến trang web"
+    }
+  ],
+  "welcome-map.note-text": [
+    {
+      "type": 0,
+      "value": "Đưa phần chi tiết vào ghi chú để sơ đồ luôn dễ đọc. Ghi chú có thể có:"
+    }
+  ],
+  "welcome-map.open": [
+    {
+      "type": 0,
+      "value": "Mở sơ đồ đầu tiên của bạn"
+    }
+  ],
+  "welcome-map.outline": [
+    {
+      "type": 0,
+      "value": "Chỉnh sửa dưới dạng dàn ý (Ctrl/⌘ + O)"
+    }
+  ],
+  "welcome-map.plan": [
+    {
+      "type": 0,
+      "value": "Lập kế hoạch công việc"
+    }
+  ],
+  "welcome-map.present": [
+    {
+      "type": 0,
+      "value": "Trình chiếu toàn màn hình"
+    }
+  ],
+  "welcome-map.priority": [
+    {
+      "type": 0,
+      "value": "Đặt mức ưu tiên và ngày đến hạn"
+    }
+  ],
+  "welcome-map.progress": [
+    {
+      "type": 0,
+      "value": "Xem tiến độ của cả một nhánh"
+    }
+  ],
+  "welcome-map.share": [
+    {
+      "type": 0,
+      "value": "Làm việc cùng nhau"
+    }
+  ],
+  "welcome-map.sibling": [
+    {
+      "type": 0,
+      "value": "Nhấn Enter để thêm chủ đề bên cạnh"
+    }
+  ],
+  "welcome-map.start": [
+    {
+      "type": 0,
+      "value": "Bắt đầu tại đây"
+    }
+  ],
+  "welcome-map.style": [
+    {
+      "type": 0,
+      "value": "Tạo phong cách riêng"
+    }
+  ],
+  "welcome-map.tasks": [
+    {
+      "type": 0,
+      "value": "Biến chủ đề thành công việc"
+    }
+  ],
+  "welcome-map.view": [
+    {
+      "type": 0,
+      "value": "Xem theo cách của bạn"
+    }
+  ]
+}

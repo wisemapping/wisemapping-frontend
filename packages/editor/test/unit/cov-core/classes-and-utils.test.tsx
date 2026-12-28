@@ -51,6 +51,7 @@ import pt from '../../../src/compiled-lang/pt.json';
 import it_ from '../../../src/compiled-lang/it.json';
 import hi from '../../../src/compiled-lang/hi.json';
 import ar from '../../../src/compiled-lang/ar.json';
+import vi from '../../../src/compiled-lang/vi.json';
 
 jest.mock('@wisemapping/mindplot', () => ({
   PersistenceManager: class {},
@@ -208,6 +209,7 @@ describe('I18nMsg', () => {
     ['it', it_],
     ['hi', hi],
     ['ar', ar],
+    ['vi', vi],
   ])('loads the %s messages', async (locale, messages) => {
     await expect(I18nMsg.load(locale)).resolves.toEqual(messages);
     expect(I18nMsg.getLoaded(locale)).toEqual(messages);

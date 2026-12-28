@@ -1,0 +1,1943 @@
+{
+  "account.delete-challenge": {
+    "defaultMessage": "XÓA TÀI KHOẢN CỦA TÔI"
+  },
+  "account.delete-challenge-error": {
+    "defaultMessage": "Vui lòng nhập \"{challengePhrase}\" để xác nhận xóa tài khoản."
+  },
+  "account.delete-confirm": {
+    "defaultMessage": "Xóa tài khoản"
+  },
+  "account.delete-confirmation-instruction": {
+    "defaultMessage": "Vui lòng nhập {challengePhrase} để xác nhận:"
+  },
+  "account.delete-confirmation-label": {
+    "defaultMessage": "Nhập \"{challengePhrase}\" để xác nhận"
+  },
+  "account.delete-confirmation-title": {
+    "defaultMessage": "Bạn có hoàn toàn chắc chắn không?"
+  },
+  "account.delete-confirmation-warning": {
+    "defaultMessage": "Không thể hoàn tác thao tác này. Tài khoản của bạn sẽ bị xóa vĩnh viễn và mọi dữ liệu sẽ bị gỡ khỏi máy chủ của chúng tôi."
+  },
+  "account.delete-warning-collaborations": {
+    "defaultMessage": "Mọi sơ đồ tư duy được chia sẻ và cộng tác"
+  },
+  "account.delete-warning-consequences": {
+    "defaultMessage": "Thao tác này sẽ xóa vĩnh viễn:"
+  },
+  "account.delete-warning-data": {
+    "defaultMessage": "Mọi dữ liệu cá nhân và thông tin tài khoản của bạn"
+  },
+  "account.delete-warning-description": {
+    "defaultMessage": "Khi đã xóa tài khoản, bạn không thể khôi phục lại. Hãy chắc chắn trước khi thực hiện."
+  },
+  "account.delete-warning-history": {
+    "defaultMessage": "Toàn bộ lịch sử tài khoản và nhật ký hoạt động"
+  },
+  "account.delete-warning-mindmaps": {
+    "defaultMessage": "Mọi sơ đồ tư duy của bạn và nội dung của chúng"
+  },
+  "account.delete-warning-title": {
+    "defaultMessage": "Xóa tài khoản"
+  },
+  "accountinfo.account-settings": {
+    "defaultMessage": "Cài đặt tài khoản"
+  },
+  "accountinfo.button": {
+    "defaultMessage": "Lưu thay đổi"
+  },
+  "accountinfo.deleteaccount": {
+    "defaultMessage": "Xóa tài khoản"
+  },
+  "accountinfo.email": {
+    "defaultMessage": "Địa chỉ email"
+  },
+  "accountinfo.firstname": {
+    "defaultMessage": "Tên"
+  },
+  "accountinfo.lastname": {
+    "defaultMessage": "Họ"
+  },
+  "accountinfo.personal-details": {
+    "defaultMessage": "Chi tiết cá nhân"
+  },
+  "accountinfo.personal-info": {
+    "defaultMessage": "Thông tin cá nhân"
+  },
+  "accountinfo.tabs": {
+    "defaultMessage": "Các mục cài đặt tài khoản"
+  },
+  "accountinfo.title": {
+    "defaultMessage": "Cài đặt tài khoản"
+  },
+  "action.cancel-button": {
+    "defaultMessage": "Hủy"
+  },
+  "action.close-button": {
+    "defaultMessage": "Đóng"
+  },
+  "action.delete": {
+    "defaultMessage": "Xóa"
+  },
+  "action.delete-description": {
+    "defaultMessage": "Không thể khôi phục sơ đồ tư duy đã xóa. Bạn có muốn tiếp tục không?"
+  },
+  "action.delete-title": {
+    "defaultMessage": "Xóa"
+  },
+  "action.duplicate": {
+    "defaultMessage": "Nhân bản"
+  },
+  "action.export": {
+    "defaultMessage": "Xuất"
+  },
+  "action.history": {
+    "defaultMessage": "Lịch sử"
+  },
+  "action.history-description": {
+    "defaultMessage": "Danh sách các thay đổi trong 90 ngày qua."
+  },
+  "action.history-title": {
+    "defaultMessage": "Lịch sử phiên bản"
+  },
+  "action.import": {
+    "defaultMessage": "Nhập"
+  },
+  "action.info": {
+    "defaultMessage": "Thông tin"
+  },
+  "action.label": {
+    "defaultMessage": "Thêm nhãn"
+  },
+  "action.new": {
+    "defaultMessage": "Sơ đồ mới"
+  },
+  "action.open": {
+    "defaultMessage": "Mở"
+  },
+  "action.print": {
+    "defaultMessage": "In"
+  },
+  "action.rename": {
+    "defaultMessage": "Đổi tên"
+  },
+  "action.rename-description-placeholder": {
+    "defaultMessage": "Mô tả"
+  },
+  "action.rename-name-placeholder": {
+    "defaultMessage": "Tên"
+  },
+  "action.share": {
+    "defaultMessage": "Chia sẻ"
+  },
+  "activation.error.message": {
+    "defaultMessage": "Chúng tôi không thể kích hoạt tài khoản của bạn. Liên kết kích hoạt có thể không hợp lệ hoặc đã hết hạn. Vui lòng liên hệ bộ phận hỗ trợ."
+  },
+  "activation.error.title": {
+    "defaultMessage": "Kích hoạt không thành công"
+  },
+  "activation.invalid-link": {
+    "defaultMessage": "Liên kết kích hoạt không hợp lệ"
+  },
+  "activation.loading.desc": {
+    "defaultMessage": "Vui lòng chờ trong khi chúng tôi kích hoạt tài khoản của bạn..."
+  },
+  "activation.loading.title": {
+    "defaultMessage": "Đang kích hoạt tài khoản của bạn"
+  },
+  "activation.page-title": {
+    "defaultMessage": "Kích hoạt tài khoản | WiseMapping"
+  },
+  "activation.success.message": {
+    "defaultMessage": "Tài khoản của bạn đã được kích hoạt. Giờ bạn có thể đăng nhập và bắt đầu tạo sơ đồ tư duy."
+  },
+  "activation.success.title": {
+    "defaultMessage": "Đã kích hoạt tài khoản thành công"
+  },
+  "admin.accounts.activate-dialog.button": {
+    "defaultMessage": "Kích hoạt người dùng"
+  },
+  "admin.accounts.activate-dialog.confirm": {
+    "defaultMessage": "Bạn có chắc chắn muốn kích hoạt thủ công người dùng \"{email}\" không?"
+  },
+  "admin.accounts.activate-dialog.info": {
+    "defaultMessage": "Người dùng sẽ có thể đăng nhập ngay mà không cần xác nhận email."
+  },
+  "admin.accounts.activate-dialog.pending": {
+    "defaultMessage": "Đang kích hoạt..."
+  },
+  "admin.accounts.activate-dialog.title": {
+    "defaultMessage": "Kích hoạt người dùng"
+  },
+  "admin.accounts.add-user": {
+    "defaultMessage": "Thêm người dùng mới"
+  },
+  "admin.accounts.create": {
+    "defaultMessage": "Tạo người dùng"
+  },
+  "admin.accounts.create-user": {
+    "defaultMessage": "Tạo người dùng"
+  },
+  "admin.accounts.delete-dialog.button": {
+    "defaultMessage": "Xóa người dùng"
+  },
+  "admin.accounts.delete-dialog.confirm": {
+    "defaultMessage": "Bạn có chắc chắn muốn xóa người dùng \"{email}\" không?"
+  },
+  "admin.accounts.delete-dialog.pending": {
+    "defaultMessage": "Đang xóa..."
+  },
+  "admin.accounts.delete-dialog.title": {
+    "defaultMessage": "Xóa người dùng"
+  },
+  "admin.accounts.delete-dialog.warning": {
+    "defaultMessage": "Không thể hoàn tác thao tác này!"
+  },
+  "admin.accounts.edit-user": {
+    "defaultMessage": "Sửa người dùng"
+  },
+  "admin.accounts.filter.not-suspended": {
+    "defaultMessage": "Không bị tạm ngưng"
+  },
+  "admin.accounts.filter.suspended-only": {
+    "defaultMessage": "Chỉ tài khoản bị tạm ngưng"
+  },
+  "admin.accounts.filter.suspension-all": {
+    "defaultMessage": "Tất cả (Bị tạm ngưng + Đang hoạt động)"
+  },
+  "admin.accounts.filters": {
+    "defaultMessage": "Tìm kiếm và bộ lọc"
+  },
+  "admin.accounts.no-users": {
+    "defaultMessage": "Không tìm thấy người dùng nào"
+  },
+  "admin.accounts.refresh": {
+    "defaultMessage": "Làm mới"
+  },
+  "admin.accounts.refresh-tooltip": {
+    "defaultMessage": "Làm mới dữ liệu"
+  },
+  "admin.accounts.search": {
+    "defaultMessage": "Tìm người dùng..."
+  },
+  "admin.accounts.subtitle": {
+    "defaultMessage": "Quản lý tài khoản người dùng, quyền và cài đặt"
+  },
+  "admin.accounts.suspend-dialog.button": {
+    "defaultMessage": "Tạm ngưng người dùng"
+  },
+  "admin.accounts.suspend-dialog.confirm": {
+    "defaultMessage": "Bạn có chắc chắn muốn tạm ngưng người dùng \"{email}\" không?"
+  },
+  "admin.accounts.suspend-dialog.pending": {
+    "defaultMessage": "Đang tạm ngưng..."
+  },
+  "admin.accounts.suspend-dialog.title": {
+    "defaultMessage": "Tạm ngưng người dùng"
+  },
+  "admin.accounts.table.actions": {
+    "defaultMessage": "Thao tác"
+  },
+  "admin.accounts.table.auth": {
+    "defaultMessage": "Xác thực"
+  },
+  "admin.accounts.table.created": {
+    "defaultMessage": "Ngày tạo"
+  },
+  "admin.accounts.table.id": {
+    "defaultMessage": "ID"
+  },
+  "admin.accounts.table.name": {
+    "defaultMessage": "Tên"
+  },
+  "admin.accounts.table.status": {
+    "defaultMessage": "Trạng thái"
+  },
+  "admin.accounts.title": {
+    "defaultMessage": "Quản lý người dùng"
+  },
+  "admin.accounts.unsuspend-dialog.button": {
+    "defaultMessage": "Bỏ tạm ngưng người dùng"
+  },
+  "admin.accounts.unsuspend-dialog.confirm": {
+    "defaultMessage": "Bạn có chắc chắn muốn bỏ tạm ngưng người dùng \"{email}\" không?"
+  },
+  "admin.accounts.unsuspend-dialog.pending": {
+    "defaultMessage": "Đang bỏ tạm ngưng..."
+  },
+  "admin.accounts.unsuspend-dialog.reason": {
+    "defaultMessage": "Lý do tạm ngưng hiện tại: {reason}"
+  },
+  "admin.accounts.unsuspend-dialog.title": {
+    "defaultMessage": "Bỏ tạm ngưng người dùng"
+  },
+  "admin.action.mark-as-not-spam": {
+    "defaultMessage": "đánh dấu không phải spam"
+  },
+  "admin.action.mark-as-spam": {
+    "defaultMessage": "đánh dấu là spam"
+  },
+  "admin.activate-user": {
+    "defaultMessage": "Kích hoạt người dùng"
+  },
+  "admin.auth-type": {
+    "defaultMessage": "Loại xác thực"
+  },
+  "admin.auth.database": {
+    "defaultMessage": "Cơ sở dữ liệu"
+  },
+  "admin.auth.facebook": {
+    "defaultMessage": "Facebook"
+  },
+  "admin.auth.google": {
+    "defaultMessage": "Google"
+  },
+  "admin.auth.ldap": {
+    "defaultMessage": "LDAP"
+  },
+  "admin.button.creating": {
+    "defaultMessage": "Đang tạo..."
+  },
+  "admin.button.update-user": {
+    "defaultMessage": "Cập nhật người dùng"
+  },
+  "admin.button.updating": {
+    "defaultMessage": "Đang cập nhật..."
+  },
+  "admin.cancel": {
+    "defaultMessage": "Hủy"
+  },
+  "admin.change-password": {
+    "defaultMessage": "Đổi mật khẩu"
+  },
+  "admin.change-password-button": {
+    "defaultMessage": "Đổi mật khẩu"
+  },
+  "admin.change-password-description": {
+    "defaultMessage": "Đổi mật khẩu cho người dùng: {email}"
+  },
+  "admin.change-password-title": {
+    "defaultMessage": "Đổi mật khẩu"
+  },
+  "admin.close": {
+    "defaultMessage": "Đóng"
+  },
+  "admin.confirm-password": {
+    "defaultMessage": "Xác nhận mật khẩu"
+  },
+  "admin.confirm.delete-map": {
+    "defaultMessage": "Bạn có chắc chắn muốn xóa sơ đồ \"{title}\" không?"
+  },
+  "admin.confirm.spam-action": {
+    "defaultMessage": "Bạn có chắc chắn muốn {action} cho sơ đồ này không?"
+  },
+  "admin.console.description": {
+    "defaultMessage": "Quản lý người dùng, cài đặt hệ thống và cấu hình ứng dụng."
+  },
+  "admin.console.page-title": {
+    "defaultMessage": "Bảng điều khiển quản trị | WiseMapping"
+  },
+  "admin.console.subtitle": {
+    "defaultMessage": "Quản trị hệ thống"
+  },
+  "admin.console.title": {
+    "defaultMessage": "Bảng điều khiển quản trị"
+  },
+  "admin.delete": {
+    "defaultMessage": "Xóa"
+  },
+  "admin.delete-user": {
+    "defaultMessage": "Xóa người dùng"
+  },
+  "admin.edit": {
+    "defaultMessage": "Sửa"
+  },
+  "admin.edit-user": {
+    "defaultMessage": "Sửa người dùng"
+  },
+  "admin.error.access-denied": {
+    "defaultMessage": "Truy cập bị từ chối. Cần có quyền quản trị viên."
+  },
+  "admin.error.create-user-failed": {
+    "defaultMessage": "Không thể tạo người dùng. Vui lòng thử lại."
+  },
+  "admin.error.load-maps": {
+    "defaultMessage": "Không thể tải các sơ đồ: {message}"
+  },
+  "admin.error.load-users": {
+    "defaultMessage": "Không thể tải danh sách người dùng: {message}"
+  },
+  "admin.error.unknown": {
+    "defaultMessage": "Lỗi không xác định"
+  },
+  "admin.error.update-map-failed": {
+    "defaultMessage": "Không thể cập nhật sơ đồ. Vui lòng thử lại."
+  },
+  "admin.error.update-user-failed": {
+    "defaultMessage": "Không thể cập nhật người dùng. Vui lòng thử lại."
+  },
+  "admin.facebook.filter-tooltip": {
+    "defaultMessage": "Tra cứu yêu cầu xóa dữ liệu Facebook"
+  },
+  "admin.facebook.id-label": {
+    "defaultMessage": "ID người dùng Facebook"
+  },
+  "admin.facebook.lookup-button": {
+    "defaultMessage": "Tìm tài khoản"
+  },
+  "admin.facebook.lookup-not-found": {
+    "defaultMessage": "Không tìm thấy tài khoản nào cho ID người dùng Facebook này."
+  },
+  "admin.facebook.remove": {
+    "defaultMessage": "Gỡ"
+  },
+  "admin.facebook.remove-button": {
+    "defaultMessage": "Gỡ tài khoản Facebook"
+  },
+  "admin.facebook.remove-confirm": {
+    "defaultMessage": "Gỡ liên kết Facebook của \"{email}\"?"
+  },
+  "admin.facebook.remove-dialog-title": {
+    "defaultMessage": "Gỡ tài khoản Facebook"
+  },
+  "admin.facebook.remove-warning": {
+    "defaultMessage": "Thao tác này sẽ ngắt xác thực Facebook khỏi tài khoản. Người dùng sẽ nhận được email đặt lại mật khẩu để lấy lại quyền truy cập."
+  },
+  "admin.facebook.removing": {
+    "defaultMessage": "Đang gỡ..."
+  },
+  "admin.filter.all": {
+    "defaultMessage": "Tất cả"
+  },
+  "admin.jobs.all": {
+    "defaultMessage": "Tất cả tác vụ"
+  },
+  "admin.jobs.confirm.title": {
+    "defaultMessage": "Chạy tác vụ này ngay bây giờ?"
+  },
+  "admin.jobs.description.history-cleanup": {
+    "defaultMessage": "Xóa các phiên bản cũ khỏi lịch sử của các sơ đồ."
+  },
+  "admin.jobs.description.inactive-mindmap-migration": {
+    "defaultMessage": "Chuyển sơ đồ của các tài khoản bị tạm ngưng do không hoạt động vào kho lưu trữ."
+  },
+  "admin.jobs.description.inactive-user-suspension": {
+    "defaultMessage": "Tạm ngưng các tài khoản không được sử dụng trong nhiều năm."
+  },
+  "admin.jobs.description.spam-detection": {
+    "defaultMessage": "Kiểm tra các sơ đồ công khai chưa được kiểm tra và đánh dấu những sơ đồ là spam."
+  },
+  "admin.jobs.description.spam-user-suspension": {
+    "defaultMessage": "Tạm ngưng các tài khoản mới có nhiều sơ đồ spam, hoặc có phần lớn sơ đồ công khai là spam."
+  },
+  "admin.jobs.disabled": {
+    "defaultMessage": "Đã tắt"
+  },
+  "admin.jobs.error": {
+    "defaultMessage": "Không thể tải các tác vụ"
+  },
+  "admin.jobs.history": {
+    "defaultMessage": "Lịch sử chạy"
+  },
+  "admin.jobs.name.history-cleanup": {
+    "defaultMessage": "Dọn dẹp lịch sử"
+  },
+  "admin.jobs.name.inactive-mindmap-migration": {
+    "defaultMessage": "Lưu trữ sơ đồ không hoạt động"
+  },
+  "admin.jobs.name.inactive-user-suspension": {
+    "defaultMessage": "Tạm ngưng tài khoản không hoạt động"
+  },
+  "admin.jobs.name.spam-detection": {
+    "defaultMessage": "Phát hiện spam"
+  },
+  "admin.jobs.name.spam-user-suspension": {
+    "defaultMessage": "Tạm ngưng tài khoản spam"
+  },
+  "admin.jobs.never": {
+    "defaultMessage": "Chưa bao giờ"
+  },
+  "admin.jobs.no-runs": {
+    "defaultMessage": "Chưa có lần chạy nào"
+  },
+  "admin.jobs.result.history-cleanup": {
+    "defaultMessage": "Số phiên bản đã xóa: {changed}"
+  },
+  "admin.jobs.result.inactive-mindmap-migration": {
+    "defaultMessage": "Số sơ đồ đã lưu trữ: {changed}. Số tài khoản đã kiểm tra: {processed}."
+  },
+  "admin.jobs.result.inactive-user-suspension": {
+    "defaultMessage": "Số tài khoản đã tạm ngưng: {changed}. Số tài khoản đã kiểm tra: {processed}."
+  },
+  "admin.jobs.result.spam-detection": {
+    "defaultMessage": "Đã đánh dấu là spam: {changed}. Số sơ đồ đã kiểm tra: {processed}."
+  },
+  "admin.jobs.result.spam-user-suspension": {
+    "defaultMessage": "Số tài khoản đã tạm ngưng: {changed}"
+  },
+  "admin.jobs.run-now": {
+    "defaultMessage": "Chạy ngay"
+  },
+  "admin.jobs.start-error": {
+    "defaultMessage": "Tác vụ chưa được khởi chạy. Có thể tác vụ đang chạy."
+  },
+  "admin.jobs.status.failed": {
+    "defaultMessage": "Thất bại"
+  },
+  "admin.jobs.status.interrupted": {
+    "defaultMessage": "Bị gián đoạn"
+  },
+  "admin.jobs.status.queued": {
+    "defaultMessage": "Đang chờ"
+  },
+  "admin.jobs.status.running": {
+    "defaultMessage": "Đang chạy"
+  },
+  "admin.jobs.status.succeeded": {
+    "defaultMessage": "Đã hoàn thành"
+  },
+  "admin.jobs.table.duration": {
+    "defaultMessage": "Thời lượng"
+  },
+  "admin.jobs.table.job": {
+    "defaultMessage": "Tác vụ"
+  },
+  "admin.jobs.table.last-run": {
+    "defaultMessage": "Lần chạy gần nhất"
+  },
+  "admin.jobs.table.next-run": {
+    "defaultMessage": "Lần chạy tiếp theo"
+  },
+  "admin.jobs.table.result": {
+    "defaultMessage": "Kết quả"
+  },
+  "admin.jobs.table.started": {
+    "defaultMessage": "Bắt đầu lúc"
+  },
+  "admin.jobs.table.status": {
+    "defaultMessage": "Trạng thái"
+  },
+  "admin.jobs.table.trigger": {
+    "defaultMessage": "Khởi chạy bởi"
+  },
+  "admin.jobs.title": {
+    "defaultMessage": "Tác vụ theo lịch"
+  },
+  "admin.jobs.trigger.manual": {
+    "defaultMessage": "Quản trị viên"
+  },
+  "admin.jobs.trigger.schedule": {
+    "defaultMessage": "Lịch"
+  },
+  "admin.jobs.trigger.startup": {
+    "defaultMessage": "Khởi động máy chủ"
+  },
+  "admin.maps.clean-tooltip": {
+    "defaultMessage": "Không bị đánh dấu là spam"
+  },
+  "admin.maps.creator-suspended-tooltip": {
+    "defaultMessage": "Tài khoản của người tạo sơ đồ đã bị quản trị viên tạm ngưng"
+  },
+  "admin.maps.delete": {
+    "defaultMessage": "Xóa sơ đồ"
+  },
+  "admin.maps.description": {
+    "defaultMessage": "Mô tả"
+  },
+  "admin.maps.edit": {
+    "defaultMessage": "Sửa sơ đồ"
+  },
+  "admin.maps.edit-title": {
+    "defaultMessage": "Sửa sơ đồ"
+  },
+  "admin.maps.filter.all-time": {
+    "defaultMessage": "Toàn bộ thời gian"
+  },
+  "admin.maps.filter.date": {
+    "defaultMessage": "Khoảng thời gian"
+  },
+  "admin.maps.filter.last-months": {
+    "defaultMessage": "{count, plural, other {# tháng qua}}"
+  },
+  "admin.maps.filter.not-spam": {
+    "defaultMessage": "Không phải spam"
+  },
+  "admin.maps.filter.spam": {
+    "defaultMessage": "Spam"
+  },
+  "admin.maps.mark-as-not-spam": {
+    "defaultMessage": "Đánh dấu không phải spam"
+  },
+  "admin.maps.mark-as-spam": {
+    "defaultMessage": "Đánh dấu là spam"
+  },
+  "admin.maps.no-description": {
+    "defaultMessage": "Không có mô tả"
+  },
+  "admin.maps.no-maps": {
+    "defaultMessage": "Không tìm thấy sơ đồ nào"
+  },
+  "admin.maps.page-title": {
+    "defaultMessage": "Quản lý sơ đồ"
+  },
+  "admin.maps.private-tooltip": {
+    "defaultMessage": "Chỉ cộng tác viên mới có thể xem sơ đồ này"
+  },
+  "admin.maps.public-tooltip": {
+    "defaultMessage": "Bất kỳ ai cũng có thể xem sơ đồ này"
+  },
+  "admin.maps.search": {
+    "defaultMessage": "Tìm sơ đồ... (#123 cho ID, email cho người tạo)"
+  },
+  "admin.maps.search-by-email": {
+    "defaultMessage": "🔍 Đang tìm theo email người tạo"
+  },
+  "admin.maps.search-by-id": {
+    "defaultMessage": "🔍 Đang tìm theo ID sơ đồ"
+  },
+  "admin.maps.search-by-text": {
+    "defaultMessage": "🔍 Đang tìm trong tiêu đề và mô tả"
+  },
+  "admin.maps.spam-label": {
+    "defaultMessage": "Spam ({type})"
+  },
+  "admin.maps.spam-tooltip": {
+    "defaultMessage": "Bị phát hiện là spam vào {date}"
+  },
+  "admin.maps.spam-tooltip-no-date": {
+    "defaultMessage": "Đã đánh dấu là spam"
+  },
+  "admin.maps.spam-type-unknown": {
+    "defaultMessage": "Không xác định"
+  },
+  "admin.maps.suspend-user": {
+    "defaultMessage": "Tạm ngưng tài khoản người dùng"
+  },
+  "admin.maps.suspend-user.confirm": {
+    "defaultMessage": "Bạn có chắc chắn muốn tạm ngưng tài khoản của người dùng \"{userName}\" (ID: {userId}) không? Lý do sẽ được ghi là xem xét thủ công."
+  },
+  "admin.maps.suspend-user.confirm-button": {
+    "defaultMessage": "Tạm ngưng người dùng"
+  },
+  "admin.maps.suspend-user.title": {
+    "defaultMessage": "Tạm ngưng tài khoản người dùng"
+  },
+  "admin.maps.suspend-user.warning": {
+    "defaultMessage": "Thao tác này sẽ tạm ngưng tài khoản người dùng và ngăn họ truy cập hệ thống."
+  },
+  "admin.maps.table.actions": {
+    "defaultMessage": "Thao tác"
+  },
+  "admin.maps.table.collaborators": {
+    "defaultMessage": "Cộng tác viên"
+  },
+  "admin.maps.table.created": {
+    "defaultMessage": "Ngày tạo"
+  },
+  "admin.maps.table.created-by": {
+    "defaultMessage": "Người tạo"
+  },
+  "admin.maps.table.description": {
+    "defaultMessage": "Mô tả"
+  },
+  "admin.maps.table.id": {
+    "defaultMessage": "ID sơ đồ"
+  },
+  "admin.maps.table.modified": {
+    "defaultMessage": "Ngày sửa đổi"
+  },
+  "admin.maps.table.spam": {
+    "defaultMessage": "Spam"
+  },
+  "admin.maps.table.spam-status": {
+    "defaultMessage": "Trạng thái spam"
+  },
+  "admin.maps.table.status": {
+    "defaultMessage": "Trạng thái"
+  },
+  "admin.maps.table.title": {
+    "defaultMessage": "Tiêu đề"
+  },
+  "admin.maps.title": {
+    "defaultMessage": "Tiêu đề"
+  },
+  "admin.maps.view-xml": {
+    "defaultMessage": "Xem XML"
+  },
+  "admin.maps.xml-viewer.copy": {
+    "defaultMessage": "Sao chép XML đã định dạng"
+  },
+  "admin.maps.xml-viewer.error": {
+    "defaultMessage": "Lỗi khi tải XML: {message}"
+  },
+  "admin.maps.xml-viewer.info": {
+    "defaultMessage": "Đây là nội dung XML thô của sơ đồ tư duy. Bạn có thể sao chép nội dung này để sao lưu hoặc phân tích."
+  },
+  "admin.maps.xml-viewer.loading": {
+    "defaultMessage": "Đang tải nội dung XML..."
+  },
+  "admin.maps.xml-viewer.no-content": {
+    "defaultMessage": "Không có nội dung XML"
+  },
+  "admin.maps.xml-viewer.subtitle": {
+    "defaultMessage": "{title} (ID: {id})"
+  },
+  "admin.maps.xml-viewer.title": {
+    "defaultMessage": "Nội dung XML của sơ đồ"
+  },
+  "admin.menu.accounts": {
+    "defaultMessage": "Tài khoản"
+  },
+  "admin.menu.jobs": {
+    "defaultMessage": "Tác vụ"
+  },
+  "admin.menu.maps": {
+    "defaultMessage": "Sơ đồ"
+  },
+  "admin.menu.system": {
+    "defaultMessage": "Hệ thống"
+  },
+  "admin.new-password": {
+    "defaultMessage": "Mật khẩu mới"
+  },
+  "admin.password-error-facebook": {
+    "defaultMessage": "Người dùng này được xác thực qua Facebook. Không thể đổi mật khẩu cho tài khoản Facebook. Hãy yêu cầu người dùng quản lý mật khẩu trong tài khoản Facebook của họ."
+  },
+  "admin.password-error-failed": {
+    "defaultMessage": "Không thể đổi mật khẩu"
+  },
+  "admin.password-error-google": {
+    "defaultMessage": "Người dùng này được xác thực qua Google. Không thể đổi mật khẩu cho tài khoản Google. Hãy yêu cầu người dùng quản lý mật khẩu trong tài khoản Google của họ."
+  },
+  "admin.password-error-length": {
+    "defaultMessage": "Mật khẩu phải có ít nhất 6 ký tự"
+  },
+  "admin.password-error-mismatch": {
+    "defaultMessage": "Mật khẩu không khớp"
+  },
+  "admin.private": {
+    "defaultMessage": "Riêng tư"
+  },
+  "admin.prompt.new-user-password": {
+    "defaultMessage": "Nhập mật khẩu cho người dùng mới:"
+  },
+  "admin.public": {
+    "defaultMessage": "Công khai"
+  },
+  "admin.public-access": {
+    "defaultMessage": "Truy cập công khai"
+  },
+  "admin.refresh": {
+    "defaultMessage": "Làm mới"
+  },
+  "admin.status-active": {
+    "defaultMessage": "Đang hoạt động"
+  },
+  "admin.status-active-tooltip": {
+    "defaultMessage": "Tài khoản đã được kích hoạt và ở trạng thái tốt"
+  },
+  "admin.status-active-tooltip-interactive": {
+    "defaultMessage": "Tài khoản đã được kích hoạt và ở trạng thái tốt | Nhấp để đổi trạng thái"
+  },
+  "admin.status-clean": {
+    "defaultMessage": "Không có spam"
+  },
+  "admin.status-not-activated": {
+    "defaultMessage": "Chưa kích hoạt"
+  },
+  "admin.status-not-activated-tooltip": {
+    "defaultMessage": "Người dùng chưa xác nhận địa chỉ email"
+  },
+  "admin.status-not-activated-tooltip-interactive": {
+    "defaultMessage": "Người dùng chưa xác nhận địa chỉ email | Nhấp để đổi trạng thái"
+  },
+  "admin.status-suspended": {
+    "defaultMessage": "Bị tạm ngưng"
+  },
+  "admin.status.click-to-change": {
+    "defaultMessage": "Nhấp để đổi trạng thái"
+  },
+  "admin.status.reason": {
+    "defaultMessage": "Lý do: {reason}"
+  },
+  "admin.status.suspended-on": {
+    "defaultMessage": "Tạm ngưng vào: {date}"
+  },
+  "admin.suspend-user": {
+    "defaultMessage": "Tạm ngưng người dùng"
+  },
+  "admin.suspension-reason": {
+    "defaultMessage": "Lý do tạm ngưng"
+  },
+  "admin.suspension-status": {
+    "defaultMessage": "Trạng thái tạm ngưng"
+  },
+  "admin.suspension.abuse": {
+    "defaultMessage": "Lạm dụng"
+  },
+  "admin.suspension.inactivity": {
+    "defaultMessage": "Không hoạt động"
+  },
+  "admin.suspension.manual-review": {
+    "defaultMessage": "Xem xét thủ công"
+  },
+  "admin.suspension.other": {
+    "defaultMessage": "Khác"
+  },
+  "admin.suspension.security-concern": {
+    "defaultMessage": "Lo ngại về bảo mật"
+  },
+  "admin.suspension.terms-violation": {
+    "defaultMessage": "Vi phạm điều khoản"
+  },
+  "admin.system.app.name": {
+    "defaultMessage": "Tên"
+  },
+  "admin.system.app.port": {
+    "defaultMessage": "Cổng"
+  },
+  "admin.system.application": {
+    "defaultMessage": "Ứng dụng"
+  },
+  "admin.system.database": {
+    "defaultMessage": "Cơ sở dữ liệu"
+  },
+  "admin.system.database.info": {
+    "defaultMessage": "Cơ sở dữ liệu"
+  },
+  "admin.system.db.ddl": {
+    "defaultMessage": "Hibernate DDL"
+  },
+  "admin.system.db.driver": {
+    "defaultMessage": "Trình điều khiển"
+  },
+  "admin.system.db.url": {
+    "defaultMessage": "URL"
+  },
+  "admin.system.db.username": {
+    "defaultMessage": "Tên người dùng"
+  },
+  "admin.system.error": {
+    "defaultMessage": "Không thể tải thông tin hệ thống"
+  },
+  "admin.system.health": {
+    "defaultMessage": "Tình trạng hệ thống"
+  },
+  "admin.system.health.down": {
+    "defaultMessage": "Ngừng hoạt động"
+  },
+  "admin.system.health.unknown": {
+    "defaultMessage": "Không xác định"
+  },
+  "admin.system.health.up": {
+    "defaultMessage": "Hoạt động"
+  },
+  "admin.system.health.warning": {
+    "defaultMessage": "Cảnh báo"
+  },
+  "admin.system.jvm": {
+    "defaultMessage": "JVM"
+  },
+  "admin.system.jvm.load": {
+    "defaultMessage": "Tải hệ thống"
+  },
+  "admin.system.jvm.processors": {
+    "defaultMessage": "Bộ xử lý"
+  },
+  "admin.system.jvm.start": {
+    "defaultMessage": "Thời điểm khởi động"
+  },
+  "admin.system.jvm.uptime": {
+    "defaultMessage": "Thời gian hoạt động"
+  },
+  "admin.system.jvm.vendor": {
+    "defaultMessage": "Nhà cung cấp"
+  },
+  "admin.system.jvm.version": {
+    "defaultMessage": "Phiên bản Java"
+  },
+  "admin.system.loading": {
+    "defaultMessage": "Đang tải thông tin hệ thống..."
+  },
+  "admin.system.memory": {
+    "defaultMessage": "Bộ nhớ"
+  },
+  "admin.system.memory.info": {
+    "defaultMessage": "Bộ nhớ"
+  },
+  "admin.system.memory.max": {
+    "defaultMessage": "Bộ nhớ tối đa"
+  },
+  "admin.system.memory.total": {
+    "defaultMessage": "Tổng bộ nhớ"
+  },
+  "admin.system.memory.usage": {
+    "defaultMessage": "Mức sử dụng bộ nhớ"
+  },
+  "admin.system.memory.used": {
+    "defaultMessage": "Bộ nhớ đã dùng"
+  },
+  "admin.system.mindmapMetrics.collaborations": {
+    "defaultMessage": "Số cộng tác được xét"
+  },
+  "admin.system.mindmapMetrics.disabled": {
+    "defaultMessage": "Đặt `app.monitoring.performance.log-mindmap-listing` thành true để thu thập số liệu."
+  },
+  "admin.system.mindmapMetrics.entityLoads": {
+    "defaultMessage": "Số thực thể đã tải"
+  },
+  "admin.system.mindmapMetrics.executedStatements": {
+    "defaultMessage": "Số câu lệnh đã chuẩn bị"
+  },
+  "admin.system.mindmapMetrics.lastUpdated": {
+    "defaultMessage": "Cập nhật lần cuối"
+  },
+  "admin.system.mindmapMetrics.mapCount": {
+    "defaultMessage": "Số sơ đồ trả về"
+  },
+  "admin.system.mindmapMetrics.pending": {
+    "defaultMessage": "Đang chờ yêu cầu liệt kê sơ đồ tư duy tiếp theo để thu thập số liệu."
+  },
+  "admin.system.mindmapMetrics.segments": {
+    "defaultMessage": "Các phân đoạn thực thi"
+  },
+  "admin.system.mindmapMetrics.title": {
+    "defaultMessage": "Hiệu năng liệt kê sơ đồ tư duy"
+  },
+  "admin.system.mindmapMetrics.topQueries": {
+    "defaultMessage": "Các truy vấn hàng đầu"
+  },
+  "admin.system.mindmapMetrics.totalTime": {
+    "defaultMessage": "Tổng thời gian (ms)"
+  },
+  "admin.system.refresh": {
+    "defaultMessage": "Làm mới"
+  },
+  "admin.system.statistics": {
+    "defaultMessage": "Thống kê"
+  },
+  "admin.system.stats.mindmaps": {
+    "defaultMessage": "Tổng số sơ đồ tư duy"
+  },
+  "admin.system.stats.users": {
+    "defaultMessage": "Tổng số người dùng"
+  },
+  "admin.system.title": {
+    "defaultMessage": "Thông tin hệ thống"
+  },
+  "admin.unsuspend-user": {
+    "defaultMessage": "Bỏ tạm ngưng người dùng"
+  },
+  "admin.user-info.auth-type": {
+    "defaultMessage": "Xác thực"
+  },
+  "admin.user-info.created": {
+    "defaultMessage": "Ngày tạo"
+  },
+  "admin.user-info.status": {
+    "defaultMessage": "Trạng thái"
+  },
+  "admin.user-info.suspension-reason-value": {
+    "defaultMessage": "Lý do tạm ngưng: {reason}"
+  },
+  "admin.user-info.title": {
+    "defaultMessage": "Thông tin người dùng"
+  },
+  "admin.user-info.total-maps": {
+    "defaultMessage": "Tổng số sơ đồ"
+  },
+  "admin.user-maps-dialog.loading": {
+    "defaultMessage": "Đang tải người dùng..."
+  },
+  "admin.user-maps-dialog.no-maps": {
+    "defaultMessage": "Người dùng này không có sơ đồ nào."
+  },
+  "admin.user-maps-dialog.title": {
+    "defaultMessage": "Các sơ đồ của {name} (ID: #{id})"
+  },
+  "admin.validation.email-invalid": {
+    "defaultMessage": "Định dạng email không hợp lệ"
+  },
+  "admin.validation.email-required": {
+    "defaultMessage": "Cần nhập email"
+  },
+  "admin.validation.firstname-required": {
+    "defaultMessage": "Cần nhập tên"
+  },
+  "admin.validation.lastname-required": {
+    "defaultMessage": "Cần nhập họ"
+  },
+  "admin.validation.title-required": {
+    "defaultMessage": "Cần nhập tiêu đề"
+  },
+  "admin.view-user-maps": {
+    "defaultMessage": "Xem các sơ đồ của người dùng"
+  },
+  "admin.view-xml": {
+    "defaultMessage": "Xem XML"
+  },
+  "changepwd.confirm-password": {
+    "defaultMessage": "Xác nhận mật khẩu"
+  },
+  "changepwd.description": {
+    "defaultMessage": "Vui lòng nhập mật khẩu mới cho tài khoản của bạn."
+  },
+  "changepwd.password": {
+    "defaultMessage": "Mật khẩu"
+  },
+  "changepwd.password-match": {
+    "defaultMessage": "Mật khẩu không khớp. Vui lòng thử lại."
+  },
+  "changepwd.password-max-length": {
+    "defaultMessage": "Mật khẩu không được dài quá 39 ký tự."
+  },
+  "changepwd.password-min-length": {
+    "defaultMessage": "Mật khẩu phải có ít nhất 8 ký tự."
+  },
+  "changepwd.password-required": {
+    "defaultMessage": "Mật khẩu không được để trống."
+  },
+  "changepwd.title": {
+    "defaultMessage": "Đổi mật khẩu"
+  },
+  "common.allow-email-notifications": {
+    "defaultMessage": "Cho phép thông báo qua email"
+  },
+  "common.cancel": {
+    "defaultMessage": "Hủy"
+  },
+  "common.close": {
+    "defaultMessage": "Đóng"
+  },
+  "common.delete": {
+    "defaultMessage": "Xóa"
+  },
+  "common.delete-tag": {
+    "defaultMessage": "Xóa thẻ"
+  },
+  "common.disabled": {
+    "defaultMessage": "Đã tắt"
+  },
+  "common.email": {
+    "defaultMessage": "Địa chỉ email"
+  },
+  "common.emails": {
+    "defaultMessage": "Các địa chỉ email"
+  },
+  "common.enabled": {
+    "defaultMessage": "Đã bật"
+  },
+  "common.first-name": {
+    "defaultMessage": "Tên"
+  },
+  "common.last-name": {
+    "defaultMessage": "Họ"
+  },
+  "common.loading": {
+    "defaultMessage": "Đang tải..."
+  },
+  "common.locale": {
+    "defaultMessage": "Ngôn ngữ"
+  },
+  "common.login-form": {
+    "defaultMessage": "Biểu mẫu đăng nhập"
+  },
+  "common.logo": {
+    "defaultMessage": "Logo WiseMapping"
+  },
+  "common.maps-list": {
+    "defaultMessage": "Danh sách sơ đồ"
+  },
+  "common.na": {
+    "defaultMessage": "Không có"
+  },
+  "common.open-drawer": {
+    "defaultMessage": "Mở ngăn điều hướng"
+  },
+  "common.others": {
+    "defaultMessage": "Khác"
+  },
+  "common.refresh": {
+    "defaultMessage": "Làm mới"
+  },
+  "common.registration-form": {
+    "defaultMessage": "Biểu mẫu đăng ký"
+  },
+  "common.retry": {
+    "defaultMessage": "Thử lại"
+  },
+  "common.save": {
+    "defaultMessage": "Lưu"
+  },
+  "common.settings": {
+    "defaultMessage": "Cài đặt"
+  },
+  "common.terms-notice": {
+    "defaultMessage": "Khi tiếp tục, bạn đồng ý với <termsLink>Điều khoản dịch vụ</termsLink> và <privacyLink>Chính sách quyền riêng tư</privacyLink> của chúng tôi."
+  },
+  "common.wait": {
+    "defaultMessage": "Vui lòng chờ..."
+  },
+  "create.button": {
+    "defaultMessage": "Tạo"
+  },
+  "create.description": {
+    "defaultMessage": "Vui lòng nhập tên và mô tả của sơ đồ mới."
+  },
+  "create.title": {
+    "defaultMessage": "Tạo sơ đồ tư duy mới"
+  },
+  "deletem.count-title": {
+    "defaultMessage": "{count, plural, other {# sơ đồ sẽ bị xóa}}"
+  },
+  "deletem.more": {
+    "defaultMessage": "và {count} sơ đồ khác"
+  },
+  "dialog.close": {
+    "defaultMessage": "Đóng hộp thoại"
+  },
+  "duplicate.copy-title": {
+    "defaultMessage": "Bản sao của {title}"
+  },
+  "duplicate.title": {
+    "defaultMessage": "Nhân bản"
+  },
+  "editor.leaving": {
+    "defaultMessage": "Đang lưu các thay đổi gần nhất của bạn…"
+  },
+  "error.contact-support": {
+    "defaultMessage": "Cần trợ giúp? Hãy liên hệ với chúng tôi qua {support}"
+  },
+  "error.generic-message": {
+    "defaultMessage": "Vui lòng thử lại sau hoặc liên hệ bộ phận hỗ trợ nếu sự cố vẫn tiếp diễn."
+  },
+  "error.generic-title": {
+    "defaultMessage": "Rất tiếc, đã xảy ra lỗi."
+  },
+  "error.go-back": {
+    "defaultMessage": "Quay lại"
+  },
+  "error.go-home": {
+    "defaultMessage": "Về trang chủ"
+  },
+  "error.go-to-login": {
+    "defaultMessage": "Đăng nhập"
+  },
+  "error.invalid-map-id": {
+    "defaultMessage": "ID sơ đồ không hợp lệ"
+  },
+  "error.map-title-required": {
+    "defaultMessage": "Cần có tiêu đề sơ đồ và không được để trống"
+  },
+  "error.map-unavailable-message": {
+    "defaultMessage": "Sơ đồ tư duy này không thể hiển thị công khai vì vi phạm chính sách của trang web. Nếu cần hỗ trợ thêm, hãy liên hệ support@wisemapping.com."
+  },
+  "error.map-unavailable-title": {
+    "defaultMessage": "Sơ đồ tư duy này không thể hiển thị công khai."
+  },
+  "error.not-found-message": {
+    "defaultMessage": "Trang bạn tìm có thể đã bị gỡ, đã đổi tên hoặc tạm thời không truy cập được."
+  },
+  "error.not-found-title": {
+    "defaultMessage": "Chúng tôi không tìm thấy trang này."
+  },
+  "error.page-title": {
+    "defaultMessage": "Lỗi không mong muốn | WiseMapping"
+  },
+  "error.permission-denied-message": {
+    "defaultMessage": "Nếu bạn cho rằng mình cần có quyền truy cập, vui lòng liên hệ quản trị viên."
+  },
+  "error.permission-denied-title": {
+    "defaultMessage": "Bạn không có quyền truy cập trang này."
+  },
+  "expired.description": {
+    "defaultMessage": "Phiên làm việc hiện tại của bạn đã hết hạn. Vui lòng đăng nhập và thử lại."
+  },
+  "expired.new-tab": {
+    "defaultMessage": "Đăng nhập trong thẻ mới"
+  },
+  "expired.title": {
+    "defaultMessage": "Phiên làm việc của bạn đã hết hạn"
+  },
+  "expired.unsaved": {
+    "defaultMessage": "Các thay đổi gần nhất của bạn chỉ có trên trang này: hãy giữ trang mở. Đăng nhập trong một thẻ khác rồi quay lại đây, các thay đổi sẽ được lưu."
+  },
+  "export.desc": {
+    "defaultMessage": "Xuất sơ đồ này theo định dạng bạn muốn và bắt đầu dùng nó trong bài thuyết trình hoặc chia sẻ qua email"
+  },
+  "export.document": {
+    "defaultMessage": "Công cụ sơ đồ tư duy (WXML, MM): Xuất sơ đồ tư duy sang định dạng của các công cụ khác"
+  },
+  "export.document-label": {
+    "defaultMessage": "Tài liệu (TXT, MD): Xuất sơ đồ tư duy thành một tài liệu hoàn chỉnh, sẵn sàng để chia sẻ"
+  },
+  "export.image": {
+    "defaultMessage": "Hình ảnh (SVG, PNG, JPEG, PDF): Lấy hình ảnh sơ đồ của bạn với đầy đủ màu sắc và hình dạng."
+  },
+  "export.img-center": {
+    "defaultMessage": "Căn giữa và thu phóng cho vừa"
+  },
+  "export.title": {
+    "defaultMessage": "Xuất"
+  },
+  "export.warning": {
+    "defaultMessage": "Chỉ có thể xuất ra hình ảnh (SVG, PNG, JPEG, PDF) từ thanh công cụ của trình chỉnh sửa."
+  },
+  "footer.aboutus": {
+    "defaultMessage": "Về chúng tôi"
+  },
+  "footer.col-community": {
+    "defaultMessage": "Cộng đồng"
+  },
+  "footer.col-company": {
+    "defaultMessage": "Công ty"
+  },
+  "footer.col-support": {
+    "defaultMessage": "Hỗ trợ"
+  },
+  "footer.contactus": {
+    "defaultMessage": "Liên hệ"
+  },
+  "footer.copyright": {
+    "defaultMessage": "© {year} WiseMapping LLC"
+  },
+  "footer.donations": {
+    "defaultMessage": "Quyên góp"
+  },
+  "footer.faq": {
+    "defaultMessage": "Câu hỏi thường gặp"
+  },
+  "footer.feedback": {
+    "defaultMessage": "Góp ý"
+  },
+  "footer.news": {
+    "defaultMessage": "Tin tức"
+  },
+  "footer.opensource": {
+    "defaultMessage": "Mã nguồn mở"
+  },
+  "footer.powered-by": {
+    "defaultMessage": "Được cung cấp bởi WiseMapping"
+  },
+  "footer.privacypolicy": {
+    "defaultMessage": "Chính sách quyền riêng tư"
+  },
+  "footer.termsandconditions": {
+    "defaultMessage": "Điều khoản và điều kiện"
+  },
+  "footer.twitter": {
+    "defaultMessage": "X"
+  },
+  "forgot.desc": {
+    "defaultMessage": "Chúng tôi sẽ gửi cho bạn một email để đặt lại mật khẩu."
+  },
+  "forgot.email": {
+    "defaultMessage": "Địa chỉ email"
+  },
+  "forgot.oauth.back": {
+    "defaultMessage": "Quay lại đăng nhập"
+  },
+  "forgot.oauth.message": {
+    "defaultMessage": "Bạn không cần mật khẩu, vui lòng đăng nhập bằng Facebook hoặc Google."
+  },
+  "forgot.page-title": {
+    "defaultMessage": "Quên mật khẩu | WiseMapping"
+  },
+  "forgot.register": {
+    "defaultMessage": "Gửi liên kết khôi phục"
+  },
+  "forgot.success.desc": {
+    "defaultMessage": "Chúng tôi đã gửi liên kết đặt lại mật khẩu đến email của bạn. Liên kết sẽ hết hạn sau 1 giờ. Mật khẩu hiện tại của bạn không thay đổi cho đến khi bạn sử dụng liên kết."
+  },
+  "forgot.success.title": {
+    "defaultMessage": "Hãy kiểm tra email của bạn."
+  },
+  "forgot.title": {
+    "defaultMessage": "Đặt lại mật khẩu của bạn"
+  },
+  "forgotsuccess.page-title": {
+    "defaultMessage": "Đã khôi phục mật khẩu | WiseMapping"
+  },
+  "header.donthaveaccount": {
+    "defaultMessage": "Bạn chưa có tài khoản?"
+  },
+  "header.haveaccount": {
+    "defaultMessage": "Bạn đã có tài khoản?"
+  },
+  "help.support": {
+    "defaultMessage": "Hỗ trợ"
+  },
+  "help.take-tour": {
+    "defaultMessage": "Xem hướng dẫn"
+  },
+  "history.no-changes": {
+    "defaultMessage": "Không có thay đổi nào"
+  },
+  "import.button": {
+    "defaultMessage": "Nhập"
+  },
+  "import.description": {
+    "defaultMessage": "Bạn có thể nhập sơ đồ WiseMapping, FreeMind, Freeplane, XMind, MindManager và OPML vào danh sách sơ đồ của mình. Chọn tệp bạn muốn nhập."
+  },
+  "import.error-file": {
+    "defaultMessage": "Lỗi khi nhập {error}"
+  },
+  "import.error-unsupported-file": {
+    "defaultMessage": "Loại tệp này không được hỗ trợ. Bạn có thể nhập sơ đồ WiseMapping, FreeMind, Freeplane, XMind, MindManager và OPML."
+  },
+  "import.title": {
+    "defaultMessage": "Nhập sơ đồ tư duy có sẵn"
+  },
+  "info.basic-info": {
+    "defaultMessage": "Thông tin cơ bản"
+  },
+  "info.creation-time": {
+    "defaultMessage": "Ngày tạo"
+  },
+  "info.creator": {
+    "defaultMessage": "Người tạo"
+  },
+  "info.modified-time": {
+    "defaultMessage": "Ngày sửa đổi gần nhất"
+  },
+  "info.modified-tny": {
+    "defaultMessage": "Người sửa đổi gần nhất"
+  },
+  "info.no-description": {
+    "defaultMessage": "Không có mô tả"
+  },
+  "info.private": {
+    "defaultMessage": "Riêng tư"
+  },
+  "info.public": {
+    "defaultMessage": "Công khai"
+  },
+  "info.starred": {
+    "defaultMessage": "Đã gắn sao"
+  },
+  "info.subtitle": {
+    "defaultMessage": "Thông tin chi tiết về sơ đồ này và những người làm việc trên đó."
+  },
+  "info.title": {
+    "defaultMessage": "Thông tin"
+  },
+  "label.add-button": {
+    "defaultMessage": "Thêm nhãn"
+  },
+  "label.add-for": {
+    "defaultMessage": "Sửa nhãn cho "
+  },
+  "label.add-placeholder": {
+    "defaultMessage": "Tên nhãn"
+  },
+  "label.change-color": {
+    "defaultMessage": "Đổi màu nhãn"
+  },
+  "label.delete-description": {
+    "defaultMessage": "sẽ bị xóa, cùng với các liên kết của nó đến mọi sơ đồ hiện có. Bạn có muốn tiếp tục không?"
+  },
+  "label.delete-title": {
+    "defaultMessage": "Xác nhận xóa nhãn"
+  },
+  "label.description": {
+    "defaultMessage": "Dùng nhãn để sắp xếp các sơ đồ của bạn."
+  },
+  "label.maps-count": {
+    "defaultMessage": "{count} sơ đồ"
+  },
+  "label.title": {
+    "defaultMessage": "Thêm nhãn"
+  },
+  "language.change": {
+    "defaultMessage": "Đổi ngôn ngữ"
+  },
+  "language.help": {
+    "defaultMessage": "Giúp dịch thuật"
+  },
+  "language.help-dialog.description": {
+    "defaultMessage": "Chúng tôi cần sự giúp đỡ của bạn! Nếu bạn quan tâm, hãy gửi email cho chúng tôi theo địa chỉ {email}."
+  },
+  "language.help-dialog.title": {
+    "defaultMessage": "Hãy giúp chúng tôi hỗ trợ thêm nhiều ngôn ngữ!"
+  },
+  "login.desc": {
+    "defaultMessage": "Đăng nhập vào tài khoản của bạn"
+  },
+  "login.division": {
+    "defaultMessage": "hoặc"
+  },
+  "login.email": {
+    "defaultMessage": "Địa chỉ email"
+  },
+  "login.error": {
+    "defaultMessage": "Địa chỉ email hoặc mật khẩu bạn nhập không đúng."
+  },
+  "login.facebook.button": {
+    "defaultMessage": "Đăng nhập bằng Facebook"
+  },
+  "login.forgotpwd": {
+    "defaultMessage": "Quên mật khẩu?"
+  },
+  "login.generic-error": {
+    "defaultMessage": "Đã xảy ra lỗi khi xác thực. Vui lòng thử lại."
+  },
+  "login.google.button": {
+    "defaultMessage": "Đăng nhập bằng Google"
+  },
+  "login.oauth-error": {
+    "defaultMessage": "Xác thực OAuth không thành công. Vui lòng thử lại hoặc dùng cách đăng nhập khác."
+  },
+  "login.oidc.button": {
+    "defaultMessage": "Đăng nhập bằng {provider}"
+  },
+  "login.page-title": {
+    "defaultMessage": "Đăng nhập | WiseMapping"
+  },
+  "login.password": {
+    "defaultMessage": "Mật khẩu"
+  },
+  "login.server-error": {
+    "defaultMessage": "Đã xảy ra lỗi không mong muốn. Vui lòng thử lại sau."
+  },
+  "login.shared-map-notice": {
+    "defaultMessage": "Một sơ đồ tư duy đã được chia sẻ với bạn. Vui lòng đăng nhập để truy cập. Bạn chưa có tài khoản? Hãy đăng ký miễn phí hoặc dùng tài khoản Google/Facebook của bạn."
+  },
+  "login.shared-map-notice.signin-only": {
+    "defaultMessage": "Một sơ đồ tư duy đã được chia sẻ với bạn. Vui lòng đăng nhập để truy cập."
+  },
+  "login.signin": {
+    "defaultMessage": "Đăng nhập"
+  },
+  "login.signup": {
+    "defaultMessage": "Đăng ký"
+  },
+  "login.title": {
+    "defaultMessage": "Chào mừng"
+  },
+  "map.actions": {
+    "defaultMessage": "Thao tác"
+  },
+  "map.creator": {
+    "defaultMessage": "Người tạo"
+  },
+  "map.delete-selected": {
+    "defaultMessage": "Xóa mục đã chọn"
+  },
+  "map.labels": {
+    "defaultMessage": "Nhãn"
+  },
+  "map.last-update": {
+    "defaultMessage": "Cập nhật gần nhất"
+  },
+  "map.more-actions": {
+    "defaultMessage": "Thao tác khác"
+  },
+  "map.name": {
+    "defaultMessage": "Tên"
+  },
+  "map.tooltip-add": {
+    "defaultMessage": "Thêm nhãn cho mục đã chọn"
+  },
+  "maps-tour.close": {
+    "defaultMessage": "Đóng phần hướng dẫn"
+  },
+  "maps-tour.create.description": {
+    "defaultMessage": "Bắt đầu một sơ đồ tư duy mới tại đây. Đặt tên cho nó và nó sẽ mở trong trình chỉnh sửa."
+  },
+  "maps-tour.create.title": {
+    "defaultMessage": "Tạo sơ đồ"
+  },
+  "maps-tour.done": {
+    "defaultMessage": "Xong"
+  },
+  "maps-tour.filters.description": {
+    "defaultMessage": "Chỉ hiển thị sơ đồ của riêng bạn, sơ đồ đã gắn sao, sơ đồ được chia sẻ với bạn hoặc sơ đồ công khai, và sắp xếp chúng bằng nhãn."
+  },
+  "maps-tour.filters.title": {
+    "defaultMessage": "Tìm sơ đồ của bạn"
+  },
+  "maps-tour.help.description": {
+    "defaultMessage": "Tìm hỗ trợ tại đây và xem lại phần hướng dẫn này bất cứ khi nào bạn muốn."
+  },
+  "maps-tour.help.title": {
+    "defaultMessage": "Cần trợ giúp?"
+  },
+  "maps-tour.import.description": {
+    "defaultMessage": "Đưa vào các sơ đồ được tạo bằng công cụ khác như FreeMind, MindManager, XMind hoặc dàn ý OPML."
+  },
+  "maps-tour.import.title": {
+    "defaultMessage": "Nhập sơ đồ của bạn"
+  },
+  "maps-tour.list.description": {
+    "defaultMessage": "Các sơ đồ của bạn được liệt kê tại đây. Mở một sơ đồ để chỉnh sửa, hoặc dùng trình đơn của nó để chia sẻ, nhân bản, gắn nhãn hoặc xuất."
+  },
+  "maps-tour.list.title": {
+    "defaultMessage": "Sơ đồ của bạn"
+  },
+  "maps-tour.next": {
+    "defaultMessage": "Tiếp"
+  },
+  "maps-tour.previous": {
+    "defaultMessage": "Quay lại"
+  },
+  "maps-tour.progress": {
+    "defaultMessage": "{current}/{total}"
+  },
+  "maps.auth-required-default-message": {
+    "defaultMessage": "Bạn cần đăng nhập để xem các sơ đồ của mình."
+  },
+  "maps.auth-required-heading": {
+    "defaultMessage": "Đăng nhập để truy cập các sơ đồ của bạn"
+  },
+  "maps.auth-required-login": {
+    "defaultMessage": "Đến trang đăng nhập"
+  },
+  "maps.auth-required-title": {
+    "defaultMessage": "Cần đăng nhập | WiseMapping"
+  },
+  "maps.choose-file": {
+    "defaultMessage": "Chọn tệp"
+  },
+  "maps.copilot-button": {
+    "defaultMessage": "Trợ lý AI Copilot"
+  },
+  "maps.copilot-deprecated": {
+    "defaultMessage": "AI Copilot cho ChatGPT đã ngừng hoạt động. Chúng tôi đang phát triển công cụ thay thế: một tích hợp MCP để tạo sơ đồ từ trợ lý AI của bạn, sắp ra mắt."
+  },
+  "maps.copilot-dialog.continue": {
+    "defaultMessage": "Mở Copilot"
+  },
+  "maps.copilot-dialog.description": {
+    "defaultMessage": "AI Copilot dùng ChatGPT là trợ lý động não giúp biến yêu cầu của bạn thành sơ đồ tư duy có cấu trúc. Chúng tôi sẽ mở nó trong thẻ mới để bạn mở rộng ý tưởng, tạo chủ đề và đưa những ý hay nhất trở lại WiseMapping."
+  },
+  "maps.copilot-dialog.title": {
+    "defaultMessage": "Copilot sơ đồ tư duy dùng ChatGPT"
+  },
+  "maps.copilot-tooltip": {
+    "defaultMessage": "Bắt đầu một sơ đồ tư duy với AI Copilot dùng ChatGPT"
+  },
+  "maps.create-tooltip": {
+    "defaultMessage": "Tạo sơ đồ tư duy mới"
+  },
+  "maps.empty-result": {
+    "defaultMessage": "Không tìm thấy sơ đồ tư duy nào phù hợp với bộ lọc hiện tại."
+  },
+  "maps.import-desc": {
+    "defaultMessage": "Nhập từ công cụ khác"
+  },
+  "maps.load-error": {
+    "defaultMessage": "Không thể tải các sơ đồ của bạn. Vui lòng thử lại sau."
+  },
+  "maps.modified-by-desc": {
+    "defaultMessage": "Được {by} sửa đổi vào {on}"
+  },
+  "maps.nav-all": {
+    "defaultMessage": "Tất cả"
+  },
+  "maps.nav-onwned": {
+    "defaultMessage": "Sơ đồ của tôi"
+  },
+  "maps.nav-public": {
+    "defaultMessage": "Công khai"
+  },
+  "maps.nav-shared": {
+    "defaultMessage": "Được chia sẻ với tôi"
+  },
+  "maps.nav-starred": {
+    "defaultMessage": "Đã gắn sao"
+  },
+  "maps.page-title": {
+    "defaultMessage": "Sơ đồ của tôi | WiseMapping"
+  },
+  "maps.revert": {
+    "defaultMessage": "Khôi phục"
+  },
+  "maps.search-action": {
+    "defaultMessage": "Tìm kiếm..."
+  },
+  "maps.search-label": {
+    "defaultMessage": "Tìm sơ đồ"
+  },
+  "maps.select-all": {
+    "defaultMessage": "Chọn tất cả"
+  },
+  "maps.select-map": {
+    "defaultMessage": "Chọn {title}"
+  },
+  "maps.sorted-ascending": {
+    "defaultMessage": "sắp xếp tăng dần"
+  },
+  "maps.sorted-descending": {
+    "defaultMessage": "sắp xếp giảm dần"
+  },
+  "maps.tooltip-open": {
+    "defaultMessage": "Mở để chỉnh sửa"
+  },
+  "maps.tooltip-starred": {
+    "defaultMessage": "Đã gắn sao"
+  },
+  "maps.view": {
+    "defaultMessage": "Xem"
+  },
+  "menu.account": {
+    "defaultMessage": "Tài khoản"
+  },
+  "menu.admin-console": {
+    "defaultMessage": "Bảng điều khiển quản trị"
+  },
+  "menu.change-password": {
+    "defaultMessage": "Đổi mật khẩu"
+  },
+  "menu.signout": {
+    "defaultMessage": "Đăng xuất"
+  },
+  "oauth.error": {
+    "defaultMessage": "Lỗi OAuth: {error}"
+  },
+  "oauth.missing-code": {
+    "defaultMessage": "Phản hồi đăng nhập không có mã hoặc token."
+  },
+  "registation.success-title": {
+    "defaultMessage": "Đăng ký thành công | WiseMapping"
+  },
+  "registration.callback.back": {
+    "defaultMessage": "Quay lại đăng nhập"
+  },
+  "registration.callback.confirm-signin.account": {
+    "defaultMessage": "Bạn sắp đăng nhập vào WiseMapping bằng {provider} với tài khoản {email}. Chỉ tiếp tục nếu chính bạn đã bắt đầu lần đăng nhập này."
+  },
+  "registration.callback.confirm-signin.description": {
+    "defaultMessage": "Bạn sắp đăng nhập vào WiseMapping bằng {provider}. Chỉ tiếp tục nếu chính bạn đã bắt đầu lần đăng nhập này."
+  },
+  "registration.callback.confirm-signin.title": {
+    "defaultMessage": "Tiếp tục đăng nhập?"
+  },
+  "registration.callback.confirm.description": {
+    "defaultMessage": "Trước đây đã có tài khoản đăng ký bằng email này. Bạn có muốn liên kết tài khoản {provider} của mình với tài khoản WiseMapping đó không?"
+  },
+  "registration.callback.confirm.title": {
+    "defaultMessage": "Xác nhận"
+  },
+  "registration.callback.continue": {
+    "defaultMessage": "Tiếp tục"
+  },
+  "registration.callback.invalid": {
+    "defaultMessage": "Liên kết đăng nhập này không hợp lệ. Vui lòng đăng nhập lại."
+  },
+  "registration.callback.sync": {
+    "defaultMessage": "Đồng bộ tài khoản"
+  },
+  "registration.callback.sync-not-active": {
+    "defaultMessage": "Không thể liên kết tài khoản {provider} của bạn vì tài khoản WiseMapping dùng email này chưa được kích hoạt. Nếu bạn đã đăng ký bằng mật khẩu, hãy mở liên kết kích hoạt chúng tôi đã gửi qua email, rồi đăng nhập lại bằng {provider}."
+  },
+  "registration.callback.waiting.description": {
+    "defaultMessage": "Vui lòng chờ trong khi chúng tôi xác minh danh tính của bạn"
+  },
+  "registration.callback.waiting.title": {
+    "defaultMessage": "Đang hoàn tất..."
+  },
+  "registration.desc": {
+    "defaultMessage": "Đăng ký miễn phí và chỉ mất một chút thời gian "
+  },
+  "registration.division": {
+    "defaultMessage": "hoặc"
+  },
+  "registration.email": {
+    "defaultMessage": "Địa chỉ email"
+  },
+  "registration.error.title": {
+    "defaultMessage": "Đăng ký không thành công"
+  },
+  "registration.facebook.button": {
+    "defaultMessage": "Đăng ký bằng Facebook"
+  },
+  "registration.firstname": {
+    "defaultMessage": "Tên"
+  },
+  "registration.form-legend": {
+    "defaultMessage": "Thông tin tài khoản"
+  },
+  "registration.google.button": {
+    "defaultMessage": "Đăng ký bằng Google"
+  },
+  "registration.lastname": {
+    "defaultMessage": "Họ"
+  },
+  "registration.oidc.button": {
+    "defaultMessage": "Đăng ký bằng {provider}"
+  },
+  "registration.page-title": {
+    "defaultMessage": "Đăng ký | WiseMapping"
+  },
+  "registration.password": {
+    "defaultMessage": "Mật khẩu"
+  },
+  "registration.recaptcha-notice": {
+    "defaultMessage": "Trang web này được bảo vệ bởi reCAPTCHA và áp dụng <privacyLink>Chính sách quyền riêng tư</privacyLink> cùng <termsLink>Điều khoản dịch vụ</termsLink> của Google."
+  },
+  "registration.register": {
+    "defaultMessage": "Đăng ký"
+  },
+  "registration.success.already-activated": {
+    "defaultMessage": "Bạn đã kích hoạt tài khoản?"
+  },
+  "registration.success.check-spam": {
+    "defaultMessage": "Nếu không thấy email, vui lòng kiểm tra thư mục thư rác."
+  },
+  "registration.success.email-sent": {
+    "defaultMessage": "Chúng tôi đã gửi email kích hoạt đến hộp thư của bạn. Vui lòng kiểm tra email và nhấp vào liên kết để kích hoạt tài khoản."
+  },
+  "registration.success.title": {
+    "defaultMessage": "Đăng ký thành công!"
+  },
+  "registration.title": {
+    "defaultMessage": "Trở thành thành viên"
+  },
+  "rename.description": {
+    "defaultMessage": "Vui lòng nhập tên và mô tả mới của sơ đồ."
+  },
+  "rename.title": {
+    "defaultMessage": "Đổi tên"
+  },
+  "reset-password.confirm-password": {
+    "defaultMessage": "Xác nhận mật khẩu mới"
+  },
+  "reset-password.desc": {
+    "defaultMessage": "Nhập mật khẩu mới của bạn bên dưới."
+  },
+  "reset-password.invalid-link": {
+    "defaultMessage": "Liên kết đặt lại mật khẩu không hợp lệ. Vui lòng yêu cầu liên kết mới."
+  },
+  "reset-password.mismatch": {
+    "defaultMessage": "Mật khẩu không khớp."
+  },
+  "reset-password.page-title": {
+    "defaultMessage": "Đặt lại mật khẩu | WiseMapping"
+  },
+  "reset-password.password": {
+    "defaultMessage": "Mật khẩu mới"
+  },
+  "reset-password.request-new": {
+    "defaultMessage": "Yêu cầu liên kết mới"
+  },
+  "reset-password.submit": {
+    "defaultMessage": "Đặt mật khẩu mới"
+  },
+  "reset-password.title": {
+    "defaultMessage": "Đặt mật khẩu mới"
+  },
+  "reset-password.too-long": {
+    "defaultMessage": "Mật khẩu phải có ít hơn 40 ký tự."
+  },
+  "reset-password.too-short": {
+    "defaultMessage": "Mật khẩu phải có ít nhất 8 ký tự."
+  },
+  "role.editor": {
+    "defaultMessage": "Người chỉnh sửa"
+  },
+  "role.owner": {
+    "defaultMessage": "Chủ sở hữu"
+  },
+  "role.viewer": {
+    "defaultMessage": "Người xem"
+  },
+  "seo.activation.description": {
+    "defaultMessage": "Kích hoạt tài khoản WiseMapping để bắt đầu tạo sơ đồ tư duy, sắp xếp ý tưởng và cộng tác với người khác. Hoàn tất thiết lập tài khoản chỉ trong vài giây."
+  },
+  "seo.forgot-password-success.description": {
+    "defaultMessage": "Email khôi phục mật khẩu đã được gửi đến hộp thư của bạn. Hãy kiểm tra email để đặt lại mật khẩu WiseMapping và truy cập lại các sơ đồ tư duy."
+  },
+  "seo.forgot-password.description": {
+    "defaultMessage": "Đặt lại mật khẩu tài khoản WiseMapping. Nhập địa chỉ email và chúng tôi sẽ gửi cho bạn liên kết khôi phục mật khẩu."
+  },
+  "seo.login.description": {
+    "defaultMessage": "Đăng nhập vào tài khoản WiseMapping để truy cập các sơ đồ tư duy, tạo sơ đồ mới và cộng tác với người khác. Công cụ vẽ sơ đồ tư duy trực tuyến miễn phí."
+  },
+  "seo.maps.description": {
+    "defaultMessage": "Truy cập và quản lý các sơ đồ tư duy của bạn trong WiseMapping. Tạo, chỉnh sửa, chia sẻ và cộng tác trên các dự án tư duy trực quan. Sắp xếp ý tưởng với công cụ sơ đồ tư duy mạnh mẽ của chúng tôi."
+  },
+  "seo.maps.title": {
+    "defaultMessage": "Sơ đồ của tôi | WiseMapping"
+  },
+  "seo.registration-success.description": {
+    "defaultMessage": "Bạn đã đăng ký tài khoản WiseMapping thành công. Hãy kiểm tra email để lấy liên kết kích hoạt, hoàn tất thiết lập tài khoản và bắt đầu tạo sơ đồ tư duy."
+  },
+  "seo.registration-success.title": {
+    "defaultMessage": "Đăng ký thành công | WiseMapping"
+  },
+  "seo.registration.description": {
+    "defaultMessage": "Tạo tài khoản WiseMapping miễn phí để bắt đầu tạo sơ đồ tư duy, sắp xếp ý tưởng và cộng tác với người khác. Tham gia cùng hàng nghìn người dùng trên toàn thế giới."
+  },
+  "seo.reset-password.description": {
+    "defaultMessage": "Đặt mật khẩu mới cho tài khoản WiseMapping của bạn."
+  },
+  "share.access-link": {
+    "defaultMessage": "Bất kỳ ai có liên kết"
+  },
+  "share.access-link-help": {
+    "defaultMessage": "Bất kỳ ai có liên kết đều có thể xem sơ đồ mà không cần đăng nhập."
+  },
+  "share.access-restricted": {
+    "defaultMessage": "Hạn chế"
+  },
+  "share.access-restricted-help": {
+    "defaultMessage": "Chỉ những người có quyền truy cập mới có thể mở sơ đồ."
+  },
+  "share.access-title": {
+    "defaultMessage": "Quyền truy cập chung"
+  },
+  "share.add-button": {
+    "defaultMessage": "Chia sẻ"
+  },
+  "share.add-message": {
+    "defaultMessage": "Tùy chỉnh lời nhắn chia sẻ"
+  },
+  "share.adding-button": {
+    "defaultMessage": "Đang chia sẻ..."
+  },
+  "share.can-edit": {
+    "defaultMessage": "Có thể chỉnh sửa"
+  },
+  "share.copied": {
+    "defaultMessage": "Đã sao chép vào bộ nhớ tạm!"
+  },
+  "share.delete": {
+    "defaultMessage": "Xóa cộng tác viên"
+  },
+  "share.delete-description": {
+    "defaultMessage": "Thêm cộng tác viên. Họ sẽ nhận được email ngay để cùng chỉnh sửa."
+  },
+  "share.delete-title": {
+    "defaultMessage": "Chia sẻ với mọi người"
+  },
+  "share.emails-placeholder": {
+    "defaultMessage": "Thêm người bằng email, phân tách bằng dấu phẩy"
+  },
+  "share.embed": {
+    "defaultMessage": "Nhúng"
+  },
+  "share.embed-msg": {
+    "defaultMessage": "Nhấp vào mã bên dưới để sao chép vào bộ nhớ tạm:"
+  },
+  "share.link": {
+    "defaultMessage": "Liên kết"
+  },
+  "share.link-msg": {
+    "defaultMessage": "Nhấp vào liên kết bên dưới để sao chép vào bộ nhớ tạm:"
+  },
+  "share.message": {
+    "defaultMessage": "Lời nhắn"
+  },
+  "share.people-with-access": {
+    "defaultMessage": "Những người có quyền truy cập"
+  },
+  "theme.dark": {
+    "defaultMessage": "Tối"
+  },
+  "theme.light": {
+    "defaultMessage": "Sáng"
+  },
+  "theme.toggle": {
+    "defaultMessage": "Chuyển giao diện sáng/tối"
+  },
+  "validation.title-required": {
+    "defaultMessage": "Cần nhập tiêu đề"
+  },
+  "welcome-map.anyone": {
+    "defaultMessage": "Cho phép bất kỳ ai có liên kết xem"
+  },
+  "welcome-map.center": {
+    "defaultMessage": "Chào mừng đến với WiseMapping"
+  },
+  "welcome-map.child": {
+    "defaultMessage": "Nhấn Tab để thêm chủ đề bên dưới"
+  },
+  "welcome-map.colors": {
+    "defaultMessage": "Giao diện, màu sắc và hình dạng"
+  },
+  "welcome-map.drag": {
+    "defaultMessage": "Kéo một chủ đề để di chuyển"
+  },
+  "welcome-map.edit": {
+    "defaultMessage": "Nhấp đúp vào chủ đề để chỉnh sửa"
+  },
+  "welcome-map.embed": {
+    "defaultMessage": "Nhúng vào trang web của bạn"
+  },
+  "welcome-map.export": {
+    "defaultMessage": "Xuất ra PDF, hình ảnh hoặc Markdown"
+  },
+  "welcome-map.files": {
+    "defaultMessage": "Nhập vào, xuất ra"
+  },
+  "welcome-map.find": {
+    "defaultMessage": "Tìm bất kỳ chủ đề nào (Ctrl/⌘ + F)"
+  },
+  "welcome-map.history": {
+    "defaultMessage": "Quay lại phiên bản trước đó"
+  },
+  "welcome-map.icons": {
+    "defaultMessage": "Biểu tượng và biểu tượng cảm xúc"
+  },
+  "welcome-map.import": {
+    "defaultMessage": "Nhập từ XMind, FreeMind hoặc MindManager"
+  },
+  "welcome-map.invite": {
+    "defaultMessage": "Mời mọi người cùng chỉnh sửa trực tiếp"
+  },
+  "welcome-map.layout": {
+    "defaultMessage": "Bố cục sơ đồ, cây hoặc danh sách"
+  },
+  "welcome-map.link": {
+    "defaultMessage": "Liên kết trang web và sơ đồ khác"
+  },
+  "welcome-map.note": {
+    "defaultMessage": "Thêm ghi chú"
+  },
+  "welcome-map.note-format": {
+    "defaultMessage": "Chữ đậm, chữ nghiêng và danh sách"
+  },
+  "welcome-map.note-links": {
+    "defaultMessage": "Liên kết đến trang web"
+  },
+  "welcome-map.note-text": {
+    "defaultMessage": "Đưa phần chi tiết vào ghi chú để sơ đồ luôn dễ đọc. Ghi chú có thể có:"
+  },
+  "welcome-map.open": {
+    "defaultMessage": "Mở sơ đồ đầu tiên của bạn"
+  },
+  "welcome-map.outline": {
+    "defaultMessage": "Chỉnh sửa dưới dạng dàn ý (Ctrl/⌘ + O)"
+  },
+  "welcome-map.plan": {
+    "defaultMessage": "Lập kế hoạch công việc"
+  },
+  "welcome-map.present": {
+    "defaultMessage": "Trình chiếu toàn màn hình"
+  },
+  "welcome-map.priority": {
+    "defaultMessage": "Đặt mức ưu tiên và ngày đến hạn"
+  },
+  "welcome-map.progress": {
+    "defaultMessage": "Xem tiến độ của cả một nhánh"
+  },
+  "welcome-map.share": {
+    "defaultMessage": "Làm việc cùng nhau"
+  },
+  "welcome-map.sibling": {
+    "defaultMessage": "Nhấn Enter để thêm chủ đề bên cạnh"
+  },
+  "welcome-map.start": {
+    "defaultMessage": "Bắt đầu tại đây"
+  },
+  "welcome-map.style": {
+    "defaultMessage": "Tạo phong cách riêng"
+  },
+  "welcome-map.tasks": {
+    "defaultMessage": "Biến chủ đề thành công việc"
+  },
+  "welcome-map.view": {
+    "defaultMessage": "Xem theo cách của bạn"
+  }
+}

@@ -1,0 +1,1088 @@
+{
+  "action.accept": {
+    "defaultMessage": "Chấp nhận"
+  },
+  "action.delete": {
+    "defaultMessage": "Xóa"
+  },
+  "appbar.back-to-map-list": {
+    "defaultMessage": "Quay lại danh sách sơ đồ"
+  },
+  "appbar.button-signup": {
+    "defaultMessage": "Đăng ký"
+  },
+  "appbar.error-saving-title": {
+    "defaultMessage": "Lỗi khi lưu"
+  },
+  "appbar.logo-aria-label": {
+    "defaultMessage": "Logo WiseMapping"
+  },
+  "appbar.shared-button": {
+    "defaultMessage": "Chia sẻ"
+  },
+  "appbar.title-not-renamed": {
+    "defaultMessage": "Không thể đổi tên sơ đồ tư duy. Hãy thử lại sau."
+  },
+  "appbar.title-renamed": {
+    "defaultMessage": "Đã đổi tên sơ đồ tư duy"
+  },
+  "appbar.tooltip-change-layout": {
+    "defaultMessage": "Đổi bố cục"
+  },
+  "appbar.tooltip-export": {
+    "defaultMessage": "Xuất"
+  },
+  "appbar.tooltip-history": {
+    "defaultMessage": "Lịch sử thay đổi"
+  },
+  "appbar.tooltip-info": {
+    "defaultMessage": "Thông tin"
+  },
+  "appbar.tooltip-print": {
+    "defaultMessage": "In"
+  },
+  "appbar.tooltip-redo": {
+    "defaultMessage": "Làm lại"
+  },
+  "appbar.tooltip-rename": {
+    "defaultMessage": "Đổi tên"
+  },
+  "appbar.tooltip-shared": {
+    "defaultMessage": "Chia sẻ để cộng tác"
+  },
+  "appbar.tooltip-signup": {
+    "defaultMessage": "Đăng ký"
+  },
+  "appbar.tooltip-starred": {
+    "defaultMessage": "Đã gắn sao"
+  },
+  "appbar.tooltip-theme": {
+    "defaultMessage": "Chủ đề giao diện"
+  },
+  "appbar.tooltip-theme-toggle": {
+    "defaultMessage": "Chuyển giao diện sáng/tối"
+  },
+  "appbar.tooltip-undo": {
+    "defaultMessage": "Hoàn tác"
+  },
+  "canvas-style.background-color": {
+    "defaultMessage": "Màu nền"
+  },
+  "canvas-style.background-style": {
+    "defaultMessage": "Kiểu nền"
+  },
+  "canvas-style.grid-color": {
+    "defaultMessage": "Màu lưới"
+  },
+  "canvas-style.grid-size-l": {
+    "defaultMessage": "Lớn"
+  },
+  "canvas-style.grid-size-m": {
+    "defaultMessage": "Vừa"
+  },
+  "canvas-style.grid-size-s": {
+    "defaultMessage": "Nhỏ"
+  },
+  "canvas-style.grid-size-xl": {
+    "defaultMessage": "Rất lớn"
+  },
+  "canvas-style.grid-size-xs": {
+    "defaultMessage": "Rất nhỏ"
+  },
+  "canvas-style.grid-style": {
+    "defaultMessage": "Kích thước lưới"
+  },
+  "canvas-style.pattern-default-tooltip": {
+    "defaultMessage": "Mặc định - Mọi kiểu dáng được chọn tự động theo giao diện"
+  },
+  "canvas-style.pattern-dots": {
+    "defaultMessage": "Chấm"
+  },
+  "canvas-style.pattern-grid": {
+    "defaultMessage": "Đường lưới"
+  },
+  "canvas-style.pattern-solid": {
+    "defaultMessage": "Màu đồng nhất"
+  },
+  "canvas-style.tab-color": {
+    "defaultMessage": "Màu sắc"
+  },
+  "canvas-style.tab-grid": {
+    "defaultMessage": "Màu lưới"
+  },
+  "collaboration.became-editor": {
+    "defaultMessage": "Không còn ai khác đang chỉnh sửa, nên giờ bạn có thể chỉnh sửa sơ đồ này."
+  },
+  "collaboration.change-not-allowed": {
+    "defaultMessage": "Thay đổi gần nhất của bạn đã bị hoàn tác: nội dung đó không được phép có trong sơ đồ."
+  },
+  "collaboration.change-not-permitted": {
+    "defaultMessage": "Thay đổi gần nhất của bạn đã bị hoàn tác: bạn không còn quyền chỉnh sửa sơ đồ này."
+  },
+  "collaboration.change-too-large": {
+    "defaultMessage": "Thay đổi gần nhất của bạn đã bị hoàn tác: thay đổi quá lớn trong khi người khác đang mở sơ đồ."
+  },
+  "collaboration.change-undone": {
+    "defaultMessage": "Thay đổi gần nhất của bạn đã bị hoàn tác: có người khác đang thay đổi cùng phần đó của sơ đồ."
+  },
+  "collaboration.editing": {
+    "defaultMessage": "Đang chỉnh sửa"
+  },
+  "collaboration.is-editing-view": {
+    "defaultMessage": "{name} đang chỉnh sửa. Các thay đổi sẽ hiển thị ở đây ngay khi được thực hiện."
+  },
+  "collaboration.is-editing-wait": {
+    "defaultMessage": "{name} đang chỉnh sửa. Mỗi lúc chỉ một người có thể chỉnh sửa, nên bạn có thể chỉnh sửa khi họ rời đi."
+  },
+  "collaboration.joined": {
+    "defaultMessage": "{name} đã tham gia"
+  },
+  "collaboration.joined-together": {
+    "defaultMessage": "{count, plural, other {# người đã tham gia}}"
+  },
+  "collaboration.left": {
+    "defaultMessage": "{name} đã rời đi"
+  },
+  "collaboration.left-together": {
+    "defaultMessage": "{count, plural, other {# người đã rời đi}}"
+  },
+  "collaboration.left-wait": {
+    "defaultMessage": "{name} đã rời đi. Nếu họ không quay lại, bạn có thể chỉnh sửa sau vài giây."
+  },
+  "collaboration.load-latest": {
+    "defaultMessage": "Tải phiên bản mới nhất"
+  },
+  "collaboration.nobody": {
+    "defaultMessage": "Không có ai đang chỉnh sửa"
+  },
+  "collaboration.outdated": {
+    "defaultMessage": "Có người khác đã thay đổi sơ đồ. Các thay đổi gần nhất của bạn chưa được lưu."
+  },
+  "collaboration.outdated-by": {
+    "defaultMessage": "{name} đang chỉnh sửa. Các thay đổi gần nhất của bạn chưa được lưu."
+  },
+  "collaboration.outdated-viewer": {
+    "defaultMessage": "Giờ bạn chỉ có thể xem sơ đồ này. Các thay đổi gần nhất của bạn chưa được lưu."
+  },
+  "collaboration.people": {
+    "defaultMessage": "Những người trong sơ đồ này"
+  },
+  "collaboration.show-everybody": {
+    "defaultMessage": "Hiển thị tất cả mọi người"
+  },
+  "collaboration.start-editing": {
+    "defaultMessage": "Bắt đầu chỉnh sửa"
+  },
+  "collaboration.viewing": {
+    "defaultMessage": "Đang xem"
+  },
+  "collaboration.viewing-shared": {
+    "defaultMessage": "Bạn có thể xem sơ đồ này. Các thay đổi sẽ hiển thị ở đây ngay khi được thực hiện."
+  },
+  "collaboration.you": {
+    "defaultMessage": "{name} (bạn)"
+  },
+  "color-picker.color": {
+    "defaultMessage": "Màu"
+  },
+  "color-picker.default-color": {
+    "defaultMessage": "Màu mặc định"
+  },
+  "common.close": {
+    "defaultMessage": "Đóng"
+  },
+  "creator-info-pane.creator": {
+    "defaultMessage": "Người tạo"
+  },
+  "creator-info-pane.description": {
+    "defaultMessage": "Mô tả"
+  },
+  "editor-panel.font-family-default": {
+    "defaultMessage": "Mặc định"
+  },
+  "editor-panel.font-family-mixed": {
+    "defaultMessage": "Nhiều phông chữ"
+  },
+  "editor-panel.link-panel-title": {
+    "defaultMessage": "Liên kết"
+  },
+  "editor-panel.note-panel-title": {
+    "defaultMessage": "Ghi chú"
+  },
+  "editor-panel.tooltip-add-icon": {
+    "defaultMessage": "Thêm biểu tượng"
+  },
+  "editor-panel.tooltip-add-link": {
+    "defaultMessage": "Thêm liên kết"
+  },
+  "editor-panel.tooltip-add-note": {
+    "defaultMessage": "Thêm ghi chú"
+  },
+  "editor-panel.tooltip-add-relationship": {
+    "defaultMessage": "Thêm mối quan hệ"
+  },
+  "editor-panel.tooltip-add-topic-image": {
+    "defaultMessage": "Thêm hình ảnh cho chủ đề"
+  },
+  "editor-panel.tooltip-canvas-style": {
+    "defaultMessage": "Nền"
+  },
+  "editor-panel.tooltip-relationship-style": {
+    "defaultMessage": "Kiểu mối quan hệ"
+  },
+  "editor-panel.tooltip-task": {
+    "defaultMessage": "Công việc"
+  },
+  "editor-panel.tooltip-topic-font-style": {
+    "defaultMessage": "Kiểu chữ"
+  },
+  "editor-panel.tooltip-unified-styling": {
+    "defaultMessage": "Định dạng chủ đề và đường nối"
+  },
+  "editor-tour.add-topics.description": {
+    "defaultMessage": "Khi đang chọn một chủ đề, nhấn Tab để thêm chủ đề con và Enter để thêm chủ đề cùng cấp. Dùng các phím mũi tên để di chuyển giữa các chủ đề, và kéo một chủ đề để di chuyển nó."
+  },
+  "editor-tour.add-topics.title": {
+    "defaultMessage": "Thêm ý tưởng của bạn"
+  },
+  "editor-tour.central-topic.description": {
+    "defaultMessage": "Mọi sơ đồ đều phát triển từ chủ đề này. Chọn nó và bắt đầu gõ để đổi tên, hoặc nhấp đúp để sửa nội dung."
+  },
+  "editor-tour.central-topic.title": {
+    "defaultMessage": "Ý tưởng trung tâm của bạn"
+  },
+  "editor-tour.close": {
+    "defaultMessage": "Đóng phần hướng dẫn"
+  },
+  "editor-tour.done": {
+    "defaultMessage": "Xong"
+  },
+  "editor-tour.export.description": {
+    "defaultMessage": "Tải sơ đồ xuống dưới dạng hình ảnh hoặc PDF, tài liệu văn bản hoặc Markdown, hoặc một định dạng mà các công cụ sơ đồ tư duy khác mở được."
+  },
+  "editor-tour.export.title": {
+    "defaultMessage": "Xuất sơ đồ của bạn"
+  },
+  "editor-tour.formatting.description": {
+    "defaultMessage": "Thay đổi màu sắc, hình dạng và phông chữ của các chủ đề đã chọn, đồng thời thêm biểu tượng, hình ảnh, ghi chú, liên kết và mối quan hệ."
+  },
+  "editor-tour.formatting.title": {
+    "defaultMessage": "Định dạng và làm phong phú chủ đề"
+  },
+  "editor-tour.layout.description": {
+    "defaultMessage": "Hiển thị sơ đồ dưới dạng sơ đồ tư duy, cây hoặc danh sách. Bạn có thể chuyển đổi bất cứ lúc nào mà các chủ đề vẫn giữ nguyên."
+  },
+  "editor-tour.layout.title": {
+    "defaultMessage": "Chọn bố cục"
+  },
+  "editor-tour.next": {
+    "defaultMessage": "Tiếp"
+  },
+  "editor-tour.previous": {
+    "defaultMessage": "Quay lại"
+  },
+  "editor-tour.progress": {
+    "defaultMessage": "{current}/{total}"
+  },
+  "editor-tour.share.description": {
+    "defaultMessage": "Mời mọi người xem hoặc chỉnh sửa sơ đồ của bạn, hoặc cho phép bất kỳ ai có liên kết xem nó. Ngay bên cạnh, bạn cũng có thể in sơ đồ."
+  },
+  "editor-tour.share.title": {
+    "defaultMessage": "Chia sẻ sơ đồ của bạn"
+  },
+  "editor-tour.visualization.description": {
+    "defaultMessage": "Phóng to hoặc thu nhỏ, tìm một chủ đề, mở rộng hoặc thu gọn các nhánh, và trình bày sơ đồ dưới dạng trang chiếu. Nút bàn phím liệt kê mọi phím tắt."
+  },
+  "editor-tour.visualization.title": {
+    "defaultMessage": "Làm quen với giao diện"
+  },
+  "editor.edit-description-mobile": {
+    "defaultMessage": "Trên thiết bị di động, khả năng chỉnh sửa sơ đồ tư duy bị giới hạn. Hãy dùng trình duyệt trên máy tính để có đầy đủ tính năng."
+  },
+  "editor.try-welcome": {
+    "defaultMessage": "Không gian chỉnh sửa này giới thiệu một số tính năng của trình chỉnh sửa sơ đồ tư duy!"
+  },
+  "editor.try-welcome-description": {
+    "defaultMessage": "Đăng ký để bắt đầu tạo, chia sẻ và xuất bản miễn phí không giới hạn số sơ đồ tư duy."
+  },
+  "editor.try-welcome-description-mobile": {
+    "defaultMessage": "Đăng ký để bắt đầu tạo, chia sẻ và xuất bản miễn phí không giới hạn số sơ đồ tư duy. Trên thiết bị di động, khả năng chỉnh sửa bị giới hạn. Hãy dùng trình duyệt trên máy tính để có đầy đủ tính năng."
+  },
+  "editor.try-welcome-mobile": {
+    "defaultMessage": "Không gian chỉnh sửa này giới thiệu một số tính năng của trình chỉnh sửa sơ đồ tư duy!"
+  },
+  "emoji-picker.search-placeholder": {
+    "defaultMessage": "Tìm biểu tượng cảm xúc..."
+  },
+  "find-in-map.clear": {
+    "defaultMessage": "Xóa tìm kiếm"
+  },
+  "find-in-map.empty-state": {
+    "defaultMessage": "Không có chủ đề nào khớp với “{query}”."
+  },
+  "find-in-map.match-counter": {
+    "defaultMessage": "{current}/{total}"
+  },
+  "find-in-map.next": {
+    "defaultMessage": "Kết quả tiếp theo"
+  },
+  "find-in-map.no-results": {
+    "defaultMessage": "Không có kết quả"
+  },
+  "find-in-map.placeholder": {
+    "defaultMessage": "Tìm chủ đề..."
+  },
+  "find-in-map.previous": {
+    "defaultMessage": "Kết quả trước"
+  },
+  "icon-collection.border.dashed": {
+    "defaultMessage": "Nét đứt"
+  },
+  "icon-collection.border.default": {
+    "defaultMessage": "Mặc định"
+  },
+  "icon-collection.border.default-tooltip": {
+    "defaultMessage": "Mặc định - Màu sắc được lấy tự động theo giao diện đã chọn"
+  },
+  "icon-collection.border.dotted": {
+    "defaultMessage": "Nét chấm"
+  },
+  "icon-collection.border.solid": {
+    "defaultMessage": "Nét liền"
+  },
+  "icon-collection.connection.arc": {
+    "defaultMessage": "Cung tròn"
+  },
+  "icon-collection.connection.arc-tooltip": {
+    "defaultMessage": "Đường nối hình cung tròn - Phù hợp với bố cục tỏa tròn và dòng chảy tự nhiên"
+  },
+  "icon-collection.connection.curved-polyline": {
+    "defaultMessage": "Đường gấp khúc bo góc"
+  },
+  "icon-collection.connection.curved-polyline-tooltip": {
+    "defaultMessage": "Đường nhiều đoạn với góc bo mượt - Phù hợp nhất với bố cục có cấu trúc và đường đi rõ ràng"
+  },
+  "icon-collection.connection.default": {
+    "defaultMessage": "Mặc định"
+  },
+  "icon-collection.connection.default-tooltip": {
+    "defaultMessage": "Mặc định - Kiểu đường nối được chọn tự động theo giao diện"
+  },
+  "icon-collection.connection.heartbeat": {
+    "defaultMessage": "Nhịp tim"
+  },
+  "icon-collection.connection.heartbeat-tooltip": {
+    "defaultMessage": "Dạng sóng kiểu điện tâm đồ với các đỉnh nhọn - Phù hợp để thể hiện năng lượng, sự khẩn cấp hoặc dấu hiệu sự sống"
+  },
+  "icon-collection.connection.neuron": {
+    "defaultMessage": "Nơ-ron"
+  },
+  "icon-collection.connection.neuron-tooltip": {
+    "defaultMessage": "Đường xung tự nhiên với các nhánh tỏa ra - Lý tưởng cho khoa học, mạng nơ-ron hoặc phong cách tương lai"
+  },
+  "icon-collection.connection.simple-polyline": {
+    "defaultMessage": "Đường gấp khúc đơn giản"
+  },
+  "icon-collection.connection.simple-polyline-tooltip": {
+    "defaultMessage": "Đường nối thẳng trực tiếp - Kiểu gọn gàng, tối giản cho các mối quan hệ đơn giản"
+  },
+  "icon-collection.connection.thick-curved": {
+    "defaultMessage": "Đường cong dày"
+  },
+  "icon-collection.connection.thick-curved-tooltip": {
+    "defaultMessage": "Đường cong dày, mềm mại kiểu bezier - Phù hợp để nhấn mạnh các nhánh chính"
+  },
+  "icon-collection.connection.thin-curved": {
+    "defaultMessage": "Đường cong mảnh"
+  },
+  "icon-collection.connection.thin-curved-tooltip": {
+    "defaultMessage": "Đường cong mảnh, thanh thoát kiểu bezier - Lý tưởng cho sơ đồ tư duy chi tiết hoặc dày đặc"
+  },
+  "icon-collection.default-tooltip": {
+    "defaultMessage": "Mặc định - Mọi kiểu dáng được chọn tự động theo giao diện"
+  },
+  "icon-collection.shape.default": {
+    "defaultMessage": "Mặc định"
+  },
+  "icon-collection.shape.ellipse": {
+    "defaultMessage": "Hình elip"
+  },
+  "icon-collection.shape.line": {
+    "defaultMessage": "Đường kẻ"
+  },
+  "icon-collection.shape.none": {
+    "defaultMessage": "Không có"
+  },
+  "icon-collection.shape.none-tooltip": {
+    "defaultMessage": "Không có - Không hiển thị nền hình dạng"
+  },
+  "icon-collection.shape.rectangle": {
+    "defaultMessage": "Hình chữ nhật"
+  },
+  "icon-collection.shape.rounded": {
+    "defaultMessage": "Bo góc"
+  },
+  "icon-picker.emojis": {
+    "defaultMessage": "Biểu tượng cảm xúc"
+  },
+  "icon-picker.frequently-used": {
+    "defaultMessage": "Thường dùng"
+  },
+  "icon-picker.icons": {
+    "defaultMessage": "Thư viện biểu tượng"
+  },
+  "icon-picker.no-results": {
+    "defaultMessage": "Không tìm thấy biểu tượng nào"
+  },
+  "icon-picker.search-placeholder": {
+    "defaultMessage": "Tìm biểu tượng..."
+  },
+  "icon-picker.show-images": {
+    "defaultMessage": "Hiển thị hình ảnh"
+  },
+  "layout-selector.accept": {
+    "defaultMessage": "Chấp nhận"
+  },
+  "layout-selector.cancel": {
+    "defaultMessage": "Hủy"
+  },
+  "layout-selector.description": {
+    "defaultMessage": "Chọn kiểu bố cục"
+  },
+  "layout-selector.title": {
+    "defaultMessage": "Chọn bố cục"
+  },
+  "layout.list.description": {
+    "defaultMessage": "Mỗi chủ đề một dòng, mỗi nhánh thụt vào dưới chủ đề của nó. Phù hợp nhất cho ghi chú, danh sách công việc và các nhánh dài."
+  },
+  "layout.list.name": {
+    "defaultMessage": "Danh sách"
+  },
+  "layout.mindmap.description": {
+    "defaultMessage": "Bố cục ngang với các nhánh cân đối ở hai bên. Phù hợp nhất cho sơ đồ tư duy truyền thống và động não."
+  },
+  "layout.mindmap.name": {
+    "defaultMessage": "Sơ đồ tư duy"
+  },
+  "layout.tree.description": {
+    "defaultMessage": "Phân cấp theo chiều dọc từ trên xuống dưới. Rất phù hợp cho sơ đồ tổ chức và các cấu trúc phân cấp."
+  },
+  "layout.tree.name": {
+    "defaultMessage": "Cây"
+  },
+  "link.help_text": {
+    "defaultMessage": "Địa chỉ không hợp lệ"
+  },
+  "link.kind-map": {
+    "defaultMessage": "Sơ đồ tư duy"
+  },
+  "link.kind-url": {
+    "defaultMessage": "Địa chỉ web"
+  },
+  "link.kinds": {
+    "defaultMessage": "Liên kết đến"
+  },
+  "link.maps-failed": {
+    "defaultMessage": "Không thể tải các sơ đồ tư duy của bạn. Hãy thử lại sau."
+  },
+  "link.maps-list": {
+    "defaultMessage": "Các sơ đồ tư duy của bạn"
+  },
+  "link.maps-loading": {
+    "defaultMessage": "Đang tải các sơ đồ tư duy của bạn"
+  },
+  "link.maps-more": {
+    "defaultMessage": "Đang hiển thị {count} trên {total}. Hãy tìm kiếm để thấy phần còn lại."
+  },
+  "link.maps-no-match": {
+    "defaultMessage": "Không có sơ đồ tư duy nào có tiêu đề như vậy."
+  },
+  "link.maps-none": {
+    "defaultMessage": "Bạn không có sơ đồ tư duy nào khác để liên kết."
+  },
+  "link.maps-search": {
+    "defaultMessage": "Tìm trong các sơ đồ tư duy của bạn"
+  },
+  "link.open-map": {
+    "defaultMessage": "Mở sơ đồ tư duy được liên kết trong thẻ mới"
+  },
+  "link.placeholder": {
+    "defaultMessage": "https://www.example.com"
+  },
+  "note.character.count": {
+    "defaultMessage": "Còn {remaining}"
+  },
+  "note.character.limit.warning": {
+    "defaultMessage": "(Sắp đến giới hạn)"
+  },
+  "outline-editor.collapse": {
+    "defaultMessage": "Thu gọn"
+  },
+  "outline-editor.due": {
+    "defaultMessage": "Đến hạn: {date}"
+  },
+  "outline-editor.expand": {
+    "defaultMessage": "Mở rộng"
+  },
+  "outline-editor.has-image": {
+    "defaultMessage": "Có hình ảnh"
+  },
+  "outline-editor.has-link": {
+    "defaultMessage": "Có liên kết"
+  },
+  "outline-editor.has-map-link": {
+    "defaultMessage": "Có liên kết đến sơ đồ tư duy"
+  },
+  "outline-editor.hint-enter": {
+    "defaultMessage": "<key>Enter</key> để tạo chủ đề"
+  },
+  "outline-editor.hint-outdent": {
+    "defaultMessage": "<key>Shift</key> + <key>Tab</key> để giảm thụt lề chủ đề"
+  },
+  "outline-editor.hint-tab": {
+    "defaultMessage": "<key>Tab</key> để thụt lề chủ đề"
+  },
+  "outline-editor.label": {
+    "defaultMessage": "Dàn ý của sơ đồ"
+  },
+  "outline-editor.open-note": {
+    "defaultMessage": "Mở ghi chú"
+  },
+  "outline-editor.overdue": {
+    "defaultMessage": "Quá hạn: {date}"
+  },
+  "outline-editor.placeholder": {
+    "defaultMessage": "Nhập một chủ đề"
+  },
+  "outline-editor.topic-text": {
+    "defaultMessage": "Nội dung chủ đề"
+  },
+  "outline-help.description": {
+    "defaultMessage": "Dàn ý là sơ đồ tư duy của bạn ở dạng danh sách: chủ đề trung tâm là tiêu đề, và mỗi dòng là một chủ đề, thụt vào dưới chủ đề cha. Nhấp vào một dòng và gõ để thay đổi; sơ đồ tư duy sẽ cập nhật theo từng thay đổi."
+  },
+  "outline-help.title": {
+    "defaultMessage": "Cách sử dụng dàn ý"
+  },
+  "presentation.controls": {
+    "defaultMessage": "Trình chiếu"
+  },
+  "presentation.counter": {
+    "defaultMessage": "{slide} / {count}"
+  },
+  "presentation.exit-fullscreen": {
+    "defaultMessage": "Thoát toàn màn hình"
+  },
+  "presentation.fullscreen": {
+    "defaultMessage": "Toàn màn hình"
+  },
+  "presentation.next": {
+    "defaultMessage": "Trang chiếu tiếp theo"
+  },
+  "presentation.previous": {
+    "defaultMessage": "Trang chiếu trước"
+  },
+  "presentation.stop": {
+    "defaultMessage": "Kết thúc trình chiếu (Esc)"
+  },
+  "relationship-style-editor.color": {
+    "defaultMessage": "Màu mối quan hệ"
+  },
+  "relationship-style-editor.dashed-line": {
+    "defaultMessage": "Nét đứt"
+  },
+  "relationship-style-editor.dashed-line-tooltip": {
+    "defaultMessage": "Kiểu đường nét đứt"
+  },
+  "relationship-style-editor.dotted-line": {
+    "defaultMessage": "Nét chấm"
+  },
+  "relationship-style-editor.dotted-line-tooltip": {
+    "defaultMessage": "Kiểu đường nét chấm"
+  },
+  "relationship-style-editor.end-arrow": {
+    "defaultMessage": "Mũi tên cuối"
+  },
+  "relationship-style-editor.end-arrow-tooltip": {
+    "defaultMessage": "Bật/tắt mũi tên cuối"
+  },
+  "relationship-style-editor.line-arrows": {
+    "defaultMessage": "Kiểu đường và mũi tên"
+  },
+  "relationship-style-editor.solid-line": {
+    "defaultMessage": "Nét liền"
+  },
+  "relationship-style-editor.solid-line-tooltip": {
+    "defaultMessage": "Kiểu đường nét liền"
+  },
+  "relationship-style-editor.start-arrow": {
+    "defaultMessage": "Mũi tên đầu"
+  },
+  "relationship-style-editor.start-arrow-tooltip": {
+    "defaultMessage": "Bật/tắt mũi tên đầu"
+  },
+  "rich-text-editor.bold": {
+    "defaultMessage": "Đậm"
+  },
+  "rich-text-editor.bullet-list": {
+    "defaultMessage": "Danh sách dấu đầu dòng"
+  },
+  "rich-text-editor.indent": {
+    "defaultMessage": "Tăng thụt lề (Tab)"
+  },
+  "rich-text-editor.insert-icon": {
+    "defaultMessage": "Chèn biểu tượng"
+  },
+  "rich-text-editor.insert-link": {
+    "defaultMessage": "Chèn liên kết"
+  },
+  "rich-text-editor.italic": {
+    "defaultMessage": "Nghiêng"
+  },
+  "rich-text-editor.numbered-list": {
+    "defaultMessage": "Danh sách đánh số"
+  },
+  "rich-text-editor.outdent": {
+    "defaultMessage": "Giảm thụt lề (Shift+Tab)"
+  },
+  "rich-text-editor.strikethrough": {
+    "defaultMessage": "Gạch ngang"
+  },
+  "rich-text-editor.underline": {
+    "defaultMessage": "Gạch chân"
+  },
+  "save-status.automatic": {
+    "defaultMessage": "Các thay đổi được lưu tự động"
+  },
+  "save-status.failed": {
+    "defaultMessage": "Chưa lưu được, đang thử lại"
+  },
+  "save-status.keep-open": {
+    "defaultMessage": "Các thay đổi gần nhất của bạn chỉ có trên trang này. Hãy giữ trang mở."
+  },
+  "save-status.refused": {
+    "defaultMessage": "Không thể lưu sơ đồ: {reason}"
+  },
+  "save-status.saved": {
+    "defaultMessage": "Đã lưu"
+  },
+  "save-status.saving": {
+    "defaultMessage": "Đang lưu…"
+  },
+  "save-status.stopped": {
+    "defaultMessage": "Chưa lưu"
+  },
+  "shortcut-help-pane.action": {
+    "defaultMessage": "Thao tác"
+  },
+  "shortcut-help-pane.add-child": {
+    "defaultMessage": "Thêm chủ đề con"
+  },
+  "shortcut-help-pane.add-link": {
+    "defaultMessage": "Thêm liên kết"
+  },
+  "shortcut-help-pane.add-note": {
+    "defaultMessage": "Thêm ghi chú"
+  },
+  "shortcut-help-pane.add-sibling": {
+    "defaultMessage": "Thêm chủ đề cùng cấp"
+  },
+  "shortcut-help-pane.cancel-text-changes": {
+    "defaultMessage": "Hủy thay đổi văn bản"
+  },
+  "shortcut-help-pane.category-editing": {
+    "defaultMessage": "Chỉnh sửa"
+  },
+  "shortcut-help-pane.category-format": {
+    "defaultMessage": "Định dạng"
+  },
+  "shortcut-help-pane.category-navigation": {
+    "defaultMessage": "Di chuyển"
+  },
+  "shortcut-help-pane.category-outline": {
+    "defaultMessage": "Dàn ý"
+  },
+  "shortcut-help-pane.category-presentation": {
+    "defaultMessage": "Trình chiếu"
+  },
+  "shortcut-help-pane.category-view": {
+    "defaultMessage": "Xem"
+  },
+  "shortcut-help-pane.change-font-bold": {
+    "defaultMessage": "Đổi văn bản thành chữ đậm"
+  },
+  "shortcut-help-pane.change-font-italic": {
+    "defaultMessage": "Đổi văn bản thành chữ nghiêng"
+  },
+  "shortcut-help-pane.collapse-children": {
+    "defaultMessage": "Thu gọn các chủ đề con"
+  },
+  "shortcut-help-pane.copy-and-text": {
+    "defaultMessage": "Sao chép và dán chủ đề/Sao chép hình ảnh sơ đồ tư duy vào bộ nhớ tạm."
+  },
+  "shortcut-help-pane.delete-topic": {
+    "defaultMessage": "Xóa chủ đề"
+  },
+  "shortcut-help-pane.deselect-all-topics": {
+    "defaultMessage": "Bỏ chọn tất cả chủ đề"
+  },
+  "shortcut-help-pane.diagram-aria": {
+    "defaultMessage": "Mũi tên trái chuyển đến chủ đề cha, mũi tên phải đến chủ đề con, lên và xuống giữa các chủ đề cùng cấp."
+  },
+  "shortcut-help-pane.diagram-caption": {
+    "defaultMessage": "Ở nửa bên trái của sơ đồ, ← và → đổi vai trò cho nhau."
+  },
+  "shortcut-help-pane.diagram-child": {
+    "defaultMessage": "Con"
+  },
+  "shortcut-help-pane.diagram-parent": {
+    "defaultMessage": "Cha"
+  },
+  "shortcut-help-pane.diagram-selected": {
+    "defaultMessage": "Đang chọn"
+  },
+  "shortcut-help-pane.diagram-sibling": {
+    "defaultMessage": "Cùng cấp"
+  },
+  "shortcut-help-pane.drag-disconnect": {
+    "defaultMessage": "Ngắt kết nối chủ đề"
+  },
+  "shortcut-help-pane.drag-disconnect-key": {
+    "defaultMessage": "kéo chủ đề"
+  },
+  "shortcut-help-pane.edit-multiline": {
+    "defaultMessage": "Thêm nội dung chủ đề nhiều dòng"
+  },
+  "shortcut-help-pane.edit-topic": {
+    "defaultMessage": "Sửa nội dung chủ đề"
+  },
+  "shortcut-help-pane.edit-topic-key": {
+    "defaultMessage": "F2 hoặc nhấp đúp"
+  },
+  "shortcut-help-pane.expand-by-level": {
+    "defaultMessage": "Mở rộng chủ đề theo cấp"
+  },
+  "shortcut-help-pane.expand-collapse-all": {
+    "defaultMessage": "Mở rộng/Thu gọn tất cả chủ đề"
+  },
+  "shortcut-help-pane.find-in-map": {
+    "defaultMessage": "Tìm chủ đề trong sơ đồ"
+  },
+  "shortcut-help-pane.indent-topic": {
+    "defaultMessage": "Thụt lề chủ đề (gắn vào chủ đề cùng cấp phía trên)"
+  },
+  "shortcut-help-pane.move-topic-down": {
+    "defaultMessage": "Chuyển chủ đề xuống dưới giữa các chủ đề cùng cấp"
+  },
+  "shortcut-help-pane.move-topic-up": {
+    "defaultMessage": "Chuyển chủ đề lên trên giữa các chủ đề cùng cấp"
+  },
+  "shortcut-help-pane.navigation": {
+    "defaultMessage": "Di chuyển"
+  },
+  "shortcut-help-pane.navigation-keys": {
+    "defaultMessage": "Các phím mũi tên"
+  },
+  "shortcut-help-pane.outdent-topic": {
+    "defaultMessage": "Giảm thụt lề chủ đề (gắn vào chủ đề cấp trên của chủ đề cha)"
+  },
+  "shortcut-help-pane.outline-add": {
+    "defaultMessage": "Thêm chủ đề bên dưới (nếu ở đầu chủ đề: bên trên)"
+  },
+  "shortcut-help-pane.outline-collapse": {
+    "defaultMessage": "Thu gọn / mở rộng chủ đề"
+  },
+  "shortcut-help-pane.outline-delete": {
+    "defaultMessage": "Xóa chủ đề trống"
+  },
+  "shortcut-help-pane.outline-indent": {
+    "defaultMessage": "Tăng / giảm thụt lề chủ đề"
+  },
+  "shortcut-help-pane.outline-line-break": {
+    "defaultMessage": "Xuống dòng trong chủ đề"
+  },
+  "shortcut-help-pane.outline-move": {
+    "defaultMessage": "Chuyển chủ đề lên / xuống"
+  },
+  "shortcut-help-pane.outline-paste": {
+    "defaultMessage": "Dán danh sách thụt lề thành các chủ đề"
+  },
+  "shortcut-help-pane.outline-view": {
+    "defaultMessage": "Chuyển giữa sơ đồ tư duy và dàn ý"
+  },
+  "shortcut-help-pane.overwrite-edit-topic": {
+    "defaultMessage": "Ghi đè nội dung chủ đề"
+  },
+  "shortcut-help-pane.overwrite-edit-topic-key": {
+    "defaultMessage": "Gõ khi đang chọn một chủ đề"
+  },
+  "shortcut-help-pane.pan-canvas": {
+    "defaultMessage": "Di chuyển vùng vẽ"
+  },
+  "shortcut-help-pane.pan-canvas-keys": {
+    "defaultMessage": "Vuốt hai ngón tay hoặc con lăn chuột"
+  },
+  "shortcut-help-pane.paste-as-child": {
+    "defaultMessage": "Dán thành chủ đề con của chủ đề đang chọn"
+  },
+  "shortcut-help-pane.presentation-click": {
+    "defaultMessage": "Nhấp chuột"
+  },
+  "shortcut-help-pane.presentation-first-last": {
+    "defaultMessage": "Trang chiếu đầu tiên hoặc cuối cùng"
+  },
+  "shortcut-help-pane.presentation-next": {
+    "defaultMessage": "Trang chiếu tiếp theo"
+  },
+  "shortcut-help-pane.presentation-previous": {
+    "defaultMessage": "Trang chiếu trước"
+  },
+  "shortcut-help-pane.presentation-stop": {
+    "defaultMessage": "Kết thúc trình chiếu"
+  },
+  "shortcut-help-pane.redo": {
+    "defaultMessage": "Làm lại thao tác"
+  },
+  "shortcut-help-pane.select-all-topics": {
+    "defaultMessage": "Chọn tất cả chủ đề"
+  },
+  "shortcut-help-pane.select-topics": {
+    "defaultMessage": "Chọn nhiều chủ đề"
+  },
+  "shortcut-help-pane.select-topics-keys": {
+    "defaultMessage": "Nhấp chuột"
+  },
+  "shortcut-help-pane.toggle-task": {
+    "defaultMessage": "Biến chủ đề thành công việc, hoặc bỏ công việc"
+  },
+  "shortcut-help-pane.undo": {
+    "defaultMessage": "Hoàn tác thao tác"
+  },
+  "shortcut-help-pane.zoom-in": {
+    "defaultMessage": "Phóng to"
+  },
+  "shortcut-help-pane.zoom-out": {
+    "defaultMessage": "Thu nhỏ"
+  },
+  "shortcut-help-pane.zoom-to-fit": {
+    "defaultMessage": "Thu phóng vừa màn hình"
+  },
+  "shortcut-help-pane.zoom-wheel": {
+    "defaultMessage": "Phóng to/thu nhỏ bằng con lăn"
+  },
+  "task-editor.close": {
+    "defaultMessage": "Đóng"
+  },
+  "task-editor.derived": {
+    "defaultMessage": "Tiến độ được tính từ các chủ đề con."
+  },
+  "task-editor.due-date": {
+    "defaultMessage": "Ngày đến hạn"
+  },
+  "task-editor.is-task": {
+    "defaultMessage": "Công việc"
+  },
+  "task-editor.priority": {
+    "defaultMessage": "Mức ưu tiên"
+  },
+  "task-editor.priority-value": {
+    "defaultMessage": "Ưu tiên {value}"
+  },
+  "task-editor.progress": {
+    "defaultMessage": "Tiến độ"
+  },
+  "theme-editor.accept": {
+    "defaultMessage": "Áp dụng giao diện"
+  },
+  "theme-editor.cancel": {
+    "defaultMessage": "Hủy"
+  },
+  "theme-editor.description": {
+    "defaultMessage": "Giao diện quyết định phong cách hiển thị của sơ đồ tư duy, bao gồm màu sắc, phông chữ và diện mạo tổng thể. Hãy chọn giao diện phù hợp nhất với nội dung và người xem của bạn."
+  },
+  "theme-editor.title": {
+    "defaultMessage": "Chọn giao diện"
+  },
+  "theme.aurora.description": {
+    "defaultMessage": "Giao diện chuyển màu lấy cảm hứng từ đèn neon với hiệu ứng phát sáng, chữ đậm và đường nối tương phản cao, dành cho những câu chuyện cuốn hút."
+  },
+  "theme.aurora.name": {
+    "defaultMessage": "Cực quang"
+  },
+  "theme.classic.description": {
+    "defaultMessage": "Thiết kế gọn gàng, chuyên nghiệp với điểm nhấn màu xanh dương. Rất phù hợp cho bài thuyết trình kinh doanh và tài liệu trang trọng."
+  },
+  "theme.classic.name": {
+    "defaultMessage": "Cổ điển"
+  },
+  "theme.dark": {
+    "defaultMessage": "Tối"
+  },
+  "theme.light": {
+    "defaultMessage": "Sáng"
+  },
+  "theme.ocean.description": {
+    "defaultMessage": "Giao diện xanh dương lấy cảm hứng từ đại dương, có phiên bản sáng và tối. Màu sắc êm dịu, chuyên nghiệp, phù hợp cho cả dự án kinh doanh và sáng tạo."
+  },
+  "theme.ocean.name": {
+    "defaultMessage": "Đại dương"
+  },
+  "theme.retro.description": {
+    "defaultMessage": "Bảng màu synthwave thập niên 80 với viền neon, dải màu ánh kim và nền kẻ lưới lấy cảm hứng từ những đêm tiệc hoài cổ."
+  },
+  "theme.retro.name": {
+    "defaultMessage": "Đêm hoài cổ thập niên 80"
+  },
+  "theme.robot.description": {
+    "defaultMessage": "Giao diện xanh lá lấy cảm hứng từ công nghệ. Rất phù hợp cho tài liệu kỹ thuật và bài thuyết trình mang phong cách tương lai."
+  },
+  "theme.robot.name": {
+    "defaultMessage": "Rô-bốt"
+  },
+  "theme.summer.description": {
+    "defaultMessage": "Giao diện màu cam tươi sáng, rực rỡ. Rất phù hợp cho dự án sáng tạo và bài thuyết trình tràn đầy năng lượng."
+  },
+  "theme.summer.name": {
+    "defaultMessage": "Mùa hè"
+  },
+  "theme.sunrise.description": {
+    "defaultMessage": "Giao diện bình minh có phiên bản sáng và tối. Màu sắc và độ tương phản được tăng cường để dễ đọc hơn."
+  },
+  "theme.sunrise.name": {
+    "defaultMessage": "Bình minh"
+  },
+  "theme.switch-to-dark": {
+    "defaultMessage": "Chuyển sang chế độ tối"
+  },
+  "theme.switch-to-light": {
+    "defaultMessage": "Chuyển sang chế độ sáng"
+  },
+  "topic-font-editor.active": {
+    "defaultMessage": "đang bật"
+  },
+  "topic-font-editor.bold": {
+    "defaultMessage": "Đậm"
+  },
+  "topic-font-editor.bold-tooltip": {
+    "defaultMessage": "Bật/tắt chữ đậm"
+  },
+  "topic-font-editor.decrease-size": {
+    "defaultMessage": "Nhỏ hơn"
+  },
+  "topic-font-editor.decrease-size-tooltip": {
+    "defaultMessage": "Giảm cỡ chữ"
+  },
+  "topic-font-editor.font-color": {
+    "defaultMessage": "Màu chữ"
+  },
+  "topic-font-editor.font-family": {
+    "defaultMessage": "Phông chữ"
+  },
+  "topic-font-editor.font-size-style": {
+    "defaultMessage": "Cỡ chữ và kiểu chữ"
+  },
+  "topic-font-editor.increase-size": {
+    "defaultMessage": "Lớn hơn"
+  },
+  "topic-font-editor.increase-size-tooltip": {
+    "defaultMessage": "Tăng cỡ chữ"
+  },
+  "topic-font-editor.italic": {
+    "defaultMessage": "Nghiêng"
+  },
+  "topic-font-editor.italic-tooltip": {
+    "defaultMessage": "Bật/tắt chữ nghiêng"
+  },
+  "topic-font-editor.reset-to-default": {
+    "defaultMessage": "Đặt lại mặc định"
+  },
+  "unified-styling.background-color": {
+    "defaultMessage": "Màu nền"
+  },
+  "unified-styling.border-color": {
+    "defaultMessage": "Màu viền"
+  },
+  "unified-styling.border-style": {
+    "defaultMessage": "Kiểu viền"
+  },
+  "unified-styling.connection-style": {
+    "defaultMessage": "Kiểu kết nối"
+  },
+  "unified-styling.connector-style": {
+    "defaultMessage": "Kiểu đường nối"
+  },
+  "unified-styling.shape-type": {
+    "defaultMessage": "Loại hình dạng"
+  },
+  "unified-styling.tab.border": {
+    "defaultMessage": "Viền"
+  },
+  "unified-styling.tab.connector": {
+    "defaultMessage": "Đường nối"
+  },
+  "unified-styling.tab.shape": {
+    "defaultMessage": "Hình dạng"
+  },
+  "view-switch.label": {
+    "defaultMessage": "Chế độ xem"
+  },
+  "view-switch.map": {
+    "defaultMessage": "Sơ đồ tư duy"
+  },
+  "view-switch.outline": {
+    "defaultMessage": "Dàn ý"
+  },
+  "visualization-toolbar.deeplink-copied": {
+    "defaultMessage": "Đã sao chép liên kết đến chủ đề vào bộ nhớ tạm"
+  },
+  "visualization-toolbar.deeplink-copy-failed": {
+    "defaultMessage": "Không thể sao chép liên kết vào bộ nhớ tạm"
+  },
+  "visualization-toolbar.tooltip-collapse-all": {
+    "defaultMessage": "Thu gọn tất cả chủ đề"
+  },
+  "visualization-toolbar.tooltip-copy-node-link": {
+    "defaultMessage": "Sao chép liên kết đến chủ đề"
+  },
+  "visualization-toolbar.tooltip-expand-all": {
+    "defaultMessage": "Mở rộng tất cả chủ đề"
+  },
+  "visualization-toolbar.tooltip-expand-level": {
+    "defaultMessage": "Mở rộng theo cấp"
+  },
+  "visualization-toolbar.tooltip-expand-level-current": {
+    "defaultMessage": "Mở rộng theo cấp (Cấp {level})"
+  },
+  "visualization-toolbar.tooltip-find-in-map": {
+    "defaultMessage": "Tìm trong sơ đồ"
+  },
+  "visualization-toolbar.tooltip-hide-completed": {
+    "defaultMessage": "Ẩn các chủ đề đã hoàn thành"
+  },
+  "visualization-toolbar.tooltip-keyboard": {
+    "defaultMessage": "Phím tắt"
+  },
+  "visualization-toolbar.tooltip-present": {
+    "defaultMessage": "Trình chiếu"
+  },
+  "visualization-toolbar.tooltip-show-completed": {
+    "defaultMessage": "Hiện các chủ đề đã hoàn thành"
+  },
+  "visualization-toolbar.tooltip-switch-to-dark": {
+    "defaultMessage": "Chuyển sang chế độ tối"
+  },
+  "visualization-toolbar.tooltip-switch-to-light": {
+    "defaultMessage": "Chuyển sang chế độ sáng"
+  },
+  "visualization-toolbar.tooltip-theme-toggle": {
+    "defaultMessage": "Chuyển giao diện sáng/tối"
+  },
+  "visualization-toolbar.tooltip-zoom-in": {
+    "defaultMessage": "Phóng to"
+  },
+  "visualization-toolbar.tooltip-zoom-out": {
+    "defaultMessage": "Thu nhỏ"
+  },
+  "visualization-toolbar.tooltip-zoom-to-fit": {
+    "defaultMessage": "Thu phóng vừa màn hình"
+  }
+}
