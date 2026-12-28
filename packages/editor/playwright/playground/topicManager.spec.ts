@@ -76,9 +76,4 @@ test.describe('Topic manager', () => {
     await mapEditor.topic('Mind Mapping rocks!!').click();
     await mapEditor.expectScreenshot('redoChange');
   });
-
-  test('saves with Ctrl/Cmd+S', async ({ mapEditor, page }) => {
-    await page.keyboard.press('ControlOrMeta+s');
-    await mapEditor.expectScreenshot('saveChagesShortcut');
-  });
 });

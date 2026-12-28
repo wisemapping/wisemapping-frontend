@@ -24,7 +24,7 @@ class AddRelationshipCommand extends Command {
   private _model: RelationshipModel;
 
   /**
-   * @classdesc This command class handles do/undo of adding a relationship to a topic.
+   * @classdesc This command class adds a relationship between two topics.
    */
   constructor(model: RelationshipModel) {
     $assert(model, 'Relationship model can not be null');
@@ -36,11 +36,6 @@ class AddRelationshipCommand extends Command {
   execute(commandContext: CommandContext) {
     const relationship = commandContext.addRelationship(this._model);
     relationship.setOnFocus(true);
-  }
-
-  undoExecute(commandContext: CommandContext) {
-    const rel = commandContext.findRelationship(this._model.getId());
-    commandContext.deleteRelationship(rel);
   }
 }
 

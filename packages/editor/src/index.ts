@@ -38,15 +38,18 @@ import type { EditorRenderMode } from '@wisemapping/mindplot';
 
 import Editor from './components';
 import EditorLoadingSkeleton from './components/editor-loading-skeleton';
+import type { Saver } from './classes/model/editor';
 import type MapInfo from './classes/model/map-info';
 import { useEditor } from './hooks/useEditor';
 import type { EditorConfiguration, EditorOptions } from './hooks/useEditor';
 import type {
   DesignerView,
-  DoneAction,
+  AcceptedAction,
+  OwnAction,
   PersistenceError,
   PositionType,
   RefreshResult,
+  RemoteAction,
   SizeType,
 } from '@wisemapping/mindplot';
 import type { ThemeVariantStorage } from './types/ThemeVariantStorage';
@@ -57,6 +60,9 @@ import type {
   EditorActivity,
   ParticipantActivity,
   ParticipantCursor,
+  ParticipantLock,
+  Refusal,
+  TopicWork,
 } from './types/Collaboration';
 import type { LinkableMap, MapLinks } from './types/MapLinks';
 import type { TourEnd } from './components/guided-tour';
@@ -68,12 +74,18 @@ export type {
   EditorActivity,
   ParticipantActivity,
   ParticipantCursor,
+  ParticipantLock,
+  Refusal,
+  TopicWork,
+  Saver,
   LinkableMap,
   MapLinks,
   DesignerView,
-  DoneAction,
+  AcceptedAction,
+  OwnAction,
   PositionType,
   RefreshResult,
+  RemoteAction,
   PersistenceError,
   EditorOptions,
   EditorConfiguration,

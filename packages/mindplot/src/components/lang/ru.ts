@@ -20,8 +20,8 @@ import type { LocaleMessages } from './en';
 
 const RU: LocaleMessages = {
   LOADING: 'Loading ...',
-  SAVING: 'Saving ...',
-  SAVE_COMPLETE: 'Save Complete',
+  TOPIC_IN_USE: '{name} сейчас работает с этой темой. Попробуйте ещё раз позже.',
+  UNDO_NOT_POSSIBLE: 'Это изменение нельзя отменить: кто-то другой уже изменил то же самое.',
   ZOOM_IN_ERROR: 'Zoom too high.',
   ZOOM_ERROR: 'No more zoom can be applied.',
   ONLY_ONE_TOPIC_MUST_BE_SELECTED: 'Could not create a topic. Only one topic must be selected.',

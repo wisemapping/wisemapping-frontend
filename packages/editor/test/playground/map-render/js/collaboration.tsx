@@ -51,6 +51,7 @@ class PretendRoom {
     ],
     me: 'me',
     status: 'viewing',
+    shared: false,
     seat: 'held',
     editorName: 'Ana Diaz',
     becameEditor: false,
@@ -66,6 +67,9 @@ class PretendRoom {
       this.activityListeners.add(listener);
       return () => this.activityListeners.delete(listener);
     },
+    workOn: () => undefined,
+    subscribeLocks: () => () => undefined,
+    subscribeRefusals: () => () => undefined,
   };
 
   subscribe = (listener: () => void): (() => void) => {

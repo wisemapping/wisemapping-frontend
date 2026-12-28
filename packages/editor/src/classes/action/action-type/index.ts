@@ -20,7 +20,6 @@ type ActionType =
   | 'undo-changes'
   | 'redo-changes'
   | 'history'
-  | 'save'
   | 'print'
   | 'export'
   | 'publish'

@@ -23,6 +23,7 @@ import Link from '@mui/material/Link';
 import OpenInNewOutlinedIcon from '@mui/icons-material/OpenInNewOutlined';
 import { mapIdOfUrl } from '@wisemapping/mindplot';
 import type NodeProperty from '../../../../classes/model/node-property';
+import { useTopicWork } from '../../../collaboration/useTopicWork';
 import Input from '../../input';
 import SaveAndDelete from '../save-and-delete';
 
@@ -58,6 +59,13 @@ const UrlForm = ({ urlModel, closeModal }: UrlFormProps): ReactElement => {
     }
   };
 
+  // Its topic is the one of when it opened.
+  const [topicId] = useState(() => urlModel.topicId?.());
+  const goOn = useTopicWork('link', topicId, {
+    finish: () => (checkURL(url) ? submitHandler() : closeModal()),
+    cancel: closeModal,
+  });
+
   const isValidUrl = !url || checkURL(url);
 
   return (
@@ -78,7 +86,10 @@ const UrlForm = ({ urlModel, closeModal }: UrlFormProps): ReactElement => {
         })}
         label="URL"
         value={url}
-        onChange={(event) => setUrl(event.target.value)}
+        onChange={(event) => {
+          setUrl(event.target.value);
+          goOn();
+        }}
         variant="outlined"
         size="small"
         type="url"

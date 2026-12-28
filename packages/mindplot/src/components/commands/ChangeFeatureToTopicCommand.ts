@@ -25,8 +25,7 @@ class ChangeFeatureToTopicCommand extends Command {
 
   private _topicId: number;
 
-  // The attributes to apply. Undefined values (from an undo snapshot) remove the attribute.
-  private _attributes: Record<string, string | undefined>;
+  private _attributes: FeatureAttributes;
 
   constructor(topicId: number, featureId: number, attributes: FeatureAttributes) {
     $assert(typeof topicId === 'number', 'topicId can not be null');
@@ -41,21 +40,7 @@ class ChangeFeatureToTopicCommand extends Command {
 
   execute(commandContext: CommandContext) {
     const topic = commandContext.findTopic(this._topicId);
-    const feature = topic.findFeatureById(this._featureId);
-
-    // Snapshot every attribute the change can touch, including the ones the feature lacks
-    // (as undefined), so undo removes what the change added.
-    const current = feature.getAttributes();
-    const oldAttributes: Record<string, string | undefined> = {};
-    new Set([...Object.keys(current), ...Object.keys(this._attributes)]).forEach((key) => {
-      oldAttributes[key] = current[key];
-    });
-    feature.setAttributes(this._attributes);
-    this._attributes = oldAttributes;
-  }
-
-  undoExecute(commandContext: CommandContext) {
-    this.execute(commandContext);
+    topic.findFeatureById(this._featureId).setAttributes(this._attributes);
   }
 }
 

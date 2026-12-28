@@ -102,15 +102,12 @@ describe('two <mindplot-component> maps on one page', () => {
     expect(second.designer.getModel().findTopicById(2)).toBeDefined();
   });
 
-  it('saves the map the pointer is over on ctrl+s', () => {
-    const firstSave = jest.spyOn(first.component, 'save').mockResolvedValue(undefined);
-    const secondSave = jest.spyOn(second.component, 'save').mockResolvedValue(undefined);
-
+  it('keeps ctrl+s from the browser, which would offer to save the page', () => {
     hover(second);
-    document.dispatchEvent(new KeyboardEvent('keydown', { key: 's', ctrlKey: true }));
+    const event = new KeyboardEvent('keydown', { key: 's', ctrlKey: true, cancelable: true });
+    document.dispatchEvent(event);
 
-    expect(secondSave).toHaveBeenCalledTimes(1);
-    expect(firstSave).not.toHaveBeenCalled();
+    expect(event.defaultPrevented).toBe(true);
   });
 
   it('opens the text editor next to the map of the topic typed into', () => {

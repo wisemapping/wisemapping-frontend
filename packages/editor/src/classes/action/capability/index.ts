@@ -38,6 +38,11 @@ class Capability {
     return result;
   };
 
+  /** Whether what is done on the map is kept: not on a map that is only shown, nor in the demo. */
+  savesMap(): boolean {
+    return ['edition-owner', 'edition-editor', 'desktop'].includes(this.mode);
+  }
+
   isHidden(action: ActionType): boolean {
     const mapping = ActionConfigByRenderMode[action];
     if (!mapping) {
@@ -70,11 +75,6 @@ const ActionConfigByRenderMode: Record<ActionType, CapabilitySupport> = {
   'undo-changes': {
     desktop: {
       hidden: ['viewonly-public', 'viewonly-private', 'edition-viewer'],
-    },
-  },
-  save: {
-    desktop: {
-      hidden: ['showcase', 'viewonly-public', 'viewonly-private', 'edition-viewer'],
     },
   },
   print: {

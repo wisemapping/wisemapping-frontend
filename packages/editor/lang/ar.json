@@ -32,9 +32,6 @@
   "appbar.tooltip-redo": {
     "defaultMessage": "إعادة"
   },
-  "appbar.tooltip-save": {
-    "defaultMessage": "حفظ"
-  },
   "appbar.tooltip-shared": {
     "defaultMessage": "المشاركة للتعاون"
   },
@@ -265,9 +262,6 @@
   },
   "shortcut-help-pane.redo": {
     "defaultMessage": "إعادة التعديل"
-  },
-  "shortcut-help-pane.save-changes": {
-    "defaultMessage": "حفظ التغييرات"
   },
   "shortcut-help-pane.select-all-topics": {
     "defaultMessage": "تحديد جميع المواضيع"
@@ -1054,5 +1048,32 @@
   },
   "outline-editor.has-map-link": {
     "defaultMessage": "يحتوي على رابط لخريطة ذهنية"
+  },
+  "save-status.saved": {
+    "defaultMessage": "تم الحفظ"
+  },
+  "save-status.saving": {
+    "defaultMessage": "جارٍ الحفظ…"
+  },
+  "save-status.failed": {
+    "defaultMessage": "لم يُحفظ، تجري إعادة المحاولة"
+  },
+  "save-status.stopped": {
+    "defaultMessage": "لم يُحفظ"
+  },
+  "save-status.keep-open": {
+    "defaultMessage": "تغييراتك الأخيرة موجودة في هذه الصفحة فقط. أبقِها مفتوحة."
+  },
+  "save-status.automatic": {
+    "defaultMessage": "تُحفظ التغييرات تلقائيًا"
+  },
+  "collaboration.viewing-shared": {
+    "defaultMessage": "يمكنك عرض هذه الخريطة. تظهر التغييرات هنا فور إجرائها."
+  },
+  "collaboration.change-undone": {
+    "defaultMessage": "تم التراجع عن تغييرك الأخير: كان شخص آخر يغيّر الجزء نفسه من الخريطة."
+  },
+  "collaboration.change-too-large": {
+    "defaultMessage": "تم التراجع عن تغييرك الأخير: إنه كبير جدًا بينما يفتح أشخاص آخرون الخريطة."
   }
 }

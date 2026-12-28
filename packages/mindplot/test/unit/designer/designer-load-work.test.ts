@@ -205,7 +205,11 @@ describe('Map load work', () => {
         designer
           .getModel()
           .getTopics()
-          .map((topic) => `${topic.getId()}:${topic.getPosition().x},${topic.getPosition().y}`)
+          // A topic that comes back starts from the place that is saved, which is rounded up.
+          .map(
+            (topic) =>
+              `${topic.getId()}:${Math.ceil(topic.getPosition().x)},${Math.ceil(topic.getPosition().y)}`,
+          )
           .sort();
       const before = placed();
       dispatcher.deleteEntities([branch.getId(), 3], []);

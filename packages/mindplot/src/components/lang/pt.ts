@@ -20,8 +20,8 @@ import type { LocaleMessages } from './en';
 
 const PT: LocaleMessages = {
   LOADING: 'Carregando...',
-  SAVING: 'Salvando...',
-  SAVE_COMPLETE: 'Salvamento concluído',
+  TOPIC_IN_USE: '{name} está trabalhando neste tópico. Tente de novo quando terminar.',
+  UNDO_NOT_POSSIBLE: 'Essa alteração não pode ser desfeita: outra pessoa mudou o mesmo depois.',
   ZOOM_IN_ERROR: 'Zoom muito alto.',
   ZOOM_ERROR: 'Não é possível aplicar mais zoom.',
   ONLY_ONE_TOPIC_MUST_BE_SELECTED: 'Não foi possível criar o tópico. Selecione apenas um tópico.',

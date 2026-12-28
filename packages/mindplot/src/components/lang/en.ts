@@ -18,8 +18,8 @@
 
 const EN = {
   LOADING: 'Loading ..',
-  SAVING: 'Saving ...',
-  SAVE_COMPLETE: 'Save completed',
+  TOPIC_IN_USE: '{name} is working on this topic. Try again when they finish.',
+  UNDO_NOT_POSSIBLE: 'That change can not be undone: somebody else changed the same since.',
   ZOOM_IN_ERROR: 'Zoom too high.',
   ZOOM_ERROR: 'No more zoom can be applied.',
   ONLY_ONE_TOPIC_MUST_BE_SELECTED: 'Could not create a topic. Only one topic must be selected.',

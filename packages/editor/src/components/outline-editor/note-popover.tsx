@@ -19,7 +19,7 @@ import { ReactElement, useMemo } from 'react';
 import Popover from '@mui/material/Popover';
 import { HtmlSanitizer } from '@wisemapping/mindplot';
 import type { Topic } from '@wisemapping/mindplot';
-import { noteProperty } from '../../classes/model/node-properties';
+import { currentTopic, noteProperty } from '../../classes/model/node-properties';
 import RichTextNoteEditor from '../action-widget/pane/rich-text-note-editor';
 import { NoteReader } from './styled';
 
@@ -36,7 +36,7 @@ type NotePopoverProps = {
  * a map that can not be changed. Closing it gives the focus back to the row's text.
  */
 const NotePopover = ({ topic, anchor, readOnly, onClose }: NotePopoverProps): ReactElement => {
-  const noteModel = useMemo(() => noteProperty(() => topic), [topic]);
+  const noteModel = useMemo(() => noteProperty(() => currentTopic(topic)), [topic]);
   return (
     <Popover
       open

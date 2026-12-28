@@ -17,21 +17,14 @@
  */
 import Designer from '../../src/components/Designer';
 import MindplotWebComponent from '../../src/components/MindplotWebComponent';
-import { RemoteActionError } from '../../src/components/remote/RemoteAction';
 import type PersistenceManager from '../../src/components/PersistenceManager';
 import type WidgetBuilder from '../../src/components/WidgetBuilder';
 import buildDesigner from '../../src/components/DesignerBuilder';
 import type { DesignerOptions } from '../../src/components/DesignerOptionsBuilder';
 import LocalStorageManager from '../../src/components/LocalStorageManager';
-import { $notify } from '../../src/components/model/ToolbarNotifier';
-
 jest.mock('../../src/components/DesignerBuilder', () => ({
   __esModule: true,
   default: jest.fn(),
-}));
-
-jest.mock('../../src/components/model/ToolbarNotifier', () => ({
-  $notify: jest.fn(),
 }));
 
 jest.mock('../../src/components/export/PDFExporter', () => ({
@@ -55,11 +48,24 @@ describe('MindplotWebComponent', () => {
   let mindmap: { getId: () => string } | null;
   let persistence: Record<'save' | 'discardPendingSaves' | 'getMapVersion', jest.Mock>;
   let dispose: jest.Mock;
-  let setActionsFollowed: jest.Mock;
   let presentation: { withOriginalState: jest.Mock } | undefined;
+  // The numbers of the changes that are not saved yet.
+  let pending: number[];
 
   const fire = (type: string, payload?: unknown): void => {
     (handlers[type] || []).forEach((h) => h(payload));
+  };
+
+  const change = (): void => {
+    pending.push((pending.at(-1) ?? 0) + 1);
+  };
+
+  const editedMap = {
+    isUnsaved: () => pending.length > 0,
+    getLastNumber: () => pending.at(-1) ?? 0,
+    acceptOwn: (last: number) => {
+      pending = pending.filter((number) => number > last);
+    },
   };
 
   const build = (mode?: string): DesignerOptions => {
@@ -79,8 +85,8 @@ describe('MindplotWebComponent', () => {
     mindmap = { getId: () => '1' };
     persistence = { save: jest.fn(), discardPendingSaves: jest.fn(), getMapVersion: jest.fn() };
     dispose = jest.fn();
-    setActionsFollowed = jest.fn();
     presentation = undefined;
+    pending = [];
 
     (buildDesigner as jest.Mock).mockReset();
     (buildDesigner as jest.Mock).mockImplementation(() => ({
@@ -92,7 +98,7 @@ describe('MindplotWebComponent', () => {
       getMindmapProperties: () => ({}),
       getPresentation: () => presentation,
       getKeyboard: () => undefined,
-      setActionsFollowed,
+      getEditedMap: () => editedMap,
       dispose,
     }));
 
@@ -104,138 +110,57 @@ describe('MindplotWebComponent', () => {
     jest.restoreAllMocks();
   });
 
-  it('numbers its changes, and tells which one a save has', async () => {
-    const done = jest.fn();
-    const change = (action: unknown) => {
-      fire('modelUpdate');
-      fire('actionDone', { action });
-    };
-    const save = () => {
-      component.save(false);
-      const [, , , events, options] = persistence.save.mock.calls.at(-1);
-      return { finish: events.onSuccess as () => void, mark: options.action as string };
-    };
-    build('edition-owner');
-    persistence.getMapVersion.mockReturnValue('v1');
-    fire('loadSuccess');
-    change('unseen');
-    expect(save().mark).toBeUndefined();
-
-    component.followActions(done);
-    expect(setActionsFollowed).toHaveBeenLastCalledWith(true);
-    change('second');
-    // An undo, a note: it has a number too, and only the save tells it.
-    change(undefined);
-    change('fourth');
-    const { copy } = done.mock.calls[0][0];
-    expect(done.mock.calls).toEqual([
-      [{ copy, number: 2, action: 'second', base: 'v1', savedNumber: 0 }],
-      [{ copy, number: 4, action: 'fourth', base: 'v1', savedNumber: 0 }],
-    ]);
-
-    const { finish, mark } = save();
-    expect(mark).toBe(`${copy}:4`);
-    change('fifth');
-    persistence.getMapVersion.mockReturnValue('v2');
-    finish();
-    change('sixth');
-    expect(done).toHaveBeenLastCalledWith(
-      expect.objectContaining({ number: 6, base: 'v2', savedNumber: 4 }),
-    );
-
-    component.followActions(undefined);
-    expect(setActionsFollowed).toHaveBeenLastCalledWith(false);
-    change('unseen');
-    expect(done).toHaveBeenCalledTimes(4);
-  });
-
   describe('a map that somebody else edits', () => {
     let load: jest.Mock;
-    let applyRemoteChanges: jest.Mock;
+    let replaceMap: jest.Mock;
 
     beforeEach(() => {
       build('edition-viewer');
       fire('loadSuccess');
       load = jest.fn().mockResolvedValue('next');
-      Object.assign(persistence, { load });
-      applyRemoteChanges = jest.fn().mockImplementation(async () => fire('modelUpdate'));
-      Object.assign(component.getDesigner(), { applyRemoteChanges });
+      Object.assign(persistence, {
+        load,
+        settle: jest.fn().mockResolvedValue(undefined),
+        getMapSequence: () => '7:3',
+      });
+      replaceMap = jest.fn().mockResolvedValue(undefined);
+      Object.assign(component.getDesigner(), { replaceMap });
     });
 
     it('shows the saved version, and has nothing to save after it', async () => {
-      await expect(component.refreshMap('1')).resolves.toBe('updated');
+      await expect(component.refreshMap('1')).resolves.toEqual({
+        result: 'updated',
+        sequence: '7:3',
+      });
 
       expect(load).toHaveBeenCalledWith('1');
-      expect(applyRemoteChanges).toHaveBeenCalledWith('next');
-      expect(component.getSaveRequired()).toBe(false);
-    });
-
-    it('shows the changes before they are saved, and has nothing to save after them', async () => {
-      const applyRemoteActions = jest.fn(async () => fire('modelUpdate'));
-      Object.assign(component.getDesigner(), { applyRemoteActions });
-      await expect(component.applyRemoteActions(['a', 'b'])).resolves.toBe('updated');
-      expect(applyRemoteActions).toHaveBeenCalledWith(['a', 'b']);
-      expect(component.getSaveRequired()).toBe(false);
-    });
-
-    it('waits for the save when a change can not be shown', async () => {
-      jest.spyOn(console, 'warn').mockImplementation(() => undefined);
-      const applyRemoteActions = jest.fn().mockRejectedValue(new RemoteActionError('missed'));
-      Object.assign(component.getDesigner(), { applyRemoteActions });
-      await expect(component.applyRemoteActions(['a'])).resolves.toBe('behind');
-
-      // Nor one that comes after the saved version, which is shown as it is.
-      persistence.getMapVersion.mockReturnValue('v2');
-      const laterThan = jest.fn(() => ['not an action']);
-      await expect(component.refreshMap('1', laterThan)).resolves.toBe('behind');
-      expect(laterThan).toHaveBeenCalledWith('v2');
-      expect(applyRemoteChanges).toHaveBeenCalledWith('next');
+      expect(replaceMap).toHaveBeenCalledWith('next');
+      expect(component.isSaveRequired()).toBe(false);
     });
 
     it('stays as it is when the saved version can not be downloaded', async () => {
       jest.spyOn(console, 'warn').mockImplementation(() => undefined);
       load.mockRejectedValue(new Error('offline'));
 
-      await expect(component.refreshMap('1')).resolves.toBe('unreachable');
-      expect(applyRemoteChanges).not.toHaveBeenCalled();
+      await expect(component.refreshMap('1')).resolves.toEqual({ result: 'unreachable' });
+      expect(replaceMap).not.toHaveBeenCalled();
     });
 
     it('tells when the saved version can not be applied', async () => {
       jest.spyOn(console, 'error').mockImplementation(() => undefined);
-      applyRemoteChanges.mockRejectedValue(new Error('unexpected'));
+      replaceMap.mockRejectedValue(new Error('unexpected'));
 
-      await expect(component.refreshMap('1')).resolves.toBe('failed');
+      await expect(component.refreshMap('1')).resolves.toMatchObject({ result: 'failed' });
     });
 
-    it('saves nothing once saving is disabled, not even on request', async () => {
-      fire('modelUpdate');
+    it('saves nothing once saving is disabled', async () => {
+      change();
       component.disableSaving();
 
-      await component.save(false);
-      await component.save(true);
+      await component.save();
       expect(persistence.save).not.toHaveBeenCalled();
       expect(persistence.discardPendingSaves).toHaveBeenCalled();
     });
-
-    it.each([
-      ['conflict', 1],
-      ['unexpected', 0],
-    ] as const)(
-      'tells about an autosave refused for good, not a failed one (%s)',
-      async (errorType, times) => {
-        const notify = $notify as unknown as jest.Mock;
-        notify.mockClear();
-        fire('modelUpdate');
-        const saved = component.save(false);
-        persistence.save.mock.calls[0][3].onError({
-          errorType,
-          severity: 'WARNING',
-          message: 'No',
-        });
-        await expect(saved).rejects.toMatchObject({ errorType });
-        expect(notify).toHaveBeenCalledTimes(times);
-      },
-    );
 
     it('gives the version of the map that the server told', () => {
       persistence.getMapVersion.mockReturnValue('v1');
@@ -245,16 +170,16 @@ describe('MindplotWebComponent', () => {
 
   describe('save (D4)', () => {
     const startSave = (): { promise: Promise<void>; events: SaveEvents } => {
-      const promise = component.save(false);
+      const promise = component.save();
       const { calls } = persistence.save.mock;
-      return { promise, events: calls[calls.length - 1][3] };
+      return { promise, events: calls[calls.length - 1][2] };
     };
 
     beforeEach(() => {
       build('edition-owner');
       fire('loadSuccess');
-      fire('modelUpdate');
-      expect(component.getSaveRequired()).toBe(true);
+      change();
+      expect(component.isSaveRequired()).toBe(true);
     });
 
     it('clears the dirty flag when nothing changed during the save', async () => {
@@ -262,36 +187,36 @@ describe('MindplotWebComponent', () => {
       events.onSuccess();
       await promise;
 
-      expect(component.getSaveRequired()).toBe(false);
+      expect(component.isSaveRequired()).toBe(false);
     });
 
     it('keeps the dirty flag when the model changed while the save was in flight', async () => {
       const { promise, events } = startSave();
-      fire('modelUpdate');
+      change();
       events.onSuccess();
       await promise;
 
-      expect(component.getSaveRequired()).toBe(true);
+      expect(component.isSaveRequired()).toBe(true);
     });
 
     it('clears the dirty flag once the save covering the latest change completes', async () => {
       const first = startSave();
-      fire('modelUpdate');
+      change();
       const second = startSave();
 
       first.events.onSuccess();
       await first.promise;
-      expect(component.getSaveRequired()).toBe(true);
+      expect(component.isSaveRequired()).toBe(true);
 
       second.events.onSuccess();
       await second.promise;
-      expect(component.getSaveRequired()).toBe(false);
+      expect(component.isSaveRequired()).toBe(false);
     });
 
     it('passes the urgent flag of a flush to the persistence manager (B-FIREFORGET)', () => {
-      component.save(false, { urgent: true });
+      component.save({ urgent: true });
       const { calls } = persistence.save.mock;
-      expect(calls[calls.length - 1][4]).toEqual({ urgent: true });
+      expect(calls[calls.length - 1][3]).toEqual({ urgent: true });
     });
 
     it('saves the map as the author left it while it is presented', () => {
@@ -305,7 +230,7 @@ describe('MindplotWebComponent', () => {
       };
       persistence.save.mockImplementation(() => steps.push('serialized'));
 
-      component.save(false);
+      component.save();
       expect(steps).toEqual(['original state', 'serialized', 'slide state']);
     });
   });
@@ -337,8 +262,9 @@ describe('MindplotWebComponent', () => {
   describe('persistence (BL5-36)', () => {
     it('saves through the persistence it was built with', () => {
       build('edition-owner');
+      change();
 
-      component.save(true);
+      component.save();
 
       expect(persistence.save).toHaveBeenCalledTimes(1);
     });
@@ -350,7 +276,6 @@ describe('MindplotWebComponent', () => {
       (buildDesigner as jest.Mock).mockImplementation(() => ({
         addEvent: jest.fn(),
         getKeyboard: () => undefined,
-        setActionsFollowed,
         loadMap,
       }));
       build('edition-owner');
@@ -371,7 +296,8 @@ describe('MindplotWebComponent', () => {
       });
 
       // Pending changes can still be saved ...
-      component.save(true);
+      change();
+      component.save();
       expect(persistence.save).toHaveBeenCalledTimes(1);
     });
   });

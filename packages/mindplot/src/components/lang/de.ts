@@ -20,8 +20,9 @@ import type { LocaleMessages } from './en';
 
 const DE: LocaleMessages = {
   LOADING: 'Lädt ...',
-  SAVING: 'Speichern ...',
-  SAVE_COMPLETE: 'Speichern abgeschlossen',
+  TOPIC_IN_USE: '{name} arbeitet gerade an diesem Thema. Versuche es danach noch einmal.',
+  UNDO_NOT_POSSIBLE:
+    'Diese Änderung kann nicht rückgängig gemacht werden: Jemand anderes hat dasselbe inzwischen geändert.',
   ZOOM_IN_ERROR: 'Zoom zu hoch.',
   ZOOM_ERROR: 'Es kann nicht weiter vergrößert bzw. verkleinert werden.',
   ONLY_ONE_TOPIC_MUST_BE_SELECTED:

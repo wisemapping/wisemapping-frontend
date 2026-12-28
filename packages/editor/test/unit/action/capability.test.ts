@@ -42,7 +42,6 @@ const ACTIONS: ActionType[] = [
   'undo-changes',
   'redo-changes',
   'history',
-  'save',
   'print',
   'export',
   'publish',
@@ -107,7 +106,6 @@ describe('Capability.isHidden', () => {
     it.each([
       'undo-changes',
       'redo-changes',
-      'save',
       'print',
       'export',
       'publish',
@@ -138,7 +136,6 @@ describe('Capability.isHidden', () => {
     it.each([
       'undo-changes',
       'redo-changes',
-      'save',
       'publish',
       'share',
       'edition-toolbar',
@@ -179,6 +176,17 @@ describe('Capability.isHidden', () => {
     });
   });
 
+  it('saves only the maps that are edited, whatever the device', () => {
+    [DESKTOP_UA, MOBILE_UA].forEach((ua) => {
+      setUserAgent(ua);
+      expect(MODES.filter((mode) => new Capability(mode).savesMap())).toEqual([
+        'edition-owner',
+        'edition-editor',
+        'desktop',
+      ]);
+    });
+  });
+
   describe('presentation', () => {
     it.each([
       ['desktop', DESKTOP_UA],
@@ -200,7 +208,6 @@ describe('Capability.isHidden', () => {
     const HIDDEN_DESKTOP: Partial<Record<ActionType, EditorRenderMode[]>> = {
       'redo-changes': ['viewonly-public', 'viewonly-private', 'edition-viewer'],
       'undo-changes': ['viewonly-public', 'viewonly-private', 'edition-viewer'],
-      save: ['showcase', 'viewonly-public', 'viewonly-private', 'edition-viewer'],
       print: ['showcase', 'desktop'],
       publish: [
         'showcase',

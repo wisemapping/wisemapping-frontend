@@ -95,12 +95,6 @@
       "value": "Umbenennen"
     }
   ],
-  "appbar.tooltip-save": [
-    {
-      "type": 0,
-      "value": "Speichern"
-    }
-  ],
   "appbar.tooltip-shared": [
     {
       "type": 0,
@@ -231,6 +225,18 @@
     {
       "type": 0,
       "value": "Niemand sonst bearbeitet die Karte: Du kannst sie jetzt bearbeiten."
+    }
+  ],
+  "collaboration.change-too-large": [
+    {
+      "type": 0,
+      "value": "Deine letzte Änderung wurde rückgängig gemacht, weil sie zu groß ist, solange andere die Mindmap geöffnet haben."
+    }
+  ],
+  "collaboration.change-undone": [
+    {
+      "type": 0,
+      "value": "Deine letzte Änderung wurde rückgängig gemacht: Jemand anderes hat denselben Teil der Mindmap geändert."
     }
   ],
   "collaboration.editing": [
@@ -417,6 +423,12 @@
     {
       "type": 0,
       "value": "Sieht zu"
+    }
+  ],
+  "collaboration.viewing-shared": [
+    {
+      "type": 0,
+      "value": "Du kannst diese Mindmap ansehen. Änderungen erscheinen hier, sobald sie gemacht werden."
     }
   ],
   "collaboration.you": [
@@ -1465,6 +1477,42 @@
       "value": "Unterstrichen"
     }
   ],
+  "save-status.automatic": [
+    {
+      "type": 0,
+      "value": "Änderungen werden automatisch gespeichert"
+    }
+  ],
+  "save-status.failed": [
+    {
+      "type": 0,
+      "value": "Nicht gespeichert, neuer Versuch"
+    }
+  ],
+  "save-status.keep-open": [
+    {
+      "type": 0,
+      "value": "Deine letzten Änderungen sind nur auf dieser Seite. Lass sie geöffnet."
+    }
+  ],
+  "save-status.saved": [
+    {
+      "type": 0,
+      "value": "Gespeichert"
+    }
+  ],
+  "save-status.saving": [
+    {
+      "type": 0,
+      "value": "Wird gespeichert…"
+    }
+  ],
+  "save-status.stopped": [
+    {
+      "type": 0,
+      "value": "Nicht gespeichert"
+    }
+  ],
   "shortcut-help-pane.action": [
     {
       "type": 0,
@@ -1805,12 +1853,6 @@
     {
       "type": 0,
       "value": "Änderung wiederherstellen"
-    }
-  ],
-  "shortcut-help-pane.save-changes": [
-    {
-      "type": 0,
-      "value": "Änderungen speichern"
     }
   ],
   "shortcut-help-pane.select-all-topics": [

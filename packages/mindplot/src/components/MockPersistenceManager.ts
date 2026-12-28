@@ -32,7 +32,6 @@ class MockPersistenceManager extends PersistenceManager {
     _mapId: string,
     _mapXml: Document,
     _pref?: string,
-    _saveHistory?: boolean,
     events?: { onSuccess: () => void },
   ): void {
     // Nothing is persisted, but the caller must still be settled.

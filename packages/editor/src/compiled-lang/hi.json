@@ -95,12 +95,6 @@
       "value": "नाम बदलें"
     }
   ],
-  "appbar.tooltip-save": [
-    {
-      "type": 0,
-      "value": "सहेजें"
-    }
-  ],
   "appbar.tooltip-shared": [
     {
       "type": 0,
@@ -231,6 +225,18 @@
     {
       "type": 0,
       "value": "कोई और संपादन नहीं कर रहा है, इसलिए अब आप इस मैप को संपादित कर सकते हैं।"
+    }
+  ],
+  "collaboration.change-too-large": [
+    {
+      "type": 0,
+      "value": "आपका पिछला बदलाव वापस ले लिया गया: जब तक दूसरे लोगों ने मैप खोल रखा है, यह बहुत बड़ा है।"
+    }
+  ],
+  "collaboration.change-undone": [
+    {
+      "type": 0,
+      "value": "आपका पिछला बदलाव वापस ले लिया गया: कोई और मैप के उसी हिस्से को बदल रहा था।"
     }
   ],
   "collaboration.editing": [
@@ -409,6 +415,12 @@
     {
       "type": 0,
       "value": "देख रहे हैं"
+    }
+  ],
+  "collaboration.viewing-shared": [
+    {
+      "type": 0,
+      "value": "आप यह मैप देख सकते हैं। बदलाव होते ही यहाँ दिखते हैं।"
     }
   ],
   "collaboration.you": [
@@ -1457,6 +1469,42 @@
       "value": "रेखांकित"
     }
   ],
+  "save-status.automatic": [
+    {
+      "type": 0,
+      "value": "बदलाव अपने आप सहेजे जाते हैं"
+    }
+  ],
+  "save-status.failed": [
+    {
+      "type": 0,
+      "value": "सहेजा नहीं गया, फिर से कोशिश हो रही है"
+    }
+  ],
+  "save-status.keep-open": [
+    {
+      "type": 0,
+      "value": "आपके पिछले बदलाव केवल इस पेज पर हैं। इसे खुला रखें।"
+    }
+  ],
+  "save-status.saved": [
+    {
+      "type": 0,
+      "value": "सहेजा गया"
+    }
+  ],
+  "save-status.saving": [
+    {
+      "type": 0,
+      "value": "सहेजा जा रहा है…"
+    }
+  ],
+  "save-status.stopped": [
+    {
+      "type": 0,
+      "value": "सहेजा नहीं गया"
+    }
+  ],
   "shortcut-help-pane.action": [
     {
       "type": 0,
@@ -1797,12 +1845,6 @@
     {
       "type": 0,
       "value": "पुनः करें"
-    }
-  ],
-  "shortcut-help-pane.save-changes": [
-    {
-      "type": 0,
-      "value": "परिवर्तन सहेजें"
     }
   ],
   "shortcut-help-pane.select-all-topics": [

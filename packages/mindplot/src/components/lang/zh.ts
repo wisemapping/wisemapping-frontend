@@ -20,8 +20,8 @@ import type { LocaleMessages } from './en';
 
 const ZH: LocaleMessages = {
   LOADING: '加载......',
-  SAVING: '保存......',
-  SAVE_COMPLETE: '保存完成',
+  TOPIC_IN_USE: '{name} 正在编辑此主题。请等对方完成后再试。',
+  UNDO_NOT_POSSIBLE: '无法撤销该更改：其他人之后修改了相同的内容。',
   ZOOM_IN_ERROR: '放大比例过高。',
   ZOOM_ERROR: '无法再缩放了。',
   ONLY_ONE_TOPIC_MUST_BE_SELECTED: '无法创建主题。只能选择一个主题。',

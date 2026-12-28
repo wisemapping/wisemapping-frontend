@@ -240,7 +240,11 @@ class EditorComponent extends EventDispatcher<EditorEvents> {
 
     // Force relayout ...
     this._topic.getLayoutEventBus().fireEvent('forceLayout');
+    this.followTopic();
+  }
 
+  /** Places it over its topic, where it is now. */
+  followTopic(): void {
     // Adjust position: the editor is absolute, so place it relative to its offset parent ...
     const textShape = this._topic.getOrBuildTextShape();
     this._containerElem.style.position = 'absolute';
@@ -428,6 +432,11 @@ class MultitTextEditor {
 
   getActiveTopic(): Topic | undefined {
     return this._component?.getTopic();
+  }
+
+  /** The map changed around the topic being edited: the editor goes with it. */
+  followTopic(): void {
+    this._component?.followTopic();
   }
 
   show(topic: Topic, textOverwrite?: string): void {

@@ -28,6 +28,7 @@ import { mapUrlOf } from '../../../src/components/model/mapLink';
 import PersistenceManager from '../../../src/components/PersistenceManager';
 import AjaxUtils from '../../../src/components/util/AjaxUtils';
 import { buildDesigner, SAMPLE_MAP, type Harness } from '../commands/designer-harness';
+import { randomEdit, randomFrom } from './random-edits';
 
 jest.mock('../../../src/components/export/PDFExporter', () => ({
   __esModule: true,
@@ -111,16 +112,6 @@ const edited = async (xml: string, edit: (editor: Harness) => void): Promise<str
 };
 
 const actions = (editor: Harness) => editor.designer.getActionDispatcher();
-
-/** Collects what the editor tells to whoever follows the map, as it goes through the network. */
-const follow = (editor: Harness): unknown[] => {
-  const sent: unknown[] = [];
-  editor.designer.setActionsFollowed(true);
-  editor.designer.addEvent('actionDone', ({ action }) =>
-    sent.push(action && JSON.parse(JSON.stringify(action))),
-  );
-  return sent;
-};
 
 const EDITS: Record<string, (editor: Harness) => void> = {
   'the text of a topic': (e) => actions(e).changeTextToTopic([2], 'Renamed'),
@@ -330,294 +321,6 @@ describe('Designer.applyRemoteChanges', () => {
   });
 });
 
-describe('Designer.applyRemoteActions', () => {
-  beforeEach(() => {
-    jest.spyOn(console, 'warn').mockImplementation(() => undefined);
-  });
-
-  afterEach(() => {
-    jest.restoreAllMocks();
-    document.body.innerHTML = '';
-  });
-
-  /** An editor, and somebody who follows them, on the same saved version. */
-  const pair = async (xml = SAMPLE_MAP) => {
-    const editor = await load(await edited(xml, () => undefined), 'edition-owner');
-    const viewer = await load(editor.save(), 'edition-viewer');
-    return { editor, viewer, sent: follow(editor) };
-  };
-
-  it.each(Object.entries(EDITS).filter(([name]) => name !== 'features added'))(
-    'shows %s',
-    async (_name, edit) => {
-      const { editor, viewer, sent } = await pair();
-      edit(editor);
-      expect(sent.length).toBeGreaterThan(0);
-      for (const action of sent) {
-        expect(action).toBeDefined();
-        await viewer.designer.applyRemoteActions([action]);
-      }
-      await expectSameAsLoad(viewer, editor.save());
-    },
-  );
-
-  it('shows a feature added, changed and removed, next to a note that is not sent', async () => {
-    const { editor, viewer, sent } = await pair(
-      SAMPLE_MAP.replace(
-        'order="0">',
-        'order="0"><eicon id="🔥"/><note><![CDATA[Secret]]></note><eicon id="⭐"/>',
-      ),
-    );
-    const link = () => editor.topic(1).getModel().findFeatureByType('link')[0]!.getId();
-    actions(editor).addFeatureToTopic([1, 3], 'link', { url: 'https://example.org' });
-    actions(editor).changeFeatureToTopic(1, link(), { url: 'https://example.com' });
-    actions(editor).removeFeatureFromTopic(1, editor.topic(1).getModel().getFeatures()[0]!.getId());
-    actions(editor).changeTextToTopic([1], 'Renamed\non two lines');
-
-    expect(JSON.stringify(sent)).not.toContain('Secret');
-    for (const action of sent) {
-      await viewer.designer.applyRemoteActions([action]);
-    }
-    await expectSameAsLoad(viewer, editor.save());
-    expect(viewer.save()).toContain('Secret');
-  });
-
-  it('leaves notes, undo and redo to the save, and tells nothing when nobody follows', async () => {
-    const { editor, sent } = await pair();
-    actions(editor).addFeatureToTopic([1], 'note', { text: 'A note' });
-    const note = editor.topic(1).getModel().findFeatureByType('note')[0]!;
-    actions(editor).changeFeatureToTopic(1, note.getId(), { text: 'Another' });
-    actions(editor).removeFeatureFromTopic(1, note.getId());
-    editor.designer.undo();
-    editor.designer.redo();
-    editor.designer.setActionsFollowed(false);
-    actions(editor).changeTextToTopic([1], 'Renamed');
-    expect(sent).toEqual(Array(6).fill(undefined));
-  });
-
-  it('keeps the selection, the view and what the viewer collapsed, and is not an edit', async () => {
-    const { editor, viewer, sent } = await pair();
-    viewer.topic(1).setChildrenShrunken(true);
-    viewer.topic(3).setOnFocus(true);
-    viewer.designer.panBy(123, 45);
-    const view = viewer.designer.captureView();
-    const kept = viewer.topic(3).get2DElement();
-    const selected = () =>
-      viewer.designer
-        .getModel()
-        .filterSelectedTopics()
-        .map((topic) => topic.getId());
-    const before = selected();
-    expect(before).toContain(3);
-
-    editor.designer.addChildTopic(editor.topic(1), 'Hidden');
-    await viewer.designer.applyRemoteActions([sent[0]]);
-
-    expect(viewer.topic(1).areChildrenShrunken()).toBe(true);
-    expect(viewer.topic(1).getChildren()).toHaveLength(2);
-    expect(selected()).toEqual(before);
-    expect(viewer.topic(3).get2DElement()).toBe(kept);
-    expect(viewer.designer.captureView()).toEqual(view);
-  });
-
-  it('refuses an action when one was missed, and the saved version puts it right', async () => {
-    const { editor, viewer, sent } = await pair();
-    editor.designer.addChildTopic(editor.topic(1), 'Missed');
-    const added = Math.max(...editor.designer.getMindmap().getNodeIds());
-    actions(editor).changeTextToTopic([added], 'Renamed');
-    editor.designer.addChildTopic(editor.topic(1), 'Another');
-    const before = viewer.save();
-
-    await expect(viewer.designer.applyRemoteActions([sent[1]])).rejects.toThrow('not there');
-    await expect(viewer.designer.applyRemoteActions([sent[2]])).rejects.toThrow('not there');
-    expect(viewer.save()).toEqual(before);
-
-    await viewer.designer.applyRemoteActions([sent[0]]);
-    await expect(viewer.designer.applyRemoteActions([sent[0]])).rejects.toThrow('already there');
-    await update(viewer, editor.save());
-    await expectSameAsLoad(viewer, editor.save());
-  });
-
-  it.each([
-    undefined,
-    'text',
-    {},
-    { name: 'changeTextToTopic' },
-    { part: '<map version="tango"/>', changed: ['1'] },
-  ])('refuses what is not an action: %p', async (action) => {
-    const { viewer } = await pair();
-    await expect(viewer.designer.applyRemoteActions([action])).rejects.toThrow('is not an action');
-  });
-
-  it('checks what an action brings as when a map is loaded', async () => {
-    const { editor, viewer, sent } = await pair();
-    actions(editor).addFeatureToTopic([1], 'link', { url: 'https://example.org' });
-    const action = JSON.stringify(sent[0]).replace('https://example.org', 'javascript:alert(1)');
-    await viewer.designer.applyRemoteActions([JSON.parse(action)]).catch(() => undefined);
-    const fresh = await load(
-      editor.save().replace('https://example.org', 'javascript:alert(1)'),
-      'edition-viewer',
-    );
-    const urls = (map: Harness) =>
-      map
-        .topic(1)
-        .getModel()
-        .findFeatureByType('link')
-        .map((link) => link.getUrl());
-    expect(urls(viewer)).toEqual(urls(fresh));
-  });
-
-  describe('the text being typed', () => {
-    it('shows it without changing the map, and takes it off when it is given up', async () => {
-      const { viewer } = await pair();
-      const { designer } = viewer;
-      designer.showTyping({ topicId: 1, text: 'Dra' });
-      designer.showTyping({ topicId: 1, text: 'Draft' });
-      expect(viewer.topic(1).getText()).toBe('Draft');
-
-      designer.showTyping({ topicId: 3, text: '' });
-      expect(viewer.topic(1).getText()).toBe('A');
-      designer.showTyping(undefined);
-      expect(viewer.topic(3).getText()).toBe('B');
-    });
-
-    it('stays over the changes and saves that come meanwhile, and gives way to the text', async () => {
-      const { editor, viewer, sent } = await pair();
-      const { designer } = viewer;
-      designer.showTyping({ topicId: 1, text: 'Draft' });
-      actions(editor).changeBackgroundColorToTopic([1], '#ff0000');
-      await designer.applyRemoteActions(sent.splice(0));
-      await update(viewer, editor.save());
-      expect(viewer.topic(1).getText()).toBe('Draft');
-
-      actions(editor).changeTextToTopic([1], 'Final');
-      await designer.applyRemoteActions(sent.splice(0));
-      designer.showTyping(undefined);
-      await expectSameAsLoad(viewer, editor.save());
-    });
-
-    it('shows the text of a topic that comes later, and forgets one that goes', async () => {
-      const { editor, viewer, sent } = await pair();
-      const { designer } = viewer;
-      editor.designer.addChildTopic(editor.topic(1), '');
-      const added = Math.max(...editor.designer.getMindmap().getNodeIds());
-      designer.showTyping({ topicId: added, text: 'New' });
-      await designer.applyRemoteActions(sent.splice(0));
-      expect(viewer.topic(added).getText()).toBe('New');
-
-      actions(editor).deleteEntities([added], []);
-      await designer.applyRemoteActions(sent.splice(0));
-      designer.showTyping(undefined);
-      await expectSameAsLoad(viewer, editor.save());
-    });
-
-    it('is told by the editor as it is typed, and its end after the change', async () => {
-      const { editor, sent } = await pair();
-      const told: unknown[] = [];
-      editor.designer.addEvent('textEdit', ({ typing }) => told.push([typing?.text, sent.length]));
-      const type = (text: string) => {
-        const area = document.querySelector('textarea')!;
-        area.value = text;
-        area.dispatchEvent(new Event('input'));
-        return area;
-      };
-      const press = (area: HTMLTextAreaElement, code: string) =>
-        area.dispatchEvent(new KeyboardEvent('keydown', { code }));
-
-      editor.topic(1).showTextEditor('');
-      press(type('Dr'), 'Escape');
-      editor.topic(1).showTextEditor('');
-      press(type('Draft'), 'Enter');
-      expect(told).toEqual([
-        ['A', 0],
-        ['Dr', 0],
-        [undefined, 0],
-        ['A', 0],
-        ['Draft', 0],
-        [undefined, 1],
-      ]);
-    });
-  });
-
-  it('waits for the end of a presentation, with all that was done meanwhile', async () => {
-    const { editor, viewer, sent } = await pair();
-    const presentation = viewer.designer.startPresentation();
-    actions(editor).changeTextToTopic([1], 'First');
-    actions(editor).changeTextToTopic([2], 'Second');
-    const shown = sent.map((action) => viewer.designer.applyRemoteActions([action]));
-    expect(viewer.topic(1).getText()).toBe('A');
-
-    presentation.stop();
-    await Promise.all(shown);
-    expect(viewer.topic(1).getText()).toBe('First');
-    expect(viewer.topic(2).getText()).toBe('Second');
-  });
-});
-
-// The same numbers each time: a failure can be repeated.
-const randomFrom = (seed: number) => {
-  let state = seed;
-  return (max: number) => {
-    state = (state * 1103515245 + 12345) % 2147483648;
-    return Math.floor((state / 2147483648) * max);
-  };
-};
-
-const randomEdit = (editor: Harness, random: (max: number) => number): void => {
-  const { designer } = editor;
-  const topics = designer.getModel().getTopics();
-  const any = () => topics[random(topics.length)]!;
-  const topic = any();
-  const id = topic.getId();
-  switch (random(11)) {
-    case 0:
-      actions(editor).changeTextToTopic([id], `Text ${random(1000)}`);
-      break;
-    case 1:
-    case 2:
-      designer.addChildTopic(topic, `New ${random(1000)}`);
-      break;
-    case 3:
-      if (!topic.isCentralTopic()) {
-        actions(editor).deleteEntities([id], []);
-      }
-      break;
-    case 4: {
-      const parent = any();
-      if (!topic.isCentralTopic() && !topic.getModel().isChildNode(parent.getModel())) {
-        const count = parent.getChildren().filter((child) => child !== topic).length;
-        const order = parent.isCentralTopic() ? random(2) : random(count + 1);
-        actions(editor).dragTopic(id, { x: random(500), y: random(500) }, order, parent);
-      }
-      break;
-    }
-    case 5:
-      actions(editor).changeBackgroundColorToTopic([id], '#abcdef');
-      break;
-    case 6:
-      if (!topic.isCentralTopic()) {
-        actions(editor).shrinkBranch([id], !topic.areChildrenShrunken());
-      }
-      break;
-    case 7: {
-      const other = any();
-      if (other !== topic) {
-        const model = designer.getMindmap().createRelationship(id, other.getId());
-        actions(editor).addRelationship(model);
-      }
-      break;
-    }
-    case 8:
-      designer.changeLayout((['mindmap', 'tree', 'list'] as const)[random(3)]!);
-      break;
-    case 9:
-      designer.changeTheme((['classic', 'prism', 'ocean'] as const)[random(3)]!);
-      break;
-    default:
-      actions(editor).addFeatureToTopic([id], 'eicon', { id: '⭐' });
-  }
-};
-
 describe('Designer.applyRemoteChanges, on the sample maps', () => {
   const samples = path.join(__dirname, '../export/input');
   const maps = fs.readdirSync(samples).filter((name) => name.endsWith('.wxml'));
@@ -639,8 +342,6 @@ describe('Designer.applyRemoteChanges, on the sample maps', () => {
       const xml = fs.readFileSync(path.join(samples, name), 'utf-8');
       const editor = await load(xml, 'edition-owner');
       const viewer = await load(editor.save(), 'edition-viewer');
-      const live = await load(editor.save(), 'edition-viewer');
-      const sent = follow(editor);
       const random = randomFrom(name.length);
 
       for (let save = 0; save < 6; save += 1) {
@@ -650,14 +351,6 @@ describe('Designer.applyRemoteChanges, on the sample maps', () => {
         const saved = editor.save();
         await update(viewer, saved);
         await expectSameAsLoad(viewer, saved);
-
-        // Whoever got each change as it was done has the same map, before it was saved.
-        for (const action of sent.splice(0)) {
-          expect(action).toBeDefined();
-          await live.designer.applyRemoteActions([action]);
-        }
-        await expectSameAsLoad(live, saved);
-        await update(live, saved);
       }
     },
     60000,

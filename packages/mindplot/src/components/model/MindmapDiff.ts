@@ -73,7 +73,8 @@ const valueOf = (node: NodeModel, key: ContentKey): unknown => {
   return value;
 };
 
-const changedKeys = (live: NodeModel, next: NodeModel): ContentKey[] =>
+/** The properties that are not the same, of those that show on the topic. */
+export const changedKeys = (live: NodeModel, next: NodeModel): ContentKey[] =>
   CONTENT_KEYS.filter((key) => !isEqual(valueOf(live, key), valueOf(next, key)));
 
 /** What a feature says. Its id is given when it is loaded: it does not tell it from another. */
@@ -103,7 +104,7 @@ const sameChildren = (live: NodeModel, next: NodeModel): boolean => {
 };
 
 /** Two relationships with the same key are the same one: they are saved without an id. */
-const relationshipKey = (relationship: RelationshipModel): string => {
+export const relationshipKey = (relationship: RelationshipModel): string => {
   // As they are saved: rounded.
   const point = (value: { x: number; y: number } | undefined) =>
     value && [Math.round(value.x), Math.round(value.y)];

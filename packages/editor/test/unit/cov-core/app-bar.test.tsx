@@ -27,6 +27,7 @@ import { $notify } from '@wisemapping/mindplot';
 import AppBar from '../../../src/components/app-bar';
 import Capability from '../../../src/classes/action/capability';
 import type Editor from '../../../src/classes/model/editor';
+import type { SaveState } from '../../../src/classes/model/editor';
 import type MapInfo from '../../../src/classes/model/map-info';
 import { trackAppBarAction } from '../../../src/utils/analytics';
 import { createThemeStorage, Providers } from './helpers';
@@ -63,13 +64,23 @@ const createModel = (options: { loaded?: boolean; designerThrows?: boolean } = {
     changeTheme: jest.fn(),
     changeLayout: jest.fn(),
   };
+  let saveState: SaveState = 'saved';
+  const saveListeners = new Set<() => void>();
   const model = {
     isMapLoadded: () => state.loaded,
     getDesigner: () => {
       if (options.designerThrows) throw new Error('not built');
       return designer;
     },
-    save: jest.fn((): Promise<void> => Promise.resolve()),
+    getSaveState: () => saveState,
+    subscribeSaveState: (listener: () => void) => {
+      saveListeners.add(listener);
+      return () => saveListeners.delete(listener);
+    },
+    setSaveState: (next: SaveState) => {
+      saveState = next;
+      saveListeners.forEach((listener) => listener());
+    },
   };
   const fire = (type: string, payload?: unknown) =>
     act(() => {
@@ -164,37 +175,18 @@ describe('AppBar actions', () => {
     expect(trackAppBarAction).toHaveBeenCalledWith('redo');
   });
 
-  it('saves with a history entry right away, and coalesces quick repeats', () => {
-    jest.useFakeTimers();
+  it('tells whether the map is saved, with no button to save it', () => {
     const { model, raw } = createModel();
     renderAppBar({ model });
-
-    fireEvent.click(button('Save (Ctrl+S)'));
-    expect(raw.save).toHaveBeenCalledTimes(1);
-    expect(raw.save).toHaveBeenCalledWith(true);
-
-    fireEvent.click(button('Save (Ctrl+S)'));
-    fireEvent.click(button('Save (Ctrl+S)'));
-    expect(raw.save).toHaveBeenCalledTimes(1);
-
-    act(() => {
-      jest.advanceTimersByTime(5000);
-    });
-    expect(raw.save).toHaveBeenCalledTimes(2);
-  });
-
-  it('logs a failed save', async () => {
-    const error = jest.spyOn(console, 'error').mockImplementation(() => undefined);
-    const { model, raw } = createModel();
-    raw.save.mockImplementation(() => Promise.reject(new Error('offline')));
-    renderAppBar({ model });
-
-    fireEvent.click(button('Save (Ctrl+S)'));
-
-    await waitFor(() =>
-      expect(error).toHaveBeenCalledWith('Save failed from app bar:', expect.any(Error)),
-    );
-    error.mockRestore();
+    expect(screen.queryByRole('button', { name: /^Save/ })).not.toBeInTheDocument();
+    const status = screen.getByTestId('save-status');
+    expect(status).toHaveTextContent('Saved');
+    act(() => raw.setSaveState('saving'));
+    expect(status).toHaveTextContent('Saving…');
+    act(() => raw.setSaveState('failed'));
+    expect(screen.getByRole('alert')).toHaveTextContent('Not saved, retrying');
+    act(() => raw.setSaveState('stopped'));
+    expect(screen.getByRole('alert')).toHaveTextContent(/^Not saved$/);
   });
 
   it('toggles the theme', () => {
@@ -235,7 +227,6 @@ describe('AppBar per capability', () => {
     renderAppBar({ mode: 'edition-owner' });
     [
       'Undo (Ctrl+Z)',
-      'Save (Ctrl+S)',
       'Information',
       'Changes History',
       'Starred',
@@ -254,7 +245,6 @@ describe('AppBar per capability', () => {
     [
       'Undo (Ctrl+Z)',
       'Redo (Ctrl+Shift + Z)',
-      'Save (Ctrl+S)',
       'Changes History',
       'Starred',
       'Theme',
@@ -269,7 +259,7 @@ describe('AppBar per capability', () => {
     renderAppBar({ mode: 'showcase' });
 
     const signUp = button('Sign Up');
-    expect(queryButton('Save (Ctrl+S)')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('save-status')).not.toBeInTheDocument();
     expect(queryButton('Print')).not.toBeInTheDocument();
 
     const error = jest.spyOn(console, 'error').mockImplementation(() => undefined);
@@ -280,7 +270,6 @@ describe('AppBar per capability', () => {
 
   it('disables map actions until there is a loaded map', () => {
     renderAppBar({ model: undefined });
-    expect(button('Save (Ctrl+S)')).toBeDisabled();
     expect(button('Theme')).toBeDisabled();
     expect(button('Export')).toBeDisabled();
   });

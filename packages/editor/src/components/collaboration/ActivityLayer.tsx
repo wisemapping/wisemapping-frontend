@@ -17,7 +17,7 @@
  */
 
 import { ReactElement, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import type { Designer } from '@wisemapping/mindplot';
+import type { Designer, Typing } from '@wisemapping/mindplot';
 import isEqual from 'lodash/isEqual';
 import throttle from 'lodash/throttle';
 import type {
@@ -25,6 +25,7 @@ import type {
   EditorActivity,
   Participant,
   ParticipantActivity,
+  ParticipantLock,
 } from '../../types/Collaboration';
 import { ActivityName, CursorArea, TopicOutline } from './styled';
 
@@ -137,45 +138,80 @@ type ActivityLayerProps = {
   collaboration: Collaboration;
 };
 
-/** Which topics the editor of the map has selected, and the text they are typing on it. */
+/** What is seen on a topic of somebody who edits the map. */
+type Shown = { key: string; topicId: number; person: Participant; writing: boolean };
+
+/** Which topics the others have selected or write in, and the texts they are typing on them. */
 const ActivityLayer = ({
   designer,
-  collaboration: { people, status, sendActivity, subscribeActivity },
+  collaboration: { people, status, sendActivity, subscribeActivity, subscribeLocks },
 }: ActivityLayerProps): ReactElement => {
-  const [activity, setActivity] = useState<ParticipantActivity | undefined>(undefined);
+  const [activities, setActivities] = useState<readonly ParticipantActivity[]>([]);
+  const [locks, setLocks] = useState<readonly ParticipantLock[]>([]);
   useSendActivity(designer, status === 'editing', sendActivity);
 
-  // Only one person edits the map: the last activity is theirs.
-  useEffect(() => subscribeActivity(setActivity), [subscribeActivity]);
+  useEffect(
+    () =>
+      subscribeActivity((activity) => {
+        const isIdle = activity.topics.length === 0 && !activity.typing;
+        setActivities((current) => [
+          ...current.filter(({ cursorId }) => cursorId !== activity.cursorId),
+          ...(isIdle ? [] : [activity]),
+        ]);
+      }),
+    [subscribeActivity],
+  );
+  useEffect(() => subscribeLocks(setLocks), [subscribeLocks]);
 
-  const editor =
-    status === 'viewing'
-      ? people.find(({ id, editing }) => editing && id === activity?.personId)
-      : undefined;
-  const typing = editor && activity?.typing;
-  const typedTopic = typing?.topicId;
-  const topics = new Set(editor ? activity?.topics : []);
-  if (typedTopic !== undefined) {
-    topics.add(typedTopic);
-  }
+  const editorOf = (personId: string) =>
+    people.find(({ id, editing }) => editing && id === personId);
 
+  const typings = activities.flatMap(({ personId, typing }) =>
+    typing && editorOf(personId) ? [typing] : [],
+  );
+  const shown = new Map<string, Shown>();
+  const show = (
+    { cursorId, personId }: { cursorId: string; personId: string },
+    topicId: number,
+    writing: boolean,
+  ) => {
+    const person = editorOf(personId);
+    if (person) {
+      const key = `${cursorId}:${topicId}`;
+      shown.set(key, { key, topicId, person, writing });
+    }
+  };
+  activities.forEach((activity) => {
+    activity.topics.forEach((topicId) => show(activity, topicId, false));
+    if (activity.typing) {
+      show(activity, activity.typing.topicId, true);
+    }
+  });
+  // A note or a link being written is not seen: only by whom.
+  locks.forEach((lock) => {
+    if (lock.kind !== 'drag') {
+      lock.topics.forEach((topicId) => show(lock, topicId, true));
+    }
+  });
+
+  // The same texts are not drawn again each time that the page is.
+  const typed = JSON.stringify(typings);
   useEffect(() => {
-    designer.showTyping(typing);
-  }, [designer, typing]);
-  useEffect(() => () => designer.showTyping(undefined), [designer]);
+    designer.showTypings(JSON.parse(typed) as Typing[]);
+  }, [designer, typed]);
+  useEffect(() => () => designer.showTypings([]), [designer]);
 
   return (
     <CursorArea className="no-print" aria-hidden>
-      {editor &&
-        [...topics].map((topicId) => (
-          <RemoteOutline
-            key={topicId}
-            designer={designer}
-            topicId={topicId}
-            person={editor}
-            typing={topicId === typedTopic}
-          />
-        ))}
+      {[...shown.values()].map(({ key, topicId, person, writing }) => (
+        <RemoteOutline
+          key={key}
+          designer={designer}
+          topicId={topicId}
+          person={person}
+          typing={writing}
+        />
+      ))}
     </CursorArea>
   );
 };

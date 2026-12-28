@@ -18,6 +18,7 @@
 
 import {
   ReactElement,
+  use,
   useEffect,
   useLayoutEffect,
   useMemo,
@@ -30,6 +31,7 @@ import { DesignerKeyboard } from '@wisemapping/mindplot';
 import type { Designer, Topic } from '@wisemapping/mindplot';
 import type Model from '../../classes/model/editor';
 import { trackEditorInteraction } from '../../utils/analytics';
+import { WorkContext } from '../collaboration/useTopicWork';
 import { buildOutlineRows, OutlineRow } from './outline-rows';
 import { parseOutline } from './parse-outline';
 import OutlineHelp from './help';
@@ -88,6 +90,7 @@ const OutlineEditor = ({ model, showHelp = false }: OutlineEditorProps): ReactEl
   const [helpOpen, setHelpOpen] = useState(showHelp);
   const designer = model.getDesigner();
   const readOnly = designer.isReadOnly();
+  const keeper = use(WorkContext);
   // A read-only map can not be changed: the outline opens and closes its branches for itself.
   const [collapsedOverride, setCollapsedOverride] = useState<ReadonlyMap<number, boolean>>(
     () => new Map(),
@@ -212,9 +215,6 @@ const OutlineEditor = ({ model, showHelp = false }: OutlineEditorProps): ReactEl
         }
         focusAfterChange(id, 'end');
       },
-      save: () => {
-        model.save(true).catch((error) => console.error('Save failed from the outline:', error));
-      },
       paste: (id, text) => {
         const topic = topicOf(id);
         const branches = parseOutline(text);
@@ -240,6 +240,11 @@ const OutlineEditor = ({ model, showHelp = false }: OutlineEditorProps): ReactEl
         return true;
       },
       typing: (commit) => model.addPendingEdit(commit),
+      isTaken: (id) => keeper?.isTaken(id) ?? false,
+      write: (id, ends) => {
+        const progress = keeper?.begin({ kind: 'text', topics: [id] }, ends);
+        return () => progress?.end();
+      },
       focused: (id) => {
         lastFocusedRef.current = id;
         // The topic typed is the one selected on the map: the toolbar's tools act on it.
@@ -274,7 +279,7 @@ const OutlineEditor = ({ model, showHelp = false }: OutlineEditorProps): ReactEl
         }
       },
     };
-  }, [designer, model]);
+  }, [designer, model, keeper]);
 
   return (
     <OutlinePage data-testid="outline-editor">

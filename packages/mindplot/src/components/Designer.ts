@@ -78,8 +78,15 @@ import type { ThemeVariant } from './theme/Theme';
 import type Theme from './theme/Theme';
 import type ChangeEvent from './layout/ChangeEvent';
 import type { ModelUpdateEvent } from './DesignerUndoManager';
-import type { ActionDoneEvent } from './ActionDispatcher';
-import { playActions } from './remote/RemoteAction';
+import {
+  describeChange,
+  normalized,
+  snapshotOf,
+  type ChangeScope,
+  type RemoteAction,
+} from './remote/RemoteAction';
+import EditedMap, { type AcceptedAction, type OwnAction } from './remote/EditedMap';
+import { lockOfBranches, lockOfContent, type TopicLock } from './remote/TopicLock';
 import HTMLTopicSelected from './HTMLTopicSelected';
 import { hasShortcutModifier, isContextMenuPress } from './util/platform';
 
@@ -134,8 +141,10 @@ export type TypingEvent = { typing: Typing | undefined };
 /** The events a designer fires to its host (the editor) and their payloads. */
 export type DesignerEvents = {
   modelUpdate: ModelUpdateEvent;
-  /** Follows each 'modelUpdate' of a command, once it is complete. See setActionsFollowed. */
-  actionDone: ActionDoneEvent;
+  /** What was changed here. */
+  actionDone: OwnAction;
+  /** A topic is being dragged, over the one it would hang from, or not any more. */
+  topicDrag: { drag: { topicId: number; target: number | undefined } | undefined };
   /** The text of a topic is being typed on the map, or not any more. It is not a change yet. */
   textEdit: TypingEvent;
   featureEdit: FeatureEditEvent;
@@ -219,6 +228,11 @@ class Designer extends EventDispispatcher<DesignerEvents> {
 
   // Follows the map as somebody else edits it, once it is loaded (see applyRemoteChanges).
   private _remoteChanges: RemoteChanges | undefined;
+
+  // The map with the changes made here (see getEditedMap).
+  private _editedMap: EditedMap | undefined;
+
+  private _locks: readonly TopicLock[] = [];
 
   // The last version that arrived during a presentation, applied when it ends.
   private _pendingRemote:
@@ -439,6 +453,7 @@ class Designer extends EventDispispatcher<DesignerEvents> {
       this._cancelPanOnRelease?.();
       designerModel.getTopics().forEach((topic) => topic.setMouseEventsEnabled(false));
     });
+    dragManager.setGuard((topic) => !this.isBranchLocked(topic.getId()));
 
     dragManager.addEvent('dragging', (event: MouseEvent, dragTopic: DragTopic) => {
       // The node is being drag. Is the connection still valid ? Held, the shortcut modifier (Cmd
@@ -448,6 +463,12 @@ class Designer extends EventDispispatcher<DesignerEvents> {
       if (!dragTopic.isVisible() && dragTopic.isConnected()) {
         dragTopic.setVisibility(true);
       }
+      this.fireEvent('topicDrag', {
+        drag: {
+          topicId: dragTopic.getDraggedTopic().getId(),
+          target: dragTopic.getConnectedToTopic()?.getId(),
+        },
+      });
     });
 
     // Also fired when the drag is cancelled (Escape, window blur): the topic must then stay put.
@@ -456,6 +477,7 @@ class Designer extends EventDispispatcher<DesignerEvents> {
       if (!dragTopic.isCancelled()) {
         dragTopic.applyChanges(workspace);
       }
+      this.fireEvent('topicDrag', { drag: undefined });
     });
 
     return dragManager;
@@ -1360,15 +1382,17 @@ class Designer extends EventDispispatcher<DesignerEvents> {
 
       // Finally, sort the map ...
       this._layoutEventBus.fireEvent('forceLayout');
+      if (!this.isReadOnly() || this._options.mode === 'edition-viewer') {
+        this._editedMap = new EditedMap(normalized(snapshotOf(mindmap)));
+      }
       this.fireEvent('loadSuccess');
     });
   }
 
   /**
-   * Updates the map to a version somebody else saved, changing only the topics that differ. The
-   * view, the selection and what this person collapsed stay. For a read-only map: the changes made
-   * here would be lost. During a presentation it waits for its end, and only the last version
-   * counts.
+   * Updates the map to another version of it, changing only the topics that differ. The view, the
+   * selection and what this person collapsed stay. Changes made here that it does not have are
+   * lost. During a presentation it waits for its end, and only the last version counts.
    * @return resolves once the version, or a later one, is on the canvas. Rejects if it could not be
    * applied: the map has to be loaded again then.
    */
@@ -1383,50 +1407,158 @@ class Designer extends EventDispispatcher<DesignerEvents> {
       });
     }
     try {
-      if (!this._remoteChanges) {
-        throw new Error('No map is loaded in the designer.');
-      }
-      this._remoteChanges.apply(next);
-      this.fireEvent('modelUpdate', { undoSteps: 0, redoSteps: 0 });
+      this.showMap(next);
+      this._actionDispatcher.actionRunner.fireChangeEvent();
       return Promise.resolve();
     } catch (error) {
       return Promise.reject(error);
     }
   }
 
-  /**
-   * Shows changes that the editor of the map has just done and are not saved yet, as
-   * applyRemoteChanges does with a saved version.
-   * @return rejects with a RemoteActionError, and the map as it was, if they are not changes on the
-   * map there is now: the next saved version has them. With another error, as applyRemoteChanges.
-   */
-  async applyRemoteActions(actions: readonly unknown[]): Promise<void> {
-    if (this._disposed) {
-      return;
-    }
+  private getRemoteChanges(): RemoteChanges {
     if (!this._remoteChanges) {
       throw new Error('No map is loaded in the designer.');
     }
-    // During a presentation the last version is not on the canvas yet.
-    const latest = this._pendingRemote?.next ?? this._remoteChanges.getLatest();
-    await this.applyRemoteChanges(playActions(latest, actions));
+    return this._remoteChanges;
+  }
+
+  /** @internal Puts a version of the map on the canvas. */
+  showMap(next: Mindmap): void {
+    this.getRemoteChanges().apply(next);
+  }
+
+  /** @internal The canvas has this version already. */
+  setShownMap(shown: Mindmap): void {
+    this.getRemoteChanges().setShown(shown);
+  }
+
+  /** @internal What changed on the canvas since `before`, without the text being typed. */
+  describeCanvas(before: Mindmap, scope: ChangeScope): RemoteAction | undefined {
+    // The text editor is still open while its own change runs.
+    const editing =
+      scope.type === 'changeTextToTopic'
+        ? undefined
+        : this.getTextEditor().getActiveTopic()?.getId();
+    return this.getRemoteChanges().withoutTypings(
+      () => describeChange(before, this.getMindmap(), scope),
+      editing,
+    );
   }
 
   /**
-   * Shows the text that the editor of the map is typing in a topic, or takes it off. The map does
-   * not change: what is applied next replaces it. Not during a presentation.
+   * Goes on from another version of the map, with the changes made here that it lacks on top (see
+   * EditedMap.replace).
+   * @return as applyRemoteChanges.
    */
-  showTyping(typing: Typing | undefined): void {
-    if (!this._disposed) {
-      this._remoteChanges?.showTyping(this._presentation ? undefined : typing);
+  replaceMap(map: Mindmap): Promise<void> {
+    if (this._disposed) {
+      return Promise.resolve();
     }
+    const next = normalized(map);
+    if (this._editedMap) {
+      this._editedMap.replace(next);
+    } else {
+      this._editedMap = new EditedMap(next);
+    }
+    return this.showEdited();
   }
 
   /**
-   * Whether other people follow the map as it is edited: 'actionDone' then describes each change.
+   * The map with the changes made here: 'actionDone' tells each one. Somebody who views a map that
+   * others edit has it too, to follow them. Undefined for a map nobody edits here.
    */
-  setActionsFollowed(followed: boolean): void {
-    this._actionDispatcher.setActionsFollowed(followed);
+  getEditedMap(): EditedMap | undefined {
+    return this._editedMap;
+  }
+
+  /** Applies changes that the API accepted, of others and of this copy, in its order. */
+  acceptActions(actions: readonly AcceptedAction[]): Promise<void> {
+    const shown = this._editedMap?.getShown();
+    this._editedMap?.accept(actions);
+    return this._editedMap?.getShown() === shown ? Promise.resolve() : this.showEdited();
+  }
+
+  /** What the API accepted already has the changes of this copy up to that number. */
+  includeActions(number: number, seq: number): Promise<void> {
+    this._editedMap?.include(number, seq);
+    return this.showEdited();
+  }
+
+  /** Takes back a change made here that the API refused. */
+  refuseAction(number: number): Promise<void> {
+    this._editedMap?.refuse(number);
+    return this.showEdited();
+  }
+
+  private showEdited(): Promise<void> {
+    if (!this._editedMap || this._disposed) {
+      return Promise.resolve();
+    }
+    // A topic that goes elsewhere is another one on the canvas: the text typed in it is finished.
+    const editing = this.getTextEditor().getActiveTopic();
+    if (editing) {
+      const placeOf = (node: NodeModel | undefined): string =>
+        node ? `${node.getId()}/${placeOf(node.getParent())}` : '';
+      const next = this._editedMap.getShown().findNodeById(editing.getId());
+      if (placeOf(next) !== placeOf(editing.getModel())) {
+        this.getTextEditor().close(next !== undefined);
+      }
+    }
+    return this.applyRemoteChanges(this._editedMap.getShown());
+  }
+
+  /** What the others are working on: nobody else may change it meanwhile. */
+  setLocks(locks: readonly TopicLock[]): void {
+    this._locks = locks;
+  }
+
+  getLocks(): readonly TopicLock[] {
+    return this._locks;
+  }
+
+  /** Tells the person who is working on what they were about to change. */
+  notifyLock(lock: TopicLock): void {
+    $notify($msg('TOPIC_IN_USE').replace('{name}', lock.name));
+  }
+
+  /**
+   * Whether somebody else is writing in the topic. This person is told so.
+   * @internal
+   */
+  isContentLocked(topicId: number): boolean {
+    const lock = lockOfContent(this._locks, [topicId]);
+    if (lock) {
+      this.notifyLock(lock);
+    }
+    return lock !== undefined;
+  }
+
+  /** Whether somebody else is working on the topic or its branch. This person is told so. */
+  isBranchLocked(topicId: number): boolean {
+    const lock =
+      this._locks.length > 0
+        ? lockOfBranches(this._locks, [topicId], this.getMindmap())
+        : undefined;
+    if (lock) {
+      this.notifyLock(lock);
+    }
+    return lock !== undefined;
+  }
+
+  /** Abandons what this person started, as somebody else was first: the text, or the drag. */
+  cancelEdition(): void {
+    this.getTextEditor().close(false);
+    this._dragManager?.cancel();
+  }
+
+  /**
+   * Shows the texts that others are typing, each in its topic, and takes off the rest. The map does
+   * not change: what is applied next replaces them. Not during a presentation.
+   */
+  showTypings(typings: readonly Typing[]): void {
+    if (!this._disposed) {
+      this._remoteChanges?.showTypings(this._presentation ? [] : typings);
+    }
   }
 
   /**
@@ -1461,26 +1593,17 @@ class Designer extends EventDispispatcher<DesignerEvents> {
   }
 
   /**
-   * The order of each topic in the current layout, by id.
-   * @internal
-   */
-  getLayoutOrders(): ReadonlyMap<number, number> {
-    return this._eventBussDispatcher.getLayoutManager().getOrders();
-  }
-
-  /**
    * Apply layout directly (internal use - no undo history)
    * @param layout - Layout type
-   * @param orders - The orders the topics had in it, to go back to it: see getLayoutOrders
    * @internal
    */
-  applyLayout(layout: LayoutType, orders?: ReadonlyMap<number, number>): void {
+  applyLayout(layout: LayoutType): void {
     const mindmap = this.getMindmap();
     mindmap.setLayout(layout);
 
     // Update layout manager
     const layoutManager = this._eventBussDispatcher.getLayoutManager();
-    layoutManager.setLayoutType(layout, orders);
+    layoutManager.setLayoutType(layout);
 
     // Update orientation on all topics
     // The DragPivot reads orientation from topics when drawing connections

@@ -34,7 +34,8 @@ import LayoutEventBus from '../../../src/components/layout/LayoutEventBus';
 // from the topic (NodeOption.designer) to register their tooltips and edit handlers: this one
 // provides those as no-ops, and the story's own layout event bus. An editable topic also asks it
 // to select the topic on click (it only focuses the topic, as a topic without a designer does),
-// records nothing as selected, and gives the container that the text editor opens next to.
+// records nothing as selected, gives the container that the text editor opens next to, and has nobody
+// else working on the topic.
 const storyDesignerFor = (layoutEventBus: LayoutEventBus, container: HTMLDivElement): Designer =>
   ({
     getWidgetManager: () => ({
@@ -46,6 +47,7 @@ const storyDesignerFor = (layoutEventBus: LayoutEventBus, container: HTMLDivElem
     selectOnClick: (topic: Topic, focus: boolean) => topic.setOnFocus(focus),
     getModel: () => ({ setTopicSelected: () => {} }),
     getContainer: () => container,
+    isContentLocked: () => false,
   }) as unknown as Designer;
 
 const registerRefreshHook = (topic: Topic) => {

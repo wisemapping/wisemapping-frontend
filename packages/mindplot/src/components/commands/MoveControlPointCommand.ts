@@ -24,7 +24,7 @@ import type CommandContext from '../CommandContext';
 class MoveControlPointCommand extends Command {
   private _ctrIndex: PivotType;
 
-  private _controlPoint: PositionType | undefined;
+  private _controlPoint: PositionType;
 
   private _modelId: number;
 
@@ -40,29 +40,21 @@ class MoveControlPointCommand extends Command {
     const relationship = commandContext.findRelationship(this._modelId);
     const model = relationship.getModel();
 
-    let oldCtlPoint;
     switch (this._ctrIndex) {
       case PivotType.Start:
-        oldCtlPoint = model.getSrcCtrlPoint();
         model.setSrcCtrlPoint(this._controlPoint);
         break;
       case PivotType.End:
-        oldCtlPoint = model.getDestCtrlPoint();
         model.setDestCtrlPoint(this._controlPoint);
         break;
       default:
         throw new Error('Illegal state exception');
     }
-    this._controlPoint = oldCtlPoint ? { ...oldCtlPoint } : undefined;
 
-    // Placed from its connection point, as on load, so that undo and redo give back the same curve ...
+    // Placed from its connection point, as on load ...
     relationship.applyModelControlPoint(this._ctrIndex);
     relationship.redraw();
     relationship.setOnFocus(true);
-  }
-
-  undoExecute(commandContext: CommandContext): void {
-    this.execute(commandContext);
   }
 }
 

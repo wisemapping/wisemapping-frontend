@@ -65,21 +65,21 @@ describe('ChangeFeatureToTopicCommand undo/redo', () => {
   it('turns a plain note back into a plain note', async () => {
     const { designer, save, topic } = await buildDesigner(MAP);
     const before = save();
-    const note = topic(1).getModel().findFeatureByType('note')[0]!;
-    expect(note.getAttributes()).not.toHaveProperty('contentType');
+    const note = () => topic(1).getModel().findFeatureByType('note')[0]!;
+    expect(note().getAttributes()).not.toHaveProperty('contentType');
 
     // As the rich text editor does: it always saves HTML.
     topic(1).setNoteValue('<p>rich note</p>');
     const after = save();
-    expect(note.getContentType()).toBe('html');
+    expect(note().getContentType()).toBe('html');
 
     designer.undo();
-    expect(note.getText()).toBe('plain note');
-    expect(note.getAttributes()).not.toHaveProperty('contentType');
+    expect(note().getText()).toBe('plain note');
+    expect(note().getAttributes()).not.toHaveProperty('contentType');
     expect(save()).toEqual(before);
 
     designer.redo();
-    expect(note.getContentType()).toBe('html');
+    expect(note().getContentType()).toBe('html');
     expect(save()).toEqual(after);
   });
 

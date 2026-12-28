@@ -17,64 +17,92 @@
  */
 import {
   Designer,
+  INodeModel,
   MindplotWebComponent,
   PersistenceManager,
   DesignerModel,
   WidgetBuilder,
 } from '@wisemapping/mindplot';
 import type {
+  AcceptedAction,
   DesignerEvents,
-  DoneAction,
   FeatureEditEvent,
+  OwnAction,
   PersistenceError,
   RefreshResult,
 } from '@wisemapping/mindplot';
 import Capability from '../../action/capability';
 import { trackEditorInteraction } from '../../../utils/analytics';
 import debounce from 'lodash/debounce';
+import type { DebouncedFunc } from 'lodash';
 
-/** Without changes for this long, the autosave saves the map. */
-const AUTOSAVE_MS = 15000;
+/** Without changes for this long, the map is saved. */
+export const AUTOSAVE_MS = 3000;
 
-/** The longest a change waits for the autosave, while the user keeps editing. */
-const AUTOSAVE_MAX_MS = 30000;
+/** The longest a change waits to be saved, while the user keeps editing. */
+export const AUTOSAVE_MAX_MS = 10000;
 
-/**
- * The same while other people follow the map: a change is saved as soon as it is done. The short
- * wait puts together the updates of a single action.
- */
-const LIVE_SAVE_MS = 50;
-const LIVE_SAVE_MAX_MS = 1000;
+/** How long to wait to save again after each failure; the last one repeats. */
+export const RETRY_MS: readonly number[] = [2000, 5000, 10000, 30000];
 
-/** How long to wait to send again a live save that failed. */
-const LIVE_RETRY_MS = 5000;
+/** With other people, a change not accepted for this long may be lost if the page closes. */
+const UNANSWERED_MS = 2000;
 
-/** Why sending the same save again is no use: its user has to do something first. */
+/** Why sending the same save again is no use: something has to be done first. */
 const FINAL_ERRORS: readonly unknown[] = [
   'auth',
   'forbidden',
   'conflict',
 ] satisfies PersistenceError['errorType'][];
 
-type AutoSave = { designer: Designer; onChange: () => void; cancel: () => void };
+/**
+ * Who saves the map: this browser, or the server, that gets each change while several people edit
+ * it. `unreachable`: it is the server, and there is no connection with it now.
+ */
+export type Saver = 'browser' | 'server' | 'unreachable';
+
+/**
+ * Whether everything done on the map is in the database. `failed` is tried again; `stopped` is not,
+ * as the user may not save the map any more, or somebody else changed it.
+ */
+export type SaveState = 'saved' | 'saving' | 'failed' | 'stopped';
+
+type Failure = { errorType: PersistenceError['errorType'] | undefined };
+
+type AutoSave = { designer: Designer; onChange: () => void; soon: DebouncedFunc<() => void> };
 
 class Editor {
   private component: MindplotWebComponent;
 
   private pendingFlushPromise: Promise<void> | undefined;
 
-  private beforeUnloadHandler: (() => void) | undefined;
+  // Removes the handlers of the page being hidden or closed ...
+  private removePageHandlersFn: (() => void) | undefined;
 
   // The debounced autosave and the designer it listens on, released by dispose() ...
   private autoSave: AutoSave | undefined;
 
-  // Whether other people follow the map as it is edited: see setLiveSaving.
-  private liveSaving = false;
+  private saver: Saver = 'browser';
 
-  // The live save being sent, and whether the map changed again meanwhile.
-  private liveSave: 'none' | 'sending' | 'sending-outdated' = 'none';
+  // The save being sent, if there is one.
+  private saving = false;
 
-  private liveRetryTimer: number | undefined;
+  // Why the last save did not end well, and how many in a row did not.
+  private failure: Failure | undefined;
+
+  private failures = 0;
+
+  private retryTimer: number | undefined;
+
+  // Since when the server has not answered to a change.
+  private unansweredSince: number | undefined;
+
+  // The changes can not be saved any more: see abandonChanges.
+  private abandoned = false;
+
+  private saveState: SaveState = 'saved';
+
+  private readonly saveStateListeners = new Set<() => void>();
 
   // The designer loadMindmap built, disposed by dispose() ...
   private designer: Designer | undefined;
@@ -94,22 +122,9 @@ class Editor {
   }
 
   /**
-   * @param saveHistory true for an explicit save that records a history entry;
-   * false for a minor save (autosave, flush), skipped when nothing changed.
-   */
-  save(saveHistory: boolean): Promise<void> {
-    if (!this.component) {
-      throw new Error('Designer object has not been initialized.');
-    }
-    this.commitPendingEdits();
-    this.commitMapTextEdit();
-    return this.component.save(saveHistory);
-  }
-
-  /**
    * Registers an edit still being typed outside the map, such as the text of an outline row:
-   * `commit` puts it on the map, and runs before every save (an explicit one, the autosave, and the
-   * one as the page or the editor closes), so the save has it. Returns its removal.
+   * `commit` puts it on the map, and runs before every save (the autosave, and the one as the page or
+   * the editor closes), so the save has it. Returns its removal.
    */
   addPendingEdit(commit: () => void): () => void {
     this.pendingEdits.add(commit);
@@ -119,8 +134,8 @@ class Editor {
   }
 
   /**
-   * The text typed in a topic of the map, kept by an explicit save and by the save as the page or
-   * the editor closes. Not by the autosave: it would close the text box under the user's typing.
+   * The text typed in a topic of the map, kept by the save as the page or the editor closes. Not by
+   * the autosave: it would close the text box under the user's typing.
    */
   private commitMapTextEdit(): void {
     try {
@@ -219,52 +234,177 @@ class Editor {
       on('featureEdit', featureEdition);
       this.removeDesignerHandlersFn = () => removals.forEach((remove) => remove());
 
-      // Is the save action enabled ... ?
-      if (!capability.isHidden('save')) {
-        // Register unload save ...
-        this.removeBeforeUnloadHandler();
-        this.beforeUnloadHandler = () => {
-          this.flushPendingChangesOnce().catch((error) => {
-            console.error('Save failed on beforeunload:', error);
-          });
-        };
-        window.addEventListener('beforeunload', this.beforeUnloadHandler);
-
-        // Debounced autosave triggered by model updates
-        // Waits 15 seconds after the last change before saving, but never more than 30 since the
-        // first one: somebody who keeps typing is saved too, and whoever views the map sees it.
+      if (capability.savesMap()) {
+        this.addPageHandlers();
         this.removeAutoSave();
-        const save = debounce(
-          () => {
-            this.commitPendingEdits();
-            component.save(false).catch((error) => {
-              console.error('Autosave failed:', error);
-            });
-          },
-          AUTOSAVE_MS,
-          { maxWait: AUTOSAVE_MAX_MS },
-        );
-        const saveLive = debounce(() => this.saveLive(), LIVE_SAVE_MS, {
-          maxWait: LIVE_SAVE_MAX_MS,
-        });
-
-        // Trigger autosave on model updates
-        const onChange = () => (this.liveSaving ? saveLive() : save());
-        designer.addEvent('modelUpdate', onChange);
-        this.autoSave = {
-          designer,
-          onChange,
-          cancel: () => {
-            save.cancel();
-            saveLive.cancel();
-            window.clearTimeout(this.liveRetryTimer);
-          },
+        const soon = debounce(() => this.saveNow(), AUTOSAVE_MS, { maxWait: AUTOSAVE_MAX_MS });
+        const onChange = () => {
+          this.unansweredSince ??= Date.now();
+          soon();
+          this.updateSaveState();
         };
-        // Somebody came while the map loaded.
-        if (this.liveSaving) {
-          saveLive();
-        }
+        designer.addEvent('actionDone', onChange);
+        this.autoSave = { designer, onChange, soon };
       }
+    }
+  }
+
+  /**
+   * Whoever leaves the page loses nothing: what is pending is sent as the page is hidden or closed,
+   * and the browser asks before closing when it can not be known to arrive.
+   */
+  private addPageHandlers(): void {
+    this.removePageHandlers();
+    const onHidden = () => {
+      // It may be discarded later without any other notice. The text box stays open.
+      if (document.visibilityState === 'hidden' && this.isMapLoadded()) {
+        this.commitPendingEdits();
+        this.saveUrgently().catch((error) => console.error('Save failed on a hidden page:', error));
+      }
+    };
+    const onBeforeUnload = (event: BeforeUnloadEvent) => {
+      const failing = this.saveState === 'failed' || this.saveState === 'stopped';
+      const unanswered = this.isUnanswered();
+      this.flushPendingChangesOnce().catch((error) => {
+        console.error('Save failed on beforeunload:', error);
+      });
+      if (this.isUnsaved() && (failing || unanswered || !this.component.isSafeToLeave())) {
+        event.preventDefault();
+      }
+    };
+    document.addEventListener('visibilitychange', onHidden);
+    window.addEventListener('beforeunload', onBeforeUnload);
+    this.removePageHandlersFn = () => {
+      document.removeEventListener('visibilitychange', onHidden);
+      window.removeEventListener('beforeunload', onBeforeUnload);
+    };
+  }
+
+  private isUnanswered(): boolean {
+    return (
+      this.saver !== 'browser' &&
+      this.unansweredSince !== undefined &&
+      Date.now() - this.unansweredSince > UNANSWERED_MS
+    );
+  }
+
+  /**
+   * Saves the map from this browser, and goes on until everything is saved: one save at a time, and
+   * another one after a failure or for what changed meanwhile.
+   */
+  private saveNow(): void {
+    if (!this.autoSave || this.saver !== 'browser' || this.saving) {
+      return;
+    }
+    window.clearTimeout(this.retryTimer);
+    this.commitPendingEdits();
+    this.saving = true;
+    this.component
+      .save()
+      .then(
+        () => this.saveEnded(undefined),
+        (error: Partial<PersistenceError>) => {
+          console.error('Autosave failed:', error);
+          this.saveEnded({ errorType: error.errorType });
+        },
+      )
+      .finally(() => {
+        this.saving = false;
+        this.saveAgain();
+      });
+  }
+
+  /** The save as the page closes does not wait for the one in flight to end. */
+  private async saveUrgently(): Promise<void> {
+    if (this.saver !== 'browser') {
+      return;
+    }
+    try {
+      await this.component.save({ urgent: true });
+      this.saveEnded(undefined);
+    } catch (error) {
+      const { errorType } = error as Partial<PersistenceError>;
+      this.saveEnded({ errorType });
+      this.saveAgain();
+      throw error;
+    }
+  }
+
+  private saveEnded(result: Failure | undefined): void {
+    // Refused as the server began to save the map itself: the changes go to it one by one.
+    const failure = this.saver === 'browser' ? result : undefined;
+    this.failure = failure;
+    this.failures = failure ? this.failures + 1 : 0;
+    this.updateSaveState();
+  }
+
+  /** What is still not saved: after a failure, or changed while the save was being sent. */
+  private saveAgain(): void {
+    window.clearTimeout(this.retryTimer);
+    if (!this.autoSave || !this.isUnsaved()) {
+      return;
+    }
+    if (!this.failure) {
+      this.autoSave.soon();
+    } else if (!FINAL_ERRORS.includes(this.failure.errorType)) {
+      const wait = RETRY_MS[Math.min(this.failures, RETRY_MS.length) - 1];
+      this.retryTimer = window.setTimeout(() => this.saveNow(), wait);
+    }
+  }
+
+  /** Saves again after a failure that has been solved, such as a conflict. */
+  retrySave(): void {
+    this.failure = undefined;
+    this.saveNow();
+    this.updateSaveState();
+  }
+
+  /** Who saves the map from now on. What is not saved yet goes with it. */
+  setSaver(saver: Saver): void {
+    if (this.saver === saver) {
+      return;
+    }
+    this.saver = saver;
+    this.failure = undefined;
+    this.failures = 0;
+    window.clearTimeout(this.retryTimer);
+    this.unansweredSince = undefined;
+    if (saver === 'browser') {
+      this.saveAgain();
+    } else {
+      this.autoSave?.soon.cancel();
+    }
+    this.answered();
+  }
+
+  getSaveState = (): SaveState => this.saveState;
+
+  /** Calls the listener when the save state changes. Returns how to stop. */
+  subscribeSaveState = (listener: () => void): (() => void) => {
+    this.saveStateListeners.add(listener);
+    return () => {
+      this.saveStateListeners.delete(listener);
+    };
+  };
+
+  /** Without touching what is being typed. */
+  private isUnsaved(): boolean {
+    return this.isMapLoadded() && this.component.isSaveRequired();
+  }
+
+  private updateSaveState(): void {
+    let state: SaveState = 'saved';
+    if (this.isUnsaved()) {
+      const { errorType } = this.failure ?? {};
+      if (this.abandoned || errorType === 'auth' || errorType === 'forbidden') {
+        state = 'stopped';
+      } else {
+        state = this.failure || this.saver === 'unreachable' ? 'failed' : 'saving';
+      }
+    }
+    if (state !== this.saveState) {
+      this.saveState = state;
+      this.saveStateListeners.forEach((listener) => listener());
     }
   }
 
@@ -281,7 +421,7 @@ class Editor {
     try {
       this.commitPendingEdits();
       this.commitMapTextEdit();
-      await this.component.save(false, { urgent: true });
+      await this.saveUrgently();
     } catch (error) {
       console.error('Save failed while leaving editor:', error);
     }
@@ -304,59 +444,7 @@ class Editor {
   async stopSaving(): Promise<void> {
     this.removeAutoSave();
     await this.flushPendingChangesOnce();
-    this.removeBeforeUnloadHandler();
-  }
-
-  /**
-   * Whether other people have the map open: each change is then saved as soon as it is done, for
-   * them to see it, starting with what is not saved yet.
-   */
-  setLiveSaving(live: boolean): void {
-    if (this.liveSaving === live) {
-      return;
-    }
-    this.liveSaving = live;
-    if (live) {
-      this.saveLive();
-    }
-  }
-
-  /**
-   * One save at a time. Those asked for while it is sent are dropped, and a single one follows with
-   * the map as it is then: a slow connection falls behind by one save, not by a queue of them.
-   */
-  private saveLive(): void {
-    // Not loaded yet, stopped, or a map that is not saved at all.
-    if (!this.autoSave) {
-      return;
-    }
-    if (this.liveSave !== 'none') {
-      this.liveSave = 'sending-outdated';
-      return;
-    }
-    this.liveSave = 'sending';
-    window.clearTimeout(this.liveRetryTimer);
-    this.commitPendingEdits();
-    this.component
-      .save(false, { live: true })
-      .then(
-        () => true,
-        (error: Partial<PersistenceError>) => {
-          console.error('Autosave failed:', error);
-          if (this.autoSave && !FINAL_ERRORS.includes(error.errorType)) {
-            this.liveRetryTimer = window.setTimeout(() => this.saveLive(), LIVE_RETRY_MS);
-          }
-          return false;
-        },
-      )
-      .then((saved) => {
-        const outdated = this.liveSave === 'sending-outdated';
-        this.liveSave = 'none';
-        // After one that failed, its retry sends the changes too.
-        if (outdated && saved) {
-          this.saveLive();
-        }
-      });
+    this.removePageHandlers();
   }
 
   /** Whether something on the map, or still being typed, is not saved yet. */
@@ -366,7 +454,7 @@ class Editor {
     }
     this.commitPendingEdits();
     this.commitMapTextEdit();
-    return this.component.getSaveRequired();
+    return this.isUnsaved();
   }
 
   /** The version of the map last loaded or saved, when the server tells it. */
@@ -380,40 +468,95 @@ class Editor {
    */
   abandonChanges(): void {
     this.removeAutoSave();
-    this.removeBeforeUnloadHandler();
+    this.removePageHandlers();
     this.component.disableSaving();
+    this.abandoned = true;
+    this.updateSaveState();
   }
 
-  /** Shows the version of the map saved by somebody else (see MindplotWebComponent). */
-  refreshMap(
-    mapId: string,
-    laterThan?: (version: string | undefined) => readonly unknown[],
-  ): Promise<RefreshResult> {
-    return this.component.refreshMap(mapId, laterThan);
+  /** Where the map last loaded is in the changes of those who edit it together, if anybody does. */
+  getMapSequence(): string | undefined {
+    return this.component.getMapSequence();
   }
 
-  /** Shows changes of somebody else before they are saved (see MindplotWebComponent). */
-  applyRemoteActions(actions: readonly unknown[]): Promise<RefreshResult> {
-    return this.component.applyRemoteActions(actions);
+  /** Resolves once no save is being sent. */
+  settle(): Promise<void> {
+    return this.component.settle();
   }
 
-  /** Tells each change as it is done, or stops telling them (see MindplotWebComponent). */
-  followActions(listener: ((action: DoneAction) => void) | undefined): void {
-    this.component.followActions(listener);
+  /** The topics added here get ids that nobody else on the map gives (see INodeModel). */
+  setIdSlot(slot: number, slots: number): void {
+    INodeModel.setIdSlot(slot, slots);
+  }
+
+  /** Goes on from the map the server has now (see MindplotWebComponent). */
+  refreshMap(mapId: string): Promise<{ result: RefreshResult; sequence?: string | undefined }> {
+    return this.component.refreshMap(mapId).finally(() => this.updateSaveState());
+  }
+
+  /** The changes made here that the server did not accept yet. */
+  getPendingActions(): readonly OwnAction[] {
+    return this.component.getPendingActions();
+  }
+
+  /** Shows the changes that the server accepted, of others and of this copy. */
+  acceptActions(actions: readonly AcceptedAction[]): Promise<RefreshResult> {
+    return this.component.acceptActions(actions).finally(() => this.answered());
+  }
+
+  /** The map of the server has the changes of this copy up to that number. */
+  includeActions(number: number, seq: number): Promise<RefreshResult> {
+    return this.component.includeActions(number, seq).finally(() => this.answered());
+  }
+
+  /** Takes back a change that the server refused. */
+  refuseAction(number: number): Promise<RefreshResult> {
+    return this.component.refuseAction(number).finally(() => this.answered());
+  }
+
+  /** The server saved the map, with the changes up to that one. */
+  confirmSaved(seq: number, version: string | undefined): void {
+    this.component.confirmSaved(seq, version);
+    this.updateSaveState();
+  }
+
+  private answered(): void {
+    this.unansweredSince = this.component.getPendingActions().length > 0 ? Date.now() : undefined;
+    this.updateSaveState();
+  }
+
+  /** Tells each change as it is done. Returns how to stop. */
+  followActions(listener: () => void): () => void {
+    const designer = this.getDesigner();
+    designer.addEvent('actionDone', listener);
+    return () => designer.removeEvent('actionDone', listener);
   }
 
   /**
-   * Releases the listeners added by registerEvents and disposes the designer. A pending autosave
-   * is dropped, not run: the caller flushes the pending changes before disposing. The designer
-   * keeps its map, so a flush still in flight can save it.
+   * Releases the listeners added by registerEvents and disposes the designer. The caller flushes the
+   * pending changes before. If they could not be saved, this browser goes on trying, with the map
+   * that the designer keeps: the page is still there, although the editor is not.
    */
   dispose(): void {
-    this.removeBeforeUnloadHandler();
-    this.removeAutoSave();
     this.removeDesignerHandlers();
     // The element disposes it too once it leaves the page; disposing twice is a no-op.
     this.designer?.dispose();
     this.designer = undefined;
+    if (this.saver !== 'browser' || !this.autoSave || !this.isUnsaved()) {
+      this.stopWatching();
+      return;
+    }
+    const stop = this.subscribeSaveState(() => {
+      if (this.saveState === 'saved' || FINAL_ERRORS.includes(this.failure?.errorType)) {
+        stop();
+        this.stopWatching();
+      }
+    });
+  }
+
+  private stopWatching(): void {
+    this.removePageHandlers();
+    this.removeAutoSave();
   }
 
   private removeDesignerHandlers(): void {
@@ -425,17 +568,16 @@ class Editor {
 
   private removeAutoSave(): void {
     if (this.autoSave) {
-      this.autoSave.cancel();
-      this.autoSave.designer.removeEvent('modelUpdate', this.autoSave.onChange);
+      this.autoSave.soon.cancel();
+      window.clearTimeout(this.retryTimer);
+      this.autoSave.designer.removeEvent('actionDone', this.autoSave.onChange);
       this.autoSave = undefined;
     }
   }
 
-  private removeBeforeUnloadHandler(): void {
-    if (this.beforeUnloadHandler) {
-      window.removeEventListener('beforeunload', this.beforeUnloadHandler);
-      this.beforeUnloadHandler = undefined;
-    }
+  private removePageHandlers(): void {
+    this.removePageHandlersFn?.();
+    this.removePageHandlersFn = undefined;
   }
 }
 
