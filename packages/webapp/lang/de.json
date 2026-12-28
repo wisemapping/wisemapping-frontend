@@ -65,9 +65,6 @@
   "action.print": {
     "defaultMessage": "Drucken"
   },
-  "action.publish": {
-    "defaultMessage": "Veröffentlichen"
-  },
   "action.rename": {
     "defaultMessage": "Umbenennen"
   },
@@ -460,30 +457,6 @@
   },
   "menu.signout": {
     "defaultMessage": "Abmelden"
-  },
-  "publish.checkbox": {
-    "defaultMessage": "Aktiviere die öffentliche Freigabe"
-  },
-  "publish.copied": {
-    "defaultMessage": "In die Zwischenablage kopiert!"
-  },
-  "publish.description": {
-    "defaultMessage": "Mache deine Mindmap öffentlich. Jeder mit dem Link kann sie ansehen."
-  },
-  "publish.embedded": {
-    "defaultMessage": "Eingebettet"
-  },
-  "publish.embedded-msg": {
-    "defaultMessage": "Klicke auf den Code, um ihn in die Zwischenablage zu kopieren:"
-  },
-  "publish.public-url": {
-    "defaultMessage": "Öffentliche URL"
-  },
-  "publish.public-url-msg": {
-    "defaultMessage": "Klicke auf den Link, um ihn in die Zwischenablage zu kopieren:"
-  },
-  "publish.title": {
-    "defaultMessage": "Veröffentlichen"
   },
   "registation.success-title": {
     "defaultMessage": "Registrierung erfolgreich | WiseMapping"
@@ -1645,6 +1618,36 @@
   },
   "share.people-with-access": {
     "defaultMessage": "Personen mit Zugriff"
+  },
+  "share.access-link": {
+    "defaultMessage": "Jeder mit dem Link"
+  },
+  "share.access-link-help": {
+    "defaultMessage": "Jeder, der den Link hat, kann die Mindmap ohne Anmeldung ansehen."
+  },
+  "share.access-restricted": {
+    "defaultMessage": "Eingeschränkt"
+  },
+  "share.access-restricted-help": {
+    "defaultMessage": "Nur Personen mit Zugriff können die Mindmap öffnen."
+  },
+  "share.access-title": {
+    "defaultMessage": "Allgemeiner Zugriff"
+  },
+  "share.copied": {
+    "defaultMessage": "In die Zwischenablage kopiert!"
+  },
+  "share.embed": {
+    "defaultMessage": "Einbetten"
+  },
+  "share.embed-msg": {
+    "defaultMessage": "Klicke auf den Code, um ihn in die Zwischenablage zu kopieren:"
+  },
+  "share.link": {
+    "defaultMessage": "Link"
+  },
+  "share.link-msg": {
+    "defaultMessage": "Klicke auf den Link, um ihn in die Zwischenablage zu kopieren:"
   },
   "info.subtitle": {
     "defaultMessage": "Details zu dieser Mindmap und den Personen, die daran arbeiten."

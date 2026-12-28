@@ -263,12 +263,6 @@
       "value": "Imprimer"
     }
   ],
-  "action.publish": [
-    {
-      "type": 0,
-      "value": "Publier"
-    }
-  ],
   "action.rename": [
     {
       "type": 0,
@@ -3279,54 +3273,6 @@
       "value": "La réponse de connexion ne contenait ni code ni jeton."
     }
   ],
-  "publish.checkbox": [
-    {
-      "type": 0,
-      "value": "Activer le partage public"
-    }
-  ],
-  "publish.copied": [
-    {
-      "type": 0,
-      "value": "Copié dans le presse-papiers !"
-    }
-  ],
-  "publish.description": [
-    {
-      "type": 0,
-      "value": "Rendez votre carte publique. Toute personne ayant le lien peut la voir."
-    }
-  ],
-  "publish.embedded": [
-    {
-      "type": 0,
-      "value": "Intégré"
-    }
-  ],
-  "publish.embedded-msg": [
-    {
-      "type": 0,
-      "value": "Cliquez sur le code pour le copier dans le presse-papiers :"
-    }
-  ],
-  "publish.public-url": [
-    {
-      "type": 0,
-      "value": "URL publique"
-    }
-  ],
-  "publish.public-url-msg": [
-    {
-      "type": 0,
-      "value": "Cliquez sur le lien pour le copier dans le presse-papiers :"
-    }
-  ],
-  "publish.title": [
-    {
-      "type": 0,
-      "value": "Publier"
-    }
-  ],
   "registation.success-title": [
     {
       "type": 0,
@@ -3755,6 +3701,36 @@
       "value": "Définissez un nouveau mot de passe pour votre compte WiseMapping."
     }
   ],
+  "share.access-link": [
+    {
+      "type": 0,
+      "value": "Toute personne ayant le lien"
+    }
+  ],
+  "share.access-link-help": [
+    {
+      "type": 0,
+      "value": "Toute personne ayant le lien peut voir la carte, sans se connecter."
+    }
+  ],
+  "share.access-restricted": [
+    {
+      "type": 0,
+      "value": "Limité"
+    }
+  ],
+  "share.access-restricted-help": [
+    {
+      "type": 0,
+      "value": "Seules les personnes ayant accès peuvent ouvrir la carte."
+    }
+  ],
+  "share.access-title": [
+    {
+      "type": 0,
+      "value": "Accès général"
+    }
+  ],
   "share.add-button": [
     {
       "type": 0,
@@ -3779,6 +3755,12 @@
       "value": "Peut éditer"
     }
   ],
+  "share.copied": [
+    {
+      "type": 0,
+      "value": "Copié dans le presse-papiers !"
+    }
+  ],
   "share.delete": [
     {
       "type": 0,
@@ -3801,6 +3783,30 @@
     {
       "type": 0,
       "value": "Ajoutez des personnes par e-mail, séparées par des virgules"
+    }
+  ],
+  "share.embed": [
+    {
+      "type": 0,
+      "value": "Intégrer"
+    }
+  ],
+  "share.embed-msg": [
+    {
+      "type": 0,
+      "value": "Cliquez sur le code pour le copier dans le presse-papiers :"
+    }
+  ],
+  "share.link": [
+    {
+      "type": 0,
+      "value": "Lien"
+    }
+  ],
+  "share.link-msg": [
+    {
+      "type": 0,
+      "value": "Cliquez sur le lien pour le copier dans le presse-papiers :"
     }
   ],
   "share.message": [

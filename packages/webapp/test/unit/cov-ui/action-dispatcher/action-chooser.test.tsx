@@ -37,7 +37,6 @@ const ALL = [
   'Delete',
   'Export',
   'Print',
-  'Publish',
   'Share',
   'Info',
   'History',
@@ -71,16 +70,14 @@ describe('ActionChooser', () => {
     expect(mockUseFetchMapById).toHaveBeenCalledWith('9');
   });
 
-  test('an editor can not rename, publish or share', () => {
+  test('an editor can not rename or share', () => {
     setup('editor');
-    expect(items()).toEqual(ALL.filter((a) => !['Rename', 'Publish', 'Share'].includes(a)));
+    expect(items()).toEqual(ALL.filter((a) => !['Rename', 'Share'].includes(a)));
   });
 
   test('a viewer can not see the history either', () => {
     setup('viewer');
-    expect(items()).toEqual(
-      ALL.filter((a) => !['Rename', 'Publish', 'Share', 'History'].includes(a)),
-    );
+    expect(items()).toEqual(ALL.filter((a) => !['Rename', 'Share', 'History'].includes(a)));
   });
 
   test.each([
@@ -91,7 +88,6 @@ describe('ActionChooser', () => {
     ['Delete', 'delete'],
     ['Export', 'export'],
     ['Print', 'print'],
-    ['Publish', 'publish'],
     ['Share', 'share'],
     ['Info', 'info'],
     ['History', 'history'],

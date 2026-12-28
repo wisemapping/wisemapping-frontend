@@ -26,9 +26,6 @@
   "appbar.tooltip-print": {
     "defaultMessage": "Друк"
   },
-  "appbar.tooltip-publish": {
-    "defaultMessage": "Опублікувати"
-  },
   "appbar.tooltip-redo": {
     "defaultMessage": "Повторити"
   },
@@ -114,7 +111,7 @@
     "defaultMessage": "{current} з {total}"
   },
   "editor-tour.share.description": {
-    "defaultMessage": "Запросіть інших переглядати або редагувати вашу карту. Поруч її також можна надрукувати й опублікувати в інтернеті."
+    "defaultMessage": "Запросіть інших переглядати або редагувати вашу карту або дозвольте перегляд усім, хто має посилання. Поруч її також можна надрукувати."
   },
   "editor-tour.share.title": {
     "defaultMessage": "Поділіться картою"

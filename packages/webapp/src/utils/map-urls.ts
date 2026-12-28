@@ -29,7 +29,7 @@ const getMapUrl = (mapId: string): string => {
  * centred -- see `useDeepLinkFocus` in `@wisemapping/editor`.
  *
  * The host comes from the server-supplied UI base URL, the same source the
- * publish dialog uses for its public/embed links.
+ * share dialog uses for its link and embed code.
  */
 const getMapNodeDeepLink = (mapId: string, nodeId: number): string =>
   `${getMapUrl(mapId)}?node=${nodeId}`;

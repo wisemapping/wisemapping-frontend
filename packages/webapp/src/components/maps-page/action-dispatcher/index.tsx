@@ -25,7 +25,6 @@ import { QueryClient } from '@tanstack/react-query';
 import DuplicateDialog from './duplicate-dialog';
 import CreateDialog from './create-dialog';
 import HistoryDialog from './history-dialog';
-import PublishDialog from './publish-dialog';
 import InfoDialog from './info-dialog';
 import DeleteMultiselectDialog from './delete-multiselect-dialog';
 import ShareDialog from './share-dialog';
@@ -139,7 +138,6 @@ const ActionDispatcher = ({
         <HistoryDialog onClose={handleOnClose} mapId={mapId} beforeRevert={beforeRevert} />
       )}
       {action === 'import' && <ImportDialog onClose={handleOnClose} />}
-      {action === 'publish' && singleMap && <PublishDialog onClose={handleOnClose} mapId={mapId} />}
       {action === 'info' && singleMap && <InfoDialog onClose={handleOnClose} mapId={mapId} />}
       {action === 'export' && singleMap && (
         <ExportDialog

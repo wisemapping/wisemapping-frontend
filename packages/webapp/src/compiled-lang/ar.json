@@ -263,12 +263,6 @@
       "value": "طباعة"
     }
   ],
-  "action.publish": [
-    {
-      "type": 0,
-      "value": "نشر"
-    }
-  ],
   "action.rename": [
     {
       "type": 0,
@@ -3372,54 +3366,6 @@
       "value": "لم تتضمن استجابة تسجيل الدخول رمزًا ولا توكن."
     }
   ],
-  "publish.checkbox": [
-    {
-      "type": 0,
-      "value": "تفعيل المشاركة العامة"
-    }
-  ],
-  "publish.copied": [
-    {
-      "type": 0,
-      "value": "تم النسخ إلى الحافظة!"
-    }
-  ],
-  "publish.description": [
-    {
-      "type": 0,
-      "value": "اجعل خريطتك عامة. يمكن لأي شخص لديه الرابط مشاهدتها."
-    }
-  ],
-  "publish.embedded": [
-    {
-      "type": 0,
-      "value": "مضمّنة"
-    }
-  ],
-  "publish.embedded-msg": [
-    {
-      "type": 0,
-      "value": "انقر على الرمز أدناه لنسخه إلى الحافظة:"
-    }
-  ],
-  "publish.public-url": [
-    {
-      "type": 0,
-      "value": "الرابط العام"
-    }
-  ],
-  "publish.public-url-msg": [
-    {
-      "type": 0,
-      "value": "انقر على الرابط أدناه لنسخه إلى الحافظة:"
-    }
-  ],
-  "publish.title": [
-    {
-      "type": 0,
-      "value": "نشر"
-    }
-  ],
   "registation.success-title": [
     {
       "type": 0,
@@ -3848,6 +3794,36 @@
       "value": "عيّن كلمة مرور جديدة لحسابك في WiseMapping."
     }
   ],
+  "share.access-link": [
+    {
+      "type": 0,
+      "value": "أي شخص لديه الرابط"
+    }
+  ],
+  "share.access-link-help": [
+    {
+      "type": 0,
+      "value": "يمكن لأي شخص لديه الرابط مشاهدة الخريطة دون تسجيل الدخول."
+    }
+  ],
+  "share.access-restricted": [
+    {
+      "type": 0,
+      "value": "مقيّد"
+    }
+  ],
+  "share.access-restricted-help": [
+    {
+      "type": 0,
+      "value": "لا يمكن فتح الخريطة إلا للأشخاص الذين لديهم حق الوصول."
+    }
+  ],
+  "share.access-title": [
+    {
+      "type": 0,
+      "value": "الوصول العام"
+    }
+  ],
   "share.add-button": [
     {
       "type": 0,
@@ -3872,6 +3848,12 @@
       "value": "يمكن التعديل"
     }
   ],
+  "share.copied": [
+    {
+      "type": 0,
+      "value": "تم النسخ إلى الحافظة!"
+    }
+  ],
   "share.delete": [
     {
       "type": 0,
@@ -3894,6 +3876,30 @@
     {
       "type": 0,
       "value": "أضف أشخاصًا عبر البريد الإلكتروني، مفصولين بفواصل"
+    }
+  ],
+  "share.embed": [
+    {
+      "type": 0,
+      "value": "تضمين"
+    }
+  ],
+  "share.embed-msg": [
+    {
+      "type": 0,
+      "value": "انقر على الرمز أدناه لنسخه إلى الحافظة:"
+    }
+  ],
+  "share.link": [
+    {
+      "type": 0,
+      "value": "الرابط"
+    }
+  ],
+  "share.link-msg": [
+    {
+      "type": 0,
+      "value": "انقر على الرابط أدناه لنسخه إلى الحافظة:"
     }
   ],
   "share.message": [

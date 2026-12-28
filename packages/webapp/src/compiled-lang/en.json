@@ -263,12 +263,6 @@
       "value": "Print"
     }
   ],
-  "action.publish": [
-    {
-      "type": 0,
-      "value": "Publish"
-    }
-  ],
   "action.rename": [
     {
       "type": 0,
@@ -3279,54 +3273,6 @@
       "value": "The sign-in response did not include a code or a token."
     }
   ],
-  "publish.checkbox": [
-    {
-      "type": 0,
-      "value": "Enable public sharing"
-    }
-  ],
-  "publish.copied": [
-    {
-      "type": 0,
-      "value": "Copied to clipboard!"
-    }
-  ],
-  "publish.description": [
-    {
-      "type": 0,
-      "value": "Make your map public. Anyone with the link can view it."
-    }
-  ],
-  "publish.embedded": [
-    {
-      "type": 0,
-      "value": "Embedded"
-    }
-  ],
-  "publish.embedded-msg": [
-    {
-      "type": 0,
-      "value": "Click the code below to copy it to your clipboard:"
-    }
-  ],
-  "publish.public-url": [
-    {
-      "type": 0,
-      "value": "Public URL"
-    }
-  ],
-  "publish.public-url-msg": [
-    {
-      "type": 0,
-      "value": "Click the link below to copy it to your clipboard:"
-    }
-  ],
-  "publish.title": [
-    {
-      "type": 0,
-      "value": "Publish"
-    }
-  ],
   "registation.success-title": [
     {
       "type": 0,
@@ -3755,6 +3701,36 @@
       "value": "Set a new password for your WiseMapping account."
     }
   ],
+  "share.access-link": [
+    {
+      "type": 0,
+      "value": "Anyone with the link"
+    }
+  ],
+  "share.access-link-help": [
+    {
+      "type": 0,
+      "value": "Anyone who has the link can view the map, without signing in."
+    }
+  ],
+  "share.access-restricted": [
+    {
+      "type": 0,
+      "value": "Restricted"
+    }
+  ],
+  "share.access-restricted-help": [
+    {
+      "type": 0,
+      "value": "Only the people with access can open the map."
+    }
+  ],
+  "share.access-title": [
+    {
+      "type": 0,
+      "value": "General access"
+    }
+  ],
   "share.add-button": [
     {
       "type": 0,
@@ -3779,6 +3755,12 @@
       "value": "Can edit"
     }
   ],
+  "share.copied": [
+    {
+      "type": 0,
+      "value": "Copied to clipboard!"
+    }
+  ],
   "share.delete": [
     {
       "type": 0,
@@ -3801,6 +3783,30 @@
     {
       "type": 0,
       "value": "Add people by email, separated by commas"
+    }
+  ],
+  "share.embed": [
+    {
+      "type": 0,
+      "value": "Embed"
+    }
+  ],
+  "share.embed-msg": [
+    {
+      "type": 0,
+      "value": "Click the code below to copy it to your clipboard:"
+    }
+  ],
+  "share.link": [
+    {
+      "type": 0,
+      "value": "Link"
+    }
+  ],
+  "share.link-msg": [
+    {
+      "type": 0,
+      "value": "Click the link below to copy it to your clipboard:"
     }
   ],
   "share.message": [

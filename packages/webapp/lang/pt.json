@@ -68,9 +68,6 @@
   "action.print": {
     "defaultMessage": "Imprimir"
   },
-  "action.publish": {
-    "defaultMessage": "Publicar"
-  },
   "action.rename": {
     "defaultMessage": "Renomear"
   },
@@ -511,30 +508,6 @@
   },
   "menu.signout": {
     "defaultMessage": "Sair"
-  },
-  "publish.checkbox": {
-    "defaultMessage": "Habilitar compartilhamento público"
-  },
-  "publish.copied": {
-    "defaultMessage": "Copiado para a área de transferência!"
-  },
-  "publish.description": {
-    "defaultMessage": "Torne seu mapa público. Qualquer pessoa com o link pode visualizá-lo."
-  },
-  "publish.embedded": {
-    "defaultMessage": "Incorporado"
-  },
-  "publish.embedded-msg": {
-    "defaultMessage": "Clique no código para copiá-lo para a área de transferência:"
-  },
-  "publish.public-url": {
-    "defaultMessage": "URL pública"
-  },
-  "publish.public-url-msg": {
-    "defaultMessage": "Clique no link para copiá-lo para a área de transferência:"
-  },
-  "publish.title": {
-    "defaultMessage": "Publicar"
   },
   "registation.success-title": {
     "defaultMessage": "Cadastro bem-sucedido | WiseMapping"
@@ -1645,6 +1618,36 @@
   },
   "share.people-with-access": {
     "defaultMessage": "Pessoas com acesso"
+  },
+  "share.access-link": {
+    "defaultMessage": "Qualquer pessoa com o link"
+  },
+  "share.access-link-help": {
+    "defaultMessage": "Qualquer pessoa que tenha o link pode ver o mapa, sem fazer login."
+  },
+  "share.access-restricted": {
+    "defaultMessage": "Restrito"
+  },
+  "share.access-restricted-help": {
+    "defaultMessage": "Somente as pessoas com acesso podem abrir o mapa."
+  },
+  "share.access-title": {
+    "defaultMessage": "Acesso geral"
+  },
+  "share.copied": {
+    "defaultMessage": "Copiado para a área de transferência!"
+  },
+  "share.embed": {
+    "defaultMessage": "Incorporar"
+  },
+  "share.embed-msg": {
+    "defaultMessage": "Clique no código para copiá-lo para a área de transferência:"
+  },
+  "share.link": {
+    "defaultMessage": "Link"
+  },
+  "share.link-msg": {
+    "defaultMessage": "Clique no link para copiá-lo para a área de transferência:"
   },
   "info.subtitle": {
     "defaultMessage": "Detalhes deste mapa e das pessoas que trabalham nele."

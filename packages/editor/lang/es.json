@@ -45,7 +45,7 @@
     "defaultMessage": "{current} de {total}"
   },
   "editor-tour.share.description": {
-    "defaultMessage": "Invita a otras personas a ver o editar tu mapa. Junto a este botón también puedes imprimirlo y publicarlo en la web."
+    "defaultMessage": "Invita a otras personas a ver o editar tu mapa, o deja que cualquiera con el enlace lo vea. Junto a este botón también puedes imprimirlo."
   },
   "editor-tour.share.title": {
     "defaultMessage": "Comparte tu mapa"
@@ -94,9 +94,6 @@
   },
   "appbar.tooltip-print": {
     "defaultMessage": "Imprimir"
-  },
-  "appbar.tooltip-publish": {
-    "defaultMessage": "Publicar"
   },
   "appbar.tooltip-redo": {
     "defaultMessage": "Rehacer"

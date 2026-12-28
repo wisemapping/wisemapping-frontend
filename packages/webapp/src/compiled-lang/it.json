@@ -263,12 +263,6 @@
       "value": "Stampa"
     }
   ],
-  "action.publish": [
-    {
-      "type": 0,
-      "value": "Pubblica"
-    }
-  ],
   "action.rename": [
     {
       "type": 0,
@@ -3283,54 +3277,6 @@
       "value": "La risposta di accesso non conteneva né un codice né un token."
     }
   ],
-  "publish.checkbox": [
-    {
-      "type": 0,
-      "value": "Abilita condivisione pubblica"
-    }
-  ],
-  "publish.copied": [
-    {
-      "type": 0,
-      "value": "Copiato negli appunti!"
-    }
-  ],
-  "publish.description": [
-    {
-      "type": 0,
-      "value": "Rendi pubblica la tua mappa. Chiunque abbia il link può vederla."
-    }
-  ],
-  "publish.embedded": [
-    {
-      "type": 0,
-      "value": "Incorporato"
-    }
-  ],
-  "publish.embedded-msg": [
-    {
-      "type": 0,
-      "value": "Fai clic sul codice per copiarlo negli appunti:"
-    }
-  ],
-  "publish.public-url": [
-    {
-      "type": 0,
-      "value": "URL Pubblico"
-    }
-  ],
-  "publish.public-url-msg": [
-    {
-      "type": 0,
-      "value": "Fai clic sul link per copiarlo negli appunti:"
-    }
-  ],
-  "publish.title": [
-    {
-      "type": 0,
-      "value": "Pubblica"
-    }
-  ],
   "registation.success-title": [
     {
       "type": 0,
@@ -3759,6 +3705,36 @@
       "value": "Imposta una nuova password per il tuo account WiseMapping."
     }
   ],
+  "share.access-link": [
+    {
+      "type": 0,
+      "value": "Chiunque abbia il link"
+    }
+  ],
+  "share.access-link-help": [
+    {
+      "type": 0,
+      "value": "Chiunque abbia il link può vedere la mappa, senza accedere."
+    }
+  ],
+  "share.access-restricted": [
+    {
+      "type": 0,
+      "value": "Con limitazioni"
+    }
+  ],
+  "share.access-restricted-help": [
+    {
+      "type": 0,
+      "value": "Solo le persone con accesso possono aprire la mappa."
+    }
+  ],
+  "share.access-title": [
+    {
+      "type": 0,
+      "value": "Accesso generale"
+    }
+  ],
   "share.add-button": [
     {
       "type": 0,
@@ -3783,6 +3759,12 @@
       "value": "Può modificare"
     }
   ],
+  "share.copied": [
+    {
+      "type": 0,
+      "value": "Copiato negli appunti!"
+    }
+  ],
   "share.delete": [
     {
       "type": 0,
@@ -3805,6 +3787,30 @@
     {
       "type": 0,
       "value": "Aggiungi persone tramite e-mail, separate da virgole"
+    }
+  ],
+  "share.embed": [
+    {
+      "type": 0,
+      "value": "Incorpora"
+    }
+  ],
+  "share.embed-msg": [
+    {
+      "type": 0,
+      "value": "Fai clic sul codice per copiarlo negli appunti:"
+    }
+  ],
+  "share.link": [
+    {
+      "type": 0,
+      "value": "Link"
+    }
+  ],
+  "share.link-msg": [
+    {
+      "type": 0,
+      "value": "Fai clic sul link per copiarlo negli appunti:"
     }
   ],
   "share.message": [

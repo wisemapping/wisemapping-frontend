@@ -83,12 +83,6 @@
       "value": "Imprimir"
     }
   ],
-  "appbar.tooltip-publish": [
-    {
-      "type": 0,
-      "value": "Publicar"
-    }
-  ],
   "appbar.tooltip-redo": [
     {
       "type": 0,
@@ -666,7 +660,7 @@
   "editor-tour.share.description": [
     {
       "type": 0,
-      "value": "Invita a otras personas a ver o editar tu mapa. Junto a este botón también puedes imprimirlo y publicarlo en la web."
+      "value": "Invita a otras personas a ver o editar tu mapa, o deja que cualquiera con el enlace lo vea. Junto a este botón también puedes imprimirlo."
     }
   ],
   "editor-tour.share.title": [

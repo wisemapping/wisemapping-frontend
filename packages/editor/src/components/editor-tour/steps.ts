@@ -132,7 +132,7 @@ export const buildEditorTourSteps = (designer: Designer, intl: IntlShape): TourS
     description: intl.formatMessage({
       id: 'editor-tour.share.description',
       defaultMessage:
-        'Invite people to view or edit your map. Next to it, you can also print it and publish it on the web.',
+        'Invite people to view or edit your map, or let anyone with the link view it. Next to it, you can also print it.',
     }),
   },
 ];
