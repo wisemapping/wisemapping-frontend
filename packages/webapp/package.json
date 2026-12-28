@@ -16,7 +16,7 @@
     "build:analyze": "ANALYZE=true vite build",
     "clean": "rm -rf dist dist-e2e node_modules/.cache playwright/test-results playwright/report test-results.json .eslintcache",
     "dev": "vite",
-    "i18n:compile": "sh -c 'for lang in es en fr de zh zh-CN ru uk ja pt it hi ar; do formatjs compile lang/${lang}.json --ast --out-file src/compiled-lang/${lang}.json; done'",
+    "i18n:compile": "sh -c 'for lang in es en fr de zh zh-CN ru uk ja pt it hi ar vi; do formatjs compile lang/${lang}.json --ast --out-file src/compiled-lang/${lang}.json; done'",
     "i18n:extract": "formatjs extract 'src/**/*.ts*' --ignore 'src/@types/**/*' --preserve-whitespace --out-file lang/en.json",
     "lint": "eslint src test playwright playwright.config.ts eslint.config.mjs vite.config.mts --ext js,ts,tsx && yarn typecheck:playwright",
     "lint:fix": "eslint src test playwright playwright.config.ts eslint.config.mjs vite.config.mts --ext js,ts,tsx --fix",

@@ -82,6 +82,10 @@ const LOADERS: Record<Exclude<LocaleCode, 'en'>, () => Promise<Catalog>> = {
     () => import('../../compiled-lang/ar.json'),
     () => import('dayjs/locale/ar'),
   ),
+  vi: withDates(
+    () => import('../../compiled-lang/vi.json'),
+    () => import('dayjs/locale/vi'),
+  ),
 };
 
 const ENGLISH = enMessages as unknown as Messages;

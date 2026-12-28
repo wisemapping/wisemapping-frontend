@@ -32,6 +32,7 @@ const SUPPORTED_LOCALES = [
   'it',
   'hi',
   'ar',
+  'vi',
 ];
 const LOCALIZED_PAGES: Record<string, { priority: string; changefreq: string }> = {
   '/c/login': { priority: '0.8', changefreq: 'monthly' },
