@@ -46,6 +46,7 @@ const SAME_AS_ENGLISH: Record<string, string[]> = {
   'admin.auth.facebook': locales,
   'admin.auth.google': locales,
   'admin.auth.ldap': locales,
+  'admin.jobs.trigger.manual': ['de'],
   'admin.maps.description': ['fr'],
   'admin.maps.filter.spam': ['de', 'es', 'fr', 'it', 'pt'],
   'admin.maps.table.actions': ['fr'],

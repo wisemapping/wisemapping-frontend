@@ -51,6 +51,23 @@ describe('AdminClient requests', () => {
     expect(defined(calls[0]).header('Accept-Language')).toBe('en');
   });
 
+  it('lists the jobs and their runs, and starts one', async () => {
+    const { client, calls } = newClient();
+
+    await client.getAdminJobs();
+    await client.getAdminJobRuns({ page: 0, pageSize: 20 });
+    await client.getAdminJobRuns({ jobId: 'spam-detection', page: 2, pageSize: 20 });
+    await client.startAdminJob('spam-detection');
+
+    expect(calls.map(({ url }) => url)).toEqual([
+      `${ADMIN}/jobs`,
+      `${ADMIN}/jobs/runs?page=0&pageSize=20`,
+      `${ADMIN}/jobs/runs?page=2&pageSize=20&jobId=spam-detection`,
+      `${ADMIN}/jobs/spam-detection/runs`,
+    ]);
+    expect(defined(calls[3]).method).toBe('POST');
+  });
+
   it('getAdminUsers lists users without a query string by default', async () => {
     const page = { data: [], page: 0 };
     const { client, calls } = newClient([{ data: page }, { data: page }]);
@@ -304,6 +321,9 @@ describe('AdminClient errors', () => {
     ['deleteAdminMap', (c) => c.deleteAdminMap(1)],
     ['getAdminMapXml', (c) => c.getAdminMapXml(1)],
     ['getSystemHealth', (c) => c.getSystemHealth()],
+    ['getAdminJobs', (c) => c.getAdminJobs()],
+    ['getAdminJobRuns', (c) => c.getAdminJobRuns({ page: 0, pageSize: 20 })],
+    ['startAdminJob', (c) => c.startAdminJob('spam-detection')],
     ['fetchMapMetadata', (c) => c.fetchMapMetadata('1')],
   ])('%s rejects with the parsed server error', async (_name, call) => {
     const { client } = newClient(() => ({ status: 409, data: 'Conflict' }));

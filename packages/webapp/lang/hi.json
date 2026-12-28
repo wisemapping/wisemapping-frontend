@@ -1088,6 +1088,132 @@
   "admin.menu.maps": {
     "defaultMessage": "मानचित्र"
   },
+  "admin.menu.jobs": {
+    "defaultMessage": "कार्य"
+  },
+  "admin.jobs.title": {
+    "defaultMessage": "निर्धारित कार्य"
+  },
+  "admin.jobs.all": {
+    "defaultMessage": "सभी कार्य"
+  },
+  "admin.jobs.confirm.title": {
+    "defaultMessage": "यह कार्य अभी चलाएँ?"
+  },
+  "admin.jobs.disabled": {
+    "defaultMessage": "अक्षम"
+  },
+  "admin.jobs.error": {
+    "defaultMessage": "कार्य लोड नहीं हो सके"
+  },
+  "admin.jobs.start-error": {
+    "defaultMessage": "कार्य शुरू नहीं हुआ। हो सकता है कि यह पहले से चल रहा हो।"
+  },
+  "admin.jobs.history": {
+    "defaultMessage": "चलने का इतिहास"
+  },
+  "admin.jobs.never": {
+    "defaultMessage": "कभी नहीं"
+  },
+  "admin.jobs.no-runs": {
+    "defaultMessage": "अभी तक कोई रन नहीं"
+  },
+  "admin.jobs.run-now": {
+    "defaultMessage": "अभी चलाएँ"
+  },
+  "admin.jobs.name.spam-detection": {
+    "defaultMessage": "स्पैम की पहचान"
+  },
+  "admin.jobs.name.spam-user-suspension": {
+    "defaultMessage": "स्पैम खातों का निलंबन"
+  },
+  "admin.jobs.name.inactive-user-suspension": {
+    "defaultMessage": "निष्क्रिय खातों का निलंबन"
+  },
+  "admin.jobs.name.inactive-mindmap-migration": {
+    "defaultMessage": "निष्क्रिय मैप का संग्रह"
+  },
+  "admin.jobs.name.history-cleanup": {
+    "defaultMessage": "इतिहास की सफ़ाई"
+  },
+  "admin.jobs.description.spam-detection": {
+    "defaultMessage": "अब तक न जाँचे गए सार्वजनिक मैप जाँचता है और स्पैम को चिह्नित करता है।"
+  },
+  "admin.jobs.description.spam-user-suspension": {
+    "defaultMessage": "कई स्पैम मैप वाले, या जिनके अधिकांश सार्वजनिक मैप स्पैम हैं, ऐसे हाल के खातों को निलंबित करता है।"
+  },
+  "admin.jobs.description.inactive-user-suspension": {
+    "defaultMessage": "वर्षों से उपयोग न किए गए खातों को निलंबित करता है।"
+  },
+  "admin.jobs.description.inactive-mindmap-migration": {
+    "defaultMessage": "निष्क्रियता के कारण निलंबित खातों के मैप संग्रह में ले जाता है।"
+  },
+  "admin.jobs.description.history-cleanup": {
+    "defaultMessage": "मैप के इतिहास से पुराने संस्करण हटाता है।"
+  },
+  "admin.jobs.result.spam-detection": {
+    "defaultMessage": "स्पैम के रूप में चिह्नित: {changed}. जाँचे गए मैप: {processed}."
+  },
+  "admin.jobs.result.spam-user-suspension": {
+    "defaultMessage": "निलंबित खाते: {changed}"
+  },
+  "admin.jobs.result.inactive-user-suspension": {
+    "defaultMessage": "निलंबित खाते: {changed}. जाँचे गए खाते: {processed}."
+  },
+  "admin.jobs.result.inactive-mindmap-migration": {
+    "defaultMessage": "संग्रहीत मैप: {changed}. जाँचे गए खाते: {processed}."
+  },
+  "admin.jobs.result.history-cleanup": {
+    "defaultMessage": "हटाए गए संस्करण: {changed}"
+  },
+  "admin.jobs.status.queued": {
+    "defaultMessage": "प्रतीक्षा में"
+  },
+  "admin.jobs.status.running": {
+    "defaultMessage": "चल रहा है"
+  },
+  "admin.jobs.status.succeeded": {
+    "defaultMessage": "पूर्ण"
+  },
+  "admin.jobs.status.failed": {
+    "defaultMessage": "विफल"
+  },
+  "admin.jobs.status.interrupted": {
+    "defaultMessage": "बाधित"
+  },
+  "admin.jobs.trigger.schedule": {
+    "defaultMessage": "समय-सारणी"
+  },
+  "admin.jobs.trigger.startup": {
+    "defaultMessage": "सर्वर प्रारंभ"
+  },
+  "admin.jobs.trigger.manual": {
+    "defaultMessage": "व्यवस्थापक"
+  },
+  "admin.jobs.table.job": {
+    "defaultMessage": "कार्य"
+  },
+  "admin.jobs.table.next-run": {
+    "defaultMessage": "अगला रन"
+  },
+  "admin.jobs.table.last-run": {
+    "defaultMessage": "पिछला रन"
+  },
+  "admin.jobs.table.started": {
+    "defaultMessage": "शुरुआत"
+  },
+  "admin.jobs.table.duration": {
+    "defaultMessage": "अवधि"
+  },
+  "admin.jobs.table.trigger": {
+    "defaultMessage": "किसने शुरू किया"
+  },
+  "admin.jobs.table.status": {
+    "defaultMessage": "स्थिति"
+  },
+  "admin.jobs.table.result": {
+    "defaultMessage": "परिणाम"
+  },
   "admin.menu.system": {
     "defaultMessage": "सिस्टम"
   },

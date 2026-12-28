@@ -66,6 +66,7 @@ const AdminConsole = React.lazy(() => import('./components/admin-console'));
 const AdminLayout = React.lazy(() => import('./components/admin-console/layout'));
 const AccountsPage = React.lazy(() => import('./components/admin-console/accounts-page'));
 const MapsAdminPage = React.lazy(() => import('./components/admin-console/maps-page'));
+const JobsPage = React.lazy(() => import('./components/admin-console/jobs-page'));
 const SystemPage = React.lazy(() => import('./components/admin-console/system-page'));
 
 const PageEditorWrapper = ({ mode }: { mode: PageModeType }) => {
@@ -202,6 +203,14 @@ const buildRouter = () =>
                 element={
                   <Suspense fallback={<LoadingFallback />}>
                     <MapsAdminPage />
+                  </Suspense>
+                }
+              />
+              <Route
+                path="/c/admin/jobs"
+                element={
+                  <Suspense fallback={<LoadingFallback />}>
+                    <JobsPage />
                   </Suspense>
                 }
               />

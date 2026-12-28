@@ -179,6 +179,44 @@ export interface SystemHealth {
   databaseError?: string;
 }
 
+/** One run of a scheduled job. */
+export interface AdminJobRun {
+  id: number;
+  jobId: string;
+  status: 'QUEUED' | 'RUNNING' | 'SUCCEEDED' | 'FAILED' | 'INTERRUPTED';
+  trigger: 'SCHEDULE' | 'STARTUP' | 'MANUAL';
+  requestedAt: string;
+  startedAt?: string;
+  durationMs?: number;
+  itemsProcessed?: number;
+  itemsChanged?: number;
+  errorMessage?: string;
+}
+
+export interface AdminJob {
+  id: string;
+  enabled: boolean;
+  nextRun?: string;
+  lastRun?: AdminJobRun;
+}
+
+export interface AdminJobRunsParams {
+  jobId?: string | undefined;
+  /** From 0. */
+  page: number;
+  pageSize: number;
+}
+
+export interface AdminJobRunsResponse {
+  data: AdminJobRun[];
+  page: number;
+  pageSize: number;
+  totalElements: number;
+  totalPages: number;
+  hasNext: boolean;
+  hasPrevious: boolean;
+}
+
 export interface AdminClientInterface {
   getAdminUsers(params?: AdminUsersParams): Promise<AdminUsersResponse>;
   getAdminUser(userId: number): Promise<AdminUser>;
@@ -205,6 +243,10 @@ export interface AdminClientInterface {
 
   getSystemInfo(): Promise<SystemInfo>;
   getSystemHealth(): Promise<SystemHealth>;
+
+  getAdminJobs(): Promise<AdminJob[]>;
+  getAdminJobRuns(params: AdminJobRunsParams): Promise<AdminJobRunsResponse>;
+  startAdminJob(jobId: string): Promise<AdminJobRun>;
 }
 
 export default class AdminClient implements AdminClientInterface {
@@ -490,6 +532,39 @@ export default class AdminClient implements AdminClientInterface {
       .then((response) => response.data)
       .catch((error) => {
         console.error('Failed to fetch system health:', describeHttpError(error));
+        throw this.parseResponseOnError(error.response);
+      });
+  }
+
+  getAdminJobs(): Promise<AdminJob[]> {
+    return this.axios
+      .get(`${this.baseUrl}/api/restful/admin/jobs`)
+      .then((response) => response.data)
+      .catch((error) => {
+        console.error('Failed to fetch the jobs:', describeHttpError(error));
+        throw this.parseResponseOnError(error.response);
+      });
+  }
+
+  getAdminJobRuns({ jobId, page, pageSize }: AdminJobRunsParams): Promise<AdminJobRunsResponse> {
+    const params = new URLSearchParams({ page: String(page), pageSize: String(pageSize) });
+    if (jobId) params.append('jobId', jobId);
+
+    return this.axios
+      .get(`${this.baseUrl}/api/restful/admin/jobs/runs?${params.toString()}`)
+      .then((response) => response.data)
+      .catch((error) => {
+        console.error('Failed to fetch the job runs:', describeHttpError(error));
+        throw this.parseResponseOnError(error.response);
+      });
+  }
+
+  startAdminJob(jobId: string): Promise<AdminJobRun> {
+    return this.axios
+      .post(`${this.baseUrl}/api/restful/admin/jobs/${encodeURIComponent(jobId)}/runs`)
+      .then((response) => response.data)
+      .catch((error) => {
+        console.error(`Failed to start job ${jobId}:`, describeHttpError(error));
         throw this.parseResponseOnError(error.response);
       });
   }

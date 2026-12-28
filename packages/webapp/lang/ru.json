@@ -1088,6 +1088,132 @@
   "admin.menu.maps": {
     "defaultMessage": "Карты"
   },
+  "admin.menu.jobs": {
+    "defaultMessage": "Задания"
+  },
+  "admin.jobs.title": {
+    "defaultMessage": "Запланированные задания"
+  },
+  "admin.jobs.all": {
+    "defaultMessage": "Все задания"
+  },
+  "admin.jobs.confirm.title": {
+    "defaultMessage": "Запустить это задание сейчас?"
+  },
+  "admin.jobs.disabled": {
+    "defaultMessage": "Отключено"
+  },
+  "admin.jobs.error": {
+    "defaultMessage": "Не удалось загрузить задания"
+  },
+  "admin.jobs.start-error": {
+    "defaultMessage": "Задание не запущено. Возможно, оно уже выполняется."
+  },
+  "admin.jobs.history": {
+    "defaultMessage": "История запусков"
+  },
+  "admin.jobs.never": {
+    "defaultMessage": "Никогда"
+  },
+  "admin.jobs.no-runs": {
+    "defaultMessage": "Запусков пока нет"
+  },
+  "admin.jobs.run-now": {
+    "defaultMessage": "Запустить сейчас"
+  },
+  "admin.jobs.name.spam-detection": {
+    "defaultMessage": "Обнаружение спама"
+  },
+  "admin.jobs.name.spam-user-suspension": {
+    "defaultMessage": "Блокировка спам-аккаунтов"
+  },
+  "admin.jobs.name.inactive-user-suspension": {
+    "defaultMessage": "Блокировка неактивных аккаунтов"
+  },
+  "admin.jobs.name.inactive-mindmap-migration": {
+    "defaultMessage": "Архивация неактивных карт"
+  },
+  "admin.jobs.name.history-cleanup": {
+    "defaultMessage": "Очистка истории"
+  },
+  "admin.jobs.description.spam-detection": {
+    "defaultMessage": "Проверяет ещё не проверенные публичные карты и помечает спам."
+  },
+  "admin.jobs.description.spam-user-suspension": {
+    "defaultMessage": "Блокирует недавние аккаунты с несколькими спам-картами или с преобладанием спама среди публичных карт."
+  },
+  "admin.jobs.description.inactive-user-suspension": {
+    "defaultMessage": "Блокирует аккаунты, которыми не пользуются годами."
+  },
+  "admin.jobs.description.inactive-mindmap-migration": {
+    "defaultMessage": "Переносит в архив карты аккаунтов, заблокированных за неактивность."
+  },
+  "admin.jobs.description.history-cleanup": {
+    "defaultMessage": "Удаляет старые версии из истории карт."
+  },
+  "admin.jobs.result.spam-detection": {
+    "defaultMessage": "Помечено как спам: {changed}. Проверено карт: {processed}."
+  },
+  "admin.jobs.result.spam-user-suspension": {
+    "defaultMessage": "Заблокировано аккаунтов: {changed}"
+  },
+  "admin.jobs.result.inactive-user-suspension": {
+    "defaultMessage": "Заблокировано аккаунтов: {changed}. Проверено аккаунтов: {processed}."
+  },
+  "admin.jobs.result.inactive-mindmap-migration": {
+    "defaultMessage": "Архивировано карт: {changed}. Проверено аккаунтов: {processed}."
+  },
+  "admin.jobs.result.history-cleanup": {
+    "defaultMessage": "Удалено версий: {changed}"
+  },
+  "admin.jobs.status.queued": {
+    "defaultMessage": "Ожидает"
+  },
+  "admin.jobs.status.running": {
+    "defaultMessage": "Выполняется"
+  },
+  "admin.jobs.status.succeeded": {
+    "defaultMessage": "Завершено"
+  },
+  "admin.jobs.status.failed": {
+    "defaultMessage": "Ошибка"
+  },
+  "admin.jobs.status.interrupted": {
+    "defaultMessage": "Прервано"
+  },
+  "admin.jobs.trigger.schedule": {
+    "defaultMessage": "Расписание"
+  },
+  "admin.jobs.trigger.startup": {
+    "defaultMessage": "Запуск сервера"
+  },
+  "admin.jobs.trigger.manual": {
+    "defaultMessage": "Администратор"
+  },
+  "admin.jobs.table.job": {
+    "defaultMessage": "Задание"
+  },
+  "admin.jobs.table.next-run": {
+    "defaultMessage": "Следующий запуск"
+  },
+  "admin.jobs.table.last-run": {
+    "defaultMessage": "Последний запуск"
+  },
+  "admin.jobs.table.started": {
+    "defaultMessage": "Начало"
+  },
+  "admin.jobs.table.duration": {
+    "defaultMessage": "Длительность"
+  },
+  "admin.jobs.table.trigger": {
+    "defaultMessage": "Кем запущено"
+  },
+  "admin.jobs.table.status": {
+    "defaultMessage": "Статус"
+  },
+  "admin.jobs.table.result": {
+    "defaultMessage": "Результат"
+  },
   "admin.menu.system": {
     "defaultMessage": "Система"
   },

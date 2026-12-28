@@ -1088,6 +1088,132 @@
   "admin.menu.maps": {
     "defaultMessage": "Mapas"
   },
+  "admin.menu.jobs": {
+    "defaultMessage": "Tareas"
+  },
+  "admin.jobs.title": {
+    "defaultMessage": "Tareas programadas"
+  },
+  "admin.jobs.all": {
+    "defaultMessage": "Todas las tareas"
+  },
+  "admin.jobs.confirm.title": {
+    "defaultMessage": "¿Ejecutar esta tarea ahora?"
+  },
+  "admin.jobs.disabled": {
+    "defaultMessage": "Desactivada"
+  },
+  "admin.jobs.error": {
+    "defaultMessage": "No se pudieron cargar las tareas"
+  },
+  "admin.jobs.start-error": {
+    "defaultMessage": "La tarea no se inició. Puede que ya se esté ejecutando."
+  },
+  "admin.jobs.history": {
+    "defaultMessage": "Historial de ejecuciones"
+  },
+  "admin.jobs.never": {
+    "defaultMessage": "Nunca"
+  },
+  "admin.jobs.no-runs": {
+    "defaultMessage": "Todavía no hay ejecuciones"
+  },
+  "admin.jobs.run-now": {
+    "defaultMessage": "Ejecutar ahora"
+  },
+  "admin.jobs.name.spam-detection": {
+    "defaultMessage": "Detección de spam"
+  },
+  "admin.jobs.name.spam-user-suspension": {
+    "defaultMessage": "Suspensión de cuentas de spam"
+  },
+  "admin.jobs.name.inactive-user-suspension": {
+    "defaultMessage": "Suspensión de cuentas inactivas"
+  },
+  "admin.jobs.name.inactive-mindmap-migration": {
+    "defaultMessage": "Archivo de mapas inactivos"
+  },
+  "admin.jobs.name.history-cleanup": {
+    "defaultMessage": "Limpieza del historial"
+  },
+  "admin.jobs.description.spam-detection": {
+    "defaultMessage": "Revisa los mapas públicos que aún no se revisaron y marca los que son spam."
+  },
+  "admin.jobs.description.spam-user-suspension": {
+    "defaultMessage": "Suspende las cuentas recientes con varios mapas de spam, o con mayoría de spam entre los públicos."
+  },
+  "admin.jobs.description.inactive-user-suspension": {
+    "defaultMessage": "Suspende las cuentas que no se usan desde hace años."
+  },
+  "admin.jobs.description.inactive-mindmap-migration": {
+    "defaultMessage": "Mueve al archivo los mapas de las cuentas suspendidas por inactividad."
+  },
+  "admin.jobs.description.history-cleanup": {
+    "defaultMessage": "Elimina versiones antiguas del historial de los mapas."
+  },
+  "admin.jobs.result.spam-detection": {
+    "defaultMessage": "Marcados como spam: {changed}. Mapas revisados: {processed}."
+  },
+  "admin.jobs.result.spam-user-suspension": {
+    "defaultMessage": "Cuentas suspendidas: {changed}"
+  },
+  "admin.jobs.result.inactive-user-suspension": {
+    "defaultMessage": "Cuentas suspendidas: {changed}. Cuentas revisadas: {processed}."
+  },
+  "admin.jobs.result.inactive-mindmap-migration": {
+    "defaultMessage": "Mapas archivados: {changed}. Cuentas revisadas: {processed}."
+  },
+  "admin.jobs.result.history-cleanup": {
+    "defaultMessage": "Versiones eliminadas: {changed}"
+  },
+  "admin.jobs.status.queued": {
+    "defaultMessage": "En espera"
+  },
+  "admin.jobs.status.running": {
+    "defaultMessage": "En ejecución"
+  },
+  "admin.jobs.status.succeeded": {
+    "defaultMessage": "Finalizada"
+  },
+  "admin.jobs.status.failed": {
+    "defaultMessage": "Fallida"
+  },
+  "admin.jobs.status.interrupted": {
+    "defaultMessage": "Interrumpida"
+  },
+  "admin.jobs.trigger.schedule": {
+    "defaultMessage": "Programación"
+  },
+  "admin.jobs.trigger.startup": {
+    "defaultMessage": "Inicio del servidor"
+  },
+  "admin.jobs.trigger.manual": {
+    "defaultMessage": "Administrador"
+  },
+  "admin.jobs.table.job": {
+    "defaultMessage": "Tarea"
+  },
+  "admin.jobs.table.next-run": {
+    "defaultMessage": "Próxima ejecución"
+  },
+  "admin.jobs.table.last-run": {
+    "defaultMessage": "Última ejecución"
+  },
+  "admin.jobs.table.started": {
+    "defaultMessage": "Inicio"
+  },
+  "admin.jobs.table.duration": {
+    "defaultMessage": "Duración"
+  },
+  "admin.jobs.table.trigger": {
+    "defaultMessage": "Iniciada por"
+  },
+  "admin.jobs.table.status": {
+    "defaultMessage": "Estado"
+  },
+  "admin.jobs.table.result": {
+    "defaultMessage": "Resultado"
+  },
   "admin.menu.system": {
     "defaultMessage": "Sistema"
   },
