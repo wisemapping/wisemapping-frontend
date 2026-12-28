@@ -263,12 +263,6 @@
       "value": "Drucken"
     }
   ],
-  "action.publish": [
-    {
-      "type": 0,
-      "value": "Veröffentlichen"
-    }
-  ],
   "action.rename": [
     {
       "type": 0,
@@ -3287,54 +3281,6 @@
       "value": "Die Anmeldeantwort enthielt weder einen Code noch ein Token."
     }
   ],
-  "publish.checkbox": [
-    {
-      "type": 0,
-      "value": "Aktiviere die öffentliche Freigabe"
-    }
-  ],
-  "publish.copied": [
-    {
-      "type": 0,
-      "value": "In die Zwischenablage kopiert!"
-    }
-  ],
-  "publish.description": [
-    {
-      "type": 0,
-      "value": "Mache deine Mindmap öffentlich. Jeder mit dem Link kann sie ansehen."
-    }
-  ],
-  "publish.embedded": [
-    {
-      "type": 0,
-      "value": "Eingebettet"
-    }
-  ],
-  "publish.embedded-msg": [
-    {
-      "type": 0,
-      "value": "Klicke auf den Code, um ihn in die Zwischenablage zu kopieren:"
-    }
-  ],
-  "publish.public-url": [
-    {
-      "type": 0,
-      "value": "Öffentliche URL"
-    }
-  ],
-  "publish.public-url-msg": [
-    {
-      "type": 0,
-      "value": "Klicke auf den Link, um ihn in die Zwischenablage zu kopieren:"
-    }
-  ],
-  "publish.title": [
-    {
-      "type": 0,
-      "value": "Veröffentlichen"
-    }
-  ],
   "registation.success-title": [
     {
       "type": 0,
@@ -3767,6 +3713,36 @@
       "value": "Lege ein neues Passwort für dein WiseMapping-Konto fest."
     }
   ],
+  "share.access-link": [
+    {
+      "type": 0,
+      "value": "Jeder mit dem Link"
+    }
+  ],
+  "share.access-link-help": [
+    {
+      "type": 0,
+      "value": "Jeder, der den Link hat, kann die Mindmap ohne Anmeldung ansehen."
+    }
+  ],
+  "share.access-restricted": [
+    {
+      "type": 0,
+      "value": "Eingeschränkt"
+    }
+  ],
+  "share.access-restricted-help": [
+    {
+      "type": 0,
+      "value": "Nur Personen mit Zugriff können die Mindmap öffnen."
+    }
+  ],
+  "share.access-title": [
+    {
+      "type": 0,
+      "value": "Allgemeiner Zugriff"
+    }
+  ],
   "share.add-button": [
     {
       "type": 0,
@@ -3791,6 +3767,12 @@
       "value": "Kann bearbeiten"
     }
   ],
+  "share.copied": [
+    {
+      "type": 0,
+      "value": "In die Zwischenablage kopiert!"
+    }
+  ],
   "share.delete": [
     {
       "type": 0,
@@ -3813,6 +3795,30 @@
     {
       "type": 0,
       "value": "Personen per E-Mail hinzufügen, durch Kommas getrennt"
+    }
+  ],
+  "share.embed": [
+    {
+      "type": 0,
+      "value": "Einbetten"
+    }
+  ],
+  "share.embed-msg": [
+    {
+      "type": 0,
+      "value": "Klicke auf den Code, um ihn in die Zwischenablage zu kopieren:"
+    }
+  ],
+  "share.link": [
+    {
+      "type": 0,
+      "value": "Link"
+    }
+  ],
+  "share.link-msg": [
+    {
+      "type": 0,
+      "value": "Klicke auf den Link, um ihn in die Zwischenablage zu kopieren:"
     }
   ],
   "share.message": [

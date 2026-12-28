@@ -83,12 +83,6 @@
       "value": "Imprimer"
     }
   ],
-  "appbar.tooltip-publish": [
-    {
-      "type": 0,
-      "value": "Publier"
-    }
-  ],
   "appbar.tooltip-redo": [
     {
       "type": 0,
@@ -666,7 +660,7 @@
   "editor-tour.share.description": [
     {
       "type": 0,
-      "value": "Invitez d’autres personnes à consulter ou à modifier votre carte. À côté, vous pouvez aussi l’imprimer et la publier sur le web."
+      "value": "Invitez d’autres personnes à consulter ou à modifier votre carte, ou laissez toute personne ayant le lien la voir. À côté, vous pouvez aussi l’imprimer."
     }
   ],
   "editor-tour.share.title": [

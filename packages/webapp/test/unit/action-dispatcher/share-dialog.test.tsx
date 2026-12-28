@@ -20,6 +20,7 @@ import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import ShareDialog from '../../../src/components/maps-page/action-dispatcher/share-dialog';
 import Client, { Permission } from '../../../src/classes/client';
 import { renderWithProviders } from '../helpers/render';
+import { initAppConfig } from '../cov-ui/helpers';
 import { BURST_TEXT, typeInBurst } from '../burst-typing';
 
 const permissions: Permission[] = [
@@ -36,6 +37,8 @@ const client = {
   fetchMapPermissions: mockFetchMapPermissions,
   addMapPermissions: mockAddMapPermissions,
   deleteMapPermission: mockDeleteMapPermission,
+  fetchMapMetadata: () =>
+    Promise.resolve({ id: '101', title: 'A map', public: false, role: 'owner' }),
 } as unknown as Client;
 
 const renderDialog = (onClose = jest.fn()) => {
@@ -49,6 +52,10 @@ const emailsInput = (): HTMLInputElement =>
 const shareButton = (): HTMLElement => screen.getByRole('button', { name: 'Share' });
 
 describe('ShareDialog', () => {
+  beforeAll(async () => {
+    await initAppConfig();
+  });
+
   beforeEach(() => {
     jest.clearAllMocks();
     mockFetchMapPermissions.mockResolvedValue(permissions);

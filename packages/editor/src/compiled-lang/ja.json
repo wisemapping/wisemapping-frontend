@@ -83,12 +83,6 @@
       "value": "印刷"
     }
   ],
-  "appbar.tooltip-publish": [
-    {
-      "type": 0,
-      "value": "公開"
-    }
-  ],
   "appbar.tooltip-redo": [
     {
       "type": 0,
@@ -656,7 +650,7 @@
   "editor-tour.share.description": [
     {
       "type": 0,
-      "value": "他のユーザーを招待して、マップを閲覧または編集してもらえます。隣のボタンから印刷や Web への公開もできます。"
+      "value": "他のユーザーを招待してマップを閲覧または編集してもらったり、リンクを知っている全員に閲覧を許可したりできます。隣のボタンから印刷もできます。"
     }
   ],
   "editor-tour.share.title": [

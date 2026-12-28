@@ -37,7 +37,6 @@ import RestoreOutlinedIcon from '@mui/icons-material/RestoreOutlined';
 import PrintOutlinedIcon from '@mui/icons-material/PrintOutlined';
 import FileDownloadOutlinedIcon from '@mui/icons-material/FileDownloadOutlined';
 import StarRateRoundedIcon from '@mui/icons-material/StarRateRounded';
-import CloudUploadOutlinedIcon from '@mui/icons-material/CloudUploadOutlined';
 import HelpOutlineOutlinedIcon from '@mui/icons-material/InfoOutlined';
 import ArrowBackIosNewOutlinedIcon from '@mui/icons-material/ArrowBackIosNewOutlined';
 import PaletteOutlinedIcon from '@mui/icons-material/PaletteOutlined';
@@ -510,15 +509,6 @@ const AppBar = ({
       tooltip: intl.formatMessage({ id: 'appbar.tooltip-export', defaultMessage: 'Export' }),
       visible: !capability.isHidden('export'),
       disabled: () => !isMapLoaded,
-    },
-    {
-      icon: <CloudUploadOutlinedIcon />,
-      onClick: () => {
-        trackAppBarAction('publish');
-        onAction('publish');
-      },
-      tooltip: intl.formatMessage({ id: 'appbar.tooltip-publish', defaultMessage: 'Publish' }),
-      visible: !capability.isHidden('publish'),
     },
     {
       icon: mode === 'dark' ? <Brightness7 /> : <Brightness4 />,

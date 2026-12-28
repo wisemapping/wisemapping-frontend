@@ -152,7 +152,6 @@ describe('AppBar actions', () => {
     ['Changes History', 'history', 'history'],
     ['Print', 'print', 'print'],
     ['Export', 'export', 'export'],
-    ['Publish', 'publish', 'publish'],
     ['Share', 'share', 'share'],
   ])('dispatches %s to the host as %p', async (label, action, tracked) => {
     const { onAction } = renderAppBar();
@@ -256,7 +255,6 @@ describe('AppBar per capability', () => {
       'Change Layout',
       'Print',
       'Export',
-      'Publish',
       'Share for Collaboration',
     ].forEach((name) => expect(button(name)).toBeInTheDocument());
     expect(queryButton('Sign Up')).not.toBeInTheDocument();
@@ -271,7 +269,6 @@ describe('AppBar per capability', () => {
       'Starred',
       'Theme',
       'Change Layout',
-      'Publish',
       'Share for Collaboration',
     ].forEach((name) => expect(queryButton(name)).not.toBeInTheDocument());
     expect(button('Export')).toBeInTheDocument();

@@ -263,12 +263,6 @@
       "value": "Печать"
     }
   ],
-  "action.publish": [
-    {
-      "type": 0,
-      "value": "Опубликовать"
-    }
-  ],
   "action.rename": [
     {
       "type": 0,
@@ -3343,54 +3337,6 @@
       "value": "В ответе на вход нет ни кода, ни токена."
     }
   ],
-  "publish.checkbox": [
-    {
-      "type": 0,
-      "value": "Включить общий доступ"
-    }
-  ],
-  "publish.copied": [
-    {
-      "type": 0,
-      "value": "Скопировано в буфер обмена!"
-    }
-  ],
-  "publish.description": [
-    {
-      "type": 0,
-      "value": "Сделайте карту публичной. Её сможет просматривать любой, у кого есть ссылка."
-    }
-  ],
-  "publish.embedded": [
-    {
-      "type": 0,
-      "value": "Встроить"
-    }
-  ],
-  "publish.embedded-msg": [
-    {
-      "type": 0,
-      "value": "Нажмите на код, чтобы скопировать его в буфер обмена:"
-    }
-  ],
-  "publish.public-url": [
-    {
-      "type": 0,
-      "value": "Публичный URL"
-    }
-  ],
-  "publish.public-url-msg": [
-    {
-      "type": 0,
-      "value": "Нажмите на ссылку, чтобы скопировать её в буфер обмена:"
-    }
-  ],
-  "publish.title": [
-    {
-      "type": 0,
-      "value": "Опубликовать"
-    }
-  ],
   "registation.success-title": [
     {
       "type": 0,
@@ -3819,6 +3765,36 @@
       "value": "Задайте новый пароль для учётной записи WiseMapping."
     }
   ],
+  "share.access-link": [
+    {
+      "type": 0,
+      "value": "Все, у кого есть ссылка"
+    }
+  ],
+  "share.access-link-help": [
+    {
+      "type": 0,
+      "value": "Просматривать карту может любой, у кого есть ссылка, без входа в систему."
+    }
+  ],
+  "share.access-restricted": [
+    {
+      "type": 0,
+      "value": "Ограниченный"
+    }
+  ],
+  "share.access-restricted-help": [
+    {
+      "type": 0,
+      "value": "Открыть карту могут только люди с доступом."
+    }
+  ],
+  "share.access-title": [
+    {
+      "type": 0,
+      "value": "Общий доступ"
+    }
+  ],
   "share.add-button": [
     {
       "type": 0,
@@ -3843,6 +3819,12 @@
       "value": "Редактирование"
     }
   ],
+  "share.copied": [
+    {
+      "type": 0,
+      "value": "Скопировано в буфер обмена!"
+    }
+  ],
   "share.delete": [
     {
       "type": 0,
@@ -3865,6 +3847,30 @@
     {
       "type": 0,
       "value": "Добавьте людей по адресу электронной почты через запятую"
+    }
+  ],
+  "share.embed": [
+    {
+      "type": 0,
+      "value": "Встроить"
+    }
+  ],
+  "share.embed-msg": [
+    {
+      "type": 0,
+      "value": "Нажмите на код, чтобы скопировать его в буфер обмена:"
+    }
+  ],
+  "share.link": [
+    {
+      "type": 0,
+      "value": "Ссылка"
+    }
+  ],
+  "share.link-msg": [
+    {
+      "type": 0,
+      "value": "Нажмите на ссылку, чтобы скопировать её в буфер обмена:"
     }
   ],
   "share.message": [

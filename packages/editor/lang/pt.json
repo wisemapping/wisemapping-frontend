@@ -26,9 +26,6 @@
   "appbar.tooltip-print": {
     "defaultMessage": "Imprimir"
   },
-  "appbar.tooltip-publish": {
-    "defaultMessage": "Publicar"
-  },
   "appbar.tooltip-redo": {
     "defaultMessage": "Refazer"
   },
@@ -114,7 +111,7 @@
     "defaultMessage": "{current} de {total}"
   },
   "editor-tour.share.description": {
-    "defaultMessage": "Convide pessoas para ver ou editar seu mapa. Ao lado, você também pode imprimi-lo e publicá-lo na web."
+    "defaultMessage": "Convide pessoas para ver ou editar seu mapa, ou deixe que qualquer pessoa com o link o veja. Ao lado, você também pode imprimi-lo."
   },
   "editor-tour.share.title": {
     "defaultMessage": "Compartilhe seu mapa"

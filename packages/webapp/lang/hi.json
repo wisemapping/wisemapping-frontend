@@ -68,9 +68,6 @@
   "action.print": {
     "defaultMessage": "प्रिंट"
   },
-  "action.publish": {
-    "defaultMessage": "प्रकाशित करें"
-  },
   "action.rename": {
     "defaultMessage": "नाम बदलें"
   },
@@ -511,30 +508,6 @@
   },
   "menu.signout": {
     "defaultMessage": "साइन आउट करें"
-  },
-  "publish.checkbox": {
-    "defaultMessage": "सार्वजनिक साझाकरण सक्षम करें"
-  },
-  "publish.copied": {
-    "defaultMessage": "क्लिपबोर्ड पर कॉपी किया गया!"
-  },
-  "publish.description": {
-    "defaultMessage": "अपना मानचित्र सार्वजनिक करें। लिंक वाला कोई भी व्यक्ति इसे देख सकता है।"
-  },
-  "publish.embedded": {
-    "defaultMessage": "एम्बेडेड"
-  },
-  "publish.embedded-msg": {
-    "defaultMessage": "क्लिपबोर्ड पर कॉपी करने के लिए नीचे दिए गए कोड पर क्लिक करें:"
-  },
-  "publish.public-url": {
-    "defaultMessage": "सार्वजनिक URL"
-  },
-  "publish.public-url-msg": {
-    "defaultMessage": "क्लिपबोर्ड पर कॉपी करने के लिए नीचे दिए गए लिंक पर क्लिक करें:"
-  },
-  "publish.title": {
-    "defaultMessage": "प्रकाशित करें"
   },
   "registation.success-title": {
     "defaultMessage": "पंजीकरण सफल | WiseMapping"
@@ -1645,6 +1618,36 @@
   },
   "share.people-with-access": {
     "defaultMessage": "पहुँच वाले लोग"
+  },
+  "share.access-link": {
+    "defaultMessage": "लिंक वाला कोई भी व्यक्ति"
+  },
+  "share.access-link-help": {
+    "defaultMessage": "जिसके पास लिंक है, वह साइन इन किए बिना मैप देख सकता है।"
+  },
+  "share.access-restricted": {
+    "defaultMessage": "प्रतिबंधित"
+  },
+  "share.access-restricted-help": {
+    "defaultMessage": "केवल पहुँच वाले लोग ही मैप खोल सकते हैं।"
+  },
+  "share.access-title": {
+    "defaultMessage": "सामान्य पहुँच"
+  },
+  "share.copied": {
+    "defaultMessage": "क्लिपबोर्ड पर कॉपी किया गया!"
+  },
+  "share.embed": {
+    "defaultMessage": "एम्बेड करें"
+  },
+  "share.embed-msg": {
+    "defaultMessage": "क्लिपबोर्ड पर कॉपी करने के लिए नीचे दिए गए कोड पर क्लिक करें:"
+  },
+  "share.link": {
+    "defaultMessage": "लिंक"
+  },
+  "share.link-msg": {
+    "defaultMessage": "क्लिपबोर्ड पर कॉपी करने के लिए नीचे दिए गए लिंक पर क्लिक करें:"
   },
   "info.subtitle": {
     "defaultMessage": "इस मैप और इस पर काम करने वाले लोगों का विवरण।"

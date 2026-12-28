@@ -68,9 +68,6 @@
   "action.print": {
     "defaultMessage": "Друк"
   },
-  "action.publish": {
-    "defaultMessage": "Опублікувати"
-  },
   "action.rename": {
     "defaultMessage": "Перейменувати"
   },
@@ -514,30 +511,6 @@
   },
   "menu.signout": {
     "defaultMessage": "Вийти"
-  },
-  "publish.checkbox": {
-    "defaultMessage": "Увімкнути публічне спільне використання"
-  },
-  "publish.copied": {
-    "defaultMessage": "Скопійовано в буфер обміну!"
-  },
-  "publish.description": {
-    "defaultMessage": "Зробіть карту публічною. Її зможе переглядати будь-хто, хто має посилання."
-  },
-  "publish.embedded": {
-    "defaultMessage": "Вбудована"
-  },
-  "publish.embedded-msg": {
-    "defaultMessage": "Натисніть на код, щоб скопіювати його в буфер обміну:"
-  },
-  "publish.public-url": {
-    "defaultMessage": "Публічне посилання"
-  },
-  "publish.public-url-msg": {
-    "defaultMessage": "Натисніть на посилання, щоб скопіювати його в буфер обміну:"
-  },
-  "publish.title": {
-    "defaultMessage": "Опублікувати"
   },
   "registation.success-title": {
     "defaultMessage": "Успішна реєстрація | WiseMapping"
@@ -1645,6 +1618,36 @@
   },
   "share.people-with-access": {
     "defaultMessage": "Люди з доступом"
+  },
+  "share.access-link": {
+    "defaultMessage": "Усі, хто має посилання"
+  },
+  "share.access-link-help": {
+    "defaultMessage": "Переглядати карту може будь-хто, хто має посилання, без входу в систему."
+  },
+  "share.access-restricted": {
+    "defaultMessage": "Обмежений"
+  },
+  "share.access-restricted-help": {
+    "defaultMessage": "Відкрити карту можуть лише люди з доступом."
+  },
+  "share.access-title": {
+    "defaultMessage": "Загальний доступ"
+  },
+  "share.copied": {
+    "defaultMessage": "Скопійовано в буфер обміну!"
+  },
+  "share.embed": {
+    "defaultMessage": "Вбудувати"
+  },
+  "share.embed-msg": {
+    "defaultMessage": "Натисніть на код, щоб скопіювати його в буфер обміну:"
+  },
+  "share.link": {
+    "defaultMessage": "Посилання"
+  },
+  "share.link-msg": {
+    "defaultMessage": "Натисніть на посилання, щоб скопіювати його в буфер обміну:"
   },
   "info.subtitle": {
     "defaultMessage": "Відомості про цю карту та людей, які над нею працюють."

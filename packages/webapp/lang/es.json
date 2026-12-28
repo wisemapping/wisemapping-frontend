@@ -116,9 +116,6 @@
   "action.print": {
     "defaultMessage": "Imprimir"
   },
-  "action.publish": {
-    "defaultMessage": "Publicar"
-  },
   "action.rename": {
     "defaultMessage": "Renombrar"
   },
@@ -493,30 +490,6 @@
   },
   "menu.signout": {
     "defaultMessage": "Cerrar sesión"
-  },
-  "publish.checkbox": {
-    "defaultMessage": "Habilitar el uso compartido público"
-  },
-  "publish.copied": {
-    "defaultMessage": "¡Copiado al portapapeles!"
-  },
-  "publish.description": {
-    "defaultMessage": "Haz tu mapa público. Cualquiera con el enlace puede verlo."
-  },
-  "publish.embedded": {
-    "defaultMessage": "Incrustado"
-  },
-  "publish.embedded-msg": {
-    "defaultMessage": "Haz clic en el código para copiarlo al portapapeles:"
-  },
-  "publish.public-url": {
-    "defaultMessage": "URL pública"
-  },
-  "publish.public-url-msg": {
-    "defaultMessage": "Haz clic en el enlace para copiarlo al portapapeles:"
-  },
-  "publish.title": {
-    "defaultMessage": "Publicar"
   },
   "registation.success-title": {
     "defaultMessage": "Éxito de registro | WiseMapping"
@@ -1645,6 +1618,36 @@
   },
   "share.people-with-access": {
     "defaultMessage": "Personas con acceso"
+  },
+  "share.access-link": {
+    "defaultMessage": "Cualquiera con el enlace"
+  },
+  "share.access-link-help": {
+    "defaultMessage": "Cualquiera que tenga el enlace puede ver el mapa, sin iniciar sesión."
+  },
+  "share.access-restricted": {
+    "defaultMessage": "Restringido"
+  },
+  "share.access-restricted-help": {
+    "defaultMessage": "Solo las personas con acceso pueden abrir el mapa."
+  },
+  "share.access-title": {
+    "defaultMessage": "Acceso general"
+  },
+  "share.copied": {
+    "defaultMessage": "¡Copiado al portapapeles!"
+  },
+  "share.embed": {
+    "defaultMessage": "Insertar"
+  },
+  "share.embed-msg": {
+    "defaultMessage": "Haz clic en el código para copiarlo al portapapeles:"
+  },
+  "share.link": {
+    "defaultMessage": "Enlace"
+  },
+  "share.link-msg": {
+    "defaultMessage": "Haz clic en el enlace para copiarlo al portapapeles:"
   },
   "info.subtitle": {
     "defaultMessage": "Detalles de este mapa y de las personas que trabajan en él."

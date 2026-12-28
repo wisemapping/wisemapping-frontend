@@ -45,7 +45,7 @@
     "defaultMessage": "{current} von {total}"
   },
   "editor-tour.share.description": {
-    "defaultMessage": "Lade andere ein, deine Mindmap anzusehen oder zu bearbeiten. Daneben kannst du sie auch drucken und im Web veröffentlichen."
+    "defaultMessage": "Lade andere ein, deine Mindmap anzusehen oder zu bearbeiten, oder lass jeden mit dem Link sie ansehen. Daneben kannst du sie auch drucken."
   },
   "editor-tour.share.title": {
     "defaultMessage": "Teile deine Mindmap"
@@ -94,9 +94,6 @@
   },
   "appbar.tooltip-print": {
     "defaultMessage": "Drucken"
-  },
-  "appbar.tooltip-publish": {
-    "defaultMessage": "Veröffentlichen"
   },
   "appbar.tooltip-redo": {
     "defaultMessage": "Wiederholen"

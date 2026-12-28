@@ -116,9 +116,6 @@
   "action.print": {
     "defaultMessage": "Imprimer"
   },
-  "action.publish": {
-    "defaultMessage": "Publier"
-  },
   "action.rename": {
     "defaultMessage": "Renommer"
   },
@@ -463,30 +460,6 @@
   },
   "menu.signout": {
     "defaultMessage": "Se déconnecter"
-  },
-  "publish.checkbox": {
-    "defaultMessage": "Activer le partage public"
-  },
-  "publish.copied": {
-    "defaultMessage": "Copié dans le presse-papiers !"
-  },
-  "publish.description": {
-    "defaultMessage": "Rendez votre carte publique. Toute personne ayant le lien peut la voir."
-  },
-  "publish.embedded": {
-    "defaultMessage": "Intégré"
-  },
-  "publish.embedded-msg": {
-    "defaultMessage": "Cliquez sur le code pour le copier dans le presse-papiers :"
-  },
-  "publish.public-url": {
-    "defaultMessage": "URL publique"
-  },
-  "publish.public-url-msg": {
-    "defaultMessage": "Cliquez sur le lien pour le copier dans le presse-papiers :"
-  },
-  "publish.title": {
-    "defaultMessage": "Publier"
   },
   "registation.success-title": {
     "defaultMessage": "Inscription réussie | WiseMapping"
@@ -1645,6 +1618,36 @@
   },
   "share.people-with-access": {
     "defaultMessage": "Personnes ayant accès"
+  },
+  "share.access-link": {
+    "defaultMessage": "Toute personne ayant le lien"
+  },
+  "share.access-link-help": {
+    "defaultMessage": "Toute personne ayant le lien peut voir la carte, sans se connecter."
+  },
+  "share.access-restricted": {
+    "defaultMessage": "Limité"
+  },
+  "share.access-restricted-help": {
+    "defaultMessage": "Seules les personnes ayant accès peuvent ouvrir la carte."
+  },
+  "share.access-title": {
+    "defaultMessage": "Accès général"
+  },
+  "share.copied": {
+    "defaultMessage": "Copié dans le presse-papiers !"
+  },
+  "share.embed": {
+    "defaultMessage": "Intégrer"
+  },
+  "share.embed-msg": {
+    "defaultMessage": "Cliquez sur le code pour le copier dans le presse-papiers :"
+  },
+  "share.link": {
+    "defaultMessage": "Lien"
+  },
+  "share.link-msg": {
+    "defaultMessage": "Cliquez sur le lien pour le copier dans le presse-papiers :"
   },
   "info.subtitle": {
     "defaultMessage": "Détails de cette carte et des personnes qui y travaillent."

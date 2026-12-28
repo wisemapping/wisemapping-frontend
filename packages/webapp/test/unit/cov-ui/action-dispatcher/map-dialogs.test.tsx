@@ -446,7 +446,7 @@ describe('InfoDialog', () => {
     expect(screen.getByText('Starred')).toBeTruthy();
     expect(screen.getByText('Private')).toBeTruthy();
     expect(screen.queryByText('Public')).toBeNull();
-    // Its own subtitle, not the publish dialog's.
+    // Its own subtitle, not another dialog's.
     expect(screen.getByText('Details about this map and the people who work on it.')).toBeTruthy();
     expect(mockUseFetchMapById).toHaveBeenCalledWith('7');
 

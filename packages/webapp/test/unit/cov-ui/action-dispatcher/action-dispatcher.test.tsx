@@ -57,9 +57,6 @@ jest.mock('../../../../src/components/maps-page/action-dispatcher/history-dialog
 jest.mock('../../../../src/components/maps-page/action-dispatcher/import-dialog', () =>
   mockMarker('import'),
 );
-jest.mock('../../../../src/components/maps-page/action-dispatcher/publish-dialog', () =>
-  mockMarker('publish'),
-);
 jest.mock('../../../../src/components/maps-page/action-dispatcher/info-dialog', () =>
   mockMarker('info'),
 );
@@ -115,7 +112,6 @@ describe('ActionDispatcher', () => {
     ['duplicate', ['5'], 'duplicate {"mapId":"5"}'],
     ['history', ['5'], 'history {"mapId":"5"}'],
     ['import', ['5'], 'import {}'],
-    ['publish', ['5'], 'publish {"mapId":"5"}'],
     ['info', ['5'], 'info {"mapId":"5"}'],
     ['share', ['5'], 'share {"mapId":"5"}'],
     ['label', ['5', '6'], 'label {"mapsId":["5","6"]}'],

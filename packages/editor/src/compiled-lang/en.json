@@ -83,12 +83,6 @@
       "value": "Print"
     }
   ],
-  "appbar.tooltip-publish": [
-    {
-      "type": 0,
-      "value": "Publish"
-    }
-  ],
   "appbar.tooltip-redo": [
     {
       "type": 0,
@@ -666,7 +660,7 @@
   "editor-tour.share.description": [
     {
       "type": 0,
-      "value": "Invite people to view or edit your map. Next to it, you can also print it and publish it on the web."
+      "value": "Invite people to view or edit your map, or let anyone with the link view it. Next to it, you can also print it."
     }
   ],
   "editor-tour.share.title": [

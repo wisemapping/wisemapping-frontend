@@ -83,12 +83,6 @@
       "value": "打印"
     }
   ],
-  "appbar.tooltip-publish": [
-    {
-      "type": 0,
-      "value": "发布"
-    }
-  ],
   "appbar.tooltip-redo": [
     {
       "type": 0,
@@ -644,7 +638,7 @@
   "editor-tour.share.description": [
     {
       "type": 0,
-      "value": "邀请他人查看或编辑您的导图。旁边的按钮还可以打印导图并将其发布到网上。"
+      "value": "邀请他人查看或编辑您的导图，或让任何拥有链接的人查看。旁边的按钮还可以打印导图。"
     }
   ],
   "editor-tour.share.title": [

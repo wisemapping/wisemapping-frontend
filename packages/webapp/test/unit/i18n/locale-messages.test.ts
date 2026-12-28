@@ -91,6 +91,7 @@ const SAME_AS_ENGLISH: Record<string, string[]> = {
   'role.editor': ['es', 'it', 'pt'],
   'share.message': ['fr'],
   'share.table.actions': ['fr'],
+  'share.link': ['de', 'it', 'pt'],
 };
 
 describe.each(locales)('%s messages', (lang) => {

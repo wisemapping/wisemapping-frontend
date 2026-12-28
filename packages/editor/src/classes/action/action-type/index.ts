@@ -22,7 +22,6 @@ type ActionType =
   | 'history'
   | 'print'
   | 'export'
-  | 'publish'
   | 'share'
   | 'info'
   | 'account'

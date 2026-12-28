@@ -119,9 +119,6 @@
   "action.print": {
     "defaultMessage": "Print"
   },
-  "action.publish": {
-    "defaultMessage": "Publish"
-  },
   "action.rename": {
     "defaultMessage": "Rename"
   },
@@ -1475,30 +1472,6 @@
   "oauth.missing-code": {
     "defaultMessage": "The sign-in response did not include a code or a token."
   },
-  "publish.checkbox": {
-    "defaultMessage": "Enable public sharing"
-  },
-  "publish.copied": {
-    "defaultMessage": "Copied to clipboard!"
-  },
-  "publish.description": {
-    "defaultMessage": "Make your map public. Anyone with the link can view it."
-  },
-  "publish.embedded": {
-    "defaultMessage": "Embedded"
-  },
-  "publish.embedded-msg": {
-    "defaultMessage": "Click the code below to copy it to your clipboard:"
-  },
-  "publish.public-url": {
-    "defaultMessage": "Public URL"
-  },
-  "publish.public-url-msg": {
-    "defaultMessage": "Click the link below to copy it to your clipboard:"
-  },
-  "publish.title": {
-    "defaultMessage": "Publish"
-  },
   "registation.success-title": {
     "defaultMessage": "Registation Success | WiseMapping"
   },
@@ -1673,6 +1646,21 @@
   "seo.reset-password.description": {
     "defaultMessage": "Set a new password for your WiseMapping account."
   },
+  "share.access-link": {
+    "defaultMessage": "Anyone with the link"
+  },
+  "share.access-link-help": {
+    "defaultMessage": "Anyone who has the link can view the map, without signing in."
+  },
+  "share.access-restricted": {
+    "defaultMessage": "Restricted"
+  },
+  "share.access-restricted-help": {
+    "defaultMessage": "Only the people with access can open the map."
+  },
+  "share.access-title": {
+    "defaultMessage": "General access"
+  },
   "share.add-button": {
     "defaultMessage": "Share"
   },
@@ -1685,6 +1673,9 @@
   "share.can-edit": {
     "defaultMessage": "Can edit"
   },
+  "share.copied": {
+    "defaultMessage": "Copied to clipboard!"
+  },
   "share.delete": {
     "defaultMessage": "Delete collaborator"
   },
@@ -1696,6 +1687,18 @@
   },
   "share.emails-placeholder": {
     "defaultMessage": "Add people by email, separated by commas"
+  },
+  "share.embed": {
+    "defaultMessage": "Embed"
+  },
+  "share.embed-msg": {
+    "defaultMessage": "Click the code below to copy it to your clipboard:"
+  },
+  "share.link": {
+    "defaultMessage": "Link"
+  },
+  "share.link-msg": {
+    "defaultMessage": "Click the link below to copy it to your clipboard:"
   },
   "share.message": {
     "defaultMessage": "Message"

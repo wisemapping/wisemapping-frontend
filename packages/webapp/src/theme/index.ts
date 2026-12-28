@@ -39,9 +39,9 @@ declare module '@mui/material/styles' {
   interface Palette {
     /** Facebook's brand blue, for the Facebook sign-in and account controls. */
     facebook: BrandColor;
-    /** A block of code to copy, such as the publish dialog's embed snippet. */
+    /** A block of code to copy, such as the share dialog's embed snippet. */
     codeBlock: CodeBlockColors;
-    /** A link to copy, such as the publish dialog's public URL. */
+    /** A link to copy, such as the share dialog's link. */
     urlField: UrlFieldColors;
     /** The initials avatars of the people a map is shared with. */
     avatar: AvatarColors;
