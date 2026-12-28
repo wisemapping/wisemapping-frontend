@@ -40,6 +40,25 @@ describe('BootstrapPersistenceManager', () => {
     expect(wrapped.discardPendingSaves).toHaveBeenCalled();
   });
 
+  it('is where the wrapped manager is in the changes of the map', async () => {
+    const wrapped = {
+      setMapVersion: jest.fn(),
+      getMapSequence: () => '5:3',
+      settle: jest.fn(() => Promise.resolve()),
+      isSafeToLeave: () => false,
+    };
+    const manager = new BootstrapPersistenceManager(
+      wrapped as unknown as PersistenceManager,
+      BOOTSTRAP_XML,
+    );
+    manager.setMapVersion('v2');
+    expect(wrapped.setMapVersion).toHaveBeenCalledWith('v2');
+    expect(manager.getMapSequence()).toBe('5:3');
+    await manager.settle();
+    expect(wrapped.settle).toHaveBeenCalled();
+    expect(manager.isSafeToLeave()).toBe(false);
+  });
+
   it('forwards the save events and options to the wrapped manager', () => {
     const wrapped = { saveMapXml: jest.fn() };
     const manager: PersistenceManager = new BootstrapPersistenceManager(

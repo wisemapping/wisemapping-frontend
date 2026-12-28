@@ -21,6 +21,7 @@
  */
 import type { MindplotWebComponent, WidgetBuilder } from '@wisemapping/mindplot';
 import type Capability from '../../../src/classes/action/capability';
+import { INodeModel } from '@wisemapping/mindplot';
 import Editor, { AUTOSAVE_MAX_MS, AUTOSAVE_MS, RETRY_MS } from '../../../src/classes/model/editor';
 
 jest.mock('@wisemapping/mindplot', () => ({ INodeModel: { setIdSlot: jest.fn() } }));
@@ -56,7 +57,16 @@ const create = ({ saves = true } = {}) => {
     isSaveRequired: () => map.done > map.saved,
     isSafeToLeave: () => map.safeToLeave,
     getPendingActions: () => Array.from({ length: map.pending }),
+    getMapVersion: () => 'v1',
+    getMapSequence: () => '5:3',
+    settle: jest.fn(() => Promise.resolve()),
+    refreshMap: jest.fn(async () => {
+      map.saved = map.done;
+      return { result: 'updated', sequence: '5:4' };
+    }),
     acceptActions: jest.fn(() => Promise.resolve('updated')),
+    includeActions: jest.fn(() => Promise.resolve('updated')),
+    refuseAction: jest.fn(() => Promise.resolve('failed')),
     confirmSaved: jest.fn(() => {
       map.saved = map.done;
     }),
@@ -308,6 +318,63 @@ describe('saving the map', () => {
     });
   });
 
+  describe('in step with the server', () => {
+    it('tells where its map is, and gives ids that nobody else gives', async () => {
+      const { editor, component } = current;
+      expect(editor.getMapVersion()).toBe('v1');
+      expect(editor.getMapSequence()).toBe('5:3');
+      await editor.settle();
+      expect(component.settle).toHaveBeenCalled();
+      editor.setIdSlot(3, 64);
+      expect(INodeModel.setIdSlot).toHaveBeenCalledWith(3, 64);
+    });
+
+    it('tells each change until it is not followed any more', () => {
+      const { editor, change } = current;
+      const listener = jest.fn();
+      const stop = editor.followActions(listener);
+      change();
+      stop();
+      change();
+      expect(listener).toHaveBeenCalledTimes(1);
+    });
+
+    it('shows as saved a map refreshed with nothing pending', async () => {
+      const { editor, change } = current;
+      change();
+      expect(editor.getSaveState()).toBe('saving');
+      expect(await editor.refreshMap('1')).toEqual({ result: 'updated', sequence: '5:4' });
+      expect(editor.getSaveState()).toBe('saved');
+    });
+
+    it('takes any answer about its changes as a sign that the server is there', async () => {
+      const { editor, map, change } = current;
+      editor.setSaver('server');
+      map.pending = 1;
+      expect(editor.getPendingActions()).toHaveLength(1);
+      const answers = [
+        async () => expect(await editor.includeActions(1, 4)).toBe('updated'),
+        async () => expect(await editor.refuseAction(2)).toBe('failed'),
+      ];
+      for (const answer of answers) {
+        change();
+        jest.advanceTimersByTime(2001);
+        expect(closePage()).toBe(true);
+        await answer();
+        expect(closePage()).toBe(false);
+      }
+    });
+
+    it('counts what is still being typed as not saved', () => {
+      const { editor, component, change } = current;
+      expect(editor.hasUnsavedChanges()).toBe(false);
+      editor.addPendingEdit(change);
+      expect(editor.hasUnsavedChanges()).toBe(true);
+      component.isLoaded.mockReturnValue(false);
+      expect(editor.hasUnsavedChanges()).toBe(false);
+    });
+  });
+
   describe('as the page goes away', () => {
     it('saves at once, and asks nothing when the save outlives the page', () => {
       const { component, designer, change } = current;
@@ -338,6 +405,20 @@ describe('saving the map', () => {
       hidePage();
       expect(component.save).toHaveBeenCalledWith(URGENT);
       expect(designer.commitTextEdit).not.toHaveBeenCalled();
+    });
+
+    it('logs a save that fails as the page is hidden, and tries again', async () => {
+      const { editor, component, change, end } = current;
+      change();
+      hidePage();
+      await end('unexpected');
+      expect(console.error).toHaveBeenCalledWith(
+        'Save failed on a hidden page:',
+        expect.anything(),
+      );
+      expect(editor.getSaveState()).toBe('failed');
+      jest.advanceTimersByTime(RETRY_MS[0] ?? 0);
+      expect(component.save).toHaveBeenCalledTimes(2);
     });
 
     it('puts on the map first what is typed outside it', async () => {
