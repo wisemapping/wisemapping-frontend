@@ -23,6 +23,7 @@ import Link from '@mui/material/Link';
 import OpenInNewOutlinedIcon from '@mui/icons-material/OpenInNewOutlined';
 import { mapIdOfUrl } from '@wisemapping/mindplot';
 import type NodeProperty from '../../../../classes/model/node-property';
+import { useDraft } from '../../../../hooks/useDraft';
 import { useTopicWork } from '../../../collaboration/useTopicWork';
 import Input from '../../input';
 import SaveAndDelete from '../save-and-delete';
@@ -66,6 +67,8 @@ const UrlForm = ({ urlModel, closeModal }: UrlFormProps): ReactElement => {
     cancel: closeModal,
   });
 
+  const { changed } = useDraft(urlModel, () => (checkURL(url) ? url : undefined));
+
   const isValidUrl = !url || checkURL(url);
 
   return (
@@ -89,6 +92,7 @@ const UrlForm = ({ urlModel, closeModal }: UrlFormProps): ReactElement => {
         onChange={(event) => {
           setUrl(event.target.value);
           goOn();
+          changed();
         }}
         variant="outlined"
         size="small"

@@ -2199,6 +2199,12 @@
       "value": "複製"
     }
   ],
+  "editor.leaving": [
+    {
+      "type": 0,
+      "value": "最後の変更を保存しています…"
+    }
+  ],
   "error.contact-support": [
     {
       "type": 0,
@@ -2299,10 +2305,22 @@
       "value": "現在のセッションが期限切れです。ログインして再試行してください。"
     }
   ],
+  "expired.new-tab": [
+    {
+      "type": 0,
+      "value": "新しいタブでログイン"
+    }
+  ],
   "expired.title": [
     {
       "type": 0,
       "value": "セッションが期限切れです"
+    }
+  ],
+  "expired.unsaved": [
+    {
+      "type": 0,
+      "value": "最後の変更はこのページにしかありません。開いたままにしてください。別のタブでログインしてここに戻ると、保存されます。"
     }
   ],
   "export.desc": [

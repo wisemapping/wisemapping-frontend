@@ -71,19 +71,27 @@ export const useWorkKeeper = (
       keeper?.refused();
       return;
     }
-    $notify(
-      refusal === 'size'
-        ? intl.formatMessage({
-            id: 'collaboration.change-too-large',
-            defaultMessage:
-              'Your last change was undone: it is too large while other people have the map open.',
-          })
-        : intl.formatMessage({
-            id: 'collaboration.change-undone',
-            defaultMessage:
-              'Your last change was undone: somebody else was changing the same part of the map.',
-          }),
-    );
+    const texts: Record<Exclude<Refusal, 'work'>, string> = {
+      size: intl.formatMessage({
+        id: 'collaboration.change-too-large',
+        defaultMessage:
+          'Your last change was undone: it is too large while other people have the map open.',
+      }),
+      change: intl.formatMessage({
+        id: 'collaboration.change-undone',
+        defaultMessage:
+          'Your last change was undone: somebody else was changing the same part of the map.',
+      }),
+      content: intl.formatMessage({
+        id: 'collaboration.change-not-allowed',
+        defaultMessage: 'Your last change was undone: that content is not allowed in a map.',
+      }),
+      permission: intl.formatMessage({
+        id: 'collaboration.change-not-permitted',
+        defaultMessage: 'Your last change was undone: you can not edit this map any more.',
+      }),
+    };
+    $notify(texts[refusal]);
   });
   useEffect(() => subscribeRefusals?.(onRefused), [subscribeRefusals]);
 

@@ -1075,5 +1075,17 @@
   },
   "collaboration.change-too-large": {
     "defaultMessage": "您最近的更改已撤销：其他人打开此导图时，该更改过大。"
+  },
+  "appbar.title-not-renamed": {
+    "defaultMessage": "无法重命名脑图。请稍后重试。"
+  },
+  "collaboration.change-not-allowed": {
+    "defaultMessage": "您最近的更改已撤销：导图中不允许包含该内容。"
+  },
+  "collaboration.change-not-permitted": {
+    "defaultMessage": "您最近的更改已撤销：您已无法编辑此导图。"
+  },
+  "save-status.refused": {
+    "defaultMessage": "无法保存导图：{reason}"
   }
 }

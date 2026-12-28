@@ -481,7 +481,10 @@ describe('HistoryDialog', () => {
     { id: 32, lastModificationBy: 'diego@wisemapping.com', lastModificationTime: '2026-01-02' },
   ];
 
-  const setup = (changes: ChangeHistory[], beforeRevert?: () => Promise<void>) => {
+  const setup = (
+    changes: ChangeHistory[],
+    beforeRevert?: () => Promise<(() => void) | undefined>,
+  ) => {
     const fetchHistory = jest.fn(() => Promise.resolve(changes));
     const revertHistory = jest.fn<Promise<void>, [number, number]>(() => Promise.resolve());
     const onClose = jest.fn();
@@ -527,6 +530,7 @@ describe('HistoryDialog', () => {
     const order: string[] = [];
     const beforeRevert = jest.fn(async () => {
       order.push('stop saving');
+      return () => order.push('go on saving');
     });
     const { revertHistory } = setup(history, beforeRevert);
     revertHistory.mockImplementation(async () => {
@@ -550,6 +554,18 @@ describe('HistoryDialog', () => {
     expect(await screen.findByText('Revert refused')).toBeTruthy();
     expect(onClose).not.toHaveBeenCalled();
     expect(reloadPage).not.toHaveBeenCalled();
+  });
+
+  test('from the editor, a failed revert goes on saving', async () => {
+    const goOnSaving = jest.fn();
+    const { revertHistory } = setup(history, async () => goOnSaving);
+    revertHistory.mockRejectedValue({ msg: 'Revert refused' });
+    await screen.findByText('ana@wisemapping.com');
+
+    fireEvent.click(defined(screen.getAllByRole('button', { name: 'Revert' })[0]));
+
+    expect(await screen.findByText('Revert refused')).toBeTruthy();
+    expect(goOnSaving).toHaveBeenCalledTimes(1);
   });
 
   test('a second click while reverting sends nothing more', async () => {

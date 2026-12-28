@@ -41,6 +41,12 @@
       "value": "Compartilhar"
     }
   ],
+  "appbar.title-not-renamed": [
+    {
+      "type": 0,
+      "value": "Não foi possível renomear o mapa mental. Tente novamente mais tarde."
+    }
+  ],
   "appbar.title-renamed": [
     {
       "type": 0,
@@ -225,6 +231,18 @@
     {
       "type": 0,
       "value": "Ninguém mais está editando: agora você pode editar este mapa."
+    }
+  ],
+  "collaboration.change-not-allowed": [
+    {
+      "type": 0,
+      "value": "Sua última alteração foi desfeita: esse conteúdo não é permitido em um mapa."
+    }
+  ],
+  "collaboration.change-not-permitted": [
+    {
+      "type": 0,
+      "value": "Sua última alteração foi desfeita: você não pode mais editar este mapa."
     }
   ],
   "collaboration.change-too-large": [
@@ -1497,6 +1515,16 @@
     {
       "type": 0,
       "value": "Suas últimas alterações estão só nesta página. Mantenha-a aberta."
+    }
+  ],
+  "save-status.refused": [
+    {
+      "type": 0,
+      "value": "Não é possível salvar o mapa: "
+    },
+    {
+      "type": 1,
+      "value": "reason"
     }
   ],
   "save-status.saved": [

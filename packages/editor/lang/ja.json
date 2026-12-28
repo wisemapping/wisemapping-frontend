@@ -1075,5 +1075,17 @@
   },
   "collaboration.change-too-large": {
     "defaultMessage": "最後の変更は取り消されました。他の人がマップを開いている間は大きすぎます。"
+  },
+  "appbar.title-not-renamed": {
+    "defaultMessage": "マインドマップの名前を変更できませんでした。後でもう一度お試しください。"
+  },
+  "collaboration.change-not-allowed": {
+    "defaultMessage": "最後の変更は取り消されました。その内容はマップでは許可されていません。"
+  },
+  "collaboration.change-not-permitted": {
+    "defaultMessage": "最後の変更は取り消されました。このマップはもう編集できません。"
+  },
+  "save-status.refused": {
+    "defaultMessage": "マップを保存できません: {reason}"
   }
 }

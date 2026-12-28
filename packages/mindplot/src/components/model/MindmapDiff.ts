@@ -81,7 +81,7 @@ export const changedKeys = (live: NodeModel, next: NodeModel): ContentKey[] =>
 export const sameFeature = (a: FeatureModel, b: FeatureModel): boolean =>
   a.getType() === b.getType() && isEqual(a.getAttributes(), b.getAttributes());
 
-const sameFeatures = (a: FeatureModel[], b: FeatureModel[]): boolean =>
+export const sameFeatures = (a: FeatureModel[], b: FeatureModel[]): boolean =>
   a.length === b.length &&
   a.every((feature, i) => {
     const other = b[i];

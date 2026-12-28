@@ -100,6 +100,51 @@ describe('RESTPersistenceManager', () => {
     jest.restoreAllMocks();
   });
 
+  describe('a save that is refused or not answered', () => {
+    const fail = async (status: number) => {
+      const events = buildEvents();
+      manager.saveMapXml('1', buildDoc('a'), '{}', events);
+      const body = JSON.stringify({ globalSeverity: 'WARNING', globalErrors: ['Too long'] });
+      pending[0]!.resolve(buildResponse(status, body, 'application/json'));
+      await flushPromises();
+      return events.onError.mock.calls[0][0];
+    };
+
+    it.each([400, 404, 413, 422])('is final, with the reason, on a %d', async (status) => {
+      expect(await fail(status)).toMatchObject({ isFinal: true, message: 'Too long' });
+    });
+
+    it.each([401, 403, 408, 409, 429, 500, 503])('is not on a %d', async (status) => {
+      expect(await fail(status)).not.toHaveProperty('isFinal');
+    });
+
+    it('is given up after a while, and lets the next one be sent', async () => {
+      const events = buildEvents();
+      manager.saveMapXml('1', buildDoc('a'), '{}', events);
+      const { signal } = fetchMock.mock.calls[0][1] as { signal: AbortSignal };
+      signal.addEventListener('abort', () => pending[0]!.reject(new Error('aborted')));
+      jest.advanceTimersByTime(29999);
+      expect(signal.aborted).toBe(false);
+      jest.advanceTimersByTime(1000);
+      expect(signal.aborted).toBe(true);
+      await flushPromises();
+      expect(events.onError).toHaveBeenCalledWith(
+        expect.objectContaining({ errorType: 'unexpected' }),
+      );
+      manager.saveMapXml('1', buildDoc('b'), '{}', buildEvents());
+      expect(fetchMock).toHaveBeenCalledTimes(2);
+    });
+
+    it('is not given up once it is answered', async () => {
+      manager.saveMapXml('1', buildDoc('a'), '{}', buildEvents());
+      const { signal } = fetchMock.mock.calls[0][1] as { signal: AbortSignal };
+      pending[0]!.resolve(buildResponse(200));
+      await flushPromises();
+      jest.advanceTimersByTime(60000);
+      expect(signal.aborted).toBe(false);
+    });
+  });
+
   describe('save rate limiting (D3)', () => {
     it('does not drop a save requested while another is in flight', async () => {
       const first = buildEvents();
@@ -414,6 +459,7 @@ describe('RESTPersistenceManager', () => {
         severity: 'WARNING',
         errorType: 'expected',
         message: 'Map is invalid',
+        isFinal: true,
       });
     });
 

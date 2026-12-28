@@ -2233,6 +2233,12 @@
       "value": "Kopie"
     }
   ],
+  "editor.leaving": [
+    {
+      "type": 0,
+      "value": "Deine letzten Änderungen werden gespeichert…"
+    }
+  ],
   "error.contact-support": [
     {
       "type": 0,
@@ -2333,10 +2339,22 @@
       "value": "Deine aktuelle Sitzung ist abgelaufen. Bitte melde dich an und versuche es erneut."
     }
   ],
+  "expired.new-tab": [
+    {
+      "type": 0,
+      "value": "In einem neuen Tab anmelden"
+    }
+  ],
   "expired.title": [
     {
       "type": 0,
       "value": "Deine Sitzung ist abgelaufen"
+    }
+  ],
+  "expired.unsaved": [
+    {
+      "type": 0,
+      "value": "Deine letzten Änderungen sind nur auf dieser Seite: Lass sie geöffnet. Melde dich in einem anderen Tab an und komm hierher zurück, dann werden sie gespeichert."
     }
   ],
   "export.desc": [

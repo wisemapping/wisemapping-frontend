@@ -105,9 +105,11 @@ class NodeModel extends INodeModel {
   }
 
   putProperty<K extends NodePropKey>(key: K, value: NodeProps[K]): void {
+    // A node that gets its first id is being created: it is in no map yet.
+    const isRenamed = key === 'id' && this._properties.id !== undefined;
     this._properties[key] = value;
-    if (key === 'id') {
-      INodeModel.treeChanged();
+    if (isRenamed) {
+      this._mindmap.nodeRenamed();
     }
   }
 
@@ -155,16 +157,37 @@ class NodeModel extends INodeModel {
 
   append(child: NodeModel): void {
     $assert(child && child.isNodeModel(), 'Only NodeModel can be appended to Mindmap object');
+    child.adoptInto(this._mindmap);
     this._children.push(child);
     child._parent = this;
-    INodeModel.treeChanged();
+    this._mindmap.nodeAppended(this, child);
+  }
+
+  /**
+   * Makes this branch one of `mindmap`, the map it is being added to. All the nodes of a map belong
+   * to it: it is told when they change.
+   */
+  adoptInto(mindmap: Mindmap): void {
+    if (this._mindmap !== mindmap) {
+      this._mindmap = mindmap;
+      this._children.forEach((child) => child.adoptInto(mindmap));
+    }
   }
 
   removeChild(child: NodeModel): void {
     $assert(child && child.isNodeModel(), 'Only NodeModel can be appended to Mindmap object.');
     this._children = this._children.filter((c) => c !== child);
     child._parent = undefined;
-    INodeModel.treeChanged();
+    this._mindmap.nodeRemoved(child);
+  }
+
+  /** Puts the children in another order. */
+  arrangeChildren(sorted: readonly NodeModel[]): void {
+    $assert(
+      sorted.length === this._children.length && sorted.every((child) => child._parent === this),
+      'Only its own children can be arranged',
+    );
+    this._children = [...sorted];
   }
 
   findNodeById(id: number): NodeModel | undefined {

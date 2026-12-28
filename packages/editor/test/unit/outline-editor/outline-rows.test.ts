@@ -36,7 +36,10 @@ jest.mock('@wisemapping/mindplot', () => ({
   taskPercentage: (progress: number) => `${progress}%`,
 }));
 
-import { buildOutlineRows } from '../../../src/components/outline-editor/outline-rows';
+import {
+  buildOutlineRows,
+  keepSameRows,
+} from '../../../src/components/outline-editor/outline-rows';
 
 type Feature = { type: string; id?: string; url?: string };
 
@@ -250,5 +253,18 @@ describe('buildOutlineRows', () => {
     const rows = buildOutlineRows(designerOf(central));
     expect(rows.map((row) => row.text)).toEqual(['T0', 'T1']);
     expect(rows[1]!.hasChildren).toBe(false);
+  });
+});
+
+describe('keepSameRows', () => {
+  it('gives the same object for each row that did not change, wherever it is now', () => {
+    const row = (id: number, text: string) =>
+      ({ id, text, markers: [id] }) as unknown as ReturnType<typeof buildOutlineRows>[number];
+    const before = [row(1, 'a'), row(2, 'b'), row(3, 'c')];
+    const after = keepSameRows(before, [row(1, 'a'), row(3, 'c'), row(2, 'changed'), row(4, 'd')]);
+    expect(after[0]).toBe(before[0]);
+    expect(after[1]).toBe(before[2]);
+    expect(after[2]).toEqual(row(2, 'changed'));
+    expect(after[3]).toEqual(row(4, 'd'));
   });
 });

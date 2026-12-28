@@ -20,6 +20,9 @@
   "appbar.shared-button": {
     "defaultMessage": "Share"
   },
+  "appbar.title-not-renamed": {
+    "defaultMessage": "The mind map could not be renamed. Try again later."
+  },
   "appbar.title-renamed": {
     "defaultMessage": "Mindmap renamed"
   },
@@ -112,6 +115,12 @@
   },
   "collaboration.became-editor": {
     "defaultMessage": "Nobody else is editing, so you can edit this map now."
+  },
+  "collaboration.change-not-allowed": {
+    "defaultMessage": "Your last change was undone: that content is not allowed in a map."
+  },
+  "collaboration.change-not-permitted": {
+    "defaultMessage": "Your last change was undone: you can not edit this map any more."
   },
   "collaboration.change-too-large": {
     "defaultMessage": "Your last change was undone: it is too large while other people have the map open."
@@ -652,6 +661,9 @@
   },
   "save-status.keep-open": {
     "defaultMessage": "Your last changes are only on this page. Keep it open."
+  },
+  "save-status.refused": {
+    "defaultMessage": "The map can not be saved: {reason}"
   },
   "save-status.saved": {
     "defaultMessage": "Saved"

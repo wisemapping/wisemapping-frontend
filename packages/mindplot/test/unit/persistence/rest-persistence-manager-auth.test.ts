@@ -31,15 +31,15 @@ describe('RESTPersistenceManager authorization', () => {
     global.fetch = originalFetch;
   });
 
-  const build = (jwt?: string) =>
+  const build = (jwt?: string | (() => string | undefined)) =>
     new RESTPersistenceManager({
       documentUrl: '/d/{id}',
       revertUrl: '/r/{id}',
       jwt,
     });
 
-  const sentHeaders = () =>
-    (fetchMock.mock.calls[0][1] as RequestInit).headers as Record<string, string>;
+  const sentHeaders = (request = 0) =>
+    (fetchMock.mock.calls[request][1] as RequestInit).headers as Record<string, string>;
 
   it('sends the token as a bearer authorization, with nothing after it', async () => {
     await build('tok').discardChanges('1');
@@ -49,5 +49,18 @@ describe('RESTPersistenceManager authorization', () => {
   it('sends no authorization without a token', async () => {
     await build().discardChanges('1');
     expect(sentHeaders()['Authorization']).toBeUndefined();
+  });
+
+  it('reads the token at each request: the user may have signed in again', async () => {
+    const tokens = ['old', 'new', undefined];
+    const manager = build(() => tokens.shift());
+    await manager.discardChanges('1');
+    await manager.discardChanges('1');
+    await manager.discardChanges('1');
+    expect([0, 1, 2].map((request) => sentHeaders(request)['Authorization'])).toEqual([
+      'Bearer old',
+      'Bearer new',
+      undefined,
+    ]);
   });
 });

@@ -26,6 +26,7 @@ import { connectToRoom } from '../../classes/collaboration/stompRoom';
 import type MapInfoImpl from '../../classes/editor-map-info';
 import { mapMetadataQueryKey } from '../../classes/middleware';
 import queryClient from '../../queryClient';
+import { reloadPage } from '../../utils/redirect';
 import type { EditorMetadata } from './loader';
 
 /** How a map shared with other people is open on this page. */
@@ -83,6 +84,18 @@ const SharedEditorPage = ({
       queryClient.removeQueries({ queryKey: mapMetadataQueryKey(mapId) });
     };
   }, [session, mapId]);
+
+  // The browser may bring the page back as it was when it was left (Back): out of its room, and with
+  // the map of that moment.
+  useEffect(() => {
+    const onPageShow = (event: PageTransitionEvent) => {
+      if (event.persisted) {
+        reloadPage();
+      }
+    };
+    window.addEventListener('pageshow', onPageShow);
+    return () => window.removeEventListener('pageshow', onPageShow);
+  }, []);
 
   if (!copy) {
     return <EditorLoadingSkeleton />;

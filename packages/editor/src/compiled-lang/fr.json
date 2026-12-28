@@ -41,6 +41,12 @@
       "value": "Partager"
     }
   ],
+  "appbar.title-not-renamed": [
+    {
+      "type": 0,
+      "value": "La carte mentale n’a pas pu être renommée. Réessayez plus tard."
+    }
+  ],
   "appbar.title-renamed": [
     {
       "type": 0,
@@ -225,6 +231,18 @@
     {
       "type": 0,
       "value": "Personne d’autre ne modifie la carte : vous pouvez la modifier maintenant."
+    }
+  ],
+  "collaboration.change-not-allowed": [
+    {
+      "type": 0,
+      "value": "Votre dernière modification a été annulée : ce contenu n’est pas autorisé dans une carte."
+    }
+  ],
+  "collaboration.change-not-permitted": [
+    {
+      "type": 0,
+      "value": "Votre dernière modification a été annulée : vous ne pouvez plus modifier cette carte."
     }
   ],
   "collaboration.change-too-large": [
@@ -1485,6 +1503,16 @@
     {
       "type": 0,
       "value": "Vos dernières modifications ne sont que sur cette page. Gardez-la ouverte."
+    }
+  ],
+  "save-status.refused": [
+    {
+      "type": 0,
+      "value": "La carte ne peut pas être enregistrée : "
+    },
+    {
+      "type": 1,
+      "value": "reason"
     }
   ],
   "save-status.saved": [

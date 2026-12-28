@@ -47,6 +47,8 @@ const buildComponent = (options: { selectedTopic?: unknown; loaded?: boolean } =
     }),
     getModel: jest.fn(() => ({ selectedTopic: () => options.selectedTopic })),
     dispose: jest.fn(),
+    commitTextEdit: jest.fn(),
+    getTextEditor: () => ({ hasChanges: () => false, keepText: jest.fn() }),
   };
   const component = {
     save: jest.fn((): Promise<void> => Promise.resolve()),

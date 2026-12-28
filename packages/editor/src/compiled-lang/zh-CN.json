@@ -41,6 +41,12 @@
       "value": "分享"
     }
   ],
+  "appbar.title-not-renamed": [
+    {
+      "type": 0,
+      "value": "无法重命名脑图。请稍后重试。"
+    }
+  ],
   "appbar.title-renamed": [
     {
       "type": 0,
@@ -225,6 +231,18 @@
     {
       "type": 0,
       "value": "没有其他人在编辑，您现在可以编辑此脑图。"
+    }
+  ],
+  "collaboration.change-not-allowed": [
+    {
+      "type": 0,
+      "value": "您最近的更改已撤销：导图中不允许包含该内容。"
+    }
+  ],
+  "collaboration.change-not-permitted": [
+    {
+      "type": 0,
+      "value": "您最近的更改已撤销：您已无法编辑此导图。"
     }
   ],
   "collaboration.change-too-large": [
@@ -1475,6 +1493,16 @@
     {
       "type": 0,
       "value": "您最近的更改仅在此页面上，请不要关闭。"
+    }
+  ],
+  "save-status.refused": [
+    {
+      "type": 0,
+      "value": "无法保存导图："
+    },
+    {
+      "type": 1,
+      "value": "reason"
     }
   ],
   "save-status.saved": [

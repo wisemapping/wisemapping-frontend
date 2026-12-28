@@ -5,16 +5,31 @@
 import fs from 'fs';
 import path from 'path';
 import INodeModel from '../../../src/components/model/INodeModel';
-import { playActions } from '../../../src/components/remote/RemoteAction';
+import { playActions, type RemoteAction } from '../../../src/components/remote/RemoteAction';
 import * as notifier from '../../../src/components/model/ToolbarNotifier';
 import { buildDesigner, SAMPLE_MAP } from '../commands/designer-harness';
 import { randomEdit, randomFrom } from './random-edits';
-import { comparable, parse, Room, serialize } from './room';
+import { expectSameMap } from './command-invariants';
+import { comparable, type Member, parse, Room, serialize } from './room';
 
 jest.mock('../../../src/components/export/PDFExporter', () => ({
   __esModule: true,
   default: class {},
 }));
+
+const EMPTY_ACTION: RemoteAction = {
+  type: 'changeTextToTopic',
+  part: '',
+  style: [],
+  changed: [],
+  features: [],
+  added: [],
+  removed: [],
+  children: [],
+  floating: [],
+  collapsed: [],
+  relationships: { removed: [], changed: [], added: 0 },
+};
 
 const pair = async (xml = SAMPLE_MAP) => {
   const room = new Room(xml);
@@ -219,6 +234,79 @@ describe('A map that several people edit', () => {
       expect(ana.map.topic(id).getText()).toBe('From Bob');
     });
 
+    it('takes back every topic of a selection when two changes are one step', async () => {
+      const { room, ana, bob } = await pair(
+        SAMPLE_MAP.replace('text="A" ', 'text="A" bgColor="#ff0000" '),
+      );
+      const colours = () =>
+        [1, 2, 3].map((id) => ana.map.topic(id).getModel().getBackgroundColor());
+      const before = serialize(room.mindmap);
+      // The first one does not change A, and the second one does.
+      ana.actions().changeBackgroundColorToTopic([1, 2, 3], '#ff0000');
+      ana.actions().changeBackgroundColorToTopic([1, 2, 3], '#00ff00');
+      ana.map.designer.undo();
+      expect(colours()).toEqual(['#ff0000', undefined, undefined]);
+      await room.settle();
+      room.expectSame();
+      expect(serialize(room.mindmap)).toEqual(before);
+
+      ana.map.designer.redo();
+      expect(colours()).toEqual(['#00ff00', '#00ff00', '#00ff00']);
+      ana.map.designer.undo();
+      expect(colours()).toEqual(['#ff0000', undefined, undefined]);
+      await room.settle();
+      room.expectSame();
+      expect(bob.map.topic(1).getModel().getBackgroundColor()).toBe('#ff0000');
+    });
+
+    it('leaves what somebody else changed between two changes that are one step', async () => {
+      const { room, ana, bob } = await pair(
+        SAMPLE_MAP.replace('text="A" ', 'text="A" bgColor="#ff0000" '),
+      );
+      ana.actions().changeBackgroundColorToTopic([1, 2, 3], '#ff0000');
+      await room.settle();
+      bob.actions().changeBackgroundColorToTopic([3], '#0000ff');
+      await room.settle();
+      ana.actions().changeBackgroundColorToTopic([1, 2, 3], '#00ff00');
+      ana.map.designer.undo();
+      await room.settle();
+      room.expectSame();
+      const colours = [1, 2].map((id) => room.mindmap.findNodeById(id)!.getBackgroundColor());
+      expect(colours).toEqual(['#ff0000', undefined]);
+    });
+
+    it('does not delete a topic that somebody else joined to another one, and says so', async () => {
+      const { room, ana, bob } = await pair();
+      let id = 0;
+      ana.act(({ designer, topic }) => {
+        id = designer.addChildTopic(topic(1), 'From Ana')!;
+      });
+      await room.settle();
+      const model = bob.map.designer.getMindmap().createRelationship(id, 3);
+      bob.actions().addRelationship(model);
+      await room.settle();
+      ana.map.designer.undo();
+      await room.settle();
+      room.expectSame();
+      expect(room.mindmap.findNodeById(id)).toBeDefined();
+      expect(room.mindmap.getRelationships()).toHaveLength(2);
+      expect(told).toEqual([expect.stringContaining('can not be undone')]);
+    });
+
+    it('says when a relationship that somebody else changed can not be taken back', async () => {
+      const { room, ana, bob } = await pair();
+      const only = ({ map }: typeof ana) => map.designer.getModel().getRelationships();
+      ana.actions().changeRelationshipColor(only(ana), '#ff0000');
+      await room.settle();
+      bob.actions().changeRelationshipColor(only(bob), '#0000ff');
+      await room.settle();
+      ana.map.designer.undo();
+      await room.settle();
+      room.expectSame();
+      expect(room.mindmap.getRelationships()[0]!.getStrokeColor()).toBe('#0000ff');
+      expect(told).toEqual([expect.stringContaining('can not be undone')]);
+    });
+
     it('goes on once this person is alone again', async () => {
       const { room, ana, bob } = await pair();
       ana.actions().changeTextToTopic([1], 'Shared');
@@ -235,6 +323,91 @@ describe('A map that several people edit', () => {
       expect(ana.map.topic(1).getText()).toBe('Alone');
       expect(ana.map.designer.getModel().findTopicById(3)).toBeUndefined();
     });
+  });
+
+  describe('what a saved map can not have', () => {
+    const NOT_SAVED: [string, (person: Member) => void][] = [
+      ['a carriage return', (person) => person.actions().changeTextToTopic([1, 2], 'One\r\ntwo\r')],
+      ['control characters', (person) => person.actions().changeTextToTopic([1, 2], 'a\u0001b')],
+      ['no character', (person) => person.actions().changeTextToTopic([1, 2], 'a\uFFFEb\uD83D')],
+      ['in a note', (person) => note(person, 'One\r\ntwo\u0002')],
+      [
+        'in a link',
+        (person) =>
+          person
+            .actions()
+            .addFeatureToTopic([1, 2], 'link', { url: 'https://example.org/\u0001a' }),
+      ],
+      ['a decimal size', (person) => person.actions().changeFontSizeToTopic([1, 2], 10.6)],
+      [
+        'capitals in an icon',
+        (person) => person.actions().changeImageGalleryIconNameToTopic([1, 2], 'Home'),
+      ],
+      [
+        'in a new branch',
+        ({ map: { designer } }) => {
+          const child = designer.getMindmap().createNode('MainTopic', 101);
+          child.setText('a\u0001b\r\nc');
+          const branch = designer.getMindmap().createNode('MainTopic', 100);
+          branch.setText('a\u0001b');
+          branch.setPosition(10, 10);
+          child.setPosition(10, 10);
+          branch.append(child);
+          designer.getActionDispatcher().addTopics([branch], [1]);
+        },
+      ],
+      [
+        'a background without a pattern',
+        ({ map: { designer } }) => {
+          designer.setCanvasStyle({ backgroundColor: '#eeeeee', backgroundPattern: 'grid' });
+          designer.setCanvasStyle({ backgroundColor: '#ffffff' });
+        },
+      ],
+    ];
+    const note = (person: Member, text: string) =>
+      person.actions().addFeatureToTopic([1, 2], 'note', { text });
+
+    it.each(NOT_SAVED)('is not on the canvas either: %s', async (_name, edit) => {
+      const { room, ana } = await pair();
+      edit(ana);
+      expectSameMap(ana.map);
+      await room.settle();
+      room.expectSame();
+
+      // It would go with the next change of the same topics.
+      ana.actions().changeBorderColorToTopic([1, 2], '#445566');
+      const next = ana.sent[ana.sent.length - 1]!.action;
+      expect(next.changed).toEqual([
+        [1, ['borderColor']],
+        [2, ['borderColor']],
+      ]);
+      expect([next.features, next.style]).toEqual([[], []]);
+    });
+
+    it('is not a relationship twice', async () => {
+      const { room, ana } = await pair();
+      const { designer } = ana.map;
+      const [first] = designer.getModel().getRelationships();
+      ana.actions().addRelationship(first!.getModel().clone());
+      expect(designer.getModel().getRelationships()).toHaveLength(1);
+      expectSameMap(ana.map);
+      await room.settle();
+      room.expectSame();
+    });
+  });
+
+  it('keeps nothing of a change that can not be played', async () => {
+    const { ana } = await pair();
+    const failed = jest.spyOn(console, 'error').mockImplementation(() => undefined);
+    const edited = ana.map.designer.getEditedMap()!;
+    const shown = edited.getShown();
+    const action = { ...EMPTY_ACTION, part: '<map' };
+    expect(() => edited.add(action)).toThrow();
+    expect(() => edited.accept([{ action }])).toThrow();
+    expect(edited.getPending()).toEqual([]);
+    expect(edited.getShown()).toBe(shown);
+    expect(edited.getMoment()).toBe(0);
+    failed.mockRestore();
   });
 
   describe('locks', () => {

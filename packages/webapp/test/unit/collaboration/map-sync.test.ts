@@ -25,6 +25,7 @@ import {
   GAP_MS,
   MapSync,
   RETRY_MS,
+  UNANSWERED_MS,
   type SyncedMap,
 } from '../../../src/classes/collaboration/MapSync';
 import type { Joined, RoomAction } from '../../../src/classes/collaboration/room';
@@ -164,10 +165,20 @@ describe('MapSync', () => {
   });
   const onFailed = jest.fn();
   const onRefused = jest.fn();
+  const reconnect = jest.fn();
 
   const create = ({ editing = true, liveEpoch = undefined as number | undefined } = {}) => {
     sync = new MapSync(
-      { model: copy, mapId: '1', copy: 'mine', editing, sendAction, onFailed, onRefused },
+      {
+        model: copy,
+        mapId: '1',
+        copy: 'mine',
+        editing,
+        sendAction,
+        onFailed,
+        onRefused,
+        reconnect,
+      },
       liveEpoch,
     );
   };
@@ -304,7 +315,7 @@ describe('MapSync', () => {
       await flushPromises();
       await advance(RETRY_MS);
       expect(copy.shown).toEqual([]);
-      await advance(RETRY_MS);
+      await advance(RETRY_MS * 2);
       expect(copy.shown).toEqual(['hers']);
     });
 
@@ -440,8 +451,8 @@ describe('MapSync', () => {
     it('takes back a change that the server refuses, and goes on with the rest', async () => {
       copy.do('bad', 'good');
       sent.shift();
-      sync.rejected(1);
-      sync.rejected(1);
+      sync.rejected(1, 'locked');
+      sync.rejected(1, 'locked');
       await flushPromises();
       expect(copy.shown).toEqual(['good']);
       expect(onRefused.mock.calls).toEqual([['change']]);
@@ -616,5 +627,84 @@ describe('MapSync', () => {
       expect(copy.base).toEqual(['mine']);
       expect(copy.refreshMap).not.toHaveBeenCalled();
     });
+  });
+
+  describe('a change without an answer', () => {
+    beforeEach(async () => {
+      create();
+      await goLive();
+      copy.do('a');
+      await flushPromises();
+    });
+
+    it('opens the connection again, and is sent once back', async () => {
+      expect(sent).toHaveLength(1);
+      await advance(UNANSWERED_MS - 1);
+      expect(reconnect).not.toHaveBeenCalled();
+      await advance(1);
+      expect(reconnect).toHaveBeenCalledTimes(1);
+
+      sync.disconnected();
+      sent = [];
+      sync.joined(joined({ actions: [] }));
+      await flushPromises();
+      expect(sent).toHaveLength(1);
+      // Longer each time: it may be the server that is slow.
+      await advance(UNANSWERED_MS);
+      expect(reconnect).toHaveBeenCalledTimes(1);
+      await advance(UNANSWERED_MS);
+      expect(reconnect).toHaveBeenCalledTimes(2);
+    });
+
+    it('is not waited for once there is one', async () => {
+      await advance(UNANSWERED_MS - 1000);
+      await answer();
+      copy.do('b');
+      await advance(UNANSWERED_MS - 1000);
+      expect(reconnect).not.toHaveBeenCalled();
+      await answer();
+      await advance(UNANSWERED_MS * 10);
+      expect(reconnect).not.toHaveBeenCalled();
+      expect(copy.pending).toEqual([]);
+    });
+
+    it.each(['disconnected', 'closed', 'stop'] as const)(
+      'is not waited for after %s',
+      async (what) => {
+        sync[what]();
+        await advance(UNANSWERED_MS * 10);
+        expect(reconnect).not.toHaveBeenCalled();
+      },
+    );
+  });
+
+  it('tells why a change was taken back', async () => {
+    create();
+    await goLive();
+    copy.do('a', 'b', 'c');
+    await flushPromises();
+    sync.rejected(1, 'locked');
+    sync.rejected(2, 'content');
+    sync.rejected(3, 'permission');
+    await flushPromises();
+    expect(onRefused.mock.calls).toEqual([['change'], ['content'], ['permission']]);
+  });
+
+  it('tells that nothing is saved while the map can not be downloaded, and waits longer each time', async () => {
+    create();
+    await goLive();
+    copy.refreshMap.mockClear();
+    copy.results = ['unreachable', 'unreachable'];
+    sync.addSave({ version: 'v9', epoch: EPOCH, seq: 4 });
+    await flushPromises();
+    await advance(GAP_MS);
+    expect(copy.saver).toBe('unreachable');
+    await advance(RETRY_MS);
+    expect(copy.refreshMap).toHaveBeenCalledTimes(2);
+    await advance(RETRY_MS);
+    expect(copy.refreshMap).toHaveBeenCalledTimes(2);
+    await advance(RETRY_MS);
+    expect(copy.refreshMap).toHaveBeenCalledTimes(3);
+    expect(copy.saver).toBe('server');
   });
 });
