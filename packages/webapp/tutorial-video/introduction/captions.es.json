@@ -1,0 +1,147 @@
+{
+  "intro": {
+    "title": "¿Qué es un mapa mental?",
+    "body": "Y cómo hacer uno, gratis, con WiseMapping"
+  },
+  "what": {
+    "centre": [
+      "Una idea en el centro",
+      "Un mapa mental es un dibujo de tus ideas. La principal va en el medio."
+    ],
+    "branch": [
+      "Las demás salen de ella",
+      "De lo general al detalle, para verlo todo de un vistazo."
+    ]
+  },
+  "study": {
+    "use": ["Sirve para estudiar", "Toda una materia en una página, fácil de repasar."]
+  },
+  "project": {
+    "use": ["Sirve para planificar", "Qué hay que hacer, para quién, y cuánto falta."]
+  },
+  "meeting": {
+    "use": ["Sirve para pensar en equipo", "Ideas, decisiones y próximos pasos en un solo lugar."]
+  },
+  "solution": {
+    "title": "Conoce WiseMapping",
+    "body": "Mapas mentales gratis y de código abierto, en tu navegador",
+    "slides": {
+      "free": {
+        "picture": "start",
+        "tag": "Gratis",
+        "title": "Sin límites y sin costo",
+        "body": "Todos los mapas que quieras, con todas las funciones."
+      },
+      "style": {
+        "picture": "study",
+        "tag": "Estilo",
+        "title": "Mapas que se ven bien",
+        "body": "Temas, iconos, colores e imágenes."
+      },
+      "tasks": {
+        "picture": "project",
+        "tag": "Tareas",
+        "title": "De la idea a lo hecho",
+        "body": "Avance, prioridad y fecha límite en cada tópico."
+      },
+      "views": {
+        "picture": "views",
+        "tag": "Vistas",
+        "title": "Míralo a tu manera",
+        "body": "Mapa mental, árbol, lista, esquema o presentación."
+      },
+      "team": {
+        "picture": "together",
+        "tag": "Equipo",
+        "title": "Editen al mismo tiempo",
+        "body": "Invita a otras personas, o comparte un enlace."
+      },
+      "yours": {
+        "picture": "import",
+        "tag": "Tuyo",
+        "title": "Código abierto, sin ataduras",
+        "body": "Importa de XMind o FreeMind. Exporta a PDF, imagen o Markdown."
+      }
+    }
+  },
+  "start": {
+    "new": [
+      "Empieza con una idea",
+      "Haz clic en Nuevo mapa y ponle un nombre. Esa idea va al centro."
+    ],
+    "branch": [
+      "Deja que se ramifique",
+      "Presiona Tab y escribe la próxima idea. Cada una puede tener las suyas."
+    ]
+  },
+  "fast": {
+    "keys": ["Tan rápido como piensas", "Tab y Enter agregan tópicos, sin soltar el teclado."],
+    "theme": ["Lindo en dos clics", "Elige un tema y cambia todo el mapa a la vez."],
+    "task": ["Las ideas se vuelven tareas", "Sigue el avance de cada una, en el mismo mapa."]
+  },
+  "views": {
+    "layout": ["Un mapa, muchas vistas", "Mapa mental, árbol o lista. Tus tópicos no cambian."],
+    "outline": ["Léelo como un esquema", "Es el mismo mapa como texto, y también se edita aquí."],
+    "present": ["Preséntalo sin diapositivas", "En pantalla completa, una rama a la vez."]
+  },
+  "together": {
+    "invite": ["Trabajen juntos", "Varias personas pueden editar el mismo mapa al mismo tiempo."],
+    "link": [
+      "O compártelo con un enlace",
+      "Quien tenga el enlace puede ver el mapa, sin una cuenta."
+    ]
+  },
+  "import": {
+    "file": [
+      "Trae tus mapas contigo",
+      "Importa de XMind, MindManager, FreeMind, Freeplane u OPML."
+    ],
+    "opened": ["Y sigue donde lo dejaste", "Tus tópicos se abren en su lugar, listos para editar."]
+  },
+  "outro": {
+    "title": "Pruébalo ahora, gratis",
+    "url": "www.wisemapping.com",
+    "body": "Sin instalar nada. Puedes probar el editor antes de registrarte."
+  },
+  "map": {
+    "New website": "Nuevo sitio web",
+    "Design": "Diseño",
+    "Logo": "Logo",
+    "Photos": "Fotos",
+    "Colours": "Colores",
+    "Content": "Contenido",
+    "Home page": "Página de inicio",
+    "Blog": "Blog",
+    "Launch": "Lanzamiento",
+    "Newsletter": "Boletín",
+    "Testing": "Pruebas",
+    "Party": "Fiesta",
+    "Budget": "Presupuesto",
+    "Biology exam": "Examen de biología",
+    "Cells": "Células",
+    "Nucleus": "Núcleo",
+    "Membrane": "Membrana",
+    "Genetics": "Genética",
+    "DNA": "ADN",
+    "Genes": "Genes",
+    "Plants": "Plantas",
+    "Roots": "Raíces",
+    "Leaves": "Hojas",
+    "Marketing plan": "Plan de marketing",
+    "Audience": "Público",
+    "Students": "Estudiantes",
+    "Teachers": "Docentes",
+    "Channels": "Canales",
+    "Video": "Video",
+    "Dates": "Fechas",
+    "Weekly meeting notes": "Reunión semanal",
+    "Decisions": "Decisiones",
+    "New logo": "Logo nuevo",
+    "Launch in May": "Lanzar en mayo",
+    "Next steps": "Próximos pasos",
+    "Call the printer": "Imprimir folletos",
+    "Book the room": "Reservar sala",
+    "Questions": "Preguntas",
+    "Who tests it?": "¿Quién lo prueba?"
+  }
+}

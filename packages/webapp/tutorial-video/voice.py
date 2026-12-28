@@ -2,9 +2,10 @@
 # requires-python = ">=3.10,<3.15"
 # dependencies = ["kokoro-onnx==0.7.0", "soundfile"]
 # ///
-"""Reads dialogue.<locale>.json aloud, into out/voice/<locale>/<chapter>-<cue>-<who>.wav.
+"""Reads <folder>/dialogue.<locale>.json aloud, into out/voice/<folder>/<locale>/<chapter>-<cue>-<who>.wav.
 
-    uv run voice.py en es
+    uv run voice.py . en es
+    uv run voice.py introduction en es
 
 It runs on this computer, with the open Kokoro model (Apache 2.0): the first time it downloads it,
 about 350 MB. A line is only read again when its text or its voice changes.
@@ -28,8 +29,17 @@ VOICES = {
 }
 # How a word is said, where the voice would read it wrong.
 SAID = {
-    "en": {"PDF": "P D F", "Kyoto": "Kioto"},
-    "es": {"PDF": "pe de efe", "Enter": "énter", "clic": "clik"},
+    "en": {"PDF": "P D F", "Kyoto": "Kioto", "wisemapping": "Wise Mapping"},
+    "es": {
+        "PDF": "pe de efe",
+        "Enter": "énter",
+        "clic": "clik",
+        "WiseMapping": "guáis máping",
+        "wisemapping": "guáis máping",
+        "X Mind": "equis máind",
+        "Mind Manager": "máind mánayer",
+        "Free Mind": "frí máind",
+    },
 }
 
 
@@ -57,14 +67,15 @@ def levelled(sound: np.ndarray) -> np.ndarray:
 
 
 kokoro = Kokoro(model_file("kokoro-v1.0.onnx"), model_file("voices-v1.0.bin"))
-for locale in sys.argv[1:] or VOICES:
+video = sys.argv[1] if len(sys.argv) > 1 else "."
+for locale in sys.argv[2:] or VOICES:
     settings = VOICES[locale]
-    folder = OUT / locale
+    folder = OUT / video / locale
     folder.mkdir(parents=True, exist_ok=True)
     done_file = folder / "done.json"
     done = json.loads(done_file.read_text()) if done_file.exists() else {}
     total = 0.0
-    for chapter, cues in json.loads((HERE / f"dialogue.{locale}.json").read_text()).items():
+    for chapter, cues in json.loads((HERE / video / f"dialogue.{locale}.json").read_text()).items():
         for cue, lines in cues.items():
             for who, text in lines.items():
                 for written, said in SAID[locale].items():

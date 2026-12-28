@@ -1,10 +1,10 @@
 /**
- * Records the tutorial video: it drives the real webapp (built with the mock client) with real
+ * Records a video, the tutorial or the one in introduction/: it drives the real webapp (built with the mock client) with real
  * mouse and keyboard input inside stage.html, which adds the captions, the pointer, the key caps
  * and the zoom. The dialogue that voice.py reads aloud sets the pace, and is mixed in at the end.
  *
- *   node tutorial-video/record.mjs [--only=style,share] [--layout=below|side] [--locale=en|es]
- *                                  [--out=<folder>] [--app=<built webapp>]
+ *   node tutorial-video/record.mjs [--video=tutorial|introduction] [--only=style,share]
+ *                                  [--layout=below|side] [--locale=en|es] [--out=<folder>] [--app=<built webapp>]
  *
  * Needs ffmpeg, uv and Google Chrome. See README.md.
  */
@@ -13,8 +13,6 @@ import { existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } 
 import http from 'node:http';
 import path from 'node:path';
 import { chromium, expect } from '@playwright/test';
-import { chapters } from './chapters.mjs';
-import { buildMaps } from './maps.mjs';
 
 const here = import.meta.dirname;
 const options = Object.fromEntries(
@@ -25,17 +23,24 @@ const out = path.resolve(options.out ?? path.join(here, 'out'));
 const appDir = path.resolve(options.app ?? path.join(out, 'app'));
 const locale = options.locale ?? 'en';
 const readJson = (...parts) => JSON.parse(readFileSync(path.join(here, ...parts), 'utf8'));
-const captions = readJson(`captions.${locale}.json`);
-const dialogue = readJson(`dialogue.${locale}.json`);
-const clips = path.join(out, `${layout}-${locale}`);
+// The tutorial is in this folder, and any other video in its own.
+const video = options.video ?? 'tutorial';
+const folder = video === 'tutorial' ? '.' : video;
+const { chapters } = await import(`./${folder}/chapters.mjs`);
+const { buildMaps, title: mapTitle, titles = {} } = await import(`./${folder}/maps.mjs`);
+const captions = readJson(folder, `captions.${locale}.json`);
+const dialogue = readJson(folder, `dialogue.${locale}.json`);
+const clips = path.join(out, folder, `${layout}-${locale}`);
+// The maps list is the same in every video.
+const mapWords = { ...readJson(`captions.${locale}.json`).map, ...captions.map };
 
 const VOICE_GAP = 250;
 const voiceOf = (chapter, cue, who) =>
-  path.join(here, 'out', 'voice', locale, `${chapter}-${cue}-${who}.wav`);
+  path.join(here, 'out', 'voice', folder, locale, `${chapter}-${cue}-${who}.wav`);
 
 /** The words of the map: written in English in the chapters. */
 const word = (text) => {
-  const translated = captions.map[text];
+  const translated = mapWords[text];
   if (translated === undefined) {
     throw new Error(`captions.${locale}.json has no "${text}" in its map`);
   }
@@ -59,8 +64,11 @@ const label = (english) => {
   return found[1];
 };
 const names = ['intro', ...Object.keys(chapters), 'outro'];
+/** The number shown: a chapter with `sameStep` goes on with the one before. */
+const stepOf = (name) =>
+  names.slice(1, names.indexOf(name) + 1).filter((other) => !chapters[other].sameStep).length;
 const only = options.only?.split(',') ?? names;
-const PARALLEL = 3;
+const PARALLEL = Number(options.parallel ?? 3);
 const FPS = 30;
 const FADE = 0.35;
 
@@ -116,7 +124,7 @@ const EDITS = [
     () => 'firstname:"Alex",lastname:"Rivera",email:"alex@example.com"',
   ],
   [/isAdmin:!0/, () => 'isAdmin:!1'],
-  [/title:"my map"/, () => `title:${JSON.stringify(word('Trip to Japan'))}`],
+  [/title:"my map"/, () => 'title:window.tutorialTitle'],
   [/`<map name="[\s\S]*?<\/map>`/, () => 'window.tutorialMap'],
 ];
 const withDemoData = (source) =>
@@ -141,6 +149,9 @@ const startServer = () =>
       const { pathname } = new URL(request.url, 'http://localhost');
       let file =
         pathname === '/stage.html' ? path.join(here, 'stage.html') : path.join(appDir, pathname);
+      if (pathname.startsWith('/pictures/')) {
+        file = path.join(clips, path.basename(pathname));
+      }
       if (!existsSync(file) || statSync(file).isDirectory()) {
         file = path.join(appDir, 'index.html');
       }
@@ -243,6 +254,15 @@ class Director {
       await sleep(this.speak('card', who));
     }
     await sleep(this.name === 'outro' ? 2000 : 300);
+  }
+
+  /** The slides of a card: each one stays while it is said, over a picture of the app. */
+  async slides(list) {
+    for (const [key, slide] of Object.entries(list)) {
+      await this.stage('card', slideOf(slide));
+      await sleep(350);
+      await sleep(Math.max(2600, this.speak(key, 'guide')) + 250);
+    }
   }
 
   async centre(locator, { dx = 0, dy = 0 } = {}) {
@@ -350,15 +370,25 @@ class Director {
 
 const cards = {
   intro: ({ title, body }) => `<img src="/logo.svg" alt=""><h1>${title}</h1><p>${body}</p>`,
-  outro: ({ title, body, keys }) =>
-    `<img src="/logo.svg" alt=""><h1>${title}</h1><ul>${keys.map(([key, does]) => `<li><kbd>${key}</kbd>${does}</li>`).join('')}</ul><p>${body}</p>`,
+  outro: ({ title, body, url, keys = [] }) =>
+    `<img src="/logo.svg" alt=""><h1>${title}</h1>${url ? `<strong>${url}</strong>` : ''}${keys.length > 0 ? `<ul>${keys.map(([key, does]) => `<li><kbd>${key}</kbd>${does}</li>`).join('')}</ul>` : ''}<p>${body}</p>`,
 };
+/** A slide with the last picture of another chapter. */
+const slideOf = ({ tag, title, body, picture }) =>
+  `<div class="slide"><div><kbd>${tag}</kbd><h1>${title}</h1><p>${body}</p></div><img src="/pictures/${picture}.png" alt=""></div>`;
+/** A chapter can be a card too, drawn as the last one. */
+const cardOf = (name) => cards[name] ?? (chapters[name].card ? cards.outro : undefined);
 
 // --- Recording ---------------------------------------------------------------------------------
 
 const ffmpeg = (...args) => execFileSync('ffmpeg', ['-loglevel', 'error', '-y', ...args]);
 const clipOf = (name) => path.join(clips, `${name}.mp4`);
+/** How a chapter ends: what the slides show. */
+const pictureOf = (name) => path.join(clips, `${name}.png`);
 const spokenOf = (name) => path.join(clips, `${name}.json`);
+
+/** The clips to write once nothing is being recorded: ffmpeg would hold up the other chapters. */
+const encode = [];
 
 const record = async (browser, base, name) => {
   const context = await browser.newContext({
@@ -368,13 +398,14 @@ const record = async (browser, base, name) => {
   });
   await context.addCookies([{ name: 'jwt-auth-token', value: 'tutorial', url: base }]);
   await context.addInitScript(
-    ([map, language]) => {
+    ([map, title, language]) => {
       window.tutorialMap = map;
+      window.tutorialTitle = title;
       localStorage.setItem('locale', language);
       localStorage.setItem('guidedTour.maps', 'done');
       localStorage.setItem('guidedTour.editor', 'done');
     },
-    [maps[name], locale],
+    [maps[name], word(titles[name] ?? mapTitle), locale],
   );
   const page = await context.newPage();
   page.setDefaultTimeout(5_000);
@@ -386,13 +417,17 @@ const record = async (browser, base, name) => {
   rmSync(frames, { recursive: true, force: true });
   mkdirSync(frames, { recursive: true });
   try {
-    if (cards[name]) {
-      await director.stage('card', cards[name](captions[name]));
+    const card = cardOf(name);
+    if (card) {
+      await director.stage('card', card(captions[name]));
     } else {
       await chapters[name].setup(director);
-      await director.stage('step', names.indexOf(name));
+      await director.stage('step', stepOf(name));
     }
-    await page.evaluate(() => document.fonts.ready);
+    // Only the weights in use are loaded, so a card could be recorded before its own arrive.
+    await page.evaluate(() =>
+      Promise.all([500, 700, 800].map((weight) => document.fonts.load(`${weight} 40px Figtree`))),
+    );
     const shots = [];
     await page.screencast.start({
       size: { width: 1920, height: 1080 },
@@ -405,14 +440,18 @@ const record = async (browser, base, name) => {
     });
     const from = Date.now();
     director.from = from;
-    if (cards[name]) {
+    if (card) {
       await director.sayCard();
+      await director.slides(captions[name].slides ?? {});
     } else {
       await chapters[name].run(director);
       await director.finish();
     }
     const seconds = (Date.now() - from) / 1000;
     await page.screencast.stop();
+    if (!card) {
+      await page.locator('#window').screenshot({ path: pictureOf(name) });
+    }
     // A frame comes only when the page changes: each one lasts until the next.
     const start = shots[0].timestamp;
     const scale = shots.at(-1).timestamp - start > seconds * 10 ? 1000 : 1;
@@ -425,31 +464,34 @@ const record = async (browser, base, name) => {
       path.join(frames, 'list.txt'),
       `${list.join('\n')}\nfile '${shots.at(-1).file}'\n`,
     );
-    ffmpeg(
-      '-f',
-      'concat',
-      '-safe',
-      '0',
-      '-i',
-      path.join(frames, 'list.txt'),
-      '-t',
-      seconds.toFixed(3),
-      '-vf',
-      `fps=${FPS},scale=in_color_matrix=bt601:in_range=pc:out_color_matrix=bt709:out_range=tv,format=yuv420p`,
-      '-colorspace',
-      'bt709',
-      '-color_primaries',
-      'bt709',
-      '-color_trc',
-      'bt709',
-      '-c:v',
-      'libx264',
-      '-preset',
-      'fast',
-      '-crf',
-      '14',
-      clipOf(name),
-    );
+    encode.push(() => {
+      ffmpeg(
+        '-f',
+        'concat',
+        '-safe',
+        '0',
+        '-i',
+        path.join(frames, 'list.txt'),
+        '-t',
+        seconds.toFixed(3),
+        '-vf',
+        `fps=${FPS},scale=in_color_matrix=bt601:in_range=pc:out_color_matrix=bt709:out_range=tv,format=yuv420p`,
+        '-colorspace',
+        'bt709',
+        '-color_primaries',
+        'bt709',
+        '-color_trc',
+        'bt709',
+        '-c:v',
+        'libx264',
+        '-preset',
+        'fast',
+        '-crf',
+        '14',
+        clipOf(name),
+      );
+      rmSync(frames, { recursive: true, force: true });
+    });
     writeFileSync(spokenOf(name), JSON.stringify(director.spoken));
     console.log(`${name}: ${seconds.toFixed(1)} s, ${shots.length} frames`);
   } catch (error) {
@@ -457,7 +499,6 @@ const record = async (browser, base, name) => {
     throw new Error(`${name}: ${error.message}`, { cause: error });
   } finally {
     await context.close();
-    rmSync(frames, { recursive: true, force: true });
   }
 };
 
@@ -499,9 +540,9 @@ const join = () => {
   );
   const length = offset + durationOf(clipOf(names.at(-1)));
   const mix = `${lines.map((_, i) => `[a${i}]`).join('')}amix=inputs=${lines.length}:normalize=0,loudnorm=I=-16:TP=-1.5,aresample=48000,apad=whole_dur=${length.toFixed(3)}[voice]`;
-  const video = path.join(
+  const file = path.join(
     out,
-    `wisemapping-tutorial-${locale}${layout === 'below' ? '' : `-${layout}`}.mp4`,
+    `wisemapping-${video}-${locale}${layout === 'below' ? '' : `-${layout}`}.mp4`,
   );
   ffmpeg(
     ...[...names.map(clipOf), ...lines.map(({ file }) => file)].flatMap((file) => ['-i', file]),
@@ -531,11 +572,11 @@ const join = () => {
     'bt709',
     '-movflags',
     '+faststart',
-    video,
+    file,
   );
   const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
   console.log(times.map(([s, name]) => `${clock(s)} ${name}`).join('\n'));
-  console.log(`${video} (${clock(durationOf(video))})`);
+  console.log(`${file} (${clock(durationOf(file))})`);
 };
 
 if (!existsSync(path.join(appDir, 'index.html'))) {
@@ -550,23 +591,31 @@ if (!existsSync(path.join(appDir, 'index.html'))) {
   );
 }
 // It only reads the lines that changed.
-execFileSync('uv', ['run', '--quiet', path.join(here, 'voice.py'), locale], { stdio: 'inherit' });
+execFileSync('uv', ['run', '--quiet', path.join(here, 'voice.py'), folder, locale], {
+  stdio: 'inherit',
+});
 mkdirSync(clips, { recursive: true });
 const server = await startServer();
 const browser = await chromium.launch({ channel: 'chrome' });
 const queue = names.filter((name) => only.includes(name));
+const withSlides = queue.filter((name) => captions[name].slides);
 const failures = [];
-await Promise.all(
-  Array.from({ length: PARALLEL }, async () => {
-    for (let name = queue.shift(); name; name = queue.shift()) {
-      await record(browser, `http://127.0.0.1:${server.address().port}`, name).catch((error) =>
-        failures.push(error.message),
-      );
-    }
-  }),
-);
+const recordAll = (list) =>
+  Promise.all(
+    Array.from({ length: PARALLEL }, async () => {
+      for (let name = list.shift(); name; name = list.shift()) {
+        await record(browser, `http://127.0.0.1:${server.address().port}`, name).catch((error) =>
+          failures.push(error.message),
+        );
+      }
+    }),
+  );
+await recordAll(queue.filter((name) => !withSlides.includes(name)));
+// The slides show pictures of the other chapters.
+await recordAll(withSlides);
 await browser.close();
 server.close();
+encode.forEach((write) => write());
 if (failures.length > 0) {
   console.error(failures.join('\n'));
   process.exitCode = 1;

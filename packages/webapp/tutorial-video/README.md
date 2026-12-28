@@ -1,8 +1,11 @@
-# Tutorial video
+# Videos
 
 `record.mjs` records the "Make your first mind map" video in English and Spanish. It drives the real
 webapp, built with the mock client, so it needs no backend and shows no real account. When the UI
 changes, run it again.
+
+The video in `introduction/` explains what a mind map is, presents WiseMapping and shows it. It has its own
+chapters, maps and texts, and the rest is shared: add `--video=introduction` to the commands below.
 
 ```sh
 cd packages/webapp
