@@ -2360,6 +2360,11 @@ class Designer extends EventDispispatcher<DesignerEvents> {
     return this._focusMode;
   }
 
+  /** Returns the active LayoutManager (used by FocusMode to re-center and restore subtrees). */
+  getLayoutManager() {
+    return this._eventBussDispatcher.getLayoutManager();
+  }
+
   /** The presentation running, if any. */
   getPresentation(): Presentation | undefined {
     return this._presentation;
