@@ -57,7 +57,6 @@ const mapLinks: MapLinks | undefined = new URLSearchParams(window.location.searc
           { id: 13, title: 'Team onboarding', lastModified: '2026-01-08T10:00:00Z' },
           { id: 14, title: 'Research notes', lastModified: '2025-12-01T10:00:00Z' },
         ]),
-      urlOf: (mapId) => `https://app.wisemapping.com/c/maps/${mapId}/edit`,
     }
   : undefined;
 

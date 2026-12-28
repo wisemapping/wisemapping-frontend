@@ -30,6 +30,7 @@ jest.mock('@wisemapping/mindplot', () => ({
     const id = /\/c\/maps\/(\d+)\/edit$/.exec(url)?.[1];
     return id === undefined ? undefined : Number(id);
   },
+  mapUrlOf: (id: number) => `https://maps.example.org/c/maps/${id}/edit`,
 }));
 
 const urlOf = (id: number) => `https://maps.example.org/c/maps/${id}/edit`;
@@ -42,7 +43,7 @@ const open = (link = '', fetchMaps: () => Promise<LinkableMap[]> = () => Promise
   const urlModel = property<string | undefined>(link);
   const closeModal = jest.fn();
   renderPane(
-    <MapLinksContext value={{ fetchMaps, urlOf }}>
+    <MapLinksContext value={{ fetchMaps }}>
       <TopicLinkEditor closeModal={closeModal} urlModel={urlModel} />
     </MapLinksContext>,
   );

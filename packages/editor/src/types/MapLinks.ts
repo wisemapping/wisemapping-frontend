@@ -25,12 +25,9 @@ export type LinkableMap = {
 };
 
 /**
- * The mind maps the user can link a topic to, given by the host application: it knows the user's
- * maps and its own routes. Without it, a topic links only to web addresses.
+ * The mind maps the user can link a topic to, given by the host application, as it knows them. Without it, a topic links only to web addresses.
  */
 export type MapLinks = {
   /** The user's maps, in the order they are offered. */
   fetchMaps: () => Promise<LinkableMap[]>;
-  /** The absolute url that opens a map. */
-  urlOf: (mapId: number) => string;
 };

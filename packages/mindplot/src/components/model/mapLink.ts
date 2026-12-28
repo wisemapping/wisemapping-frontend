@@ -34,3 +34,22 @@ export const mapIdOfUrl = (url: string): number | undefined => {
   const id = MAP_PATH.exec(parsed.pathname)?.[1];
   return id === undefined ? undefined : Number(id);
 };
+
+/** The address the app is served from: where the maps are, as only this server knows their ids. */
+const appOrigin = (): string => {
+  const origin = globalThis.location?.origin;
+  // A page with no address (about:blank, a file) has the origin 'null'.
+  return !origin || origin === 'null' ? 'https://app.wisemapping.com' : origin;
+};
+
+/** The url that opens a map of this server. */
+export const mapUrlOf = (id: number): string => `${appOrigin()}/c/maps/${id}/edit`;
+
+/**
+ * The id of the map of this server a url opens, when the id says all of it: not the url of a map
+ * on another server, whose ids are others, nor one that also names a topic or another page.
+ */
+export const ownMapIdOfUrl = (url: string): number | undefined => {
+  const id = mapIdOfUrl(url);
+  return id !== undefined && url === mapUrlOf(id) ? id : undefined;
+};

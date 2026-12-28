@@ -28,7 +28,7 @@ import Typography from '@mui/material/Typography';
 import HubOutlinedIcon from '@mui/icons-material/HubOutlined';
 import OpenInNewOutlinedIcon from '@mui/icons-material/OpenInNewOutlined';
 import SearchIcon from '@mui/icons-material/Search';
-import { DesignerKeyboard, mapIdOfUrl } from '@wisemapping/mindplot';
+import { DesignerKeyboard, mapIdOfUrl, mapUrlOf } from '@wisemapping/mindplot';
 import type NodeProperty from '../../../../classes/model/node-property';
 import type { LinkableMap, MapLinks } from '../../../../types/MapLinks';
 import Input from '../../input';
@@ -87,7 +87,7 @@ const MapPicker = ({ mapLinks, urlModel, closeModal }: MapPickerProps): ReactEle
 
   const linkTo = (map: LinkableMap): void => {
     closeModal();
-    urlModel.setValue(mapLinks.urlOf(map.id));
+    urlModel.setValue(mapUrlOf(map.id));
   };
 
   // Enter takes the only map left, as there is nothing else it could mean.
