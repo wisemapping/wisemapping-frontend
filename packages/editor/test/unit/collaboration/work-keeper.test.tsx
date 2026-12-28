@@ -19,6 +19,7 @@
 /**
  * @jest-environment jsdom
  */
+import { useEffect } from 'react';
 import { act, render } from '@testing-library/react';
 import { IntlProvider } from 'react-intl';
 import { $notify } from '@wisemapping/mindplot';
@@ -136,8 +137,12 @@ describe('WorkKeeper', () => {
 describe('useTopicWork', () => {
   const finish = jest.fn();
   const cancel = jest.fn();
+  let goOn: () => void = () => undefined;
   const Panel = () => {
-    useTopicWork('note', 7, { finish, cancel });
+    const onChange = useTopicWork('note', 7, { finish, cancel });
+    useEffect(() => {
+      goOn = onChange;
+    }, [onChange]);
     return null;
   };
   const show = (designer: Designer, more: Partial<Collaboration>) => {
@@ -157,6 +162,17 @@ describe('useTopicWork', () => {
     expect(workOn).toHaveBeenCalledWith(NOTE);
     unmount();
     expect(finish).not.toHaveBeenCalled();
+  });
+
+  it('finishes a panel left open without typing, and not while the user writes', () => {
+    show(createDesigner().asDesigner, {});
+    jest.advanceTimersByTime(IDLE_MS - 1);
+    goOn();
+    jest.advanceTimersByTime(IDLE_MS - 1);
+    expect(finish).not.toHaveBeenCalled();
+    jest.advanceTimersByTime(1);
+    expect(finish).toHaveBeenCalledTimes(1);
+    expect(cancel).not.toHaveBeenCalled();
   });
 
   it('closes the panel of a topic that somebody else is writing in', () => {
