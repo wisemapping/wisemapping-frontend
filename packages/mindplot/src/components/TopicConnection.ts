@@ -58,11 +58,11 @@ class TopicConnection extends BaseConnectionLine {
   }
 
   protected getLineWidth(): number {
-    return this._parentTopic.isCentralTopic() ? 15 : 3;
+    return (this._parentTopic.isVisualRoot?.() ?? this._parentTopic.isCentralTopic()) ? 15 : 3;
   }
 
   protected getLineWidthOrganic(): number {
-    return this._parentTopic.isCentralTopic() ? 20 : 5;
+    return (this._parentTopic.isVisualRoot?.() ?? this._parentTopic.isCentralTopic()) ? 20 : 5;
   }
 
   /** The width of the curve of this line style, before the layout has its say. */
@@ -139,11 +139,21 @@ class TopicConnection extends BaseConnectionLine {
         this._line.setStroke(2, 'solid', color, 1);
         break;
       case LineType.HEARTBEAT:
-        this._line.setStroke(this._parentTopic.isCentralTopic() ? 4.5 : 3, 'solid', color, 1);
+        this._line.setStroke(
+          (this._parentTopic.isVisualRoot?.() ?? this._parentTopic.isCentralTopic()) ? 4.5 : 3,
+          'solid',
+          color,
+          1,
+        );
         this._line.setFill('none', 1);
         break;
       case LineType.NEURON:
-        this._line.setStroke(this._parentTopic.isCentralTopic() ? 4 : 3, 'solid', color, 1);
+        this._line.setStroke(
+          (this._parentTopic.isVisualRoot?.() ?? this._parentTopic.isCentralTopic()) ? 4 : 3,
+          'solid',
+          color,
+          1,
+        );
         this._line.setFill('none', 1);
         break;
       default:

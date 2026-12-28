@@ -28,9 +28,20 @@ import type SizeType from '../SizeType';
 import type Node from './Node';
 import type PositionType from '../PositionType';
 import type LayoutEventType from './LayoutEventType';
+import type ChildrenSorterStrategy from './ChildrenSorterStrategy';
 import type { SorterPrediction } from './ChildrenSorterStrategy';
 
 import { LAYOUT_ORIENTATION, type LayoutType, type OrientationType } from './LayoutType';
+
+/** Snapshot captured when a node temporarily becomes a visual root in focus mode. */
+export interface FocusLayoutSnapshot {
+  rootId: number;
+  parentId: number | undefined;
+  originalPosition: PositionType;
+  originalOrder: number | undefined;
+  originalSorter: ChildrenSorterStrategy;
+  childrenOrders: Array<{ id: number; order: number | undefined }>;
+}
 
 /** The events of the layout manager: 'change' sends each node the layout moved. */
 type LayoutManagerEvents = Record<LayoutEventType, ChangeEvent>;
@@ -316,6 +327,86 @@ class LayoutManager extends EventDispispatcher<LayoutManagerEvents> {
 
   getOrientation(): OrientationType {
     return LAYOUT_ORIENTATION[this._layoutType];
+  }
+
+  /**
+   * Temporarily promotes `rootId` to a centered root node in the layout tree
+   * and (in mindmap layout) distributes its direct children evenly on both sides
+   * using OriginalLayout.BALANCED_SORTER. Does not modify Mindmap or NodeModel.
+   */
+  enterFocusRoot(rootId: number): FocusLayoutSnapshot | undefined {
+    const node = this._treeSet.find(rootId, false);
+    if (!node) {
+      return undefined;
+    }
+
+    const parent = this._treeSet.getParent(node);
+    const children = this._treeSet.getChildren(node);
+    const pos = node.getPosition();
+
+    const snapshot: FocusLayoutSnapshot = {
+      rootId,
+      parentId: parent?.getId(),
+      originalPosition: { x: pos.x, y: pos.y },
+      originalOrder: node.getOrder(),
+      originalSorter: node.getSorter(),
+      childrenOrders: children.map((child) => ({ id: child.getId(), order: child.getOrder() })),
+    };
+
+    if (parent) {
+      this._treeSet.disconnect(rootId);
+    }
+
+    node.setPosition({ x: 0, y: 0 });
+
+    if (this._layoutType === 'mindmap') {
+      node.setSorter(OriginalLayout.BALANCED_SORTER);
+      const sorted = [...children].sort((a, b) => (a.getOrder() ?? 0) - (b.getOrder() ?? 0));
+      const midpoint = Math.ceil(sorted.length / 2);
+      sorted.forEach((child, index) => {
+        if (index < midpoint) {
+          child.setOrder(index * 2);
+        } else {
+          child.setOrder((index - midpoint) * 2 + 1);
+        }
+      });
+    }
+
+    this._changedSinceLayout = true;
+    return snapshot;
+  }
+
+  /**
+   * Restores a node's original sorter, orders, position, and tree parent saved
+   * by enterFocusRoot(). Safe if some nodes were deleted while in focus mode.
+   */
+  exitFocusRoot(snapshot: FocusLayoutSnapshot): void {
+    const node = this._treeSet.find(snapshot.rootId, false);
+    if (!node) {
+      return;
+    }
+
+    node.setSorter(snapshot.originalSorter);
+    node.setPosition({ x: snapshot.originalPosition.x, y: snapshot.originalPosition.y });
+    if (snapshot.originalOrder !== undefined) {
+      node.setOrder(snapshot.originalOrder);
+    }
+
+    snapshot.childrenOrders.forEach(({ id, order }) => {
+      const child = this._treeSet.find(id, false);
+      if (child && order !== undefined) {
+        child.setOrder(order);
+      }
+    });
+
+    if (snapshot.parentId !== undefined && !this._treeSet.getParent(node)) {
+      const parent = this._treeSet.find(snapshot.parentId, false);
+      if (parent) {
+        this._treeSet.connect(snapshot.parentId, snapshot.rootId);
+      }
+    }
+
+    this._changedSinceLayout = true;
   }
 
   private _flushEvents() {

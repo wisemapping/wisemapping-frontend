@@ -52,6 +52,9 @@ class TopicNavigator {
     direction: ArrowDirection,
     enforceSameSide: boolean,
   ): boolean {
+    if (this._designer.getFocusMode?.()?.getRootId() === node.getId()) {
+      return false;
+    }
     const parent = node.getParent();
     if (!parent) {
       return false;
@@ -143,6 +146,9 @@ class TopicNavigator {
   }
 
   goToParent(node: Topic): boolean {
+    if (this._designer.getFocusMode?.()?.getRootId() === node.getId()) {
+      return false;
+    }
     const parent = node.getParent();
     if (parent) {
       this._designer.revealNode(parent);
@@ -183,9 +189,12 @@ class TopicNavigator {
 
   /** Selects the topic in the row above or below `node`, in a list. */
   goToRow(node: Topic, direction: 'UP' | 'DOWN'): boolean {
-    let root = node;
-    for (let parent = root.getParent(); parent; parent = root.getParent()) {
-      root = parent;
+    const focusRoot = this._designer.getFocusMode?.()?.getRootTopic();
+    let root = focusRoot ?? node;
+    if (!focusRoot) {
+      for (let parent = root.getParent(); parent; parent = root.getParent()) {
+        root = parent;
+      }
     }
     const rows = listRows(root);
     const target = rows[rows.indexOf(node) + (direction === 'UP' ? -1 : 1)];
@@ -231,8 +240,13 @@ class TopicNavigator {
     let minDirectionDistance: number | undefined;
     let minAlignmentDistance: number | undefined;
 
+    const focusMode = this._designer.getFocusMode?.();
     topics.forEach((candidate) => {
-      if (candidate === node || !isOnCanvas(candidate)) {
+      if (
+        candidate === node ||
+        (focusMode && !focusMode.isInScope(candidate)) ||
+        !isOnCanvas(candidate)
+      ) {
         return;
       }
       const targetPos = candidate.getPosition();
@@ -280,8 +294,13 @@ class TopicNavigator {
     let minSecondary = Number.POSITIVE_INFINITY;
     let minDistance = Number.POSITIVE_INFINITY;
 
+    const focusMode = this._designer.getFocusMode?.();
     topics.forEach((candidate) => {
-      if (candidate === node || !isOnCanvas(candidate)) {
+      if (
+        candidate === node ||
+        (focusMode && !focusMode.isInScope(candidate)) ||
+        !isOnCanvas(candidate)
+      ) {
         return;
       }
 
