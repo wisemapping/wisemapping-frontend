@@ -263,12 +263,6 @@
       "value": "Печать"
     }
   ],
-  "action.publish": [
-    {
-      "type": 0,
-      "value": "Опубликовать"
-    }
-  ],
   "action.rename": [
     {
       "type": 0,
@@ -923,16 +917,306 @@
       "value": "Все"
     }
   ],
-  "admin.lock-status": [
+  "admin.jobs.all": [
     {
       "type": 0,
-      "value": "Статус блокировки"
+      "value": "Все задания"
     }
   ],
-  "admin.locked": [
+  "admin.jobs.confirm.title": [
     {
       "type": 0,
-      "value": "Заблокирован"
+      "value": "Запустить это задание сейчас?"
+    }
+  ],
+  "admin.jobs.description.history-cleanup": [
+    {
+      "type": 0,
+      "value": "Удаляет старые версии из истории карт."
+    }
+  ],
+  "admin.jobs.description.inactive-mindmap-migration": [
+    {
+      "type": 0,
+      "value": "Переносит в архив карты аккаунтов, заблокированных за неактивность."
+    }
+  ],
+  "admin.jobs.description.inactive-user-suspension": [
+    {
+      "type": 0,
+      "value": "Блокирует аккаунты, которыми не пользуются годами."
+    }
+  ],
+  "admin.jobs.description.spam-detection": [
+    {
+      "type": 0,
+      "value": "Проверяет ещё не проверенные публичные карты и помечает спам."
+    }
+  ],
+  "admin.jobs.description.spam-user-suspension": [
+    {
+      "type": 0,
+      "value": "Блокирует недавние аккаунты с несколькими спам-картами или с преобладанием спама среди публичных карт."
+    }
+  ],
+  "admin.jobs.disabled": [
+    {
+      "type": 0,
+      "value": "Отключено"
+    }
+  ],
+  "admin.jobs.error": [
+    {
+      "type": 0,
+      "value": "Не удалось загрузить задания"
+    }
+  ],
+  "admin.jobs.history": [
+    {
+      "type": 0,
+      "value": "История запусков"
+    }
+  ],
+  "admin.jobs.name.history-cleanup": [
+    {
+      "type": 0,
+      "value": "Очистка истории"
+    }
+  ],
+  "admin.jobs.name.inactive-mindmap-migration": [
+    {
+      "type": 0,
+      "value": "Архивация неактивных карт"
+    }
+  ],
+  "admin.jobs.name.inactive-user-suspension": [
+    {
+      "type": 0,
+      "value": "Блокировка неактивных аккаунтов"
+    }
+  ],
+  "admin.jobs.name.spam-detection": [
+    {
+      "type": 0,
+      "value": "Обнаружение спама"
+    }
+  ],
+  "admin.jobs.name.spam-user-suspension": [
+    {
+      "type": 0,
+      "value": "Блокировка спам-аккаунтов"
+    }
+  ],
+  "admin.jobs.never": [
+    {
+      "type": 0,
+      "value": "Никогда"
+    }
+  ],
+  "admin.jobs.no-runs": [
+    {
+      "type": 0,
+      "value": "Запусков пока нет"
+    }
+  ],
+  "admin.jobs.result.history-cleanup": [
+    {
+      "type": 0,
+      "value": "Удалено версий: "
+    },
+    {
+      "type": 1,
+      "value": "changed"
+    }
+  ],
+  "admin.jobs.result.inactive-mindmap-migration": [
+    {
+      "type": 0,
+      "value": "Архивировано карт: "
+    },
+    {
+      "type": 1,
+      "value": "changed"
+    },
+    {
+      "type": 0,
+      "value": ". Проверено аккаунтов: "
+    },
+    {
+      "type": 1,
+      "value": "processed"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "admin.jobs.result.inactive-user-suspension": [
+    {
+      "type": 0,
+      "value": "Заблокировано аккаунтов: "
+    },
+    {
+      "type": 1,
+      "value": "changed"
+    },
+    {
+      "type": 0,
+      "value": ". Проверено аккаунтов: "
+    },
+    {
+      "type": 1,
+      "value": "processed"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "admin.jobs.result.spam-detection": [
+    {
+      "type": 0,
+      "value": "Помечено как спам: "
+    },
+    {
+      "type": 1,
+      "value": "changed"
+    },
+    {
+      "type": 0,
+      "value": ". Проверено карт: "
+    },
+    {
+      "type": 1,
+      "value": "processed"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "admin.jobs.result.spam-user-suspension": [
+    {
+      "type": 0,
+      "value": "Заблокировано аккаунтов: "
+    },
+    {
+      "type": 1,
+      "value": "changed"
+    }
+  ],
+  "admin.jobs.run-now": [
+    {
+      "type": 0,
+      "value": "Запустить сейчас"
+    }
+  ],
+  "admin.jobs.start-error": [
+    {
+      "type": 0,
+      "value": "Задание не запущено. Возможно, оно уже выполняется."
+    }
+  ],
+  "admin.jobs.status.failed": [
+    {
+      "type": 0,
+      "value": "Ошибка"
+    }
+  ],
+  "admin.jobs.status.interrupted": [
+    {
+      "type": 0,
+      "value": "Прервано"
+    }
+  ],
+  "admin.jobs.status.queued": [
+    {
+      "type": 0,
+      "value": "Ожидает"
+    }
+  ],
+  "admin.jobs.status.running": [
+    {
+      "type": 0,
+      "value": "Выполняется"
+    }
+  ],
+  "admin.jobs.status.succeeded": [
+    {
+      "type": 0,
+      "value": "Завершено"
+    }
+  ],
+  "admin.jobs.table.duration": [
+    {
+      "type": 0,
+      "value": "Длительность"
+    }
+  ],
+  "admin.jobs.table.job": [
+    {
+      "type": 0,
+      "value": "Задание"
+    }
+  ],
+  "admin.jobs.table.last-run": [
+    {
+      "type": 0,
+      "value": "Последний запуск"
+    }
+  ],
+  "admin.jobs.table.next-run": [
+    {
+      "type": 0,
+      "value": "Следующий запуск"
+    }
+  ],
+  "admin.jobs.table.result": [
+    {
+      "type": 0,
+      "value": "Результат"
+    }
+  ],
+  "admin.jobs.table.started": [
+    {
+      "type": 0,
+      "value": "Начало"
+    }
+  ],
+  "admin.jobs.table.status": [
+    {
+      "type": 0,
+      "value": "Статус"
+    }
+  ],
+  "admin.jobs.table.trigger": [
+    {
+      "type": 0,
+      "value": "Кем запущено"
+    }
+  ],
+  "admin.jobs.title": [
+    {
+      "type": 0,
+      "value": "Запланированные задания"
+    }
+  ],
+  "admin.jobs.trigger.manual": [
+    {
+      "type": 0,
+      "value": "Администратор"
+    }
+  ],
+  "admin.jobs.trigger.schedule": [
+    {
+      "type": 0,
+      "value": "Расписание"
+    }
+  ],
+  "admin.jobs.trigger.startup": [
+    {
+      "type": 0,
+      "value": "Запуск сервера"
     }
   ],
   "admin.maps.clean-tooltip": [
@@ -1063,26 +1347,6 @@
     {
       "type": 0,
       "value": "Спам"
-    }
-  ],
-  "admin.maps.locked-by": [
-    {
-      "type": 0,
-      "value": "Заблокирована пользователем "
-    },
-    {
-      "type": 1,
-      "value": "user"
-    }
-  ],
-  "admin.maps.locked-tooltip": [
-    {
-      "type": 0,
-      "value": "Сейчас редактируется пользователем "
-    },
-    {
-      "type": 1,
-      "value": "user"
     }
   ],
   "admin.maps.mark-as-not-spam": [
@@ -1305,18 +1569,6 @@
       "value": "Название"
     }
   ],
-  "admin.maps.unknown-user": [
-    {
-      "type": 0,
-      "value": "неизвестный пользователь"
-    }
-  ],
-  "admin.maps.unlocked-tooltip": [
-    {
-      "type": 0,
-      "value": "Сейчас никем не редактируется"
-    }
-  ],
   "admin.maps.view-xml": [
     {
       "type": 0,
@@ -1385,6 +1637,12 @@
     {
       "type": 0,
       "value": "Аккаунты"
+    }
+  ],
+  "admin.menu.jobs": [
+    {
+      "type": 0,
+      "value": "Задания"
     }
   ],
   "admin.menu.maps": [
@@ -1863,12 +2121,6 @@
       "value": "Системная информация"
     }
   ],
-  "admin.unlocked": [
-    {
-      "type": 0,
-      "value": "Не заблокирован"
-    }
-  ],
   "admin.unsuspend-user": [
     {
       "type": 0,
@@ -2343,6 +2595,12 @@
       "value": "Клонировать"
     }
   ],
+  "editor.leaving": [
+    {
+      "type": 0,
+      "value": "Сохранение последних изменений…"
+    }
+  ],
   "error.contact-support": [
     {
       "type": 0,
@@ -2443,10 +2701,22 @@
       "value": "Время вашей сессии истекло. Пожалуйста, авторизуйтесь и попробуйте снова."
     }
   ],
+  "expired.new-tab": [
+    {
+      "type": 0,
+      "value": "Войти в новой вкладке"
+    }
+  ],
   "expired.title": [
     {
       "type": 0,
       "value": "Время вашей сессии истекло"
+    }
+  ],
+  "expired.unsaved": [
+    {
+      "type": 0,
+      "value": "Последние изменения есть только на этой странице: не закрывайте её. Войдите в другой вкладке и вернитесь сюда — изменения будут сохранены."
     }
   ],
   "export.desc": [
@@ -2665,6 +2935,18 @@
     {
       "type": 0,
       "value": "Поддержка"
+    }
+  ],
+  "help.take-tour": [
+    {
+      "type": 0,
+      "value": "Пройти тур"
+    }
+  ],
+  "help.video-tutorial": [
+    {
+      "type": 0,
+      "value": "Видеоурок"
     }
   ],
   "history.no-changes": [
@@ -3023,6 +3305,104 @@
       "value": "Добавить метку выбранным"
     }
   ],
+  "maps-tour.close": [
+    {
+      "type": 0,
+      "value": "Закрыть тур"
+    }
+  ],
+  "maps-tour.create.description": [
+    {
+      "type": 0,
+      "value": "Начните здесь новую майнд-карту. Дайте ей название, и она откроется в редакторе."
+    }
+  ],
+  "maps-tour.create.title": [
+    {
+      "type": 0,
+      "value": "Создайте карту"
+    }
+  ],
+  "maps-tour.done": [
+    {
+      "type": 0,
+      "value": "Готово"
+    }
+  ],
+  "maps-tour.filters.description": [
+    {
+      "type": 0,
+      "value": "Показывайте только свои карты, отмеченные, доступные вам или публичные и упорядочивайте их с помощью меток."
+    }
+  ],
+  "maps-tour.filters.title": [
+    {
+      "type": 0,
+      "value": "Находите карты"
+    }
+  ],
+  "maps-tour.help.description": [
+    {
+      "type": 0,
+      "value": "Здесь можно обратиться в поддержку и снова пройти этот тур в любое время."
+    }
+  ],
+  "maps-tour.help.title": [
+    {
+      "type": 0,
+      "value": "Нужна помощь?"
+    }
+  ],
+  "maps-tour.import.description": [
+    {
+      "type": 0,
+      "value": "Перенесите карты из других программ, например FreeMind, MindManager, XMind или OPML."
+    }
+  ],
+  "maps-tour.import.title": [
+    {
+      "type": 0,
+      "value": "Импортируйте карты"
+    }
+  ],
+  "maps-tour.list.description": [
+    {
+      "type": 0,
+      "value": "Здесь собраны ваши карты. Откройте карту, чтобы редактировать её, или воспользуйтесь её меню, чтобы поделиться, клонировать, добавить метку или экспортировать."
+    }
+  ],
+  "maps-tour.list.title": [
+    {
+      "type": 0,
+      "value": "Ваши карты"
+    }
+  ],
+  "maps-tour.next": [
+    {
+      "type": 0,
+      "value": "Далее"
+    }
+  ],
+  "maps-tour.previous": [
+    {
+      "type": 0,
+      "value": "Назад"
+    }
+  ],
+  "maps-tour.progress": [
+    {
+      "type": 1,
+      "value": "current"
+    },
+    {
+      "type": 0,
+      "value": " из "
+    },
+    {
+      "type": 1,
+      "value": "total"
+    }
+  ],
   "maps.auth-required-default-message": [
     {
       "type": 0,
@@ -3269,54 +3649,6 @@
     {
       "type": 0,
       "value": "В ответе на вход нет ни кода, ни токена."
-    }
-  ],
-  "publish.checkbox": [
-    {
-      "type": 0,
-      "value": "Включить общий доступ"
-    }
-  ],
-  "publish.copied": [
-    {
-      "type": 0,
-      "value": "Скопировано в буфер обмена!"
-    }
-  ],
-  "publish.description": [
-    {
-      "type": 0,
-      "value": "Сделайте карту публичной. Её сможет просматривать любой, у кого есть ссылка."
-    }
-  ],
-  "publish.embedded": [
-    {
-      "type": 0,
-      "value": "Встроить"
-    }
-  ],
-  "publish.embedded-msg": [
-    {
-      "type": 0,
-      "value": "Нажмите на код, чтобы скопировать его в буфер обмена:"
-    }
-  ],
-  "publish.public-url": [
-    {
-      "type": 0,
-      "value": "Публичный URL"
-    }
-  ],
-  "publish.public-url-msg": [
-    {
-      "type": 0,
-      "value": "Нажмите на ссылку, чтобы скопировать её в буфер обмена:"
-    }
-  ],
-  "publish.title": [
-    {
-      "type": 0,
-      "value": "Опубликовать"
     }
   ],
   "registation.success-title": [
@@ -3747,6 +4079,36 @@
       "value": "Задайте новый пароль для учётной записи WiseMapping."
     }
   ],
+  "share.access-link": [
+    {
+      "type": 0,
+      "value": "Все, у кого есть ссылка"
+    }
+  ],
+  "share.access-link-help": [
+    {
+      "type": 0,
+      "value": "Просматривать карту может любой, у кого есть ссылка, без входа в систему."
+    }
+  ],
+  "share.access-restricted": [
+    {
+      "type": 0,
+      "value": "Ограниченный"
+    }
+  ],
+  "share.access-restricted-help": [
+    {
+      "type": 0,
+      "value": "Открыть карту могут только люди с доступом."
+    }
+  ],
+  "share.access-title": [
+    {
+      "type": 0,
+      "value": "Общий доступ"
+    }
+  ],
   "share.add-button": [
     {
       "type": 0,
@@ -3771,6 +4133,12 @@
       "value": "Редактирование"
     }
   ],
+  "share.copied": [
+    {
+      "type": 0,
+      "value": "Скопировано в буфер обмена!"
+    }
+  ],
   "share.delete": [
     {
       "type": 0,
@@ -3793,6 +4161,30 @@
     {
       "type": 0,
       "value": "Добавьте людей по адресу электронной почты через запятую"
+    }
+  ],
+  "share.embed": [
+    {
+      "type": 0,
+      "value": "Встроить"
+    }
+  ],
+  "share.embed-msg": [
+    {
+      "type": 0,
+      "value": "Нажмите на код, чтобы скопировать его в буфер обмена:"
+    }
+  ],
+  "share.link": [
+    {
+      "type": 0,
+      "value": "Ссылка"
+    }
+  ],
+  "share.link-msg": [
+    {
+      "type": 0,
+      "value": "Нажмите на ссылку, чтобы скопировать её в буфер обмена:"
     }
   ],
   "share.message": [
@@ -3829,6 +4221,198 @@
     {
       "type": 0,
       "value": "Название обязательно"
+    }
+  ],
+  "welcome-map.anyone": [
+    {
+      "type": 0,
+      "value": "Откройте просмотр всем, у кого есть ссылка"
+    }
+  ],
+  "welcome-map.center": [
+    {
+      "type": 0,
+      "value": "Добро пожаловать в WiseMapping"
+    }
+  ],
+  "welcome-map.child": [
+    {
+      "type": 0,
+      "value": "Нажмите Tab, чтобы добавить подтему"
+    }
+  ],
+  "welcome-map.colors": [
+    {
+      "type": 0,
+      "value": "Темы оформления, цвета и формы"
+    }
+  ],
+  "welcome-map.drag": [
+    {
+      "type": 0,
+      "value": "Перетащите тему, чтобы переместить её"
+    }
+  ],
+  "welcome-map.edit": [
+    {
+      "type": 0,
+      "value": "Дважды щёлкните тему, чтобы изменить её"
+    }
+  ],
+  "welcome-map.embed": [
+    {
+      "type": 0,
+      "value": "Встройте карту в свой сайт"
+    }
+  ],
+  "welcome-map.export": [
+    {
+      "type": 0,
+      "value": "Экспорт в PDF, изображение или Markdown"
+    }
+  ],
+  "welcome-map.files": [
+    {
+      "type": 0,
+      "value": "Импорт и экспорт"
+    }
+  ],
+  "welcome-map.find": [
+    {
+      "type": 0,
+      "value": "Находите любую тему (Ctrl/⌘ + F)"
+    }
+  ],
+  "welcome-map.history": [
+    {
+      "type": 0,
+      "value": "Возвращайтесь к прежней версии"
+    }
+  ],
+  "welcome-map.icons": [
+    {
+      "type": 0,
+      "value": "Значки и эмодзи"
+    }
+  ],
+  "welcome-map.import": [
+    {
+      "type": 0,
+      "value": "Импорт из XMind, FreeMind или MindManager"
+    }
+  ],
+  "welcome-map.invite": [
+    {
+      "type": 0,
+      "value": "Приглашайте людей редактировать вместе с вами"
+    }
+  ],
+  "welcome-map.layout": [
+    {
+      "type": 0,
+      "value": "Вид карты, дерева или списка"
+    }
+  ],
+  "welcome-map.link": [
+    {
+      "type": 0,
+      "value": "Ссылки на веб-страницы и другие карты"
+    }
+  ],
+  "welcome-map.note": [
+    {
+      "type": 0,
+      "value": "Добавляйте заметки"
+    }
+  ],
+  "welcome-map.note-format": [
+    {
+      "type": 0,
+      "value": "Жирный шрифт, курсив и списки"
+    }
+  ],
+  "welcome-map.note-links": [
+    {
+      "type": 0,
+      "value": "Ссылки на веб-страницы"
+    }
+  ],
+  "welcome-map.note-text": [
+    {
+      "type": 0,
+      "value": "Храните подробности в заметке, чтобы карта легко читалась. В заметке могут быть:"
+    }
+  ],
+  "welcome-map.open": [
+    {
+      "type": 0,
+      "value": "Откройте свою первую карту"
+    }
+  ],
+  "welcome-map.outline": [
+    {
+      "type": 0,
+      "value": "Редактируйте как список (Ctrl/⌘ + O)"
+    }
+  ],
+  "welcome-map.plan": [
+    {
+      "type": 0,
+      "value": "Планируйте работу"
+    }
+  ],
+  "welcome-map.present": [
+    {
+      "type": 0,
+      "value": "Показывайте на весь экран"
+    }
+  ],
+  "welcome-map.priority": [
+    {
+      "type": 0,
+      "value": "Задавайте приоритет и срок"
+    }
+  ],
+  "welcome-map.progress": [
+    {
+      "type": 0,
+      "value": "Следите за прогрессом всей ветви"
+    }
+  ],
+  "welcome-map.share": [
+    {
+      "type": 0,
+      "value": "Работайте вместе"
+    }
+  ],
+  "welcome-map.sibling": [
+    {
+      "type": 0,
+      "value": "Нажмите Enter, чтобы добавить тему рядом"
+    }
+  ],
+  "welcome-map.start": [
+    {
+      "type": 0,
+      "value": "Начните здесь"
+    }
+  ],
+  "welcome-map.style": [
+    {
+      "type": 0,
+      "value": "Оформите по-своему"
+    }
+  ],
+  "welcome-map.tasks": [
+    {
+      "type": 0,
+      "value": "Превращайте темы в задачи"
+    }
+  ],
+  "welcome-map.view": [
+    {
+      "type": 0,
+      "value": "Смотрите так, как удобно"
     }
   ]
 }

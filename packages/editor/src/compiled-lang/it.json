@@ -41,6 +41,12 @@
       "value": "Condividi"
     }
   ],
+  "appbar.title-not-renamed": [
+    {
+      "type": 0,
+      "value": "Non è stato possibile rinominare la mappa mentale. Riprova più tardi."
+    }
+  ],
   "appbar.title-renamed": [
     {
       "type": 0,
@@ -77,12 +83,6 @@
       "value": "Stampa"
     }
   ],
-  "appbar.tooltip-publish": [
-    {
-      "type": 0,
-      "value": "Pubblica"
-    }
-  ],
   "appbar.tooltip-redo": [
     {
       "type": 0,
@@ -93,12 +93,6 @@
     {
       "type": 0,
       "value": "Rinomina"
-    }
-  ],
-  "appbar.tooltip-save": [
-    {
-      "type": 0,
-      "value": "Salva"
     }
   ],
   "appbar.tooltip-shared": [
@@ -227,6 +221,238 @@
       "value": "Colore griglia"
     }
   ],
+  "collaboration.became-editor": [
+    {
+      "type": 0,
+      "value": "Nessun altro sta modificando: ora puoi modificare questa mappa."
+    }
+  ],
+  "collaboration.change-not-allowed": [
+    {
+      "type": 0,
+      "value": "La tua ultima modifica è stata annullata: quel contenuto non è consentito in una mappa."
+    }
+  ],
+  "collaboration.change-not-permitted": [
+    {
+      "type": 0,
+      "value": "La tua ultima modifica è stata annullata: non puoi più modificare questa mappa."
+    }
+  ],
+  "collaboration.change-too-large": [
+    {
+      "type": 0,
+      "value": "La tua ultima modifica è stata annullata: è troppo grande mentre altre persone hanno la mappa aperta."
+    }
+  ],
+  "collaboration.change-undone": [
+    {
+      "type": 0,
+      "value": "La tua ultima modifica è stata annullata: qualcun altro stava modificando la stessa parte della mappa."
+    }
+  ],
+  "collaboration.editing": [
+    {
+      "type": 0,
+      "value": "Sta modificando"
+    }
+  ],
+  "collaboration.is-editing-view": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " sta modificando. Le modifiche appaiono qui man mano che vengono fatte."
+    }
+  ],
+  "collaboration.is-editing-wait": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " sta modificando. Può modificare solo una persona alla volta: potrai farlo quando "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " uscirà dalla mappa."
+    }
+  ],
+  "collaboration.joined": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " è entrato/a"
+    }
+  ],
+  "collaboration.joined-together": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " persona è entrata"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " persone sono entrate"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "collaboration.left": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " è uscito/a"
+    }
+  ],
+  "collaboration.left-together": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " persona è uscita"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " persone sono uscite"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "collaboration.left-wait": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " è uscito/a. Se non torna, potrai modificare tra qualche secondo."
+    }
+  ],
+  "collaboration.load-latest": [
+    {
+      "type": 0,
+      "value": "Carica l’ultima versione"
+    }
+  ],
+  "collaboration.nobody": [
+    {
+      "type": 0,
+      "value": "Nessuno sta modificando"
+    }
+  ],
+  "collaboration.outdated": [
+    {
+      "type": 0,
+      "value": "Qualcun altro ha modificato la mappa. Le tue ultime modifiche non sono state salvate."
+    }
+  ],
+  "collaboration.outdated-by": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " sta modificando la mappa. Le tue ultime modifiche non sono state salvate."
+    }
+  ],
+  "collaboration.outdated-viewer": [
+    {
+      "type": 0,
+      "value": "Ora puoi solo visualizzare questa mappa. Le tue ultime modifiche non sono state salvate."
+    }
+  ],
+  "collaboration.people": [
+    {
+      "type": 0,
+      "value": "Persone su questa mappa"
+    }
+  ],
+  "collaboration.show-everybody": [
+    {
+      "type": 0,
+      "value": "Mostra tutti"
+    }
+  ],
+  "collaboration.start-editing": [
+    {
+      "type": 0,
+      "value": "Inizia a modificare"
+    }
+  ],
+  "collaboration.viewing": [
+    {
+      "type": 0,
+      "value": "Sta guardando"
+    }
+  ],
+  "collaboration.viewing-shared": [
+    {
+      "type": 0,
+      "value": "Puoi visualizzare questa mappa. Le modifiche appaiono qui man mano che vengono fatte."
+    }
+  ],
+  "collaboration.you": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " (tu)"
+    }
+  ],
   "color-picker.color": [
     {
       "type": 0,
@@ -323,6 +549,12 @@
       "value": "Stile relazione"
     }
   ],
+  "editor-panel.tooltip-task": [
+    {
+      "type": 0,
+      "value": "Attività"
+    }
+  ],
   "editor-panel.tooltip-topic-font-style": [
     {
       "type": 0,
@@ -333,6 +565,128 @@
     {
       "type": 0,
       "value": "Stile tema e connessioni"
+    }
+  ],
+  "editor-tour.add-topics.description": [
+    {
+      "type": 0,
+      "value": "Con un argomento selezionato, premi Tab per aggiungere un argomento figlio e Invio per aggiungere un argomento fratello. Usa le frecce per spostarti tra gli argomenti e trascina un argomento per spostarlo."
+    }
+  ],
+  "editor-tour.add-topics.title": [
+    {
+      "type": 0,
+      "value": "Aggiungi le tue idee"
+    }
+  ],
+  "editor-tour.central-topic.description": [
+    {
+      "type": 0,
+      "value": "Ogni mappa nasce da questo argomento. Selezionalo e inizia a scrivere per rinominarlo, oppure fai doppio clic per modificarne il testo."
+    }
+  ],
+  "editor-tour.central-topic.title": [
+    {
+      "type": 0,
+      "value": "La tua idea centrale"
+    }
+  ],
+  "editor-tour.close": [
+    {
+      "type": 0,
+      "value": "Chiudi il tour"
+    }
+  ],
+  "editor-tour.done": [
+    {
+      "type": 0,
+      "value": "Fine"
+    }
+  ],
+  "editor-tour.export.description": [
+    {
+      "type": 0,
+      "value": "Scarica la tua mappa come immagine o PDF, come documento di testo o Markdown, o in un formato che altri strumenti di mappe mentali sanno aprire."
+    }
+  ],
+  "editor-tour.export.title": [
+    {
+      "type": 0,
+      "value": "Esporta la tua mappa"
+    }
+  ],
+  "editor-tour.formatting.description": [
+    {
+      "type": 0,
+      "value": "Cambia colore, forma e carattere degli argomenti selezionati e aggiungi icone, immagini, note, collegamenti e relazioni."
+    }
+  ],
+  "editor-tour.formatting.title": [
+    {
+      "type": 0,
+      "value": "Dai stile ai tuoi argomenti"
+    }
+  ],
+  "editor-tour.layout.description": [
+    {
+      "type": 0,
+      "value": "Mostra la tua mappa come mappa mentale, albero o elenco. Puoi cambiarlo in qualsiasi momento e i tuoi argomenti restano come sono."
+    }
+  ],
+  "editor-tour.layout.title": [
+    {
+      "type": 0,
+      "value": "Scegli un layout"
+    }
+  ],
+  "editor-tour.next": [
+    {
+      "type": 0,
+      "value": "Avanti"
+    }
+  ],
+  "editor-tour.previous": [
+    {
+      "type": 0,
+      "value": "Indietro"
+    }
+  ],
+  "editor-tour.progress": [
+    {
+      "type": 1,
+      "value": "current"
+    },
+    {
+      "type": 0,
+      "value": " di "
+    },
+    {
+      "type": 1,
+      "value": "total"
+    }
+  ],
+  "editor-tour.share.description": [
+    {
+      "type": 0,
+      "value": "Invita altre persone a visualizzare o modificare la tua mappa, o consenti a chiunque abbia il link di vederla. Accanto puoi anche stamparla."
+    }
+  ],
+  "editor-tour.share.title": [
+    {
+      "type": 0,
+      "value": "Condividi la tua mappa"
+    }
+  ],
+  "editor-tour.visualization.description": [
+    {
+      "type": 0,
+      "value": "Ingrandisci, cerca un argomento, espandi o comprimi i rami e presenta la mappa come diapositive. Il pulsante della tastiera elenca tutte le scorciatoie."
+    }
+  ],
+  "editor-tour.visualization.title": [
+    {
+      "type": 0,
+      "value": "Orientati nella mappa"
     }
   ],
   "editor.edit-description-mobile": [
@@ -705,6 +1059,88 @@
       "value": "L'indirizzo non è valido"
     }
   ],
+  "link.kind-map": [
+    {
+      "type": 0,
+      "value": "Mappa mentale"
+    }
+  ],
+  "link.kind-url": [
+    {
+      "type": 0,
+      "value": "Indirizzo web"
+    }
+  ],
+  "link.kinds": [
+    {
+      "type": 0,
+      "value": "A cosa collegare"
+    }
+  ],
+  "link.maps-failed": [
+    {
+      "type": 0,
+      "value": "Impossibile caricare le tue mappe mentali. Riprova più tardi."
+    }
+  ],
+  "link.maps-list": [
+    {
+      "type": 0,
+      "value": "Le tue mappe mentali"
+    }
+  ],
+  "link.maps-loading": [
+    {
+      "type": 0,
+      "value": "Caricamento delle tue mappe mentali"
+    }
+  ],
+  "link.maps-more": [
+    {
+      "type": 0,
+      "value": "Visualizzate "
+    },
+    {
+      "type": 1,
+      "value": "count"
+    },
+    {
+      "type": 0,
+      "value": " di "
+    },
+    {
+      "type": 1,
+      "value": "total"
+    },
+    {
+      "type": 0,
+      "value": ". Cerca per trovare le altre."
+    }
+  ],
+  "link.maps-no-match": [
+    {
+      "type": 0,
+      "value": "Nessuna mappa mentale lo contiene nel titolo."
+    }
+  ],
+  "link.maps-none": [
+    {
+      "type": 0,
+      "value": "Non hai altre mappe mentali da collegare."
+    }
+  ],
+  "link.maps-search": [
+    {
+      "type": 0,
+      "value": "Cerca nelle tue mappe mentali"
+    }
+  ],
+  "link.open-map": [
+    {
+      "type": 0,
+      "value": "Apri la mappa mentale collegata in una nuova scheda"
+    }
+  ],
   "link.placeholder": [
     {
       "type": 0,
@@ -733,6 +1169,16 @@
       "value": "Comprimi"
     }
   ],
+  "outline-editor.due": [
+    {
+      "type": 0,
+      "value": "Scadenza: "
+    },
+    {
+      "type": 1,
+      "value": "date"
+    }
+  ],
   "outline-editor.expand": [
     {
       "type": 0,
@@ -749,6 +1195,12 @@
     {
       "type": 0,
       "value": "Ha un link"
+    }
+  ],
+  "outline-editor.has-map-link": [
+    {
+      "type": 0,
+      "value": "Ha un link a una mappa mentale"
     }
   ],
   "outline-editor.hint-enter": [
@@ -823,6 +1275,16 @@
     {
       "type": 0,
       "value": "Apri la nota"
+    }
+  ],
+  "outline-editor.overdue": [
+    {
+      "type": 0,
+      "value": "Scaduta: "
+    },
+    {
+      "type": 1,
+      "value": "date"
     }
   ],
   "outline-editor.placeholder": [
@@ -1029,6 +1491,52 @@
     {
       "type": 0,
       "value": "Sottolineato"
+    }
+  ],
+  "save-status.automatic": [
+    {
+      "type": 0,
+      "value": "Le modifiche vengono salvate automaticamente"
+    }
+  ],
+  "save-status.failed": [
+    {
+      "type": 0,
+      "value": "Non salvato, nuovo tentativo"
+    }
+  ],
+  "save-status.keep-open": [
+    {
+      "type": 0,
+      "value": "Le tue ultime modifiche sono solo in questa pagina. Tienila aperta."
+    }
+  ],
+  "save-status.refused": [
+    {
+      "type": 0,
+      "value": "Impossibile salvare la mappa: "
+    },
+    {
+      "type": 1,
+      "value": "reason"
+    }
+  ],
+  "save-status.saved": [
+    {
+      "type": 0,
+      "value": "Salvato"
+    }
+  ],
+  "save-status.saving": [
+    {
+      "type": 0,
+      "value": "Salvataggio…"
+    }
+  ],
+  "save-status.stopped": [
+    {
+      "type": 0,
+      "value": "Non salvato"
     }
   ],
   "shortcut-help-pane.action": [
@@ -1373,12 +1881,6 @@
       "value": "Ripeti modifica"
     }
   ],
-  "shortcut-help-pane.save-changes": [
-    {
-      "type": 0,
-      "value": "Salva modifiche"
-    }
-  ],
   "shortcut-help-pane.select-all-topics": [
     {
       "type": 0,
@@ -1395,6 +1897,12 @@
     {
       "type": 0,
       "value": "Clic del mouse"
+    }
+  ],
+  "shortcut-help-pane.toggle-task": [
+    {
+      "type": 0,
+      "value": "Rendi l'argomento un'attività, o annulla"
     }
   ],
   "shortcut-help-pane.undo": [
@@ -1425,6 +1933,52 @@
     {
       "type": 0,
       "value": "Zoom avanti/indietro con la rotellina"
+    }
+  ],
+  "task-editor.close": [
+    {
+      "type": 0,
+      "value": "Chiudi"
+    }
+  ],
+  "task-editor.derived": [
+    {
+      "type": 0,
+      "value": "Il progresso è calcolato dai suoi sottoargomenti."
+    }
+  ],
+  "task-editor.due-date": [
+    {
+      "type": 0,
+      "value": "Scadenza"
+    }
+  ],
+  "task-editor.is-task": [
+    {
+      "type": 0,
+      "value": "Attività"
+    }
+  ],
+  "task-editor.priority": [
+    {
+      "type": 0,
+      "value": "Priorità"
+    }
+  ],
+  "task-editor.priority-value": [
+    {
+      "type": 0,
+      "value": "Priorità "
+    },
+    {
+      "type": 1,
+      "value": "value"
+    }
+  ],
+  "task-editor.progress": [
+    {
+      "type": 0,
+      "value": "Progresso"
     }
   ],
   "theme-editor.accept": [
@@ -1765,6 +2319,12 @@
       "value": "Cerca nella mappa"
     }
   ],
+  "visualization-toolbar.tooltip-hide-completed": [
+    {
+      "type": 0,
+      "value": "Nascondi argomenti completati"
+    }
+  ],
   "visualization-toolbar.tooltip-keyboard": [
     {
       "type": 0,
@@ -1775,6 +2335,12 @@
     {
       "type": 0,
       "value": "Presenta"
+    }
+  ],
+  "visualization-toolbar.tooltip-show-completed": [
+    {
+      "type": 0,
+      "value": "Mostra argomenti completati"
     }
   ],
   "visualization-toolbar.tooltip-switch-to-dark": [

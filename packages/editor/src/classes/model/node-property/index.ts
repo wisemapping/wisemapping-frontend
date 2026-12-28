@@ -21,6 +21,8 @@ import type { SwitchValueDirection } from '../value-stepper';
 interface NodeProperty<Type> {
   getValue: () => Type;
   setValue: (value: Type) => void;
+  /** The topic whose value it is, when it is one that a single person writes at a time. */
+  topicId?: () => number | undefined;
 }
 
 /**

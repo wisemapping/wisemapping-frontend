@@ -41,6 +41,12 @@
       "value": "साझा करें"
     }
   ],
+  "appbar.title-not-renamed": [
+    {
+      "type": 0,
+      "value": "माइंड मैप का नाम नहीं बदला जा सका। बाद में फिर से कोशिश करें।"
+    }
+  ],
   "appbar.title-renamed": [
     {
       "type": 0,
@@ -77,12 +83,6 @@
       "value": "प्रिंट"
     }
   ],
-  "appbar.tooltip-publish": [
-    {
-      "type": 0,
-      "value": "प्रकाशित करें"
-    }
-  ],
   "appbar.tooltip-redo": [
     {
       "type": 0,
@@ -93,12 +93,6 @@
     {
       "type": 0,
       "value": "नाम बदलें"
-    }
-  ],
-  "appbar.tooltip-save": [
-    {
-      "type": 0,
-      "value": "सहेजें"
     }
   ],
   "appbar.tooltip-shared": [
@@ -227,6 +221,230 @@
       "value": "ग्रिड रंग"
     }
   ],
+  "collaboration.became-editor": [
+    {
+      "type": 0,
+      "value": "कोई और संपादन नहीं कर रहा है, इसलिए अब आप इस मैप को संपादित कर सकते हैं।"
+    }
+  ],
+  "collaboration.change-not-allowed": [
+    {
+      "type": 0,
+      "value": "आपका पिछला बदलाव वापस ले लिया गया: मैप में उस सामग्री की अनुमति नहीं है।"
+    }
+  ],
+  "collaboration.change-not-permitted": [
+    {
+      "type": 0,
+      "value": "आपका पिछला बदलाव वापस ले लिया गया: अब आप इस मैप को संपादित नहीं कर सकते।"
+    }
+  ],
+  "collaboration.change-too-large": [
+    {
+      "type": 0,
+      "value": "आपका पिछला बदलाव वापस ले लिया गया: जब तक दूसरे लोगों ने मैप खोल रखा है, यह बहुत बड़ा है।"
+    }
+  ],
+  "collaboration.change-undone": [
+    {
+      "type": 0,
+      "value": "आपका पिछला बदलाव वापस ले लिया गया: कोई और मैप के उसी हिस्से को बदल रहा था।"
+    }
+  ],
+  "collaboration.editing": [
+    {
+      "type": 0,
+      "value": "संपादन कर रहे हैं"
+    }
+  ],
+  "collaboration.is-editing-view": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " संपादन कर रहे हैं। परिवर्तन किए जाते ही यहाँ दिखाई देते हैं।"
+    }
+  ],
+  "collaboration.is-editing-wait": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " संपादन कर रहे हैं। एक समय में केवल एक व्यक्ति संपादन कर सकता है: उनके मैप छोड़ने के बाद आप संपादन कर सकेंगे।"
+    }
+  ],
+  "collaboration.joined": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " शामिल हुए"
+    }
+  ],
+  "collaboration.joined-together": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " व्यक्ति शामिल हुआ"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " लोग शामिल हुए"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "collaboration.left": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " चले गए"
+    }
+  ],
+  "collaboration.left-together": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " व्यक्ति चला गया"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " लोग चले गए"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "collaboration.left-wait": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " चले गए। यदि वे वापस नहीं आते, तो आप कुछ सेकंड में संपादन कर सकेंगे।"
+    }
+  ],
+  "collaboration.load-latest": [
+    {
+      "type": 0,
+      "value": "नवीनतम संस्करण लोड करें"
+    }
+  ],
+  "collaboration.nobody": [
+    {
+      "type": 0,
+      "value": "कोई संपादन नहीं कर रहा है"
+    }
+  ],
+  "collaboration.outdated": [
+    {
+      "type": 0,
+      "value": "किसी और ने मानचित्र बदल दिया है। आपके अंतिम परिवर्तन सहेजे नहीं गए।"
+    }
+  ],
+  "collaboration.outdated-by": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " अभी संपादन कर रहे हैं। आपके अंतिम परिवर्तन सहेजे नहीं गए।"
+    }
+  ],
+  "collaboration.outdated-viewer": [
+    {
+      "type": 0,
+      "value": "अब आप इस मैप को केवल देख सकते हैं। आपके अंतिम परिवर्तन सहेजे नहीं गए।"
+    }
+  ],
+  "collaboration.people": [
+    {
+      "type": 0,
+      "value": "इस मानचित्र पर लोग"
+    }
+  ],
+  "collaboration.show-everybody": [
+    {
+      "type": 0,
+      "value": "सभी को दिखाएँ"
+    }
+  ],
+  "collaboration.start-editing": [
+    {
+      "type": 0,
+      "value": "संपादन शुरू करें"
+    }
+  ],
+  "collaboration.viewing": [
+    {
+      "type": 0,
+      "value": "देख रहे हैं"
+    }
+  ],
+  "collaboration.viewing-shared": [
+    {
+      "type": 0,
+      "value": "आप यह मैप देख सकते हैं। बदलाव होते ही यहाँ दिखते हैं।"
+    }
+  ],
+  "collaboration.you": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " (आप)"
+    }
+  ],
   "color-picker.color": [
     {
       "type": 0,
@@ -323,6 +541,12 @@
       "value": "संबंध शैली"
     }
   ],
+  "editor-panel.tooltip-task": [
+    {
+      "type": 0,
+      "value": "कार्य"
+    }
+  ],
   "editor-panel.tooltip-topic-font-style": [
     {
       "type": 0,
@@ -333,6 +557,128 @@
     {
       "type": 0,
       "value": "विषय और कनेक्शन शैली"
+    }
+  ],
+  "editor-tour.add-topics.description": [
+    {
+      "type": 0,
+      "value": "कोई विषय चुना होने पर, चाइल्ड विषय जोड़ने के लिए Tab और सिबलिंग विषय जोड़ने के लिए Enter दबाएँ। विषयों के बीच जाने के लिए तीर कुंजियों का उपयोग करें, और किसी विषय को खिसकाने के लिए उसे ड्रैग करें।"
+    }
+  ],
+  "editor-tour.add-topics.title": [
+    {
+      "type": 0,
+      "value": "अपने विचार जोड़ें"
+    }
+  ],
+  "editor-tour.central-topic.description": [
+    {
+      "type": 0,
+      "value": "हर मैप इसी विषय से आगे बढ़ता है। इसका नाम बदलने के लिए इसे चुनें और टाइप करना शुरू करें, या इसका टेक्स्ट संपादित करने के लिए डबल-क्लिक करें।"
+    }
+  ],
+  "editor-tour.central-topic.title": [
+    {
+      "type": 0,
+      "value": "आपका केंद्रीय विचार"
+    }
+  ],
+  "editor-tour.close": [
+    {
+      "type": 0,
+      "value": "टूर बंद करें"
+    }
+  ],
+  "editor-tour.done": [
+    {
+      "type": 0,
+      "value": "हो गया"
+    }
+  ],
+  "editor-tour.export.description": [
+    {
+      "type": 0,
+      "value": "अपने मैप को इमेज या PDF, टेक्स्ट या Markdown दस्तावेज़, या ऐसे फ़ॉर्मैट में डाउनलोड करें जिसे दूसरे माइंड-मैपिंग टूल खोल सकें।"
+    }
+  ],
+  "editor-tour.export.title": [
+    {
+      "type": 0,
+      "value": "अपना मैप निर्यात करें"
+    }
+  ],
+  "editor-tour.formatting.description": [
+    {
+      "type": 0,
+      "value": "चुने गए विषयों का रंग, आकार और फ़ॉन्ट बदलें, और आइकन, चित्र, नोट, लिंक और संबंध जोड़ें।"
+    }
+  ],
+  "editor-tour.formatting.title": [
+    {
+      "type": 0,
+      "value": "विषयों को सजाएँ"
+    }
+  ],
+  "editor-tour.layout.description": [
+    {
+      "type": 0,
+      "value": "अपने मैप को माइंडमैप, पेड़ या सूची के रूप में दिखाएँ। आप इसे कभी भी बदल सकते हैं, और आपके विषय वैसे ही रहते हैं।"
+    }
+  ],
+  "editor-tour.layout.title": [
+    {
+      "type": 0,
+      "value": "लेआउट चुनें"
+    }
+  ],
+  "editor-tour.next": [
+    {
+      "type": 0,
+      "value": "आगे"
+    }
+  ],
+  "editor-tour.previous": [
+    {
+      "type": 0,
+      "value": "पीछे"
+    }
+  ],
+  "editor-tour.progress": [
+    {
+      "type": 1,
+      "value": "total"
+    },
+    {
+      "type": 0,
+      "value": " में से "
+    },
+    {
+      "type": 1,
+      "value": "current"
+    }
+  ],
+  "editor-tour.share.description": [
+    {
+      "type": 0,
+      "value": "दूसरों को अपना मैप देखने या संपादित करने के लिए आमंत्रित करें, या लिंक वाले किसी भी व्यक्ति को इसे देखने दें। इसके पास से आप इसे प्रिंट भी कर सकते हैं।"
+    }
+  ],
+  "editor-tour.share.title": [
+    {
+      "type": 0,
+      "value": "अपना मैप साझा करें"
+    }
+  ],
+  "editor-tour.visualization.description": [
+    {
+      "type": 0,
+      "value": "ज़ूम करें, कोई विषय खोजें, शाखाओं को खोलें या समेटें, और अपने मैप को स्लाइड की तरह प्रस्तुत करें। कीबोर्ड बटन सभी शॉर्टकट दिखाता है।"
+    }
+  ],
+  "editor-tour.visualization.title": [
+    {
+      "type": 0,
+      "value": "अपने मैप में घूमें"
     }
   ],
   "editor.edit-description-mobile": [
@@ -705,6 +1051,84 @@
       "value": "पता मान्य नहीं है"
     }
   ],
+  "link.kind-map": [
+    {
+      "type": 0,
+      "value": "माइंडमैप"
+    }
+  ],
+  "link.kind-url": [
+    {
+      "type": 0,
+      "value": "वेब पता"
+    }
+  ],
+  "link.kinds": [
+    {
+      "type": 0,
+      "value": "किससे लिंक करना है"
+    }
+  ],
+  "link.maps-failed": [
+    {
+      "type": 0,
+      "value": "आपके माइंडमैप लोड नहीं हो सके। बाद में फिर से कोशिश करें।"
+    }
+  ],
+  "link.maps-list": [
+    {
+      "type": 0,
+      "value": "आपके माइंडमैप"
+    }
+  ],
+  "link.maps-loading": [
+    {
+      "type": 0,
+      "value": "आपके माइंडमैप लोड हो रहे हैं"
+    }
+  ],
+  "link.maps-more": [
+    {
+      "type": 1,
+      "value": "total"
+    },
+    {
+      "type": 0,
+      "value": " में से "
+    },
+    {
+      "type": 1,
+      "value": "count"
+    },
+    {
+      "type": 0,
+      "value": " दिखाए जा रहे हैं। बाकी खोजकर पाएँ।"
+    }
+  ],
+  "link.maps-no-match": [
+    {
+      "type": 0,
+      "value": "किसी माइंडमैप के शीर्षक में यह नहीं है।"
+    }
+  ],
+  "link.maps-none": [
+    {
+      "type": 0,
+      "value": "लिंक करने के लिए आपके पास कोई और माइंडमैप नहीं है।"
+    }
+  ],
+  "link.maps-search": [
+    {
+      "type": 0,
+      "value": "अपने माइंडमैप खोजें"
+    }
+  ],
+  "link.open-map": [
+    {
+      "type": 0,
+      "value": "लिंक किया गया माइंडमैप नए टैब में खोलें"
+    }
+  ],
   "link.placeholder": [
     {
       "type": 0,
@@ -733,6 +1157,16 @@
       "value": "संक्षिप्त करें"
     }
   ],
+  "outline-editor.due": [
+    {
+      "type": 0,
+      "value": "नियत तिथि: "
+    },
+    {
+      "type": 1,
+      "value": "date"
+    }
+  ],
   "outline-editor.expand": [
     {
       "type": 0,
@@ -749,6 +1183,12 @@
     {
       "type": 0,
       "value": "लिंक है"
+    }
+  ],
+  "outline-editor.has-map-link": [
+    {
+      "type": 0,
+      "value": "माइंडमैप का लिंक है"
     }
   ],
   "outline-editor.hint-enter": [
@@ -823,6 +1263,16 @@
     {
       "type": 0,
       "value": "नोट खोलें"
+    }
+  ],
+  "outline-editor.overdue": [
+    {
+      "type": 0,
+      "value": "समय सीमा पार: "
+    },
+    {
+      "type": 1,
+      "value": "date"
     }
   ],
   "outline-editor.placeholder": [
@@ -1029,6 +1479,52 @@
     {
       "type": 0,
       "value": "रेखांकित"
+    }
+  ],
+  "save-status.automatic": [
+    {
+      "type": 0,
+      "value": "बदलाव अपने आप सहेजे जाते हैं"
+    }
+  ],
+  "save-status.failed": [
+    {
+      "type": 0,
+      "value": "सहेजा नहीं गया, फिर से कोशिश हो रही है"
+    }
+  ],
+  "save-status.keep-open": [
+    {
+      "type": 0,
+      "value": "आपके पिछले बदलाव केवल इस पेज पर हैं। इसे खुला रखें।"
+    }
+  ],
+  "save-status.refused": [
+    {
+      "type": 0,
+      "value": "मैप सहेजा नहीं जा सकता: "
+    },
+    {
+      "type": 1,
+      "value": "reason"
+    }
+  ],
+  "save-status.saved": [
+    {
+      "type": 0,
+      "value": "सहेजा गया"
+    }
+  ],
+  "save-status.saving": [
+    {
+      "type": 0,
+      "value": "सहेजा जा रहा है…"
+    }
+  ],
+  "save-status.stopped": [
+    {
+      "type": 0,
+      "value": "सहेजा नहीं गया"
     }
   ],
   "shortcut-help-pane.action": [
@@ -1373,12 +1869,6 @@
       "value": "पुनः करें"
     }
   ],
-  "shortcut-help-pane.save-changes": [
-    {
-      "type": 0,
-      "value": "परिवर्तन सहेजें"
-    }
-  ],
   "shortcut-help-pane.select-all-topics": [
     {
       "type": 0,
@@ -1395,6 +1885,12 @@
     {
       "type": 0,
       "value": "माउस क्लिक"
+    }
+  ],
+  "shortcut-help-pane.toggle-task": [
+    {
+      "type": 0,
+      "value": "विषय को कार्य बनाएँ, या कार्य हटाएँ"
     }
   ],
   "shortcut-help-pane.undo": [
@@ -1425,6 +1921,52 @@
     {
       "type": 0,
       "value": "व्हील से ज़ूम इन/आउट करें"
+    }
+  ],
+  "task-editor.close": [
+    {
+      "type": 0,
+      "value": "बंद करें"
+    }
+  ],
+  "task-editor.derived": [
+    {
+      "type": 0,
+      "value": "इसकी प्रगति इसके उपविषयों से निकाली जाती है।"
+    }
+  ],
+  "task-editor.due-date": [
+    {
+      "type": 0,
+      "value": "नियत तिथि"
+    }
+  ],
+  "task-editor.is-task": [
+    {
+      "type": 0,
+      "value": "कार्य"
+    }
+  ],
+  "task-editor.priority": [
+    {
+      "type": 0,
+      "value": "प्राथमिकता"
+    }
+  ],
+  "task-editor.priority-value": [
+    {
+      "type": 0,
+      "value": "प्राथमिकता "
+    },
+    {
+      "type": 1,
+      "value": "value"
+    }
+  ],
+  "task-editor.progress": [
+    {
+      "type": 0,
+      "value": "प्रगति"
     }
   ],
   "theme-editor.accept": [
@@ -1765,6 +2307,12 @@
       "value": "मैप में खोजें"
     }
   ],
+  "visualization-toolbar.tooltip-hide-completed": [
+    {
+      "type": 0,
+      "value": "पूर्ण विषय छिपाएँ"
+    }
+  ],
   "visualization-toolbar.tooltip-keyboard": [
     {
       "type": 0,
@@ -1775,6 +2323,12 @@
     {
       "type": 0,
       "value": "प्रस्तुत करें"
+    }
+  ],
+  "visualization-toolbar.tooltip-show-completed": [
+    {
+      "type": 0,
+      "value": "पूर्ण विषय दिखाएँ"
     }
   ],
   "visualization-toolbar.tooltip-switch-to-dark": [

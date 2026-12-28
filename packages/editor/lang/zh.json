@@ -26,14 +26,8 @@
   "appbar.tooltip-print": {
     "defaultMessage": "打印"
   },
-  "appbar.tooltip-publish": {
-    "defaultMessage": "发布"
-  },
   "appbar.tooltip-redo": {
     "defaultMessage": "重做"
-  },
-  "appbar.tooltip-save": {
-    "defaultMessage": "保存"
   },
   "appbar.tooltip-shared": {
     "defaultMessage": "协作分享"
@@ -46,6 +40,63 @@
   },
   "appbar.tooltip-undo": {
     "defaultMessage": "撤销"
+  },
+  "editor-tour.add-topics.description": {
+    "defaultMessage": "选中一个主题后，按 Tab 添加子主题，按 Enter 添加同级主题。使用方向键在主题之间移动，拖动主题即可移动它。"
+  },
+  "editor-tour.add-topics.title": {
+    "defaultMessage": "添加您的想法"
+  },
+  "editor-tour.central-topic.description": {
+    "defaultMessage": "每张导图都从这个主题展开。选中它并直接输入即可重命名，或双击来编辑文字。"
+  },
+  "editor-tour.central-topic.title": {
+    "defaultMessage": "您的中心想法"
+  },
+  "editor-tour.close": {
+    "defaultMessage": "关闭导览"
+  },
+  "editor-tour.done": {
+    "defaultMessage": "完成"
+  },
+  "editor-tour.export.description": {
+    "defaultMessage": "将导图下载为图片或 PDF、文本或 Markdown 文档，或其他思维导图工具可以打开的格式。"
+  },
+  "editor-tour.export.title": {
+    "defaultMessage": "导出您的导图"
+  },
+  "editor-tour.formatting.description": {
+    "defaultMessage": "更改所选主题的颜色、形状和字体，并添加图标、图片、笔记、链接和关系。"
+  },
+  "editor-tour.formatting.title": {
+    "defaultMessage": "设置主题样式"
+  },
+  "editor-tour.layout.description": {
+    "defaultMessage": "将导图显示为心智图、树形或列表。您可以随时切换，主题保持不变。"
+  },
+  "editor-tour.layout.title": {
+    "defaultMessage": "选择布局"
+  },
+  "editor-tour.next": {
+    "defaultMessage": "下一步"
+  },
+  "editor-tour.previous": {
+    "defaultMessage": "上一步"
+  },
+  "editor-tour.progress": {
+    "defaultMessage": "{current} / {total}"
+  },
+  "editor-tour.share.description": {
+    "defaultMessage": "邀请他人查看或编辑您的导图，或让任何拥有链接的人查看。旁边的按钮还可以打印导图。"
+  },
+  "editor-tour.share.title": {
+    "defaultMessage": "分享您的导图"
+  },
+  "editor-tour.visualization.description": {
+    "defaultMessage": "缩放、查找主题、展开或折叠分支，并以幻灯片形式演示导图。键盘按钮列出了所有快捷键。"
+  },
+  "editor-tour.visualization.title": {
+    "defaultMessage": "浏览您的导图"
   },
   "editor.try-welcome": {
     "defaultMessage": "这个编辑区域展示了一些思维导图编辑器的功能！"
@@ -266,9 +317,6 @@
   "shortcut-help-pane.redo": {
     "defaultMessage": "重做编辑"
   },
-  "shortcut-help-pane.save-changes": {
-    "defaultMessage": "保存更改"
-  },
   "shortcut-help-pane.select-all-topics": {
     "defaultMessage": "选择所有主题"
   },
@@ -328,6 +376,9 @@
   },
   "editor-panel.tooltip-relationship-style": {
     "defaultMessage": "关系样式"
+  },
+  "editor-panel.tooltip-task": {
+    "defaultMessage": "任务"
   },
   "editor-panel.tooltip-unified-styling": {
     "defaultMessage": "主题和连接样式"
@@ -722,8 +773,32 @@
   "shortcut-help-pane.zoom-wheel": {
     "defaultMessage": "用滚轮放大或缩小"
   },
+  "task-editor.close": {
+    "defaultMessage": "关闭"
+  },
+  "task-editor.derived": {
+    "defaultMessage": "其进度由子主题计算得出。"
+  },
+  "task-editor.due-date": {
+    "defaultMessage": "截止日期"
+  },
+  "task-editor.is-task": {
+    "defaultMessage": "任务"
+  },
+  "task-editor.priority": {
+    "defaultMessage": "优先级"
+  },
+  "task-editor.priority-value": {
+    "defaultMessage": "优先级 {value}"
+  },
+  "task-editor.progress": {
+    "defaultMessage": "进度"
+  },
   "visualization-toolbar.tooltip-find-in-map": {
     "defaultMessage": "在导图中查找"
+  },
+  "visualization-toolbar.tooltip-hide-completed": {
+    "defaultMessage": "隐藏已完成的主题"
   },
   "find-in-map.placeholder": {
     "defaultMessage": "查找主题..."
@@ -755,6 +830,9 @@
   "outline-editor.collapse": {
     "defaultMessage": "折叠"
   },
+  "outline-editor.due": {
+    "defaultMessage": "截止日期：{date}"
+  },
   "outline-editor.expand": {
     "defaultMessage": "展开"
   },
@@ -778,6 +856,9 @@
   },
   "outline-editor.open-note": {
     "defaultMessage": "打开笔记"
+  },
+  "outline-editor.overdue": {
+    "defaultMessage": "已逾期：{date}"
   },
   "outline-editor.placeholder": {
     "defaultMessage": "输入主题"
@@ -865,5 +946,143 @@
   },
   "visualization-toolbar.tooltip-present": {
     "defaultMessage": "演示"
+  },
+  "visualization-toolbar.tooltip-show-completed": {
+    "defaultMessage": "显示已完成的主题"
+  },
+  "shortcut-help-pane.toggle-task": {
+    "defaultMessage": "将主题设为任务，或取消任务"
+  },
+  "collaboration.joined": {
+    "defaultMessage": "{name} 已加入"
+  },
+  "collaboration.left": {
+    "defaultMessage": "{name} 已离开"
+  },
+  "collaboration.joined-together": {
+    "defaultMessage": "{count, plural, other {# 人已加入}}"
+  },
+  "collaboration.left-together": {
+    "defaultMessage": "{count, plural, other {# 人已离开}}"
+  },
+  "collaboration.you": {
+    "defaultMessage": "{name}（您）"
+  },
+  "collaboration.editing": {
+    "defaultMessage": "正在编辑"
+  },
+  "collaboration.viewing": {
+    "defaultMessage": "正在查看"
+  },
+  "collaboration.people": {
+    "defaultMessage": "此导图中的人员"
+  },
+  "collaboration.show-everybody": {
+    "defaultMessage": "显示所有人"
+  },
+  "collaboration.outdated-by": {
+    "defaultMessage": "{name} 正在编辑。您最近的更改未保存。"
+  },
+  "collaboration.outdated-viewer": {
+    "defaultMessage": "您现在只能查看此脑图。您最近的更改未保存。"
+  },
+  "collaboration.outdated": {
+    "defaultMessage": "其他人更改了导图。您最近的更改未保存。"
+  },
+  "collaboration.load-latest": {
+    "defaultMessage": "加载最新版本"
+  },
+  "collaboration.became-editor": {
+    "defaultMessage": "没有其他人在编辑，您现在可以编辑此脑图。"
+  },
+  "collaboration.nobody": {
+    "defaultMessage": "没有人在编辑"
+  },
+  "collaboration.left-wait": {
+    "defaultMessage": "{name} 已离开。如果对方没有回来，您几秒后即可编辑。"
+  },
+  "collaboration.is-editing-wait": {
+    "defaultMessage": "{name} 正在编辑。同一时间只能有一人编辑，对方离开后您即可编辑。"
+  },
+  "collaboration.is-editing-view": {
+    "defaultMessage": "{name} 正在编辑。更改会即时显示在这里。"
+  },
+  "collaboration.start-editing": {
+    "defaultMessage": "开始编辑"
+  },
+  "link.kinds": {
+    "defaultMessage": "链接到"
+  },
+  "link.kind-url": {
+    "defaultMessage": "网址"
+  },
+  "link.kind-map": {
+    "defaultMessage": "思维导图"
+  },
+  "link.maps-loading": {
+    "defaultMessage": "正在加载您的思维导图"
+  },
+  "link.maps-failed": {
+    "defaultMessage": "无法加载您的思维导图。请稍后重试。"
+  },
+  "link.maps-none": {
+    "defaultMessage": "您没有其他可链接的思维导图。"
+  },
+  "link.maps-no-match": {
+    "defaultMessage": "没有标题匹配的思维导图。"
+  },
+  "link.maps-list": {
+    "defaultMessage": "您的思维导图"
+  },
+  "link.maps-more": {
+    "defaultMessage": "显示 {count} / {total}。搜索以查找其余导图。"
+  },
+  "link.maps-search": {
+    "defaultMessage": "搜索您的思维导图"
+  },
+  "link.open-map": {
+    "defaultMessage": "在新标签页中打开链接的思维导图"
+  },
+  "outline-editor.has-map-link": {
+    "defaultMessage": "有指向思维导图的链接"
+  },
+  "save-status.saved": {
+    "defaultMessage": "已保存"
+  },
+  "save-status.saving": {
+    "defaultMessage": "正在保存…"
+  },
+  "save-status.failed": {
+    "defaultMessage": "未保存，正在重试"
+  },
+  "save-status.stopped": {
+    "defaultMessage": "未保存"
+  },
+  "save-status.keep-open": {
+    "defaultMessage": "您最近的更改仅在此页面上，请不要关闭。"
+  },
+  "save-status.automatic": {
+    "defaultMessage": "更改会自动保存"
+  },
+  "collaboration.viewing-shared": {
+    "defaultMessage": "您可以查看此导图。更改会实时显示在这里。"
+  },
+  "collaboration.change-undone": {
+    "defaultMessage": "您最近的更改已撤销：其他人正在更改导图的同一部分。"
+  },
+  "collaboration.change-too-large": {
+    "defaultMessage": "您最近的更改已撤销：其他人打开此导图时，该更改过大。"
+  },
+  "appbar.title-not-renamed": {
+    "defaultMessage": "无法重命名脑图。请稍后重试。"
+  },
+  "collaboration.change-not-allowed": {
+    "defaultMessage": "您最近的更改已撤销：导图中不允许包含该内容。"
+  },
+  "collaboration.change-not-permitted": {
+    "defaultMessage": "您最近的更改已撤销：您已无法编辑此导图。"
+  },
+  "save-status.refused": {
+    "defaultMessage": "无法保存导图：{reason}"
   }
 }

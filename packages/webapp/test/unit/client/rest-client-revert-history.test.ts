@@ -24,7 +24,7 @@ describe('RestClient.revertHistory', () => {
     const post = jest.fn(() => Promise.resolve({ data: null }));
     (client as unknown as { axios: { post: typeof post } }).axios.post = post;
 
-    await client.revertHistory(12, 34);
+    await client.revertHistory('12', 34);
 
     expect(post).toHaveBeenCalledWith('http://api.test/api/restful/maps/12/history/34', null, {
       headers: { 'Content-Type': 'text/plain' },

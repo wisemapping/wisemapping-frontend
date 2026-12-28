@@ -110,7 +110,7 @@ describe('logCriticalError', () => {
     logCriticalError('Map failed', {
       errorInfo: { msg: 'Gone', status: 410, fields: { name: 'x' } },
       context: {
-        mapId: 5,
+        mapId: '5',
         isPublic: true,
         email: 'me@x.y',
         userName: 'Ana',
@@ -124,7 +124,7 @@ describe('logCriticalError', () => {
     expect(reportedJson()).toEqual({
       errorInfo: { msg: 'Gone', status: 410 },
       context: {
-        mapId: 5,
+        mapId: '5',
         isPublic: true,
         email: '[redacted]',
         userName: '[redacted]',

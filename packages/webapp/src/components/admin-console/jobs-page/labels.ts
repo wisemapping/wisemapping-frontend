@@ -1,0 +1,178 @@
+/*
+ *    Copyright [2007-2025] [wisemapping]
+ *
+ *   Licensed under WiseMapping Public License, Version 1.0 (the "License").
+ *   It is basically the Apache License, Version 2.0 (the "License") plus the
+ *   "powered by wisemapping" text requirement on every single page;
+ *   you may obtain a copy of the license at
+ *
+ *       https://github.com/wisemapping/wisemapping-open-source/blob/main/LICENSE.md
+ *
+ *   Unless required by applicable law or agreed to in writing, software
+ *   distributed under the License is distributed on an "AS IS" BASIS,
+ *   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ *   See the License for the specific language governing permissions and
+ *   limitations under the License.
+ */
+
+import type { IntlShape } from 'react-intl';
+import type { AdminJobRun } from '../../../classes/client/admin-client';
+
+// The backend names the jobs, statuses and triggers with codes; one added there later shows as is.
+
+export const jobName = (intl: IntlShape, jobId: string): string => {
+  switch (jobId) {
+    case 'spam-detection':
+      return intl.formatMessage({
+        id: 'admin.jobs.name.spam-detection',
+        defaultMessage: 'Spam detection',
+      });
+    case 'spam-user-suspension':
+      return intl.formatMessage({
+        id: 'admin.jobs.name.spam-user-suspension',
+        defaultMessage: 'Suspension of spam accounts',
+      });
+    case 'inactive-user-suspension':
+      return intl.formatMessage({
+        id: 'admin.jobs.name.inactive-user-suspension',
+        defaultMessage: 'Suspension of inactive accounts',
+      });
+    case 'inactive-mindmap-migration':
+      return intl.formatMessage({
+        id: 'admin.jobs.name.inactive-mindmap-migration',
+        defaultMessage: 'Archive of inactive maps',
+      });
+    case 'history-cleanup':
+      return intl.formatMessage({
+        id: 'admin.jobs.name.history-cleanup',
+        defaultMessage: 'History cleanup',
+      });
+    default:
+      return jobId;
+  }
+};
+
+export const jobDescription = (intl: IntlShape, jobId: string): string => {
+  switch (jobId) {
+    case 'spam-detection':
+      return intl.formatMessage({
+        id: 'admin.jobs.description.spam-detection',
+        defaultMessage: 'Checks the public maps not checked yet and marks the ones that are spam.',
+      });
+    case 'spam-user-suspension':
+      return intl.formatMessage({
+        id: 'admin.jobs.description.spam-user-suspension',
+        defaultMessage:
+          'Suspends the recent accounts with several spam maps, or with mostly spam among their public ones.',
+      });
+    case 'inactive-user-suspension':
+      return intl.formatMessage({
+        id: 'admin.jobs.description.inactive-user-suspension',
+        defaultMessage: 'Suspends the accounts not used for years.',
+      });
+    case 'inactive-mindmap-migration':
+      return intl.formatMessage({
+        id: 'admin.jobs.description.inactive-mindmap-migration',
+        defaultMessage: 'Moves the maps of the accounts suspended for inactivity to the archive.',
+      });
+    case 'history-cleanup':
+      return intl.formatMessage({
+        id: 'admin.jobs.description.history-cleanup',
+        defaultMessage: 'Deletes old versions from the history of the maps.',
+      });
+    default:
+      return '';
+  }
+};
+
+/** What a run did, or why it failed. */
+export const runResult = (intl: IntlShape, run: AdminJobRun): string => {
+  if (run.errorMessage) {
+    return run.errorMessage;
+  }
+  if (run.itemsChanged === undefined) {
+    return '';
+  }
+  const changed = intl.formatNumber(run.itemsChanged);
+  const processed = intl.formatNumber(run.itemsProcessed ?? 0);
+  switch (run.jobId) {
+    case 'spam-detection':
+      return intl.formatMessage(
+        {
+          id: 'admin.jobs.result.spam-detection',
+          defaultMessage: 'Marked as spam: {changed}. Maps checked: {processed}.',
+        },
+        { changed, processed },
+      );
+    case 'spam-user-suspension':
+      return intl.formatMessage(
+        {
+          id: 'admin.jobs.result.spam-user-suspension',
+          defaultMessage: 'Accounts suspended: {changed}',
+        },
+        { changed },
+      );
+    case 'inactive-user-suspension':
+      return intl.formatMessage(
+        {
+          id: 'admin.jobs.result.inactive-user-suspension',
+          defaultMessage: 'Accounts suspended: {changed}. Accounts checked: {processed}.',
+        },
+        { changed, processed },
+      );
+    case 'inactive-mindmap-migration':
+      return intl.formatMessage(
+        {
+          id: 'admin.jobs.result.inactive-mindmap-migration',
+          defaultMessage: 'Maps archived: {changed}. Accounts checked: {processed}.',
+        },
+        { changed, processed },
+      );
+    case 'history-cleanup':
+      return intl.formatMessage(
+        { id: 'admin.jobs.result.history-cleanup', defaultMessage: 'Versions deleted: {changed}' },
+        { changed },
+      );
+    default:
+      return changed;
+  }
+};
+
+export const statusLabel = (intl: IntlShape, status: AdminJobRun['status']): string => {
+  switch (status) {
+    case 'QUEUED':
+      return intl.formatMessage({ id: 'admin.jobs.status.queued', defaultMessage: 'Waiting' });
+    case 'RUNNING':
+      return intl.formatMessage({ id: 'admin.jobs.status.running', defaultMessage: 'Running' });
+    case 'SUCCEEDED':
+      return intl.formatMessage({ id: 'admin.jobs.status.succeeded', defaultMessage: 'Finished' });
+    case 'FAILED':
+      return intl.formatMessage({ id: 'admin.jobs.status.failed', defaultMessage: 'Failed' });
+    case 'INTERRUPTED':
+      return intl.formatMessage({
+        id: 'admin.jobs.status.interrupted',
+        defaultMessage: 'Interrupted',
+      });
+    default:
+      return status;
+  }
+};
+
+export const triggerLabel = (intl: IntlShape, trigger: AdminJobRun['trigger']): string => {
+  switch (trigger) {
+    case 'SCHEDULE':
+      return intl.formatMessage({ id: 'admin.jobs.trigger.schedule', defaultMessage: 'Schedule' });
+    case 'STARTUP':
+      return intl.formatMessage({
+        id: 'admin.jobs.trigger.startup',
+        defaultMessage: 'Server start',
+      });
+    case 'MANUAL':
+      return intl.formatMessage({
+        id: 'admin.jobs.trigger.manual',
+        defaultMessage: 'Administrator',
+      });
+    default:
+      return trigger;
+  }
+};

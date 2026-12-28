@@ -24,6 +24,7 @@ import Mindmap from '../model/Mindmap';
 import type NodeModel from '../model/NodeModel';
 import NoteModel from '../model/NoteModel';
 import FeatureModelFactory from '../model/FeatureModelFactory';
+import { addPriority, addTask } from '../model/taskProgress';
 import { StrokeStyle } from '../model/RelationshipModel';
 import type { TopicShapeType } from '../model/INodeModel';
 import type INodeModel from '../model/INodeModel';
@@ -45,8 +46,10 @@ interface MindManagerTopic {
   notesHtml?: string | undefined;
   hyperlink?: string;
   icons: string[];
-  // The WiseMapping task progress icon (task_0 ... task_100) of the TaskPercentage.
-  progressIcon?: string | undefined;
+  // The TaskPercentage: the topic is a task.
+  progress?: number | undefined;
+  // The TaskPriority (Prio1): of the task, or an icon when the topic is not one.
+  priority?: string | undefined;
   fillColor?: string | undefined;
   lineColor?: string | undefined;
   shape?: TopicShapeType | undefined;
@@ -348,7 +351,14 @@ class MindManagerImporter extends Importer {
       node.setBorderColor(borderColor);
     }
 
-    topic.icons.forEach((icon) => {
+    if (topic.progress !== undefined) {
+      addTask(node, topic.progress);
+    }
+    const { priority } = topic;
+    const ofTask =
+      priority !== undefined && addPriority(node, Number(priority.replace(/^Prio/, '')));
+    const icons = priority === undefined || ofTask ? topic.icons : [...topic.icons, priority];
+    icons.forEach((icon) => {
       const emojiIcon = MindManagerImporter.mapMindManagerIconToEmojiIcon(icon);
       if (emojiIcon) {
         node.addFeature(FeatureModelFactory.createModel('eicon', { id: emojiIcon }));
@@ -356,9 +366,6 @@ class MindManagerImporter extends Importer {
         console.warn(`MindManager icon '${icon}' has no emoji: it is not imported.`);
       }
     });
-    if (topic.progressIcon) {
-      node.addFeature(FeatureModelFactory.createModel('icon', { id: topic.progressIcon }));
-    }
 
     if (topic.notesHtml) {
       const note = new NoteModel({ text: topic.notesHtml });
@@ -653,11 +660,9 @@ class MindManagerImporter extends Importer {
       }
     });
     const task = this.findChildByTagName(topicElement, 'Task');
-    const priority = task?.getAttribute('TaskPriority');
-    if (priority) {
-      topic.icons.push(priority.replace(MINDJET_URN, ''));
-    }
-    topic.progressIcon = MindManagerImporter.progressIcon(
+    topic.priority =
+      MindManagerImporter.attr(task, 'TaskPriority')?.replace(MINDJET_URN, '') || undefined;
+    topic.progress = MindManagerImporter.progressOf(
       MindManagerImporter.attr(task, 'TaskPercentage'),
     );
 
@@ -719,17 +724,10 @@ class MindManagerImporter extends Importer {
     return topic;
   }
 
-  /**
-   * The task progress icon closest to a TaskPercentage (0 to 100): task_0, task_25, task_50,
-   * task_75 or task_100. Undefined if there is no percentage.
-   */
-  private static progressIcon(percentage: string | undefined): string | undefined {
+  /** The progress of a TaskPercentage (0 to 100). Undefined if there is no percentage. */
+  private static progressOf(percentage: string | undefined): number | undefined {
     const value = percentage?.trim() ? Number(percentage) : NaN;
-    if (!Number.isFinite(value)) {
-      return undefined;
-    }
-    const quarter = Math.round(Math.min(100, Math.max(0, value)) / 25) * 25;
-    return `task_${quarter}`;
+    return Number.isFinite(value) ? value : undefined;
   }
 
   /**

@@ -24,8 +24,8 @@ import Client from '../../../src/classes/client';
 import { appLogger } from '../../../src/utils/logger';
 
 describe('MapInfoImpl', () => {
-  const build = (client: Partial<Client>, starred?: boolean, id = 4) =>
-    new MapInfoImpl(id, client as Client, 'Title', 'Ana Li', true, 'Locked by Bo', 1.5, starred);
+  const build = (client: Partial<Client>, starred?: boolean, id = '4') =>
+    new MapInfoImpl(id, client as Client, 'Title', 'Ana Li', 1.5, starred);
 
   it('exposes the map details it was built with', () => {
     const info = build({});
@@ -33,15 +33,7 @@ describe('MapInfoImpl', () => {
     expect(info.getId()).toBe('4');
     expect(info.getTitle()).toBe('Title');
     expect(info.getCreatorFullName()).toBe('Ana Li');
-    expect(info.isLocked()).toBe(true);
-    expect(info.getLockedMessage()).toBe('Locked by Bo');
     expect(info.getZoom()).toBe(1.5);
-  });
-
-  it('reports no locked message when there is none', () => {
-    const info = new MapInfoImpl(1, {} as Client, 't', 'c', false, undefined, 1);
-
-    expect(info.getLockedMessage()).toBe('');
   });
 
   it('isStarred answers the known value, or false when unknown', async () => {
@@ -64,7 +56,7 @@ describe('MapInfoImpl', () => {
 
     await info.updateStarred(true);
 
-    expect(updateStarred).toHaveBeenCalledWith(4, true);
+    expect(updateStarred).toHaveBeenCalledWith('4', true);
     await expect(info.isStarred()).resolves.toBe(true);
   });
 
@@ -74,7 +66,7 @@ describe('MapInfoImpl', () => {
 
     await info.updateTitle('  New title  ');
 
-    expect(renameMap).toHaveBeenCalledWith(4, { title: 'New title' });
+    expect(renameMap).toHaveBeenCalledWith('4', { title: 'New title' });
     expect(info.getTitle()).toBe('New title');
   });
 
@@ -89,9 +81,9 @@ describe('MapInfoImpl', () => {
 
   it('updateTitle refuses an invalid map id', async () => {
     const renameMap = jest.fn();
-    const info = build({ renameMap }, undefined, Number.NaN);
+    const info = build({ renameMap }, undefined, '');
 
-    await expect(info.updateTitle('x')).rejects.toThrow('Invalid map ID: NaN');
+    await expect(info.updateTitle('x')).rejects.toThrow('Invalid map ID: ');
     expect(renameMap).not.toHaveBeenCalled();
   });
 
@@ -99,19 +91,14 @@ describe('MapInfoImpl', () => {
     const info = build({}, false);
 
     info.updateMetadata({});
-    expect(info.isLocked()).toBe(true);
     expect(info.getZoom()).toBe(1.5);
 
     info.updateMetadata({
-      locked: false,
-      lockedMsg: '',
       zoom: 0.5,
       starred: true,
       creatorFullName: 'Bo',
     });
 
-    expect(info.isLocked()).toBe(false);
-    expect(info.getLockedMessage()).toBe('');
     expect(info.getZoom()).toBe(0.5);
     expect(info.getCreatorFullName()).toBe('Bo');
     await expect(info.isStarred()).resolves.toBe(true);

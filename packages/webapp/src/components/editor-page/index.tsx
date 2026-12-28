@@ -15,7 +15,7 @@
  *   See the License for the specific language governing permissions and
  *   limitations under the License.
  */
-import React, { useCallback, use, useEffect, useState, Suspense, useRef } from 'react';
+import React, { useCallback, use, useEffect, useMemo, useState, Suspense, useRef } from 'react';
 import Editor, { useEditor, EditorLoadingSkeleton } from '@wisemapping/editor';
 import type { EditorOptions } from '@wisemapping/editor';
 
@@ -27,16 +27,18 @@ import {
 } from '@wisemapping/editor';
 import type { PersistenceError, MapInfo } from '@wisemapping/editor';
 import type { EditorRenderMode } from '@wisemapping/mindplot';
-import { IntlProvider } from 'react-intl';
+import { createIntl, IntlProvider } from 'react-intl';
 import AppI18n, { Locales } from '../../classes/app-i18n';
 import { useLocaleMessages } from '../../classes/app-i18n/messages';
 import { useFetchAccount } from '../../classes/middleware';
 import { trackPageView } from '../../utils/analytics';
 import { getMapNodeDeepLink } from '../../utils/map-urls';
 import { useTheme as useMuiTheme } from '@mui/material/styles';
+import { buildMapLinks } from '../../classes/map-links';
 import MapInfoImpl from '../../classes/editor-map-info';
 import AppConfig from '../../classes/app-config';
 import exampleMap from '../../classes/client/mock-client/example-map.wxml';
+import { whenSaved } from '../../classes/when-saved';
 import JwtTokenConfig from '../../classes/jwt-token-config';
 import { useLoaderData, useNavigation, useSearchParams } from 'react-router';
 import { EditorMetadata, PageModeType } from './loader';
@@ -48,32 +50,46 @@ import SessionExpiredDialog from '../common-page/session-expired-dialog';
 import type { EditorConfiguration } from '@wisemapping/editor';
 import { createThemeVariantStorage } from '../../services/createThemeVariantStorage';
 import type { ActionType } from '../maps-page/action-chooser';
+import { isTourPending, markTourDone } from '../../classes/guided-tour';
+import LeavingProgress, { useLeavingProgress } from './leaving-progress';
+import SharedEditorPage, { type SharedMap } from './SharedEditorPage';
+import { buildWelcomeMap } from './welcomeMap';
 
 const buildPersistenceManagerForEditor = (
   mode: EditorRenderMode,
   setSessionExpired: (value: boolean) => void,
-  hid?: number,
+  hid: number | undefined,
+  mapVersion: string | undefined,
+  onSaveRefused: () => void,
+  welcomeMap: () => string,
 ): PersistenceManager => {
+  // The try page has its own map: nothing is asked of the API, and nothing is saved.
+  if (mode === 'showcase') {
+    return new MockPersistenceManager(welcomeMap());
+  }
   let result: PersistenceManager;
   if (AppConfig.isRestClient()) {
     const baseUrl = AppConfig.getApiBaseUrl();
 
-    // Fetch Token ...
-    const token = JwtTokenConfig.retreiveToken();
+    // Read at each save: the user may have signed in again. After signing out, what is still to be
+    // saved goes with the last one.
+    let lastToken: string | undefined;
+    const readToken = () => (lastToken = JwtTokenConfig.retreiveToken() ?? lastToken);
+    const token = readToken();
     if (mode === 'edition-owner' || mode === 'edition-editor') {
       // Fetch JWT token ...
 
       result = new RESTPersistenceManager({
         documentUrl: `${baseUrl}/api/restful/maps/{id}/document`,
         revertUrl: `${baseUrl}/api/restful/maps/{id}/history/latest`,
-        lockUrl: `${baseUrl}/api/restful/maps/{id}/lock`,
-        jwt: token,
+        jwt: readToken,
+        mapVersion,
       });
     } else {
       result = new LocalStorageManager(
         `${baseUrl}/api/restful/maps/{id}/${
           hid ? `${hid}/` : ''
-        }document/xml${mode === 'showcase' || mode === 'viewonly-public' ? '-pub' : ''}`,
+        }document/xml${mode === 'viewonly-public' ? '-pub' : ''}`,
         true,
         token,
       );
@@ -83,6 +99,8 @@ const buildPersistenceManagerForEditor = (
     result.addErrorHandler((error: PersistenceError) => {
       if (error.errorType === 'auth') {
         setSessionExpired(true);
+      } else if (error.errorType === 'conflict') {
+        onSaveRefused();
       }
     });
   } else {
@@ -92,7 +110,7 @@ const buildPersistenceManagerForEditor = (
 };
 
 export type EditorPropsType = {
-  mapId: number;
+  mapId: string;
   hid?: number | undefined;
   pageMode: PageModeType;
   zoom?: number | undefined;
@@ -109,6 +127,18 @@ const EditorPage = (props: EditorPropsType): React.ReactElement => {
   if (navigation.state === 'loading' || !editorMetadata) {
     return <EditorLoadingSkeleton />;
   }
+  // Whoever the map is shared with edits it, or views it, next to the rest. A visitor of a public
+  // map does not see them, nor do the pages that only show the map.
+  const { editorMode } = editorMetadata;
+  if (AppConfig.isRestClient() && !props.hid && editorMode.startsWith('edition-')) {
+    return (
+      <SharedEditorPage key={props.mapId} mapId={props.mapId} editorMetadata={editorMetadata}>
+        {(metadata, shared) => (
+          <LoadedEditorPage {...props} editorMetadata={metadata} shared={shared} />
+        )}
+      </SharedEditorPage>
+    );
+  }
   return <LoadedEditorPage {...props} editorMetadata={editorMetadata} />;
 };
 
@@ -118,12 +148,24 @@ const LoadedEditorPage = ({
   zoom,
   hid,
   editorMetadata,
-}: EditorPropsType & { editorMetadata: EditorMetadata }): React.ReactElement => {
+  shared,
+}: EditorPropsType & {
+  editorMetadata: EditorMetadata;
+  shared?: SharedMap;
+}): React.ReactElement => {
   const [activeDialog, setActiveDialog] = useState<ActionType>();
   const [sessionExpired, setSessionExpired] = useState<boolean>(false);
-  const mapInfoRef = useRef<MapInfoImpl | undefined>(undefined);
+  const ownMapInfoRef = useRef<MapInfoImpl | undefined>(undefined);
+  const mapInfoRef = shared?.mapInfoRef ?? ownMapInfoRef;
 
   const account = useFetchAccount();
+  // The editor's tour, for a new user's first map: undefined until it is finished or closed.
+  const [tourOpen, setTourOpen] = useState<boolean>();
+  const showTour = pageMode === 'edit' && (tourOpen ?? isTourPending('editor', account));
+  const handleTourEnd = useCallback(() => {
+    markTourDone('editor');
+    setTourOpen(false);
+  }, []);
   const userLocale = AppI18n.getUserLocale(account?.locale);
   const intlLocale = useLocaleMessages(userLocale.code);
   const theme = useMuiTheme(); // Get MUI theme object
@@ -138,6 +180,14 @@ const LoadedEditorPage = ({
   const getDeepLink = useCallback(
     (nodeId: number): string => getMapNodeDeepLink(mapId, nodeId),
     [mapId],
+  );
+
+  // Only someone who can edit the map links its topics.
+  const { editorMode } = editorMetadata;
+  const canEdit = editorMode === 'edition-owner' || editorMode === 'edition-editor';
+  const mapLinks = useMemo(
+    () => (canEdit ? buildMapLinks(mapId, client) : undefined),
+    [canEdit, mapId, client],
   );
 
   // If zoom has been define, overwrite the stored value.
@@ -185,24 +235,31 @@ const LoadedEditorPage = ({
     editorMetadata.editorMode,
     setSessionExpired,
     hid,
+    // Otherwise the version is told with the map, when it is downloaded.
+    editorMetadata.bootstrapXML !== undefined ? editorMetadata.mapMetadata.version : undefined,
+    () => shared?.session.saveRefused(shared.copy.generation),
+    () =>
+      buildWelcomeMap(
+        createIntl({
+          locale: intlLocale.locale,
+          defaultLocale: Locales.EN.code,
+          messages: intlLocale.messages,
+        }),
+      ),
   );
 
   const existingMapInfo = mapInfoRef.current;
-  if (!existingMapInfo || existingMapInfo.getId() !== mapId.toString()) {
+  if (!existingMapInfo || existingMapInfo.getId() !== mapId) {
     mapInfoRef.current = new MapInfoImpl(
       mapId,
       client,
       editorMetadata.mapMetadata.title,
       editorMetadata.mapMetadata.creatorFullName,
-      editorMetadata.mapMetadata.isLocked,
-      editorMetadata.mapMetadata.isLockedBy,
       editorMetadata.zoom,
       editorMetadata.mapMetadata.starred,
     );
   } else {
     existingMapInfo.updateMetadata({
-      locked: editorMetadata.mapMetadata.isLocked,
-      lockedMsg: editorMetadata.mapMetadata.isLockedBy,
       zoom: editorMetadata.zoom,
       starred: editorMetadata.mapMetadata.starred,
       creatorFullName: editorMetadata.mapMetadata.creatorFullName,
@@ -215,6 +272,50 @@ const LoadedEditorPage = ({
     options: editorOptions,
     persistenceManager: persistence,
   });
+
+  // The session follows the map through its model, and an opened again map shows what it did.
+  const { model } = editorConfig;
+  const session = shared?.session;
+  const [viewToRestore] = useState(shared?.copy.view);
+  useEffect(() => {
+    if (!session || !model) {
+      return undefined;
+    }
+    const designer = model.getDesigner();
+    const onLoaded = () => {
+      if (viewToRestore) {
+        designer.restoreView(viewToRestore);
+      }
+      session.mapLoaded();
+    };
+    session.setModel(model);
+    designer.addEvent('loadSuccess', onLoaded);
+    return () => {
+      designer.removeEvent('loadSuccess', onLoaded);
+      session.setModel(undefined);
+    };
+  }, [session, model, viewToRestore]);
+
+  const { isSlow, showProgress } = useLeavingProgress();
+  /** Saves the map, and frees it for the rest. It does not keep the user long. */
+  const closeMap = (): Promise<void> =>
+    showProgress(session?.close() ?? model?.flushPendingChangesOnce() ?? Promise.resolve());
+
+  // An opened again map keeps the view of the address (the outline, a slide), which the editor
+  // updates on its own.
+  const handleAction = async (action: ActionType): Promise<void> => {
+    // The list of maps is another page load: the map is saved, and freed for the rest, before it.
+    if (action === 'back') {
+      await closeMap();
+    }
+    setActiveDialog(action);
+  };
+
+  const opensAgain = (shared?.copy.generation ?? 1) > 1;
+  const initialSearchParams = useMemo(
+    () => (opensAgain ? new URLSearchParams(window.location.search) : searchParams),
+    [opensAgain, searchParams],
+  );
 
   const mapTitle = mapInfo.getTitle();
   useEffect(() => {
@@ -233,7 +334,7 @@ const LoadedEditorPage = ({
         <PublicMapSEO
           mapTitle={mapInfo?.getTitle() || 'Mind Map'}
           mapCreator={mapInfo?.getCreatorFullName()}
-          mapId={mapId.toString()}
+          mapId={mapId}
         />
       ) : (
         <SEOHead
@@ -241,22 +342,32 @@ const LoadedEditorPage = ({
           description={`Edit and collaborate on "${mapInfo?.getTitle() || 'Mind Map'}" using WiseMapping's powerful mind mapping editor.`}
           keywords={`mind map, ${mapInfo?.getTitle() || 'mind map'}, editing, collaboration, visual thinking`}
           canonicalUrl={`/c/maps/${mapId}/edit`}
+          robots="noindex"
         />
       )}
-      <SessionExpiredDialog open={sessionExpired} />
+      <SessionExpiredDialog
+        open={sessionExpired}
+        // Whoever edits may have changes that are only here.
+        {...(canEdit && { onClose: () => setSessionExpired(false) })}
+      />
+      <LeavingProgress open={isSlow} />
       <Editor
         config={editorConfig}
-        onAction={setActiveDialog}
+        onAction={handleAction}
         theme={theme}
         themeVariantStorage={createThemeVariantStorage()}
-        initialSearchParams={searchParams}
+        initialSearchParams={initialSearchParams}
+        collaboration={shared?.collaboration}
         getDeepLink={getDeepLink}
+        mapLinks={mapLinks}
+        showTour={showTour}
+        onTourEnd={handleTourEnd}
         accountConfiguration={
           // Prevent load on non-authenticated.
           editorOptions.mode !== 'showcase' ? (
             <Suspense fallback={<></>}>
               <IntlProvider locale={intlLocale.locale} messages={intlLocale.messages}>
-                <AccountMenu />
+                <AccountMenu beforeLogout={closeMap} />
               </IntlProvider>
             </Suspense>
           ) : (
@@ -276,6 +387,7 @@ const LoadedEditorPage = ({
               editorConfig.model?.isMapLoadded() ? editorConfig.model.getDesigner() : undefined
             }
             beforeRevert={async () => editorConfig.model?.stopSaving()}
+            {...(model && canEdit && { beforePrint: () => whenSaved(model) })}
           />
         </Suspense>
       )}

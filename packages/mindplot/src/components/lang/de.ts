@@ -20,8 +20,9 @@ import type { LocaleMessages } from './en';
 
 const DE: LocaleMessages = {
   LOADING: 'Lädt ...',
-  SAVING: 'Speichern ...',
-  SAVE_COMPLETE: 'Speichern abgeschlossen',
+  TOPIC_IN_USE: '{name} arbeitet gerade an diesem Thema. Versuche es danach noch einmal.',
+  UNDO_NOT_POSSIBLE:
+    'Diese Änderung kann nicht rückgängig gemacht werden: Jemand anderes hat dasselbe inzwischen geändert.',
   ZOOM_IN_ERROR: 'Zoom zu hoch.',
   ZOOM_ERROR: 'Es kann nicht weiter vergrößert bzw. verkleinert werden.',
   ONLY_ONE_TOPIC_MUST_BE_SELECTED:
@@ -52,7 +53,12 @@ const DE: LocaleMessages = {
   PLUS_TOOLTIP_CREATE_CHILD: 'Kind-Thema erstellen',
   PLUS_TOOLTIP_CREATE_SIBLING: 'Geschwister-Thema erstellen',
   LINK: 'Verknüpfung',
+  MAP_LINK: 'Mindmap',
   NOTE: 'Notiz',
+  TASK_PRIORITY: 'Priorität',
+  TASK_DUE: 'Fällig',
+  TASK_OVERDUE: 'Überfällig',
+  TASK_PROGRESS_IS_DERIVED: 'Der Fortschritt dieses Themas wird aus seinen Unterthemen berechnet.',
 };
 
 export default DE;

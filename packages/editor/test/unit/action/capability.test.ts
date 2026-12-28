@@ -42,10 +42,8 @@ const ACTIONS: ActionType[] = [
   'undo-changes',
   'redo-changes',
   'history',
-  'save',
   'print',
   'export',
-  'publish',
   'share',
   'info',
   'account',
@@ -61,29 +59,18 @@ const ACTIONS: ActionType[] = [
   'presentation',
 ];
 
-/** Actions the locked-map rule suppresses regardless of render mode. */
-const LOCKED_SUPPRESSED: ActionType[] = [
-  'save',
-  'keyboard-shortcuts',
-  'edition-toolbar',
-  'publish',
-  'redo-changes',
-  'undo-changes',
-];
-
 /**
  * Characterization test for the render-mode capability matrix.
  *
  * `isHidden` is the only gate the editor chrome consults, and it is driven by a
  * 19-action x 8-mode table of exclusion lists. The table is easy to edit and
  * impossible to review by eye, so this pins the full cross-product: every
- * (action, mode, platform, locked) combination is asserted, which is what makes
+ * (action, mode, platform) combination is asserted, which is what makes
  * restructuring the table safe.
  *
  * The expectation is derived from the table's shape -- hidden when the mode is
- * listed for the platform, plus the locked-map override -- not copied from the
- * implementation's control flow, so a behavioural change in either shows up
- * here as a failure rather than passing by construction.
+ * listed for the platform -- not copied from the implementation's control flow,
+ * so a behavioural change in either shows up here as a failure rather than passing by construction.
  */
 describe('Capability.isHidden', () => {
   afterEach(() => {
@@ -93,17 +80,17 @@ describe('Capability.isHidden', () => {
   describe('platform detection', () => {
     it('reports desktop for a desktop user agent', () => {
       setUserAgent(DESKTOP_UA);
-      expect(new Capability('edition-owner', false).isMobile).toBe(false);
+      expect(new Capability('edition-owner').isMobile).toBe(false);
     });
 
     it('reports mobile for a phone user agent', () => {
       setUserAgent(MOBILE_UA);
-      expect(new Capability('edition-owner', false).isMobile).toBe(true);
+      expect(new Capability('edition-owner').isMobile).toBe(true);
     });
 
     it('is captured once at construction, so later UA changes are ignored', () => {
       setUserAgent(DESKTOP_UA);
-      const capability = new Capability('edition-owner', false);
+      const capability = new Capability('edition-owner');
       setUserAgent(MOBILE_UA);
       // Documents a real limitation: a rotated tablet or resized window never
       // re-evaluates this. Any move to a media query must update this test.
@@ -113,15 +100,13 @@ describe('Capability.isHidden', () => {
 
   describe('owner editing a map (the fullest capability set)', () => {
     const visible = (action: ActionType): boolean =>
-      !new Capability('edition-owner', false).isHidden(action);
+      !new Capability('edition-owner').isHidden(action);
 
     it.each([
       'undo-changes',
       'redo-changes',
-      'save',
       'print',
       'export',
-      'publish',
       'share',
       'info',
       'account',
@@ -144,13 +129,11 @@ describe('Capability.isHidden', () => {
 
   describe('public read-only view', () => {
     const hidden = (action: ActionType): boolean =>
-      new Capability('viewonly-public', false).isHidden(action);
+      new Capability('viewonly-public').isHidden(action);
 
     it.each([
       'undo-changes',
       'redo-changes',
-      'save',
-      'publish',
       'share',
       'edition-toolbar',
       'keyboard-shortcuts',
@@ -181,38 +164,23 @@ describe('Capability.isHidden', () => {
   describe('try page (showcase)', () => {
     it('offers the outline on a desktop', () => {
       setUserAgent(DESKTOP_UA);
-      expect(new Capability('showcase', false).isHidden('outline-view')).toBe(false);
+      expect(new Capability('showcase').isHidden('outline-view')).toBe(false);
     });
 
     it('but not on a phone', () => {
       setUserAgent(MOBILE_UA);
-      expect(new Capability('showcase', false).isHidden('outline-view')).toBe(true);
+      expect(new Capability('showcase').isHidden('outline-view')).toBe(true);
     });
   });
 
-  describe('locked map', () => {
-    it.each(LOCKED_SUPPRESSED)('hides %s even for an owner', (action) => {
-      expect(new Capability('edition-owner', true).isHidden(action)).toBe(true);
-    });
-
-    it('leaves every other action exactly as the unlocked owner has it', () => {
-      const locked = new Capability('edition-owner', true);
-      const unlocked = new Capability('edition-owner', false);
-      ACTIONS.filter((a) => !LOCKED_SUPPRESSED.includes(a)).forEach((action) => {
-        expect(locked.isHidden(action)).toBe(unlocked.isHidden(action));
-      });
-    });
-
-    it('never un-hides something the render mode already hid', () => {
-      MODES.forEach((mode) => {
-        const locked = new Capability(mode, true);
-        const unlocked = new Capability(mode, false);
-        ACTIONS.forEach((action) => {
-          if (unlocked.isHidden(action)) {
-            expect(locked.isHidden(action)).toBe(true);
-          }
-        });
-      });
+  it('saves only the maps that are edited, whatever the device', () => {
+    [DESKTOP_UA, MOBILE_UA].forEach((ua) => {
+      setUserAgent(ua);
+      expect(MODES.filter((mode) => new Capability(mode).savesMap())).toEqual([
+        'edition-owner',
+        'edition-editor',
+        'desktop',
+      ]);
     });
   });
 
@@ -220,16 +188,13 @@ describe('Capability.isHidden', () => {
     it.each([
       ['desktop', DESKTOP_UA],
       ['mobile', MOBILE_UA],
-    ])('presents in every mode on %s, on a locked map too', (_label, ua) => {
+    ])('presents in every mode on %s', (_label, ua) => {
       setUserAgent(ua);
       MODES.forEach((mode) => {
-        [false, true].forEach((isLocked) => {
-          expect({
-            mode,
-            isLocked,
-            hidden: new Capability(mode, isLocked).isHidden('presentation'),
-          }).toEqual({ mode, isLocked, hidden: false });
-        });
+        expect({
+          mode,
+          hidden: new Capability(mode).isHidden('presentation'),
+        }).toEqual({ mode, hidden: false });
       });
     });
   });
@@ -240,16 +205,7 @@ describe('Capability.isHidden', () => {
     const HIDDEN_DESKTOP: Partial<Record<ActionType, EditorRenderMode[]>> = {
       'redo-changes': ['viewonly-public', 'viewonly-private', 'edition-viewer'],
       'undo-changes': ['viewonly-public', 'viewonly-private', 'edition-viewer'],
-      save: ['showcase', 'viewonly-public', 'viewonly-private', 'edition-viewer'],
       print: ['showcase', 'desktop'],
-      publish: [
-        'showcase',
-        'viewonly-public',
-        'viewonly-private',
-        'edition-viewer',
-        'edition-editor',
-        'desktop',
-      ],
       share: [
         'showcase',
         'viewonly-public',
@@ -285,15 +241,6 @@ describe('Capability.isHidden', () => {
 
     const HIDDEN_MOBILE_EXTRA: Partial<Record<ActionType, EditorRenderMode[]>> = {
       print: [
-        'viewonly-public',
-        'viewonly-private',
-        'showcase',
-        'edition-viewer',
-        'edition-editor',
-        'edition-owner',
-        'desktop',
-      ],
-      publish: [
         'viewonly-public',
         'viewonly-private',
         'showcase',
@@ -385,11 +332,7 @@ describe('Capability.isHidden', () => {
       action: ActionType,
       mode: EditorRenderMode,
       isMobile: boolean,
-      isLocked: boolean,
     ): boolean => {
-      if (isLocked && LOCKED_SUPPRESSED.includes(action)) {
-        return true;
-      }
       if (HIDDEN_DESKTOP[action]?.includes(mode)) {
         return true;
       }
@@ -401,16 +344,13 @@ describe('Capability.isHidden', () => {
       ['mobile', MOBILE_UA, true],
     ] as [string, string, boolean][])('matches the table on %s', (_label, ua, isMobile) => {
       setUserAgent(ua);
-      [false, true].forEach((isLocked) => {
-        MODES.forEach((mode) => {
-          const capability = new Capability(mode, isLocked);
-          ACTIONS.forEach((action) => {
-            expect({ action, mode, isLocked, hidden: capability.isHidden(action) }).toEqual({
-              action,
-              mode,
-              isLocked,
-              hidden: expectedHidden(action, mode, isMobile, isLocked),
-            });
+      MODES.forEach((mode) => {
+        const capability = new Capability(mode);
+        ACTIONS.forEach((action) => {
+          expect({ action, mode, hidden: capability.isHidden(action) }).toEqual({
+            action,
+            mode,
+            hidden: expectedHidden(action, mode, isMobile),
           });
         });
       });

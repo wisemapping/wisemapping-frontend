@@ -17,6 +17,7 @@
  */
 
 import MockClient from '../../../src/classes/client/mock-client';
+import { mockMapId } from '../../../src/classes/client/mock-map-id';
 import JwtTokenConfig from '../../../src/classes/jwt-token-config';
 import { appLogger } from '../../../src/utils/logger';
 
@@ -48,27 +49,35 @@ describe('MockClient maps', () => {
     const maps = await client.fetchAllMaps();
 
     expect(maps).toHaveLength(50);
-    expect(maps[0]).toMatchObject({ id: 1, title: 'El Mapa', starred: true, role: 'owner' });
+    expect(maps[0]).toMatchObject({
+      id: mockMapId(1),
+      title: 'El Mapa',
+      starred: true,
+      role: 'owner',
+    });
     expect(new Set(maps.map((m) => m.role))).toEqual(new Set(['owner', 'editor', 'viewer']));
   });
 
   it('fetchMapInfo returns a known map', async () => {
-    await expect(client.fetchMapInfo(2)).resolves.toMatchObject({ title: 'My New Project' });
+    await expect(client.fetchMapInfo(mockMapId(2))).resolves.toMatchObject({
+      title: 'My New Project',
+    });
   });
 
   // It used to throw synchronously, so `client.fetchMapInfo(id).catch(...)` never saw the error.
   it('fetchMapInfo rejects for an unknown map', async () => {
-    await expect(client.fetchMapInfo(9999)).rejects.toThrow('Map could not be found 9999');
+    await expect(client.fetchMapInfo(mockMapId(9999))).rejects.toThrow(
+      `Map could not be found ${mockMapId(9999)}`,
+    );
   });
 
   it('fetchMapMetadata returns metadata, with a map document when asked', async () => {
-    const plain = await client.fetchMapMetadata(5);
-    expect(plain).toMatchObject({ id: 5, isLocked: false, role: 'owner' });
+    const plain = await client.fetchMapMetadata(mockMapId(5));
+    expect(plain).toMatchObject({ id: mockMapId(5), role: 'owner' });
     expect(plain.xml).toBeUndefined();
 
-    const withXml = await client.fetchMapMetadata(5, true);
-    expect(withXml.xml).toContain('<map name="5"');
-    expect(withXml.xml).toContain('Mock Map 5');
+    const withXml = await client.fetchMapMetadata(mockMapId(5), true);
+    expect(withXml.xml).toContain(`Mock Map ${mockMapId(5)}`);
   });
 
   it('createMap adds an owned map that is then listed', async () => {
@@ -87,52 +96,55 @@ describe('MockClient maps', () => {
   });
 
   it('renameMap changes title and description', async () => {
-    const before = (await client.fetchAllMaps()).find((m) => m.id === 2)?.description;
-    await client.renameMap(1, { title: 'Renamed', description: 'New desc' });
-    await client.renameMap(2, { title: 'Renamed 2' });
+    const before = (await client.fetchAllMaps()).find((m) => m.id === mockMapId(2))?.description;
+    await client.renameMap(mockMapId(1), { title: 'Renamed', description: 'New desc' });
+    await client.renameMap(mockMapId(2), { title: 'Renamed 2' });
 
     let maps = await client.fetchAllMaps();
-    expect(maps.find((m) => m.id === 1)).toMatchObject({
+    expect(maps.find((m) => m.id === mockMapId(1))).toMatchObject({
       title: 'Renamed',
       description: 'New desc',
     });
     // Without a description, as the editor renames, the description is kept.
     expect(before).toBeTruthy();
-    expect(maps.find((m) => m.id === 2)).toMatchObject({ title: 'Renamed 2', description: before });
+    expect(maps.find((m) => m.id === mockMapId(2))).toMatchObject({
+      title: 'Renamed 2',
+      description: before,
+    });
 
-    await client.renameMap(2, { title: 'Renamed again', description: '' });
+    await client.renameMap(mockMapId(2), { title: 'Renamed again', description: '' });
     maps = await client.fetchAllMaps();
-    expect(maps.find((m) => m.id === 2)?.description).toBe('');
+    expect(maps.find((m) => m.id === mockMapId(2))?.description).toBe('');
   });
 
   it('renameMap rejects a title that is already taken', async () => {
-    await expect(client.renameMap(2, { title: 'El Mapa' })).rejects.toMatchObject({
+    await expect(client.renameMap(mockMapId(2), { title: 'El Mapa' })).rejects.toMatchObject({
       msg: 'Map already exists ...El Mapa',
     });
   });
 
   it('duplicateMap adds a copy, and rejects a taken title', async () => {
-    const id = await client.duplicateMap(1, { title: 'Copy', description: 'Copied' });
+    const id = await client.duplicateMap(mockMapId(1), { title: 'Copy', description: 'Copied' });
 
     const maps = await client.fetchAllMaps();
     expect(maps.find((m) => m.id === id)).toMatchObject({ title: 'Copy', description: 'Copied' });
 
-    await expect(client.duplicateMap(1, { title: 'Copy' })).rejects.toMatchObject({
+    await expect(client.duplicateMap(mockMapId(1), { title: 'Copy' })).rejects.toMatchObject({
       msg: 'Maps name must be unique:Copy',
     });
   });
 
   // It used to store String(undefined), so the copy showed the literal text "undefined".
   it('duplicateMap leaves the description empty when none is given', async () => {
-    const id = await client.duplicateMap(1, { title: 'Bare copy' });
+    const id = await client.duplicateMap(mockMapId(1), { title: 'Bare copy' });
 
     const maps = await client.fetchAllMaps();
     expect(maps.find((m) => m.id === id)?.description).toBe('');
   });
 
   it('deleteMap and deleteMaps remove maps', async () => {
-    await client.deleteMap(1);
-    await client.deleteMaps([2, 11]);
+    await client.deleteMap(mockMapId(1));
+    await client.deleteMaps([mockMapId(2), mockMapId(11)]);
 
     const ids = (await client.fetchAllMaps()).map((m) => m.id);
     expect(ids).not.toEqual(expect.arrayContaining([1]));
@@ -142,20 +154,20 @@ describe('MockClient maps', () => {
   });
 
   it('updateStarred and updateMapToPublic change the flags', async () => {
-    await client.updateStarred(2, true);
-    await client.updateMapToPublic(2, true);
-    await client.updateMapToPublic(9999, true);
+    await client.updateStarred(mockMapId(2), true);
+    await client.updateMapToPublic(mockMapId(2), true);
+    await client.updateMapToPublic(mockMapId(9999), true);
 
-    const map = (await client.fetchAllMaps()).find((m) => m.id === 2);
+    const map = (await client.fetchAllMaps()).find((m) => m.id === mockMapId(2));
     expect(map).toMatchObject({ starred: true, public: true });
   });
 
   it('updateStarred rejects for an unknown map', async () => {
-    await expect(client.updateStarred(9999, true)).rejects.toBeUndefined();
+    await expect(client.updateStarred(mockMapId(9999), true)).rejects.toBeUndefined();
   });
 
   it('fetchHistory returns the change list and revertHistory succeeds', async () => {
-    const history = await client.fetchHistory(1);
+    const history = await client.fetchHistory(mockMapId(1));
 
     expect(history).toHaveLength(7);
     expect(history[0]).toEqual({
@@ -163,11 +175,11 @@ describe('MockClient maps', () => {
       lastModificationBy: 'Paulo',
       lastModificationTime: '2008-06-02T00:00:00Z',
     });
-    await expect(client.revertHistory(1, 2)).resolves.toBeUndefined();
+    await expect(client.revertHistory(mockMapId(1), 2)).resolves.toBeUndefined();
   });
 
   it('importMap returns a map id', async () => {
-    await expect(client.importMap({ title: 'Imported' })).resolves.toBe(10);
+    await expect(client.importMap({ title: 'Imported' })).resolves.toBe(mockMapId(10));
   });
 });
 
@@ -194,24 +206,24 @@ describe('MockClient labels', () => {
   });
 
   it('addLabelToMap and deleteLabelFromMap round-trip a label on a map', async () => {
-    await client.addLabelToMap(3, 1);
-    expect((await client.fetchAllMaps()).find((m) => m.id === 1)?.labels).toEqual([
+    await client.addLabelToMap(3, mockMapId(1));
+    expect((await client.fetchAllMaps()).find((m) => m.id === mockMapId(1))?.labels).toEqual([
       { id: 3, title: 'label 3', color: 'red' },
     ]);
 
-    await client.deleteLabelFromMap(3, 1);
-    expect((await client.fetchAllMaps()).find((m) => m.id === 1)?.labels).toEqual([]);
+    await client.deleteLabelFromMap(3, mockMapId(1));
+    expect((await client.fetchAllMaps()).find((m) => m.id === mockMapId(1))?.labels).toEqual([]);
   });
 
   it('label operations reject unknown labels or maps', async () => {
-    await expect(client.addLabelToMap(99, 1)).rejects.toEqual({
+    await expect(client.addLabelToMap(99, mockMapId(1))).rejects.toEqual({
       msg: 'unable to find label with id 99',
     });
-    await expect(client.addLabelToMap(1, 9999)).rejects.toEqual({
-      msg: 'unable to find map with id 9999',
+    await expect(client.addLabelToMap(1, mockMapId(9999))).rejects.toEqual({
+      msg: `unable to find map with id ${mockMapId(9999)}`,
     });
-    await expect(client.deleteLabelFromMap(1, 9999)).rejects.toEqual({
-      msg: 'unable to find map with id 9999',
+    await expect(client.deleteLabelFromMap(1, mockMapId(9999))).rejects.toEqual({
+      msg: `unable to find map with id ${mockMapId(9999)}`,
     });
   });
 
@@ -226,7 +238,7 @@ describe('MockClient labels', () => {
 
 describe('MockClient sharing', () => {
   it('starts every map with three collaborators', async () => {
-    const perms = await client.fetchMapPermissions(1);
+    const perms = await client.fetchMapPermissions(mockMapId(1));
 
     expect(perms.map((p) => [p.email, p.role])).toEqual([
       ['pepe@example.com', 'editor'],
@@ -236,20 +248,22 @@ describe('MockClient sharing', () => {
   });
 
   it('adds and removes collaborators', async () => {
-    await client.fetchMapPermissions(1);
-    await client.addMapPermissions(1, 'welcome', [{ email: 'new@x.y', role: 'viewer' }]);
-    await client.deleteMapPermission(1, 'pepe@example.com');
+    await client.fetchMapPermissions(mockMapId(1));
+    await client.addMapPermissions(mockMapId(1), 'welcome', [{ email: 'new@x.y', role: 'viewer' }]);
+    await client.deleteMapPermission(mockMapId(1), 'pepe@example.com');
 
-    const emails = (await client.fetchMapPermissions(1)).map((p) => p.email);
+    const emails = (await client.fetchMapPermissions(mockMapId(1))).map((p) => p.email);
     expect(emails).toEqual(['pepe2@example.com', 'pepe3@example.com', 'new@x.y']);
   });
 
   it('adding or removing on a fresh map starts from an empty list', async () => {
-    await client.deleteMapPermission(7, 'nobody@x.y');
-    expect(await client.fetchMapPermissions(7)).toEqual([]);
+    await client.deleteMapPermission(mockMapId(7), 'nobody@x.y');
+    expect(await client.fetchMapPermissions(mockMapId(7))).toEqual([]);
 
-    await client.addMapPermissions(8, '', [{ email: 'a@x.y', role: 'editor' }]);
-    expect(await client.fetchMapPermissions(8)).toEqual([{ email: 'a@x.y', role: 'editor' }]);
+    await client.addMapPermissions(mockMapId(8), '', [{ email: 'a@x.y', role: 'editor' }]);
+    expect(await client.fetchMapPermissions(mockMapId(8))).toEqual([
+      { email: 'a@x.y', role: 'editor' },
+    ]);
   });
 });
 

@@ -44,6 +44,9 @@ export interface Removable {
 interface Icon extends Removable {
   setGroup(group: IconGroup): void;
 
+  /** How wide it is in the group, whose icons are ImageIcon.SIZE high; as much when not given. */
+  getWidth?(): number;
+
   getModel(): FeatureModel;
 }
 

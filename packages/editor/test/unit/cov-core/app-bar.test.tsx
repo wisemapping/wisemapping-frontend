@@ -27,6 +27,7 @@ import { $notify } from '@wisemapping/mindplot';
 import AppBar from '../../../src/components/app-bar';
 import Capability from '../../../src/classes/action/capability';
 import type Editor from '../../../src/classes/model/editor';
+import type { SaveState } from '../../../src/classes/model/editor';
 import type MapInfo from '../../../src/classes/model/map-info';
 import { trackAppBarAction } from '../../../src/utils/analytics';
 import { createThemeStorage, Providers } from './helpers';
@@ -63,13 +64,26 @@ const createModel = (options: { loaded?: boolean; designerThrows?: boolean } = {
     changeTheme: jest.fn(),
     changeLayout: jest.fn(),
   };
+  let saveState: SaveState = 'saved';
+  let saveProblem: string | undefined;
+  const saveListeners = new Set<() => void>();
   const model = {
     isMapLoadded: () => state.loaded,
     getDesigner: () => {
       if (options.designerThrows) throw new Error('not built');
       return designer;
     },
-    save: jest.fn((): Promise<void> => Promise.resolve()),
+    getSaveState: () => saveState,
+    getSaveProblem: () => saveProblem,
+    subscribeSaveState: (listener: () => void) => {
+      saveListeners.add(listener);
+      return () => saveListeners.delete(listener);
+    },
+    setSaveState: (next: SaveState, problem?: string) => {
+      saveState = next;
+      saveProblem = problem;
+      saveListeners.forEach((listener) => listener());
+    },
   };
   const fire = (type: string, payload?: unknown) =>
     act(() => {
@@ -86,8 +100,6 @@ const createMapInfo = (overrides: Partial<Record<keyof MapInfo, unknown>> = {}) 
     updateStarred: jest.fn(() => Promise.resolve()),
     updateTitle: jest.fn(() => Promise.resolve()),
     getCreatorFullName: () => 'Ada',
-    isLocked: () => false,
-    getLockedMessage: () => '',
     getZoom: () => 1,
     getId: () => '1',
     ...overrides,
@@ -103,14 +115,13 @@ const renderAppBar = (
     model?: Editor | undefined;
     mapInfo?: MapInfo;
     accountConfig?: React.ReactElement;
-    locked?: boolean;
     storage?: ReturnType<typeof createThemeStorage>;
   } = {},
 ) => {
   const onAction = jest.fn();
   const model = 'model' in props ? props.model : createModel().model;
   const mapInfo = props.mapInfo ?? createMapInfo();
-  const capability = new Capability(props.mode ?? 'edition-owner', props.locked ?? false);
+  const capability = new Capability(props.mode ?? 'edition-owner');
   const storage = props.storage ?? createThemeStorage();
   const view = render(
     <Providers storage={storage}>
@@ -141,7 +152,6 @@ describe('AppBar actions', () => {
     ['Changes History', 'history', 'history'],
     ['Print', 'print', 'print'],
     ['Export', 'export', 'export'],
-    ['Publish', 'publish', 'publish'],
     ['Share', 'share', 'share'],
   ])('dispatches %s to the host as %p', async (label, action, tracked) => {
     const { onAction } = renderAppBar();
@@ -167,37 +177,37 @@ describe('AppBar actions', () => {
     expect(trackAppBarAction).toHaveBeenCalledWith('redo');
   });
 
-  it('saves with a history entry right away, and coalesces quick repeats', () => {
-    jest.useFakeTimers();
+  it('tells whether the map is saved, with no button to save it', () => {
     const { model, raw } = createModel();
     renderAppBar({ model });
-
-    fireEvent.click(button('Save (Ctrl+S)'));
-    expect(raw.save).toHaveBeenCalledTimes(1);
-    expect(raw.save).toHaveBeenCalledWith(true);
-
-    fireEvent.click(button('Save (Ctrl+S)'));
-    fireEvent.click(button('Save (Ctrl+S)'));
-    expect(raw.save).toHaveBeenCalledTimes(1);
-
-    act(() => {
-      jest.advanceTimersByTime(5000);
-    });
-    expect(raw.save).toHaveBeenCalledTimes(2);
+    expect(screen.queryByRole('button', { name: /^Save/ })).not.toBeInTheDocument();
+    const status = screen.getByTestId('save-status');
+    const alert = screen.getByRole('alert');
+    expect(status).toHaveTextContent('Saved');
+    expect(status).not.toHaveAttribute('tabindex');
+    expect(alert).toBeEmptyDOMElement();
+    act(() => raw.setSaveState('saving'));
+    expect(status).toHaveTextContent('Saving…');
+    act(() => raw.setSaveState('failed'));
+    expect(alert).toHaveTextContent(
+      'Not saved, retrying. Your last changes are only on this page.',
+    );
+    expect(status).toHaveAttribute('tabindex', '0');
+    act(() => raw.setSaveState('stopped'));
+    expect(alert).toHaveTextContent('Not saved. Your last changes are only on this page.');
+    expect($notify).not.toHaveBeenCalled();
+    act(() => raw.setSaveState('saved'));
+    expect(alert).toBeEmptyDOMElement();
   });
 
-  it('logs a failed save', async () => {
-    const error = jest.spyOn(console, 'error').mockImplementation(() => undefined);
+  it('tells why the server does not take the map', () => {
     const { model, raw } = createModel();
-    raw.save.mockImplementation(() => Promise.reject(new Error('offline')));
     renderAppBar({ model });
-
-    fireEvent.click(button('Save (Ctrl+S)'));
-
-    await waitFor(() =>
-      expect(error).toHaveBeenCalledWith('Save failed from app bar:', expect.any(Error)),
-    );
-    error.mockRestore();
+    act(() => raw.setSaveState('stopped', 'The note is too long.'));
+    const reason = 'The map can not be saved: The note is too long.';
+    expect($notify).toHaveBeenCalledTimes(1);
+    expect($notify).toHaveBeenCalledWith(reason);
+    expect(screen.getByRole('alert')).toHaveTextContent(reason);
   });
 
   it('toggles the theme', () => {
@@ -238,7 +248,6 @@ describe('AppBar per capability', () => {
     renderAppBar({ mode: 'edition-owner' });
     [
       'Undo (Ctrl+Z)',
-      'Save (Ctrl+S)',
       'Information',
       'Changes History',
       'Starred',
@@ -246,7 +255,6 @@ describe('AppBar per capability', () => {
       'Change Layout',
       'Print',
       'Export',
-      'Publish',
       'Share for Collaboration',
     ].forEach((name) => expect(button(name)).toBeInTheDocument());
     expect(queryButton('Sign Up')).not.toBeInTheDocument();
@@ -257,12 +265,10 @@ describe('AppBar per capability', () => {
     [
       'Undo (Ctrl+Z)',
       'Redo (Ctrl+Shift + Z)',
-      'Save (Ctrl+S)',
       'Changes History',
       'Starred',
       'Theme',
       'Change Layout',
-      'Publish',
       'Share for Collaboration',
     ].forEach((name) => expect(queryButton(name)).not.toBeInTheDocument());
     expect(button('Export')).toBeInTheDocument();
@@ -272,7 +278,7 @@ describe('AppBar per capability', () => {
     renderAppBar({ mode: 'showcase' });
 
     const signUp = button('Sign Up');
-    expect(queryButton('Save (Ctrl+S)')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('save-status')).not.toBeInTheDocument();
     expect(queryButton('Print')).not.toBeInTheDocument();
 
     const error = jest.spyOn(console, 'error').mockImplementation(() => undefined);
@@ -281,16 +287,8 @@ describe('AppBar per capability', () => {
     expect(trackAppBarAction).toHaveBeenCalledWith('sign_up');
   });
 
-  it('hides saving and publishing on a locked map', () => {
-    renderAppBar({ mode: 'edition-owner', locked: true });
-    expect(queryButton('Save (Ctrl+S)')).not.toBeInTheDocument();
-    expect(queryButton('Publish')).not.toBeInTheDocument();
-    expect(queryButton('Undo (Ctrl+Z)')).not.toBeInTheDocument();
-  });
-
   it('disables map actions until there is a loaded map', () => {
     renderAppBar({ model: undefined });
-    expect(button('Save (Ctrl+S)')).toBeDisabled();
     expect(button('Theme')).toBeDisabled();
     expect(button('Export')).toBeDisabled();
   });
@@ -451,7 +449,7 @@ describe('AppBar title', () => {
 
     await waitFor(() => expect(titleField()).toHaveValue('My Map'));
     expect(error).toHaveBeenCalledWith('Error saving', expect.any(Error));
-    expect($notify).not.toHaveBeenCalled();
+    expect($notify).toHaveBeenCalledWith('The mind map could not be renamed. Try again later.');
     error.mockRestore();
   });
 
@@ -477,7 +475,7 @@ describe('AppBar title', () => {
         <AppBar
           model={model}
           mapInfo={mapInfo}
-          capability={new Capability('edition-editor', false)}
+          capability={new Capability('edition-editor')}
           onAction={jest.fn()}
         />
       </Providers>,
@@ -495,7 +493,7 @@ describe('AppBar title', () => {
         <AppBar
           model={undefined}
           mapInfo={createMapInfo({ getTitle: () => 'Other Map' })}
-          capability={new Capability('edition-owner', false)}
+          capability={new Capability('edition-owner')}
           onAction={jest.fn()}
         />
       </Providers>,

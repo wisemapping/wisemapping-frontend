@@ -17,15 +17,22 @@
  */
 import AppConfig from '../classes/app-config';
 
+/** Absolute URL that opens a map in the editor. */
+const getMapUrl = (mapId: string): string => {
+  // A server that was not told its address sends none: it is the one this page was loaded from.
+  const base = AppConfig.getUiBaseUrl() || window.location.origin;
+  return `${base.replace(/\/+$/, '')}/c/maps/${mapId}/edit`;
+};
+
 /**
  * Absolute URL that opens a map in the editor with a single node revealed and
  * centred -- see `useDeepLinkFocus` in `@wisemapping/editor`.
  *
  * The host comes from the server-supplied UI base URL, the same source the
- * publish dialog uses for its public/embed links.
+ * share dialog uses for its link and embed code.
  */
-const getMapNodeDeepLink = (mapId: number | string, nodeId: number): string =>
-  `${AppConfig.getUiBaseUrl()}/c/maps/${mapId}/edit?node=${nodeId}`;
+const getMapNodeDeepLink = (mapId: string, nodeId: number): string =>
+  `${getMapUrl(mapId)}?node=${nodeId}`;
 
 export default getMapNodeDeepLink;
 export { getMapNodeDeepLink };

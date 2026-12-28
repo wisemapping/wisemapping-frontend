@@ -263,12 +263,6 @@
       "value": "印刷"
     }
   ],
-  "action.publish": [
-    {
-      "type": 0,
-      "value": "公開"
-    }
-  ],
   "action.rename": [
     {
       "type": 0,
@@ -923,16 +917,294 @@
       "value": "すべて"
     }
   ],
-  "admin.lock-status": [
+  "admin.jobs.all": [
     {
       "type": 0,
-      "value": "ロック状態"
+      "value": "すべてのジョブ"
     }
   ],
-  "admin.locked": [
+  "admin.jobs.confirm.title": [
     {
       "type": 0,
-      "value": "ロック"
+      "value": "このジョブを今すぐ実行しますか？"
+    }
+  ],
+  "admin.jobs.description.history-cleanup": [
+    {
+      "type": 0,
+      "value": "マップの履歴から古いバージョンを削除します。"
+    }
+  ],
+  "admin.jobs.description.inactive-mindmap-migration": [
+    {
+      "type": 0,
+      "value": "非アクティブのため停止されたアカウントのマップをアーカイブに移動します。"
+    }
+  ],
+  "admin.jobs.description.inactive-user-suspension": [
+    {
+      "type": 0,
+      "value": "何年も使われていないアカウントを停止します。"
+    }
+  ],
+  "admin.jobs.description.spam-detection": [
+    {
+      "type": 0,
+      "value": "未確認の公開マップを確認し、スパムに印を付けます。"
+    }
+  ],
+  "admin.jobs.description.spam-user-suspension": [
+    {
+      "type": 0,
+      "value": "複数のスパムマップがある、または公開マップの大半がスパムである最近のアカウントを停止します。"
+    }
+  ],
+  "admin.jobs.disabled": [
+    {
+      "type": 0,
+      "value": "無効"
+    }
+  ],
+  "admin.jobs.error": [
+    {
+      "type": 0,
+      "value": "ジョブを読み込めませんでした"
+    }
+  ],
+  "admin.jobs.history": [
+    {
+      "type": 0,
+      "value": "実行履歴"
+    }
+  ],
+  "admin.jobs.name.history-cleanup": [
+    {
+      "type": 0,
+      "value": "履歴の整理"
+    }
+  ],
+  "admin.jobs.name.inactive-mindmap-migration": [
+    {
+      "type": 0,
+      "value": "非アクティブなマップのアーカイブ"
+    }
+  ],
+  "admin.jobs.name.inactive-user-suspension": [
+    {
+      "type": 0,
+      "value": "非アクティブなアカウントの停止"
+    }
+  ],
+  "admin.jobs.name.spam-detection": [
+    {
+      "type": 0,
+      "value": "スパムの検出"
+    }
+  ],
+  "admin.jobs.name.spam-user-suspension": [
+    {
+      "type": 0,
+      "value": "スパムアカウントの停止"
+    }
+  ],
+  "admin.jobs.never": [
+    {
+      "type": 0,
+      "value": "なし"
+    }
+  ],
+  "admin.jobs.no-runs": [
+    {
+      "type": 0,
+      "value": "実行履歴はまだありません"
+    }
+  ],
+  "admin.jobs.result.history-cleanup": [
+    {
+      "type": 0,
+      "value": "削除したバージョン: "
+    },
+    {
+      "type": 1,
+      "value": "changed"
+    }
+  ],
+  "admin.jobs.result.inactive-mindmap-migration": [
+    {
+      "type": 0,
+      "value": "アーカイブしたマップ: "
+    },
+    {
+      "type": 1,
+      "value": "changed"
+    },
+    {
+      "type": 0,
+      "value": "、確認したアカウント: "
+    },
+    {
+      "type": 1,
+      "value": "processed"
+    }
+  ],
+  "admin.jobs.result.inactive-user-suspension": [
+    {
+      "type": 0,
+      "value": "停止したアカウント: "
+    },
+    {
+      "type": 1,
+      "value": "changed"
+    },
+    {
+      "type": 0,
+      "value": "、確認したアカウント: "
+    },
+    {
+      "type": 1,
+      "value": "processed"
+    }
+  ],
+  "admin.jobs.result.spam-detection": [
+    {
+      "type": 0,
+      "value": "スパムと判定: "
+    },
+    {
+      "type": 1,
+      "value": "changed"
+    },
+    {
+      "type": 0,
+      "value": "、確認したマップ: "
+    },
+    {
+      "type": 1,
+      "value": "processed"
+    }
+  ],
+  "admin.jobs.result.spam-user-suspension": [
+    {
+      "type": 0,
+      "value": "停止したアカウント: "
+    },
+    {
+      "type": 1,
+      "value": "changed"
+    }
+  ],
+  "admin.jobs.run-now": [
+    {
+      "type": 0,
+      "value": "今すぐ実行"
+    }
+  ],
+  "admin.jobs.start-error": [
+    {
+      "type": 0,
+      "value": "ジョブを開始できませんでした。すでに実行中の可能性があります。"
+    }
+  ],
+  "admin.jobs.status.failed": [
+    {
+      "type": 0,
+      "value": "失敗"
+    }
+  ],
+  "admin.jobs.status.interrupted": [
+    {
+      "type": 0,
+      "value": "中断"
+    }
+  ],
+  "admin.jobs.status.queued": [
+    {
+      "type": 0,
+      "value": "待機中"
+    }
+  ],
+  "admin.jobs.status.running": [
+    {
+      "type": 0,
+      "value": "実行中"
+    }
+  ],
+  "admin.jobs.status.succeeded": [
+    {
+      "type": 0,
+      "value": "完了"
+    }
+  ],
+  "admin.jobs.table.duration": [
+    {
+      "type": 0,
+      "value": "所要時間"
+    }
+  ],
+  "admin.jobs.table.job": [
+    {
+      "type": 0,
+      "value": "ジョブ"
+    }
+  ],
+  "admin.jobs.table.last-run": [
+    {
+      "type": 0,
+      "value": "前回の実行"
+    }
+  ],
+  "admin.jobs.table.next-run": [
+    {
+      "type": 0,
+      "value": "次回の実行"
+    }
+  ],
+  "admin.jobs.table.result": [
+    {
+      "type": 0,
+      "value": "結果"
+    }
+  ],
+  "admin.jobs.table.started": [
+    {
+      "type": 0,
+      "value": "開始"
+    }
+  ],
+  "admin.jobs.table.status": [
+    {
+      "type": 0,
+      "value": "状態"
+    }
+  ],
+  "admin.jobs.table.trigger": [
+    {
+      "type": 0,
+      "value": "実行者"
+    }
+  ],
+  "admin.jobs.title": [
+    {
+      "type": 0,
+      "value": "スケジュールされたジョブ"
+    }
+  ],
+  "admin.jobs.trigger.manual": [
+    {
+      "type": 0,
+      "value": "管理者"
+    }
+  ],
+  "admin.jobs.trigger.schedule": [
+    {
+      "type": 0,
+      "value": "スケジュール"
+    }
+  ],
+  "admin.jobs.trigger.startup": [
+    {
+      "type": 0,
+      "value": "サーバーの起動"
     }
   ],
   "admin.maps.clean-tooltip": [
@@ -1018,30 +1290,6 @@
     {
       "type": 0,
       "value": "スパム"
-    }
-  ],
-  "admin.maps.locked-by": [
-    {
-      "type": 1,
-      "value": "user"
-    },
-    {
-      "type": 0,
-      "value": " がロック中"
-    }
-  ],
-  "admin.maps.locked-tooltip": [
-    {
-      "type": 0,
-      "value": "現在 "
-    },
-    {
-      "type": 1,
-      "value": "user"
-    },
-    {
-      "type": 0,
-      "value": " が編集中です"
     }
   ],
   "admin.maps.mark-as-not-spam": [
@@ -1264,18 +1512,6 @@
       "value": "タイトル"
     }
   ],
-  "admin.maps.unknown-user": [
-    {
-      "type": 0,
-      "value": "不明なユーザー"
-    }
-  ],
-  "admin.maps.unlocked-tooltip": [
-    {
-      "type": 0,
-      "value": "現在編集されていません"
-    }
-  ],
   "admin.maps.view-xml": [
     {
       "type": 0,
@@ -1344,6 +1580,12 @@
     {
       "type": 0,
       "value": "アカウント"
+    }
+  ],
+  "admin.menu.jobs": [
+    {
+      "type": 0,
+      "value": "ジョブ"
     }
   ],
   "admin.menu.maps": [
@@ -1822,12 +2064,6 @@
       "value": "システム情報"
     }
   ],
-  "admin.unlocked": [
-    {
-      "type": 0,
-      "value": "ロック解除"
-    }
-  ],
   "admin.unsuspend-user": [
     {
       "type": 0,
@@ -2253,6 +2489,12 @@
       "value": "複製"
     }
   ],
+  "editor.leaving": [
+    {
+      "type": 0,
+      "value": "最後の変更を保存しています…"
+    }
+  ],
   "error.contact-support": [
     {
       "type": 0,
@@ -2353,10 +2595,22 @@
       "value": "現在のセッションが期限切れです。ログインして再試行してください。"
     }
   ],
+  "expired.new-tab": [
+    {
+      "type": 0,
+      "value": "新しいタブでログイン"
+    }
+  ],
   "expired.title": [
     {
       "type": 0,
       "value": "セッションが期限切れです"
+    }
+  ],
+  "expired.unsaved": [
+    {
+      "type": 0,
+      "value": "最後の変更はこのページにしかありません。開いたままにしてください。別のタブでログインしてここに戻ると、保存されます。"
     }
   ],
   "export.desc": [
@@ -2575,6 +2829,18 @@
     {
       "type": 0,
       "value": "サポート"
+    }
+  ],
+  "help.take-tour": [
+    {
+      "type": 0,
+      "value": "ツアーを開始"
+    }
+  ],
+  "help.video-tutorial": [
+    {
+      "type": 0,
+      "value": "動画チュートリアル"
     }
   ],
   "history.no-changes": [
@@ -2933,6 +3199,104 @@
       "value": "選択したものにラベルを追加"
     }
   ],
+  "maps-tour.close": [
+    {
+      "type": 0,
+      "value": "ツアーを閉じる"
+    }
+  ],
+  "maps-tour.create.description": [
+    {
+      "type": 0,
+      "value": "ここから新しいマインドマップを作成できます。名前を付けるとエディターで開きます。"
+    }
+  ],
+  "maps-tour.create.title": [
+    {
+      "type": 0,
+      "value": "マップを作成"
+    }
+  ],
+  "maps-tour.done": [
+    {
+      "type": 0,
+      "value": "完了"
+    }
+  ],
+  "maps-tour.filters.description": [
+    {
+      "type": 0,
+      "value": "自分のマップ、お気に入り、共有されたマップ、公開マップだけを表示したり、ラベルで整理したりできます。"
+    }
+  ],
+  "maps-tour.filters.title": [
+    {
+      "type": 0,
+      "value": "マップを探す"
+    }
+  ],
+  "maps-tour.help.description": [
+    {
+      "type": 0,
+      "value": "ここからサポートを利用でき、このツアーもいつでもやり直せます。"
+    }
+  ],
+  "maps-tour.help.title": [
+    {
+      "type": 0,
+      "value": "お困りですか？"
+    }
+  ],
+  "maps-tour.import.description": [
+    {
+      "type": 0,
+      "value": "FreeMind、MindManager、XMind、OPML など、ほかのツールで作成したマップを取り込めます。"
+    }
+  ],
+  "maps-tour.import.title": [
+    {
+      "type": 0,
+      "value": "マップをインポート"
+    }
+  ],
+  "maps-tour.list.description": [
+    {
+      "type": 0,
+      "value": "マップはここに一覧表示されます。開いて編集するか、メニューから共有、複製、ラベル付け、エクスポートができます。"
+    }
+  ],
+  "maps-tour.list.title": [
+    {
+      "type": 0,
+      "value": "マイマップ"
+    }
+  ],
+  "maps-tour.next": [
+    {
+      "type": 0,
+      "value": "次へ"
+    }
+  ],
+  "maps-tour.previous": [
+    {
+      "type": 0,
+      "value": "戻る"
+    }
+  ],
+  "maps-tour.progress": [
+    {
+      "type": 1,
+      "value": "current"
+    },
+    {
+      "type": 0,
+      "value": " / "
+    },
+    {
+      "type": 1,
+      "value": "total"
+    }
+  ],
   "maps.auth-required-default-message": [
     {
       "type": 0,
@@ -3179,54 +3543,6 @@
     {
       "type": 0,
       "value": "サインインの応答にコードもトークンも含まれていませんでした。"
-    }
-  ],
-  "publish.checkbox": [
-    {
-      "type": 0,
-      "value": "公開共有を有効にする"
-    }
-  ],
-  "publish.copied": [
-    {
-      "type": 0,
-      "value": "クリップボードにコピーしました！"
-    }
-  ],
-  "publish.description": [
-    {
-      "type": 0,
-      "value": "マップを公開します。リンクを知っている人は誰でも閲覧できます。"
-    }
-  ],
-  "publish.embedded": [
-    {
-      "type": 0,
-      "value": "埋め込み"
-    }
-  ],
-  "publish.embedded-msg": [
-    {
-      "type": 0,
-      "value": "コードをクリックするとクリップボードにコピーされます："
-    }
-  ],
-  "publish.public-url": [
-    {
-      "type": 0,
-      "value": "公開URL"
-    }
-  ],
-  "publish.public-url-msg": [
-    {
-      "type": 0,
-      "value": "リンクをクリックするとクリップボードにコピーされます："
-    }
-  ],
-  "publish.title": [
-    {
-      "type": 0,
-      "value": "公開"
     }
   ],
   "registation.success-title": [
@@ -3649,6 +3965,36 @@
       "value": "WiseMapping アカウントの新しいパスワードを設定します。"
     }
   ],
+  "share.access-link": [
+    {
+      "type": 0,
+      "value": "リンクを知っている全員"
+    }
+  ],
+  "share.access-link-help": [
+    {
+      "type": 0,
+      "value": "リンクを知っている人は誰でも、ログインせずにマップを閲覧できます。"
+    }
+  ],
+  "share.access-restricted": [
+    {
+      "type": 0,
+      "value": "制限付き"
+    }
+  ],
+  "share.access-restricted-help": [
+    {
+      "type": 0,
+      "value": "アクセスできるユーザーのみがマップを開けます。"
+    }
+  ],
+  "share.access-title": [
+    {
+      "type": 0,
+      "value": "一般的なアクセス"
+    }
+  ],
   "share.add-button": [
     {
       "type": 0,
@@ -3673,6 +4019,12 @@
       "value": "編集可能"
     }
   ],
+  "share.copied": [
+    {
+      "type": 0,
+      "value": "クリップボードにコピーしました！"
+    }
+  ],
   "share.delete": [
     {
       "type": 0,
@@ -3695,6 +4047,30 @@
     {
       "type": 0,
       "value": "メールアドレスで追加（カンマ区切り）"
+    }
+  ],
+  "share.embed": [
+    {
+      "type": 0,
+      "value": "埋め込み"
+    }
+  ],
+  "share.embed-msg": [
+    {
+      "type": 0,
+      "value": "コードをクリックするとクリップボードにコピーされます："
+    }
+  ],
+  "share.link": [
+    {
+      "type": 0,
+      "value": "リンク"
+    }
+  ],
+  "share.link-msg": [
+    {
+      "type": 0,
+      "value": "リンクをクリックするとクリップボードにコピーされます："
     }
   ],
   "share.message": [
@@ -3731,6 +4107,198 @@
     {
       "type": 0,
       "value": "タイトルは必須です"
+    }
+  ],
+  "welcome-map.anyone": [
+    {
+      "type": 0,
+      "value": "リンクを知っている全員に閲覧を許可"
+    }
+  ],
+  "welcome-map.center": [
+    {
+      "type": 0,
+      "value": "WiseMapping へようこそ"
+    }
+  ],
+  "welcome-map.child": [
+    {
+      "type": 0,
+      "value": "Tab キーで下にトピックを追加"
+    }
+  ],
+  "welcome-map.colors": [
+    {
+      "type": 0,
+      "value": "テーマ、色、形"
+    }
+  ],
+  "welcome-map.drag": [
+    {
+      "type": 0,
+      "value": "トピックをドラッグして移動"
+    }
+  ],
+  "welcome-map.edit": [
+    {
+      "type": 0,
+      "value": "トピックをダブルクリックして編集"
+    }
+  ],
+  "welcome-map.embed": [
+    {
+      "type": 0,
+      "value": "Web サイトに埋め込む"
+    }
+  ],
+  "welcome-map.export": [
+    {
+      "type": 0,
+      "value": "PDF、画像、Markdown にエクスポート"
+    }
+  ],
+  "welcome-map.files": [
+    {
+      "type": 0,
+      "value": "取り込みと書き出し"
+    }
+  ],
+  "welcome-map.find": [
+    {
+      "type": 0,
+      "value": "トピックを検索 (Ctrl/⌘ + F)"
+    }
+  ],
+  "welcome-map.history": [
+    {
+      "type": 0,
+      "value": "以前のバージョンに戻す"
+    }
+  ],
+  "welcome-map.icons": [
+    {
+      "type": 0,
+      "value": "アイコンと絵文字"
+    }
+  ],
+  "welcome-map.import": [
+    {
+      "type": 0,
+      "value": "XMind、FreeMind、MindManager からインポート"
+    }
+  ],
+  "welcome-map.invite": [
+    {
+      "type": 0,
+      "value": "他の人を招待してリアルタイムで編集"
+    }
+  ],
+  "welcome-map.layout": [
+    {
+      "type": 0,
+      "value": "マップ、ツリー、リストのレイアウト"
+    }
+  ],
+  "welcome-map.link": [
+    {
+      "type": 0,
+      "value": "Web ページや他のマップへのリンク"
+    }
+  ],
+  "welcome-map.note": [
+    {
+      "type": 0,
+      "value": "ノートを追加"
+    }
+  ],
+  "welcome-map.note-format": [
+    {
+      "type": 0,
+      "value": "太字、斜体、リスト"
+    }
+  ],
+  "welcome-map.note-links": [
+    {
+      "type": 0,
+      "value": "Web ページへのリンク"
+    }
+  ],
+  "welcome-map.note-text": [
+    {
+      "type": 0,
+      "value": "詳しい内容はノートに書いて、マップを読みやすく保ちましょう。ノートに書けるもの："
+    }
+  ],
+  "welcome-map.open": [
+    {
+      "type": 0,
+      "value": "最初のマップを開く"
+    }
+  ],
+  "welcome-map.outline": [
+    {
+      "type": 0,
+      "value": "アウトラインとして編集 (Ctrl/⌘ + O)"
+    }
+  ],
+  "welcome-map.plan": [
+    {
+      "type": 0,
+      "value": "仕事を計画する"
+    }
+  ],
+  "welcome-map.present": [
+    {
+      "type": 0,
+      "value": "全画面でプレゼンテーション"
+    }
+  ],
+  "welcome-map.priority": [
+    {
+      "type": 0,
+      "value": "優先度と期限を設定する"
+    }
+  ],
+  "welcome-map.progress": [
+    {
+      "type": 0,
+      "value": "枝全体の進捗を見る"
+    }
+  ],
+  "welcome-map.share": [
+    {
+      "type": 0,
+      "value": "一緒に作業する"
+    }
+  ],
+  "welcome-map.sibling": [
+    {
+      "type": 0,
+      "value": "Enter キーで隣にトピックを追加"
+    }
+  ],
+  "welcome-map.start": [
+    {
+      "type": 0,
+      "value": "ここから始めましょう"
+    }
+  ],
+  "welcome-map.style": [
+    {
+      "type": 0,
+      "value": "自分らしくデザイン"
+    }
+  ],
+  "welcome-map.tasks": [
+    {
+      "type": 0,
+      "value": "トピックをタスクにする"
+    }
+  ],
+  "welcome-map.view": [
+    {
+      "type": 0,
+      "value": "好きな形で見る"
     }
   ]
 }

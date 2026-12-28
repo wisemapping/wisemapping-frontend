@@ -48,7 +48,8 @@ export type Label = {
 export type Role = 'owner' | 'editor' | 'viewer' | 'none';
 
 export type MapInfo = {
-  id: number;
+  /** Its hash: the backend never tells the id it has in the database. */
+  id: string;
   starred: boolean;
   title: string;
   labels: Label[];
@@ -62,11 +63,9 @@ export type MapInfo = {
 };
 
 export type MapMetadata = {
-  id: number;
+  id: string;
   title: string;
   creatorFullName: string;
-  isLocked: boolean;
-  isLockedBy?: string;
   jsonProps: string;
   role: Role; // User's role for this map (owner, editor, viewer, or none)
   // Extended fields to match MapInfo
@@ -78,6 +77,7 @@ export type MapMetadata = {
   starred?: boolean;
   public?: boolean;
   xml?: string; // Map XML content (included when ?xml=true query parameter is provided)
+  version?: string; // The version of that XML
 };
 
 export type ChangeHistory = {
@@ -142,6 +142,8 @@ export type AccountInfo = {
   locale?: Locale | undefined;
   authenticationType: AuthenticationType;
   isAdmin: boolean;
+  // When the account was created; undefined when the backend does not say.
+  creationDate?: Date | undefined;
 };
 
 export type Permission = {
@@ -164,34 +166,36 @@ interface Client {
   login(auth: JwtAuth): Promise<void>;
   logout(): Promise<void>;
   deleteAccount(): Promise<void>;
-  importMap(model: ImportMapInfo): Promise<number>;
-  createMap(map: BasicMapInfo): Promise<number>;
-  deleteMaps(ids: number[]): Promise<void>;
-  deleteMap(id: number): Promise<void>;
+  importMap(model: ImportMapInfo): Promise<string>;
+  createMap(map: BasicMapInfo): Promise<string>;
+  deleteMaps(ids: string[]): Promise<void>;
+  deleteMap(id: string): Promise<void>;
   /** Updates the title and/or the description: a field left out is not sent. */
-  renameMap(id: number, changes: Partial<BasicMapInfo>): Promise<void>;
+  renameMap(id: string, changes: Partial<BasicMapInfo>): Promise<void>;
   fetchAllMaps(): Promise<MapInfo[]>;
-  fetchMapMetadata(id: number, includeXml?: boolean): Promise<MapMetadata>;
-  fetchMapInfo(id: number): Promise<MapInfo>;
+  fetchMapMetadata(id: string, includeXml?: boolean): Promise<MapMetadata>;
+  fetchMapInfo(id: string): Promise<MapInfo>;
+  /** The id of the map an old link names by the number maps were once known by. */
+  fetchLegacyMapId(legacyId: string): Promise<string>;
 
-  fetchMapPermissions(id: number): Promise<Permission[]>;
-  addMapPermissions(id: number, message: string, permissions: Permission[]): Promise<void>;
-  deleteMapPermission(id: number, email: string): Promise<void>;
+  fetchMapPermissions(id: string): Promise<Permission[]>;
+  addMapPermissions(id: string, message: string, permissions: Permission[]): Promise<void>;
+  deleteMapPermission(id: string, email: string): Promise<void>;
 
-  duplicateMap(id: number, basicInfo: BasicMapInfo): Promise<number>;
+  duplicateMap(id: string, basicInfo: BasicMapInfo): Promise<string>;
 
   updateAccountLanguage(locale: LocaleCode): Promise<void>;
   updateAccountPassword(pasword: string): Promise<void>;
   updateAccountInfo(firstname: string, lastname: string): Promise<void>;
 
-  updateStarred(id: number, starred: boolean): Promise<void>;
-  updateMapToPublic(id: number, isPublic: boolean): Promise<void>;
+  updateStarred(id: string, starred: boolean): Promise<void>;
+  updateMapToPublic(id: string, isPublic: boolean): Promise<void>;
 
   createLabel(title: string, color: string): Promise<number>;
   fetchLabels(): Promise<Label[]>;
   deleteLabel(id: number): Promise<void>;
-  addLabelToMap(labelId: number, mapId: number): Promise<void>;
-  deleteLabelFromMap(labelId: number, mapId: number): Promise<void>;
+  addLabelToMap(labelId: number, mapId: string): Promise<void>;
+  deleteLabelFromMap(labelId: number, mapId: string): Promise<void>;
   fetchAccountInfo(): Promise<AccountInfo>;
 
   registerNewUser(user: NewUser): Promise<void>;
@@ -206,8 +210,8 @@ interface Client {
     provider?: string,
   ): Promise<Oauth2CallbackResult>;
 
-  fetchHistory(id: number): Promise<ChangeHistory[]>;
-  revertHistory(id: number, cid: number): Promise<void>;
+  fetchHistory(id: string): Promise<ChangeHistory[]>;
+  revertHistory(id: string, cid: number): Promise<void>;
 
   onSessionExpired(callback?: () => void): (() => void) | undefined;
 }

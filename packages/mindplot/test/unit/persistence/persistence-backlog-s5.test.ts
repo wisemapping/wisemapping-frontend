@@ -182,17 +182,13 @@ describe('PersistenceManager.save errors (BL-54)', () => {
     loadMapDom(): Promise<Document> {
       return Promise.reject(new Error('not used'));
     }
-
-    unlockMap(): void {
-      // Not used.
-    }
   }
 
   test('reports a thrown error as a PersistenceError', () => {
     const mindmap = load('<map version="tango"><topic central="true" id="1" text="c"/></map>');
     const onError = jest.fn();
 
-    new FailingManager().save(mindmap, {}, false, { onSuccess: jest.fn(), onError });
+    new FailingManager().save(mindmap, {}, { onSuccess: jest.fn(), onError });
 
     expect(onError).toHaveBeenCalledTimes(1);
     const error = onError.mock.calls[0][0];
@@ -214,7 +210,7 @@ describe('PersistenceManager.save errors (BL-54)', () => {
     const onError = jest.fn();
 
     expect(() =>
-      new FailingManager().save(mindmap, {}, false, { onSuccess: jest.fn(), onError }),
+      new FailingManager().save(mindmap, {}, { onSuccess: jest.fn(), onError }),
     ).not.toThrow();
 
     expect(onError).toHaveBeenCalledTimes(1);

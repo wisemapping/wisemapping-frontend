@@ -115,19 +115,36 @@ export const RowDecorations = styled(Box)(({ theme }) => ({
   },
 }));
 
-export const RowText = styled(InputBase, {
-  shouldForwardProp: (prop) => prop !== 'heading' && prop !== 'bold' && prop !== 'italic',
-})<{ heading: boolean; bold: boolean; italic: boolean }>(({ theme, heading, bold, italic }) => ({
-  flex: 1,
-  padding: theme.spacing(0.25, 0.5),
-  ...(heading ? theme.typography.h5 : theme.typography.body1),
-  fontWeight: heading || bold ? 600 : undefined,
-  fontStyle: italic ? 'italic' : undefined,
-  lineHeight: 1.6,
-  '& textarea': {
-    padding: 0,
-  },
+/** The priority of a task, or the day it is due: red when that day is over. */
+export const RowTaskLabel = styled('span', {
+  shouldForwardProp: (prop) => prop !== 'overdue',
+})<{ overdue?: boolean }>(({ theme, overdue }) => ({
+  ...theme.typography.caption,
+  padding: theme.spacing(0, 0.5),
+  borderRadius: theme.shape.borderRadius,
+  // Solid, as on the map.
+  backgroundColor: overdue ? theme.palette.error.main : theme.palette.text.primary,
+  color: overdue ? theme.palette.error.contrastText : theme.palette.background.paper,
+  whiteSpace: 'nowrap',
 }));
+
+export const RowText = styled(InputBase, {
+  shouldForwardProp: (prop) => !['heading', 'bold', 'italic', 'done'].includes(String(prop)),
+})<{ heading: boolean; bold: boolean; italic: boolean; done: boolean }>(
+  ({ theme, heading, bold, italic, done }) => ({
+    flex: 1,
+    padding: theme.spacing(0.25, 0.5),
+    ...(heading ? theme.typography.h5 : theme.typography.body1),
+    fontWeight: heading || bold ? 600 : undefined,
+    fontStyle: italic ? 'italic' : undefined,
+    lineHeight: 1.6,
+    '& textarea': {
+      padding: 0,
+      // On the field itself: a decoration does not reach into a textarea.
+      textDecoration: done ? 'line-through' : undefined,
+    },
+  }),
+);
 
 export const RowMarkers = styled(Box)(({ theme }) => ({
   display: 'flex',

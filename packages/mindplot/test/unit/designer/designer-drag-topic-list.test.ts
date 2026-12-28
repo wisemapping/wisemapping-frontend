@@ -94,7 +94,12 @@ describe('Designer drag to disconnect', () => {
       .mockImplementation(() => undefined);
     checkConnection.mockClear();
     const { designer } = await buildDesigner();
-    const dragTopic = { isVisible: () => true, isConnected: () => true };
+    const dragTopic = {
+      isVisible: () => true,
+      isConnected: () => true,
+      getDraggedTopic: () => ({ getId: () => 1 }),
+      getConnectedToTopic: () => undefined,
+    };
 
     dragListeners(designer).dragging(new MouseEvent('mousemove', init), dragTopic);
     designer.dispose();

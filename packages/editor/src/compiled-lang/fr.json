@@ -41,6 +41,12 @@
       "value": "Partager"
     }
   ],
+  "appbar.title-not-renamed": [
+    {
+      "type": 0,
+      "value": "La carte mentale n’a pas pu être renommée. Réessayez plus tard."
+    }
+  ],
   "appbar.title-renamed": [
     {
       "type": 0,
@@ -77,12 +83,6 @@
       "value": "Imprimer"
     }
   ],
-  "appbar.tooltip-publish": [
-    {
-      "type": 0,
-      "value": "Publier"
-    }
-  ],
   "appbar.tooltip-redo": [
     {
       "type": 0,
@@ -93,12 +93,6 @@
     {
       "type": 0,
       "value": "Renommer"
-    }
-  ],
-  "appbar.tooltip-save": [
-    {
-      "type": 0,
-      "value": "Enregistrer"
     }
   ],
   "appbar.tooltip-shared": [
@@ -227,6 +221,230 @@
       "value": "Couleur de grille"
     }
   ],
+  "collaboration.became-editor": [
+    {
+      "type": 0,
+      "value": "Personne d’autre ne modifie la carte : vous pouvez la modifier maintenant."
+    }
+  ],
+  "collaboration.change-not-allowed": [
+    {
+      "type": 0,
+      "value": "Votre dernière modification a été annulée : ce contenu n’est pas autorisé dans une carte."
+    }
+  ],
+  "collaboration.change-not-permitted": [
+    {
+      "type": 0,
+      "value": "Votre dernière modification a été annulée : vous ne pouvez plus modifier cette carte."
+    }
+  ],
+  "collaboration.change-too-large": [
+    {
+      "type": 0,
+      "value": "Votre dernière modification a été annulée : elle est trop volumineuse tant que d'autres personnes ont la carte ouverte."
+    }
+  ],
+  "collaboration.change-undone": [
+    {
+      "type": 0,
+      "value": "Votre dernière modification a été annulée : quelqu'un d'autre modifiait la même partie de la carte."
+    }
+  ],
+  "collaboration.editing": [
+    {
+      "type": 0,
+      "value": "Modifie"
+    }
+  ],
+  "collaboration.is-editing-view": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " modifie la carte. Ses modifications apparaissent ici au fur et à mesure."
+    }
+  ],
+  "collaboration.is-editing-wait": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " modifie la carte. Une seule personne peut la modifier à la fois : ce sera possible pour vous après son départ."
+    }
+  ],
+  "collaboration.joined": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " a rejoint la carte"
+    }
+  ],
+  "collaboration.joined-together": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " personne a rejoint la carte"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " personnes ont rejoint la carte"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "collaboration.left": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " a quitté la carte"
+    }
+  ],
+  "collaboration.left-together": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " personne a quitté la carte"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " personnes ont quitté la carte"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "collaboration.left-wait": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " a quitté la carte. Sans retour de sa part, vous pourrez la modifier dans quelques secondes."
+    }
+  ],
+  "collaboration.load-latest": [
+    {
+      "type": 0,
+      "value": "Charger la dernière version"
+    }
+  ],
+  "collaboration.nobody": [
+    {
+      "type": 0,
+      "value": "Personne ne modifie la carte"
+    }
+  ],
+  "collaboration.outdated": [
+    {
+      "type": 0,
+      "value": "Quelqu’un d’autre a modifié la carte. Vos dernières modifications n’ont pas été enregistrées."
+    }
+  ],
+  "collaboration.outdated-by": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " modifie la carte. Vos dernières modifications n’ont pas été enregistrées."
+    }
+  ],
+  "collaboration.outdated-viewer": [
+    {
+      "type": 0,
+      "value": "Vous pouvez désormais seulement consulter cette carte. Vos dernières modifications n'ont pas été enregistrées."
+    }
+  ],
+  "collaboration.people": [
+    {
+      "type": 0,
+      "value": "Personnes sur cette carte"
+    }
+  ],
+  "collaboration.show-everybody": [
+    {
+      "type": 0,
+      "value": "Afficher tout le monde"
+    }
+  ],
+  "collaboration.start-editing": [
+    {
+      "type": 0,
+      "value": "Commencer à modifier"
+    }
+  ],
+  "collaboration.viewing": [
+    {
+      "type": 0,
+      "value": "Consulte"
+    }
+  ],
+  "collaboration.viewing-shared": [
+    {
+      "type": 0,
+      "value": "Vous pouvez consulter cette carte. Les modifications apparaissent ici au fur et à mesure."
+    }
+  ],
+  "collaboration.you": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " (vous)"
+    }
+  ],
   "color-picker.color": [
     {
       "type": 0,
@@ -323,6 +541,12 @@
       "value": "Style de relation"
     }
   ],
+  "editor-panel.tooltip-task": [
+    {
+      "type": 0,
+      "value": "Tâche"
+    }
+  ],
   "editor-panel.tooltip-topic-font-style": [
     {
       "type": 0,
@@ -333,6 +557,128 @@
     {
       "type": 0,
       "value": "Style des nœuds et des connexions"
+    }
+  ],
+  "editor-tour.add-topics.description": [
+    {
+      "type": 0,
+      "value": "Un nœud étant sélectionné, appuyez sur Tab pour ajouter un nœud enfant et sur Entrée pour ajouter un nœud frère. Utilisez les flèches pour passer d’un nœud à l’autre, et faites glisser un nœud pour le déplacer."
+    }
+  ],
+  "editor-tour.add-topics.title": [
+    {
+      "type": 0,
+      "value": "Ajoutez vos idées"
+    }
+  ],
+  "editor-tour.central-topic.description": [
+    {
+      "type": 0,
+      "value": "Toute carte part de ce nœud. Sélectionnez-le et commencez à taper pour le renommer, ou double-cliquez pour modifier son texte."
+    }
+  ],
+  "editor-tour.central-topic.title": [
+    {
+      "type": 0,
+      "value": "Votre idée centrale"
+    }
+  ],
+  "editor-tour.close": [
+    {
+      "type": 0,
+      "value": "Fermer la visite"
+    }
+  ],
+  "editor-tour.done": [
+    {
+      "type": 0,
+      "value": "Terminé"
+    }
+  ],
+  "editor-tour.export.description": [
+    {
+      "type": 0,
+      "value": "Téléchargez votre carte en image ou en PDF, en document texte ou Markdown, ou dans un format lu par d’autres outils de cartes mentales."
+    }
+  ],
+  "editor-tour.export.title": [
+    {
+      "type": 0,
+      "value": "Exportez votre carte"
+    }
+  ],
+  "editor-tour.formatting.description": [
+    {
+      "type": 0,
+      "value": "Modifiez la couleur, la forme et la police des nœuds sélectionnés, et ajoutez des icônes, des images, des notes, des liens et des relations."
+    }
+  ],
+  "editor-tour.formatting.title": [
+    {
+      "type": 0,
+      "value": "Mettez en forme vos nœuds"
+    }
+  ],
+  "editor-tour.layout.description": [
+    {
+      "type": 0,
+      "value": "Affichez votre carte sous forme de carte mentale, d’arbre ou de liste. Vous pouvez en changer à tout moment, vos nœuds restent tels quels."
+    }
+  ],
+  "editor-tour.layout.title": [
+    {
+      "type": 0,
+      "value": "Choisissez une disposition"
+    }
+  ],
+  "editor-tour.next": [
+    {
+      "type": 0,
+      "value": "Suivant"
+    }
+  ],
+  "editor-tour.previous": [
+    {
+      "type": 0,
+      "value": "Retour"
+    }
+  ],
+  "editor-tour.progress": [
+    {
+      "type": 1,
+      "value": "current"
+    },
+    {
+      "type": 0,
+      "value": " sur "
+    },
+    {
+      "type": 1,
+      "value": "total"
+    }
+  ],
+  "editor-tour.share.description": [
+    {
+      "type": 0,
+      "value": "Invitez d’autres personnes à consulter ou à modifier votre carte, ou laissez toute personne ayant le lien la voir. À côté, vous pouvez aussi l’imprimer."
+    }
+  ],
+  "editor-tour.share.title": [
+    {
+      "type": 0,
+      "value": "Partagez votre carte"
+    }
+  ],
+  "editor-tour.visualization.description": [
+    {
+      "type": 0,
+      "value": "Zoomez, recherchez un nœud, développez ou réduisez les branches et présentez votre carte sous forme de diapositives. Le bouton clavier liste tous les raccourcis."
+    }
+  ],
+  "editor-tour.visualization.title": [
+    {
+      "type": 0,
+      "value": "Repérez-vous dans la carte"
     }
   ],
   "editor.edit-description-mobile": [
@@ -705,6 +1051,84 @@
       "value": "Adresse invalide"
     }
   ],
+  "link.kind-map": [
+    {
+      "type": 0,
+      "value": "Carte mentale"
+    }
+  ],
+  "link.kind-url": [
+    {
+      "type": 0,
+      "value": "Adresse web"
+    }
+  ],
+  "link.kinds": [
+    {
+      "type": 0,
+      "value": "Type de lien"
+    }
+  ],
+  "link.maps-failed": [
+    {
+      "type": 0,
+      "value": "Impossible de charger vos cartes mentales. Réessayez plus tard."
+    }
+  ],
+  "link.maps-list": [
+    {
+      "type": 0,
+      "value": "Vos cartes mentales"
+    }
+  ],
+  "link.maps-loading": [
+    {
+      "type": 0,
+      "value": "Chargement de vos cartes mentales"
+    }
+  ],
+  "link.maps-more": [
+    {
+      "type": 1,
+      "value": "count"
+    },
+    {
+      "type": 0,
+      "value": " sur "
+    },
+    {
+      "type": 1,
+      "value": "total"
+    },
+    {
+      "type": 0,
+      "value": " affichées. Recherchez pour trouver les autres."
+    }
+  ],
+  "link.maps-no-match": [
+    {
+      "type": 0,
+      "value": "Aucune carte mentale ne contient cela dans son titre."
+    }
+  ],
+  "link.maps-none": [
+    {
+      "type": 0,
+      "value": "Vous n’avez pas d’autre carte mentale à lier."
+    }
+  ],
+  "link.maps-search": [
+    {
+      "type": 0,
+      "value": "Rechercher dans vos cartes mentales"
+    }
+  ],
+  "link.open-map": [
+    {
+      "type": 0,
+      "value": "Ouvrir la carte mentale liée dans un nouvel onglet"
+    }
+  ],
   "link.placeholder": [
     {
       "type": 0,
@@ -733,6 +1157,16 @@
       "value": "Réduire"
     }
   ],
+  "outline-editor.due": [
+    {
+      "type": 0,
+      "value": "Échéance : "
+    },
+    {
+      "type": 1,
+      "value": "date"
+    }
+  ],
   "outline-editor.expand": [
     {
       "type": 0,
@@ -749,6 +1183,12 @@
     {
       "type": 0,
       "value": "A un lien"
+    }
+  ],
+  "outline-editor.has-map-link": [
+    {
+      "type": 0,
+      "value": "A un lien vers une carte mentale"
     }
   ],
   "outline-editor.hint-enter": [
@@ -823,6 +1263,16 @@
     {
       "type": 0,
       "value": "Ouvrir la note"
+    }
+  ],
+  "outline-editor.overdue": [
+    {
+      "type": 0,
+      "value": "En retard : "
+    },
+    {
+      "type": 1,
+      "value": "date"
     }
   ],
   "outline-editor.placeholder": [
@@ -1029,6 +1479,52 @@
     {
       "type": 0,
       "value": "Souligné"
+    }
+  ],
+  "save-status.automatic": [
+    {
+      "type": 0,
+      "value": "Les modifications sont enregistrées automatiquement"
+    }
+  ],
+  "save-status.failed": [
+    {
+      "type": 0,
+      "value": "Non enregistré, nouvelle tentative"
+    }
+  ],
+  "save-status.keep-open": [
+    {
+      "type": 0,
+      "value": "Vos dernières modifications ne sont que sur cette page. Gardez-la ouverte."
+    }
+  ],
+  "save-status.refused": [
+    {
+      "type": 0,
+      "value": "La carte ne peut pas être enregistrée : "
+    },
+    {
+      "type": 1,
+      "value": "reason"
+    }
+  ],
+  "save-status.saved": [
+    {
+      "type": 0,
+      "value": "Enregistré"
+    }
+  ],
+  "save-status.saving": [
+    {
+      "type": 0,
+      "value": "Enregistrement…"
+    }
+  ],
+  "save-status.stopped": [
+    {
+      "type": 0,
+      "value": "Non enregistré"
     }
   ],
   "shortcut-help-pane.action": [
@@ -1373,12 +1869,6 @@
       "value": "Rétablir la modification"
     }
   ],
-  "shortcut-help-pane.save-changes": [
-    {
-      "type": 0,
-      "value": "Sauvegarder les modifications"
-    }
-  ],
   "shortcut-help-pane.select-all-topics": [
     {
       "type": 0,
@@ -1395,6 +1885,12 @@
     {
       "type": 0,
       "value": "Clic de souris"
+    }
+  ],
+  "shortcut-help-pane.toggle-task": [
+    {
+      "type": 0,
+      "value": "Transformer le nœud en tâche, ou annuler"
     }
   ],
   "shortcut-help-pane.undo": [
@@ -1425,6 +1921,52 @@
     {
       "type": 0,
       "value": "Zoomer ou dézoomer avec la molette"
+    }
+  ],
+  "task-editor.close": [
+    {
+      "type": 0,
+      "value": "Fermer"
+    }
+  ],
+  "task-editor.derived": [
+    {
+      "type": 0,
+      "value": "Sa progression est calculée à partir de ses sous-sujets."
+    }
+  ],
+  "task-editor.due-date": [
+    {
+      "type": 0,
+      "value": "Échéance"
+    }
+  ],
+  "task-editor.is-task": [
+    {
+      "type": 0,
+      "value": "Tâche"
+    }
+  ],
+  "task-editor.priority": [
+    {
+      "type": 0,
+      "value": "Priorité"
+    }
+  ],
+  "task-editor.priority-value": [
+    {
+      "type": 0,
+      "value": "Priorité "
+    },
+    {
+      "type": 1,
+      "value": "value"
+    }
+  ],
+  "task-editor.progress": [
+    {
+      "type": 0,
+      "value": "Progression"
     }
   ],
   "theme-editor.accept": [
@@ -1765,6 +2307,12 @@
       "value": "Rechercher dans la carte"
     }
   ],
+  "visualization-toolbar.tooltip-hide-completed": [
+    {
+      "type": 0,
+      "value": "Masquer les sujets terminés"
+    }
+  ],
   "visualization-toolbar.tooltip-keyboard": [
     {
       "type": 0,
@@ -1775,6 +2323,12 @@
     {
       "type": 0,
       "value": "Présenter"
+    }
+  ],
+  "visualization-toolbar.tooltip-show-completed": [
+    {
+      "type": 0,
+      "value": "Afficher les sujets terminés"
     }
   ],
   "visualization-toolbar.tooltip-switch-to-dark": [

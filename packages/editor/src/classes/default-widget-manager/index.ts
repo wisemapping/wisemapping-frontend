@@ -17,7 +17,7 @@
  */
 import { WidgetBuilder, Topic } from '@wisemapping/mindplot';
 import { linkContent, noteContent } from './react-component';
-import { linkProperty, noteProperty } from '../model/node-properties';
+import { currentTopic, linkProperty, noteProperty } from '../model/node-properties';
 
 export class DefaultWidgetBuilder extends WidgetBuilder {
   constructor() {
@@ -26,7 +26,7 @@ export class DefaultWidgetBuilder extends WidgetBuilder {
 
   buildEditorForLink(topic: Topic): React.ReactElement {
     return linkContent(
-      linkProperty(() => topic),
+      linkProperty(() => currentTopic(topic)),
       () => {
         this._listener('none');
       },
@@ -35,7 +35,7 @@ export class DefaultWidgetBuilder extends WidgetBuilder {
 
   buidEditorForNote(topic: Topic): React.ReactElement {
     return noteContent(
-      noteProperty(() => topic),
+      noteProperty(() => currentTopic(topic)),
       () => {
         this._listener('none');
       },

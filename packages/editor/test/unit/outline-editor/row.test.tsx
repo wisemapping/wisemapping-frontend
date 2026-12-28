@@ -21,10 +21,18 @@
  */
 import { act, fireEvent, render, screen } from '@testing-library/react';
 
-jest.mock('@wisemapping/mindplot', () => ({ isMacPlatform: () => false }));
+jest.mock('@wisemapping/mindplot', () => ({
+  isMacPlatform: () => false,
+  longDueDate: (due: string, locale: string) => `${due} in ${locale}`,
+  shortDueDate: (due: string) => due.slice(5),
+}));
 jest.mock('react-intl', () => ({
   useIntl: () => ({
-    formatMessage: ({ defaultMessage }: { defaultMessage?: string }) => defaultMessage ?? '',
+    locale: 'en',
+    formatMessage: (
+      { defaultMessage }: { defaultMessage?: string },
+      values: Record<string, unknown> = {},
+    ) => (defaultMessage ?? '').replace(/\{(\w+)\}/g, (_match, key: string) => String(values[key])),
   }),
   FormattedMessage: ({ defaultMessage }: { defaultMessage?: string }) => defaultMessage ?? '',
 }));
@@ -46,6 +54,7 @@ const ROW: OutlineRow = {
   italic: false,
   iconUrls: [],
   emojis: [],
+  linksToMap: false,
   hasNote: false,
   hasImage: false,
   hasFeatures: false,
@@ -59,9 +68,10 @@ const actions = (): jest.Mocked<OutlineActions> => ({
   removeEmpty: jest.fn(),
   focusNext: jest.fn(),
   undo: jest.fn(),
-  save: jest.fn(),
   paste: jest.fn().mockReturnValue(true),
   typing: jest.fn().mockReturnValue(jest.fn()),
+  isTaken: jest.fn().mockReturnValue(false),
+  write: jest.fn().mockReturnValue(jest.fn()),
   focused: jest.fn(),
   openNote: jest.fn(),
   registerNoteButton: jest.fn(),
@@ -252,6 +262,38 @@ describe('an outline row, edited', () => {
     expect(screen.queryByLabelText('Has an image')).toBeNull();
   });
 
+  const task = {
+    iconUrl: '/icons/task_25.svg',
+    percentage: '33%',
+    priority: undefined,
+    dueDate: undefined,
+    overdue: false,
+    done: false,
+  };
+
+  it('shows the progress of a task, with its percentage as text', () => {
+    const { field } = show({ text: 'Plan', task });
+    expect(screen.getByRole('img', { name: '33%' }).getAttribute('src')).toBe('/icons/task_25.svg');
+    expect(screen.queryByTitle(/Priority|Due/)).toBeNull();
+    expect(getComputedStyle(field).textDecoration).not.toContain('line-through');
+  });
+
+  it('shows its priority and the day it is due', () => {
+    show({ text: 'Plan', task: { ...task, priority: 2, dueDate: '2026-12-28' } });
+    expect(screen.getByTitle('Priority 2').textContent).toBe('2');
+    expect(screen.getByTitle('Due: 2026-12-28 in en').textContent).toBe('12-28');
+  });
+
+  it('tells a task that is overdue', () => {
+    show({ text: 'Plan', task: { ...task, dueDate: '2026-12-01', overdue: true } });
+    expect(screen.getByTitle('Overdue: 2026-12-01 in en')).toBeTruthy();
+  });
+
+  it('strikes a finished topic through', () => {
+    const { field } = show({ text: 'Plan', task: { ...task, done: true } });
+    expect(getComputedStyle(field).textDecoration).toContain('line-through');
+  });
+
   it('marks a topic with a picture', () => {
     show({ text: '', hasImage: true, hasFeatures: true });
     expect(screen.getByLabelText('Has an image')).toBeTruthy();
@@ -332,7 +374,7 @@ describe('an outline row, edited', () => {
     expect(spy.rename).not.toHaveBeenCalled();
   });
 
-  it('undoes, redoes and saves with Ctrl+Z, Ctrl+Shift+Z, Ctrl+Y and Ctrl+S', () => {
+  it('undoes, redoes and keeps the text with Ctrl+Z, Ctrl+Shift+Z, Ctrl+Y and Ctrl+S', () => {
     const { spy, field } = show();
 
     press(field, 'z', { ctrlKey: true });
@@ -342,7 +384,29 @@ describe('an outline row, edited', () => {
     press(field, 'y', { ctrlKey: true });
     expect(spy.undo).toHaveBeenLastCalledWith(7, true);
     expect(press(field, 's', { ctrlKey: true })).toBe(false);
-    expect(spy.save).toHaveBeenCalledTimes(1);
+    expect(spy.rename).not.toHaveBeenCalled();
+    fireEvent.change(field, { target: { value: 'Kept' } });
+    press(field, 's', { ctrlKey: true });
+    expect(spy.rename).toHaveBeenCalledWith(7, 'Kept');
+  });
+
+  it('keeps the topic for the user while they type in it, and leaves it to who was first', () => {
+    const { spy, field } = show();
+    const end = jest.fn();
+    spy.write.mockReturnValue(end);
+    ['On', 'O'].forEach((value) => fireEvent.change(field, { target: { value } }));
+    expect(spy.write).toHaveBeenCalledTimes(1);
+    expect(spy.write).toHaveBeenCalledWith(7, expect.anything());
+    fireEvent.blur(field);
+    expect(end).toHaveBeenCalledTimes(1);
+
+    fireEvent.change(field, { target: { value: 'Late' } });
+    act(() => spy.write.mock.lastCall?.[1].cancel());
+    expect(field.value).toBe('Online');
+
+    spy.isTaken.mockReturnValue(true);
+    fireEvent.change(field, { target: { value: 'Not mine' } });
+    expect(field.value).toBe('Online');
   });
 
   it('pastes several lines as topics, and one line as text', () => {

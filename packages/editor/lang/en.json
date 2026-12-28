@@ -20,6 +20,9 @@
   "appbar.shared-button": {
     "defaultMessage": "Share"
   },
+  "appbar.title-not-renamed": {
+    "defaultMessage": "The mind map could not be renamed. Try again later."
+  },
   "appbar.title-renamed": {
     "defaultMessage": "Mindmap renamed"
   },
@@ -38,17 +41,11 @@
   "appbar.tooltip-print": {
     "defaultMessage": "Print"
   },
-  "appbar.tooltip-publish": {
-    "defaultMessage": "Publish"
-  },
   "appbar.tooltip-redo": {
     "defaultMessage": "Redo"
   },
   "appbar.tooltip-rename": {
     "defaultMessage": "Rename"
-  },
-  "appbar.tooltip-save": {
-    "defaultMessage": "Save"
   },
   "appbar.tooltip-shared": {
     "defaultMessage": "Share for Collaboration"
@@ -113,6 +110,78 @@
   "canvas-style.tab-grid": {
     "defaultMessage": "Grid Color"
   },
+  "collaboration.became-editor": {
+    "defaultMessage": "Nobody else is editing, so you can edit this map now."
+  },
+  "collaboration.change-not-allowed": {
+    "defaultMessage": "Your last change was undone: that content is not allowed in a map."
+  },
+  "collaboration.change-not-permitted": {
+    "defaultMessage": "Your last change was undone: you can not edit this map any more."
+  },
+  "collaboration.change-too-large": {
+    "defaultMessage": "Your last change was undone: it is too large while other people have the map open."
+  },
+  "collaboration.change-undone": {
+    "defaultMessage": "Your last change was undone: somebody else was changing the same part of the map."
+  },
+  "collaboration.editing": {
+    "defaultMessage": "Editing"
+  },
+  "collaboration.is-editing-view": {
+    "defaultMessage": "{name} is editing. Their changes appear here as they are made."
+  },
+  "collaboration.is-editing-wait": {
+    "defaultMessage": "{name} is editing. Only one person can edit at a time, so you can edit once they leave."
+  },
+  "collaboration.joined": {
+    "defaultMessage": "{name} joined"
+  },
+  "collaboration.joined-together": {
+    "defaultMessage": "{count, plural, one {# person joined} other {# people joined}}"
+  },
+  "collaboration.left": {
+    "defaultMessage": "{name} left"
+  },
+  "collaboration.left-together": {
+    "defaultMessage": "{count, plural, one {# person left} other {# people left}}"
+  },
+  "collaboration.left-wait": {
+    "defaultMessage": "{name} left. If they don't come back, you can edit in a few seconds."
+  },
+  "collaboration.load-latest": {
+    "defaultMessage": "Load latest version"
+  },
+  "collaboration.nobody": {
+    "defaultMessage": "Nobody is editing"
+  },
+  "collaboration.outdated": {
+    "defaultMessage": "Somebody else changed the map. Your last changes were not saved."
+  },
+  "collaboration.outdated-by": {
+    "defaultMessage": "{name} is editing now. Your last changes were not saved."
+  },
+  "collaboration.outdated-viewer": {
+    "defaultMessage": "You can only view this map now. Your last changes were not saved."
+  },
+  "collaboration.people": {
+    "defaultMessage": "People on this map"
+  },
+  "collaboration.show-everybody": {
+    "defaultMessage": "Show everybody"
+  },
+  "collaboration.start-editing": {
+    "defaultMessage": "Start editing"
+  },
+  "collaboration.viewing": {
+    "defaultMessage": "Viewing"
+  },
+  "collaboration.viewing-shared": {
+    "defaultMessage": "You can view this map. Changes appear here as they are made."
+  },
+  "collaboration.you": {
+    "defaultMessage": "{name} (you)"
+  },
   "color-picker.color": {
     "defaultMessage": "Color"
   },
@@ -161,11 +230,71 @@
   "editor-panel.tooltip-relationship-style": {
     "defaultMessage": "Relationship Style"
   },
+  "editor-panel.tooltip-task": {
+    "defaultMessage": "Task"
+  },
   "editor-panel.tooltip-topic-font-style": {
     "defaultMessage": "Font Style"
   },
   "editor-panel.tooltip-unified-styling": {
     "defaultMessage": "Style Topic & Connections"
+  },
+  "editor-tour.add-topics.description": {
+    "defaultMessage": "With a topic selected, press Tab to add a child topic and Enter to add a sibling. Use the arrow keys to move between topics, and drag a topic to move it."
+  },
+  "editor-tour.add-topics.title": {
+    "defaultMessage": "Add your ideas"
+  },
+  "editor-tour.central-topic.description": {
+    "defaultMessage": "Every map grows from this topic. Select it and start typing to rename it, or double-click to edit its text."
+  },
+  "editor-tour.central-topic.title": {
+    "defaultMessage": "Your central idea"
+  },
+  "editor-tour.close": {
+    "defaultMessage": "Close the tour"
+  },
+  "editor-tour.done": {
+    "defaultMessage": "Done"
+  },
+  "editor-tour.export.description": {
+    "defaultMessage": "Download your map as an image or a PDF, as a text or Markdown document, or in a format other mind-mapping tools open."
+  },
+  "editor-tour.export.title": {
+    "defaultMessage": "Export your map"
+  },
+  "editor-tour.formatting.description": {
+    "defaultMessage": "Change the colour, shape and font of the selected topics, and add icons, images, notes, links and relationships."
+  },
+  "editor-tour.formatting.title": {
+    "defaultMessage": "Style and enrich topics"
+  },
+  "editor-tour.layout.description": {
+    "defaultMessage": "Show your map as a mind map, a tree or a list. You can switch at any time, and your topics stay as they are."
+  },
+  "editor-tour.layout.title": {
+    "defaultMessage": "Choose a layout"
+  },
+  "editor-tour.next": {
+    "defaultMessage": "Next"
+  },
+  "editor-tour.previous": {
+    "defaultMessage": "Back"
+  },
+  "editor-tour.progress": {
+    "defaultMessage": "{current} of {total}"
+  },
+  "editor-tour.share.description": {
+    "defaultMessage": "Invite people to view or edit your map, or let anyone with the link view it. Next to it, you can also print it."
+  },
+  "editor-tour.share.title": {
+    "defaultMessage": "Share your map"
+  },
+  "editor-tour.visualization.description": {
+    "defaultMessage": "Zoom, find a topic, expand or collapse branches, and present your map as slides. The keyboard button lists every shortcut."
+  },
+  "editor-tour.visualization.title": {
+    "defaultMessage": "Find your way around"
   },
   "editor.edit-description-mobile": {
     "defaultMessage": "Limited mindmap edition capabilities are supported in Mobile devices. Use Desktop browser for full editor capabilities."
@@ -344,6 +473,39 @@
   "link.help_text": {
     "defaultMessage": "Address is not valid"
   },
+  "link.kind-map": {
+    "defaultMessage": "Mind map"
+  },
+  "link.kind-url": {
+    "defaultMessage": "Web address"
+  },
+  "link.kinds": {
+    "defaultMessage": "What to link to"
+  },
+  "link.maps-failed": {
+    "defaultMessage": "Your mind maps could not be loaded. Try again later."
+  },
+  "link.maps-list": {
+    "defaultMessage": "Your mind maps"
+  },
+  "link.maps-loading": {
+    "defaultMessage": "Loading your mind maps"
+  },
+  "link.maps-more": {
+    "defaultMessage": "Showing {count} of {total}. Search to find the rest."
+  },
+  "link.maps-no-match": {
+    "defaultMessage": "No mind map has that in its title."
+  },
+  "link.maps-none": {
+    "defaultMessage": "You have no other mind maps to link to."
+  },
+  "link.maps-search": {
+    "defaultMessage": "Search your mind maps"
+  },
+  "link.open-map": {
+    "defaultMessage": "Open the linked mind map in a new tab"
+  },
   "link.placeholder": {
     "defaultMessage": "https://www.example.com"
   },
@@ -356,6 +518,9 @@
   "outline-editor.collapse": {
     "defaultMessage": "Collapse"
   },
+  "outline-editor.due": {
+    "defaultMessage": "Due: {date}"
+  },
   "outline-editor.expand": {
     "defaultMessage": "Expand"
   },
@@ -364,6 +529,9 @@
   },
   "outline-editor.has-link": {
     "defaultMessage": "Has a link"
+  },
+  "outline-editor.has-map-link": {
+    "defaultMessage": "Has a link to a mind map"
   },
   "outline-editor.hint-enter": {
     "defaultMessage": "<key>Enter</key> to create topics"
@@ -379,6 +547,9 @@
   },
   "outline-editor.open-note": {
     "defaultMessage": "Open the note"
+  },
+  "outline-editor.overdue": {
+    "defaultMessage": "Overdue: {date}"
   },
   "outline-editor.placeholder": {
     "defaultMessage": "Type a topic"
@@ -478,6 +649,27 @@
   },
   "rich-text-editor.underline": {
     "defaultMessage": "Underline"
+  },
+  "save-status.automatic": {
+    "defaultMessage": "Changes are saved automatically"
+  },
+  "save-status.failed": {
+    "defaultMessage": "Not saved, retrying"
+  },
+  "save-status.keep-open": {
+    "defaultMessage": "Your last changes are only on this page. Keep it open."
+  },
+  "save-status.refused": {
+    "defaultMessage": "The map can not be saved: {reason}"
+  },
+  "save-status.saved": {
+    "defaultMessage": "Saved"
+  },
+  "save-status.saving": {
+    "defaultMessage": "Saving…"
+  },
+  "save-status.stopped": {
+    "defaultMessage": "Not saved"
   },
   "shortcut-help-pane.action": {
     "defaultMessage": "Action"
@@ -650,9 +842,6 @@
   "shortcut-help-pane.redo": {
     "defaultMessage": "Redo edition"
   },
-  "shortcut-help-pane.save-changes": {
-    "defaultMessage": "Save changes"
-  },
   "shortcut-help-pane.select-all-topics": {
     "defaultMessage": "Select all topics"
   },
@@ -661,6 +850,9 @@
   },
   "shortcut-help-pane.select-topics-keys": {
     "defaultMessage": "Mouse click"
+  },
+  "shortcut-help-pane.toggle-task": {
+    "defaultMessage": "Make the topic a task, or no longer one"
   },
   "shortcut-help-pane.undo": {
     "defaultMessage": "Undo edition"
@@ -676,6 +868,27 @@
   },
   "shortcut-help-pane.zoom-wheel": {
     "defaultMessage": "Zoom in/out with the wheel"
+  },
+  "task-editor.close": {
+    "defaultMessage": "Close"
+  },
+  "task-editor.derived": {
+    "defaultMessage": "Its progress is worked out from its subtopics."
+  },
+  "task-editor.due-date": {
+    "defaultMessage": "Due date"
+  },
+  "task-editor.is-task": {
+    "defaultMessage": "Task"
+  },
+  "task-editor.priority": {
+    "defaultMessage": "Priority"
+  },
+  "task-editor.priority-value": {
+    "defaultMessage": "Priority {value}"
+  },
+  "task-editor.progress": {
+    "defaultMessage": "Progress"
   },
   "theme-editor.accept": {
     "defaultMessage": "Apply Theme"
@@ -842,11 +1055,17 @@
   "visualization-toolbar.tooltip-find-in-map": {
     "defaultMessage": "Find in Map"
   },
+  "visualization-toolbar.tooltip-hide-completed": {
+    "defaultMessage": "Hide Completed Topics"
+  },
   "visualization-toolbar.tooltip-keyboard": {
     "defaultMessage": "Keyboard Shortcuts"
   },
   "visualization-toolbar.tooltip-present": {
     "defaultMessage": "Present"
+  },
+  "visualization-toolbar.tooltip-show-completed": {
+    "defaultMessage": "Show Completed Topics"
   },
   "visualization-toolbar.tooltip-switch-to-dark": {
     "defaultMessage": "Switch to dark mode"

@@ -17,14 +17,14 @@
  */
 
 import React from 'react';
-import { fireEvent, screen } from '@testing-library/react';
+import { fireEvent, screen, waitFor } from '@testing-library/react';
 import { QueryClient } from '@tanstack/react-query';
 
 // Each dialog is replaced by a marker naming it and the props it was given: this suite is about
 // which dialog the dispatcher opens for which action.
 type MarkerProps = {
-  mapId?: number;
-  mapsId?: number[];
+  mapId?: string;
+  mapsId?: string[];
   enableImgExport?: boolean;
   onClose: (success?: boolean) => void;
 };
@@ -57,9 +57,6 @@ jest.mock('../../../../src/components/maps-page/action-dispatcher/history-dialog
 jest.mock('../../../../src/components/maps-page/action-dispatcher/import-dialog', () =>
   mockMarker('import'),
 );
-jest.mock('../../../../src/components/maps-page/action-dispatcher/publish-dialog', () =>
-  mockMarker('publish'),
-);
 jest.mock('../../../../src/components/maps-page/action-dispatcher/info-dialog', () =>
   mockMarker('info'),
 );
@@ -83,8 +80,12 @@ import { renderWithProviders } from '../../helpers/render';
 
 const dispatch = (
   action: ActionType,
-  mapsId: number[] = [5],
-  extra: { fromEditor?: boolean; pageMode?: 'try' | 'edit' } = {},
+  mapsId: string[] = ['5'],
+  extra: {
+    fromEditor?: boolean;
+    pageMode?: 'try' | 'edit';
+    beforePrint?: () => Promise<void>;
+  } = {},
 ) => {
   const onClose = jest.fn();
   const view = renderWithProviders(
@@ -93,6 +94,7 @@ const dispatch = (
       mapsId={mapsId}
       onClose={onClose}
       fromEditor={extra.fromEditor ?? false}
+      {...(extra.beforePrint && { beforePrint: extra.beforePrint })}
       {...(extra.pageMode !== undefined && { pageMode: extra.pageMode })}
     />,
   );
@@ -105,18 +107,17 @@ describe('ActionDispatcher', () => {
   });
 
   test.each([
-    ['create', [5], 'create {}'],
-    ['rename', [5], 'rename {"mapId":5}'],
-    ['duplicate', [5], 'duplicate {"mapId":5}'],
-    ['history', [5], 'history {"mapId":5}'],
-    ['import', [5], 'import {}'],
-    ['publish', [5], 'publish {"mapId":5}'],
-    ['info', [5], 'info {"mapId":5}'],
-    ['share', [5], 'share {"mapId":5}'],
-    ['label', [5, 6], 'label {"mapsId":[5,6]}'],
-    ['delete', [5], 'delete {"mapId":5}'],
-    ['delete', [5, 6], 'delete-multi {"mapsId":[5,6]}'],
-  ] as [ActionType, number[], string][])('"%s" on %j opens %s', async (action, mapsId, marker) => {
+    ['create', ['5'], 'create {}'],
+    ['rename', ['5'], 'rename {"mapId":"5"}'],
+    ['duplicate', ['5'], 'duplicate {"mapId":"5"}'],
+    ['history', ['5'], 'history {"mapId":"5"}'],
+    ['import', ['5'], 'import {}'],
+    ['info', ['5'], 'info {"mapId":"5"}'],
+    ['share', ['5'], 'share {"mapId":"5"}'],
+    ['label', ['5', '6'], 'label {"mapsId":["5","6"]}'],
+    ['delete', ['5'], 'delete {"mapId":"5"}'],
+    ['delete', ['5', '6'], 'delete-multi {"mapsId":["5","6"]}'],
+  ] as [ActionType, string[], string][])('"%s" on %j opens %s', async (action, mapsId, marker) => {
     dispatch(action, mapsId);
 
     // Import and export are loaded when opened (they bring the editor), the others are there.
@@ -126,21 +127,21 @@ describe('ActionDispatcher', () => {
   });
 
   test('export allows images only from the editor', async () => {
-    dispatch('export', [5]);
+    dispatch('export', ['5']);
     expect((await screen.findByRole('button')).textContent).toBe(
-      'export {"mapId":5,"enableImgExport":false}',
+      'export {"mapId":"5","enableImgExport":false}',
     );
   });
 
   test('export from the editor enables image formats', async () => {
-    dispatch('export', [5], { fromEditor: true });
+    dispatch('export', ['5'], { fromEditor: true });
     expect((await screen.findByRole('button')).textContent).toBe(
-      'export {"mapId":5,"enableImgExport":true}',
+      'export {"mapId":"5","enableImgExport":true}',
     );
   });
 
   test("a dialog's result is passed on to onClose", () => {
-    const { onClose } = dispatch('rename', [5]);
+    const { onClose } = dispatch('rename', ['5']);
     fireEvent.click(screen.getByRole('button'));
     expect(onClose).toHaveBeenCalledWith(true);
   });
@@ -153,22 +154,35 @@ describe('ActionDispatcher', () => {
   });
 
   test('open goes to the editor at once, without a dialog', () => {
-    const { onClose, view } = dispatch('open', [5]);
+    const { onClose, view } = dispatch('open', ['5']);
     expect(onClose).toHaveBeenCalledWith(true);
     expect(view.container.textContent).toBe('');
   });
 
   test('print opens the print view of the map in its own window', () => {
     const open = jest.spyOn(window, 'open').mockImplementation(() => null);
-    const { onClose } = dispatch('print', [5]);
+    const { onClose } = dispatch('print', ['5']);
 
     expect(open).toHaveBeenCalledWith('/c/maps/5/print', 'print');
     expect(onClose).toHaveBeenCalledWith(true);
   });
 
+  test('print from the editor opens its window at once, and the map in it once it is saved', async () => {
+    const page = { location: { href: '' } };
+    const open = jest.spyOn(window, 'open').mockReturnValue(page as unknown as Window);
+    let saved: () => void = () => undefined;
+    dispatch('print', ['5'], { beforePrint: () => new Promise((resolve) => (saved = resolve)) });
+
+    expect(open.mock.calls).toEqual([['', 'print']]);
+    expect(page.location.href).toBe('');
+    saved();
+    await waitFor(() => expect(page.location.href).toBe('/c/maps/5/print'));
+    open.mockRestore();
+  });
+
   test('back in try mode goes back in the browser history', () => {
     const back = jest.spyOn(window.history, 'back').mockImplementation(() => undefined);
-    const { onClose } = dispatch('back', [5], { pageMode: 'try' });
+    const { onClose } = dispatch('back', ['5'], { pageMode: 'try' });
 
     expect(back).toHaveBeenCalledTimes(1);
     expect(onClose).toHaveBeenCalledWith(true);
@@ -176,14 +190,14 @@ describe('ActionDispatcher', () => {
 
   test('back from the editor returns to the map list, not the browser history', () => {
     const back = jest.spyOn(window.history, 'back').mockImplementation(() => undefined);
-    const { onClose } = dispatch('back', [5], { pageMode: 'edit' });
+    const { onClose } = dispatch('back', ['5'], { pageMode: 'edit' });
 
     expect(back).not.toHaveBeenCalled();
     expect(onClose).toHaveBeenCalledWith(true);
   });
 
   test('theme is handled by the editor: the dispatcher only closes', () => {
-    const { onClose, view } = dispatch('theme', [5]);
+    const { onClose, view } = dispatch('theme', ['5']);
     expect(onClose).toHaveBeenCalledWith(true);
     expect(view.container.textContent).toBe('');
   });

@@ -101,6 +101,7 @@ describe('AdminLayout', () => {
     expect(links.map((l) => [l.textContent, l.getAttribute('href')])).toEqual([
       ['Accounts', '/c/admin/accounts'],
       ['Maps', '/c/admin/maps'],
+      ['Jobs', '/c/admin/jobs'],
       ['System', '/c/admin/system'],
     ]);
     // The entry for the current path is the selected one.

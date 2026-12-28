@@ -37,7 +37,9 @@ const allIcons: string[] = iconGroups.flatMap((group) => group.icons);
 function getRecentlyUsed(): string[] {
   try {
     const stored = localStorage.getItem(RECENTLY_USED_KEY);
-    return stored ? (JSON.parse(stored) as string[]) : [];
+    const recent = stored ? (JSON.parse(stored) as string[]) : [];
+    // An icon no longer offered, such as the ones of the progress of a task, is not kept there.
+    return recent.filter((icon) => allIcons.includes(icon));
   } catch {
     return [];
   }

@@ -21,7 +21,11 @@ import type Mindmap from './model/Mindmap';
 import XMLSerializerFactory from './persistence/XMLSerializerFactory';
 
 export type PersistenceError = {
-  errorType: 'auth' | 'expected' | 'unexpected';
+  /**
+   * `forbidden`: the user may not save this map. `conflict`: somebody else edits it, or changed it
+   * after this copy was loaded.
+   */
+  errorType: 'auth' | 'forbidden' | 'conflict' | 'expected' | 'unexpected';
   severity: 'INFO' | 'WARNING' | 'SEVERE' | 'FATAL';
   message: string;
 };
@@ -31,11 +35,19 @@ export type ServerError = {
   globalErrors: string[];
 };
 
+/** The version of the map: the one loaded or saved in an answer, the one edited in a save. */
+export const MAP_VERSION_HEADER = 'X-Map-Version';
+
+/** See PersistenceManager.getMapSequence. */
+export const MAP_SEQUENCE_HEADER = 'X-Map-Sequence';
+
 export type PersistenceErrorCallback = (error: PersistenceError) => void;
 
 export type SaveEvents = {
   onSuccess: () => void;
   onError: (error: PersistenceError) => void;
+  /** The save was still waiting to be sent, and it was dropped. */
+  onDiscarded?: () => void;
 };
 
 export type SaveOptions = {
@@ -49,7 +61,6 @@ abstract class PersistenceManager {
   save(
     mindmap: Mindmap,
     editorProperties: object,
-    saveHistory: boolean,
     events?: SaveEvents,
     options?: SaveOptions,
   ): void {
@@ -64,7 +75,7 @@ abstract class PersistenceManager {
       const serializer = XMLSerializerFactory.createFromMindmap(mindmap);
       const domMap = serializer.toXML(mindmap);
       const pref = JSON.stringify(editorProperties);
-      this.saveMapXml(mapId, domMap, pref, saveHistory, events, options);
+      this.saveMapXml(mapId, domMap, pref, events, options);
     } catch (e) {
       console.error(e);
       events?.onError({
@@ -100,6 +111,40 @@ abstract class PersistenceManager {
     }
   }
 
+  /** The version of the map last loaded or saved, when the server tells it. */
+  getMapVersion(): string | undefined {
+    return undefined;
+  }
+
+  /** Sets it: the map was saved by the server itself. */
+  setMapVersion(_version: string | undefined): void {
+    // By default the versions are not told.
+  }
+
+  /**
+   * How far the last map loaded has the changes of those who edit it together, as the server tells
+   * it: undefined when nobody does.
+   */
+  getMapSequence(): string | undefined {
+    return undefined;
+  }
+
+  /** Resolves once no save is being sent. Those that wait to be are dropped. */
+  settle(): Promise<void> {
+    this.discardPendingSaves();
+    return Promise.resolve();
+  }
+
+  /** Whether the saves that were asked for end well although the page closes now. */
+  isSafeToLeave(): boolean {
+    return true;
+  }
+
+  /** Drops the saves that are waiting to be sent. */
+  discardPendingSaves(): void {
+    // By default a save does not wait.
+  }
+
   abstract discardChanges(mapId: string): void | Promise<void>;
 
   abstract loadMapDom(mapId: string): Promise<Document>;
@@ -108,12 +153,9 @@ abstract class PersistenceManager {
     mapId: string,
     mapXml: Document,
     pref?: string,
-    saveHistory?: boolean,
     events?: SaveEvents,
     options?: SaveOptions,
   ): void;
-
-  abstract unlockMap(mapId: string): void | Promise<void>;
 
   static loadFromDom(mapId: string, mapDom: Document) {
     $assert(mapId, 'mapId can not be null');

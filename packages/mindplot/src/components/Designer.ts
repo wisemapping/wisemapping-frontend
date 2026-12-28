@@ -41,6 +41,7 @@ import FocusMode from './focus/FocusMode';
 import DragConnector from './DragConnector';
 import DragManager from './DragManager';
 import RelationshipPivot from './RelationshipPivot';
+import RemoteChanges from './RemoteChanges';
 import Relationship from './Relationship';
 
 import TopicEventDispatcher from './TopicEventDispatcher';
@@ -64,6 +65,8 @@ import type { DesignerOptions } from './DesignerOptionsBuilder';
 import type DragTopic from './DragTopic';
 import type CentralTopic from './CentralTopic';
 import type FeatureType from './model/FeatureType';
+import { NOT_STARTED, type TaskChange } from './model/TaskModel';
+import { progressOfIcon, type TaskProgressCache } from './model/taskProgress';
 import type WidgetBuilder from './WidgetBuilder';
 import type { TopicShapeType } from './model/INodeModel';
 import type { LineType } from './ConnectionLine';
@@ -76,8 +79,11 @@ import type { ThemeVariant } from './theme/Theme';
 import type Theme from './theme/Theme';
 import type ChangeEvent from './layout/ChangeEvent';
 import type { ModelUpdateEvent } from './DesignerUndoManager';
+import { normalized, snapshotOf, type RemoteAction } from './remote/RemoteAction';
+import EditedMap, { type AcceptedAction, type OwnAction } from './remote/EditedMap';
+import { lockOfBranches, lockOfContent, type TopicLock } from './remote/TopicLock';
 import HTMLTopicSelected from './HTMLTopicSelected';
-import { hasShortcutModifier } from './util/platform';
+import { hasShortcutModifier, isContextMenuPress } from './util/platform';
 
 /**
  * The zoom range, in workspace units per screen pixel, shared by setZoom(), zoomIn() (down to
@@ -122,17 +128,33 @@ type LastFit = {
 /** The payload of 'featureEdit': open the link or note editor of a topic, or close it. */
 export type FeatureEditEvent = { event: 'link' | 'note'; topic: Topic } | { event: 'close' };
 
+/** The topic whose text is being typed, and the text so far. */
+export type Typing = { topicId: number; text: string };
+
+export type TypingEvent = { typing: Typing | undefined };
+
 /** The events a designer fires to its host (the editor) and their payloads. */
 export type DesignerEvents = {
   modelUpdate: ModelUpdateEvent;
+  /** What was changed here. */
+  actionDone: OwnAction;
+  /** A topic is being dragged, over the one it would hang from, or not any more. */
+  topicDrag: { drag: { topicId: number; target: number | undefined } | undefined };
+  /** The text of a topic is being typed on the map, or not any more. It is not a change yet. */
+  textEdit: TypingEvent;
   featureEdit: FeatureEditEvent;
   onfocus: void;
   onblur: void;
   loadSuccess: void;
+  /** The finished topics are hidden, or shown again (setCompletedHidden). */
+  completedHidden: { hidden: boolean };
 };
 
 /** A topic and its children, as a pasted outline describes them. */
 export type TopicBranch = { text: string; children: TopicBranch[] };
+
+/** How long the second click of a double click may take, in ms. */
+const DOUBLE_CLICK_TIME = 300;
 
 class Designer extends EventDispispatcher<DesignerEvents> {
   private _mindmap: Mindmap | undefined;
@@ -174,6 +196,13 @@ class Designer extends EventDispispatcher<DesignerEvents> {
   // Removes the LayoutEventBus handlers of the selection shadows, set once a map is loaded ...
   private _unsubscribeSelectionShadows: (() => void) | undefined;
 
+  // Abandons the pan that waits for the mouse button to be released (see _panOnRelease) ...
+  private _cancelPanOnRelease: (() => void) | undefined;
+
+  private _completedHidden = false;
+
+  private _hideCompletedAfterPresentation = false;
+
   private _autoPanOnFocusListener: ((nodeModel: NodeModel) => void) | undefined;
 
   private _wheelListener: ((event: WheelEvent) => void) | undefined;
@@ -194,6 +223,18 @@ class Designer extends EventDispispatcher<DesignerEvents> {
 
   // Stack-based drill-down (focus) controller.
   private _focusMode: FocusMode;
+
+  // Follows the map as somebody else edits it, once it is loaded (see applyRemoteChanges).
+  private _remoteChanges: RemoteChanges | undefined;
+
+  // The map with the changes made here (see getEditedMap).
+  private _editedMap: EditedMap | undefined;
+
+  private _locks: readonly TopicLock[] = [];
+
+  // The last version that arrived during a presentation, applied when it ends.
+  private _pendingRemote:
+    { next: Mindmap; resolve: () => void; reject: (error: unknown) => void } | undefined;
 
   // The last fit, while the view is still the one it chose: a container resize repeats it.
   private _lastFit: LastFit | undefined;
@@ -224,6 +265,9 @@ class Designer extends EventDispispatcher<DesignerEvents> {
         me._focusMode.reconcileVisibility();
       }
       me.fireEvent('modelUpdate', event);
+    });
+    this._actionDispatcher.addEvent('actionDone', (event) => {
+      me.fireEvent('actionDone', event);
     });
 
     ActionDispatcher.setInstance(this._actionDispatcher);
@@ -408,8 +452,10 @@ class Designer extends EventDispispatcher<DesignerEvents> {
 
     // Enable all mouse events. Read the topics on each drag: the list changes as topics come and go.
     dragManager.addEvent('startdragging', () => {
+      this._cancelPanOnRelease?.();
       designerModel.getTopics().forEach((topic) => topic.setMouseEventsEnabled(false));
     });
+    dragManager.setGuard((topic) => !this.isBranchLocked(topic.getId()));
 
     dragManager.addEvent('dragging', (event: MouseEvent, dragTopic: DragTopic) => {
       // The node is being drag. Is the connection still valid ? Held, the shortcut modifier (Cmd
@@ -419,6 +465,12 @@ class Designer extends EventDispispatcher<DesignerEvents> {
       if (!dragTopic.isVisible() && dragTopic.isConnected()) {
         dragTopic.setVisibility(true);
       }
+      this.fireEvent('topicDrag', {
+        drag: {
+          topicId: dragTopic.getDraggedTopic().getId(),
+          target: dragTopic.getConnectedToTopic()?.getId(),
+        },
+      });
     });
 
     // Also fired when the drag is cancelled (Escape, window blur): the topic must then stay put.
@@ -427,6 +479,7 @@ class Designer extends EventDispispatcher<DesignerEvents> {
       if (!dragTopic.isCancelled()) {
         dragTopic.applyChanges(workspace);
       }
+      this.fireEvent('topicDrag', { drag: undefined });
     });
 
     return dragManager;
@@ -488,13 +541,18 @@ class Designer extends EventDispispatcher<DesignerEvents> {
    * Changes the selection for a mousedown on a topic or a relationship, as one change: the entity
    * is selected, or toggled by a Cmd click on a Mac or a Ctrl click elsewhere (`focus`), and a
    * plain click unselects every other entity. The editor gets one event, with the selection the
-   * click leaves. Called by the entity's mousedown handler.
+   * click leaves. Called by the entity's mousedown handler, so a topic near the edge is panned into
+   * view once the button is released: a map that moves under a pressed button takes what was
+   * pressed (an icon) from under the pointer, and its click is lost.
    */
   selectOnClick(entity: Topic | Relationship, focus: boolean, event: MouseEvent): void {
-    this._batchSelection(() => {
-      entity.setOnFocus(focus);
-      this.onObjectFocusEvent(entity, event);
-    });
+    this._batchSelection(
+      () => {
+        entity.setOnFocus(focus);
+        this.onObjectFocusEvent(entity, event);
+      },
+      event.button === 0 && !isContextMenuPress(event),
+    );
   }
 
   onObjectFocusEvent(currentObject?: Topic | Relationship, event?: MouseEvent): void {
@@ -557,7 +615,9 @@ class Designer extends EventDispispatcher<DesignerEvents> {
       this.getModel()
         .getEntities()
         .forEach((object) => {
-          if (object !== except) {
+          // Selecting all leaves out what is not on the canvas because it is finished.
+          const hidden = focus && 'isInHiddenBranch' in object && object.isInHiddenBranch();
+          if (object !== except && !hidden) {
             object.setOnFocus(focus);
           }
         });
@@ -568,8 +628,9 @@ class Designer extends EventDispispatcher<DesignerEvents> {
    * Runs `change` as one change of the selection: the designer pans to the last topic selected
    * once, at the end, and fires one event if anything was selected or unselected: 'onblur' if the
    * selection became empty, 'onfocus' otherwise. A batch started while another runs joins it.
+   * With `panOnRelease`, the pan waits for the mouse button to be released.
    */
-  private _batchSelection(change: () => void): void {
+  private _batchSelection(change: () => void, panOnRelease = false): void {
     if (this._selectionBatch) {
       change();
       return;
@@ -582,12 +643,70 @@ class Designer extends EventDispispatcher<DesignerEvents> {
       this._selectionBatch = undefined;
     }
 
-    if (batch.panTo) {
+    if (batch.panTo && panOnRelease) {
+      this._panOnRelease(batch.panTo);
+    } else if (batch.panTo) {
       this.ensureNodeVisible(batch.panTo);
     }
     if (batch.changed) {
       this._fireSelectionEvent();
     }
+  }
+
+  /**
+   * Pans to `topic` when the mouse button is released and no second click follows, if it is still
+   * selected by then: a map that moves between the two clicks of a double click takes the topic
+   * from under the second one. A drag abandons it: the topic is left where the user drops it.
+   */
+  private _panOnRelease(topic: Topic): void {
+    this._cancelPanOnRelease?.();
+
+    let timer: number | undefined;
+    const pan = () => {
+      this._cancelPanOnRelease?.();
+      if (topic.isOnFocus() && this.getModel().getTopics().includes(topic)) {
+        this.ensureNodeVisible(topic);
+      }
+    };
+    const onRelease = () => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(pan, DOUBLE_CLICK_TIME);
+    };
+    const onPress = (event: Event) => {
+      const pressed = event.composedPath();
+      if (!pressed.includes(this.getContainer())) {
+        // On a toolbar: it does not move with the map, and what it does is to the topic.
+        pan();
+        return;
+      }
+      this._cancelPanOnRelease?.();
+      if (pressed.includes(topic.get2DElement().getNode())) {
+        this._panOnRelease(topic);
+      }
+    };
+    // What comes next, the text editor of a double click or of a key, opens over the topic: it is
+    // panned to first.
+    const onKeyDown = () => {
+      if (timer !== undefined) {
+        pan();
+      }
+    };
+
+    this._cancelPanOnRelease = () => {
+      window.clearTimeout(timer);
+      window.removeEventListener('mouseup', onRelease);
+      window.removeEventListener('mousedown', onPress, true);
+      window.removeEventListener('dblclick', pan, true);
+      window.removeEventListener('keydown', onKeyDown, true);
+      window.removeEventListener('blur', pan);
+      this._cancelPanOnRelease = undefined;
+    };
+    window.addEventListener('mouseup', onRelease);
+    window.addEventListener('mousedown', onPress, true);
+    window.addEventListener('dblclick', pan, true);
+    window.addEventListener('keydown', onKeyDown, true);
+    // The release may never reach the page if the window loses focus ...
+    window.addEventListener('blur', pan);
   }
 
   /**
@@ -1198,6 +1317,7 @@ class Designer extends EventDispispatcher<DesignerEvents> {
     // A presentation tours the map it started on.
     this._presentation?.stop();
     this._focusMode?.reset();
+    this._completedHidden = false;
     this._mindmap = mindmap;
 
     // Update background style...
@@ -1231,6 +1351,7 @@ class Designer extends EventDispispatcher<DesignerEvents> {
     });
 
     this._eventBussDispatcher.setLayoutManager(layoutManager);
+    this._remoteChanges = new RemoteChanges(this, this._eventBussDispatcher, mindmap);
 
     // Building node graph. The render queue adds the topics to the canvas, which connects each
     // one to the layout: lay the map out once, when they all are, not once per connection ...
@@ -1287,8 +1408,168 @@ class Designer extends EventDispispatcher<DesignerEvents> {
 
       // Finally, sort the map ...
       this._layoutEventBus.fireEvent('forceLayout');
+      if (!this.isReadOnly() || this._options.mode === 'edition-viewer') {
+        this._editedMap = new EditedMap(normalized(snapshotOf(mindmap)));
+      }
       this.fireEvent('loadSuccess');
     });
+  }
+
+  /**
+   * Updates the map to another version of it, changing only the topics that differ. The view, the
+   * selection and what this person collapsed stay. Changes made here that it does not have are
+   * lost. During a presentation it waits for its end, and only the last version counts.
+   * @return resolves once the version, or a later one, is on the canvas. Rejects if it could not be
+   * applied: the map has to be loaded again then.
+   */
+  applyRemoteChanges(next: Mindmap): Promise<void> {
+    if (this._disposed) {
+      return Promise.resolve();
+    }
+    if (this._presentation) {
+      return new Promise((resolve, reject) => {
+        this._pendingRemote?.resolve();
+        this._pendingRemote = { next, resolve, reject };
+      });
+    }
+    try {
+      this.showMap(next);
+      this._actionDispatcher.actionRunner.fireChangeEvent();
+      return Promise.resolve();
+    } catch (error) {
+      return Promise.reject(error);
+    }
+  }
+
+  private getRemoteChanges(): RemoteChanges {
+    if (!this._remoteChanges) {
+      throw new Error('No map is loaded in the designer.');
+    }
+    return this._remoteChanges;
+  }
+
+  /**
+   * @internal Puts a version of the map on the canvas.
+   * @param own the change done here that leads to it, if it is one.
+   */
+  showMap(next: Mindmap, own?: RemoteAction): void {
+    this.getRemoteChanges().apply(next, own);
+  }
+
+  /**
+   * Goes on from another version of the map, with the changes made here that it lacks on top (see
+   * EditedMap.replace).
+   * @return as applyRemoteChanges.
+   */
+  replaceMap(map: Mindmap): Promise<void> {
+    if (this._disposed) {
+      return Promise.resolve();
+    }
+    const next = normalized(map);
+    if (this._editedMap) {
+      this._editedMap.replace(next);
+    } else {
+      this._editedMap = new EditedMap(next);
+    }
+    return this.showEdited();
+  }
+
+  /**
+   * The map with the changes made here: 'actionDone' tells each one. Somebody who views a map that
+   * others edit has it too, to follow them. Undefined for a map nobody edits here.
+   */
+  getEditedMap(): EditedMap | undefined {
+    return this._editedMap;
+  }
+
+  /** Applies changes that the API accepted, of others and of this copy, in its order. */
+  acceptActions(actions: readonly AcceptedAction[]): Promise<void> {
+    const shown = this._editedMap?.getShown();
+    this._editedMap?.accept(actions);
+    return this._editedMap?.getShown() === shown ? Promise.resolve() : this.showEdited();
+  }
+
+  /** What the API accepted already has the changes of this copy up to that number. */
+  includeActions(number: number, seq: number): Promise<void> {
+    this._editedMap?.include(number, seq);
+    return this.showEdited();
+  }
+
+  /** Takes back a change made here that the API refused. */
+  refuseAction(number: number): Promise<void> {
+    this._editedMap?.refuse(number);
+    return this.showEdited();
+  }
+
+  private showEdited(): Promise<void> {
+    if (!this._editedMap || this._disposed) {
+      return Promise.resolve();
+    }
+    // A topic that goes elsewhere is another one on the canvas: the text typed in it is finished.
+    const editing = this.getTextEditor().getActiveTopic();
+    if (editing) {
+      const placeOf = (node: NodeModel | undefined): string =>
+        node ? `${node.getId()}/${placeOf(node.getParent())}` : '';
+      const next = this._editedMap.getShown().findNodeById(editing.getId());
+      if (placeOf(next) !== placeOf(editing.getModel())) {
+        this.getTextEditor().close(next !== undefined);
+      }
+    }
+    return this.applyRemoteChanges(this._editedMap.getShown());
+  }
+
+  /** What the others are working on: nobody else may change it meanwhile. */
+  setLocks(locks: readonly TopicLock[]): void {
+    this._locks = locks;
+  }
+
+  getLocks(): readonly TopicLock[] {
+    return this._locks;
+  }
+
+  /** Tells the person who is working on what they were about to change. */
+  notifyLock(lock: TopicLock): void {
+    $notify($msg('TOPIC_IN_USE').replace('{name}', lock.name));
+  }
+
+  /**
+   * Whether somebody else is writing in the topic. This person is told so.
+   * @internal
+   */
+  isContentLocked(topicId: number): boolean {
+    const lock = lockOfContent(this._locks, [topicId]);
+    if (lock) {
+      this.notifyLock(lock);
+    }
+    return lock !== undefined;
+  }
+
+  /** Whether somebody else is working on the topic or its branch. This person is told so. */
+  isBranchLocked(topicId: number): boolean {
+    const lock =
+      this._locks.length > 0
+        ? lockOfBranches(this._locks, [topicId], this.getMindmap())
+        : undefined;
+    if (lock) {
+      this.notifyLock(lock);
+    }
+    return lock !== undefined;
+  }
+
+  /** Abandons what this person started, as somebody else was first: the text, or the drag. */
+  cancelEdition(): void {
+    this.getTextEditor().close(false);
+    this._dragManager?.cancel();
+  }
+
+  /**
+   * Shows the texts that others are typing, each in its topic, and takes off the rest. The map does
+   * not change: what is applied next replaces them. Not during a presentation.
+   */
+  showTypings(typings: readonly Typing[]): void {
+    if (!this._disposed) {
+      this._remoteChanges?.showTypings(this._presentation ? [] : typings);
+    }
   }
 
   /**
@@ -1323,26 +1604,17 @@ class Designer extends EventDispispatcher<DesignerEvents> {
   }
 
   /**
-   * The order of each topic in the current layout, by id.
-   * @internal
-   */
-  getLayoutOrders(): ReadonlyMap<number, number> {
-    return this._eventBussDispatcher.getLayoutManager().getOrders();
-  }
-
-  /**
    * Apply layout directly (internal use - no undo history)
    * @param layout - Layout type
-   * @param orders - The orders the topics had in it, to go back to it: see getLayoutOrders
    * @internal
    */
-  applyLayout(layout: LayoutType, orders?: ReadonlyMap<number, number>): void {
+  applyLayout(layout: LayoutType): void {
     const mindmap = this.getMindmap();
     mindmap.setLayout(layout);
 
     // Update layout manager
     const layoutManager = this._eventBussDispatcher.getLayoutManager();
-    layoutManager.setLayoutType(layout, orders);
+    layoutManager.setLayoutType(layout);
 
     // Update orientation on all topics
     // The DragPivot reads orientation from topics when drawing connections
@@ -1376,6 +1648,14 @@ class Designer extends EventDispispatcher<DesignerEvents> {
       .getTopics()
       .filter((topic) => !topic.getParent())
       .forEach((root) => Designer.redrawTree(root, variant));
+  }
+
+  /**
+   * Redraws a topic and its branch, collapsed or not.
+   * @internal
+   */
+  redrawBranch(topic: Topic): void {
+    Designer.redrawTree(topic, this.getThemeVariant());
   }
 
   /**
@@ -1743,6 +2023,14 @@ class Designer extends EventDispispatcher<DesignerEvents> {
     }
   }
 
+  /**
+   * Takes a topic and its branch off the map, leaving the view where it is.
+   * @internal
+   */
+  removeBranch(node: Topic): void {
+    this._removeTopicTree(node);
+  }
+
   private _removeTopicTree(node: Topic): void {
     this._clearFocusRecursively(node);
     // Ensure any inline editors bound to this topic or its descendants are closed before removal
@@ -1957,7 +2245,122 @@ class Designer extends EventDispispatcher<DesignerEvents> {
     }
   }
 
+  /**
+   * Makes the selected topics tasks, or no longer tasks when they all are. The topics whose
+   * progress is worked out from their subtopics are left alone.
+   */
+  toggleTask(): void {
+    const isTask = (topic: Topic) => topic.getTask() !== undefined;
+    this._changeTaskProgress((topics) =>
+      topics.every(isTask)
+        ? { topics, progress: undefined }
+        : { topics: topics.filter((topic) => !isTask(topic)), progress: NOT_STARTED },
+    );
+  }
+
+  /**
+   * Gives a progress (0 to 100) to the selected topics: the ones that are not tasks become one. The
+   * topics whose progress is worked out from their subtopics are left alone.
+   */
+  setTaskProgress(progress: number): void {
+    this._changeTaskProgress((topics) => ({ topics, progress }));
+  }
+
+  /**
+   * Gives a priority or a due date to the selected topics, or clears it when it is undefined. The
+   * ones that are not tasks become one, not started. A topic whose progress is worked out from its
+   * subtopics can have them too: its own progress is not shown.
+   */
+  changeTask(change: Omit<TaskChange, 'progress'>): void {
+    const clears = Object.values(change).every((value) => value === undefined);
+    const topicsIds = this.getModel()
+      .filterSelectedTopics()
+      // Nothing to clear: clearing must not make a topic a task.
+      .filter((topic) => !clears || topic.getTask() !== undefined)
+      .map((topic) => topic.getId());
+    if (topicsIds.length > 0) {
+      this._actionDispatcher.changeTaskToTopic(topicsIds, change);
+    }
+  }
+
+  private _changeTaskProgress(
+    change: (topics: Topic[]) => { topics: Topic[]; progress: number | undefined },
+  ): void {
+    const selected = this.getModel().filterSelectedTopics();
+    if (selected.length === 0) {
+      return;
+    }
+    const editable = selected.filter((topic) => !topic.isTaskProgressDerived());
+    if (editable.length === 0) {
+      $notify($msg('TASK_PROGRESS_IS_DERIVED'));
+      return;
+    }
+    const { topics, progress } = change(editable);
+    this._actionDispatcher.changeTaskToTopic(
+      topics.map((topic) => topic.getId()),
+      progress === undefined ? undefined : { progress },
+    );
+  }
+
+  /** Brings the progress shown by every topic up to date, after a change of the map. */
+  refreshTaskIcons(): void {
+    const cache: TaskProgressCache = new Map();
+    this.getModel()
+      .getTopics()
+      .forEach((topic) => topic.refreshTaskIcon(cache));
+    this._hideCompleted();
+  }
+
+  /** Hides the finished topics if they are to be hidden, and shows the others. */
+  private _hideCompleted(): void {
+    this.getModel()
+      .getTopics()
+      .forEach((topic) =>
+        topic.setHiddenAsCompleted(this._completedHidden && topic.isTaskCompleted()),
+      );
+  }
+
+  /** Whether the finished topics are hidden. */
+  isCompletedHidden(): boolean {
+    return this._completedHidden;
+  }
+
+  /**
+   * Hides the finished topics with their branches, or shows them again. It is a way to see the map,
+   * not a change of it: it is neither saved nor undone.
+   */
+  setCompletedHidden(hidden: boolean): void {
+    if (this._completedHidden === hidden) {
+      return;
+    }
+    this._completedHidden = hidden;
+    this._batchSelection(() => this._hideCompleted());
+    this._layoutEventBus.fireEvent('forceLayout');
+    this.fireEvent('completedHidden', { hidden });
+  }
+
+  /** How many topics show as finished. */
+  countCompletedTopics(): number {
+    return this.getModel()
+      .getTopics()
+      .filter((topic) => topic.isTaskCompleted()).length;
+  }
+
+  /** A hidden topic the user goes to has to be seen: the finished topics are shown again. */
+  private _showIfHidden(node: Topic): void {
+    if (node.isInHiddenBranch()) {
+      this.setCompletedHidden(false);
+    }
+  }
+
   addIconType(type: 'image' | 'emoji', iconType: string): void {
+    // The icons of the progress of a task are not ones to add: they are its progress.
+    const progress = type === 'image' ? progressOfIcon(iconType) : undefined;
+    if (progress !== undefined) {
+      this.setTaskProgress(progress);
+      return;
+    }
+
     const topicsIds = this.getModel().filterTopicsIds();
     const featureType: FeatureType = type === 'emoji' ? 'eicon' : 'icon';
 
@@ -1992,6 +2395,7 @@ class Designer extends EventDispispatcher<DesignerEvents> {
    * where there is no previous viewport worth preserving.
    */
   goToNode(node: Topic, center = false): void {
+    this._showIfHidden(node);
     this._batchSelection(() => this._selectOnly(node));
     this._panToNode(node, center);
   }
@@ -2027,6 +2431,7 @@ class Designer extends EventDispispatcher<DesignerEvents> {
    * keyboard-navigation call sites keep their minimal-pan behaviour.
    */
   revealNode(node: Topic, center = false): void {
+    this._showIfHidden(node);
     const collapsedAncestorIds = getCollapsedAncestorIds(node);
     if (collapsedAncestorIds.length > 0) {
       this.getActionDispatcher().shrinkBranch(collapsedAncestorIds, false);
@@ -2270,7 +2675,7 @@ class Designer extends EventDispispatcher<DesignerEvents> {
    * progress, the canvas listeners on the window and the container, the canvas SVG, and the
    * ActionDispatcher instance if it still points at this designer.
    *
-   * The PersistenceManager instance is kept: MindplotWebComponent saves and unlocks the map
+   * The PersistenceManager instance is kept: MindplotWebComponent saves the map
    * through it after the designer is disposed.
    *
    * The model is left intact, so that the map can still be read and saved (the editor flushes
@@ -2297,6 +2702,7 @@ class Designer extends EventDispispatcher<DesignerEvents> {
       this._layoutEventBus.removeEvent('topicSelected', this._autoPanOnFocusListener);
       this._autoPanOnFocusListener = undefined;
     }
+    this._cancelPanOnRelease?.();
     this._eventBussDispatcher.dispose();
 
     if (this._keyboard) {
@@ -2326,6 +2732,11 @@ class Designer extends EventDispispatcher<DesignerEvents> {
     ActionDispatcher.clearInstance(this._actionDispatcher);
   }
 
+  /** The language of the user, as the host gave it. */
+  getLocale(): string {
+    return this._options.locale ?? 'en';
+  }
+
   isDisposed(): boolean {
     return this._disposed;
   }
@@ -2337,6 +2748,9 @@ class Designer extends EventDispispatcher<DesignerEvents> {
   startPresentation(options?: PresentationOptions): Presentation {
     this._focusMode?.reset();
     this._presentation?.stop();
+    // Its slides are the whole map: the finished topics are hidden again when it ends.
+    this._hideCompletedAfterPresentation = this._completedHidden;
+    this.setCompletedHidden(false);
     this._presentation = new Presentation(this, options);
     return this._presentation;
   }
@@ -2374,6 +2788,13 @@ class Designer extends EventDispispatcher<DesignerEvents> {
   presentationEnded(presentation: Presentation): void {
     if (this._presentation === presentation) {
       this._presentation = undefined;
+      this.setCompletedHidden(this._hideCompletedAfterPresentation);
+
+      const pending = this._pendingRemote;
+      this._pendingRemote = undefined;
+      if (pending) {
+        this.applyRemoteChanges(pending.next).then(pending.resolve, pending.reject);
+      }
     }
   }
 

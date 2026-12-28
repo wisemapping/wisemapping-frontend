@@ -15,16 +15,18 @@
  *   See the License for the specific language governing permissions and
  *   limitations under the License.
  */
+import { $assert } from '../util/assert';
 import Command from '../Command';
-import { PivotType } from '../RelationshipControlPoints';
-import type PositionType from '../PositionType';
-import type RelationshipModel from '../model/RelationshipModel';
 import type CommandContext from '../CommandContext';
+import type Mindmap from '../model/Mindmap';
+import type PositionType from '../PositionType';
+import { PivotType } from '../RelationshipControlPoints';
+import type RelationshipModel from '../model/RelationshipModel';
 
 class MoveControlPointCommand extends Command {
   private _ctrIndex: PivotType;
 
-  private _controlPoint: PositionType | undefined;
+  private _controlPoint: PositionType;
 
   private _modelId: number;
 
@@ -36,33 +38,22 @@ class MoveControlPointCommand extends Command {
     this._modelId = model.getId();
   }
 
-  execute(commandContext: CommandContext): void {
-    const relationship = commandContext.findRelationship(this._modelId);
-    const model = relationship.getModel();
-
-    let oldCtlPoint;
-    switch (this._ctrIndex) {
-      case PivotType.Start:
-        oldCtlPoint = model.getSrcCtrlPoint();
-        model.setSrcCtrlPoint(this._controlPoint);
-        break;
-      case PivotType.End:
-        oldCtlPoint = model.getDestCtrlPoint();
-        model.setDestCtrlPoint(this._controlPoint);
-        break;
-      default:
-        throw new Error('Illegal state exception');
+  change(mindmap: Mindmap, canvas: CommandContext): void {
+    const [relationship] = canvas.relationshipsOf(mindmap, [this._modelId]);
+    $assert(relationship, `Could not find relationship ${this._modelId}`);
+    if (this._ctrIndex === PivotType.Start) {
+      relationship.setSrcCtrlPoint(this._controlPoint);
+    } else {
+      relationship.setDestCtrlPoint(this._controlPoint);
     }
-    this._controlPoint = oldCtlPoint ? { ...oldCtlPoint } : undefined;
+  }
 
-    // Placed from its connection point, as on load, so that undo and redo give back the same curve ...
+  /** The line followed the pointer: it goes where the map has it, also when that is the same. */
+  override finish(canvas: CommandContext): void {
+    const relationship = canvas.findRelationship(this._modelId);
     relationship.applyModelControlPoint(this._ctrIndex);
     relationship.redraw();
     relationship.setOnFocus(true);
-  }
-
-  undoExecute(commandContext: CommandContext): void {
-    this.execute(commandContext);
   }
 }
 

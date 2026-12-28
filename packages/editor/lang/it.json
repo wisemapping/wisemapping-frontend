@@ -26,14 +26,8 @@
   "appbar.tooltip-print": {
     "defaultMessage": "Stampa"
   },
-  "appbar.tooltip-publish": {
-    "defaultMessage": "Pubblica"
-  },
   "appbar.tooltip-redo": {
     "defaultMessage": "Ripeti"
-  },
-  "appbar.tooltip-save": {
-    "defaultMessage": "Salva"
   },
   "appbar.tooltip-shared": {
     "defaultMessage": "Condividi per collaborazione"
@@ -67,6 +61,63 @@
   },
   "editor-panel.tooltip-topic-font-style": {
     "defaultMessage": "Stile del carattere"
+  },
+  "editor-tour.add-topics.description": {
+    "defaultMessage": "Con un argomento selezionato, premi Tab per aggiungere un argomento figlio e Invio per aggiungere un argomento fratello. Usa le frecce per spostarti tra gli argomenti e trascina un argomento per spostarlo."
+  },
+  "editor-tour.add-topics.title": {
+    "defaultMessage": "Aggiungi le tue idee"
+  },
+  "editor-tour.central-topic.description": {
+    "defaultMessage": "Ogni mappa nasce da questo argomento. Selezionalo e inizia a scrivere per rinominarlo, oppure fai doppio clic per modificarne il testo."
+  },
+  "editor-tour.central-topic.title": {
+    "defaultMessage": "La tua idea centrale"
+  },
+  "editor-tour.close": {
+    "defaultMessage": "Chiudi il tour"
+  },
+  "editor-tour.done": {
+    "defaultMessage": "Fine"
+  },
+  "editor-tour.export.description": {
+    "defaultMessage": "Scarica la tua mappa come immagine o PDF, come documento di testo o Markdown, o in un formato che altri strumenti di mappe mentali sanno aprire."
+  },
+  "editor-tour.export.title": {
+    "defaultMessage": "Esporta la tua mappa"
+  },
+  "editor-tour.formatting.description": {
+    "defaultMessage": "Cambia colore, forma e carattere degli argomenti selezionati e aggiungi icone, immagini, note, collegamenti e relazioni."
+  },
+  "editor-tour.formatting.title": {
+    "defaultMessage": "Dai stile ai tuoi argomenti"
+  },
+  "editor-tour.layout.description": {
+    "defaultMessage": "Mostra la tua mappa come mappa mentale, albero o elenco. Puoi cambiarlo in qualsiasi momento e i tuoi argomenti restano come sono."
+  },
+  "editor-tour.layout.title": {
+    "defaultMessage": "Scegli un layout"
+  },
+  "editor-tour.next": {
+    "defaultMessage": "Avanti"
+  },
+  "editor-tour.previous": {
+    "defaultMessage": "Indietro"
+  },
+  "editor-tour.progress": {
+    "defaultMessage": "{current} di {total}"
+  },
+  "editor-tour.share.description": {
+    "defaultMessage": "Invita altre persone a visualizzare o modificare la tua mappa, o consenti a chiunque abbia il link di vederla. Accanto puoi anche stamparla."
+  },
+  "editor-tour.share.title": {
+    "defaultMessage": "Condividi la tua mappa"
+  },
+  "editor-tour.visualization.description": {
+    "defaultMessage": "Ingrandisci, cerca un argomento, espandi o comprimi i rami e presenta la mappa come diapositive. Il pulsante della tastiera elenca tutte le scorciatoie."
+  },
+  "editor-tour.visualization.title": {
+    "defaultMessage": "Orientati nella mappa"
   },
   "editor.edit-description-mobile": {
     "defaultMessage": "Le capacità di modifica delle mappe mentali sono limitate sui dispositivi mobili. Usa un browser desktop per le funzionalità complete dell'editor."
@@ -200,9 +251,6 @@
   "shortcut-help-pane.redo": {
     "defaultMessage": "Ripeti modifica"
   },
-  "shortcut-help-pane.save-changes": {
-    "defaultMessage": "Salva modifiche"
-  },
   "shortcut-help-pane.select-all-topics": {
     "defaultMessage": "Seleziona tutti gli argomenti"
   },
@@ -328,6 +376,9 @@
   },
   "editor-panel.tooltip-relationship-style": {
     "defaultMessage": "Stile relazione"
+  },
+  "editor-panel.tooltip-task": {
+    "defaultMessage": "Attività"
   },
   "editor-panel.tooltip-unified-styling": {
     "defaultMessage": "Stile tema e connessioni"
@@ -722,8 +773,32 @@
   "shortcut-help-pane.zoom-wheel": {
     "defaultMessage": "Zoom avanti/indietro con la rotellina"
   },
+  "task-editor.close": {
+    "defaultMessage": "Chiudi"
+  },
+  "task-editor.derived": {
+    "defaultMessage": "Il progresso è calcolato dai suoi sottoargomenti."
+  },
+  "task-editor.due-date": {
+    "defaultMessage": "Scadenza"
+  },
+  "task-editor.is-task": {
+    "defaultMessage": "Attività"
+  },
+  "task-editor.priority": {
+    "defaultMessage": "Priorità"
+  },
+  "task-editor.priority-value": {
+    "defaultMessage": "Priorità {value}"
+  },
+  "task-editor.progress": {
+    "defaultMessage": "Progresso"
+  },
   "visualization-toolbar.tooltip-find-in-map": {
     "defaultMessage": "Cerca nella mappa"
+  },
+  "visualization-toolbar.tooltip-hide-completed": {
+    "defaultMessage": "Nascondi argomenti completati"
   },
   "find-in-map.placeholder": {
     "defaultMessage": "Cerca argomento..."
@@ -755,6 +830,9 @@
   "outline-editor.collapse": {
     "defaultMessage": "Comprimi"
   },
+  "outline-editor.due": {
+    "defaultMessage": "Scadenza: {date}"
+  },
   "outline-editor.expand": {
     "defaultMessage": "Espandi"
   },
@@ -778,6 +856,9 @@
   },
   "outline-editor.open-note": {
     "defaultMessage": "Apri la nota"
+  },
+  "outline-editor.overdue": {
+    "defaultMessage": "Scaduta: {date}"
   },
   "outline-editor.placeholder": {
     "defaultMessage": "Scrivi un argomento"
@@ -865,5 +946,143 @@
   },
   "visualization-toolbar.tooltip-present": {
     "defaultMessage": "Presenta"
+  },
+  "visualization-toolbar.tooltip-show-completed": {
+    "defaultMessage": "Mostra argomenti completati"
+  },
+  "shortcut-help-pane.toggle-task": {
+    "defaultMessage": "Rendi l'argomento un'attività, o annulla"
+  },
+  "collaboration.joined": {
+    "defaultMessage": "{name} è entrato/a"
+  },
+  "collaboration.left": {
+    "defaultMessage": "{name} è uscito/a"
+  },
+  "collaboration.joined-together": {
+    "defaultMessage": "{count, plural, one {# persona è entrata} other {# persone sono entrate}}"
+  },
+  "collaboration.left-together": {
+    "defaultMessage": "{count, plural, one {# persona è uscita} other {# persone sono uscite}}"
+  },
+  "collaboration.you": {
+    "defaultMessage": "{name} (tu)"
+  },
+  "collaboration.editing": {
+    "defaultMessage": "Sta modificando"
+  },
+  "collaboration.viewing": {
+    "defaultMessage": "Sta guardando"
+  },
+  "collaboration.people": {
+    "defaultMessage": "Persone su questa mappa"
+  },
+  "collaboration.show-everybody": {
+    "defaultMessage": "Mostra tutti"
+  },
+  "collaboration.outdated-by": {
+    "defaultMessage": "{name} sta modificando la mappa. Le tue ultime modifiche non sono state salvate."
+  },
+  "collaboration.outdated-viewer": {
+    "defaultMessage": "Ora puoi solo visualizzare questa mappa. Le tue ultime modifiche non sono state salvate."
+  },
+  "collaboration.outdated": {
+    "defaultMessage": "Qualcun altro ha modificato la mappa. Le tue ultime modifiche non sono state salvate."
+  },
+  "collaboration.load-latest": {
+    "defaultMessage": "Carica l’ultima versione"
+  },
+  "collaboration.became-editor": {
+    "defaultMessage": "Nessun altro sta modificando: ora puoi modificare questa mappa."
+  },
+  "collaboration.nobody": {
+    "defaultMessage": "Nessuno sta modificando"
+  },
+  "collaboration.left-wait": {
+    "defaultMessage": "{name} è uscito/a. Se non torna, potrai modificare tra qualche secondo."
+  },
+  "collaboration.is-editing-wait": {
+    "defaultMessage": "{name} sta modificando. Può modificare solo una persona alla volta: potrai farlo quando {name} uscirà dalla mappa."
+  },
+  "collaboration.is-editing-view": {
+    "defaultMessage": "{name} sta modificando. Le modifiche appaiono qui man mano che vengono fatte."
+  },
+  "collaboration.start-editing": {
+    "defaultMessage": "Inizia a modificare"
+  },
+  "link.kinds": {
+    "defaultMessage": "A cosa collegare"
+  },
+  "link.kind-url": {
+    "defaultMessage": "Indirizzo web"
+  },
+  "link.kind-map": {
+    "defaultMessage": "Mappa mentale"
+  },
+  "link.maps-loading": {
+    "defaultMessage": "Caricamento delle tue mappe mentali"
+  },
+  "link.maps-failed": {
+    "defaultMessage": "Impossibile caricare le tue mappe mentali. Riprova più tardi."
+  },
+  "link.maps-none": {
+    "defaultMessage": "Non hai altre mappe mentali da collegare."
+  },
+  "link.maps-no-match": {
+    "defaultMessage": "Nessuna mappa mentale lo contiene nel titolo."
+  },
+  "link.maps-list": {
+    "defaultMessage": "Le tue mappe mentali"
+  },
+  "link.maps-more": {
+    "defaultMessage": "Visualizzate {count} di {total}. Cerca per trovare le altre."
+  },
+  "link.maps-search": {
+    "defaultMessage": "Cerca nelle tue mappe mentali"
+  },
+  "link.open-map": {
+    "defaultMessage": "Apri la mappa mentale collegata in una nuova scheda"
+  },
+  "outline-editor.has-map-link": {
+    "defaultMessage": "Ha un link a una mappa mentale"
+  },
+  "save-status.saved": {
+    "defaultMessage": "Salvato"
+  },
+  "save-status.saving": {
+    "defaultMessage": "Salvataggio…"
+  },
+  "save-status.failed": {
+    "defaultMessage": "Non salvato, nuovo tentativo"
+  },
+  "save-status.stopped": {
+    "defaultMessage": "Non salvato"
+  },
+  "save-status.keep-open": {
+    "defaultMessage": "Le tue ultime modifiche sono solo in questa pagina. Tienila aperta."
+  },
+  "save-status.automatic": {
+    "defaultMessage": "Le modifiche vengono salvate automaticamente"
+  },
+  "collaboration.viewing-shared": {
+    "defaultMessage": "Puoi visualizzare questa mappa. Le modifiche appaiono qui man mano che vengono fatte."
+  },
+  "collaboration.change-undone": {
+    "defaultMessage": "La tua ultima modifica è stata annullata: qualcun altro stava modificando la stessa parte della mappa."
+  },
+  "collaboration.change-too-large": {
+    "defaultMessage": "La tua ultima modifica è stata annullata: è troppo grande mentre altre persone hanno la mappa aperta."
+  },
+  "appbar.title-not-renamed": {
+    "defaultMessage": "Non è stato possibile rinominare la mappa mentale. Riprova più tardi."
+  },
+  "collaboration.change-not-allowed": {
+    "defaultMessage": "La tua ultima modifica è stata annullata: quel contenuto non è consentito in una mappa."
+  },
+  "collaboration.change-not-permitted": {
+    "defaultMessage": "La tua ultima modifica è stata annullata: non puoi più modificare questa mappa."
+  },
+  "save-status.refused": {
+    "defaultMessage": "Impossibile salvare la mappa: {reason}"
   }
 }

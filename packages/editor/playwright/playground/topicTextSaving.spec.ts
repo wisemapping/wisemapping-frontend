@@ -20,11 +20,10 @@ import type { Page } from '@playwright/test';
 import { expect, test, type MapEditor } from '../fixtures';
 
 /**
- * The text typed in a topic of the map, its text box still open, is kept by a save: the one
- * as the page is reloaded, and Save. The playground saves the map in localStorage.
+ * The text typed in a topic of the map, its text box still open, is kept: as the page
+ * is reloaded, and once it is finished, when it is saved by itself. The playground saves the map in localStorage.
  */
 
-const MOD = process.platform === 'darwin' ? 'Meta' : 'Control';
 const LINE_END = process.platform === 'darwin' ? 'Meta+ArrowRight' : 'End';
 
 const textBox = (page: Page) => page.locator('#textContainer textarea');
@@ -54,20 +53,18 @@ test.describe('Topic text typed on the map, its text box open', () => {
     await expect(mapEditor.topic('Mind Mapping typed')).toBeVisible();
   });
 
-  test('is kept by Save', async ({ page, mapEditor }) => {
+  test('is saved by itself once it is finished, and the bar tells so', async ({
+    page,
+    mapEditor,
+  }) => {
+    const status = page.getByTestId('save-status');
+    await expect(status).toHaveAttribute('data-state', 'saved');
     await typeInTopic(page, mapEditor, 'Mind Mapping', ' typed');
 
-    await page.getByRole('button', { name: 'Save' }).click();
+    await page.keyboard.press('Enter');
+    await expect(status).toHaveAttribute('data-state', 'saving');
+    await expect(status).toHaveAttribute('data-state', 'saved', { timeout: 15_000 });
 
-    await expect.poll(() => savedMap(page)).toContain('Mind Mapping typed');
-    await expect(textBox(page)).toHaveCount(0);
-  });
-
-  test('is kept by Ctrl/Cmd+S', async ({ page, mapEditor }) => {
-    await typeInTopic(page, mapEditor, 'Mind Mapping', ' typed');
-
-    await page.keyboard.press(`${MOD}+s`);
-
-    await expect.poll(() => savedMap(page)).toContain('Mind Mapping typed');
+    expect(await savedMap(page)).toContain('Mind Mapping typed');
   });
 });

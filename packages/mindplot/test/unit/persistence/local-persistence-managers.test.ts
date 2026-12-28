@@ -40,7 +40,7 @@ describe('LocalStorageManager', () => {
     const manager = new LocalStorageManager('/maps/{id}', false, undefined, true);
     const events = buildEvents();
 
-    manager.saveMapXml('1', buildDoc(), '{}', false, events);
+    manager.saveMapXml('1', buildDoc(), '{}', events);
 
     expect(events.onSuccess).toHaveBeenCalledTimes(1);
     expect(localStorage.getItem('1-xml')).toBeNull();
@@ -50,7 +50,7 @@ describe('LocalStorageManager', () => {
     const manager = new LocalStorageManager('/maps/{id}', false, undefined, false);
     const events = buildEvents();
 
-    manager.saveMapXml('1', buildDoc(), '{}', false, events);
+    manager.saveMapXml('1', buildDoc(), '{}', events);
 
     expect(events.onSuccess).toHaveBeenCalledTimes(1);
     expect(localStorage.getItem('1-xml')).toContain('Central');
@@ -60,7 +60,7 @@ describe('LocalStorageManager', () => {
     const log = jest.spyOn(console, 'log').mockImplementation(() => undefined);
     const manager = new LocalStorageManager('/maps/{id}', false, undefined, false);
 
-    manager.saveMapXml('1', buildDoc(), '{}', false, buildEvents());
+    manager.saveMapXml('1', buildDoc(), '{}', buildEvents());
 
     expect(log).not.toHaveBeenCalled();
   });
@@ -103,14 +103,14 @@ describe('MockPersistenceManager', () => {
     const manager: PersistenceManager = new MockPersistenceManager(MAP_XML);
     const events = buildEvents();
 
-    manager.saveMapXml('1', buildDoc(), '{}', false, events);
+    manager.saveMapXml('1', buildDoc(), '{}', events);
 
     expect(events.onSuccess).toHaveBeenCalledTimes(1);
   });
 
   it('accepts a save without events', () => {
     const manager: PersistenceManager = new MockPersistenceManager(MAP_XML);
-    expect(() => manager.saveMapXml('1', buildDoc(), '{}', false)).not.toThrow();
+    expect(() => manager.saveMapXml('1', buildDoc(), '{}')).not.toThrow();
   });
 });
 
@@ -127,10 +127,6 @@ describe('PersistenceManager.save', () => {
     loadMapDom(): Promise<Document> {
       return Promise.resolve(buildDoc());
     }
-
-    unlockMap(): void {
-      // Not used.
-    }
   }
 
   beforeEach(() => {
@@ -145,7 +141,7 @@ describe('PersistenceManager.save', () => {
     const mindmap = PersistenceManager.loadFromDom('1', buildDoc());
     const manager = new FailingManager();
 
-    expect(() => manager.save(mindmap, {}, false)).not.toThrow();
+    expect(() => manager.save(mindmap, {})).not.toThrow();
   });
 
   it('reports a failed save through events.onError', () => {
@@ -153,7 +149,7 @@ describe('PersistenceManager.save', () => {
     const manager = new FailingManager();
     const events = buildEvents();
 
-    manager.save(mindmap, {}, false, events);
+    manager.save(mindmap, {}, events);
 
     expect(events.onError).toHaveBeenCalledTimes(1);
   });

@@ -69,6 +69,11 @@ class Text extends WorkspaceElement<TextPeer> {
     this.peer.setColor(color);
   }
 
+  /** Draws a line through the text, or no longer. */
+  setStrikethrough(value: boolean): void {
+    this.peer.setStrikethrough(value);
+  }
+
   getColor(): string | undefined {
     return this.peer.getColor();
   }

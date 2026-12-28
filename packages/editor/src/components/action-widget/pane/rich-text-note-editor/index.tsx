@@ -28,10 +28,13 @@ import React, {
   useCallback,
   useRef,
   useEffect,
+  useEffectEvent,
   useImperativeHandle,
 } from 'react';
 import { FormattedMessage, useIntl } from 'react-intl';
 import NodeProperty from '../../../../classes/model/node-property';
+import { useDraft } from '../../../../hooks/useDraft';
+import { useTopicWork } from '../../../collaboration/useTopicWork';
 import SaveAndDelete from '../save-and-delete';
 import type { EmojiClickData } from 'emoji-picker-react';
 import EmojiPicker from '../shared/emoji-picker';
@@ -56,6 +59,8 @@ import {
 type RichTextNoteEditorProps = {
   closeModal: () => void;
   noteModel: NodeProperty<string | undefined>;
+  /** The panel is in a frame that has its own close button. */
+  hideClose?: boolean;
 };
 
 const MAX_CHARACTERS = 10000;
@@ -107,9 +112,16 @@ const CharacterCounter = ({
 /**
  * Rich text note editor using contentEditable for React 19 compatibility
  */
-const RichTextNoteEditor = ({ closeModal, noteModel }: RichTextNoteEditorProps): ReactElement => {
-  const initialValue = noteModel.getValue() || '';
+const RichTextNoteEditor = ({
+  closeModal,
+  noteModel,
+  hideClose = false,
+}: RichTextNoteEditorProps): ReactElement => {
+  // The one it opened with: the note may be put on the map while it is still being written.
+  const [initialValue] = useState(() => noteModel.getValue() || '');
   const editorRef = useRef<HTMLDivElement>(null);
+  // The same element, kept once the panel is not on the page: the note is still to be saved.
+  const writtenRef = useRef<HTMLDivElement | undefined>(undefined);
   const [iconPickerAnchor, setIconPickerAnchor] = useState<HTMLButtonElement>();
   const savedRangeRef = useRef<Range | undefined>(undefined);
   const editingRef = useRef<NoteEditing | undefined>(undefined);
@@ -128,8 +140,22 @@ const RichTextNoteEditor = ({ closeModal, noteModel }: RichTextNoteEditorProps):
     noteModel.setValue(HtmlSanitizer.sanitize(editorRef.current!.innerHTML));
   }, [closeModal, noteModel]);
 
+  const { changed, discard } = useDraft(noteModel, () =>
+    writtenRef.current ? HtmlSanitizer.sanitize(writtenRef.current.innerHTML) : undefined,
+  );
+  const cancelHandler = () => {
+    discard();
+    closeModal();
+  };
+
+  // Its topic is the one of when it opened.
+  const [topicId] = useState(() => noteModel.topicId?.());
+  const goOn = useTopicWork('note', topicId, { finish: submitHandler, cancel: closeModal });
+
   // The content stays in the editor's DOM: an edit only updates the character count.
   const handleContentChange = useCallback(() => {
+    goOn();
+    changed();
     if (editorRef.current) {
       // Get plain text length for character count validation
       const textContent = editorRef.current.textContent || '';
@@ -158,15 +184,19 @@ const RichTextNoteEditor = ({ closeModal, noteModel }: RichTextNoteEditorProps):
         counterRef.current?.setCount(textContent.length);
       }
     }
-  }, []);
+  }, [goOn, changed]);
 
-  const execCommand = useCallback((command: string, value?: string) => {
-    document.execCommand(command, false, value);
-    if (editorRef.current) {
-      const textContent = editorRef.current.textContent || '';
-      counterRef.current?.setCount(textContent.length);
-    }
-  }, []);
+  const execCommand = useCallback(
+    (command: string, value?: string) => {
+      document.execCommand(command, false, value);
+      changed();
+      if (editorRef.current) {
+        const textContent = editorRef.current.textContent || '';
+        counterRef.current?.setCount(textContent.length);
+      }
+    },
+    [changed],
+  );
 
   const insertLink = useCallback(() => {
     const url = prompt('Enter URL:')?.trim();
@@ -250,6 +280,7 @@ const RichTextNoteEditor = ({ closeModal, noteModel }: RichTextNoteEditorProps):
 
   useEffect(() => {
     if (editorRef.current) {
+      writtenRef.current = editorRef.current;
       // The note comes from the map: it is sanitized before it is edited.
       editorRef.current.innerHTML = HtmlSanitizer.sanitize(initialValue || '');
       // Auto-focus the editor when it opens
@@ -278,6 +309,8 @@ const RichTextNoteEditor = ({ closeModal, noteModel }: RichTextNoteEditorProps):
     editingRef.current?.indent(outdent);
   }, []);
 
+  const onEscape = useEffectEvent(cancelHandler);
+
   // Handle keyboard shortcuts and prevent editor interference
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -293,6 +326,10 @@ const RichTextNoteEditor = ({ closeModal, noteModel }: RichTextNoteEditorProps):
     const handleEditorKeyDown = (event: KeyboardEvent) => {
       // Stop propagation to prevent main editor from intercepting keystrokes
       event.stopPropagation();
+      // An input method uses the key to give up what it composes.
+      if (event.key === 'Escape' && !event.isComposing) {
+        onEscape();
+      }
     };
 
     const handleEditorKeyUp = (event: KeyboardEvent) => {
@@ -329,9 +366,11 @@ const RichTextNoteEditor = ({ closeModal, noteModel }: RichTextNoteEditorProps):
 
   return (
     <NoteEditorFrame>
-      <CloseNoteButton onClick={closeModal}>
-        <CloseIcon />
-      </CloseNoteButton>
+      {!hideClose && (
+        <CloseNoteButton onClick={cancelHandler}>
+          <CloseIcon />
+        </CloseNoteButton>
+      )}
       {/* Toolbar */}
       <ToolbarFrame>
         {/* Single Row - All Options */}
@@ -479,7 +518,6 @@ const RichTextNoteEditor = ({ closeModal, noteModel }: RichTextNoteEditorProps):
           ref={editorRef}
           contentEditable
           onInput={handleContentChange}
-          onBlur={handleContentChange}
           onKeyDown={(e) => e.stopPropagation()}
           onKeyUp={(e) => e.stopPropagation()}
           onKeyPress={(e) => e.stopPropagation()}

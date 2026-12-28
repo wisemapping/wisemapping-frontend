@@ -15,6 +15,7 @@
  *   limitations under the License.
  */
 
+import { mockMapId } from '../mock-map-id';
 import {
   AdminUser,
   AdminUsersResponse,
@@ -25,11 +26,61 @@ import {
   AdminClientInterface,
   SystemInfo,
   SystemHealth,
+  AdminJob,
+  AdminJobRun,
+  AdminJobRunsParams,
+  AdminJobRunsResponse,
 } from '../admin-client';
 import { AuthenticationType } from '..';
 import { appLogger as log } from '../../../utils/logger';
 
+const JOB_IDS = [
+  'spam-detection',
+  'spam-user-suspension',
+  'inactive-user-suspension',
+  'inactive-mindmap-migration',
+  'history-cleanup',
+];
+
+// How long a job started in the mock runs.
+const MOCK_JOB_MS = 2000;
+
 class MockAdminClient implements AdminClientInterface {
+  /** The last one first. */
+  private jobRuns: AdminJobRun[] = [
+    {
+      id: 3,
+      jobId: 'spam-detection',
+      status: 'SUCCEEDED',
+      trigger: 'SCHEDULE',
+      requestedAt: '2026-01-03T00:00:00Z',
+      startedAt: '2026-01-03T00:00:00Z',
+      durationMs: 189000,
+      itemsProcessed: 1240,
+      itemsChanged: 37,
+    },
+    {
+      id: 2,
+      jobId: 'history-cleanup',
+      status: 'FAILED',
+      trigger: 'MANUAL',
+      requestedAt: '2026-01-02T12:00:00Z',
+      startedAt: '2026-01-02T12:00:00Z',
+      durationMs: 850,
+      errorMessage: 'Database connection failed',
+    },
+    {
+      id: 1,
+      jobId: 'spam-user-suspension',
+      status: 'SUCCEEDED',
+      trigger: 'SCHEDULE',
+      requestedAt: '2026-01-01T21:00:00Z',
+      startedAt: '2026-01-01T21:00:00Z',
+      durationMs: 4200,
+      itemsChanged: 5,
+    },
+  ];
+
   private adminUsers: AdminUser[] = [
     {
       id: 1,
@@ -204,6 +255,7 @@ class MockAdminClient implements AdminClientInterface {
   private adminMaps: AdminMap[] = [
     {
       id: 1,
+      hash: mockMapId(1),
       title: 'Sample Mind Map',
       description: 'A sample mind map for demonstration purposes',
       createdBy: 'admin@wisemapping.com',
@@ -213,7 +265,6 @@ class MockAdminClient implements AdminClientInterface {
       lastModificationById: 1,
       lastModificationTime: '2023-01-15T14:30:00Z',
       public: true,
-      isLocked: false,
       starred: true,
       labels: ['Sample', 'Demo'],
       spam: false,
@@ -222,6 +273,7 @@ class MockAdminClient implements AdminClientInterface {
     },
     {
       id: 2,
+      hash: mockMapId(2),
       title: 'Private Project Map',
       description: 'Internal project planning mind map',
       createdBy: 'user@wisemapping.com',
@@ -231,7 +283,6 @@ class MockAdminClient implements AdminClientInterface {
       lastModificationById: 2,
       lastModificationTime: '2023-03-01T09:15:00Z',
       public: false,
-      isLocked: false,
       starred: false,
       labels: ['Project', 'Private'],
       spam: false,
@@ -240,7 +291,8 @@ class MockAdminClient implements AdminClientInterface {
     },
     {
       id: 3,
-      title: 'Locked Research Map',
+      hash: mockMapId(3),
+      title: 'Research Map',
       description: 'Research findings that are currently being edited',
       createdBy: 'john.doe@example.com',
       createdById: 3,
@@ -249,8 +301,6 @@ class MockAdminClient implements AdminClientInterface {
       lastModificationById: 3,
       lastModificationTime: '2023-04-10T16:45:00Z',
       public: false,
-      isLocked: true,
-      isLockedBy: 'john.doe@example.com',
       starred: false,
       labels: ['Research', 'Work-in-Progress'],
       spam: false,
@@ -259,6 +309,7 @@ class MockAdminClient implements AdminClientInterface {
     },
     {
       id: 4,
+      hash: mockMapId(4),
       title: 'Public Knowledge Base',
       description: 'Shared knowledge base available to everyone',
       createdBy: 'admin@wisemapping.com',
@@ -268,7 +319,6 @@ class MockAdminClient implements AdminClientInterface {
       lastModificationById: 1,
       lastModificationTime: '2023-04-25T12:20:00Z',
       public: true,
-      isLocked: false,
       starred: true,
       labels: ['Knowledge', 'Public', 'Reference'],
       spam: false,
@@ -277,6 +327,7 @@ class MockAdminClient implements AdminClientInterface {
     },
     {
       id: 5,
+      hash: mockMapId(5),
       title: 'Buy Cheap Products Now!',
       description: 'Get the best deals on amazing products. Call now!',
       createdBy: 'spammer@fake.com',
@@ -286,7 +337,6 @@ class MockAdminClient implements AdminClientInterface {
       lastModificationById: 5,
       lastModificationTime: '2023-05-01T12:00:00Z',
       public: true,
-      isLocked: false,
       starred: false,
       labels: [],
       spam: true,
@@ -298,6 +348,7 @@ class MockAdminClient implements AdminClientInterface {
     },
     {
       id: 6,
+      hash: mockMapId(6),
       title: 'Marketing Strategy Map',
       description: 'Comprehensive marketing strategy for Q4',
       createdBy: 'marketing@wisemapping.com',
@@ -307,7 +358,6 @@ class MockAdminClient implements AdminClientInterface {
       lastModificationById: 6,
       lastModificationTime: '2023-06-15T14:20:00Z',
       public: false,
-      isLocked: false,
       starred: false,
       labels: ['Marketing', 'Strategy'],
       spam: false,
@@ -316,6 +366,7 @@ class MockAdminClient implements AdminClientInterface {
     },
     {
       id: 7,
+      hash: mockMapId(7),
       title: 'Product Roadmap',
       description: 'Future product development roadmap',
       createdBy: 'product@wisemapping.com',
@@ -325,7 +376,6 @@ class MockAdminClient implements AdminClientInterface {
       lastModificationById: 7,
       lastModificationTime: '2023-06-25T16:45:00Z',
       public: false,
-      isLocked: false,
       starred: true,
       labels: ['Product', 'Roadmap', 'Planning'],
       spam: false,
@@ -334,6 +384,7 @@ class MockAdminClient implements AdminClientInterface {
     },
     {
       id: 8,
+      hash: mockMapId(8),
       title: 'Team Organization',
       description: 'Company team structure and responsibilities',
       createdBy: 'hr@wisemapping.com',
@@ -343,8 +394,6 @@ class MockAdminClient implements AdminClientInterface {
       lastModificationById: 8,
       lastModificationTime: '2023-07-10T13:30:00Z',
       public: false,
-      isLocked: true,
-      isLockedBy: 'hr@wisemapping.com',
       starred: false,
       labels: ['HR', 'Organization', 'Team'],
       spam: false,
@@ -353,6 +402,7 @@ class MockAdminClient implements AdminClientInterface {
     },
     {
       id: 9,
+      hash: mockMapId(9),
       title: 'Financial Planning',
       description: 'Annual financial planning and budgeting',
       createdBy: 'finance@wisemapping.com',
@@ -362,7 +412,6 @@ class MockAdminClient implements AdminClientInterface {
       lastModificationById: 9,
       lastModificationTime: '2023-07-20T12:00:00Z',
       public: false,
-      isLocked: false,
       starred: true,
       labels: ['Finance', 'Budget', 'Planning'],
       spam: false,
@@ -371,6 +420,7 @@ class MockAdminClient implements AdminClientInterface {
     },
     {
       id: 10,
+      hash: mockMapId(10),
       title: 'Customer Feedback Analysis',
       description: 'Analysis of customer feedback and satisfaction',
       createdBy: 'support@wisemapping.com',
@@ -380,7 +430,6 @@ class MockAdminClient implements AdminClientInterface {
       lastModificationById: 10,
       lastModificationTime: '2023-08-15T09:30:00Z',
       public: true,
-      isLocked: false,
       starred: false,
       labels: ['Customer', 'Feedback', 'Analysis'],
       spam: false,
@@ -389,6 +438,7 @@ class MockAdminClient implements AdminClientInterface {
     },
     {
       id: 11,
+      hash: mockMapId(11),
       title: 'Technical Architecture',
       description: 'System architecture and technical specifications',
       createdBy: 'tech@wisemapping.com',
@@ -398,7 +448,6 @@ class MockAdminClient implements AdminClientInterface {
       lastModificationById: 11,
       lastModificationTime: '2023-08-25T11:45:00Z',
       public: false,
-      isLocked: false,
       starred: true,
       labels: ['Technical', 'Architecture', 'System'],
       spam: false,
@@ -407,6 +456,7 @@ class MockAdminClient implements AdminClientInterface {
     },
     {
       id: 12,
+      hash: mockMapId(12),
       title: 'Another Spam Map',
       description: 'Click here for amazing offers!',
       createdBy: 'spammer2@fake.com',
@@ -416,7 +466,6 @@ class MockAdminClient implements AdminClientInterface {
       lastModificationById: 12,
       lastModificationTime: '2023-09-01T12:00:00Z',
       public: true,
-      isLocked: false,
       starred: false,
       labels: [],
       spam: true,
@@ -577,10 +626,6 @@ class MockAdminClient implements AdminClientInterface {
       filteredMaps = filteredMaps.filter((map) => map.public === params.filterPublic);
     }
 
-    if (params?.filterLocked !== undefined) {
-      filteredMaps = filteredMaps.filter((map) => map.isLocked === params.filterLocked);
-    }
-
     if (params?.filterSpam !== undefined) {
       filteredMaps = filteredMaps.filter((map) => map.spam === params.filterSpam);
     }
@@ -702,7 +747,6 @@ class MockAdminClient implements AdminClientInterface {
   <last-modification-by>${map.lastModificationBy}</last-modification-by>
   <last-modification-time>${map.lastModificationTime}</last-modification-time>
   <is-public>${map.public}</is-public>
-  <is-locked>${map.isLocked}</is-locked>
   <labels>
     ${map.labels.map((label) => `<label>${label}</label>`).join('\n    ')}
   </labels>
@@ -761,6 +805,69 @@ class MockAdminClient implements AdminClientInterface {
       memory: 'UP',
       memoryUsagePercent: 50.0,
     });
+  }
+
+  /** What a run started here is by now. */
+  private settledRuns(): AdminJobRun[] {
+    this.jobRuns = this.jobRuns.map((run) =>
+      run.status === 'RUNNING' && Date.now() - Date.parse(run.requestedAt) >= MOCK_JOB_MS
+        ? {
+            ...run,
+            status: 'SUCCEEDED',
+            durationMs: MOCK_JOB_MS,
+            itemsProcessed: 10,
+            itemsChanged: 1,
+          }
+        : run,
+    );
+    return this.jobRuns;
+  }
+
+  getAdminJobs(): Promise<AdminJob[]> {
+    const runs = this.settledRuns();
+    return Promise.resolve(
+      JOB_IDS.map((id) => {
+        const lastRun = runs.find((run) => run.jobId === id);
+        const enabled = id !== 'inactive-mindmap-migration';
+        return {
+          id,
+          enabled,
+          ...(enabled && { nextRun: '2027-01-01T00:00:00Z' }),
+          ...(lastRun && { lastRun }),
+        };
+      }),
+    );
+  }
+
+  getAdminJobRuns({ jobId, page, pageSize }: AdminJobRunsParams): Promise<AdminJobRunsResponse> {
+    const runs = this.settledRuns().filter((run) => !jobId || run.jobId === jobId);
+    const totalPages = Math.ceil(runs.length / pageSize);
+    return Promise.resolve({
+      data: runs.slice(page * pageSize, (page + 1) * pageSize),
+      page,
+      pageSize,
+      totalElements: runs.length,
+      totalPages,
+      hasNext: page < totalPages - 1,
+      hasPrevious: page > 0,
+    });
+  }
+
+  startAdminJob(jobId: string): Promise<AdminJobRun> {
+    if (this.settledRuns().some((run) => run.jobId === jobId && run.status === 'RUNNING')) {
+      return Promise.reject(new Error(`Job ${jobId} is running already`));
+    }
+    const now = new Date().toISOString();
+    const run: AdminJobRun = {
+      id: this.jobRuns.length + 1,
+      jobId,
+      status: 'RUNNING',
+      trigger: 'MANUAL',
+      requestedAt: now,
+      startedAt: now,
+    };
+    this.jobRuns = [run, ...this.jobRuns];
+    return Promise.resolve(run);
   }
 
   updateUserSuspension(

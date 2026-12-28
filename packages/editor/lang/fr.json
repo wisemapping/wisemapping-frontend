@@ -1,4 +1,61 @@
 {
+  "editor-tour.add-topics.description": {
+    "defaultMessage": "Un nœud étant sélectionné, appuyez sur Tab pour ajouter un nœud enfant et sur Entrée pour ajouter un nœud frère. Utilisez les flèches pour passer d’un nœud à l’autre, et faites glisser un nœud pour le déplacer."
+  },
+  "editor-tour.add-topics.title": {
+    "defaultMessage": "Ajoutez vos idées"
+  },
+  "editor-tour.central-topic.description": {
+    "defaultMessage": "Toute carte part de ce nœud. Sélectionnez-le et commencez à taper pour le renommer, ou double-cliquez pour modifier son texte."
+  },
+  "editor-tour.central-topic.title": {
+    "defaultMessage": "Votre idée centrale"
+  },
+  "editor-tour.close": {
+    "defaultMessage": "Fermer la visite"
+  },
+  "editor-tour.done": {
+    "defaultMessage": "Terminé"
+  },
+  "editor-tour.export.description": {
+    "defaultMessage": "Téléchargez votre carte en image ou en PDF, en document texte ou Markdown, ou dans un format lu par d’autres outils de cartes mentales."
+  },
+  "editor-tour.export.title": {
+    "defaultMessage": "Exportez votre carte"
+  },
+  "editor-tour.formatting.description": {
+    "defaultMessage": "Modifiez la couleur, la forme et la police des nœuds sélectionnés, et ajoutez des icônes, des images, des notes, des liens et des relations."
+  },
+  "editor-tour.formatting.title": {
+    "defaultMessage": "Mettez en forme vos nœuds"
+  },
+  "editor-tour.layout.description": {
+    "defaultMessage": "Affichez votre carte sous forme de carte mentale, d’arbre ou de liste. Vous pouvez en changer à tout moment, vos nœuds restent tels quels."
+  },
+  "editor-tour.layout.title": {
+    "defaultMessage": "Choisissez une disposition"
+  },
+  "editor-tour.next": {
+    "defaultMessage": "Suivant"
+  },
+  "editor-tour.previous": {
+    "defaultMessage": "Retour"
+  },
+  "editor-tour.progress": {
+    "defaultMessage": "{current} sur {total}"
+  },
+  "editor-tour.share.description": {
+    "defaultMessage": "Invitez d’autres personnes à consulter ou à modifier votre carte, ou laissez toute personne ayant le lien la voir. À côté, vous pouvez aussi l’imprimer."
+  },
+  "editor-tour.share.title": {
+    "defaultMessage": "Partagez votre carte"
+  },
+  "editor-tour.visualization.description": {
+    "defaultMessage": "Zoomez, recherchez un nœud, développez ou réduisez les branches et présentez votre carte sous forme de diapositives. Le bouton clavier liste tous les raccourcis."
+  },
+  "editor-tour.visualization.title": {
+    "defaultMessage": "Repérez-vous dans la carte"
+  },
   "editor.try-welcome": {
     "defaultMessage": "Cet espace d'édition présente certaines des fonctionnalités de l'éditeur de cartes mentales !"
   },
@@ -38,14 +95,8 @@
   "appbar.tooltip-print": {
     "defaultMessage": "Imprimer"
   },
-  "appbar.tooltip-publish": {
-    "defaultMessage": "Publier"
-  },
   "appbar.tooltip-redo": {
     "defaultMessage": "Rétablir"
-  },
-  "appbar.tooltip-save": {
-    "defaultMessage": "Enregistrer"
   },
   "appbar.tooltip-shared": {
     "defaultMessage": "Partager"
@@ -181,9 +232,6 @@
   },
   "shortcut-help-pane.redo": {
     "defaultMessage": "Rétablir la modification"
-  },
-  "shortcut-help-pane.save-changes": {
-    "defaultMessage": "Sauvegarder les modifications"
   },
   "shortcut-help-pane.select-all-topics": {
     "defaultMessage": "Sélectionner tous les nœuds"
@@ -328,6 +376,9 @@
   },
   "editor-panel.tooltip-relationship-style": {
     "defaultMessage": "Style de relation"
+  },
+  "editor-panel.tooltip-task": {
+    "defaultMessage": "Tâche"
   },
   "editor-panel.tooltip-unified-styling": {
     "defaultMessage": "Style des nœuds et des connexions"
@@ -722,8 +773,32 @@
   "shortcut-help-pane.zoom-wheel": {
     "defaultMessage": "Zoomer ou dézoomer avec la molette"
   },
+  "task-editor.close": {
+    "defaultMessage": "Fermer"
+  },
+  "task-editor.derived": {
+    "defaultMessage": "Sa progression est calculée à partir de ses sous-sujets."
+  },
+  "task-editor.due-date": {
+    "defaultMessage": "Échéance"
+  },
+  "task-editor.is-task": {
+    "defaultMessage": "Tâche"
+  },
+  "task-editor.priority": {
+    "defaultMessage": "Priorité"
+  },
+  "task-editor.priority-value": {
+    "defaultMessage": "Priorité {value}"
+  },
+  "task-editor.progress": {
+    "defaultMessage": "Progression"
+  },
   "visualization-toolbar.tooltip-find-in-map": {
     "defaultMessage": "Rechercher dans la carte"
+  },
+  "visualization-toolbar.tooltip-hide-completed": {
+    "defaultMessage": "Masquer les sujets terminés"
   },
   "find-in-map.placeholder": {
     "defaultMessage": "Rechercher un nœud..."
@@ -755,6 +830,9 @@
   "outline-editor.collapse": {
     "defaultMessage": "Réduire"
   },
+  "outline-editor.due": {
+    "defaultMessage": "Échéance : {date}"
+  },
   "outline-editor.expand": {
     "defaultMessage": "Développer"
   },
@@ -778,6 +856,9 @@
   },
   "outline-editor.open-note": {
     "defaultMessage": "Ouvrir la note"
+  },
+  "outline-editor.overdue": {
+    "defaultMessage": "En retard : {date}"
   },
   "outline-editor.placeholder": {
     "defaultMessage": "Saisissez un sujet"
@@ -865,5 +946,143 @@
   },
   "visualization-toolbar.tooltip-present": {
     "defaultMessage": "Présenter"
+  },
+  "visualization-toolbar.tooltip-show-completed": {
+    "defaultMessage": "Afficher les sujets terminés"
+  },
+  "shortcut-help-pane.toggle-task": {
+    "defaultMessage": "Transformer le nœud en tâche, ou annuler"
+  },
+  "collaboration.joined": {
+    "defaultMessage": "{name} a rejoint la carte"
+  },
+  "collaboration.left": {
+    "defaultMessage": "{name} a quitté la carte"
+  },
+  "collaboration.joined-together": {
+    "defaultMessage": "{count, plural, one {# personne a rejoint la carte} other {# personnes ont rejoint la carte}}"
+  },
+  "collaboration.left-together": {
+    "defaultMessage": "{count, plural, one {# personne a quitté la carte} other {# personnes ont quitté la carte}}"
+  },
+  "collaboration.you": {
+    "defaultMessage": "{name} (vous)"
+  },
+  "collaboration.editing": {
+    "defaultMessage": "Modifie"
+  },
+  "collaboration.viewing": {
+    "defaultMessage": "Consulte"
+  },
+  "collaboration.people": {
+    "defaultMessage": "Personnes sur cette carte"
+  },
+  "collaboration.show-everybody": {
+    "defaultMessage": "Afficher tout le monde"
+  },
+  "collaboration.outdated-by": {
+    "defaultMessage": "{name} modifie la carte. Vos dernières modifications n’ont pas été enregistrées."
+  },
+  "collaboration.outdated-viewer": {
+    "defaultMessage": "Vous pouvez désormais seulement consulter cette carte. Vos dernières modifications n'ont pas été enregistrées."
+  },
+  "collaboration.outdated": {
+    "defaultMessage": "Quelqu’un d’autre a modifié la carte. Vos dernières modifications n’ont pas été enregistrées."
+  },
+  "collaboration.load-latest": {
+    "defaultMessage": "Charger la dernière version"
+  },
+  "collaboration.became-editor": {
+    "defaultMessage": "Personne d’autre ne modifie la carte : vous pouvez la modifier maintenant."
+  },
+  "collaboration.nobody": {
+    "defaultMessage": "Personne ne modifie la carte"
+  },
+  "collaboration.left-wait": {
+    "defaultMessage": "{name} a quitté la carte. Sans retour de sa part, vous pourrez la modifier dans quelques secondes."
+  },
+  "collaboration.is-editing-wait": {
+    "defaultMessage": "{name} modifie la carte. Une seule personne peut la modifier à la fois : ce sera possible pour vous après son départ."
+  },
+  "collaboration.is-editing-view": {
+    "defaultMessage": "{name} modifie la carte. Ses modifications apparaissent ici au fur et à mesure."
+  },
+  "collaboration.start-editing": {
+    "defaultMessage": "Commencer à modifier"
+  },
+  "link.kinds": {
+    "defaultMessage": "Type de lien"
+  },
+  "link.kind-url": {
+    "defaultMessage": "Adresse web"
+  },
+  "link.kind-map": {
+    "defaultMessage": "Carte mentale"
+  },
+  "link.maps-loading": {
+    "defaultMessage": "Chargement de vos cartes mentales"
+  },
+  "link.maps-failed": {
+    "defaultMessage": "Impossible de charger vos cartes mentales. Réessayez plus tard."
+  },
+  "link.maps-none": {
+    "defaultMessage": "Vous n’avez pas d’autre carte mentale à lier."
+  },
+  "link.maps-no-match": {
+    "defaultMessage": "Aucune carte mentale ne contient cela dans son titre."
+  },
+  "link.maps-list": {
+    "defaultMessage": "Vos cartes mentales"
+  },
+  "link.maps-more": {
+    "defaultMessage": "{count} sur {total} affichées. Recherchez pour trouver les autres."
+  },
+  "link.maps-search": {
+    "defaultMessage": "Rechercher dans vos cartes mentales"
+  },
+  "link.open-map": {
+    "defaultMessage": "Ouvrir la carte mentale liée dans un nouvel onglet"
+  },
+  "outline-editor.has-map-link": {
+    "defaultMessage": "A un lien vers une carte mentale"
+  },
+  "save-status.saved": {
+    "defaultMessage": "Enregistré"
+  },
+  "save-status.saving": {
+    "defaultMessage": "Enregistrement…"
+  },
+  "save-status.failed": {
+    "defaultMessage": "Non enregistré, nouvelle tentative"
+  },
+  "save-status.stopped": {
+    "defaultMessage": "Non enregistré"
+  },
+  "save-status.keep-open": {
+    "defaultMessage": "Vos dernières modifications ne sont que sur cette page. Gardez-la ouverte."
+  },
+  "save-status.automatic": {
+    "defaultMessage": "Les modifications sont enregistrées automatiquement"
+  },
+  "collaboration.viewing-shared": {
+    "defaultMessage": "Vous pouvez consulter cette carte. Les modifications apparaissent ici au fur et à mesure."
+  },
+  "collaboration.change-undone": {
+    "defaultMessage": "Votre dernière modification a été annulée : quelqu'un d'autre modifiait la même partie de la carte."
+  },
+  "collaboration.change-too-large": {
+    "defaultMessage": "Votre dernière modification a été annulée : elle est trop volumineuse tant que d'autres personnes ont la carte ouverte."
+  },
+  "appbar.title-not-renamed": {
+    "defaultMessage": "La carte mentale n’a pas pu être renommée. Réessayez plus tard."
+  },
+  "collaboration.change-not-allowed": {
+    "defaultMessage": "Votre dernière modification a été annulée : ce contenu n’est pas autorisé dans une carte."
+  },
+  "collaboration.change-not-permitted": {
+    "defaultMessage": "Votre dernière modification a été annulée : vous ne pouvez plus modifier cette carte."
+  },
+  "save-status.refused": {
+    "defaultMessage": "La carte ne peut pas être enregistrée : {reason}"
   }
 }

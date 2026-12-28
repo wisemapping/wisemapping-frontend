@@ -17,9 +17,9 @@
  */
 import type Topic from '../../Topic';
 
-/** The children of a topic, in the order of their rows. */
+/** The children of a topic that have a row, in order. */
 export const listChildren = (topic: Topic): Topic[] =>
-  [...topic.getChildren()].sort((a, b) => (a.getOrder() ?? 0) - (b.getOrder() ?? 0));
+  topic.getShownChildren().sort((a, b) => (a.getOrder() ?? 0) - (b.getOrder() ?? 0));
 
 /** The topics of the branch of `root` that are on screen, from the top row to the bottom one. */
 export const listRows = (root: Topic): Topic[] => {

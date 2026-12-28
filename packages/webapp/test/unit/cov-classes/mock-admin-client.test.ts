@@ -224,6 +224,29 @@ describe('MockAdminClient user changes', () => {
   });
 });
 
+describe('MockAdminClient jobs', () => {
+  afterEach(() => jest.useRealTimers());
+
+  it('runs a job for a moment, and not twice at once', async () => {
+    jest.useFakeTimers();
+    const run = await client.startAdminJob('history-cleanup');
+    expect(run.status).toBe('RUNNING');
+    await expect(client.startAdminJob('history-cleanup')).rejects.toThrow('running already');
+
+    jest.advanceTimersByTime(5000);
+
+    const { data, totalElements } = await client.getAdminJobRuns({
+      jobId: 'history-cleanup',
+      page: 0,
+      pageSize: 20,
+    });
+    expect(totalElements).toBe(2);
+    expect(data[0]).toMatchObject({ id: run.id, status: 'SUCCEEDED' });
+    const jobs = await client.getAdminJobs();
+    expect(jobs.find(({ id }) => id === 'history-cleanup')?.lastRun?.id).toBe(run.id);
+  });
+});
+
 describe('MockAdminClient maps', () => {
   it('returns paginated maps', async () => {
     const page = await client.getAdminMaps({ pageSize: 5, page: 1 });
@@ -244,10 +267,7 @@ describe('MockAdminClient maps', () => {
     expect((await client.getAdminMaps({ search: 'spammer2' })).data.map((m) => m.id)).toEqual([12]);
   });
 
-  it('filters by public, locked and spam', async () => {
-    expect((await client.getAdminMaps({ filterLocked: true })).data.map((m) => m.id)).toEqual([
-      3, 8,
-    ]);
+  it('filters by public and spam', async () => {
     expect((await client.getAdminMaps({ filterSpam: true })).data.map((m) => m.id)).toEqual([
       5, 12,
     ]);
@@ -263,8 +283,9 @@ describe('MockAdminClient maps', () => {
     const desc = await client.getAdminMaps({ sortBy: 'title', sortOrder: 'desc', pageSize: 1 });
     expect(defined(desc.data[0]).title).toBe('Technical Architecture');
 
-    const byLockOwner = await client.getAdminMaps({ sortBy: 'isLockedBy' });
-    expect(byLockOwner.totalElements).toBe(12);
+    // Most maps have no spam type.
+    const bySpamType = await client.getAdminMaps({ sortBy: 'spamType' });
+    expect(bySpamType.totalElements).toBe(12);
   });
 
   it('getUserMaps returns the maps a user created', async () => {

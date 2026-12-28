@@ -230,23 +230,14 @@ test.describe('Outline, on topics with styles', () => {
 });
 
 test.describe('Outline, when the text typed is saved', () => {
-  test('with the Save button, while typing', async ({ page, mapEditor }) => {
-    await openOutline(page, mapEditor);
-    await typeAtEnd(page, 'Styled', ' typed');
-
-    await page.getByRole('button', { name: 'Save' }).click();
-
-    await expect.poll(() => savedTexts(page)).toContain('Styled typed');
-  });
-
-  test('by the autosave, while still typing in the row', async ({ page, mapEditor }) => {
-    test.setTimeout(60_000);
+  test('by itself, while still typing in the row', async ({ page, mapEditor }) => {
     await openOutline(page, mapEditor);
 
     await typeAtEnd(page, 'Styled', ' typed');
 
-    // The typing pauses, the topic is renamed, and the autosave runs 15 s later.
-    await expect.poll(() => savedTexts(page), { timeout: 30_000 }).toContain('Styled typed');
+    // The typing pauses, the topic is renamed, and it is saved 3 s later.
+    await expect(page.getByTestId('save-status')).toHaveAttribute('data-state', 'saving');
+    await expect.poll(() => savedTexts(page), { timeout: 15_000 }).toContain('Styled typed');
     await expect(field(page, 'Styled typed')).toBeFocused();
   });
 
@@ -265,22 +256,19 @@ test.describe('Outline, when the text typed is saved', () => {
 
     await page.keyboard.press(`${MOD}+o`);
     await expect(mapEditor.topic('Styled typed')).toBeVisible();
-    await page.keyboard.press(`${MOD}+s`);
 
-    await expect.poll(() => savedTexts(page)).toContain('Styled typed');
+    await expect.poll(() => savedTexts(page), { timeout: 15_000 }).toContain('Styled typed');
   });
 
   test('an undo after a save is saved by the next one', async ({ page, mapEditor }) => {
     await openOutline(page, mapEditor);
     await typeAtEnd(page, 'Styled', ' typed');
-    await page.keyboard.press(`${MOD}+s`);
-    await expect.poll(() => savedTexts(page)).toContain('Styled typed');
+    await expect.poll(() => savedTexts(page), { timeout: 15_000 }).toContain('Styled typed');
 
     await page.keyboard.press(`${MOD}+z`);
     await expect(field(page, 'Styled')).toHaveValue('Styled');
-    await page.keyboard.press(`${MOD}+s`);
 
-    await expect.poll(() => savedTexts(page)).toContain('Styled');
+    await expect.poll(() => savedTexts(page), { timeout: 15_000 }).toContain('Styled');
     expect((await saved(page))?.topics['Styled']?.attributes).toEqual(STYLED);
   });
 });

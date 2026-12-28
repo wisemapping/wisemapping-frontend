@@ -34,12 +34,12 @@ import { useFetchMapById } from '../../../../classes/middleware';
 import { ClientContext } from '../../../../classes/provider/client-context';
 
 export type DuplicateModel = {
-  id: number;
+  id: string;
   title: string;
   description?: string | undefined;
 };
 
-const defaultModel: DuplicateModel = { title: '', description: '', id: -1 };
+const defaultModel: DuplicateModel = { title: '', description: '', id: '' };
 const DuplicateDialog = ({ mapId, onClose }: SimpleDialogProps): React.ReactElement => {
   const client = use(ClientContext);
   const [model, setModel] = React.useState<DuplicateModel>(defaultModel);
@@ -47,7 +47,7 @@ const DuplicateDialog = ({ mapId, onClose }: SimpleDialogProps): React.ReactElem
 
   const intl = useIntl();
 
-  const mutation = useMutation<number, ErrorInfo, DuplicateModel>({
+  const mutation = useMutation<string, ErrorInfo, DuplicateModel>({
     mutationFn: (model: DuplicateModel) => {
       const { id, title, description } = model;
       // Convert to BasicMapInfo format
@@ -73,8 +73,8 @@ const DuplicateDialog = ({ mapId, onClose }: SimpleDialogProps): React.ReactElem
     event.preventDefault();
     setError(undefined);
 
-    // Validate that mapId is valid (0 is a valid ID)
-    if (Number.isNaN(mapId)) {
+    // Validate that mapId is valid
+    if (!mapId) {
       setError({
         msg: intl.formatMessage({
           id: 'error.invalid-map-id',
@@ -130,7 +130,7 @@ const DuplicateDialog = ({ mapId, onClose }: SimpleDialogProps): React.ReactElem
 
   // An invalid id (0 is a valid one) is an error for as long as it is invalid: derived, so typing
   // in the form can not clear it.
-  const invalidMapIdError: ErrorInfo | undefined = Number.isNaN(mapId)
+  const invalidMapIdError: ErrorInfo | undefined = !mapId
     ? {
         msg: intl.formatMessage({ id: 'error.invalid-map-id', defaultMessage: 'Invalid map ID' }),
       }
@@ -141,7 +141,7 @@ const DuplicateDialog = ({ mapId, onClose }: SimpleDialogProps): React.ReactElem
   // rendering, not in an effect, so the form never shows a frame of the previous values.
   const [seenInputs, setSeenInputs] = React.useState<{
     map: typeof map;
-    mapId: number;
+    mapId: string;
     intl: typeof intl;
   }>();
   // Object.is: an invalid id can be NaN, which is never === itself.

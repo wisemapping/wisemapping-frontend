@@ -83,13 +83,15 @@ export interface AdminMapsParams {
   sortBy?: string | undefined;
   sortOrder?: 'asc' | 'desc' | undefined;
   filterPublic?: boolean | undefined;
-  filterLocked?: boolean | undefined;
   filterSpam?: boolean | undefined;
   dateFilter?: string | undefined;
 }
 
 export interface AdminMap {
+  /** The one in the database: only the admin console sees it. */
   id: number;
+  /** What the map is known by everywhere else: its links are made with it. */
+  hash: string;
   title: string;
   description: string;
   createdBy: string;
@@ -99,8 +101,6 @@ export interface AdminMap {
   lastModificationById: number;
   lastModificationTime: string;
   public: boolean;
-  isLocked: boolean;
-  isLockedBy?: string;
   starred: boolean;
   labels: string[];
   spam?: boolean;
@@ -179,6 +179,44 @@ export interface SystemHealth {
   databaseError?: string;
 }
 
+/** One run of a scheduled job. */
+export interface AdminJobRun {
+  id: number;
+  jobId: string;
+  status: 'QUEUED' | 'RUNNING' | 'SUCCEEDED' | 'FAILED' | 'INTERRUPTED';
+  trigger: 'SCHEDULE' | 'STARTUP' | 'MANUAL';
+  requestedAt: string;
+  startedAt?: string;
+  durationMs?: number;
+  itemsProcessed?: number;
+  itemsChanged?: number;
+  errorMessage?: string;
+}
+
+export interface AdminJob {
+  id: string;
+  enabled: boolean;
+  nextRun?: string;
+  lastRun?: AdminJobRun;
+}
+
+export interface AdminJobRunsParams {
+  jobId?: string | undefined;
+  /** From 0. */
+  page: number;
+  pageSize: number;
+}
+
+export interface AdminJobRunsResponse {
+  data: AdminJobRun[];
+  page: number;
+  pageSize: number;
+  totalElements: number;
+  totalPages: number;
+  hasNext: boolean;
+  hasPrevious: boolean;
+}
+
 export interface AdminClientInterface {
   getAdminUsers(params?: AdminUsersParams): Promise<AdminUsersResponse>;
   getAdminUser(userId: number): Promise<AdminUser>;
@@ -205,6 +243,10 @@ export interface AdminClientInterface {
 
   getSystemInfo(): Promise<SystemInfo>;
   getSystemHealth(): Promise<SystemHealth>;
+
+  getAdminJobs(): Promise<AdminJob[]>;
+  getAdminJobRuns(params: AdminJobRunsParams): Promise<AdminJobRunsResponse>;
+  startAdminJob(jobId: string): Promise<AdminJobRun>;
 }
 
 export default class AdminClient implements AdminClientInterface {
@@ -394,8 +436,6 @@ export default class AdminClient implements AdminClientInterface {
       if (params.sortOrder) queryParams.append('sortOrder', params.sortOrder);
       if (params.filterPublic !== undefined)
         queryParams.append('filterPublic', params.filterPublic.toString());
-      if (params.filterLocked !== undefined)
-        queryParams.append('filterLocked', params.filterLocked.toString());
       if (params.filterSpam !== undefined)
         queryParams.append('filterSpam', params.filterSpam.toString());
       if (params.dateFilter) queryParams.append('dateFilter', params.dateFilter);
@@ -431,7 +471,6 @@ export default class AdminClient implements AdminClientInterface {
       // RestMap has only setPublic, so the backend reads "public": an "isPublic" was dropped,
       // read as false, and made every map edited here private.
       public: mapData.public,
-      isLocked: mapData.isLocked,
     };
 
     return this.axios
@@ -497,6 +536,39 @@ export default class AdminClient implements AdminClientInterface {
       });
   }
 
+  getAdminJobs(): Promise<AdminJob[]> {
+    return this.axios
+      .get(`${this.baseUrl}/api/restful/admin/jobs`)
+      .then((response) => response.data)
+      .catch((error) => {
+        console.error('Failed to fetch the jobs:', describeHttpError(error));
+        throw this.parseResponseOnError(error.response);
+      });
+  }
+
+  getAdminJobRuns({ jobId, page, pageSize }: AdminJobRunsParams): Promise<AdminJobRunsResponse> {
+    const params = new URLSearchParams({ page: String(page), pageSize: String(pageSize) });
+    if (jobId) params.append('jobId', jobId);
+
+    return this.axios
+      .get(`${this.baseUrl}/api/restful/admin/jobs/runs?${params.toString()}`)
+      .then((response) => response.data)
+      .catch((error) => {
+        console.error('Failed to fetch the job runs:', describeHttpError(error));
+        throw this.parseResponseOnError(error.response);
+      });
+  }
+
+  startAdminJob(jobId: string): Promise<AdminJobRun> {
+    return this.axios
+      .post(`${this.baseUrl}/api/restful/admin/jobs/${encodeURIComponent(jobId)}/runs`)
+      .then((response) => response.data)
+      .catch((error) => {
+        console.error(`Failed to start job ${jobId}:`, describeHttpError(error));
+        throw this.parseResponseOnError(error.response);
+      });
+  }
+
   private _jwtHeaderTokenValue(): string | undefined {
     // Set cookie on session ...
     const token = JwtTokenConfig.retreiveToken();
@@ -513,7 +585,7 @@ export default class AdminClient implements AdminClientInterface {
   }
 
   // Implement all Client interface methods
-  fetchMapMetadata(id: number, includeXml = false): Promise<MapMetadata> {
+  fetchMapMetadata(id: string, includeXml = false): Promise<MapMetadata> {
     const handler = (
       success: (mapMetadata: MapMetadata) => void,
       reject: (error: ErrorInfo) => void,
@@ -566,23 +638,23 @@ export default class AdminClient implements AdminClientInterface {
     return Promise.resolve();
   }
 
-  importMap(_model: ImportMapInfo): Promise<number> {
-    return Promise.resolve(1);
+  importMap(_model: ImportMapInfo): Promise<string> {
+    return Promise.resolve('1');
   }
 
-  createMap(_map: BasicMapInfo): Promise<number> {
-    return Promise.resolve(1);
+  createMap(_map: BasicMapInfo): Promise<string> {
+    return Promise.resolve('1');
   }
 
-  deleteMaps(_ids: number[]): Promise<void> {
+  deleteMaps(_ids: string[]): Promise<void> {
     return Promise.resolve();
   }
 
-  deleteMap(_id: number): Promise<void> {
+  deleteMap(_id: string): Promise<void> {
     return Promise.resolve();
   }
 
-  renameMap(_id: number, _changes: Partial<BasicMapInfo>): Promise<void> {
+  renameMap(_id: string, _changes: Partial<BasicMapInfo>): Promise<void> {
     return Promise.resolve();
   }
 
@@ -590,9 +662,9 @@ export default class AdminClient implements AdminClientInterface {
     return Promise.resolve([]);
   }
 
-  fetchMapInfo(_id: number): Promise<MapInfo> {
+  fetchMapInfo(_id: string): Promise<MapInfo> {
     return Promise.resolve({
-      id: 1,
+      id: '1',
       title: 'Sample Map',
       labels: [],
       createdBy: 'admin',
@@ -606,20 +678,20 @@ export default class AdminClient implements AdminClientInterface {
     });
   }
 
-  fetchMapPermissions(_id: number): Promise<Permission[]> {
+  fetchMapPermissions(_id: string): Promise<Permission[]> {
     return Promise.resolve([]);
   }
 
-  addMapPermissions(_id: number, _message: string, _permissions: Permission[]): Promise<void> {
+  addMapPermissions(_id: string, _message: string, _permissions: Permission[]): Promise<void> {
     return Promise.resolve();
   }
 
-  deleteMapPermission(_id: number, _email: string): Promise<void> {
+  deleteMapPermission(_id: string, _email: string): Promise<void> {
     return Promise.resolve();
   }
 
-  duplicateMap(_id: number, _basicInfo: BasicMapInfo): Promise<number> {
-    return Promise.resolve(1);
+  duplicateMap(_id: string, _basicInfo: BasicMapInfo): Promise<string> {
+    return Promise.resolve('1');
   }
 
   updateAccountLanguage(_locale: LocaleCode): Promise<void> {
@@ -634,11 +706,11 @@ export default class AdminClient implements AdminClientInterface {
     return Promise.resolve();
   }
 
-  updateStarred(_id: number, _starred: boolean): Promise<void> {
+  updateStarred(_id: string, _starred: boolean): Promise<void> {
     return Promise.resolve();
   }
 
-  updateMapToPublic(_id: number, _isPublic: boolean): Promise<void> {
+  updateMapToPublic(_id: string, _isPublic: boolean): Promise<void> {
     return Promise.resolve();
   }
 
@@ -654,11 +726,11 @@ export default class AdminClient implements AdminClientInterface {
     return Promise.resolve();
   }
 
-  addLabelToMap(_labelId: number, _mapId: number): Promise<void> {
+  addLabelToMap(_labelId: number, _mapId: string): Promise<void> {
     return Promise.resolve();
   }
 
-  deleteLabelFromMap(_labelId: number, _mapId: number): Promise<void> {
+  deleteLabelFromMap(_labelId: number, _mapId: string): Promise<void> {
     return Promise.resolve();
   }
 
@@ -705,11 +777,11 @@ export default class AdminClient implements AdminClientInterface {
     return this.processGoogleCallback('');
   }
 
-  fetchHistory(_id: number): Promise<ChangeHistory[]> {
+  fetchHistory(_id: string): Promise<ChangeHistory[]> {
     return Promise.resolve([]);
   }
 
-  revertHistory(_id: number, _cid: number): Promise<void> {
+  revertHistory(_id: string, _cid: number): Promise<void> {
     return Promise.resolve();
   }
 

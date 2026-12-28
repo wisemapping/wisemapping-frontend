@@ -22,7 +22,6 @@ import React, {
   useEffect,
   useState,
   useRef,
-  useMemo,
   useSyncExternalStore,
 } from 'react';
 import MaterialToolbar from '@mui/material/Toolbar';
@@ -35,11 +34,9 @@ import Tooltip from '@mui/material/Tooltip';
 import UndoOutlinedIcon from '@mui/icons-material/UndoOutlined';
 import RedoOutlinedIcon from '@mui/icons-material/RedoOutlined';
 import RestoreOutlinedIcon from '@mui/icons-material/RestoreOutlined';
-import SaveOutlinedIcon from '@mui/icons-material/SaveOutlined';
 import PrintOutlinedIcon from '@mui/icons-material/PrintOutlined';
 import FileDownloadOutlinedIcon from '@mui/icons-material/FileDownloadOutlined';
 import StarRateRoundedIcon from '@mui/icons-material/StarRateRounded';
-import CloudUploadOutlinedIcon from '@mui/icons-material/CloudUploadOutlined';
 import HelpOutlineOutlinedIcon from '@mui/icons-material/InfoOutlined';
 import ArrowBackIosNewOutlinedIcon from '@mui/icons-material/ArrowBackIosNewOutlined';
 import PaletteOutlinedIcon from '@mui/icons-material/PaletteOutlined';
@@ -47,6 +44,7 @@ import Brightness4 from '@mui/icons-material/Brightness4';
 import Brightness7 from '@mui/icons-material/Brightness7';
 import AccountTreeIcon from '@mui/icons-material/AccountTree';
 import Typography from '@mui/material/Typography';
+import SaveStatus from './save-status';
 import UndoAndRedo from '../action-widget/button/undo-and-redo';
 import Button from '@mui/material/Button';
 import LogoTextBlackSvg from '../../../images/logo-text-black.svg';
@@ -62,7 +60,6 @@ import TextField from '@mui/material/TextField';
 import { $notify } from '@wisemapping/mindplot';
 import { useTheme } from '../../contexts/ThemeContext';
 import { trackAppBarAction } from '../../utils/analytics';
-import debounce from 'lodash/debounce';
 
 interface AppBarProps {
   model: Editor | undefined;
@@ -70,6 +67,8 @@ interface AppBarProps {
   capability: Capability;
   onAction: (type: ToolbarActionType) => void;
   accountConfig?: React.ReactElement | undefined;
+  /** The other people on the map, when it is shared with them. */
+  participants?: React.ReactElement | undefined;
 }
 
 const appBarDivisor = {
@@ -90,6 +89,7 @@ const AppBar = ({
   capability,
   onAction,
   accountConfig,
+  participants,
 }: AppBarProps): ReactElement => {
   const [isStarred, setIsStarred] = useState<undefined | boolean>(undefined);
   const [isEditingTitle, setIsEditingTitle] = useState<boolean>(false);
@@ -186,6 +186,12 @@ const AppBar = ({
         }),
         error,
       );
+      $notify(
+        intl.formatMessage({
+          id: 'appbar.title-not-renamed',
+          defaultMessage: 'The mind map could not be renamed. Try again later.',
+        }),
+      );
       // Revert to original title on error
       setEditedTitle(currentTitle);
     } finally {
@@ -218,33 +224,6 @@ const AppBar = ({
       }
     }
   }, [isEditingTitle]);
-
-  // Debounced save handler - first save is immediate, subsequent saves within 5 seconds are debounced
-  // First save executes immediately, intermediate saves are discarded (only the last save within 5 seconds executes)
-  const handleDebouncedSave = useMemo(
-    () =>
-      debounce(
-        () => {
-          if (!model) {
-            return;
-          }
-          trackAppBarAction('save');
-          model.save(true).catch((error) => {
-            console.error('Save failed from app bar:', error);
-          });
-        },
-        5000,
-        { leading: true, trailing: true },
-      ),
-    [model],
-  );
-
-  // Cleanup debounced function on unmount
-  useEffect(() => {
-    return () => {
-      handleDebouncedSave.cancel();
-    };
-  }, [handleDebouncedSave]);
 
   const readOnlyTitleField = (
     <TextField
@@ -382,6 +361,10 @@ const AppBar = ({
       ),
       visible: !capability.isHidden('appbar-title'),
     },
+    {
+      render: () => (model ? <SaveStatus model={model} /> : <></>),
+      visible: capability.savesMap(),
+    },
     undefined,
     {
       render: () => (
@@ -424,16 +407,6 @@ const AppBar = ({
       visible: !capability.isHidden('redo-changes'),
     },
     undefined,
-    {
-      icon: <SaveOutlinedIcon />,
-      onClick: handleDebouncedSave,
-      tooltip: formatTooltip(
-        intl.formatMessage({ id: 'appbar.tooltip-save', defaultMessage: 'Save' }),
-        'S',
-      ),
-      visible: !capability.isHidden('save'),
-      disabled: () => !model?.isMapLoadded(),
-    },
     {
       icon: <HelpOutlineOutlinedIcon />,
       onClick: () => {
@@ -494,6 +467,7 @@ const AppBar = ({
     },
     {
       icon: <AccountTreeIcon />,
+      'data-testid': 'app-bar-layout-button',
       tooltip: intl.formatMessage({
         id: 'appbar.tooltip-change-layout',
         defaultMessage: 'Change Layout',
@@ -527,6 +501,7 @@ const AppBar = ({
     },
     {
       icon: <FileDownloadOutlinedIcon />,
+      'data-testid': 'app-bar-export-button',
       onClick: () => {
         trackAppBarAction('export');
         onAction('export');
@@ -534,15 +509,6 @@ const AppBar = ({
       tooltip: intl.formatMessage({ id: 'appbar.tooltip-export', defaultMessage: 'Export' }),
       visible: !capability.isHidden('export'),
       disabled: () => !isMapLoaded,
-    },
-    {
-      icon: <CloudUploadOutlinedIcon />,
-      onClick: () => {
-        trackAppBarAction('publish');
-        onAction('publish');
-      },
-      tooltip: intl.formatMessage({ id: 'appbar.tooltip-publish', defaultMessage: 'Publish' }),
-      visible: !capability.isHidden('publish'),
     },
     {
       icon: mode === 'dark' ? <Brightness7 /> : <Brightness4 />,
@@ -556,6 +522,10 @@ const AppBar = ({
       },
     },
     {
+      render: () => participants,
+      visible: participants !== undefined,
+    },
+    {
       render: () => (
         <Tooltip
           title={intl.formatMessage({
@@ -565,6 +535,7 @@ const AppBar = ({
         >
           <Button
             variant="contained"
+            data-testid="app-bar-share-button"
             onClick={() => {
               trackAppBarAction('share');
               onAction('share');

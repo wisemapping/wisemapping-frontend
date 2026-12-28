@@ -47,11 +47,15 @@ const buildComponent = (options: { selectedTopic?: unknown; loaded?: boolean } =
     }),
     getModel: jest.fn(() => ({ selectedTopic: () => options.selectedTopic })),
     dispose: jest.fn(),
+    commitTextEdit: jest.fn(),
+    getTextEditor: () => ({ hasChanges: () => false, keepText: jest.fn() }),
   };
   const component = {
     save: jest.fn((): Promise<void> => Promise.resolve()),
+    isSaveRequired: jest.fn(() => true),
+    isSafeToLeave: jest.fn(() => true),
+    getPendingActions: jest.fn(() => []),
     isLoaded: jest.fn(() => options.loaded ?? true),
-    unlockMap: jest.fn(),
     getDesigner: jest.fn(() => designer),
     buildDesigner: jest.fn(() => designer),
     loadMap: jest.fn((): Promise<void> => Promise.resolve()),
@@ -64,10 +68,8 @@ const buildComponent = (options: { selectedTopic?: unknown; loaded?: boolean } =
 
 const editorFor = (component: unknown) => new Editor(component as MindplotWebComponent);
 
-const visible = { isHidden: () => false } as unknown as Capability;
-const saveHidden = {
-  isHidden: (action: string) => action === 'save',
-} as unknown as Capability;
+const visible = { savesMap: () => true } as unknown as Capability;
+const saveHidden = { savesMap: () => false } as unknown as Capability;
 
 describe('Editor accessors', () => {
   it('reports whether the map is loaded', () => {
@@ -84,9 +86,8 @@ describe('Editor accessors', () => {
     expect(editor.getDesignerModel()?.selectedTopic()).toBe('topic');
   });
 
-  it('throws when there is no component to save through', () => {
+  it('throws when there is no component', () => {
     const editor = editorFor(undefined);
-    expect(() => editor.save(true)).toThrow('Designer object has not been initialized.');
     expect(() => editor.getDesigner()).toThrow('Designer object has not been initialized.');
   });
 });
@@ -217,7 +218,7 @@ describe('Editor.registerEvents', () => {
       const editor = editorFor(component);
       editor.registerEvents(jest.fn(), visible, {} as WidgetBuilder);
 
-      fire('modelUpdate');
+      fire('actionDone');
       jest.advanceTimersByTime(15000);
       await Promise.resolve();
       await Promise.resolve();
@@ -232,47 +233,21 @@ describe('Editor.registerEvents', () => {
 });
 
 describe('Editor flush', () => {
-  it('skips the save and the unlock when the map never loaded', async () => {
+  it('skips the save when the map never loaded', async () => {
     const { component } = buildComponent({ loaded: false });
     await editorFor(component).flushPendingChanges();
     expect(component.save).not.toHaveBeenCalled();
-    expect(component.unlockMap).not.toHaveBeenCalled();
   });
 
-  it('still unlocks the map when the save fails', async () => {
+  it('logs a failed save instead of rejecting', async () => {
     const error = jest.spyOn(console, 'error').mockImplementation(() => undefined);
     const { component } = buildComponent();
     component.save.mockImplementation(() => Promise.reject(new Error('offline')));
 
     await expect(editorFor(component).flushPendingChanges()).resolves.toBeUndefined();
 
-    expect(component.unlockMap).toHaveBeenCalledTimes(1);
     expect(error).toHaveBeenCalledWith('Save failed while leaving editor:', expect.any(Error));
     error.mockRestore();
-  });
-
-  it('unlocks once on unload even when the save fails', async () => {
-    const error = jest.spyOn(console, 'error').mockImplementation(() => undefined);
-    const { component } = buildComponent();
-    component.save.mockImplementation(() => Promise.reject(new Error('offline')));
-
-    await editorFor(component).flushPendingChanges(true);
-
-    expect(component.unlockMap).toHaveBeenCalledTimes(1);
-    error.mockRestore();
-  });
-
-  it('warns rather than throws when the unlock fails', async () => {
-    const warn = jest.spyOn(console, 'warn').mockImplementation(() => undefined);
-    const { component } = buildComponent();
-    component.unlockMap.mockImplementation(() => {
-      throw new Error('gone');
-    });
-
-    await expect(editorFor(component).flushPendingChanges()).resolves.toBeUndefined();
-
-    expect(warn).toHaveBeenCalledWith('Failed to unlock map:', expect.any(Error));
-    warn.mockRestore();
   });
 
   it('shares one flush between concurrent callers, and starts a new one afterwards', async () => {
@@ -325,11 +300,11 @@ describe('Editor.stopSaving', () => {
     const { component, fire } = buildComponent();
     const editor = editorFor(component);
     editor.registerEvents(jest.fn(), visible, {} as WidgetBuilder);
-    fire('modelUpdate');
+    fire('actionDone');
 
     await editor.stopSaving();
     expect(component.save).toHaveBeenCalledTimes(1);
-    expect(component.save).toHaveBeenCalledWith(false, { urgent: true });
+    expect(component.save).toHaveBeenCalledWith({ urgent: true });
 
     jest.advanceTimersByTime(20000);
     window.dispatchEvent(new Event('beforeunload'));

@@ -125,6 +125,7 @@ const formatXml = (xml: string): string => {
 // Types for maps management
 interface AdminMap {
   id: number;
+  hash: string;
   title: string;
   description: string;
   createdBy: string;
@@ -134,8 +135,6 @@ interface AdminMap {
   lastModificationById: number;
   lastModificationTime: string;
   public: boolean;
-  isLocked: boolean;
-  isLockedBy?: string;
   starred: boolean;
   labels: string[];
   spam?: boolean;
@@ -263,7 +262,6 @@ const MapsManagement = (): ReactElement => {
   const [sortDirection, setSortDirection] = useState<SortDirection>('asc');
   const [pageSize] = useState(50);
   const [filterPublic, setFilterPublic] = useState<string>('all');
-  const [filterLocked, setFilterLocked] = useState<string>('all');
   const [filterSpam, setFilterSpam] = useState<string>('all');
   const [dateFilter, setDateFilter] = useState<string>('1');
   const [editingMap, setEditingMap] = useState<AdminMap>();
@@ -297,7 +295,6 @@ const MapsManagement = (): ReactElement => {
     sortField,
     sortDirection,
     filterPublic,
-    filterLocked,
     filterSpam,
     dateFilter,
   ]);
@@ -316,7 +313,6 @@ const MapsManagement = (): ReactElement => {
       sortField,
       sortDirection,
       filterPublic,
-      filterLocked,
       filterSpam,
       dateFilter,
     ],
@@ -328,7 +324,6 @@ const MapsManagement = (): ReactElement => {
         sortBy: sortField,
         sortOrder: sortDirection,
         filterPublic: filterPublic !== 'all' ? filterPublic === 'public' : undefined,
-        filterLocked: filterLocked !== 'all' ? filterLocked === 'locked' : undefined,
         filterSpam: filterSpam !== 'all' ? filterSpam === 'spam' : undefined,
         dateFilter: dateFilter,
       };
@@ -560,52 +555,6 @@ const MapsManagement = (): ReactElement => {
     </Tooltip>
   );
 
-  const getLockedChip = (isLocked: boolean, lockedBy?: string) => (
-    <Tooltip
-      title={
-        isLocked
-          ? intl.formatMessage(
-              {
-                id: 'admin.maps.locked-tooltip',
-                defaultMessage: 'Currently being edited by {user}',
-              },
-              {
-                user:
-                  lockedBy ||
-                  intl.formatMessage({
-                    id: 'admin.maps.unknown-user',
-                    defaultMessage: 'unknown user',
-                  }),
-              },
-            )
-          : intl.formatMessage({
-              id: 'admin.maps.unlocked-tooltip',
-              defaultMessage: 'Not currently being edited',
-            })
-      }
-    >
-      <Chip
-        label={
-          isLocked
-            ? intl.formatMessage(
-                { id: 'admin.maps.locked-by', defaultMessage: 'Locked by {user}' },
-                {
-                  user:
-                    lockedBy ||
-                    intl.formatMessage({
-                      id: 'admin.maps.unknown-user',
-                      defaultMessage: 'unknown user',
-                    }),
-                },
-              )
-            : intl.formatMessage({ id: 'admin.unlocked', defaultMessage: 'Unlocked' })
-        }
-        color={isLocked ? 'warning' : 'default'}
-        size="small"
-      />
-    </Tooltip>
-  );
-
   const getSpamChip = (
     spam: boolean,
     spamType?: string,
@@ -726,29 +675,6 @@ const MapsManagement = (): ReactElement => {
             </MenuItem>
             <MenuItem value="private">
               <FormattedMessage id="admin.private" defaultMessage="Private" />
-            </MenuItem>
-          </Select>
-        </FormControl>
-
-        <FormControl sx={{ minWidth: 120 }}>
-          <InputLabel>
-            <FormattedMessage id="admin.locked" defaultMessage="Locked" />
-          </InputLabel>
-          <Select
-            value={filterLocked}
-            label={intl.formatMessage({ id: 'admin.locked', defaultMessage: 'Locked' })}
-            onChange={(e) => setFilterLocked(e.target.value)}
-            disabled={isFetching}
-            endAdornment={isFetching ? <CircularProgress size={20} /> : null}
-          >
-            <MenuItem value="all">
-              <FormattedMessage id="admin.filter.all" defaultMessage="All" />
-            </MenuItem>
-            <MenuItem value="locked">
-              <FormattedMessage id="admin.locked" defaultMessage="Locked" />
-            </MenuItem>
-            <MenuItem value="unlocked">
-              <FormattedMessage id="admin.unlocked" defaultMessage="Unlocked" />
             </MenuItem>
           </Select>
         </FormControl>
@@ -930,7 +856,7 @@ const MapsManagement = (): ReactElement => {
                       variant="body2"
                       color="primary"
                       component="a"
-                      href={`/c/maps/${map.id}/public`}
+                      href={`/c/maps/${map.hash}/public`}
                       target="_blank"
                       rel="noopener noreferrer"
                     >
@@ -995,7 +921,6 @@ const MapsManagement = (): ReactElement => {
                       }}
                     >
                       {getPublicChip(map.public)}
-                      {getLockedChip(map.isLocked, map.isLockedBy)}
                       {getSuspendedUserChip(map.creatorSuspended || false)}
                     </Box>
                   </TableCell>
@@ -1162,9 +1087,8 @@ const MapsManagement = (): ReactElement => {
                 title: editingMap.title,
                 description: editingMap.description,
                 public: editingMap.public,
-                isLocked: editingMap.isLocked,
               }
-            : { title: '', description: '', public: false, isLocked: false }
+            : { title: '', description: '', public: false }
         }
         isPending={updateMapMutation.isPending}
         onClose={() => setIsEditDialogOpen(false)}
@@ -1362,7 +1286,6 @@ const MapsManagement = (): ReactElement => {
         onToggleSpam={handleToggleSpamStatus}
         onDeleteMap={handleDeleteMap}
         getPublicChip={getPublicChip}
-        getLockedChip={getLockedChip}
         getSuspendedUserChip={getSuspendedUserChip}
         formatDate={formatDate}
         updateSpamStatusLoading={updateSpamStatusMutation.isPending}

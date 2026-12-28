@@ -51,6 +51,7 @@ import pt from '../../../src/compiled-lang/pt.json';
 import it_ from '../../../src/compiled-lang/it.json';
 import hi from '../../../src/compiled-lang/hi.json';
 import ar from '../../../src/compiled-lang/ar.json';
+import vi from '../../../src/compiled-lang/vi.json';
 
 jest.mock('@wisemapping/mindplot', () => ({
   PersistenceManager: class {},
@@ -68,7 +69,6 @@ const BOOTSTRAP_XML = '<map version="tango"><topic central="true" id="1" text="R
 describe('BootstrapPersistenceManager', () => {
   const wrapped = () => ({
     discardChanges: jest.fn(),
-    unlockMap: jest.fn(),
     addErrorHandler: jest.fn(),
     removeErrorHandler: jest.fn(),
     saveMapXml: jest.fn(),
@@ -83,19 +83,30 @@ describe('BootstrapPersistenceManager', () => {
   it('loads the map from the bootstrap XML instead of the server', async () => {
     const manager = new BootstrapPersistenceManager(wrapped() as never, BOOTSTRAP_XML);
 
-    const dom = await manager.loadMapDom();
+    const dom = await manager.loadMapDom('7');
 
     expect(dom.documentElement.tagName).toBe('map');
     expect(dom.querySelector('topic')?.getAttribute('text')).toBe('Root');
   });
 
+  it('reads the server from the second load on, when somebody else has saved the map', async () => {
+    const saved = new DOMParser().parseFromString('<map/>', 'text/xml');
+    const target = { ...wrapped(), loadMapDom: jest.fn().mockResolvedValue(saved) };
+    const manager = new BootstrapPersistenceManager(target as never, BOOTSTRAP_XML);
+
+    await manager.loadMapDom('7');
+    expect(target.loadMapDom).not.toHaveBeenCalled();
+    await expect(manager.loadMapDom('7')).resolves.toBe(saved);
+    expect(target.loadMapDom).toHaveBeenCalledWith('7');
+  });
+
   it('rejects malformed bootstrap XML', async () => {
     const manager = new BootstrapPersistenceManager(wrapped() as never, '<map><topic></map>');
 
-    await expect(manager.loadMapDom()).rejects.toThrow('Failed to parse bootstrap XML');
+    await expect(manager.loadMapDom('7')).rejects.toThrow('Failed to parse bootstrap XML');
   });
 
-  it('forwards discard, unlock and error handlers to the wrapped manager', () => {
+  it('forwards discard and error handlers to the wrapped manager', () => {
     const target = wrapped();
     const manager: PersistenceManager = new BootstrapPersistenceManager(
       target as never,
@@ -104,13 +115,11 @@ describe('BootstrapPersistenceManager', () => {
     const handler = jest.fn();
 
     manager.discardChanges('7');
-    manager.unlockMap('7');
     manager.addErrorHandler(handler);
     manager.removeErrorHandler(handler);
     manager.removeErrorHandler();
 
     expect(target.discardChanges).toHaveBeenCalledWith('7');
-    expect(target.unlockMap).toHaveBeenCalledWith('7');
     expect(target.addErrorHandler).toHaveBeenCalledWith(handler);
     expect(target.removeErrorHandler).toHaveBeenNthCalledWith(1, handler);
     expect(target.removeErrorHandler).toHaveBeenNthCalledWith(2, undefined);
@@ -126,6 +135,7 @@ describe('DefaultWidgetBuilder', () => {
 
   const topic = (values: { link?: string; note?: string } = {}) =>
     ({
+      getDesigner: () => undefined,
       getLinkValue: () => values.link,
       setLinkValue: jest.fn(),
       getNoteValue: () => values.note,
@@ -199,6 +209,7 @@ describe('I18nMsg', () => {
     ['it', it_],
     ['hi', hi],
     ['ar', ar],
+    ['vi', vi],
   ])('loads the %s messages', async (locale, messages) => {
     await expect(I18nMsg.load(locale)).resolves.toEqual(messages);
     expect(I18nMsg.getLoaded(locale)).toEqual(messages);

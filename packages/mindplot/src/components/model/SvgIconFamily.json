@@ -128,9 +128,17 @@
         "id": "task",
         "icons": [
             "task_0",
+            "task_10",
+            "task_20",
             "task_25",
+            "task_30",
+            "task_40",
             "task_50",
+            "task_60",
+            "task_70",
             "task_75",
+            "task_80",
+            "task_90",
             "task_100"
         ]
     }

@@ -26,14 +26,8 @@
   "appbar.tooltip-print": {
     "defaultMessage": "印刷"
   },
-  "appbar.tooltip-publish": {
-    "defaultMessage": "公開"
-  },
   "appbar.tooltip-redo": {
     "defaultMessage": "やり直し"
-  },
-  "appbar.tooltip-save": {
-    "defaultMessage": "保存"
   },
   "appbar.tooltip-shared": {
     "defaultMessage": "コラボレーション用に共有"
@@ -67,6 +61,63 @@
   },
   "editor-panel.tooltip-topic-font-style": {
     "defaultMessage": "フォントスタイル"
+  },
+  "editor-tour.add-topics.description": {
+    "defaultMessage": "トピックを選択した状態で Tab キーを押すと子トピックを、Enter キーを押すと兄弟トピックを追加できます。矢印キーでトピック間を移動し、ドラッグでトピックを移動できます。"
+  },
+  "editor-tour.add-topics.title": {
+    "defaultMessage": "アイデアを追加"
+  },
+  "editor-tour.central-topic.description": {
+    "defaultMessage": "すべてのマップはこのトピックから広がります。選択して入力すると名前を変更できます。ダブルクリックすると、テキストを編集できます。"
+  },
+  "editor-tour.central-topic.title": {
+    "defaultMessage": "中心となるアイデア"
+  },
+  "editor-tour.close": {
+    "defaultMessage": "ツアーを閉じる"
+  },
+  "editor-tour.done": {
+    "defaultMessage": "完了"
+  },
+  "editor-tour.export.description": {
+    "defaultMessage": "マップを画像や PDF、テキストや Markdown のドキュメント、または他のマインドマップツールで開ける形式でダウンロードできます。"
+  },
+  "editor-tour.export.title": {
+    "defaultMessage": "マップをエクスポート"
+  },
+  "editor-tour.formatting.description": {
+    "defaultMessage": "選択したトピックの色、形、フォントを変更し、アイコン、画像、ノート、リンク、関係を追加できます。"
+  },
+  "editor-tour.formatting.title": {
+    "defaultMessage": "トピックのスタイル"
+  },
+  "editor-tour.layout.description": {
+    "defaultMessage": "マップをマインドマップ、ツリー、リストのいずれかで表示できます。いつでも切り替えられ、トピックはそのまま残ります。"
+  },
+  "editor-tour.layout.title": {
+    "defaultMessage": "レイアウトを選ぶ"
+  },
+  "editor-tour.next": {
+    "defaultMessage": "次へ"
+  },
+  "editor-tour.previous": {
+    "defaultMessage": "戻る"
+  },
+  "editor-tour.progress": {
+    "defaultMessage": "{current} / {total}"
+  },
+  "editor-tour.share.description": {
+    "defaultMessage": "他のユーザーを招待してマップを閲覧または編集してもらったり、リンクを知っている全員に閲覧を許可したりできます。隣のボタンから印刷もできます。"
+  },
+  "editor-tour.share.title": {
+    "defaultMessage": "マップを共有"
+  },
+  "editor-tour.visualization.description": {
+    "defaultMessage": "ズーム、トピックの検索、ブランチの展開や折りたたみ、スライドとしてのプレゼンテーションができます。キーボードボタンからすべてのショートカットを確認できます。"
+  },
+  "editor-tour.visualization.title": {
+    "defaultMessage": "マップを見渡す"
   },
   "editor.edit-description-mobile": {
     "defaultMessage": "モバイルデバイスでは限定的なマインドマップ編集機能がサポートされています。完全なエディター機能にはデスクトップブラウザを使用してください。"
@@ -200,9 +251,6 @@
   "shortcut-help-pane.redo": {
     "defaultMessage": "編集をやり直し"
   },
-  "shortcut-help-pane.save-changes": {
-    "defaultMessage": "変更を保存"
-  },
   "shortcut-help-pane.select-all-topics": {
     "defaultMessage": "すべてのトピックを選択"
   },
@@ -328,6 +376,9 @@
   },
   "editor-panel.tooltip-relationship-style": {
     "defaultMessage": "関係スタイル"
+  },
+  "editor-panel.tooltip-task": {
+    "defaultMessage": "タスク"
   },
   "editor-panel.tooltip-unified-styling": {
     "defaultMessage": "トピックと接続のスタイル"
@@ -722,8 +773,32 @@
   "shortcut-help-pane.zoom-wheel": {
     "defaultMessage": "ホイールで拡大・縮小"
   },
+  "task-editor.close": {
+    "defaultMessage": "閉じる"
+  },
+  "task-editor.derived": {
+    "defaultMessage": "進捗はサブトピックから計算されます。"
+  },
+  "task-editor.due-date": {
+    "defaultMessage": "期限"
+  },
+  "task-editor.is-task": {
+    "defaultMessage": "タスク"
+  },
+  "task-editor.priority": {
+    "defaultMessage": "優先度"
+  },
+  "task-editor.priority-value": {
+    "defaultMessage": "優先度 {value}"
+  },
+  "task-editor.progress": {
+    "defaultMessage": "進捗"
+  },
   "visualization-toolbar.tooltip-find-in-map": {
     "defaultMessage": "マップ内を検索"
+  },
+  "visualization-toolbar.tooltip-hide-completed": {
+    "defaultMessage": "完了したトピックを隠す"
   },
   "find-in-map.placeholder": {
     "defaultMessage": "トピックを検索..."
@@ -755,6 +830,9 @@
   "outline-editor.collapse": {
     "defaultMessage": "折りたたむ"
   },
+  "outline-editor.due": {
+    "defaultMessage": "期限: {date}"
+  },
   "outline-editor.expand": {
     "defaultMessage": "展開"
   },
@@ -778,6 +856,9 @@
   },
   "outline-editor.open-note": {
     "defaultMessage": "ノートを開く"
+  },
+  "outline-editor.overdue": {
+    "defaultMessage": "期限切れ: {date}"
   },
   "outline-editor.placeholder": {
     "defaultMessage": "トピックを入力"
@@ -865,5 +946,143 @@
   },
   "visualization-toolbar.tooltip-present": {
     "defaultMessage": "プレゼンテーション"
+  },
+  "visualization-toolbar.tooltip-show-completed": {
+    "defaultMessage": "完了したトピックを表示"
+  },
+  "shortcut-help-pane.toggle-task": {
+    "defaultMessage": "トピックをタスクにする／解除する"
+  },
+  "collaboration.joined": {
+    "defaultMessage": "{name} さんが参加しました"
+  },
+  "collaboration.left": {
+    "defaultMessage": "{name} さんが退出しました"
+  },
+  "collaboration.joined-together": {
+    "defaultMessage": "{count, plural, other {# 人が参加しました}}"
+  },
+  "collaboration.left-together": {
+    "defaultMessage": "{count, plural, other {# 人が退出しました}}"
+  },
+  "collaboration.you": {
+    "defaultMessage": "{name}（自分）"
+  },
+  "collaboration.editing": {
+    "defaultMessage": "編集中"
+  },
+  "collaboration.viewing": {
+    "defaultMessage": "閲覧中"
+  },
+  "collaboration.people": {
+    "defaultMessage": "このマップを開いている人"
+  },
+  "collaboration.show-everybody": {
+    "defaultMessage": "全員を表示"
+  },
+  "collaboration.outdated-by": {
+    "defaultMessage": "現在 {name} さんが編集しています。最後の変更は保存されていません。"
+  },
+  "collaboration.outdated-viewer": {
+    "defaultMessage": "このマップは閲覧のみ可能になりました。最後の変更は保存されませんでした。"
+  },
+  "collaboration.outdated": {
+    "defaultMessage": "他の人がマップを変更しました。最後の変更は保存されていません。"
+  },
+  "collaboration.load-latest": {
+    "defaultMessage": "最新バージョンを読み込む"
+  },
+  "collaboration.became-editor": {
+    "defaultMessage": "ほかに編集中の人はいないため、このマップを編集できるようになりました。"
+  },
+  "collaboration.nobody": {
+    "defaultMessage": "編集中の人はいません"
+  },
+  "collaboration.left-wait": {
+    "defaultMessage": "{name} さんが退出しました。戻らない場合は、数秒後に編集できます。"
+  },
+  "collaboration.is-editing-wait": {
+    "defaultMessage": "{name} さんが編集中です。同時に編集できるのは 1 人だけです。{name} さんが退出すると編集できます。"
+  },
+  "collaboration.is-editing-view": {
+    "defaultMessage": "{name} さんが編集中です。変更はすぐにここに表示されます。"
+  },
+  "collaboration.start-editing": {
+    "defaultMessage": "編集を開始"
+  },
+  "link.kinds": {
+    "defaultMessage": "リンク先の種類"
+  },
+  "link.kind-url": {
+    "defaultMessage": "ウェブアドレス"
+  },
+  "link.kind-map": {
+    "defaultMessage": "マインドマップ"
+  },
+  "link.maps-loading": {
+    "defaultMessage": "マインドマップを読み込み中"
+  },
+  "link.maps-failed": {
+    "defaultMessage": "マインドマップを読み込めませんでした。後でもう一度お試しください。"
+  },
+  "link.maps-none": {
+    "defaultMessage": "リンクできる他のマインドマップがありません。"
+  },
+  "link.maps-no-match": {
+    "defaultMessage": "タイトルに一致するマインドマップがありません。"
+  },
+  "link.maps-list": {
+    "defaultMessage": "あなたのマインドマップ"
+  },
+  "link.maps-more": {
+    "defaultMessage": "{total} 件中 {count} 件を表示しています。残りは検索してください。"
+  },
+  "link.maps-search": {
+    "defaultMessage": "マインドマップを検索"
+  },
+  "link.open-map": {
+    "defaultMessage": "リンク先のマインドマップを新しいタブで開く"
+  },
+  "outline-editor.has-map-link": {
+    "defaultMessage": "マインドマップへのリンクあり"
+  },
+  "save-status.saved": {
+    "defaultMessage": "保存済み"
+  },
+  "save-status.saving": {
+    "defaultMessage": "保存中…"
+  },
+  "save-status.failed": {
+    "defaultMessage": "未保存、再試行中"
+  },
+  "save-status.stopped": {
+    "defaultMessage": "未保存"
+  },
+  "save-status.keep-open": {
+    "defaultMessage": "最後の変更はこのページにしかありません。開いたままにしてください。"
+  },
+  "save-status.automatic": {
+    "defaultMessage": "変更は自動的に保存されます"
+  },
+  "collaboration.viewing-shared": {
+    "defaultMessage": "このマップは閲覧できます。変更は行われるとすぐにここに表示されます。"
+  },
+  "collaboration.change-undone": {
+    "defaultMessage": "最後の変更は取り消されました。他の人がマップの同じ部分を変更していました。"
+  },
+  "collaboration.change-too-large": {
+    "defaultMessage": "最後の変更は取り消されました。他の人がマップを開いている間は大きすぎます。"
+  },
+  "appbar.title-not-renamed": {
+    "defaultMessage": "マインドマップの名前を変更できませんでした。後でもう一度お試しください。"
+  },
+  "collaboration.change-not-allowed": {
+    "defaultMessage": "最後の変更は取り消されました。その内容はマップでは許可されていません。"
+  },
+  "collaboration.change-not-permitted": {
+    "defaultMessage": "最後の変更は取り消されました。このマップはもう編集できません。"
+  },
+  "save-status.refused": {
+    "defaultMessage": "マップを保存できません: {reason}"
   }
 }

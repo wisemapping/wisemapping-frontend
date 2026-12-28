@@ -43,6 +43,7 @@ const LOADERS: Record<string, () => Promise<Catalog>> = {
   it: () => import('./../../compiled-lang/it.json'),
   hi: () => import('./../../compiled-lang/hi.json'),
   ar: () => import('./../../compiled-lang/ar.json'),
+  vi: () => import('./../../compiled-lang/vi.json'),
 };
 
 const loaded = new Map<string, LocaleData>([['en', en as LocaleData]]);

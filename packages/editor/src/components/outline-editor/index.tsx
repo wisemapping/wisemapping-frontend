@@ -18,6 +18,7 @@
 
 import {
   ReactElement,
+  use,
   useEffect,
   useLayoutEffect,
   useMemo,
@@ -30,7 +31,8 @@ import { DesignerKeyboard } from '@wisemapping/mindplot';
 import type { Designer, Topic } from '@wisemapping/mindplot';
 import type Model from '../../classes/model/editor';
 import { trackEditorInteraction } from '../../utils/analytics';
-import { buildOutlineRows, OutlineRow } from './outline-rows';
+import { WorkContext } from '../collaboration/useTopicWork';
+import { buildOutlineRows, keepSameRows, OutlineRow } from './outline-rows';
 import { parseOutline } from './parse-outline';
 import OutlineHelp from './help';
 import NotePopover from './note-popover';
@@ -42,7 +44,7 @@ type Caret = number | 'end';
 
 /**
  * The rows of the outline, drawn again whenever the map changes: every command, undo and redo,
- * and a map loaded.
+ * a map loaded, and the finished topics hidden or shown.
  */
 const useOutlineRows = (
   designer: Designer,
@@ -53,14 +55,16 @@ const useOutlineRows = (
     return {
       subscribe: (onChange: () => void) => {
         const changed = () => {
-          rows = buildOutlineRows(designer, collapsedOverride);
+          rows = keepSameRows(rows, buildOutlineRows(designer, collapsedOverride));
           onChange();
         };
         designer.addEvent('modelUpdate', changed);
         designer.addEvent('loadSuccess', changed);
+        designer.addEvent('completedHidden', changed);
         return () => {
           designer.removeEvent('modelUpdate', changed);
           designer.removeEvent('loadSuccess', changed);
+          designer.removeEvent('completedHidden', changed);
         };
       },
       getSnapshot: () => rows,
@@ -86,6 +90,7 @@ const OutlineEditor = ({ model, showHelp = false }: OutlineEditorProps): ReactEl
   const [helpOpen, setHelpOpen] = useState(showHelp);
   const designer = model.getDesigner();
   const readOnly = designer.isReadOnly();
+  const keeper = use(WorkContext);
   // A read-only map can not be changed: the outline opens and closes its branches for itself.
   const [collapsedOverride, setCollapsedOverride] = useState<ReadonlyMap<number, boolean>>(
     () => new Map(),
@@ -210,9 +215,6 @@ const OutlineEditor = ({ model, showHelp = false }: OutlineEditorProps): ReactEl
         }
         focusAfterChange(id, 'end');
       },
-      save: () => {
-        model.save(true).catch((error) => console.error('Save failed from the outline:', error));
-      },
       paste: (id, text) => {
         const topic = topicOf(id);
         const branches = parseOutline(text);
@@ -238,6 +240,11 @@ const OutlineEditor = ({ model, showHelp = false }: OutlineEditorProps): ReactEl
         return true;
       },
       typing: (commit) => model.addPendingEdit(commit),
+      isTaken: (id) => keeper?.isTaken(id) ?? false,
+      write: (id, ends) => {
+        const progress = keeper?.begin({ kind: 'text', topics: [id] }, ends);
+        return () => progress?.end();
+      },
       focused: (id) => {
         lastFocusedRef.current = id;
         // The topic typed is the one selected on the map: the toolbar's tools act on it.
@@ -272,7 +279,7 @@ const OutlineEditor = ({ model, showHelp = false }: OutlineEditorProps): ReactEl
         }
       },
     };
-  }, [designer, model]);
+  }, [designer, model, keeper]);
 
   return (
     <OutlinePage data-testid="outline-editor">

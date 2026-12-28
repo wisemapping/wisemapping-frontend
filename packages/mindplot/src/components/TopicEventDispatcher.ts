@@ -75,6 +75,9 @@ class TopicEventDispatcher extends EventDispispatcher<TopicEvents> {
     // Open the new editor ...
     const model = topic.getModel();
     if (!this._readOnly && eventType === 'editnode') {
+      if (topic.getDesigner()?.isContentLocked(topic.getId())) {
+        return;
+      }
       editor.show(topic, textOverwrite);
     } else {
       this.fireEvent(eventType, { model, readOnly: this._readOnly });

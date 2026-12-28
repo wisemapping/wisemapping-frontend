@@ -61,6 +61,7 @@ beforeEach(() => {
   const layoutEventBus = new LayoutEventBus();
   designer = {
     getContainer: () => mindmapComp,
+    fireEvent: () => undefined,
     getActionDispatcher: () => ActionDispatcher.getInstance(),
     getLayoutEventBus: () => layoutEventBus,
   } as unknown as Designer;

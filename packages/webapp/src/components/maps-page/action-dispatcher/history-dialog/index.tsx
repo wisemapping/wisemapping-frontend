@@ -45,9 +45,10 @@ import { reloadPage } from '../../../../utils/redirect';
 type HistoryDialogProps = SimpleDialogProps & {
   /**
    * Run before reverting, from the editor: saves its pending changes and stops it saving, or the
-   * save on page unload would write the map back over the revert.
+   * save on page unload would write the map back over the revert. It gives how to go on saving,
+   * when the map could not be reverted.
    */
-  beforeRevert?: (() => Promise<void>) | undefined;
+  beforeRevert?: (() => Promise<(() => void) | undefined>) | undefined;
 };
 
 const HistoryDialog = ({
@@ -72,8 +73,13 @@ const HistoryDialog = ({
 
   const revert = useMutation<void, ErrorInfo, number>({
     mutationFn: async (vid: number) => {
-      await beforeRevert?.();
-      await client.revertHistory(mapId, vid);
+      const goOnSaving = await beforeRevert?.();
+      try {
+        await client.revertHistory(mapId, vid);
+      } catch (error) {
+        goOnSaving?.();
+        throw error;
+      }
     },
     onSuccess: () => {
       handleOnClose();

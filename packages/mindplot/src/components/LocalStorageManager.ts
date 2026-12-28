@@ -16,7 +16,7 @@
  *   limitations under the License.
  */
 import type { SaveEvents } from './PersistenceManager';
-import PersistenceManager from './PersistenceManager';
+import PersistenceManager, { MAP_SEQUENCE_HEADER, MAP_VERSION_HEADER } from './PersistenceManager';
 import { AjaxUtils } from './util/AjaxUtils';
 
 class LocalStorageManager extends PersistenceManager {
@@ -27,6 +27,10 @@ class LocalStorageManager extends PersistenceManager {
   private readOnly: boolean;
 
   private jwtToken: string | undefined;
+
+  private _mapVersion: string | undefined;
+
+  private _mapSequence: string | undefined;
 
   constructor(
     documentUrl: string,
@@ -41,13 +45,20 @@ class LocalStorageManager extends PersistenceManager {
     this.jwtToken = jwtToken;
   }
 
-  saveMapXml(
-    mapId: string,
-    mapDoc: Document,
-    _pref: string,
-    _saveHistory: boolean,
-    events?: SaveEvents,
-  ): void {
+  /** Of a map downloaded from a server that tells it: whoever views it follows its changes. */
+  override getMapVersion(): string | undefined {
+    return this._mapVersion;
+  }
+
+  override setMapVersion(version: string | undefined): void {
+    this._mapVersion = version;
+  }
+
+  override getMapSequence(): string | undefined {
+    return this._mapSequence;
+  }
+
+  saveMapXml(mapId: string, mapDoc: Document, _pref: string, events?: SaveEvents): void {
     if (!this.readOnly) {
       const mapXml = new XMLSerializer().serializeToString(mapDoc);
       localStorage.setItem(`${mapId}-xml`, mapXml);
@@ -110,6 +121,8 @@ class LocalStorageManager extends PersistenceManager {
             console.error(`load error: ${response.status}`);
             throw new Error(`load error: ${response.status}, ${response.statusText}`);
           }
+          this._mapVersion = response.headers?.get(MAP_VERSION_HEADER) ?? undefined;
+          this._mapSequence = response.headers?.get(MAP_SEQUENCE_HEADER) ?? undefined;
           return response.text();
         })
         .then((xmlStr) => AjaxUtils.parseXML(xmlStr));
@@ -121,10 +134,6 @@ class LocalStorageManager extends PersistenceManager {
       }
     }
     return result;
-  }
-
-  unlockMap(): void {
-    // Ignore, no implementation required ...
   }
 }
 

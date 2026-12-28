@@ -20,13 +20,11 @@ import ActionType from '../action-type';
 
 class Capability {
   readonly mode: EditorRenderMode;
-  readonly isLocked: boolean;
   readonly isMobile: boolean;
 
-  constructor(mode: EditorRenderMode, isLocked: boolean) {
+  constructor(mode: EditorRenderMode) {
     this.mode = mode;
     this.isMobile = this.parseMobile();
-    this.isLocked = isLocked;
   }
 
   private parseMobile = () => {
@@ -40,13 +38,12 @@ class Capability {
     return result;
   };
 
-  isHidden(action: ActionType): boolean {
-    // A locked map is somebody else's editing session: everything that mutates
-    // it, or implies it can be mutated, is suppressed whatever the render mode.
-    if (this.isLocked && HIDDEN_WHEN_LOCKED.has(action)) {
-      return true;
-    }
+  /** Whether what is done on the map is kept: not on a map that is only shown, nor in the demo. */
+  savesMap(): boolean {
+    return ['edition-owner', 'edition-editor', 'desktop'].includes(this.mode);
+  }
 
+  isHidden(action: ActionType): boolean {
     const mapping = ActionConfigByRenderMode[action];
     if (!mapping) {
       return false;
@@ -59,20 +56,6 @@ class Capability {
     return Boolean(this.isMobile && mapping.mobile?.hidden?.includes(this.mode));
   }
 }
-
-/**
- * Actions suppressed while the map is locked by another editor. Declarative so
- * the rule reads as data next to the render-mode table rather than as a chain
- * of `action === ...` comparisons inside `isHidden`.
- */
-const HIDDEN_WHEN_LOCKED: ReadonlySet<ActionType> = new Set<ActionType>([
-  'save',
-  'keyboard-shortcuts',
-  'edition-toolbar',
-  'publish',
-  'redo-changes',
-  'undo-changes',
-]);
 
 interface CapabilitySupport {
   mobile?: {
@@ -94,37 +77,9 @@ const ActionConfigByRenderMode: Record<ActionType, CapabilitySupport> = {
       hidden: ['viewonly-public', 'viewonly-private', 'edition-viewer'],
     },
   },
-  save: {
-    desktop: {
-      hidden: ['showcase', 'viewonly-public', 'viewonly-private', 'edition-viewer'],
-    },
-  },
   print: {
     desktop: {
       hidden: ['showcase', 'desktop'],
-    },
-    mobile: {
-      hidden: [
-        'viewonly-public',
-        'viewonly-private',
-        'showcase',
-        'edition-viewer',
-        'edition-editor',
-        'edition-owner',
-        'desktop',
-      ],
-    },
-  },
-  publish: {
-    desktop: {
-      hidden: [
-        'showcase',
-        'viewonly-public',
-        'viewonly-private',
-        'edition-viewer',
-        'edition-editor',
-        'desktop',
-      ],
     },
     mobile: {
       hidden: [

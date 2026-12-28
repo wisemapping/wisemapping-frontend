@@ -19,14 +19,15 @@ import { $assert } from '../util/assert';
 import Command from '../Command';
 import type CommandContext from '../CommandContext';
 import type { FeatureAttributes } from '../model/FeatureModel';
+import type Mindmap from '../model/Mindmap';
+import { copyFeature } from '../remote/RemoteAction';
 
 class ChangeFeatureToTopicCommand extends Command {
   private _featureId: number;
 
   private _topicId: number;
 
-  // The attributes to apply. Undefined values (from an undo snapshot) remove the attribute.
-  private _attributes: Record<string, string | undefined>;
+  private _attributes: FeatureAttributes;
 
   constructor(topicId: number, featureId: number, attributes: FeatureAttributes) {
     $assert(typeof topicId === 'number', 'topicId can not be null');
@@ -39,23 +40,12 @@ class ChangeFeatureToTopicCommand extends Command {
     this._attributes = attributes;
   }
 
-  execute(commandContext: CommandContext) {
-    const topic = commandContext.findTopic(this._topicId);
-    const feature = topic.findFeatureById(this._featureId);
-
-    // Snapshot every attribute the change can touch, including the ones the feature lacks
-    // (as undefined), so undo removes what the change added.
-    const current = feature.getAttributes();
-    const oldAttributes: Record<string, string | undefined> = {};
-    new Set([...Object.keys(current), ...Object.keys(this._attributes)]).forEach((key) => {
-      oldAttributes[key] = current[key];
-    });
-    feature.setAttributes(this._attributes);
-    this._attributes = oldAttributes;
-  }
-
-  undoExecute(commandContext: CommandContext) {
-    this.execute(commandContext);
+  change(mindmap: Mindmap, canvas: CommandContext): void {
+    const node = mindmap.getNodeById(this._topicId);
+    const current = canvas.featureOf(node, this._featureId);
+    const next = copyFeature(current);
+    next.setAttributes(this._attributes);
+    node.replaceFeature(current, next);
   }
 }
 

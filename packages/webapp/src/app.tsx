@@ -66,6 +66,7 @@ const AdminConsole = React.lazy(() => import('./components/admin-console'));
 const AdminLayout = React.lazy(() => import('./components/admin-console/layout'));
 const AccountsPage = React.lazy(() => import('./components/admin-console/accounts-page'));
 const MapsAdminPage = React.lazy(() => import('./components/admin-console/maps-page'));
+const JobsPage = React.lazy(() => import('./components/admin-console/jobs-page'));
 const SystemPage = React.lazy(() => import('./components/admin-console/system-page'));
 
 const PageEditorWrapper = ({ mode }: { mode: PageModeType }) => {
@@ -79,15 +80,13 @@ const PageEditorWrapper = ({ mode }: { mode: PageModeType }) => {
   const zoomStr = searchParams.get('zoom');
   const zoom = zoomStr ? Number.parseFloat(zoomStr) : undefined;
 
-  const mapId: number = Number.parseInt(id);
-
   // Is a history view ?
   const hidStr = useParams()['hid'];
   const hid = hidStr ? Number.parseInt(hidStr) : undefined;
 
   return (
     <Suspense fallback={<EditorLoadingSkeleton />}>
-      <EditorPage pageMode={mode} mapId={mapId} hid={hid} zoom={zoom} />
+      <EditorPage pageMode={mode} mapId={id} hid={hid} zoom={zoom} />
     </Suspense>
   );
 };
@@ -204,6 +203,14 @@ const buildRouter = () =>
                 element={
                   <Suspense fallback={<LoadingFallback />}>
                     <MapsAdminPage />
+                  </Suspense>
+                }
+              />
+              <Route
+                path="/c/admin/jobs"
+                element={
+                  <Suspense fallback={<LoadingFallback />}>
+                    <JobsPage />
                   </Suspense>
                 }
               />

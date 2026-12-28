@@ -16,7 +16,7 @@
  *   limitations under the License.
  */
 
-import React, { Suspense, useEffect } from 'react';
+import React, { Suspense, useEffect, useEffectEvent } from 'react';
 import RenameDialog from './rename-dialog';
 import DeleteDialog from './delete-dialog';
 import { ActionType } from '../action-chooser';
@@ -25,7 +25,6 @@ import { QueryClient } from '@tanstack/react-query';
 import DuplicateDialog from './duplicate-dialog';
 import CreateDialog from './create-dialog';
 import HistoryDialog from './history-dialog';
-import PublishDialog from './publish-dialog';
 import InfoDialog from './info-dialog';
 import DeleteMultiselectDialog from './delete-multiselect-dialog';
 import ShareDialog from './share-dialog';
@@ -45,14 +44,19 @@ export type BasicMapInfo = {
 
 type ActionDialogProps = {
   action?: ActionType;
-  mapsId: number[];
+  mapsId: string[];
   onClose: (success?: boolean) => void;
   fromEditor?: boolean;
   pageMode?: PageModeType;
   /** The designer of the editor the action comes from, if any. */
   designer?: Designer | undefined;
-  /** From the editor: saves its pending changes and stops it saving before a revert. */
-  beforeRevert?: () => Promise<void>;
+  /**
+   * From the editor: saves its pending changes and stops it saving before a revert. Gives how to go
+   * on saving.
+   */
+  beforeRevert?: () => Promise<(() => void) | undefined>;
+  /** From the editor: saves its pending changes, as the map to print is read from the server. */
+  beforePrint?: () => Promise<void>;
 };
 
 const ActionDispatcher = ({
@@ -63,7 +67,22 @@ const ActionDispatcher = ({
   pageMode,
   designer,
   beforeRevert,
+  beforePrint,
 }: ActionDialogProps): React.ReactElement => {
+  const print = useEffectEvent(async () => {
+    const url = `/c/maps/${mapsId}/print`;
+    if (!beforePrint) {
+      window.open(url, 'print');
+      return;
+    }
+    // At once, while the browser still takes it for an answer to the click.
+    const page = window.open('', 'print');
+    await beforePrint();
+    if (page) {
+      page.location.href = url;
+    }
+  });
+
   useEffect(() => {
     if (action) {
       trackMindmapListAction(action, 'map_metadata');
@@ -83,7 +102,7 @@ const ActionDispatcher = ({
           onClose(true);
           break;
         case 'print':
-          window.open(`/c/maps/${mapsId}/print`, 'print');
+          void print();
           onClose(true);
           break;
         case 'theme':
@@ -119,7 +138,6 @@ const ActionDispatcher = ({
         <HistoryDialog onClose={handleOnClose} mapId={mapId} beforeRevert={beforeRevert} />
       )}
       {action === 'import' && <ImportDialog onClose={handleOnClose} />}
-      {action === 'publish' && singleMap && <PublishDialog onClose={handleOnClose} mapId={mapId} />}
       {action === 'info' && singleMap && <InfoDialog onClose={handleOnClose} mapId={mapId} />}
       {action === 'export' && singleMap && (
         <ExportDialog
@@ -141,12 +159,12 @@ export const handleOnMutationSuccess = (onClose: () => void, queryClient: QueryC
 };
 
 export type SimpleDialogProps = {
-  mapId: number;
+  mapId: string;
   onClose: (success?: boolean) => void;
 };
 
 export type MultiDialogProps = {
-  mapsId: number[];
+  mapsId: string[];
   onClose: (success?: boolean) => void;
 };
 

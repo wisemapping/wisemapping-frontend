@@ -18,28 +18,37 @@
 import { ReactElement, useMemo } from 'react';
 import { useIntl } from 'react-intl';
 import type Capability from '../../classes/action/capability';
+import type Model from '../../classes/model/editor';
+import { useCompletedTopics } from '../../hooks/useCompletedTopics';
 import { EDITOR_LAYOUT, EDITOR_Z_INDEX } from '../../theme/layout';
 import Toolbar from '../toolbar';
+import { buildHideCompletedConfig } from './hide-completed';
 import { buildKeyboardHelpConfig } from './keyboard-help';
 
 type OutlineVisualizationToolbarProps = {
+  model: Model;
   capability: Capability;
 };
 
 /**
- * The bottom toolbar in the outline, where the map has its own: the keyboard help, on the
- * outline's keys. Zoom, find and the rest act on the canvas, which the outline covers.
+ * The bottom toolbar in the outline, where the map has its own: hiding the finished topics, and the
+ * keyboard help, on the outline's keys. Zoom, find and the rest act on the canvas, which the outline covers.
  */
 const OutlineVisualizationToolbar = ({
+  model,
   capability,
 }: OutlineVisualizationToolbarProps): ReactElement | null => {
   const intl = useIntl();
+  const completed = useCompletedTopics(model);
   const config = useMemo(
-    () => [buildKeyboardHelpConfig(capability, intl, 'outline')],
-    [capability, intl],
+    () => [
+      buildHideCompletedConfig(model, intl, completed),
+      buildKeyboardHelpConfig(capability, intl, 'outline'),
+    ],
+    [model, capability, intl, completed],
   );
-  // Its only button: without it (a read-only or locked map) there is no bar to show.
-  if (capability.isHidden('keyboard-shortcuts')) {
+  // No bar without a button: a read-only map has no keyboard help.
+  if (capability.isHidden('keyboard-shortcuts') && !completed.any && !completed.hidden) {
     return null;
   }
   return (

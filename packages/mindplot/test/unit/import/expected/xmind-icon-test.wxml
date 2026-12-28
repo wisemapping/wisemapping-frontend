@@ -13,9 +13,9 @@
             <eicon id="⭐"/>
         </topic>
         <topic position="300,75" order="2" text="Task Management" shape="line" id="6">
-            <icon id="task_100"/>
+            <task progress="100"/>
             <topic position="200,0" order="0" text="In Progress" shape="line" id="7">
-                <icon id="task_0"/>
+                <task progress="0"/>
             </topic>
         </topic>
         <topic position="-300,75" order="3" text="Emotions" shape="line" id="8">

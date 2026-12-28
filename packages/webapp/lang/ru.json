@@ -65,9 +65,6 @@
   "action.print": {
     "defaultMessage": "Печать"
   },
-  "action.publish": {
-    "defaultMessage": "Опубликовать"
-  },
   "action.rename": {
     "defaultMessage": "Переименовать"
   },
@@ -224,6 +221,12 @@
   "help.support": {
     "defaultMessage": "Поддержка"
   },
+  "help.take-tour": {
+    "defaultMessage": "Пройти тур"
+  },
+  "help.video-tutorial": {
+    "defaultMessage": "Видеоурок"
+  },
   "history.no-changes": {
     "defaultMessage": "Нет доступных изменений"
   },
@@ -326,6 +329,51 @@
   "map.tooltip-add": {
     "defaultMessage": "Добавить метку выбранным"
   },
+  "maps-tour.close": {
+    "defaultMessage": "Закрыть тур"
+  },
+  "maps-tour.create.description": {
+    "defaultMessage": "Начните здесь новую майнд-карту. Дайте ей название, и она откроется в редакторе."
+  },
+  "maps-tour.create.title": {
+    "defaultMessage": "Создайте карту"
+  },
+  "maps-tour.done": {
+    "defaultMessage": "Готово"
+  },
+  "maps-tour.filters.description": {
+    "defaultMessage": "Показывайте только свои карты, отмеченные, доступные вам или публичные и упорядочивайте их с помощью меток."
+  },
+  "maps-tour.filters.title": {
+    "defaultMessage": "Находите карты"
+  },
+  "maps-tour.help.description": {
+    "defaultMessage": "Здесь можно обратиться в поддержку и снова пройти этот тур в любое время."
+  },
+  "maps-tour.help.title": {
+    "defaultMessage": "Нужна помощь?"
+  },
+  "maps-tour.import.description": {
+    "defaultMessage": "Перенесите карты из других программ, например FreeMind, MindManager, XMind или OPML."
+  },
+  "maps-tour.import.title": {
+    "defaultMessage": "Импортируйте карты"
+  },
+  "maps-tour.list.description": {
+    "defaultMessage": "Здесь собраны ваши карты. Откройте карту, чтобы редактировать её, или воспользуйтесь её меню, чтобы поделиться, клонировать, добавить метку или экспортировать."
+  },
+  "maps-tour.list.title": {
+    "defaultMessage": "Ваши карты"
+  },
+  "maps-tour.next": {
+    "defaultMessage": "Далее"
+  },
+  "maps-tour.previous": {
+    "defaultMessage": "Назад"
+  },
+  "maps-tour.progress": {
+    "defaultMessage": "{current} из {total}"
+  },
   "maps.choose-file": {
     "defaultMessage": "Выберите файл"
   },
@@ -412,30 +460,6 @@
   },
   "menu.signout": {
     "defaultMessage": "Выход"
-  },
-  "publish.checkbox": {
-    "defaultMessage": "Включить общий доступ"
-  },
-  "publish.copied": {
-    "defaultMessage": "Скопировано в буфер обмена!"
-  },
-  "publish.description": {
-    "defaultMessage": "Сделайте карту публичной. Её сможет просматривать любой, у кого есть ссылка."
-  },
-  "publish.embedded": {
-    "defaultMessage": "Встроить"
-  },
-  "publish.embedded-msg": {
-    "defaultMessage": "Нажмите на код, чтобы скопировать его в буфер обмена:"
-  },
-  "publish.public-url": {
-    "defaultMessage": "Публичный URL"
-  },
-  "publish.public-url-msg": {
-    "defaultMessage": "Нажмите на ссылку, чтобы скопировать её в буфер обмена:"
-  },
-  "publish.title": {
-    "defaultMessage": "Опубликовать"
   },
   "registation.success-title": {
     "defaultMessage": "Успешная регистрация | WiseMapping"
@@ -743,9 +767,6 @@
   "accountinfo.deleteaccount": {
     "defaultMessage": "Удалить аккаунт"
   },
-  "admin.lock-status": {
-    "defaultMessage": "Статус блокировки"
-  },
   "common.emails": {
     "defaultMessage": "Электронные письма"
   },
@@ -911,9 +932,6 @@
   "common.open-drawer": {
     "defaultMessage": "Открыть меню"
   },
-  "admin.locked": {
-    "defaultMessage": "Заблокирован"
-  },
   "admin.maps.clean-tooltip": {
     "defaultMessage": "Не помечена как спам"
   },
@@ -946,12 +964,6 @@
   },
   "admin.maps.filter.spam": {
     "defaultMessage": "Спам"
-  },
-  "admin.maps.locked-by": {
-    "defaultMessage": "Заблокирована пользователем {user}"
-  },
-  "admin.maps.locked-tooltip": {
-    "defaultMessage": "Сейчас редактируется пользователем {user}"
   },
   "admin.maps.mark-as-not-spam": {
     "defaultMessage": "Пометить как не спам"
@@ -1049,12 +1061,6 @@
   "admin.maps.title": {
     "defaultMessage": "Название"
   },
-  "admin.maps.unknown-user": {
-    "defaultMessage": "неизвестный пользователь"
-  },
-  "admin.maps.unlocked-tooltip": {
-    "defaultMessage": "Сейчас никем не редактируется"
-  },
   "admin.maps.view-xml": {
     "defaultMessage": "Просмотр XML"
   },
@@ -1085,6 +1091,132 @@
   "admin.menu.maps": {
     "defaultMessage": "Карты"
   },
+  "admin.menu.jobs": {
+    "defaultMessage": "Задания"
+  },
+  "admin.jobs.title": {
+    "defaultMessage": "Запланированные задания"
+  },
+  "admin.jobs.all": {
+    "defaultMessage": "Все задания"
+  },
+  "admin.jobs.confirm.title": {
+    "defaultMessage": "Запустить это задание сейчас?"
+  },
+  "admin.jobs.disabled": {
+    "defaultMessage": "Отключено"
+  },
+  "admin.jobs.error": {
+    "defaultMessage": "Не удалось загрузить задания"
+  },
+  "admin.jobs.start-error": {
+    "defaultMessage": "Задание не запущено. Возможно, оно уже выполняется."
+  },
+  "admin.jobs.history": {
+    "defaultMessage": "История запусков"
+  },
+  "admin.jobs.never": {
+    "defaultMessage": "Никогда"
+  },
+  "admin.jobs.no-runs": {
+    "defaultMessage": "Запусков пока нет"
+  },
+  "admin.jobs.run-now": {
+    "defaultMessage": "Запустить сейчас"
+  },
+  "admin.jobs.name.spam-detection": {
+    "defaultMessage": "Обнаружение спама"
+  },
+  "admin.jobs.name.spam-user-suspension": {
+    "defaultMessage": "Блокировка спам-аккаунтов"
+  },
+  "admin.jobs.name.inactive-user-suspension": {
+    "defaultMessage": "Блокировка неактивных аккаунтов"
+  },
+  "admin.jobs.name.inactive-mindmap-migration": {
+    "defaultMessage": "Архивация неактивных карт"
+  },
+  "admin.jobs.name.history-cleanup": {
+    "defaultMessage": "Очистка истории"
+  },
+  "admin.jobs.description.spam-detection": {
+    "defaultMessage": "Проверяет ещё не проверенные публичные карты и помечает спам."
+  },
+  "admin.jobs.description.spam-user-suspension": {
+    "defaultMessage": "Блокирует недавние аккаунты с несколькими спам-картами или с преобладанием спама среди публичных карт."
+  },
+  "admin.jobs.description.inactive-user-suspension": {
+    "defaultMessage": "Блокирует аккаунты, которыми не пользуются годами."
+  },
+  "admin.jobs.description.inactive-mindmap-migration": {
+    "defaultMessage": "Переносит в архив карты аккаунтов, заблокированных за неактивность."
+  },
+  "admin.jobs.description.history-cleanup": {
+    "defaultMessage": "Удаляет старые версии из истории карт."
+  },
+  "admin.jobs.result.spam-detection": {
+    "defaultMessage": "Помечено как спам: {changed}. Проверено карт: {processed}."
+  },
+  "admin.jobs.result.spam-user-suspension": {
+    "defaultMessage": "Заблокировано аккаунтов: {changed}"
+  },
+  "admin.jobs.result.inactive-user-suspension": {
+    "defaultMessage": "Заблокировано аккаунтов: {changed}. Проверено аккаунтов: {processed}."
+  },
+  "admin.jobs.result.inactive-mindmap-migration": {
+    "defaultMessage": "Архивировано карт: {changed}. Проверено аккаунтов: {processed}."
+  },
+  "admin.jobs.result.history-cleanup": {
+    "defaultMessage": "Удалено версий: {changed}"
+  },
+  "admin.jobs.status.queued": {
+    "defaultMessage": "Ожидает"
+  },
+  "admin.jobs.status.running": {
+    "defaultMessage": "Выполняется"
+  },
+  "admin.jobs.status.succeeded": {
+    "defaultMessage": "Завершено"
+  },
+  "admin.jobs.status.failed": {
+    "defaultMessage": "Ошибка"
+  },
+  "admin.jobs.status.interrupted": {
+    "defaultMessage": "Прервано"
+  },
+  "admin.jobs.trigger.schedule": {
+    "defaultMessage": "Расписание"
+  },
+  "admin.jobs.trigger.startup": {
+    "defaultMessage": "Запуск сервера"
+  },
+  "admin.jobs.trigger.manual": {
+    "defaultMessage": "Администратор"
+  },
+  "admin.jobs.table.job": {
+    "defaultMessage": "Задание"
+  },
+  "admin.jobs.table.next-run": {
+    "defaultMessage": "Следующий запуск"
+  },
+  "admin.jobs.table.last-run": {
+    "defaultMessage": "Последний запуск"
+  },
+  "admin.jobs.table.started": {
+    "defaultMessage": "Начало"
+  },
+  "admin.jobs.table.duration": {
+    "defaultMessage": "Длительность"
+  },
+  "admin.jobs.table.trigger": {
+    "defaultMessage": "Кем запущено"
+  },
+  "admin.jobs.table.status": {
+    "defaultMessage": "Статус"
+  },
+  "admin.jobs.table.result": {
+    "defaultMessage": "Результат"
+  },
   "admin.menu.system": {
     "defaultMessage": "Система"
   },
@@ -1102,9 +1234,6 @@
   },
   "admin.system.title": {
     "defaultMessage": "Системная информация"
-  },
-  "admin.unlocked": {
-    "defaultMessage": "Не заблокирован"
   },
   "admin.system.refresh": {
     "defaultMessage": "Обновить"
@@ -1619,6 +1748,36 @@
   "share.people-with-access": {
     "defaultMessage": "Люди с доступом"
   },
+  "share.access-link": {
+    "defaultMessage": "Все, у кого есть ссылка"
+  },
+  "share.access-link-help": {
+    "defaultMessage": "Просматривать карту может любой, у кого есть ссылка, без входа в систему."
+  },
+  "share.access-restricted": {
+    "defaultMessage": "Ограниченный"
+  },
+  "share.access-restricted-help": {
+    "defaultMessage": "Открыть карту могут только люди с доступом."
+  },
+  "share.access-title": {
+    "defaultMessage": "Общий доступ"
+  },
+  "share.copied": {
+    "defaultMessage": "Скопировано в буфер обмена!"
+  },
+  "share.embed": {
+    "defaultMessage": "Встроить"
+  },
+  "share.embed-msg": {
+    "defaultMessage": "Нажмите на код, чтобы скопировать его в буфер обмена:"
+  },
+  "share.link": {
+    "defaultMessage": "Ссылка"
+  },
+  "share.link-msg": {
+    "defaultMessage": "Нажмите на ссылку, чтобы скопировать её в буфер обмена:"
+  },
   "info.subtitle": {
     "defaultMessage": "Сведения об этой карте и о людях, которые над ней работают."
   },
@@ -1678,5 +1837,110 @@
   },
   "oauth.missing-code": {
     "defaultMessage": "В ответе на вход нет ни кода, ни токена."
+  },
+  "editor.leaving": {
+    "defaultMessage": "Сохранение последних изменений…"
+  },
+  "expired.new-tab": {
+    "defaultMessage": "Войти в новой вкладке"
+  },
+  "expired.unsaved": {
+    "defaultMessage": "Последние изменения есть только на этой странице: не закрывайте её. Войдите в другой вкладке и вернитесь сюда — изменения будут сохранены."
+  },
+  "welcome-map.center": {
+    "defaultMessage": "Добро пожаловать в WiseMapping"
+  },
+  "welcome-map.start": {
+    "defaultMessage": "Начните здесь"
+  },
+  "welcome-map.open": {
+    "defaultMessage": "Откройте свою первую карту"
+  },
+  "welcome-map.edit": {
+    "defaultMessage": "Дважды щёлкните тему, чтобы изменить её"
+  },
+  "welcome-map.sibling": {
+    "defaultMessage": "Нажмите Enter, чтобы добавить тему рядом"
+  },
+  "welcome-map.child": {
+    "defaultMessage": "Нажмите Tab, чтобы добавить подтему"
+  },
+  "welcome-map.drag": {
+    "defaultMessage": "Перетащите тему, чтобы переместить её"
+  },
+  "welcome-map.style": {
+    "defaultMessage": "Оформите по-своему"
+  },
+  "welcome-map.colors": {
+    "defaultMessage": "Темы оформления, цвета и формы"
+  },
+  "welcome-map.icons": {
+    "defaultMessage": "Значки и эмодзи"
+  },
+  "welcome-map.note": {
+    "defaultMessage": "Добавляйте заметки"
+  },
+  "welcome-map.note-text": {
+    "defaultMessage": "Храните подробности в заметке, чтобы карта легко читалась. В заметке могут быть:"
+  },
+  "welcome-map.note-format": {
+    "defaultMessage": "Жирный шрифт, курсив и списки"
+  },
+  "welcome-map.note-links": {
+    "defaultMessage": "Ссылки на веб-страницы"
+  },
+  "welcome-map.link": {
+    "defaultMessage": "Ссылки на веб-страницы и другие карты"
+  },
+  "welcome-map.plan": {
+    "defaultMessage": "Планируйте работу"
+  },
+  "welcome-map.tasks": {
+    "defaultMessage": "Превращайте темы в задачи"
+  },
+  "welcome-map.priority": {
+    "defaultMessage": "Задавайте приоритет и срок"
+  },
+  "welcome-map.progress": {
+    "defaultMessage": "Следите за прогрессом всей ветви"
+  },
+  "welcome-map.view": {
+    "defaultMessage": "Смотрите так, как удобно"
+  },
+  "welcome-map.present": {
+    "defaultMessage": "Показывайте на весь экран"
+  },
+  "welcome-map.outline": {
+    "defaultMessage": "Редактируйте как список (Ctrl/⌘ + O)"
+  },
+  "welcome-map.layout": {
+    "defaultMessage": "Вид карты, дерева или списка"
+  },
+  "welcome-map.find": {
+    "defaultMessage": "Находите любую тему (Ctrl/⌘ + F)"
+  },
+  "welcome-map.share": {
+    "defaultMessage": "Работайте вместе"
+  },
+  "welcome-map.invite": {
+    "defaultMessage": "Приглашайте людей редактировать вместе с вами"
+  },
+  "welcome-map.anyone": {
+    "defaultMessage": "Откройте просмотр всем, у кого есть ссылка"
+  },
+  "welcome-map.embed": {
+    "defaultMessage": "Встройте карту в свой сайт"
+  },
+  "welcome-map.files": {
+    "defaultMessage": "Импорт и экспорт"
+  },
+  "welcome-map.import": {
+    "defaultMessage": "Импорт из XMind, FreeMind или MindManager"
+  },
+  "welcome-map.export": {
+    "defaultMessage": "Экспорт в PDF, изображение или Markdown"
+  },
+  "welcome-map.history": {
+    "defaultMessage": "Возвращайтесь к прежней версии"
   }
 }

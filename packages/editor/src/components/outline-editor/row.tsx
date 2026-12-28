@@ -21,12 +21,14 @@ import { useIntl } from 'react-intl';
 import Tooltip from '@mui/material/Tooltip';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import ChevronRightIcon from '@mui/icons-material/ChevronRight';
+import HubOutlinedIcon from '@mui/icons-material/HubOutlined';
 import LinkOutlinedIcon from '@mui/icons-material/LinkOutlined';
 import NoteAddOutlinedIcon from '@mui/icons-material/NoteAddOutlined';
 import StickyNote2OutlinedIcon from '@mui/icons-material/StickyNote2Outlined';
 import ImageOutlinedIcon from '@mui/icons-material/ImageOutlined';
-import { isMacPlatform } from '@wisemapping/mindplot';
+import { isMacPlatform, longDueDate, shortDueDate } from '@wisemapping/mindplot';
 import type { TopicMove } from '@wisemapping/mindplot';
+import type { WorkEnds } from '../collaboration/WorkKeeper';
 import KeyHints from './key-hints';
 import type { OutlineRow } from './outline-rows';
 import {
@@ -36,6 +38,7 @@ import {
   RowMarkers,
   RowNoteButton,
   RowRoot,
+  RowTaskLabel,
   RowText,
   RowToggle,
   RowToggleSpace,
@@ -50,10 +53,13 @@ export type OutlineActions = {
   removeEmpty: (id: number) => void;
   focusNext: (id: number, direction: 1 | -1) => void;
   undo: (id: number, redo: boolean) => void;
-  save: () => void;
   paste: (id: number, text: string) => boolean;
   /** The row has text typed: `commit` puts it on the map before the map is saved. */
   typing: (commit: () => void) => () => void;
+  /** Whether somebody else is writing in the topic: the user is told so. */
+  isTaken: (id: number) => boolean;
+  /** The user writes in the topic, and nobody else does until the function returned is called. */
+  write: (id: number, ends: WorkEnds) => () => void;
   focused: (id: number) => void;
   /** Opens the topic's note, or a new one: beside the row's note button. */
   openNote: (id: number) => void;
@@ -99,13 +105,25 @@ const OutlineRowView = ({ row, readOnly, actions }: OutlineRowViewProps): ReactE
       return undefined;
     }
     const timer = window.setTimeout(() => commitTyped(), TYPING_PAUSE_MS);
-    // A save before the pause (the page closing, Save) commits it first.
+    // A save before the pause (the page closing) commits it first.
     const stopTyping = actions.typing(() => commitTyped());
     return () => {
       window.clearTimeout(timer);
       stopTyping();
     };
   }, [editing, actions]);
+  // While others edit the map, nobody else changes the text meanwhile.
+  const writing = editing !== undefined;
+  useEffect(
+    () =>
+      writing
+        ? actions.write(row.id, {
+            finish: () => commitTyped(),
+            cancel: () => setEditing(undefined),
+          })
+        : undefined,
+    [writing, actions, row.id],
+  );
   // The outline closing (a layout effect: before the editor's own cleanup saves the map).
   useLayoutEffect(() => () => commitTyped(), []);
 
@@ -133,10 +151,8 @@ const OutlineRowView = ({ row, readOnly, actions }: OutlineRowViewProps): ReactE
       return;
     }
     if (mod && !altKey && !shiftKey && lowerKey === 's') {
-      handle(() => {
-        commit();
-        actions.save();
-      });
+      // Everything is saved by itself: the key, pressed out of habit, only finishes the text.
+      handle(commit);
       return;
     }
     if (mod && !altKey && !shiftKey && lowerKey === 'k' && hasNoteButton) {
@@ -247,8 +263,42 @@ const OutlineRowView = ({ row, readOnly, actions }: OutlineRowViewProps): ReactE
         !heading && <RowToggleSpace />
       )}
       {!heading && <Bullet />}
-      {(row.iconUrls.length > 0 || row.emojis.length > 0 || row.imageEmoji !== undefined) && (
+      {(row.task !== undefined ||
+        row.iconUrls.length > 0 ||
+        row.emojis.length > 0 ||
+        row.imageEmoji !== undefined) && (
         <RowDecorations>
+          {row.task && (
+            <img src={row.task.iconUrl} alt={row.task.percentage} title={row.task.percentage} />
+          )}
+          {row.task?.priority !== undefined && (
+            <RowTaskLabel
+              title={intl.formatMessage(
+                { id: 'task-editor.priority-value', defaultMessage: 'Priority {value}' },
+                { value: row.task.priority },
+              )}
+            >
+              {row.task.priority}
+            </RowTaskLabel>
+          )}
+          {row.task?.dueDate !== undefined && (
+            <RowTaskLabel
+              overdue={row.task.overdue}
+              title={
+                row.task.overdue
+                  ? intl.formatMessage(
+                      { id: 'outline-editor.overdue', defaultMessage: 'Overdue: {date}' },
+                      { date: longDueDate(row.task.dueDate, intl.locale) },
+                    )
+                  : intl.formatMessage(
+                      { id: 'outline-editor.due', defaultMessage: 'Due: {date}' },
+                      { date: longDueDate(row.task.dueDate, intl.locale) },
+                    )
+              }
+            >
+              {shortDueDate(row.task.dueDate, intl.locale)}
+            </RowTaskLabel>
+          )}
           {row.imageEmoji !== undefined && <span>{row.imageEmoji}</span>}
           {row.iconUrls.map((url) => (
             <img key={url} src={url} alt="" />
@@ -262,6 +312,7 @@ const OutlineRowView = ({ row, readOnly, actions }: OutlineRowViewProps): ReactE
         heading={heading}
         bold={row.bold}
         italic={row.italic}
+        done={row.task?.done ?? false}
         multiline
         fullWidth
         value={value}
@@ -273,7 +324,12 @@ const OutlineRowView = ({ row, readOnly, actions }: OutlineRowViewProps): ReactE
         inputRef={(field: HTMLTextAreaElement | null) =>
           actions.register(row.id, field ?? undefined)
         }
-        onChange={(event) => setEditing(event.target.value)}
+        onChange={(event) => {
+          // Not over somebody else who is writing in it.
+          if (writing || !actions.isTaken(row.id)) {
+            setEditing(event.target.value);
+          }
+        }}
         onFocus={() => {
           setFocused(true);
           actions.focused(row.id);
@@ -306,12 +362,21 @@ const OutlineRowView = ({ row, readOnly, actions }: OutlineRowViewProps): ReactE
           )}
           {row.linkUrl !== undefined && (
             <Tooltip title={row.linkUrl}>
-              <LinkOutlinedIcon
-                aria-label={intl.formatMessage({
-                  id: 'outline-editor.has-link',
-                  defaultMessage: 'Has a link',
-                })}
-              />
+              {row.linksToMap ? (
+                <HubOutlinedIcon
+                  aria-label={intl.formatMessage({
+                    id: 'outline-editor.has-map-link',
+                    defaultMessage: 'Has a link to a mind map',
+                  })}
+                />
+              ) : (
+                <LinkOutlinedIcon
+                  aria-label={intl.formatMessage({
+                    id: 'outline-editor.has-link',
+                    defaultMessage: 'Has a link',
+                  })}
+                />
+              )}
             </Tooltip>
           )}
           {hasNoteButton && (

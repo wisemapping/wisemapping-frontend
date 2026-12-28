@@ -263,12 +263,6 @@
       "value": "Друк"
     }
   ],
-  "action.publish": [
-    {
-      "type": 0,
-      "value": "Опублікувати"
-    }
-  ],
   "action.rename": [
     {
       "type": 0,
@@ -923,16 +917,306 @@
       "value": "Усі"
     }
   ],
-  "admin.lock-status": [
+  "admin.jobs.all": [
     {
       "type": 0,
-      "value": "Статус блокування"
+      "value": "Усі завдання"
     }
   ],
-  "admin.locked": [
+  "admin.jobs.confirm.title": [
     {
       "type": 0,
-      "value": "Заблоковано"
+      "value": "Запустити це завдання зараз?"
+    }
+  ],
+  "admin.jobs.description.history-cleanup": [
+    {
+      "type": 0,
+      "value": "Видаляє старі версії з історії карт."
+    }
+  ],
+  "admin.jobs.description.inactive-mindmap-migration": [
+    {
+      "type": 0,
+      "value": "Переносить до архіву карти акаунтів, заблокованих через неактивність."
+    }
+  ],
+  "admin.jobs.description.inactive-user-suspension": [
+    {
+      "type": 0,
+      "value": "Блокує акаунти, якими не користуються роками."
+    }
+  ],
+  "admin.jobs.description.spam-detection": [
+    {
+      "type": 0,
+      "value": "Перевіряє ще не перевірені публічні карти та позначає спам."
+    }
+  ],
+  "admin.jobs.description.spam-user-suspension": [
+    {
+      "type": 0,
+      "value": "Блокує нещодавні акаунти з кількома спам-картами або з переважанням спаму серед публічних карт."
+    }
+  ],
+  "admin.jobs.disabled": [
+    {
+      "type": 0,
+      "value": "Вимкнено"
+    }
+  ],
+  "admin.jobs.error": [
+    {
+      "type": 0,
+      "value": "Не вдалося завантажити завдання"
+    }
+  ],
+  "admin.jobs.history": [
+    {
+      "type": 0,
+      "value": "Історія запусків"
+    }
+  ],
+  "admin.jobs.name.history-cleanup": [
+    {
+      "type": 0,
+      "value": "Очищення історії"
+    }
+  ],
+  "admin.jobs.name.inactive-mindmap-migration": [
+    {
+      "type": 0,
+      "value": "Архівація неактивних карт"
+    }
+  ],
+  "admin.jobs.name.inactive-user-suspension": [
+    {
+      "type": 0,
+      "value": "Блокування неактивних акаунтів"
+    }
+  ],
+  "admin.jobs.name.spam-detection": [
+    {
+      "type": 0,
+      "value": "Виявлення спаму"
+    }
+  ],
+  "admin.jobs.name.spam-user-suspension": [
+    {
+      "type": 0,
+      "value": "Блокування спам-акаунтів"
+    }
+  ],
+  "admin.jobs.never": [
+    {
+      "type": 0,
+      "value": "Ніколи"
+    }
+  ],
+  "admin.jobs.no-runs": [
+    {
+      "type": 0,
+      "value": "Запусків ще немає"
+    }
+  ],
+  "admin.jobs.result.history-cleanup": [
+    {
+      "type": 0,
+      "value": "Видалено версій: "
+    },
+    {
+      "type": 1,
+      "value": "changed"
+    }
+  ],
+  "admin.jobs.result.inactive-mindmap-migration": [
+    {
+      "type": 0,
+      "value": "Архівовано карт: "
+    },
+    {
+      "type": 1,
+      "value": "changed"
+    },
+    {
+      "type": 0,
+      "value": ". Перевірено акаунтів: "
+    },
+    {
+      "type": 1,
+      "value": "processed"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "admin.jobs.result.inactive-user-suspension": [
+    {
+      "type": 0,
+      "value": "Заблоковано акаунтів: "
+    },
+    {
+      "type": 1,
+      "value": "changed"
+    },
+    {
+      "type": 0,
+      "value": ". Перевірено акаунтів: "
+    },
+    {
+      "type": 1,
+      "value": "processed"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "admin.jobs.result.spam-detection": [
+    {
+      "type": 0,
+      "value": "Позначено як спам: "
+    },
+    {
+      "type": 1,
+      "value": "changed"
+    },
+    {
+      "type": 0,
+      "value": ". Перевірено карт: "
+    },
+    {
+      "type": 1,
+      "value": "processed"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "admin.jobs.result.spam-user-suspension": [
+    {
+      "type": 0,
+      "value": "Заблоковано акаунтів: "
+    },
+    {
+      "type": 1,
+      "value": "changed"
+    }
+  ],
+  "admin.jobs.run-now": [
+    {
+      "type": 0,
+      "value": "Запустити зараз"
+    }
+  ],
+  "admin.jobs.start-error": [
+    {
+      "type": 0,
+      "value": "Завдання не запущено. Можливо, воно вже виконується."
+    }
+  ],
+  "admin.jobs.status.failed": [
+    {
+      "type": 0,
+      "value": "Помилка"
+    }
+  ],
+  "admin.jobs.status.interrupted": [
+    {
+      "type": 0,
+      "value": "Перервано"
+    }
+  ],
+  "admin.jobs.status.queued": [
+    {
+      "type": 0,
+      "value": "Очікує"
+    }
+  ],
+  "admin.jobs.status.running": [
+    {
+      "type": 0,
+      "value": "Виконується"
+    }
+  ],
+  "admin.jobs.status.succeeded": [
+    {
+      "type": 0,
+      "value": "Завершено"
+    }
+  ],
+  "admin.jobs.table.duration": [
+    {
+      "type": 0,
+      "value": "Тривалість"
+    }
+  ],
+  "admin.jobs.table.job": [
+    {
+      "type": 0,
+      "value": "Завдання"
+    }
+  ],
+  "admin.jobs.table.last-run": [
+    {
+      "type": 0,
+      "value": "Останній запуск"
+    }
+  ],
+  "admin.jobs.table.next-run": [
+    {
+      "type": 0,
+      "value": "Наступний запуск"
+    }
+  ],
+  "admin.jobs.table.result": [
+    {
+      "type": 0,
+      "value": "Результат"
+    }
+  ],
+  "admin.jobs.table.started": [
+    {
+      "type": 0,
+      "value": "Початок"
+    }
+  ],
+  "admin.jobs.table.status": [
+    {
+      "type": 0,
+      "value": "Статус"
+    }
+  ],
+  "admin.jobs.table.trigger": [
+    {
+      "type": 0,
+      "value": "Ким запущено"
+    }
+  ],
+  "admin.jobs.title": [
+    {
+      "type": 0,
+      "value": "Заплановані завдання"
+    }
+  ],
+  "admin.jobs.trigger.manual": [
+    {
+      "type": 0,
+      "value": "Адміністратор"
+    }
+  ],
+  "admin.jobs.trigger.schedule": [
+    {
+      "type": 0,
+      "value": "Розклад"
+    }
+  ],
+  "admin.jobs.trigger.startup": [
+    {
+      "type": 0,
+      "value": "Запуск сервера"
     }
   ],
   "admin.maps.clean-tooltip": [
@@ -1063,26 +1347,6 @@
     {
       "type": 0,
       "value": "Спам"
-    }
-  ],
-  "admin.maps.locked-by": [
-    {
-      "type": 0,
-      "value": "Заблоковано користувачем "
-    },
-    {
-      "type": 1,
-      "value": "user"
-    }
-  ],
-  "admin.maps.locked-tooltip": [
-    {
-      "type": 0,
-      "value": "Зараз редагується користувачем "
-    },
-    {
-      "type": 1,
-      "value": "user"
     }
   ],
   "admin.maps.mark-as-not-spam": [
@@ -1305,18 +1569,6 @@
       "value": "Назва"
     }
   ],
-  "admin.maps.unknown-user": [
-    {
-      "type": 0,
-      "value": "невідомий користувач"
-    }
-  ],
-  "admin.maps.unlocked-tooltip": [
-    {
-      "type": 0,
-      "value": "Зараз ніхто не редагує"
-    }
-  ],
   "admin.maps.view-xml": [
     {
       "type": 0,
@@ -1385,6 +1637,12 @@
     {
       "type": 0,
       "value": "Акаунти"
+    }
+  ],
+  "admin.menu.jobs": [
+    {
+      "type": 0,
+      "value": "Завдання"
     }
   ],
   "admin.menu.maps": [
@@ -1863,12 +2121,6 @@
       "value": "Системна інформація"
     }
   ],
-  "admin.unlocked": [
-    {
-      "type": 0,
-      "value": "Не заблоковано"
-    }
-  ],
   "admin.unsuspend-user": [
     {
       "type": 0,
@@ -2343,6 +2595,12 @@
       "value": "Дублювати"
     }
   ],
+  "editor.leaving": [
+    {
+      "type": 0,
+      "value": "Збереження останніх змін…"
+    }
+  ],
   "error.contact-support": [
     {
       "type": 0,
@@ -2443,10 +2701,22 @@
       "value": "Ваша поточна сесія закінчилася. Будь ласка, увійдіть в систему і спробуйте ще раз."
     }
   ],
+  "expired.new-tab": [
+    {
+      "type": 0,
+      "value": "Увійти в новій вкладці"
+    }
+  ],
   "expired.title": [
     {
       "type": 0,
       "value": "Ваша сесія закінчилася"
+    }
+  ],
+  "expired.unsaved": [
+    {
+      "type": 0,
+      "value": "Останні зміни є лише на цій сторінці: не закривайте її. Увійдіть в іншій вкладці й поверніться сюди — зміни буде збережено."
     }
   ],
   "export.desc": [
@@ -2665,6 +2935,18 @@
     {
       "type": 0,
       "value": "Підтримка"
+    }
+  ],
+  "help.take-tour": [
+    {
+      "type": 0,
+      "value": "Пройти тур"
+    }
+  ],
+  "help.video-tutorial": [
+    {
+      "type": 0,
+      "value": "Відеоурок"
     }
   ],
   "history.no-changes": [
@@ -3023,6 +3305,104 @@
       "value": "Додати мітку до вибраного"
     }
   ],
+  "maps-tour.close": [
+    {
+      "type": 0,
+      "value": "Закрити тур"
+    }
+  ],
+  "maps-tour.create.description": [
+    {
+      "type": 0,
+      "value": "Почніть тут нову карту розуму. Дайте їй назву, і вона відкриється в редакторі."
+    }
+  ],
+  "maps-tour.create.title": [
+    {
+      "type": 0,
+      "value": "Створіть карту"
+    }
+  ],
+  "maps-tour.done": [
+    {
+      "type": 0,
+      "value": "Готово"
+    }
+  ],
+  "maps-tour.filters.description": [
+    {
+      "type": 0,
+      "value": "Показуйте лише свої карти, відмічені, спільні з вами або публічні та впорядковуйте їх за допомогою міток."
+    }
+  ],
+  "maps-tour.filters.title": [
+    {
+      "type": 0,
+      "value": "Знаходьте карти"
+    }
+  ],
+  "maps-tour.help.description": [
+    {
+      "type": 0,
+      "value": "Тут можна звернутися до підтримки й знову пройти цей тур будь-коли."
+    }
+  ],
+  "maps-tour.help.title": [
+    {
+      "type": 0,
+      "value": "Потрібна допомога?"
+    }
+  ],
+  "maps-tour.import.description": [
+    {
+      "type": 0,
+      "value": "Перенесіть карти з інших програм, як-от FreeMind, MindManager, XMind або OPML."
+    }
+  ],
+  "maps-tour.import.title": [
+    {
+      "type": 0,
+      "value": "Імпортуйте карти"
+    }
+  ],
+  "maps-tour.list.description": [
+    {
+      "type": 0,
+      "value": "Тут зібрано ваші карти. Відкрийте карту, щоб редагувати її, або скористайтеся її меню, щоб поділитися, дублювати, додати мітку чи експортувати."
+    }
+  ],
+  "maps-tour.list.title": [
+    {
+      "type": 0,
+      "value": "Ваші карти"
+    }
+  ],
+  "maps-tour.next": [
+    {
+      "type": 0,
+      "value": "Далі"
+    }
+  ],
+  "maps-tour.previous": [
+    {
+      "type": 0,
+      "value": "Назад"
+    }
+  ],
+  "maps-tour.progress": [
+    {
+      "type": 1,
+      "value": "current"
+    },
+    {
+      "type": 0,
+      "value": " з "
+    },
+    {
+      "type": 1,
+      "value": "total"
+    }
+  ],
   "maps.auth-required-default-message": [
     {
       "type": 0,
@@ -3269,54 +3649,6 @@
     {
       "type": 0,
       "value": "У відповіді на вхід немає ні коду, ні токена."
-    }
-  ],
-  "publish.checkbox": [
-    {
-      "type": 0,
-      "value": "Увімкнути публічне спільне використання"
-    }
-  ],
-  "publish.copied": [
-    {
-      "type": 0,
-      "value": "Скопійовано в буфер обміну!"
-    }
-  ],
-  "publish.description": [
-    {
-      "type": 0,
-      "value": "Зробіть карту публічною. Її зможе переглядати будь-хто, хто має посилання."
-    }
-  ],
-  "publish.embedded": [
-    {
-      "type": 0,
-      "value": "Вбудована"
-    }
-  ],
-  "publish.embedded-msg": [
-    {
-      "type": 0,
-      "value": "Натисніть на код, щоб скопіювати його в буфер обміну:"
-    }
-  ],
-  "publish.public-url": [
-    {
-      "type": 0,
-      "value": "Публічне посилання"
-    }
-  ],
-  "publish.public-url-msg": [
-    {
-      "type": 0,
-      "value": "Натисніть на посилання, щоб скопіювати його в буфер обміну:"
-    }
-  ],
-  "publish.title": [
-    {
-      "type": 0,
-      "value": "Опублікувати"
     }
   ],
   "registation.success-title": [
@@ -3747,6 +4079,36 @@
       "value": "Задайте новий пароль для облікового запису WiseMapping."
     }
   ],
+  "share.access-link": [
+    {
+      "type": 0,
+      "value": "Усі, хто має посилання"
+    }
+  ],
+  "share.access-link-help": [
+    {
+      "type": 0,
+      "value": "Переглядати карту може будь-хто, хто має посилання, без входу в систему."
+    }
+  ],
+  "share.access-restricted": [
+    {
+      "type": 0,
+      "value": "Обмежений"
+    }
+  ],
+  "share.access-restricted-help": [
+    {
+      "type": 0,
+      "value": "Відкрити карту можуть лише люди з доступом."
+    }
+  ],
+  "share.access-title": [
+    {
+      "type": 0,
+      "value": "Загальний доступ"
+    }
+  ],
   "share.add-button": [
     {
       "type": 0,
@@ -3771,6 +4133,12 @@
       "value": "Може редагувати"
     }
   ],
+  "share.copied": [
+    {
+      "type": 0,
+      "value": "Скопійовано в буфер обміну!"
+    }
+  ],
   "share.delete": [
     {
       "type": 0,
@@ -3793,6 +4161,30 @@
     {
       "type": 0,
       "value": "Додайте людей за адресою електронної пошти через кому"
+    }
+  ],
+  "share.embed": [
+    {
+      "type": 0,
+      "value": "Вбудувати"
+    }
+  ],
+  "share.embed-msg": [
+    {
+      "type": 0,
+      "value": "Натисніть на код, щоб скопіювати його в буфер обміну:"
+    }
+  ],
+  "share.link": [
+    {
+      "type": 0,
+      "value": "Посилання"
+    }
+  ],
+  "share.link-msg": [
+    {
+      "type": 0,
+      "value": "Натисніть на посилання, щоб скопіювати його в буфер обміну:"
     }
   ],
   "share.message": [
@@ -3829,6 +4221,198 @@
     {
       "type": 0,
       "value": "Назва обов'язкова"
+    }
+  ],
+  "welcome-map.anyone": [
+    {
+      "type": 0,
+      "value": "Відкрийте перегляд усім, хто має посилання"
+    }
+  ],
+  "welcome-map.center": [
+    {
+      "type": 0,
+      "value": "Ласкаво просимо до WiseMapping"
+    }
+  ],
+  "welcome-map.child": [
+    {
+      "type": 0,
+      "value": "Натисніть Tab, щоб додати підтему"
+    }
+  ],
+  "welcome-map.colors": [
+    {
+      "type": 0,
+      "value": "Теми оформлення, кольори й форми"
+    }
+  ],
+  "welcome-map.drag": [
+    {
+      "type": 0,
+      "value": "Перетягніть тему, щоб перемістити її"
+    }
+  ],
+  "welcome-map.edit": [
+    {
+      "type": 0,
+      "value": "Двічі клацніть тему, щоб змінити її"
+    }
+  ],
+  "welcome-map.embed": [
+    {
+      "type": 0,
+      "value": "Вбудуйте карту у свій сайт"
+    }
+  ],
+  "welcome-map.export": [
+    {
+      "type": 0,
+      "value": "Експорт у PDF, зображення або Markdown"
+    }
+  ],
+  "welcome-map.files": [
+    {
+      "type": 0,
+      "value": "Імпорт та експорт"
+    }
+  ],
+  "welcome-map.find": [
+    {
+      "type": 0,
+      "value": "Знаходьте будь-яку тему (Ctrl/⌘ + F)"
+    }
+  ],
+  "welcome-map.history": [
+    {
+      "type": 0,
+      "value": "Повертайтеся до попередньої версії"
+    }
+  ],
+  "welcome-map.icons": [
+    {
+      "type": 0,
+      "value": "Значки та емодзі"
+    }
+  ],
+  "welcome-map.import": [
+    {
+      "type": 0,
+      "value": "Імпорт з XMind, FreeMind або MindManager"
+    }
+  ],
+  "welcome-map.invite": [
+    {
+      "type": 0,
+      "value": "Запрошуйте людей редагувати разом з вами"
+    }
+  ],
+  "welcome-map.layout": [
+    {
+      "type": 0,
+      "value": "Вигляд карти, дерева або списку"
+    }
+  ],
+  "welcome-map.link": [
+    {
+      "type": 0,
+      "value": "Посилання на вебсторінки та інші карти"
+    }
+  ],
+  "welcome-map.note": [
+    {
+      "type": 0,
+      "value": "Додавайте нотатки"
+    }
+  ],
+  "welcome-map.note-format": [
+    {
+      "type": 0,
+      "value": "Жирний шрифт, курсив і списки"
+    }
+  ],
+  "welcome-map.note-links": [
+    {
+      "type": 0,
+      "value": "Посилання на вебсторінки"
+    }
+  ],
+  "welcome-map.note-text": [
+    {
+      "type": 0,
+      "value": "Зберігайте подробиці в нотатці, щоб карту було легко читати. У нотатці можуть бути:"
+    }
+  ],
+  "welcome-map.open": [
+    {
+      "type": 0,
+      "value": "Відкрийте свою першу карту"
+    }
+  ],
+  "welcome-map.outline": [
+    {
+      "type": 0,
+      "value": "Редагуйте як список (Ctrl/⌘ + O)"
+    }
+  ],
+  "welcome-map.plan": [
+    {
+      "type": 0,
+      "value": "Плануйте роботу"
+    }
+  ],
+  "welcome-map.present": [
+    {
+      "type": 0,
+      "value": "Показуйте на весь екран"
+    }
+  ],
+  "welcome-map.priority": [
+    {
+      "type": 0,
+      "value": "Задавайте пріоритет і термін"
+    }
+  ],
+  "welcome-map.progress": [
+    {
+      "type": 0,
+      "value": "Стежте за прогресом усієї гілки"
+    }
+  ],
+  "welcome-map.share": [
+    {
+      "type": 0,
+      "value": "Працюйте разом"
+    }
+  ],
+  "welcome-map.sibling": [
+    {
+      "type": 0,
+      "value": "Натисніть Enter, щоб додати тему поруч"
+    }
+  ],
+  "welcome-map.start": [
+    {
+      "type": 0,
+      "value": "Почніть тут"
+    }
+  ],
+  "welcome-map.style": [
+    {
+      "type": 0,
+      "value": "Оформте по-своєму"
+    }
+  ],
+  "welcome-map.tasks": [
+    {
+      "type": 0,
+      "value": "Перетворюйте теми на завдання"
+    }
+  ],
+  "welcome-map.view": [
+    {
+      "type": 0,
+      "value": "Дивіться так, як зручно"
     }
   ]
 }

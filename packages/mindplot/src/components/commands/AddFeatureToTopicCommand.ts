@@ -16,11 +16,12 @@
  *   limitations under the License.
  */
 import Command from '../Command';
-import type CommandContext from '../CommandContext';
 import type { FeatureAttributes } from '../model/FeatureModel';
-import type FeatureModel from '../model/FeatureModel';
+import FeatureModelFactory from '../model/FeatureModelFactory';
 import type FeatureType from '../model/FeatureType';
+import type Mindmap from '../model/Mindmap';
 
+/** Adds a feature to topics, e.g. an icon or a note. */
 class AddFeatureToTopicCommand extends Command {
   private _topicIds: number[];
 
@@ -28,51 +29,19 @@ class AddFeatureToTopicCommand extends Command {
 
   private _attributes: FeatureAttributes;
 
-  // One feature per topic, keyed by topic id. Created on the first execute and reused on redo,
-  // so later commands that refer to a feature by id keep working.
-  private _featureModels: Map<number, FeatureModel>;
-
-  /*
-   * @classdesc This command class handles do/undo of adding features to topics, e.g. an
-   * icon or a note. For a reference of existing features, refer to {@link mindplot.TopicFeature}
-   * @constructs
-   * @param {String} topicId the id of the topic
-   * @param {String} featureType the id of the feature type to add, e.g. "icon"
-   * @param {Object} attributes the attribute(s) of the respective feature model
-   * @extends mindplot.Command
-   * @see mindplot.model.FeatureModel and subclasses
-   */
   constructor(topicIds: number[], featureType: FeatureType, attributes: FeatureAttributes) {
     super();
     this._topicIds = topicIds;
     this._featureType = featureType;
     this._attributes = attributes;
-    this._featureModels = new Map();
   }
 
-  execute(commandContext: CommandContext): void {
-    const topics = commandContext.findTopics(this._topicIds);
-    topics.forEach((topic) => {
-      // Feature must be created only one time.
-      let featureModel = this._featureModels.get(topic.getId());
-      if (!featureModel) {
-        const model = topic.getModel();
-        featureModel = model.createFeature(this._featureType, this._attributes);
-        this._featureModels.set(topic.getId(), featureModel);
-      }
-      topic.addFeature(featureModel);
-    });
-  }
-
-  undoExecute(commandContext: CommandContext) {
-    const topics = commandContext.findTopics(this._topicIds);
-    topics.forEach((topic) => {
-      // execute() added one to each topic before it can be undone.
-      const featureModel = this._featureModels.get(topic.getId());
-      if (featureModel) {
-        topic.removeFeature(featureModel);
-      }
-    });
+  change(mindmap: Mindmap): void {
+    this._topicIds.forEach((id) =>
+      mindmap
+        .getNodeById(id)
+        .addFeature(FeatureModelFactory.createModel(this._featureType, this._attributes)),
+    );
   }
 }
 

@@ -20,8 +20,8 @@ import type { LocaleMessages } from './en';
 
 const RU: LocaleMessages = {
   LOADING: 'Loading ...',
-  SAVING: 'Saving ...',
-  SAVE_COMPLETE: 'Save Complete',
+  TOPIC_IN_USE: '{name} сейчас работает с этой темой. Попробуйте ещё раз позже.',
+  UNDO_NOT_POSSIBLE: 'Это изменение нельзя отменить: кто-то другой уже изменил то же самое.',
   ZOOM_IN_ERROR: 'Zoom too high.',
   ZOOM_ERROR: 'No more zoom can be applied.',
   ONLY_ONE_TOPIC_MUST_BE_SELECTED: 'Could not create a topic. Only one topic must be selected.',
@@ -48,7 +48,12 @@ const RU: LocaleMessages = {
   PLUS_TOOLTIP_CREATE_CHILD: 'Создать дочерний элемент',
   PLUS_TOOLTIP_CREATE_SIBLING: 'Создать родственный элемент',
   LINK: 'Ссылка',
+  MAP_LINK: 'Интеллект-карта',
   NOTE: 'Заметка',
+  TASK_PRIORITY: 'Приоритет',
+  TASK_DUE: 'Срок',
+  TASK_OVERDUE: 'Просрочено',
+  TASK_PROGRESS_IS_DERIVED: 'Прогресс этой темы рассчитывается по её подтемам.',
 };
 
 export default RU;

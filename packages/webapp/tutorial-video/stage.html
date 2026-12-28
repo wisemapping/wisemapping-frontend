@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Tutorial stage</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=block"
+    />
+    <style>
+      :root {
+        --sky: #cfe2ff;
+        --ink: #15181d;
+        --bee: #ffcb00;
+        --view-w: 1600px;
+        --view-h: 900px;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        position: relative;
+        background: var(--sky);
+        color: var(--ink);
+        font-family: Figtree, sans-serif;
+      }
+      #window {
+        position: absolute;
+        left: 160px;
+        top: 28px;
+        width: var(--view-w);
+        height: var(--view-h);
+        border-radius: 18px;
+        /* Not hidden: the browser would scroll it to the text being typed. */
+        overflow: clip;
+        background: #fff;
+        border: 3px solid var(--ink);
+      }
+      #camera {
+        transform-origin: 0 0;
+        transform: scale(1.25);
+      }
+      iframe {
+        display: block;
+        border: 0;
+      }
+      #caption {
+        position: absolute;
+        left: 160px;
+        right: 160px;
+        top: 946px;
+        height: 112px;
+        display: flex;
+        align-items: center;
+        gap: 28px;
+      }
+      #step {
+        flex: none;
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        background: var(--bee);
+        border: 4px solid var(--ink);
+        display: grid;
+        place-items: center;
+        font-size: 42px;
+        font-weight: 800;
+      }
+      #title {
+        font-size: 40px;
+        font-weight: 800;
+        line-height: 1.15;
+        letter-spacing: -0.01em;
+      }
+      #body {
+        font-size: 31px;
+        font-weight: 500;
+        line-height: 1.3;
+        margin-top: 4px;
+      }
+      #words {
+        transition:
+          opacity 0.18s,
+          transform 0.18s;
+      }
+      #words.out {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      /* What the newcomer asks: a speech bubble. */
+      .question #words {
+        position: relative;
+        background: #fff;
+        border: 4px solid var(--ink);
+        border-radius: 28px;
+        padding: 16px 34px 18px;
+      }
+      .question #body {
+        display: none;
+      }
+      [data-layout='side'] {
+        --view-w: 1360px;
+        --view-h: 1000px;
+      }
+      [data-layout='side'] #window {
+        left: 520px;
+        top: 40px;
+      }
+      [data-layout='side'] #caption {
+        left: 52px;
+        right: auto;
+        width: 420px;
+        top: 40px;
+        height: 1000px;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+      }
+      [data-layout='side'] #title {
+        font-size: 54px;
+      }
+      [data-layout='side'] #body {
+        font-size: 34px;
+        margin-top: 18px;
+      }
+      #cursor,
+      .ring,
+      #keys,
+      #card {
+        pointer-events: none;
+      }
+      body {
+        user-select: none;
+      }
+      #cursor {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 44px;
+        z-index: 5;
+        opacity: 0;
+        filter: drop-shadow(0 2px 3px rgb(0 0 0 / 35%));
+      }
+      .ring {
+        position: absolute;
+        width: 64px;
+        height: 64px;
+        margin: -32px;
+        border-radius: 50%;
+        border: 5px solid var(--ink);
+        z-index: 4;
+        animation: ring 0.45s ease-out forwards;
+      }
+      @keyframes ring {
+        from {
+          transform: scale(0.3);
+        }
+        to {
+          transform: scale(1.1);
+          opacity: 0;
+        }
+      }
+      #keys {
+        position: absolute;
+        left: 0;
+        width: 100%;
+        bottom: 34px;
+        display: flex;
+        gap: 14px;
+        justify-content: center;
+        z-index: 3;
+        opacity: 0;
+        transition: opacity 0.12s;
+      }
+      #keys.on {
+        opacity: 1;
+      }
+      kbd {
+        font:
+          700 40px Figtree,
+          sans-serif;
+        padding: 12px 30px 16px;
+        background: var(--bee);
+        border: 4px solid var(--ink);
+        border-bottom-width: 10px;
+        border-radius: 16px;
+      }
+      #card {
+        position: absolute;
+        inset: 0;
+        z-index: 10;
+        background: var(--sky);
+        display: none;
+        place-content: center;
+        justify-items: center;
+        text-align: center;
+      }
+      #card.on {
+        display: grid;
+      }
+      #card img {
+        height: 120px;
+        margin-bottom: 56px;
+      }
+      #card h1 {
+        max-width: 1600px;
+        font-size: 112px;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        line-height: 1.05;
+      }
+      #card p {
+        font-size: 42px;
+        font-weight: 500;
+        margin-top: 32px;
+      }
+      #card .slide {
+        display: grid;
+        grid-template-columns: 660px 1020px;
+        gap: 60px;
+        align-items: center;
+        text-align: left;
+      }
+      #card .slide > div {
+        animation: rise 0.5s ease-out both;
+      }
+      #card .slide kbd {
+        display: inline-block;
+      }
+      #card .slide h1 {
+        font-size: 84px;
+        margin-top: 44px;
+      }
+      #card .slide img {
+        width: 100%;
+        height: auto;
+        margin: 0;
+        border-radius: 18px;
+        animation: arrive 0.6s ease-out both;
+      }
+      @keyframes rise {
+        from {
+          opacity: 0;
+          transform: translateY(40px);
+        }
+      }
+      @keyframes arrive {
+        from {
+          opacity: 0;
+          transform: translateX(120px);
+        }
+      }
+      #card strong {
+        margin-top: 56px;
+        padding: 20px 56px 24px;
+        background: var(--bee);
+        border: 4px solid var(--ink);
+        border-radius: 24px;
+        font-size: 64px;
+        font-weight: 800;
+      }
+      #card ul {
+        list-style: none;
+        padding: 0;
+        margin-top: 60px;
+        display: grid;
+        gap: 22px 64px;
+        grid-template-columns: 1fr 1fr;
+      }
+      #card li {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        font-size: 34px;
+        font-weight: 600;
+      }
+      #card li kbd {
+        font-size: 30px;
+        padding: 8px 22px 10px;
+        border-bottom-width: 8px;
+        min-width: 110px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="window">
+      <div id="camera"><iframe id="app" name="app" allow="fullscreen 'none'"></iframe></div>
+      <div id="keys"></div>
+    </div>
+    <div id="caption">
+      <div id="step"></div>
+      <div id="words">
+        <div id="title"></div>
+        <div id="body"></div>
+      </div>
+    </div>
+    <svg id="cursor" viewBox="0 0 24 24">
+      <path
+        d="M3 2l7 19 3-8 8-3z"
+        fill="#fff"
+        stroke="#15181d"
+        stroke-width="1.8"
+        stroke-linejoin="round"
+      />
+    </svg>
+    <div id="card"></div>
+    <script>
+      const $ = (id) => document.getElementById(id);
+      const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+      const ease = (t) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2);
+      const run = (ms, draw) =>
+        new Promise((done) => {
+          const from = performance.now();
+          const tick = (now) => {
+            const t = Math.min(1, Math.max(0, (now - from) / ms));
+            draw(ease(t));
+            if (t < 1) requestAnimationFrame(tick);
+            else done();
+          };
+          requestAnimationFrame(tick);
+        });
+      const pointer = { x: 960, y: 700 };
+      const cam = { s: 1.25, x: 0, y: 0 };
+      window.stage = {
+        init(layout, src) {
+          document.body.dataset.layout = layout;
+          const { clientWidth: w, clientHeight: h } = $('window');
+          $('app').width = w / 1.25;
+          $('app').height = h / 1.25;
+          if (src) $('app').src = src;
+        },
+        step(n) {
+          $('step').textContent = n;
+        },
+        async say(title, body, isQuestion = false) {
+          $('words').classList.add('out');
+          await wait(180);
+          $('caption').classList.toggle('question', isQuestion);
+          $('title').textContent = title;
+          $('body').textContent = body;
+          $('words').classList.remove('out');
+        },
+        async point(x, y, ms) {
+          const { x: x0, y: y0 } = pointer;
+          $('cursor').style.opacity = 1;
+          await run(ms, (t) => {
+            pointer.x = x0 + (x - x0) * t;
+            pointer.y = y0 + (y - y0) * t;
+            // The tip of the arrow is at (3, 2) of its 24-unit box.
+            $('cursor').style.transform = `translate(${pointer.x - 5.5}px, ${pointer.y - 3.7}px)`;
+          });
+        },
+        pointer: () => ({ ...pointer }),
+        ring() {
+          const ring = document.createElement('div');
+          ring.className = 'ring';
+          ring.style.left = `${pointer.x}px`;
+          ring.style.top = `${pointer.y}px`;
+          document.body.append(ring);
+          setTimeout(() => ring.remove(), 500);
+        },
+        keys(names) {
+          // Over the bar of a presentation, not on it.
+          $('keys').style.bottom = names.includes('→') ? '96px' : '';
+          clearTimeout(this.timer);
+          $('keys').replaceChildren(
+            ...names.map((name) =>
+              Object.assign(document.createElement('kbd'), { textContent: name }),
+            ),
+          );
+          $('keys').classList.add('on');
+          this.timer = setTimeout(() => $('keys').classList.remove('on'), 1100);
+        },
+        /** Zooms so that the point (x, y) of the page goes to the middle of the window. */
+        async zoom(times, x, y) {
+          const box = $('window').getBoundingClientRect();
+          const w = $('window').clientWidth,
+            h = $('window').clientHeight;
+          const s1 = 1.25 * times,
+            { s, x: x0, y: y0 } = cam;
+          const clamp = (v, size) => Math.min(0, Math.max(size - size * times, v));
+          const px = (x - box.left - x0) / s,
+            py = (y - box.top - y0) / s;
+          const x1 = clamp(w / 2 - px * s1, w),
+            y1 = clamp(h / 2 - py * s1, h);
+          await run(800, (t) => {
+            Object.assign(cam, {
+              s: s + (s1 - s) * t,
+              x: x0 + (x1 - x0) * t,
+              y: y0 + (y1 - y0) * t,
+            });
+            $('camera').style.transform = `translate(${cam.x}px, ${cam.y}px) scale(${cam.s})`;
+          });
+        },
+        card(html) {
+          $('card').innerHTML = html;
+          $('card').classList.add('on');
+        },
+      };
+    </script>
+  </body>
+</html>

@@ -1,0 +1,144 @@
+{
+  "intro": {
+    "title": "What is a mind map?",
+    "body": "And how to make one, for free, with WiseMapping"
+  },
+  "what": {
+    "centre": [
+      "One idea in the centre",
+      "A mind map is a drawing of your ideas. The main one goes in the middle."
+    ],
+    "branch": [
+      "The rest branch out from it",
+      "From the general to the detail, so you see it all at a glance."
+    ]
+  },
+  "study": {
+    "use": ["Use it to study", "A whole subject on one page, easy to go over."]
+  },
+  "project": {
+    "use": ["Use it to plan", "What to do, who it is for, and how far along you are."]
+  },
+  "meeting": {
+    "use": ["Use it to think together", "Ideas, decisions and next steps in one place."]
+  },
+  "solution": {
+    "title": "Meet WiseMapping",
+    "body": "Free, open source mind maps in your browser",
+    "slides": {
+      "free": {
+        "picture": "start",
+        "tag": "Free",
+        "title": "No limits, no cost",
+        "body": "As many maps as you like, with every feature included."
+      },
+      "style": {
+        "picture": "study",
+        "tag": "Style",
+        "title": "Maps that look good",
+        "body": "Themes, icons, colors and images."
+      },
+      "tasks": {
+        "picture": "project",
+        "tag": "Tasks",
+        "title": "From ideas to done",
+        "body": "Progress, priority and due dates on any topic."
+      },
+      "views": {
+        "picture": "views",
+        "tag": "Views",
+        "title": "See it your way",
+        "body": "Mind map, tree, list, outline or presentation."
+      },
+      "team": {
+        "picture": "together",
+        "tag": "Team",
+        "title": "Edit at the same time",
+        "body": "Invite people, or share the map with a link."
+      },
+      "yours": {
+        "picture": "import",
+        "tag": "Yours",
+        "title": "Open source, no lock-in",
+        "body": "Import from XMind or FreeMind. Export to PDF, image or Markdown."
+      }
+    }
+  },
+  "start": {
+    "new": ["Start with one idea", "Click New map and give it a name. It goes in the centre."],
+    "branch": ["Let it branch out", "Press Tab and write the next idea. Each one can have its own."]
+  },
+  "fast": {
+    "keys": [
+      "As fast as you can think",
+      "Tab and Enter add topics. Your hands stay on the keyboard."
+    ],
+    "theme": ["Good looking in two clicks", "Pick a theme, and the whole map changes at once."],
+    "task": ["Ideas become tasks", "Follow the progress of each one, right on the map."]
+  },
+  "views": {
+    "layout": ["One map, many views", "Mindmap, tree or list. Your topics stay the same."],
+    "outline": ["Read it as an outline", "The same map as text, and you can edit it here too."],
+    "present": ["Present it without slides", "Full screen, one branch at a time."]
+  },
+  "together": {
+    "invite": ["Work on it together", "Several people can edit the same map at the same time."],
+    "link": [
+      "Or share it with a link",
+      "Anyone who has the link can view the map, without an account."
+    ]
+  },
+  "import": {
+    "file": [
+      "Bring your maps with you",
+      "Import from XMind, MindManager, FreeMind, Freeplane or OPML."
+    ],
+    "opened": ["And carry on where you left off", "Your topics open in place, ready to edit."]
+  },
+  "outro": {
+    "title": "Try it now, for free",
+    "url": "www.wisemapping.com",
+    "body": "Nothing to install. You can try the editor before you sign up."
+  },
+  "map": {
+    "New website": "New website",
+    "Design": "Design",
+    "Logo": "Logo",
+    "Photos": "Photos",
+    "Colours": "Colors",
+    "Content": "Content",
+    "Home page": "Home page",
+    "Blog": "Blog",
+    "Launch": "Launch",
+    "Newsletter": "Newsletter",
+    "Testing": "Testing",
+    "Party": "Party",
+    "Budget": "Budget",
+    "Biology exam": "Biology exam",
+    "Cells": "Cells",
+    "Nucleus": "Nucleus",
+    "Membrane": "Membrane",
+    "Genetics": "Genetics",
+    "DNA": "DNA",
+    "Genes": "Genes",
+    "Plants": "Plants",
+    "Roots": "Roots",
+    "Leaves": "Leaves",
+    "Marketing plan": "Marketing plan",
+    "Audience": "Audience",
+    "Students": "Students",
+    "Teachers": "Teachers",
+    "Channels": "Channels",
+    "Video": "Video",
+    "Dates": "Dates",
+    "Weekly meeting notes": "Weekly meeting notes",
+    "Decisions": "Decisions",
+    "New logo": "New logo",
+    "Launch in May": "Launch in May",
+    "Next steps": "Next steps",
+    "Call the printer": "Call the printer",
+    "Book the room": "Book the room",
+    "Questions": "Questions",
+    "Who tests it?": "Who tests it?"
+  }
+}

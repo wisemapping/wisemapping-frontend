@@ -20,8 +20,8 @@ import type { LocaleMessages } from './en';
 
 const ES: LocaleMessages = {
   LOADING: 'Cargando ...',
-  SAVING: 'Grabando ...',
-  SAVE_COMPLETE: 'Grabado completo',
+  TOPIC_IN_USE: '{name} está trabajando en este tema. Vuelve a intentarlo cuando termine.',
+  UNDO_NOT_POSSIBLE: 'Ese cambio no se puede deshacer: otra persona cambió lo mismo después.',
   ZOOM_IN_ERROR: 'El zoom es muy alto.',
   ZOOM_ERROR: 'No es posible aplicar mas zoom.',
   ONLY_ONE_TOPIC_MUST_BE_SELECTED:
@@ -50,7 +50,12 @@ const ES: LocaleMessages = {
   PLUS_TOOLTIP_CREATE_CHILD: 'Crear tópico hijo',
   PLUS_TOOLTIP_CREATE_SIBLING: 'Crear tópico hermano',
   LINK: 'Enlace',
+  MAP_LINK: 'Mapa mental',
   NOTE: 'Nota',
+  TASK_PRIORITY: 'Prioridad',
+  TASK_DUE: 'Vence',
+  TASK_OVERDUE: 'Vencida',
+  TASK_PROGRESS_IS_DERIVED: 'El progreso de este tópico se calcula a partir de sus subtópicos.',
 };
 
 export default ES;

@@ -20,8 +20,8 @@ import type { LocaleMessages } from './en';
 
 const JA: LocaleMessages = {
   LOADING: '読み込み中...',
-  SAVING: '保存中...',
-  SAVE_COMPLETE: '保存しました',
+  TOPIC_IN_USE: '{name} さんがこのトピックを編集中です。終わってからもう一度お試しください。',
+  UNDO_NOT_POSSIBLE: 'この変更は元に戻せません。その後、他の人が同じ箇所を変更しました。',
   ZOOM_IN_ERROR: 'ズーム倍率が高すぎます。',
   ZOOM_ERROR: 'これ以上ズームできません。',
   ONLY_ONE_TOPIC_MUST_BE_SELECTED: 'トピックを作成できません。トピックを1つだけ選択してください。',
@@ -47,7 +47,12 @@ const JA: LocaleMessages = {
   PLUS_TOOLTIP_CREATE_CHILD: '子トピックを作成',
   PLUS_TOOLTIP_CREATE_SIBLING: '兄弟トピックを作成',
   LINK: 'リンク',
+  MAP_LINK: 'マインドマップ',
   NOTE: 'ノート',
+  TASK_PRIORITY: '優先度',
+  TASK_DUE: '期限',
+  TASK_OVERDUE: '期限切れ',
+  TASK_PROGRESS_IS_DERIVED: 'このトピックの進捗はサブトピックから計算されます。',
 };
 
 export default JA;

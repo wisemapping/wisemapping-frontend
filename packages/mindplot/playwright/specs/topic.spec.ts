@@ -24,6 +24,7 @@ test.describe('Topic', () => {
     ['background color', 'background-color', 'topic-color'],
     ['note feature', 'note-feature', 'topic-note'],
     ['link feature', 'link-feature', 'topic-link-feature'],
+    ['map link feature', 'map-link-feature', 'topic-map-link-feature'],
     ['line shape', 'shape-line', 'topic-shape-line'],
     ['ellipse shape', 'shape-ellipse', 'topic-shape-ellipse'],
     ['no shape', 'shape-none', 'topic-shape-none'],

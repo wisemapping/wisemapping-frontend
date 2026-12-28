@@ -41,6 +41,12 @@
       "value": "Teilen"
     }
   ],
+  "appbar.title-not-renamed": [
+    {
+      "type": 0,
+      "value": "Die Mindmap konnte nicht umbenannt werden. Versuche es später erneut."
+    }
+  ],
   "appbar.title-renamed": [
     {
       "type": 0,
@@ -77,12 +83,6 @@
       "value": "Drucken"
     }
   ],
-  "appbar.tooltip-publish": [
-    {
-      "type": 0,
-      "value": "Veröffentlichen"
-    }
-  ],
   "appbar.tooltip-redo": [
     {
       "type": 0,
@@ -93,12 +93,6 @@
     {
       "type": 0,
       "value": "Umbenennen"
-    }
-  ],
-  "appbar.tooltip-save": [
-    {
-      "type": 0,
-      "value": "Speichern"
     }
   ],
   "appbar.tooltip-shared": [
@@ -227,6 +221,238 @@
       "value": "Rasterfarbe"
     }
   ],
+  "collaboration.became-editor": [
+    {
+      "type": 0,
+      "value": "Niemand sonst bearbeitet die Karte: Du kannst sie jetzt bearbeiten."
+    }
+  ],
+  "collaboration.change-not-allowed": [
+    {
+      "type": 0,
+      "value": "Deine letzte Änderung wurde rückgängig gemacht: Dieser Inhalt ist in einer Mindmap nicht erlaubt."
+    }
+  ],
+  "collaboration.change-not-permitted": [
+    {
+      "type": 0,
+      "value": "Deine letzte Änderung wurde rückgängig gemacht: Du kannst diese Mindmap nicht mehr bearbeiten."
+    }
+  ],
+  "collaboration.change-too-large": [
+    {
+      "type": 0,
+      "value": "Deine letzte Änderung wurde rückgängig gemacht, weil sie zu groß ist, solange andere die Mindmap geöffnet haben."
+    }
+  ],
+  "collaboration.change-undone": [
+    {
+      "type": 0,
+      "value": "Deine letzte Änderung wurde rückgängig gemacht: Jemand anderes hat denselben Teil der Mindmap geändert."
+    }
+  ],
+  "collaboration.editing": [
+    {
+      "type": 0,
+      "value": "Bearbeitet"
+    }
+  ],
+  "collaboration.is-editing-view": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " bearbeitet die Karte. Die Änderungen erscheinen hier, sobald sie gemacht werden."
+    }
+  ],
+  "collaboration.is-editing-wait": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " bearbeitet die Karte. Es kann immer nur eine Person bearbeiten: Du kannst es, sobald "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " die Karte verlässt."
+    }
+  ],
+  "collaboration.joined": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " ist beigetreten"
+    }
+  ],
+  "collaboration.joined-together": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " Person ist beigetreten"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " Personen sind beigetreten"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "collaboration.left": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " ist gegangen"
+    }
+  ],
+  "collaboration.left-together": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " Person ist gegangen"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " Personen sind gegangen"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "collaboration.left-wait": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " ist gegangen. Ohne Rückkehr kannst du die Karte in wenigen Sekunden bearbeiten."
+    }
+  ],
+  "collaboration.load-latest": [
+    {
+      "type": 0,
+      "value": "Neueste Version laden"
+    }
+  ],
+  "collaboration.nobody": [
+    {
+      "type": 0,
+      "value": "Niemand bearbeitet die Karte"
+    }
+  ],
+  "collaboration.outdated": [
+    {
+      "type": 0,
+      "value": "Jemand anderes hat die Karte geändert. Deine letzten Änderungen wurden nicht gespeichert."
+    }
+  ],
+  "collaboration.outdated-by": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " bearbeitet die Karte jetzt. Deine letzten Änderungen wurden nicht gespeichert."
+    }
+  ],
+  "collaboration.outdated-viewer": [
+    {
+      "type": 0,
+      "value": "Du kannst diese Mindmap jetzt nur noch ansehen. Deine letzten Änderungen wurden nicht gespeichert."
+    }
+  ],
+  "collaboration.people": [
+    {
+      "type": 0,
+      "value": "Personen auf dieser Karte"
+    }
+  ],
+  "collaboration.show-everybody": [
+    {
+      "type": 0,
+      "value": "Alle anzeigen"
+    }
+  ],
+  "collaboration.start-editing": [
+    {
+      "type": 0,
+      "value": "Bearbeitung starten"
+    }
+  ],
+  "collaboration.viewing": [
+    {
+      "type": 0,
+      "value": "Sieht zu"
+    }
+  ],
+  "collaboration.viewing-shared": [
+    {
+      "type": 0,
+      "value": "Du kannst diese Mindmap ansehen. Änderungen erscheinen hier, sobald sie gemacht werden."
+    }
+  ],
+  "collaboration.you": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " (du)"
+    }
+  ],
   "color-picker.color": [
     {
       "type": 0,
@@ -323,6 +549,12 @@
       "value": "Beziehungsstil"
     }
   ],
+  "editor-panel.tooltip-task": [
+    {
+      "type": 0,
+      "value": "Aufgabe"
+    }
+  ],
   "editor-panel.tooltip-topic-font-style": [
     {
       "type": 0,
@@ -333,6 +565,128 @@
     {
       "type": 0,
       "value": "Thema- und Verbindungsstil"
+    }
+  ],
+  "editor-tour.add-topics.description": [
+    {
+      "type": 0,
+      "value": "Drücke bei einem ausgewählten Thema Tab, um ein Kinderthema hinzuzufügen, und Enter für ein Geschwisterthema. Mit den Pfeiltasten wechselst du zwischen Themen, und durch Ziehen verschiebst du ein Thema."
+    }
+  ],
+  "editor-tour.add-topics.title": [
+    {
+      "type": 0,
+      "value": "Füge deine Ideen hinzu"
+    }
+  ],
+  "editor-tour.central-topic.description": [
+    {
+      "type": 0,
+      "value": "Jede Mindmap wächst aus diesem Thema. Wähle es aus und tippe los, um es umzubenennen, oder doppelklicke, um seinen Text zu bearbeiten."
+    }
+  ],
+  "editor-tour.central-topic.title": [
+    {
+      "type": 0,
+      "value": "Deine zentrale Idee"
+    }
+  ],
+  "editor-tour.close": [
+    {
+      "type": 0,
+      "value": "Tour schließen"
+    }
+  ],
+  "editor-tour.done": [
+    {
+      "type": 0,
+      "value": "Fertig"
+    }
+  ],
+  "editor-tour.export.description": [
+    {
+      "type": 0,
+      "value": "Lade deine Mindmap als Bild oder PDF, als Text- oder Markdown-Dokument oder in einem Format für andere Mindmap-Programme herunter."
+    }
+  ],
+  "editor-tour.export.title": [
+    {
+      "type": 0,
+      "value": "Exportiere deine Mindmap"
+    }
+  ],
+  "editor-tour.formatting.description": [
+    {
+      "type": 0,
+      "value": "Ändere Farbe, Form und Schrift der ausgewählten Themen und füge Symbole, Bilder, Notizen, Links und Beziehungen hinzu."
+    }
+  ],
+  "editor-tour.formatting.title": [
+    {
+      "type": 0,
+      "value": "Gestalte deine Themen"
+    }
+  ],
+  "editor-tour.layout.description": [
+    {
+      "type": 0,
+      "value": "Zeige deine Mindmap als Mindmap, Baum oder Liste. Du kannst jederzeit wechseln, deine Themen bleiben dabei, wie sie sind."
+    }
+  ],
+  "editor-tour.layout.title": [
+    {
+      "type": 0,
+      "value": "Wähle ein Layout"
+    }
+  ],
+  "editor-tour.next": [
+    {
+      "type": 0,
+      "value": "Weiter"
+    }
+  ],
+  "editor-tour.previous": [
+    {
+      "type": 0,
+      "value": "Zurück"
+    }
+  ],
+  "editor-tour.progress": [
+    {
+      "type": 1,
+      "value": "current"
+    },
+    {
+      "type": 0,
+      "value": " von "
+    },
+    {
+      "type": 1,
+      "value": "total"
+    }
+  ],
+  "editor-tour.share.description": [
+    {
+      "type": 0,
+      "value": "Lade andere ein, deine Mindmap anzusehen oder zu bearbeiten, oder lass jeden mit dem Link sie ansehen. Daneben kannst du sie auch drucken."
+    }
+  ],
+  "editor-tour.share.title": [
+    {
+      "type": 0,
+      "value": "Teile deine Mindmap"
+    }
+  ],
+  "editor-tour.visualization.description": [
+    {
+      "type": 0,
+      "value": "Zoome, suche ein Thema, klappe Zweige auf oder zu und präsentiere deine Mindmap als Folien. Die Tastatur-Schaltfläche zeigt alle Tastenkürzel."
+    }
+  ],
+  "editor-tour.visualization.title": [
+    {
+      "type": 0,
+      "value": "Behalte den Überblick"
     }
   ],
   "editor.edit-description-mobile": [
@@ -705,6 +1059,84 @@
       "value": "Ungültige Adresse"
     }
   ],
+  "link.kind-map": [
+    {
+      "type": 0,
+      "value": "Mindmap"
+    }
+  ],
+  "link.kind-url": [
+    {
+      "type": 0,
+      "value": "Webadresse"
+    }
+  ],
+  "link.kinds": [
+    {
+      "type": 0,
+      "value": "Linkziel"
+    }
+  ],
+  "link.maps-failed": [
+    {
+      "type": 0,
+      "value": "Deine Mindmaps konnten nicht geladen werden. Versuche es später noch einmal."
+    }
+  ],
+  "link.maps-list": [
+    {
+      "type": 0,
+      "value": "Deine Mindmaps"
+    }
+  ],
+  "link.maps-loading": [
+    {
+      "type": 0,
+      "value": "Deine Mindmaps werden geladen"
+    }
+  ],
+  "link.maps-more": [
+    {
+      "type": 1,
+      "value": "count"
+    },
+    {
+      "type": 0,
+      "value": " von "
+    },
+    {
+      "type": 1,
+      "value": "total"
+    },
+    {
+      "type": 0,
+      "value": " werden angezeigt. Suche, um die übrigen zu finden."
+    }
+  ],
+  "link.maps-no-match": [
+    {
+      "type": 0,
+      "value": "Keine Mindmap enthält das im Titel."
+    }
+  ],
+  "link.maps-none": [
+    {
+      "type": 0,
+      "value": "Du hast keine anderen Mindmaps, die du verlinken kannst."
+    }
+  ],
+  "link.maps-search": [
+    {
+      "type": 0,
+      "value": "Deine Mindmaps durchsuchen"
+    }
+  ],
+  "link.open-map": [
+    {
+      "type": 0,
+      "value": "Verlinkte Mindmap in einem neuen Tab öffnen"
+    }
+  ],
   "link.placeholder": [
     {
       "type": 0,
@@ -733,6 +1165,16 @@
       "value": "Einklappen"
     }
   ],
+  "outline-editor.due": [
+    {
+      "type": 0,
+      "value": "Fällig: "
+    },
+    {
+      "type": 1,
+      "value": "date"
+    }
+  ],
   "outline-editor.expand": [
     {
       "type": 0,
@@ -749,6 +1191,12 @@
     {
       "type": 0,
       "value": "Hat einen Link"
+    }
+  ],
+  "outline-editor.has-map-link": [
+    {
+      "type": 0,
+      "value": "Hat einen Link zu einer Mindmap"
     }
   ],
   "outline-editor.hint-enter": [
@@ -823,6 +1271,16 @@
     {
       "type": 0,
       "value": "Notiz öffnen"
+    }
+  ],
+  "outline-editor.overdue": [
+    {
+      "type": 0,
+      "value": "Überfällig: "
+    },
+    {
+      "type": 1,
+      "value": "date"
     }
   ],
   "outline-editor.placeholder": [
@@ -1029,6 +1487,52 @@
     {
       "type": 0,
       "value": "Unterstrichen"
+    }
+  ],
+  "save-status.automatic": [
+    {
+      "type": 0,
+      "value": "Änderungen werden automatisch gespeichert"
+    }
+  ],
+  "save-status.failed": [
+    {
+      "type": 0,
+      "value": "Nicht gespeichert, neuer Versuch"
+    }
+  ],
+  "save-status.keep-open": [
+    {
+      "type": 0,
+      "value": "Deine letzten Änderungen sind nur auf dieser Seite. Lass sie geöffnet."
+    }
+  ],
+  "save-status.refused": [
+    {
+      "type": 0,
+      "value": "Die Mindmap kann nicht gespeichert werden: "
+    },
+    {
+      "type": 1,
+      "value": "reason"
+    }
+  ],
+  "save-status.saved": [
+    {
+      "type": 0,
+      "value": "Gespeichert"
+    }
+  ],
+  "save-status.saving": [
+    {
+      "type": 0,
+      "value": "Wird gespeichert…"
+    }
+  ],
+  "save-status.stopped": [
+    {
+      "type": 0,
+      "value": "Nicht gespeichert"
     }
   ],
   "shortcut-help-pane.action": [
@@ -1373,12 +1877,6 @@
       "value": "Änderung wiederherstellen"
     }
   ],
-  "shortcut-help-pane.save-changes": [
-    {
-      "type": 0,
-      "value": "Änderungen speichern"
-    }
-  ],
   "shortcut-help-pane.select-all-topics": [
     {
       "type": 0,
@@ -1395,6 +1893,12 @@
     {
       "type": 0,
       "value": "Mausklick"
+    }
+  ],
+  "shortcut-help-pane.toggle-task": [
+    {
+      "type": 0,
+      "value": "Thema zur Aufgabe machen oder Aufgabe entfernen"
     }
   ],
   "shortcut-help-pane.undo": [
@@ -1425,6 +1929,52 @@
     {
       "type": 0,
       "value": "Mit dem Mausrad vergrößern/verkleinern"
+    }
+  ],
+  "task-editor.close": [
+    {
+      "type": 0,
+      "value": "Schließen"
+    }
+  ],
+  "task-editor.derived": [
+    {
+      "type": 0,
+      "value": "Der Fortschritt wird aus den Unterthemen berechnet."
+    }
+  ],
+  "task-editor.due-date": [
+    {
+      "type": 0,
+      "value": "Fälligkeitsdatum"
+    }
+  ],
+  "task-editor.is-task": [
+    {
+      "type": 0,
+      "value": "Aufgabe"
+    }
+  ],
+  "task-editor.priority": [
+    {
+      "type": 0,
+      "value": "Priorität"
+    }
+  ],
+  "task-editor.priority-value": [
+    {
+      "type": 0,
+      "value": "Priorität "
+    },
+    {
+      "type": 1,
+      "value": "value"
+    }
+  ],
+  "task-editor.progress": [
+    {
+      "type": 0,
+      "value": "Fortschritt"
     }
   ],
   "theme-editor.accept": [
@@ -1765,6 +2315,12 @@
       "value": "In der Mindmap suchen"
     }
   ],
+  "visualization-toolbar.tooltip-hide-completed": [
+    {
+      "type": 0,
+      "value": "Erledigte Themen ausblenden"
+    }
+  ],
   "visualization-toolbar.tooltip-keyboard": [
     {
       "type": 0,
@@ -1775,6 +2331,12 @@
     {
       "type": 0,
       "value": "Präsentieren"
+    }
+  ],
+  "visualization-toolbar.tooltip-show-completed": [
+    {
+      "type": 0,
+      "value": "Erledigte Themen anzeigen"
     }
   ],
   "visualization-toolbar.tooltip-switch-to-dark": [

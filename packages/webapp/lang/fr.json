@@ -14,6 +14,57 @@
   "accountinfo.lastname": {
     "defaultMessage": "Nom de famille"
   },
+  "help.take-tour": {
+    "defaultMessage": "Faire la visite"
+  },
+  "help.video-tutorial": {
+    "defaultMessage": "Tutoriel vidéo"
+  },
+  "maps-tour.close": {
+    "defaultMessage": "Fermer la visite"
+  },
+  "maps-tour.create.description": {
+    "defaultMessage": "Commencez une nouvelle carte mentale ici. Donnez-lui un nom et elle s’ouvre dans l’éditeur."
+  },
+  "maps-tour.create.title": {
+    "defaultMessage": "Créez une carte"
+  },
+  "maps-tour.done": {
+    "defaultMessage": "Terminé"
+  },
+  "maps-tour.filters.description": {
+    "defaultMessage": "Affichez uniquement vos cartes, vos favoris, celles partagées avec vous ou les cartes publiques, et organisez-les avec des étiquettes."
+  },
+  "maps-tour.filters.title": {
+    "defaultMessage": "Retrouvez vos cartes"
+  },
+  "maps-tour.help.description": {
+    "defaultMessage": "Trouvez de l’assistance ici, et refaites cette visite quand vous le souhaitez."
+  },
+  "maps-tour.help.title": {
+    "defaultMessage": "Besoin d’aide ?"
+  },
+  "maps-tour.import.description": {
+    "defaultMessage": "Récupérez des cartes créées avec d’autres outils, comme FreeMind, MindManager, XMind ou des plans OPML."
+  },
+  "maps-tour.import.title": {
+    "defaultMessage": "Importez vos cartes"
+  },
+  "maps-tour.list.description": {
+    "defaultMessage": "Vos cartes sont listées ici. Ouvrez-en une pour la modifier, ou utilisez son menu pour la partager, la dupliquer, l’étiqueter ou l’exporter."
+  },
+  "maps-tour.list.title": {
+    "defaultMessage": "Vos cartes"
+  },
+  "maps-tour.next": {
+    "defaultMessage": "Suivant"
+  },
+  "maps-tour.previous": {
+    "defaultMessage": "Retour"
+  },
+  "maps-tour.progress": {
+    "defaultMessage": "{current} sur {total}"
+  },
   "registration.page-title": {
     "defaultMessage": "Inscription | WiseMapping"
   },
@@ -67,9 +118,6 @@
   },
   "action.print": {
     "defaultMessage": "Imprimer"
-  },
-  "action.publish": {
-    "defaultMessage": "Publier"
   },
   "action.rename": {
     "defaultMessage": "Renommer"
@@ -416,30 +464,6 @@
   "menu.signout": {
     "defaultMessage": "Se déconnecter"
   },
-  "publish.checkbox": {
-    "defaultMessage": "Activer le partage public"
-  },
-  "publish.copied": {
-    "defaultMessage": "Copié dans le presse-papiers !"
-  },
-  "publish.description": {
-    "defaultMessage": "Rendez votre carte publique. Toute personne ayant le lien peut la voir."
-  },
-  "publish.embedded": {
-    "defaultMessage": "Intégré"
-  },
-  "publish.embedded-msg": {
-    "defaultMessage": "Cliquez sur le code pour le copier dans le presse-papiers :"
-  },
-  "publish.public-url": {
-    "defaultMessage": "URL publique"
-  },
-  "publish.public-url-msg": {
-    "defaultMessage": "Cliquez sur le lien pour le copier dans le presse-papiers :"
-  },
-  "publish.title": {
-    "defaultMessage": "Publier"
-  },
   "registation.success-title": {
     "defaultMessage": "Inscription réussie | WiseMapping"
   },
@@ -758,9 +782,6 @@
   "common.login-form": {
     "defaultMessage": "Formulaire de connexion"
   },
-  "admin.lock-status": {
-    "defaultMessage": "Statut de verrouillage"
-  },
   "common.emails": {
     "defaultMessage": "E-mails"
   },
@@ -911,9 +932,6 @@
   "common.open-drawer": {
     "defaultMessage": "Ouvrir le menu"
   },
-  "admin.locked": {
-    "defaultMessage": "Verrouillé"
-  },
   "admin.maps.clean-tooltip": {
     "defaultMessage": "Non marquée comme spam"
   },
@@ -946,12 +964,6 @@
   },
   "admin.maps.filter.spam": {
     "defaultMessage": "Spam"
-  },
-  "admin.maps.locked-by": {
-    "defaultMessage": "Verrouillée par {user}"
-  },
-  "admin.maps.locked-tooltip": {
-    "defaultMessage": "En cours de modification par {user}"
   },
   "admin.maps.mark-as-not-spam": {
     "defaultMessage": "Marquer comme non-spam"
@@ -1049,12 +1061,6 @@
   "admin.maps.title": {
     "defaultMessage": "Titre"
   },
-  "admin.maps.unknown-user": {
-    "defaultMessage": "utilisateur inconnu"
-  },
-  "admin.maps.unlocked-tooltip": {
-    "defaultMessage": "Pas en cours de modification"
-  },
   "admin.maps.view-xml": {
     "defaultMessage": "Afficher le XML"
   },
@@ -1085,6 +1091,132 @@
   "admin.menu.maps": {
     "defaultMessage": "Cartes"
   },
+  "admin.menu.jobs": {
+    "defaultMessage": "Tâches"
+  },
+  "admin.jobs.title": {
+    "defaultMessage": "Tâches planifiées"
+  },
+  "admin.jobs.all": {
+    "defaultMessage": "Toutes les tâches"
+  },
+  "admin.jobs.confirm.title": {
+    "defaultMessage": "Exécuter cette tâche maintenant ?"
+  },
+  "admin.jobs.disabled": {
+    "defaultMessage": "Désactivée"
+  },
+  "admin.jobs.error": {
+    "defaultMessage": "Impossible de charger les tâches"
+  },
+  "admin.jobs.start-error": {
+    "defaultMessage": "La tâche n’a pas été lancée. Elle est peut-être déjà en cours."
+  },
+  "admin.jobs.history": {
+    "defaultMessage": "Historique des exécutions"
+  },
+  "admin.jobs.never": {
+    "defaultMessage": "Jamais"
+  },
+  "admin.jobs.no-runs": {
+    "defaultMessage": "Aucune exécution pour le moment"
+  },
+  "admin.jobs.run-now": {
+    "defaultMessage": "Exécuter maintenant"
+  },
+  "admin.jobs.name.spam-detection": {
+    "defaultMessage": "Détection du spam"
+  },
+  "admin.jobs.name.spam-user-suspension": {
+    "defaultMessage": "Suspension des comptes de spam"
+  },
+  "admin.jobs.name.inactive-user-suspension": {
+    "defaultMessage": "Suspension des comptes inactifs"
+  },
+  "admin.jobs.name.inactive-mindmap-migration": {
+    "defaultMessage": "Archivage des cartes inactives"
+  },
+  "admin.jobs.name.history-cleanup": {
+    "defaultMessage": "Nettoyage de l’historique"
+  },
+  "admin.jobs.description.spam-detection": {
+    "defaultMessage": "Vérifie les cartes publiques pas encore vérifiées et marque celles qui sont du spam."
+  },
+  "admin.jobs.description.spam-user-suspension": {
+    "defaultMessage": "Suspend les comptes récents ayant plusieurs cartes de spam, ou une majorité de spam parmi leurs cartes publiques."
+  },
+  "admin.jobs.description.inactive-user-suspension": {
+    "defaultMessage": "Suspend les comptes inutilisés depuis des années."
+  },
+  "admin.jobs.description.inactive-mindmap-migration": {
+    "defaultMessage": "Déplace vers l’archive les cartes des comptes suspendus pour inactivité."
+  },
+  "admin.jobs.description.history-cleanup": {
+    "defaultMessage": "Supprime les anciennes versions de l’historique des cartes."
+  },
+  "admin.jobs.result.spam-detection": {
+    "defaultMessage": "Marquées comme spam : {changed}. Cartes vérifiées : {processed}."
+  },
+  "admin.jobs.result.spam-user-suspension": {
+    "defaultMessage": "Comptes suspendus : {changed}"
+  },
+  "admin.jobs.result.inactive-user-suspension": {
+    "defaultMessage": "Comptes suspendus : {changed}. Comptes vérifiés : {processed}."
+  },
+  "admin.jobs.result.inactive-mindmap-migration": {
+    "defaultMessage": "Cartes archivées : {changed}. Comptes vérifiés : {processed}."
+  },
+  "admin.jobs.result.history-cleanup": {
+    "defaultMessage": "Versions supprimées : {changed}"
+  },
+  "admin.jobs.status.queued": {
+    "defaultMessage": "En attente"
+  },
+  "admin.jobs.status.running": {
+    "defaultMessage": "En cours"
+  },
+  "admin.jobs.status.succeeded": {
+    "defaultMessage": "Terminée"
+  },
+  "admin.jobs.status.failed": {
+    "defaultMessage": "Échouée"
+  },
+  "admin.jobs.status.interrupted": {
+    "defaultMessage": "Interrompue"
+  },
+  "admin.jobs.trigger.schedule": {
+    "defaultMessage": "Planification"
+  },
+  "admin.jobs.trigger.startup": {
+    "defaultMessage": "Démarrage du serveur"
+  },
+  "admin.jobs.trigger.manual": {
+    "defaultMessage": "Administrateur"
+  },
+  "admin.jobs.table.job": {
+    "defaultMessage": "Tâche"
+  },
+  "admin.jobs.table.next-run": {
+    "defaultMessage": "Prochaine exécution"
+  },
+  "admin.jobs.table.last-run": {
+    "defaultMessage": "Dernière exécution"
+  },
+  "admin.jobs.table.started": {
+    "defaultMessage": "Début"
+  },
+  "admin.jobs.table.duration": {
+    "defaultMessage": "Durée"
+  },
+  "admin.jobs.table.trigger": {
+    "defaultMessage": "Lancée par"
+  },
+  "admin.jobs.table.status": {
+    "defaultMessage": "État"
+  },
+  "admin.jobs.table.result": {
+    "defaultMessage": "Résultat"
+  },
   "admin.menu.system": {
     "defaultMessage": "Système"
   },
@@ -1102,9 +1234,6 @@
   },
   "admin.system.title": {
     "defaultMessage": "Informations système"
-  },
-  "admin.unlocked": {
-    "defaultMessage": "Déverrouillé"
   },
   "admin.system.refresh": {
     "defaultMessage": "Actualiser"
@@ -1619,6 +1748,36 @@
   "share.people-with-access": {
     "defaultMessage": "Personnes ayant accès"
   },
+  "share.access-link": {
+    "defaultMessage": "Toute personne ayant le lien"
+  },
+  "share.access-link-help": {
+    "defaultMessage": "Toute personne ayant le lien peut voir la carte, sans se connecter."
+  },
+  "share.access-restricted": {
+    "defaultMessage": "Limité"
+  },
+  "share.access-restricted-help": {
+    "defaultMessage": "Seules les personnes ayant accès peuvent ouvrir la carte."
+  },
+  "share.access-title": {
+    "defaultMessage": "Accès général"
+  },
+  "share.copied": {
+    "defaultMessage": "Copié dans le presse-papiers !"
+  },
+  "share.embed": {
+    "defaultMessage": "Intégrer"
+  },
+  "share.embed-msg": {
+    "defaultMessage": "Cliquez sur le code pour le copier dans le presse-papiers :"
+  },
+  "share.link": {
+    "defaultMessage": "Lien"
+  },
+  "share.link-msg": {
+    "defaultMessage": "Cliquez sur le lien pour le copier dans le presse-papiers :"
+  },
   "info.subtitle": {
     "defaultMessage": "Détails de cette carte et des personnes qui y travaillent."
   },
@@ -1678,5 +1837,110 @@
   },
   "oauth.missing-code": {
     "defaultMessage": "La réponse de connexion ne contenait ni code ni jeton."
+  },
+  "editor.leaving": {
+    "defaultMessage": "Enregistrement de vos dernières modifications…"
+  },
+  "expired.new-tab": {
+    "defaultMessage": "Se connecter dans un nouvel onglet"
+  },
+  "expired.unsaved": {
+    "defaultMessage": "Vos dernières modifications ne sont que sur cette page : gardez-la ouverte. Connectez-vous dans un autre onglet et revenez ici : elles seront enregistrées."
+  },
+  "welcome-map.center": {
+    "defaultMessage": "Bienvenue sur WiseMapping"
+  },
+  "welcome-map.start": {
+    "defaultMessage": "Commencez ici"
+  },
+  "welcome-map.open": {
+    "defaultMessage": "Ouvrez votre première carte"
+  },
+  "welcome-map.edit": {
+    "defaultMessage": "Double-cliquez sur un sujet pour le modifier"
+  },
+  "welcome-map.sibling": {
+    "defaultMessage": "Appuyez sur Entrée pour ajouter un sujet à côté"
+  },
+  "welcome-map.child": {
+    "defaultMessage": "Appuyez sur Tab pour ajouter un sujet en dessous"
+  },
+  "welcome-map.drag": {
+    "defaultMessage": "Faites glisser un sujet pour le déplacer"
+  },
+  "welcome-map.style": {
+    "defaultMessage": "Personnalisez-la"
+  },
+  "welcome-map.colors": {
+    "defaultMessage": "Thèmes, couleurs et formes"
+  },
+  "welcome-map.icons": {
+    "defaultMessage": "Icônes et emojis"
+  },
+  "welcome-map.note": {
+    "defaultMessage": "Ajoutez des notes"
+  },
+  "welcome-map.note-text": {
+    "defaultMessage": "Gardez les détails dans une note pour que la carte reste facile à lire. Une note peut contenir :"
+  },
+  "welcome-map.note-format": {
+    "defaultMessage": "Du gras, de l’italique et des listes"
+  },
+  "welcome-map.note-links": {
+    "defaultMessage": "Des liens vers des pages web"
+  },
+  "welcome-map.link": {
+    "defaultMessage": "Liez des pages web et d’autres cartes"
+  },
+  "welcome-map.plan": {
+    "defaultMessage": "Planifiez votre travail"
+  },
+  "welcome-map.tasks": {
+    "defaultMessage": "Transformez des sujets en tâches"
+  },
+  "welcome-map.priority": {
+    "defaultMessage": "Définissez une priorité et une échéance"
+  },
+  "welcome-map.progress": {
+    "defaultMessage": "Suivez la progression de toute une branche"
+  },
+  "welcome-map.view": {
+    "defaultMessage": "Affichez-la à votre façon"
+  },
+  "welcome-map.present": {
+    "defaultMessage": "Présentez-la en plein écran"
+  },
+  "welcome-map.outline": {
+    "defaultMessage": "Modifiez-la comme un plan (Ctrl/⌘ + O)"
+  },
+  "welcome-map.layout": {
+    "defaultMessage": "Disposition en carte, arbre ou liste"
+  },
+  "welcome-map.find": {
+    "defaultMessage": "Trouvez un sujet (Ctrl/⌘ + F)"
+  },
+  "welcome-map.share": {
+    "defaultMessage": "Travaillez ensemble"
+  },
+  "welcome-map.invite": {
+    "defaultMessage": "Invitez des personnes à modifier avec vous, en direct"
+  },
+  "welcome-map.anyone": {
+    "defaultMessage": "Laissez toute personne ayant le lien la voir"
+  },
+  "welcome-map.embed": {
+    "defaultMessage": "Intégrez-la à votre site web"
+  },
+  "welcome-map.files": {
+    "defaultMessage": "Importez et exportez"
+  },
+  "welcome-map.import": {
+    "defaultMessage": "Importez depuis XMind, FreeMind ou MindManager"
+  },
+  "welcome-map.export": {
+    "defaultMessage": "Exportez en PDF, image ou Markdown"
+  },
+  "welcome-map.history": {
+    "defaultMessage": "Revenez à une version antérieure"
   }
 }

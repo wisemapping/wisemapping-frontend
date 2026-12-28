@@ -16,8 +16,16 @@
  *   limitations under the License.
  */
 
+import isEqual from 'lodash/isEqual';
 import type { Designer, Topic } from '@wisemapping/mindplot';
-import { SvgImageIcon } from '@wisemapping/mindplot';
+import {
+  DONE,
+  shownTaskOf,
+  SvgImageIcon,
+  taskIconId,
+  taskPercentage,
+  type TaskProgressCache,
+} from '@wisemapping/mindplot';
 
 /** One line of the outline: a topic, at its depth, as the outline draws it. */
 export type OutlineRow = {
@@ -33,9 +41,24 @@ export type OutlineRow = {
   /** The font the topic was given on the map, bold or italic, shown on its row. */
   bold: boolean;
   italic: boolean;
+  /** The progress of a task, or the one worked out from the task subtopics, as the map shows it. */
+  task?:
+    | {
+        iconUrl: string;
+        percentage: string;
+        priority: number | undefined;
+        /** The day it is due, YYYY-MM-DD. */
+        dueDate: string | undefined;
+        overdue: boolean;
+        /** Finished, so struck through; the heading, the central topic, is not. */
+        done: boolean;
+      }
+    | undefined;
   iconUrls: string[];
   emojis: string[];
   linkUrl?: string | undefined;
+  /** The link opens another mind map. */
+  linksToMap: boolean;
   hasNote: boolean;
   /** The emoji the topic shows as its image. */
   imageEmoji?: string | undefined;
@@ -48,11 +71,21 @@ export type OutlineRow = {
   hasFeatures: boolean;
 };
 
-const describe = (topic: Topic, level: number, collapsed: boolean): OutlineRow => {
+/** Not hidden with the finished topics. */
+const isShown = (topic: Topic): boolean => !topic.isInHiddenBranch();
+
+const describe = (
+  topic: Topic,
+  level: number,
+  collapsed: boolean,
+  progressCache: TaskProgressCache,
+): OutlineRow => {
   const model = topic.getModel();
+  const task = shownTaskOf(model, progressCache);
   const iconUrls: string[] = [];
   const emojis: string[] = [];
   let linkUrl: string | undefined;
+  let linksToMap = false;
   let hasNote = false;
   model.getFeatures().forEach((feature) => {
     if (feature.isOfType('icon')) {
@@ -64,6 +97,7 @@ const describe = (topic: Topic, level: number, collapsed: boolean): OutlineRow =
       }
     } else if (feature.isOfType('link')) {
       linkUrl = feature.getUrl();
+      linksToMap = feature.isMapLink();
     } else if (feature.isOfType('note')) {
       hasNote = true;
     }
@@ -75,13 +109,22 @@ const describe = (topic: Topic, level: number, collapsed: boolean): OutlineRow =
     text: model.getText() ?? '',
     level,
     isRoot: !topic.getParent(),
-    hasChildren: topic.getChildren().length > 0,
+    hasChildren: topic.getChildren().some(isShown),
     collapsed,
     bold: model.getFontWeight() === 'bold' || model.getFontWeight() === '600',
     italic: model.getFontStyle() === 'italic',
+    task: task && {
+      iconUrl: SvgImageIcon.getImageUrl(taskIconId(task.progress)),
+      percentage: taskPercentage(task.progress),
+      priority: task.priority,
+      dueDate: task.dueDate,
+      overdue: task.overdue,
+      done: task.progress === DONE && !topic.isCentralTopic(),
+    },
     iconUrls,
     emojis,
     linkUrl,
+    linksToMap,
     hasNote,
     imageEmoji,
     hasImage,
@@ -92,8 +135,9 @@ const describe = (topic: Topic, level: number, collapsed: boolean): OutlineRow =
 /**
  * The rows of the outline of the map in `designer`: the central topic first, then its branch,
  * depth first; then each floating topic with its branch. The children of a collapsed topic are
- * not listed. `collapsedOverride` replaces the map's collapsed state of a topic (a read-only
- * map, whose branches the outline opens and closes for itself).
+ * not listed, nor the finished topics when the designer hides them. `collapsedOverride` replaces
+ * the map's collapsed state of a topic (a read-only map, whose branches the outline opens and
+ * closes for itself).
  */
 export const buildOutlineRows = (
   designer: Designer,
@@ -103,24 +147,40 @@ export const buildOutlineRows = (
     return [];
   }
   const rows: OutlineRow[] = [];
+  const progressCache: TaskProgressCache = new Map();
   const visit = (topic: Topic, level: number) => {
     const collapsed =
       !topic.isCentralTopic() &&
-      topic.getChildren().length > 0 &&
+      topic.getChildren().some(isShown) &&
       (collapsedOverride.get(topic.getId()) ?? topic.areChildrenShrunken());
-    rows.push(describe(topic, level, collapsed));
+    rows.push(describe(topic, level, collapsed, progressCache));
     if (!collapsed) {
-      topic.getChildrenInReadingOrder().forEach((child) => visit(child, level + 1));
+      topic
+        .getChildrenInReadingOrder()
+        .filter(isShown)
+        .forEach((child) => visit(child, level + 1));
     }
   };
   const roots = designer
     .getModel()
     .getTopics()
-    .filter((topic) => !topic.getParent());
+    .filter((topic) => !topic.getParent() && isShown(topic));
   const central = roots.filter((topic) => topic.isCentralTopic());
   const floating = roots
     .filter((topic) => !topic.isCentralTopic())
     .sort((a, b) => a.getId() - b.getId());
   [...central, ...floating].forEach((topic) => visit(topic, 1));
   return rows;
+};
+
+/** The rows, with those that did not change as the same objects, for them not to be drawn again. */
+export const keepSameRows = (
+  before: readonly OutlineRow[],
+  rows: readonly OutlineRow[],
+): OutlineRow[] => {
+  const known = new Map(before.map((row) => [row.id, row]));
+  return rows.map((row) => {
+    const same = known.get(row.id);
+    return same && isEqual(same, row) ? same : row;
+  });
 };

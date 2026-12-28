@@ -34,7 +34,7 @@ import { defined } from '../../defined';
 const research: Label = { id: 7, title: 'Research', color: '#ff0000' };
 const travel: Label = { id: 8, title: 'Travel', color: '#00ff00' };
 
-const makeMap = (id: number, labels: Label[]): MapInfo => ({
+const makeMap = (id: string, labels: Label[]): MapInfo => ({
   id,
   title: `Map ${id}`,
   description: '',
@@ -103,7 +103,7 @@ describe('LabelSelector', () => {
     const client = buildClient();
     renderWithWrapper(
       <LabelSelector
-        maps={[makeMap(1, [research, travel]), makeMap(2, [research])]}
+        maps={[makeMap('1', [research, travel]), makeMap('2', [research])]}
         onChange={jest.fn()}
       />,
       { client },
@@ -122,7 +122,7 @@ describe('LabelSelector', () => {
 
   test('toggling a label reports it with the new checked state', async () => {
     const onChange = jest.fn();
-    renderWithWrapper(<LabelSelector maps={[makeMap(1, [research])]} onChange={onChange} />, {
+    renderWithWrapper(<LabelSelector maps={[makeMap('1', [research])]} onChange={onChange} />, {
       client: buildClient(),
     });
 
@@ -135,7 +135,7 @@ describe('LabelSelector', () => {
 
   test('adding a new label reports it as checked', async () => {
     const onChange = jest.fn();
-    renderWithWrapper(<LabelSelector maps={[makeMap(1, [])]} onChange={onChange} />, {
+    renderWithWrapper(<LabelSelector maps={[makeMap('1', [])]} onChange={onChange} />, {
       client: buildClient(),
     });
     await screen.findByRole('checkbox', { name: 'Travel' });
@@ -153,7 +153,7 @@ describe('LabelSelector', () => {
   test('adding a new label carries the colour the user picked', async () => {
     jest.spyOn(Math, 'random').mockReturnValue(0);
     const onChange = jest.fn();
-    renderWithWrapper(<LabelSelector maps={[makeMap(1, [])]} onChange={onChange} />, {
+    renderWithWrapper(<LabelSelector maps={[makeMap('1', [])]} onChange={onChange} />, {
       client: buildClient(),
     });
     await screen.findByRole('checkbox', { name: 'Travel' });

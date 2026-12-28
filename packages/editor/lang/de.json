@@ -1,4 +1,61 @@
 {
+  "editor-tour.add-topics.description": {
+    "defaultMessage": "Drücke bei einem ausgewählten Thema Tab, um ein Kinderthema hinzuzufügen, und Enter für ein Geschwisterthema. Mit den Pfeiltasten wechselst du zwischen Themen, und durch Ziehen verschiebst du ein Thema."
+  },
+  "editor-tour.add-topics.title": {
+    "defaultMessage": "Füge deine Ideen hinzu"
+  },
+  "editor-tour.central-topic.description": {
+    "defaultMessage": "Jede Mindmap wächst aus diesem Thema. Wähle es aus und tippe los, um es umzubenennen, oder doppelklicke, um seinen Text zu bearbeiten."
+  },
+  "editor-tour.central-topic.title": {
+    "defaultMessage": "Deine zentrale Idee"
+  },
+  "editor-tour.close": {
+    "defaultMessage": "Tour schließen"
+  },
+  "editor-tour.done": {
+    "defaultMessage": "Fertig"
+  },
+  "editor-tour.export.description": {
+    "defaultMessage": "Lade deine Mindmap als Bild oder PDF, als Text- oder Markdown-Dokument oder in einem Format für andere Mindmap-Programme herunter."
+  },
+  "editor-tour.export.title": {
+    "defaultMessage": "Exportiere deine Mindmap"
+  },
+  "editor-tour.formatting.description": {
+    "defaultMessage": "Ändere Farbe, Form und Schrift der ausgewählten Themen und füge Symbole, Bilder, Notizen, Links und Beziehungen hinzu."
+  },
+  "editor-tour.formatting.title": {
+    "defaultMessage": "Gestalte deine Themen"
+  },
+  "editor-tour.layout.description": {
+    "defaultMessage": "Zeige deine Mindmap als Mindmap, Baum oder Liste. Du kannst jederzeit wechseln, deine Themen bleiben dabei, wie sie sind."
+  },
+  "editor-tour.layout.title": {
+    "defaultMessage": "Wähle ein Layout"
+  },
+  "editor-tour.next": {
+    "defaultMessage": "Weiter"
+  },
+  "editor-tour.previous": {
+    "defaultMessage": "Zurück"
+  },
+  "editor-tour.progress": {
+    "defaultMessage": "{current} von {total}"
+  },
+  "editor-tour.share.description": {
+    "defaultMessage": "Lade andere ein, deine Mindmap anzusehen oder zu bearbeiten, oder lass jeden mit dem Link sie ansehen. Daneben kannst du sie auch drucken."
+  },
+  "editor-tour.share.title": {
+    "defaultMessage": "Teile deine Mindmap"
+  },
+  "editor-tour.visualization.description": {
+    "defaultMessage": "Zoome, suche ein Thema, klappe Zweige auf oder zu und präsentiere deine Mindmap als Folien. Die Tastatur-Schaltfläche zeigt alle Tastenkürzel."
+  },
+  "editor-tour.visualization.title": {
+    "defaultMessage": "Behalte den Überblick"
+  },
   "editor.try-welcome": {
     "defaultMessage": "Dieser Bereich zeigt einige Funktionen des Mindmap-Editors!"
   },
@@ -38,14 +95,8 @@
   "appbar.tooltip-print": {
     "defaultMessage": "Drucken"
   },
-  "appbar.tooltip-publish": {
-    "defaultMessage": "Veröffentlichen"
-  },
   "appbar.tooltip-redo": {
     "defaultMessage": "Wiederholen"
-  },
-  "appbar.tooltip-save": {
-    "defaultMessage": "Speichern"
   },
   "appbar.tooltip-shared": {
     "defaultMessage": "Teilen mit anderen"
@@ -181,9 +232,6 @@
   },
   "shortcut-help-pane.redo": {
     "defaultMessage": "Änderung wiederherstellen"
-  },
-  "shortcut-help-pane.save-changes": {
-    "defaultMessage": "Änderungen speichern"
   },
   "shortcut-help-pane.select-all-topics": {
     "defaultMessage": "Alle Themen auswählen"
@@ -328,6 +376,9 @@
   },
   "editor-panel.tooltip-relationship-style": {
     "defaultMessage": "Beziehungsstil"
+  },
+  "editor-panel.tooltip-task": {
+    "defaultMessage": "Aufgabe"
   },
   "editor-panel.tooltip-unified-styling": {
     "defaultMessage": "Thema- und Verbindungsstil"
@@ -722,8 +773,32 @@
   "shortcut-help-pane.zoom-wheel": {
     "defaultMessage": "Mit dem Mausrad vergrößern/verkleinern"
   },
+  "task-editor.close": {
+    "defaultMessage": "Schließen"
+  },
+  "task-editor.derived": {
+    "defaultMessage": "Der Fortschritt wird aus den Unterthemen berechnet."
+  },
+  "task-editor.due-date": {
+    "defaultMessage": "Fälligkeitsdatum"
+  },
+  "task-editor.is-task": {
+    "defaultMessage": "Aufgabe"
+  },
+  "task-editor.priority": {
+    "defaultMessage": "Priorität"
+  },
+  "task-editor.priority-value": {
+    "defaultMessage": "Priorität {value}"
+  },
+  "task-editor.progress": {
+    "defaultMessage": "Fortschritt"
+  },
   "visualization-toolbar.tooltip-find-in-map": {
     "defaultMessage": "In der Mindmap suchen"
+  },
+  "visualization-toolbar.tooltip-hide-completed": {
+    "defaultMessage": "Erledigte Themen ausblenden"
   },
   "find-in-map.placeholder": {
     "defaultMessage": "Thema suchen..."
@@ -755,6 +830,9 @@
   "outline-editor.collapse": {
     "defaultMessage": "Einklappen"
   },
+  "outline-editor.due": {
+    "defaultMessage": "Fällig: {date}"
+  },
   "outline-editor.expand": {
     "defaultMessage": "Erweitern"
   },
@@ -778,6 +856,9 @@
   },
   "outline-editor.open-note": {
     "defaultMessage": "Notiz öffnen"
+  },
+  "outline-editor.overdue": {
+    "defaultMessage": "Überfällig: {date}"
   },
   "outline-editor.placeholder": {
     "defaultMessage": "Thema eingeben"
@@ -865,5 +946,143 @@
   },
   "visualization-toolbar.tooltip-present": {
     "defaultMessage": "Präsentieren"
+  },
+  "visualization-toolbar.tooltip-show-completed": {
+    "defaultMessage": "Erledigte Themen anzeigen"
+  },
+  "shortcut-help-pane.toggle-task": {
+    "defaultMessage": "Thema zur Aufgabe machen oder Aufgabe entfernen"
+  },
+  "collaboration.joined": {
+    "defaultMessage": "{name} ist beigetreten"
+  },
+  "collaboration.left": {
+    "defaultMessage": "{name} ist gegangen"
+  },
+  "collaboration.joined-together": {
+    "defaultMessage": "{count, plural, one {# Person ist beigetreten} other {# Personen sind beigetreten}}"
+  },
+  "collaboration.left-together": {
+    "defaultMessage": "{count, plural, one {# Person ist gegangen} other {# Personen sind gegangen}}"
+  },
+  "collaboration.you": {
+    "defaultMessage": "{name} (du)"
+  },
+  "collaboration.editing": {
+    "defaultMessage": "Bearbeitet"
+  },
+  "collaboration.viewing": {
+    "defaultMessage": "Sieht zu"
+  },
+  "collaboration.people": {
+    "defaultMessage": "Personen auf dieser Karte"
+  },
+  "collaboration.show-everybody": {
+    "defaultMessage": "Alle anzeigen"
+  },
+  "collaboration.outdated-by": {
+    "defaultMessage": "{name} bearbeitet die Karte jetzt. Deine letzten Änderungen wurden nicht gespeichert."
+  },
+  "collaboration.outdated-viewer": {
+    "defaultMessage": "Du kannst diese Mindmap jetzt nur noch ansehen. Deine letzten Änderungen wurden nicht gespeichert."
+  },
+  "collaboration.outdated": {
+    "defaultMessage": "Jemand anderes hat die Karte geändert. Deine letzten Änderungen wurden nicht gespeichert."
+  },
+  "collaboration.load-latest": {
+    "defaultMessage": "Neueste Version laden"
+  },
+  "collaboration.became-editor": {
+    "defaultMessage": "Niemand sonst bearbeitet die Karte: Du kannst sie jetzt bearbeiten."
+  },
+  "collaboration.nobody": {
+    "defaultMessage": "Niemand bearbeitet die Karte"
+  },
+  "collaboration.left-wait": {
+    "defaultMessage": "{name} ist gegangen. Ohne Rückkehr kannst du die Karte in wenigen Sekunden bearbeiten."
+  },
+  "collaboration.is-editing-wait": {
+    "defaultMessage": "{name} bearbeitet die Karte. Es kann immer nur eine Person bearbeiten: Du kannst es, sobald {name} die Karte verlässt."
+  },
+  "collaboration.is-editing-view": {
+    "defaultMessage": "{name} bearbeitet die Karte. Die Änderungen erscheinen hier, sobald sie gemacht werden."
+  },
+  "collaboration.start-editing": {
+    "defaultMessage": "Bearbeitung starten"
+  },
+  "link.kinds": {
+    "defaultMessage": "Linkziel"
+  },
+  "link.kind-url": {
+    "defaultMessage": "Webadresse"
+  },
+  "link.kind-map": {
+    "defaultMessage": "Mindmap"
+  },
+  "link.maps-loading": {
+    "defaultMessage": "Deine Mindmaps werden geladen"
+  },
+  "link.maps-failed": {
+    "defaultMessage": "Deine Mindmaps konnten nicht geladen werden. Versuche es später noch einmal."
+  },
+  "link.maps-none": {
+    "defaultMessage": "Du hast keine anderen Mindmaps, die du verlinken kannst."
+  },
+  "link.maps-no-match": {
+    "defaultMessage": "Keine Mindmap enthält das im Titel."
+  },
+  "link.maps-list": {
+    "defaultMessage": "Deine Mindmaps"
+  },
+  "link.maps-more": {
+    "defaultMessage": "{count} von {total} werden angezeigt. Suche, um die übrigen zu finden."
+  },
+  "link.maps-search": {
+    "defaultMessage": "Deine Mindmaps durchsuchen"
+  },
+  "link.open-map": {
+    "defaultMessage": "Verlinkte Mindmap in einem neuen Tab öffnen"
+  },
+  "outline-editor.has-map-link": {
+    "defaultMessage": "Hat einen Link zu einer Mindmap"
+  },
+  "save-status.saved": {
+    "defaultMessage": "Gespeichert"
+  },
+  "save-status.saving": {
+    "defaultMessage": "Wird gespeichert…"
+  },
+  "save-status.failed": {
+    "defaultMessage": "Nicht gespeichert, neuer Versuch"
+  },
+  "save-status.stopped": {
+    "defaultMessage": "Nicht gespeichert"
+  },
+  "save-status.keep-open": {
+    "defaultMessage": "Deine letzten Änderungen sind nur auf dieser Seite. Lass sie geöffnet."
+  },
+  "save-status.automatic": {
+    "defaultMessage": "Änderungen werden automatisch gespeichert"
+  },
+  "collaboration.viewing-shared": {
+    "defaultMessage": "Du kannst diese Mindmap ansehen. Änderungen erscheinen hier, sobald sie gemacht werden."
+  },
+  "collaboration.change-undone": {
+    "defaultMessage": "Deine letzte Änderung wurde rückgängig gemacht: Jemand anderes hat denselben Teil der Mindmap geändert."
+  },
+  "collaboration.change-too-large": {
+    "defaultMessage": "Deine letzte Änderung wurde rückgängig gemacht, weil sie zu groß ist, solange andere die Mindmap geöffnet haben."
+  },
+  "appbar.title-not-renamed": {
+    "defaultMessage": "Die Mindmap konnte nicht umbenannt werden. Versuche es später erneut."
+  },
+  "collaboration.change-not-allowed": {
+    "defaultMessage": "Deine letzte Änderung wurde rückgängig gemacht: Dieser Inhalt ist in einer Mindmap nicht erlaubt."
+  },
+  "collaboration.change-not-permitted": {
+    "defaultMessage": "Deine letzte Änderung wurde rückgängig gemacht: Du kannst diese Mindmap nicht mehr bearbeiten."
+  },
+  "save-status.refused": {
+    "defaultMessage": "Die Mindmap kann nicht gespeichert werden: {reason}"
   }
 }

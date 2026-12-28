@@ -54,6 +54,7 @@ type LayoutManagerEvents = Record<LayoutEventType, ChangeEvent>;
 type NodeView = Omit<
   Node,
   | 'setShrunken'
+  | 'setHidden'
   | 'setOrder'
   | 'resetPositionState'
   | 'resetOrderState'
@@ -138,6 +139,15 @@ class LayoutManager extends EventDispispatcher<LayoutManagerEvents> {
     }
   }
 
+  /** Takes the branch of a node out of the layout, or back into it. */
+  updateHiddenState(id: number, value: boolean): void {
+    const node = this._treeSet.find(id);
+    if (node.isHidden() !== value) {
+      node.setHidden(value);
+      this._changedSinceLayout = true;
+    }
+  }
+
   /** A node, to read: change it through the manager's methods, which needsLayout tracks. */
   find(id: number): NodeView {
     return this._treeSet.find(id);
@@ -160,6 +170,10 @@ class LayoutManager extends EventDispispatcher<LayoutManagerEvents> {
     const node = this._treeSet.find(id);
     const before = node.getPosition();
     node.setPosition(position);
+    if (!this._treeSet.getParent(node)) {
+      // The one it had among those it was with is not its own any more.
+      node.setOrder(undefined);
+    }
     if (node.getPosition() !== before) {
       this._changedSinceLayout = true;
     }
@@ -294,31 +308,13 @@ class LayoutManager extends EventDispispatcher<LayoutManagerEvents> {
     return this;
   }
 
-  /** The order of every topic that has one, by id, to give back to setLayoutType. */
-  getOrders(): ReadonlyMap<number, number> {
-    const result = new Map<number, number>();
-    this._treeSet.traverse((node) => {
-      const order = node.getOrder();
-      if (order !== undefined) {
-        result.set(node.getId(), order);
-      }
-    });
-    return result;
-  }
-
-  /**
-   * Lays the map out with another layout.
-   * @param orders the orders the topics had in that layout (see getOrders), to go back to it. A
-   * layout renumbers the topics, so they can not be worked out from the current ones: the order
-   * of a main topic is also its side in a mind map.
-   */
-  setLayoutType(layoutType: LayoutType, orders?: ReadonlyMap<number, number>): void {
+  /** Lays the map out with another layout. It renumbers the topics. */
+  setLayoutType(layoutType: LayoutType): void {
     if (this._layoutType !== layoutType) {
       this._layoutType = layoutType;
 
       // The new layout sets its own sorters and orders on the nodes of the previous one.
       this._getCurrentLayout().migrateFromLayout(this._rootNodeId);
-      orders?.forEach((order, id) => this._treeSet.find(id).setOrder(order));
 
       // Trigger re-layout with new layout type
       this.layout(true);

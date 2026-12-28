@@ -18,8 +18,8 @@
 
 const EN = {
   LOADING: 'Loading ..',
-  SAVING: 'Saving ...',
-  SAVE_COMPLETE: 'Save completed',
+  TOPIC_IN_USE: '{name} is working on this topic. Try again when they finish.',
+  UNDO_NOT_POSSIBLE: 'That change can not be undone: somebody else changed the same since.',
   ZOOM_IN_ERROR: 'Zoom too high.',
   ZOOM_ERROR: 'No more zoom can be applied.',
   ONLY_ONE_TOPIC_MUST_BE_SELECTED: 'Could not create a topic. Only one topic must be selected.',
@@ -46,7 +46,12 @@ const EN = {
   PLUS_TOOLTIP_CREATE_CHILD: 'Create child topic',
   PLUS_TOOLTIP_CREATE_SIBLING: 'Create sibling topic',
   LINK: 'Link',
+  MAP_LINK: 'Mind map',
   NOTE: 'Note',
+  TASK_PRIORITY: 'Priority',
+  TASK_DUE: 'Due',
+  TASK_OVERDUE: 'Overdue',
+  TASK_PROGRESS_IS_DERIVED: 'The progress of this topic is worked out from its subtopics.',
 };
 
 /** The key of a message: the English bundle is the source of truth. */

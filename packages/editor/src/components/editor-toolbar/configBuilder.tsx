@@ -22,6 +22,7 @@ import NoteOutlinedIcon from '@mui/icons-material/NoteOutlined';
 import LinkOutlinedIcon from '@mui/icons-material/LinkOutlined';
 import SentimentSatisfiedAltIcon from '@mui/icons-material/SentimentSatisfiedAlt';
 import ImageOutlinedIcon from '@mui/icons-material/ImageOutlined';
+import TaskAltIcon from '@mui/icons-material/TaskAlt';
 import TextureIcon from '@mui/icons-material/Texture';
 
 import type { ReactElement } from 'react';
@@ -30,6 +31,7 @@ import type { ButtonAction, MenuAction } from '../../classes/action/action-confi
 import buildNodeProperties from '../../classes/model/node-properties';
 import TopicLinkEditor from '../action-widget/pane/topic-link-editor';
 import RichTextNoteEditor from '../action-widget/pane/rich-text-note-editor';
+import TaskEditor from '../action-widget/pane/task-editor';
 import TopicImagePicker from '../action-widget/pane/topic-image-picker';
 import TopicStyleEditor from '../action-widget/pane/topic-style-editor';
 import TopicFontEditor from '../action-widget/pane/topic-font-editor';
@@ -185,6 +187,19 @@ const buildPanelConfigs = (model: Editor, intl: IntlShape, selection: SelectionS
     ),
   );
 
+  const editTaskConfiguration = panel(
+    {
+      icon: <TaskAltIcon />,
+      tooltip: formatTooltip(
+        intl.formatMessage({ id: 'editor-panel.tooltip-task', defaultMessage: 'Task' }),
+        'Shift+9',
+      ),
+      disabled: noTopicSelected,
+    },
+    'open_task_editor',
+    (closeModal) => <TaskEditor designer={model.getDesigner()} closeModal={closeModal} />,
+  );
+
   const editNoteConfiguration = panel(
     {
       icon: <NoteOutlinedIcon />,
@@ -235,6 +250,7 @@ const buildPanelConfigs = (model: Editor, intl: IntlShape, selection: SelectionS
     fontFormatToolbarConfiguration,
     editIconConfiguration,
     editTopicImageConfiguration,
+    editTaskConfiguration,
     editNoteConfiguration,
     editLinkUrlConfiguration,
     addRelationConfiguration,
@@ -254,6 +270,7 @@ export function buildEditorPanelConfig(
     configs.fontFormatToolbarConfiguration,
     configs.editIconConfiguration,
     configs.editTopicImageConfiguration,
+    configs.editTaskConfiguration,
     configs.editNoteConfiguration,
     configs.editLinkUrlConfiguration,
     configs.addRelationConfiguration,
@@ -264,7 +281,7 @@ export function buildEditorPanelConfig(
 
 /**
  * The outline's toolbar: the tools for the topic of the row being typed (its style, font, icons,
- * image, note and link). Relationships and the background are left out: a list does not show
+ * image, task, note and link). Relationships and the background are left out: a list does not show
  * them, and a relationship is drawn between topics on the canvas.
  */
 export function buildOutlinePanelConfig(
@@ -278,8 +295,15 @@ export function buildOutlinePanelConfig(
     configs.fontFormatToolbarConfiguration,
     configs.editIconConfiguration,
     configs.editTopicImageConfiguration,
+    // The task and the link go without their keys: those are the map's, paused in the outline.
+    {
+      ...configs.editTaskConfiguration,
+      tooltip: intl.formatMessage({
+        id: 'editor-panel.tooltip-task',
+        defaultMessage: 'Task',
+      }),
+    },
     configs.editNoteConfiguration,
-    // Without its key (Ctrl/Cmd+L): that is the map's, paused in the outline.
     {
       ...configs.editLinkUrlConfiguration,
       tooltip: intl.formatMessage({

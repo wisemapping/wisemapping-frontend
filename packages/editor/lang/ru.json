@@ -1,4 +1,61 @@
 {
+  "editor-tour.add-topics.description": {
+    "defaultMessage": "Выбрав тему, нажмите Tab, чтобы добавить дочернюю тему, и Enter, чтобы добавить родственную. Перемещайтесь между темами стрелками, а чтобы переместить тему, перетащите её."
+  },
+  "editor-tour.add-topics.title": {
+    "defaultMessage": "Добавляйте идеи"
+  },
+  "editor-tour.central-topic.description": {
+    "defaultMessage": "Любая карта растёт из этой темы. Выберите её и начните печатать, чтобы переименовать, или дважды щёлкните, чтобы изменить текст."
+  },
+  "editor-tour.central-topic.title": {
+    "defaultMessage": "Ваша центральная идея"
+  },
+  "editor-tour.close": {
+    "defaultMessage": "Закрыть тур"
+  },
+  "editor-tour.done": {
+    "defaultMessage": "Готово"
+  },
+  "editor-tour.export.description": {
+    "defaultMessage": "Скачайте карту как изображение или PDF, как текстовый документ или Markdown либо в формате других программ для интеллект-карт."
+  },
+  "editor-tour.export.title": {
+    "defaultMessage": "Экспортируйте карту"
+  },
+  "editor-tour.formatting.description": {
+    "defaultMessage": "Меняйте цвет, форму и шрифт выбранных тем, добавляйте иконки, изображения, заметки, ссылки и связи."
+  },
+  "editor-tour.formatting.title": {
+    "defaultMessage": "Оформляйте темы"
+  },
+  "editor-tour.layout.description": {
+    "defaultMessage": "Покажите карту как интеллект-карту, дерево или список. Макет можно сменить в любой момент — темы останутся прежними."
+  },
+  "editor-tour.layout.title": {
+    "defaultMessage": "Выберите макет"
+  },
+  "editor-tour.next": {
+    "defaultMessage": "Далее"
+  },
+  "editor-tour.previous": {
+    "defaultMessage": "Назад"
+  },
+  "editor-tour.progress": {
+    "defaultMessage": "{current} из {total}"
+  },
+  "editor-tour.share.description": {
+    "defaultMessage": "Пригласите других просматривать или редактировать вашу карту или разрешите просмотр всем, у кого есть ссылка. Рядом её также можно распечатать."
+  },
+  "editor-tour.share.title": {
+    "defaultMessage": "Поделитесь картой"
+  },
+  "editor-tour.visualization.description": {
+    "defaultMessage": "Масштабируйте, ищите темы, разворачивайте и сворачивайте ветви и показывайте карту как презентацию. Кнопка с клавиатурой показывает все сочетания клавиш."
+  },
+  "editor-tour.visualization.title": {
+    "defaultMessage": "Ориентируйтесь на карте"
+  },
   "editor.try-welcome": {
     "defaultMessage": "Это демо-версия редактора, можно попробовать его в деле!"
   },
@@ -41,14 +98,8 @@
   "appbar.tooltip-print": {
     "defaultMessage": "Печать"
   },
-  "appbar.tooltip-publish": {
-    "defaultMessage": "Опубликовать"
-  },
   "appbar.tooltip-redo": {
     "defaultMessage": "Повторить"
-  },
-  "appbar.tooltip-save": {
-    "defaultMessage": "Сохранить"
   },
   "appbar.tooltip-shared": {
     "defaultMessage": "Поделиться для сотрудничества"
@@ -197,9 +248,6 @@
   "shortcut-help-pane.redo": {
     "defaultMessage": "Повторить редактирование"
   },
-  "shortcut-help-pane.save-changes": {
-    "defaultMessage": "Сохранить изменения"
-  },
   "shortcut-help-pane.select-all-topics": {
     "defaultMessage": "Выбрать все темы"
   },
@@ -325,6 +373,9 @@
   },
   "editor-panel.tooltip-relationship-style": {
     "defaultMessage": "Стиль связи"
+  },
+  "editor-panel.tooltip-task": {
+    "defaultMessage": "Задача"
   },
   "editor-panel.tooltip-unified-styling": {
     "defaultMessage": "Стиль темы и соединений"
@@ -722,8 +773,32 @@
   "shortcut-help-pane.zoom-wheel": {
     "defaultMessage": "Масштабирование колесом мыши"
   },
+  "task-editor.close": {
+    "defaultMessage": "Закрыть"
+  },
+  "task-editor.derived": {
+    "defaultMessage": "Прогресс рассчитывается по подтемам."
+  },
+  "task-editor.due-date": {
+    "defaultMessage": "Срок"
+  },
+  "task-editor.is-task": {
+    "defaultMessage": "Задача"
+  },
+  "task-editor.priority": {
+    "defaultMessage": "Приоритет"
+  },
+  "task-editor.priority-value": {
+    "defaultMessage": "Приоритет {value}"
+  },
+  "task-editor.progress": {
+    "defaultMessage": "Прогресс"
+  },
   "visualization-toolbar.tooltip-find-in-map": {
     "defaultMessage": "Поиск на карте"
+  },
+  "visualization-toolbar.tooltip-hide-completed": {
+    "defaultMessage": "Скрыть завершённые темы"
   },
   "find-in-map.placeholder": {
     "defaultMessage": "Найти тему..."
@@ -755,6 +830,9 @@
   "outline-editor.collapse": {
     "defaultMessage": "Свернуть"
   },
+  "outline-editor.due": {
+    "defaultMessage": "Срок: {date}"
+  },
   "outline-editor.expand": {
     "defaultMessage": "Развернуть"
   },
@@ -778,6 +856,9 @@
   },
   "outline-editor.open-note": {
     "defaultMessage": "Открыть заметку"
+  },
+  "outline-editor.overdue": {
+    "defaultMessage": "Просрочено: {date}"
   },
   "outline-editor.placeholder": {
     "defaultMessage": "Введите тему"
@@ -865,5 +946,143 @@
   },
   "visualization-toolbar.tooltip-present": {
     "defaultMessage": "Показать презентацию"
+  },
+  "visualization-toolbar.tooltip-show-completed": {
+    "defaultMessage": "Показать завершённые темы"
+  },
+  "shortcut-help-pane.toggle-task": {
+    "defaultMessage": "Сделать тему задачей или отменить это"
+  },
+  "collaboration.joined": {
+    "defaultMessage": "{name} теперь здесь"
+  },
+  "collaboration.left": {
+    "defaultMessage": "{name} больше не здесь"
+  },
+  "collaboration.joined-together": {
+    "defaultMessage": "{count, plural, one {Присоединился # человек} few {Присоединились # человека} many {Присоединились # человек} other {Присоединились # человека}}"
+  },
+  "collaboration.left-together": {
+    "defaultMessage": "{count, plural, one {Вышел # человек} few {Вышли # человека} many {Вышли # человек} other {Вышли # человека}}"
+  },
+  "collaboration.you": {
+    "defaultMessage": "{name} (вы)"
+  },
+  "collaboration.editing": {
+    "defaultMessage": "Редактирует"
+  },
+  "collaboration.viewing": {
+    "defaultMessage": "Просматривает"
+  },
+  "collaboration.people": {
+    "defaultMessage": "Люди на этой карте"
+  },
+  "collaboration.show-everybody": {
+    "defaultMessage": "Показать всех"
+  },
+  "collaboration.outdated-by": {
+    "defaultMessage": "Сейчас редактирует {name}. Ваши последние изменения не сохранены."
+  },
+  "collaboration.outdated-viewer": {
+    "defaultMessage": "Теперь вы можете только просматривать эту карту. Ваши последние изменения не сохранены."
+  },
+  "collaboration.outdated": {
+    "defaultMessage": "Карту изменил кто-то другой. Ваши последние изменения не сохранены."
+  },
+  "collaboration.load-latest": {
+    "defaultMessage": "Загрузить последнюю версию"
+  },
+  "collaboration.became-editor": {
+    "defaultMessage": "Больше никто не редактирует: теперь вы можете редактировать эту карту."
+  },
+  "collaboration.nobody": {
+    "defaultMessage": "Никто не редактирует"
+  },
+  "collaboration.left-wait": {
+    "defaultMessage": "{name} больше не здесь. Если {name} не вернётся, вы сможете редактировать через несколько секунд."
+  },
+  "collaboration.is-editing-wait": {
+    "defaultMessage": "Редактирует {name}. Одновременно редактировать может только один человек: вы сможете, когда {name} покинет карту."
+  },
+  "collaboration.is-editing-view": {
+    "defaultMessage": "Редактирует {name}. Изменения появляются здесь по мере внесения."
+  },
+  "collaboration.start-editing": {
+    "defaultMessage": "Начать редактирование"
+  },
+  "link.kinds": {
+    "defaultMessage": "На что ссылаться"
+  },
+  "link.kind-url": {
+    "defaultMessage": "Веб-адрес"
+  },
+  "link.kind-map": {
+    "defaultMessage": "Интеллект-карта"
+  },
+  "link.maps-loading": {
+    "defaultMessage": "Загрузка ваших интеллект-карт"
+  },
+  "link.maps-failed": {
+    "defaultMessage": "Не удалось загрузить ваши интеллект-карты. Повторите попытку позже."
+  },
+  "link.maps-none": {
+    "defaultMessage": "У вас нет других интеллект-карт для ссылки."
+  },
+  "link.maps-no-match": {
+    "defaultMessage": "Нет интеллект-карт с таким текстом в названии."
+  },
+  "link.maps-list": {
+    "defaultMessage": "Ваши интеллект-карты"
+  },
+  "link.maps-more": {
+    "defaultMessage": "Показано {count} из {total}. Остальные можно найти поиском."
+  },
+  "link.maps-search": {
+    "defaultMessage": "Поиск по вашим интеллект-картам"
+  },
+  "link.open-map": {
+    "defaultMessage": "Открыть связанную интеллект-карту в новой вкладке"
+  },
+  "outline-editor.has-map-link": {
+    "defaultMessage": "Есть ссылка на интеллект-карту"
+  },
+  "save-status.saved": {
+    "defaultMessage": "Сохранено"
+  },
+  "save-status.saving": {
+    "defaultMessage": "Сохранение…"
+  },
+  "save-status.failed": {
+    "defaultMessage": "Не сохранено, повторная попытка"
+  },
+  "save-status.stopped": {
+    "defaultMessage": "Не сохранено"
+  },
+  "save-status.keep-open": {
+    "defaultMessage": "Последние изменения есть только на этой странице. Не закрывайте её."
+  },
+  "save-status.automatic": {
+    "defaultMessage": "Изменения сохраняются автоматически"
+  },
+  "collaboration.viewing-shared": {
+    "defaultMessage": "Вы можете просматривать эту карту. Изменения появляются здесь сразу."
+  },
+  "collaboration.change-undone": {
+    "defaultMessage": "Ваше последнее изменение отменено: кто-то другой менял ту же часть карты."
+  },
+  "collaboration.change-too-large": {
+    "defaultMessage": "Ваше последнее изменение отменено: оно слишком большое, пока карта открыта у других людей."
+  },
+  "appbar.title-not-renamed": {
+    "defaultMessage": "Не удалось переименовать карту. Повторите попытку позже."
+  },
+  "collaboration.change-not-allowed": {
+    "defaultMessage": "Ваше последнее изменение отменено: такое содержимое в карте не допускается."
+  },
+  "collaboration.change-not-permitted": {
+    "defaultMessage": "Ваше последнее изменение отменено: вы больше не можете редактировать эту карту."
+  },
+  "save-status.refused": {
+    "defaultMessage": "Не удаётся сохранить карту: {reason}"
   }
 }

@@ -15,6 +15,8 @@
  *   See the License for the specific language governing permissions and
  *   limitations under the License.
  */
+import TaskModel, { NOT_STARTED, type TaskChange } from './model/TaskModel';
+import { taskProgressOf } from './model/taskProgress';
 import { $assert } from './util/assert';
 import type { ActionDispatcherCommands } from './ActionDispatcher';
 import ActionDispatcher from './ActionDispatcher';
@@ -28,6 +30,8 @@ import DragTopicCommand from './commands/DragTopicCommand';
 import GenericFunctionCommand from './commands/GenericFunctionCommand';
 import GenericRelationshipFunctionCommand from './commands/GenericRelationshipFunctionCommand';
 import MoveControlPointCommand from './commands/MoveControlPointCommand';
+import MoveTopicCommand from './commands/MoveTopicCommand';
+import ShrinkBranchCommand from './commands/ShrinkBranchCommand';
 import ChangeFeatureToTopicCommand from './commands/ChangeFeatureToTopicCommand';
 import ChangeCanvasStyleCommand from './commands/ChangeCanvasStyleCommand';
 import ChangeThemeCommand from './commands/ChangeThemeCommand';
@@ -39,7 +43,7 @@ import type NodeModel from './model/NodeModel';
 import type { StrokeStyle } from './model/RelationshipModel';
 import type RelationshipModel from './model/RelationshipModel';
 import type Topic from './Topic';
-import Relationship from './Relationship';
+import type Relationship from './Relationship';
 import type Command from './Command';
 import type FeatureType from './model/FeatureType';
 import type PositionType from './PositionType';
@@ -48,12 +52,8 @@ import type { TopicShapeType } from './model/INodeModel';
 import type { LineType } from './ConnectionLine';
 import type ThemeType from './model/ThemeType';
 import type { LayoutType } from './layout/LayoutType';
-import type { FontStyleType } from './FontStyleType';
-import type { FontWeightType } from './FontWeightType';
-
-// The value of a toggle command when it runs: toggle what the topic shows. Undo passes the
-// model value to set back instead.
-const TOGGLE = Symbol('toggle');
+import type { ChangeScope } from './remote/RemoteAction';
+import { lockOfChange } from './remote/TopicLock';
 
 class StandaloneActionDispatcher extends ActionDispatcher implements ActionDispatcherCommands {
   private _actionRunner: DesignerActionRunner;
@@ -73,18 +73,22 @@ class StandaloneActionDispatcher extends ActionDispatcher implements ActionDispa
 
   addTopics(models: NodeModel[], parentTopicsId?: number[]): void {
     const command = new AddTopicCommand(models, parentTopicsId);
-    this.execute(command);
+    this.execute(command, { type: 'addTopics', tree: models.map((model) => model.getId()) });
   }
 
   addRelationship(model: RelationshipModel) {
     const command = new AddRelationshipCommand(model);
-    this.execute(command);
+    this.execute(command, { type: 'addRelationship', relationships: true });
   }
 
   /** */
   deleteEntities(topicsIds: number[], relIds: number[]) {
     const command = new DeleteCommand(topicsIds, relIds);
-    this.execute(command);
+    this.execute(command, {
+      type: 'deleteEntities',
+      tree: topicsIds,
+      relationships: relIds.length > 0,
+    });
   }
 
   /** */
@@ -95,7 +99,7 @@ class StandaloneActionDispatcher extends ActionDispatcher implements ActionDispa
     parentTopic: Topic | undefined,
   ): void {
     const command = new DragTopicCommand(topicId, position, order, parentTopic);
-    this.execute(command);
+    this.execute(command, { type: 'dragTopic', tree: [topicId] });
   }
 
   /** */
@@ -103,127 +107,90 @@ class StandaloneActionDispatcher extends ActionDispatcher implements ActionDispa
     $assert(typeof topicId === 'number', 'topicsId can not be null');
     $assert(position, 'position can not be null');
 
-    const commandFunc = (topic: Topic, pos: PositionType) => {
-      const result = topic.getPosition();
-      topic.getLayoutEventBus().fireEvent('topicMoved', {
-        node: topic.getModel(),
-        position: pos,
-      });
-
-      // Ensure relationships are redrawn when topic moves
-      topic.redraw(topic.getThemeVariant(), false);
-
-      return result;
-    };
-
-    const command = new GenericFunctionCommand(commandFunc, [topicId], position);
-    this.execute(command);
+    const command = new MoveTopicCommand(topicId, position);
+    this.execute(command, { type: 'moveTopic', tree: [topicId] });
   }
 
   /** */
   moveControlPoint(model: RelationshipModel, ctrlPoint: PositionType, index: PivotType): void {
     const command = new MoveControlPointCommand(model, ctrlPoint, index);
-    this.execute(command);
+    this.execute(command, { type: 'moveControlPoint', relationships: true });
   }
 
   /** */
   changeFontStyleToTopic(topicsIds: number[]) {
-    // Toggles from what the topic shows; undo sets back the model value, so a style the theme
-    // decided is not pinned on the topic.
-    const commandFunc = (topic: Topic, value: FontStyleType | undefined | typeof TOGGLE) => {
-      const result = topic.getModel().getFontStyle();
-      const style = topic.getFontStyle() === 'italic' ? 'normal' : 'italic';
-      topic.setFontStyle(value === TOGGLE ? style : value);
-      return result;
+    // Toggles from what the topic shows.
+    const commandFunc = (node: NodeModel, _value: undefined, shown: Topic) => {
+      node.setFontStyle(shown.getFontStyle() === 'italic' ? 'normal' : 'italic');
     };
-    const command = new GenericFunctionCommand<FontStyleType | undefined | typeof TOGGLE>(
-      commandFunc,
-      topicsIds,
-      TOGGLE,
-    );
-    this.execute(command);
+
+    const command = new GenericFunctionCommand(commandFunc, topicsIds, undefined);
+    this.execute(command, { type: 'changeFontStyleToTopic', content: topicsIds });
   }
 
   changeTextToTopic(topicsIds: number[], text: string): void {
     $assert(topicsIds, 'topicsIds can not be null');
 
-    const commandFunc = (topic: Topic, value: string | undefined) => {
-      // Keep the model value (undefined when empty): getText() returns the theme placeholder.
-      const result = topic.getModel().getText();
-      topic.setText(value);
-      return result;
+    // Avoid empty nodes ...
+    const commandFunc = (node: NodeModel, value: string) => {
+      node.setText(value && value.trim().length > 0 ? value : undefined);
     };
-    commandFunc.commandType = 'changeTextToTopic';
 
     const command = new GenericFunctionCommand(commandFunc, topicsIds, text);
-    this.execute(command);
+    this.execute(command, { type: 'changeTextToTopic', content: topicsIds });
   }
 
   changeFontFamilyToTopic(topicIds: number[], fontFamily: string | undefined) {
     $assert(topicIds, 'topicIds can not be null');
 
-    const commandFunc = (topic: Topic, commandFontFamily: string | undefined) => {
-      // Keep the model value (undefined when the theme decides) so undo does not pin the theme one.
-      const result = topic.getModel().getFontFamily();
-      topic.setFontFamily(commandFontFamily);
-
-      topic.redraw(topic.getThemeVariant(), false);
-      return result;
+    const commandFunc = (node: NodeModel, value: string | undefined) => {
+      node.setFontFamily(value);
     };
 
     const command = new GenericFunctionCommand(commandFunc, topicIds, fontFamily);
-    this.execute(command);
+    this.execute(command, { type: 'changeFontFamilyToTopic', content: topicIds });
   }
 
   changeFontColorToTopic(topicsIds: number[], color: string | undefined) {
-    const commandFunc = (topic: Topic, commandColor: string | undefined) => {
-      // Keep the model value (undefined when the theme decides) so undo does not pin the theme color.
-      const result = topic.getModel().getFontColor();
-      topic.setFontColor(commandColor);
-      return result;
+    const commandFunc = (node: NodeModel, value: string | undefined) => {
+      node.setFontColor(value);
     };
 
     const command = new GenericFunctionCommand(commandFunc, topicsIds, color);
     command.setDiscardDuplicated('fontColorCommandId');
-    this.execute(command);
+    this.execute(command, { type: 'changeFontColorToTopic', content: topicsIds });
   }
 
   changeBackgroundColorToTopic(topicsIds: number[], color: string | undefined) {
-    const commandFunc = (topic: Topic, value: string | undefined) => {
-      const result = topic.getModel().getBackgroundColor();
-      topic.setBackgroundColor(value);
-      return result;
+    const commandFunc = (node: NodeModel, value: string | undefined) => {
+      node.setBackgroundColor(value);
     };
 
     const command = new GenericFunctionCommand(commandFunc, topicsIds, color);
     command.setDiscardDuplicated('backColor');
-    this.execute(command);
+    this.execute(command, { type: 'changeBackgroundColorToTopic', content: topicsIds });
   }
 
   /** */
   changeBorderColorToTopic(topicsIds: number[], color: string | undefined): void {
-    const commandFunc = (topic: Topic, commandColor: string | undefined) => {
-      const result = topic.getModel().getBorderColor();
-      topic.setBorderColor(commandColor);
-      return result;
+    const commandFunc = (node: NodeModel, value: string | undefined) => {
+      node.setBorderColor(value);
     };
 
     const command = new GenericFunctionCommand(commandFunc, topicsIds, color);
     command.setDiscardDuplicated('borderColorCommandId');
-    this.execute(command);
+    this.execute(command, { type: 'changeBorderColorToTopic', content: topicsIds });
   }
 
   /** */
   changeBorderStyleToTopic(topicsIds: number[], style: string | undefined): void {
-    const commandFunc = (topic: Topic, commandStyle: string | undefined) => {
-      const result = topic.getBorderStyle();
-      topic.setBorderStyle(commandStyle);
-      return result;
+    const commandFunc = (node: NodeModel, value: string | undefined) => {
+      node.setBorderStyle(value);
     };
 
     const command = new GenericFunctionCommand(commandFunc, topicsIds, style);
     command.setDiscardDuplicated('borderStyleCommandId');
-    this.execute(command);
+    this.execute(command, { type: 'changeBorderStyleToTopic', content: topicsIds });
   }
 
   /** */
@@ -231,197 +198,199 @@ class StandaloneActionDispatcher extends ActionDispatcher implements ActionDispa
     $assert(topicsIds, 'topicIds can not be null');
     $assert(size, 'size can not be null');
 
-    const commandFunc = (topic: Topic, commandSize: number | undefined) => {
-      const result = topic.getModel().getFontSize();
-      topic.setFontSize(commandSize);
-
-      topic.redraw(topic.getThemeVariant(), false);
-      return result;
+    const commandFunc = (node: NodeModel, value: number) => {
+      node.setFontSize(value);
     };
 
-    const command = new GenericFunctionCommand<number | undefined>(commandFunc, topicsIds, size);
-    this.execute(command);
+    const command = new GenericFunctionCommand(commandFunc, topicsIds, size);
+    this.execute(command, { type: 'changeFontSizeToTopic', content: topicsIds });
   }
 
   changeImageEmojiCharToTopic(topicsIds: number[], imageEmojiChar: string | undefined) {
-    const commandFunc = (topic: Topic, commandImageEmojiChar: string | undefined) => {
-      const result = topic.getImageEmojiChar();
-      topic.setImageEmojiChar(commandImageEmojiChar);
-
-      return result;
+    const commandFunc = (node: NodeModel, value: string | undefined) => {
+      node.setImageEmojiChar(value);
+      // A topic has one image at most.
+      if (value) {
+        node.setImageGalleryIconName(undefined);
+      }
     };
 
     const command = new GenericFunctionCommand(commandFunc, topicsIds, imageEmojiChar);
-    this.execute(command);
+    this.execute(command, { type: 'changeImageEmojiCharToTopic', content: topicsIds });
   }
 
   changeImageGalleryIconNameToTopic(topicsIds: number[], imageGalleryIconName: string | undefined) {
-    const commandFunc = (topic: Topic, commandImageGalleryIconName: string | undefined) => {
-      const result = topic.getImageGalleryIconName();
-      topic.setImageGalleryIconName(commandImageGalleryIconName);
-
-      return result;
+    const commandFunc = (node: NodeModel, value: string | undefined) => {
+      node.setImageGalleryIconName(value);
+      // A topic has one image at most.
+      if (value) {
+        node.setImageEmojiChar(undefined);
+      }
     };
 
     const command = new GenericFunctionCommand(commandFunc, topicsIds, imageGalleryIconName);
-    this.execute(command);
+    this.execute(command, { type: 'changeImageGalleryIconNameToTopic', content: topicsIds });
   }
 
   changeShapeTypeToTopic(topicsIds: number[], shapeType: TopicShapeType | undefined) {
-    const commandFunc = (topic: Topic, commandShapeType: TopicShapeType | undefined) => {
-      const result = topic.getModel().getShapeType();
-      topic.setShapeType(commandShapeType);
-
-      return result;
+    const commandFunc = (node: NodeModel, value: TopicShapeType | undefined) => {
+      node.setShapeType(value);
     };
 
     const command = new GenericFunctionCommand(commandFunc, topicsIds, shapeType);
-    this.execute(command);
+    this.execute(command, { type: 'changeShapeTypeToTopic', content: topicsIds });
   }
 
   changeConnectionStyleToTopic(topicsIds: number[], lineType: LineType | undefined) {
-    const commandFunc = (topic: Topic, type: LineType | undefined) => {
-      const result = topic.getModel().getConnectionStyle();
-      topic.setConnectionStyle(type);
-      return result;
+    const commandFunc = (node: NodeModel, value: LineType | undefined) => {
+      node.setConnectionStyle(value);
     };
 
     const command = new GenericFunctionCommand(commandFunc, topicsIds, lineType);
-    this.execute(command);
+    this.execute(command, { type: 'changeConnectionStyleToTopic', content: topicsIds });
   }
 
   changeConnectionColorToTopic(topicsIds: number[], value: string | undefined) {
-    const commandFunc = (topic: Topic, color: string | undefined) => {
-      const result = topic.getModel().getConnectionColor();
-      topic.setConnectionColor(color);
-      return result;
+    const commandFunc = (node: NodeModel, color: string | undefined) => {
+      node.setConnectionColor(color);
     };
 
     const command = new GenericFunctionCommand(commandFunc, topicsIds, value);
-    this.execute(command);
+    this.execute(command, { type: 'changeConnectionColorToTopic', content: topicsIds });
   }
 
   changeRelationshipColor(relationships: Relationship[], value: string | undefined) {
-    const commandFunc = (relationship: Relationship, color: string | undefined) => {
-      const result: string | undefined = relationship.getModel().getStrokeColor();
-      relationship.getModel().setStrokeColor(color);
-      if (color) {
-        relationship.setStroke(color, 'solid', 1);
-      } else {
-        // Use default color when color is undefined
-        const defaultColor = Relationship.getStrokeColor();
-        relationship.setStroke(defaultColor, 'solid', 1);
-      }
-      return result;
+    const commandFunc = (relationship: RelationshipModel, color: string | undefined) => {
+      relationship.setStrokeColor(color);
     };
 
     const command = new GenericRelationshipFunctionCommand(commandFunc, relationships, value);
-    this.execute(command);
+    this.execute(command, { type: 'changeRelationshipColor', relationships: true });
   }
 
   changeRelationshipStrokeStyle(relationships: Relationship[], strokeStyle: StrokeStyle) {
-    const commandFunc = (relationship: Relationship, style: StrokeStyle) => {
-      const result: StrokeStyle = relationship.getModel().getStrokeStyle();
-      relationship.getModel().setStrokeStyle(style);
-      relationship.redraw();
-      return result;
+    const commandFunc = (relationship: RelationshipModel, style: StrokeStyle) => {
+      relationship.setStrokeStyle(style);
     };
+
     const command = new GenericRelationshipFunctionCommand(commandFunc, relationships, strokeStyle);
-    this.execute(command);
+    this.execute(command, { type: 'changeRelationshipStrokeStyle', relationships: true });
   }
 
   changeRelationshipEndArrow(relationships: Relationship[], value: boolean) {
-    const commandFunc = (relationship: Relationship, endArrow: boolean) => {
-      const result: boolean = relationship.getModel().getEndArrow();
-      relationship.getModel().setEndArrow(endArrow);
-      relationship.setShowEndArrow(endArrow);
-      return result;
+    const commandFunc = (relationship: RelationshipModel, endArrow: boolean) => {
+      relationship.setEndArrow(endArrow);
     };
+
     const command = new GenericRelationshipFunctionCommand(commandFunc, relationships, value);
-    this.execute(command);
+    this.execute(command, { type: 'changeRelationshipEndArrow', relationships: true });
   }
 
   changeRelationshipStartArrow(relationships: Relationship[], value: boolean) {
-    const commandFunc = (relationship: Relationship, startArrow: boolean) => {
-      const result: boolean = relationship.getModel().getStartArrow();
-      relationship.getModel().setStartArrow(startArrow);
-      relationship.setShowStartArrow(startArrow);
-      return result;
+    const commandFunc = (relationship: RelationshipModel, startArrow: boolean) => {
+      relationship.setStartArrow(startArrow);
     };
+
     const command = new GenericRelationshipFunctionCommand(commandFunc, relationships, value);
-    this.execute(command);
+    this.execute(command, { type: 'changeRelationshipStartArrow', relationships: true });
   }
 
   changeFontWeightToTopic(topicsIds: number[]) {
     $assert(topicsIds, 'topicsIds can not be null');
 
-    // Toggles from what the topic shows, between normal and bold; undo sets back the model value.
-    const commandFunc = (topic: Topic, value: FontWeightType | undefined | typeof TOGGLE) => {
-      const result = topic.getModel().getFontWeight();
-      const weight = topic.getFontWeight() === 'bold' ? 'normal' : 'bold';
-      topic.setFontWeight(value === TOGGLE ? weight : value);
-      topic.redraw(topic.getThemeVariant(), false);
-      return result;
+    // Toggles from what the topic shows, between normal and bold.
+    const commandFunc = (node: NodeModel, _value: undefined, shown: Topic) => {
+      node.setFontWeight(shown.getFontWeight() === 'bold' ? 'normal' : 'bold');
     };
 
-    const command = new GenericFunctionCommand<FontWeightType | undefined | typeof TOGGLE>(
-      commandFunc,
-      topicsIds,
-      TOGGLE,
-    );
-    this.execute(command);
+    const command = new GenericFunctionCommand(commandFunc, topicsIds, undefined);
+    this.execute(command, { type: 'changeFontWeightToTopic', content: topicsIds });
   }
 
   changeTheme(themeType: ThemeType): void {
     const command = new ChangeThemeCommand(themeType);
-    this.execute(command);
+    this.execute(command, { type: 'changeTheme' });
   }
 
   changeLayout(layoutType: LayoutType): void {
     const command = new ChangeLayoutCommand(layoutType);
-    this.execute(command);
+    this.execute(command, { type: 'changeLayout', everyTopic: 'order' });
   }
 
   /** */
   shrinkBranch(topicsIds: number[], collapse: boolean) {
     $assert(topicsIds, 'topicsIds can not be null');
 
-    const commandFunc = (topic: Topic, isShrink: boolean) => {
-      // Collapse/expand all also hits branches already in that state: undo must leave them as they were.
-      const result = topic.getModel().areChildrenShrunken();
-      topic.setChildrenShrunken(isShrink);
-      return result;
-    };
-
-    const command = new GenericFunctionCommand(commandFunc, topicsIds, collapse);
-    this.execute(command);
+    const command = new ShrinkBranchCommand(topicsIds, collapse);
+    this.execute(command, { type: 'shrinkBranch', collapsed: topicsIds });
   }
 
   addFeatureToTopic(topicId: number[], featureType: FeatureType, attributes: FeatureAttributes) {
     const command = new AddFeatureToTopicCommand(topicId, featureType, attributes);
-    this.execute(command);
+    this.execute(command, { type: 'addFeatureToTopic', content: topicId });
   }
 
   /** */
   changeFeatureToTopic(topicId: number, featureId: number, attributes: FeatureAttributes) {
     const command = new ChangeFeatureToTopicCommand(topicId, featureId, attributes);
-    this.execute(command);
+    this.execute(command, { type: 'changeFeatureToTopic', content: [topicId] });
   }
 
   /** */
   removeFeatureFromTopic(topicId: number, featureId: number) {
     const command = new RemoveFeatureFromTopicCommand(topicId, featureId);
-    this.execute(command);
+    this.execute(command, { type: 'removeFeatureFromTopic', content: [topicId] });
+  }
+
+  /** */
+  changeTaskToTopic(topicsIds: number[], change: TaskChange | undefined) {
+    const commandFunc = (node: NodeModel, value: TaskChange | undefined) => {
+      const [own] = node.findFeatureByType('task');
+      const current = own?.getState();
+      const task = value && {
+        progress: value.progress ?? current?.progress ?? NOT_STARTED,
+        priority: 'priority' in value ? value.priority : current?.priority,
+        dueDate: 'dueDate' in value ? value.dueDate : current?.dueDate,
+      };
+      // Clearing the last thing a topic with task subtopics was given leaves nothing of its own.
+      const isEmpty =
+        task?.progress === NOT_STARTED &&
+        task.priority === undefined &&
+        task.dueDate === undefined &&
+        value?.progress === undefined &&
+        taskProgressOf(node)?.derived;
+      const next = task && !isEmpty ? new TaskModel() : undefined;
+      if (next && task) {
+        next.setState(task);
+      }
+      if (own && next) {
+        node.replaceFeature(own, next);
+      } else if (own) {
+        node.removeFeature(own);
+      } else if (next) {
+        node.addFeature(next);
+      }
+    };
+
+    const command = new GenericFunctionCommand(commandFunc, topicsIds, change);
+    this.execute(command, { type: 'changeTaskToTopic', content: topicsIds });
   }
 
   changeCanvasStyle(style: CanvasStyleType | undefined): void {
     const command = new ChangeCanvasStyleCommand(style);
-    this.execute(command);
+    this.execute(command, { type: 'changeCanvasStyle' });
   }
 
-  /** */
-  execute(command: Command) {
-    this._actionRunner.execute(command);
+  /** @param scope what it changes. It waits for whoever else is working there. */
+  execute(command: Command, scope: ChangeScope) {
+    const { designer } = this.getCommandContext();
+    const locks = designer.getLocks();
+    const lock = locks.length > 0 && lockOfChange(locks, scope, designer.getMindmap());
+    if (lock) {
+      designer.notifyLock(lock);
+      return;
+    }
+    this._actionRunner.execute(command, scope);
   }
 }
 

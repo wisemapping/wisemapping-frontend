@@ -263,12 +263,6 @@
       "value": "Print"
     }
   ],
-  "action.publish": [
-    {
-      "type": 0,
-      "value": "Publish"
-    }
-  ],
   "action.rename": [
     {
       "type": 0,
@@ -923,16 +917,306 @@
       "value": "All"
     }
   ],
-  "admin.lock-status": [
+  "admin.jobs.all": [
     {
       "type": 0,
-      "value": "Lock Status"
+      "value": "All jobs"
     }
   ],
-  "admin.locked": [
+  "admin.jobs.confirm.title": [
     {
       "type": 0,
-      "value": "Locked"
+      "value": "Run this job now?"
+    }
+  ],
+  "admin.jobs.description.history-cleanup": [
+    {
+      "type": 0,
+      "value": "Deletes old versions from the history of the maps."
+    }
+  ],
+  "admin.jobs.description.inactive-mindmap-migration": [
+    {
+      "type": 0,
+      "value": "Moves the maps of the accounts suspended for inactivity to the archive."
+    }
+  ],
+  "admin.jobs.description.inactive-user-suspension": [
+    {
+      "type": 0,
+      "value": "Suspends the accounts not used for years."
+    }
+  ],
+  "admin.jobs.description.spam-detection": [
+    {
+      "type": 0,
+      "value": "Checks the public maps not checked yet and marks the ones that are spam."
+    }
+  ],
+  "admin.jobs.description.spam-user-suspension": [
+    {
+      "type": 0,
+      "value": "Suspends the recent accounts with several spam maps, or with mostly spam among their public ones."
+    }
+  ],
+  "admin.jobs.disabled": [
+    {
+      "type": 0,
+      "value": "Disabled"
+    }
+  ],
+  "admin.jobs.error": [
+    {
+      "type": 0,
+      "value": "Failed to load the jobs"
+    }
+  ],
+  "admin.jobs.history": [
+    {
+      "type": 0,
+      "value": "Run history"
+    }
+  ],
+  "admin.jobs.name.history-cleanup": [
+    {
+      "type": 0,
+      "value": "History cleanup"
+    }
+  ],
+  "admin.jobs.name.inactive-mindmap-migration": [
+    {
+      "type": 0,
+      "value": "Archive of inactive maps"
+    }
+  ],
+  "admin.jobs.name.inactive-user-suspension": [
+    {
+      "type": 0,
+      "value": "Suspension of inactive accounts"
+    }
+  ],
+  "admin.jobs.name.spam-detection": [
+    {
+      "type": 0,
+      "value": "Spam detection"
+    }
+  ],
+  "admin.jobs.name.spam-user-suspension": [
+    {
+      "type": 0,
+      "value": "Suspension of spam accounts"
+    }
+  ],
+  "admin.jobs.never": [
+    {
+      "type": 0,
+      "value": "Never"
+    }
+  ],
+  "admin.jobs.no-runs": [
+    {
+      "type": 0,
+      "value": "No runs yet"
+    }
+  ],
+  "admin.jobs.result.history-cleanup": [
+    {
+      "type": 0,
+      "value": "Versions deleted: "
+    },
+    {
+      "type": 1,
+      "value": "changed"
+    }
+  ],
+  "admin.jobs.result.inactive-mindmap-migration": [
+    {
+      "type": 0,
+      "value": "Maps archived: "
+    },
+    {
+      "type": 1,
+      "value": "changed"
+    },
+    {
+      "type": 0,
+      "value": ". Accounts checked: "
+    },
+    {
+      "type": 1,
+      "value": "processed"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "admin.jobs.result.inactive-user-suspension": [
+    {
+      "type": 0,
+      "value": "Accounts suspended: "
+    },
+    {
+      "type": 1,
+      "value": "changed"
+    },
+    {
+      "type": 0,
+      "value": ". Accounts checked: "
+    },
+    {
+      "type": 1,
+      "value": "processed"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "admin.jobs.result.spam-detection": [
+    {
+      "type": 0,
+      "value": "Marked as spam: "
+    },
+    {
+      "type": 1,
+      "value": "changed"
+    },
+    {
+      "type": 0,
+      "value": ". Maps checked: "
+    },
+    {
+      "type": 1,
+      "value": "processed"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "admin.jobs.result.spam-user-suspension": [
+    {
+      "type": 0,
+      "value": "Accounts suspended: "
+    },
+    {
+      "type": 1,
+      "value": "changed"
+    }
+  ],
+  "admin.jobs.run-now": [
+    {
+      "type": 0,
+      "value": "Run now"
+    }
+  ],
+  "admin.jobs.start-error": [
+    {
+      "type": 0,
+      "value": "The job was not started. It may be running already."
+    }
+  ],
+  "admin.jobs.status.failed": [
+    {
+      "type": 0,
+      "value": "Failed"
+    }
+  ],
+  "admin.jobs.status.interrupted": [
+    {
+      "type": 0,
+      "value": "Interrupted"
+    }
+  ],
+  "admin.jobs.status.queued": [
+    {
+      "type": 0,
+      "value": "Waiting"
+    }
+  ],
+  "admin.jobs.status.running": [
+    {
+      "type": 0,
+      "value": "Running"
+    }
+  ],
+  "admin.jobs.status.succeeded": [
+    {
+      "type": 0,
+      "value": "Finished"
+    }
+  ],
+  "admin.jobs.table.duration": [
+    {
+      "type": 0,
+      "value": "Duration"
+    }
+  ],
+  "admin.jobs.table.job": [
+    {
+      "type": 0,
+      "value": "Job"
+    }
+  ],
+  "admin.jobs.table.last-run": [
+    {
+      "type": 0,
+      "value": "Last run"
+    }
+  ],
+  "admin.jobs.table.next-run": [
+    {
+      "type": 0,
+      "value": "Next run"
+    }
+  ],
+  "admin.jobs.table.result": [
+    {
+      "type": 0,
+      "value": "Result"
+    }
+  ],
+  "admin.jobs.table.started": [
+    {
+      "type": 0,
+      "value": "Started"
+    }
+  ],
+  "admin.jobs.table.status": [
+    {
+      "type": 0,
+      "value": "Status"
+    }
+  ],
+  "admin.jobs.table.trigger": [
+    {
+      "type": 0,
+      "value": "Started by"
+    }
+  ],
+  "admin.jobs.title": [
+    {
+      "type": 0,
+      "value": "Scheduled Jobs"
+    }
+  ],
+  "admin.jobs.trigger.manual": [
+    {
+      "type": 0,
+      "value": "Administrator"
+    }
+  ],
+  "admin.jobs.trigger.schedule": [
+    {
+      "type": 0,
+      "value": "Schedule"
+    }
+  ],
+  "admin.jobs.trigger.startup": [
+    {
+      "type": 0,
+      "value": "Server start"
     }
   ],
   "admin.maps.clean-tooltip": [
@@ -1033,26 +1317,6 @@
     {
       "type": 0,
       "value": "Spam"
-    }
-  ],
-  "admin.maps.locked-by": [
-    {
-      "type": 0,
-      "value": "Locked by "
-    },
-    {
-      "type": 1,
-      "value": "user"
-    }
-  ],
-  "admin.maps.locked-tooltip": [
-    {
-      "type": 0,
-      "value": "Currently being edited by "
-    },
-    {
-      "type": 1,
-      "value": "user"
     }
   ],
   "admin.maps.mark-as-not-spam": [
@@ -1275,18 +1539,6 @@
       "value": "Title"
     }
   ],
-  "admin.maps.unknown-user": [
-    {
-      "type": 0,
-      "value": "unknown user"
-    }
-  ],
-  "admin.maps.unlocked-tooltip": [
-    {
-      "type": 0,
-      "value": "Not currently being edited"
-    }
-  ],
   "admin.maps.view-xml": [
     {
       "type": 0,
@@ -1355,6 +1607,12 @@
     {
       "type": 0,
       "value": "Accounts"
+    }
+  ],
+  "admin.menu.jobs": [
+    {
+      "type": 0,
+      "value": "Jobs"
     }
   ],
   "admin.menu.maps": [
@@ -1833,12 +2091,6 @@
       "value": "System Information"
     }
   ],
-  "admin.unlocked": [
-    {
-      "type": 0,
-      "value": "Unlocked"
-    }
-  ],
   "admin.unsuspend-user": [
     {
       "type": 0,
@@ -2279,6 +2531,12 @@
       "value": "Duplicate"
     }
   ],
+  "editor.leaving": [
+    {
+      "type": 0,
+      "value": "Saving your last changes…"
+    }
+  ],
   "error.contact-support": [
     {
       "type": 0,
@@ -2379,10 +2637,22 @@
       "value": "Your current session has expired. Please, sign in and try again."
     }
   ],
+  "expired.new-tab": [
+    {
+      "type": 0,
+      "value": "Sign in in a new tab"
+    }
+  ],
   "expired.title": [
     {
       "type": 0,
       "value": "Your session has expired"
+    }
+  ],
+  "expired.unsaved": [
+    {
+      "type": 0,
+      "value": "Your last changes are only on this page: keep it open. Sign in in another tab and come back here, and they will be saved."
     }
   ],
   "export.desc": [
@@ -2601,6 +2871,18 @@
     {
       "type": 0,
       "value": "Support"
+    }
+  ],
+  "help.take-tour": [
+    {
+      "type": 0,
+      "value": "Take the tour"
+    }
+  ],
+  "help.video-tutorial": [
+    {
+      "type": 0,
+      "value": "Video tutorial"
     }
   ],
   "history.no-changes": [
@@ -2959,6 +3241,104 @@
       "value": "Add label to selected"
     }
   ],
+  "maps-tour.close": [
+    {
+      "type": 0,
+      "value": "Close the tour"
+    }
+  ],
+  "maps-tour.create.description": [
+    {
+      "type": 0,
+      "value": "Start a new mind map here. Give it a name, and it opens in the editor."
+    }
+  ],
+  "maps-tour.create.title": [
+    {
+      "type": 0,
+      "value": "Create a map"
+    }
+  ],
+  "maps-tour.done": [
+    {
+      "type": 0,
+      "value": "Done"
+    }
+  ],
+  "maps-tour.filters.description": [
+    {
+      "type": 0,
+      "value": "Show only your own maps, your starred ones, those shared with you or the public ones, and organise them with labels."
+    }
+  ],
+  "maps-tour.filters.title": [
+    {
+      "type": 0,
+      "value": "Find your maps"
+    }
+  ],
+  "maps-tour.help.description": [
+    {
+      "type": 0,
+      "value": "Find support here, and take this tour again whenever you like."
+    }
+  ],
+  "maps-tour.help.title": [
+    {
+      "type": 0,
+      "value": "Need help?"
+    }
+  ],
+  "maps-tour.import.description": [
+    {
+      "type": 0,
+      "value": "Bring in maps made with other tools, such as FreeMind, MindManager, XMind or OPML outlines."
+    }
+  ],
+  "maps-tour.import.title": [
+    {
+      "type": 0,
+      "value": "Import your maps"
+    }
+  ],
+  "maps-tour.list.description": [
+    {
+      "type": 0,
+      "value": "Your maps are listed here. Open one to edit it, or use its menu to share, duplicate, label or export it."
+    }
+  ],
+  "maps-tour.list.title": [
+    {
+      "type": 0,
+      "value": "Your maps"
+    }
+  ],
+  "maps-tour.next": [
+    {
+      "type": 0,
+      "value": "Next"
+    }
+  ],
+  "maps-tour.previous": [
+    {
+      "type": 0,
+      "value": "Back"
+    }
+  ],
+  "maps-tour.progress": [
+    {
+      "type": 1,
+      "value": "current"
+    },
+    {
+      "type": 0,
+      "value": " of "
+    },
+    {
+      "type": 1,
+      "value": "total"
+    }
+  ],
   "maps.auth-required-default-message": [
     {
       "type": 0,
@@ -3205,54 +3585,6 @@
     {
       "type": 0,
       "value": "The sign-in response did not include a code or a token."
-    }
-  ],
-  "publish.checkbox": [
-    {
-      "type": 0,
-      "value": "Enable public sharing"
-    }
-  ],
-  "publish.copied": [
-    {
-      "type": 0,
-      "value": "Copied to clipboard!"
-    }
-  ],
-  "publish.description": [
-    {
-      "type": 0,
-      "value": "Make your map public. Anyone with the link can view it."
-    }
-  ],
-  "publish.embedded": [
-    {
-      "type": 0,
-      "value": "Embedded"
-    }
-  ],
-  "publish.embedded-msg": [
-    {
-      "type": 0,
-      "value": "Click the code below to copy it to your clipboard:"
-    }
-  ],
-  "publish.public-url": [
-    {
-      "type": 0,
-      "value": "Public URL"
-    }
-  ],
-  "publish.public-url-msg": [
-    {
-      "type": 0,
-      "value": "Click the link below to copy it to your clipboard:"
-    }
-  ],
-  "publish.title": [
-    {
-      "type": 0,
-      "value": "Publish"
     }
   ],
   "registation.success-title": [
@@ -3683,6 +4015,36 @@
       "value": "Set a new password for your WiseMapping account."
     }
   ],
+  "share.access-link": [
+    {
+      "type": 0,
+      "value": "Anyone with the link"
+    }
+  ],
+  "share.access-link-help": [
+    {
+      "type": 0,
+      "value": "Anyone who has the link can view the map, without signing in."
+    }
+  ],
+  "share.access-restricted": [
+    {
+      "type": 0,
+      "value": "Restricted"
+    }
+  ],
+  "share.access-restricted-help": [
+    {
+      "type": 0,
+      "value": "Only the people with access can open the map."
+    }
+  ],
+  "share.access-title": [
+    {
+      "type": 0,
+      "value": "General access"
+    }
+  ],
   "share.add-button": [
     {
       "type": 0,
@@ -3707,6 +4069,12 @@
       "value": "Can edit"
     }
   ],
+  "share.copied": [
+    {
+      "type": 0,
+      "value": "Copied to clipboard!"
+    }
+  ],
   "share.delete": [
     {
       "type": 0,
@@ -3729,6 +4097,30 @@
     {
       "type": 0,
       "value": "Add people by email, separated by commas"
+    }
+  ],
+  "share.embed": [
+    {
+      "type": 0,
+      "value": "Embed"
+    }
+  ],
+  "share.embed-msg": [
+    {
+      "type": 0,
+      "value": "Click the code below to copy it to your clipboard:"
+    }
+  ],
+  "share.link": [
+    {
+      "type": 0,
+      "value": "Link"
+    }
+  ],
+  "share.link-msg": [
+    {
+      "type": 0,
+      "value": "Click the link below to copy it to your clipboard:"
     }
   ],
   "share.message": [
@@ -3765,6 +4157,198 @@
     {
       "type": 0,
       "value": "Title is required"
+    }
+  ],
+  "welcome-map.anyone": [
+    {
+      "type": 0,
+      "value": "Let anyone with the link view it"
+    }
+  ],
+  "welcome-map.center": [
+    {
+      "type": 0,
+      "value": "Welcome to WiseMapping"
+    }
+  ],
+  "welcome-map.child": [
+    {
+      "type": 0,
+      "value": "Press Tab to add a topic under it"
+    }
+  ],
+  "welcome-map.colors": [
+    {
+      "type": 0,
+      "value": "Themes, colors and shapes"
+    }
+  ],
+  "welcome-map.drag": [
+    {
+      "type": 0,
+      "value": "Drag a topic to move it"
+    }
+  ],
+  "welcome-map.edit": [
+    {
+      "type": 0,
+      "value": "Double-click a topic to edit it"
+    }
+  ],
+  "welcome-map.embed": [
+    {
+      "type": 0,
+      "value": "Embed it in your website"
+    }
+  ],
+  "welcome-map.export": [
+    {
+      "type": 0,
+      "value": "Export to PDF, image or Markdown"
+    }
+  ],
+  "welcome-map.files": [
+    {
+      "type": 0,
+      "value": "Bring it in, take it out"
+    }
+  ],
+  "welcome-map.find": [
+    {
+      "type": 0,
+      "value": "Find any topic (Ctrl/⌘ + F)"
+    }
+  ],
+  "welcome-map.history": [
+    {
+      "type": 0,
+      "value": "Go back to an earlier version"
+    }
+  ],
+  "welcome-map.icons": [
+    {
+      "type": 0,
+      "value": "Icons and emojis"
+    }
+  ],
+  "welcome-map.import": [
+    {
+      "type": 0,
+      "value": "Import from XMind, FreeMind or MindManager"
+    }
+  ],
+  "welcome-map.invite": [
+    {
+      "type": 0,
+      "value": "Invite people to edit with you, live"
+    }
+  ],
+  "welcome-map.layout": [
+    {
+      "type": 0,
+      "value": "Map, tree or list layout"
+    }
+  ],
+  "welcome-map.link": [
+    {
+      "type": 0,
+      "value": "Link web pages and other maps"
+    }
+  ],
+  "welcome-map.note": [
+    {
+      "type": 0,
+      "value": "Add notes"
+    }
+  ],
+  "welcome-map.note-format": [
+    {
+      "type": 0,
+      "value": "Bold, italic and lists"
+    }
+  ],
+  "welcome-map.note-links": [
+    {
+      "type": 0,
+      "value": "Links to web pages"
+    }
+  ],
+  "welcome-map.note-text": [
+    {
+      "type": 0,
+      "value": "Keep the details in a note, so the map stays easy to read. A note can have:"
+    }
+  ],
+  "welcome-map.open": [
+    {
+      "type": 0,
+      "value": "Open your first map"
+    }
+  ],
+  "welcome-map.outline": [
+    {
+      "type": 0,
+      "value": "Edit it as an outline (Ctrl/⌘ + O)"
+    }
+  ],
+  "welcome-map.plan": [
+    {
+      "type": 0,
+      "value": "Plan your work"
+    }
+  ],
+  "welcome-map.present": [
+    {
+      "type": 0,
+      "value": "Present it in full screen"
+    }
+  ],
+  "welcome-map.priority": [
+    {
+      "type": 0,
+      "value": "Set a priority and a due date"
+    }
+  ],
+  "welcome-map.progress": [
+    {
+      "type": 0,
+      "value": "See the progress of a whole branch"
+    }
+  ],
+  "welcome-map.share": [
+    {
+      "type": 0,
+      "value": "Work together"
+    }
+  ],
+  "welcome-map.sibling": [
+    {
+      "type": 0,
+      "value": "Press Enter to add a topic beside it"
+    }
+  ],
+  "welcome-map.start": [
+    {
+      "type": 0,
+      "value": "Start here"
+    }
+  ],
+  "welcome-map.style": [
+    {
+      "type": 0,
+      "value": "Make it yours"
+    }
+  ],
+  "welcome-map.tasks": [
+    {
+      "type": 0,
+      "value": "Turn topics into tasks"
+    }
+  ],
+  "welcome-map.view": [
+    {
+      "type": 0,
+      "value": "See it your way"
     }
   ]
 }

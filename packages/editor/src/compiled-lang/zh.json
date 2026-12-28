@@ -41,6 +41,12 @@
       "value": "分享"
     }
   ],
+  "appbar.title-not-renamed": [
+    {
+      "type": 0,
+      "value": "无法重命名脑图。请稍后重试。"
+    }
+  ],
   "appbar.title-renamed": [
     {
       "type": 0,
@@ -77,12 +83,6 @@
       "value": "打印"
     }
   ],
-  "appbar.tooltip-publish": [
-    {
-      "type": 0,
-      "value": "发布"
-    }
-  ],
   "appbar.tooltip-redo": [
     {
       "type": 0,
@@ -93,12 +93,6 @@
     {
       "type": 0,
       "value": "重命名"
-    }
-  ],
-  "appbar.tooltip-save": [
-    {
-      "type": 0,
-      "value": "保存"
     }
   ],
   "appbar.tooltip-shared": [
@@ -227,6 +221,208 @@
       "value": "网格颜色"
     }
   ],
+  "collaboration.became-editor": [
+    {
+      "type": 0,
+      "value": "没有其他人在编辑，您现在可以编辑此脑图。"
+    }
+  ],
+  "collaboration.change-not-allowed": [
+    {
+      "type": 0,
+      "value": "您最近的更改已撤销：导图中不允许包含该内容。"
+    }
+  ],
+  "collaboration.change-not-permitted": [
+    {
+      "type": 0,
+      "value": "您最近的更改已撤销：您已无法编辑此导图。"
+    }
+  ],
+  "collaboration.change-too-large": [
+    {
+      "type": 0,
+      "value": "您最近的更改已撤销：其他人打开此导图时，该更改过大。"
+    }
+  ],
+  "collaboration.change-undone": [
+    {
+      "type": 0,
+      "value": "您最近的更改已撤销：其他人正在更改导图的同一部分。"
+    }
+  ],
+  "collaboration.editing": [
+    {
+      "type": 0,
+      "value": "正在编辑"
+    }
+  ],
+  "collaboration.is-editing-view": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " 正在编辑。更改会即时显示在这里。"
+    }
+  ],
+  "collaboration.is-editing-wait": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " 正在编辑。同一时间只能有一人编辑，对方离开后您即可编辑。"
+    }
+  ],
+  "collaboration.joined": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " 已加入"
+    }
+  ],
+  "collaboration.joined-together": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " 人已加入"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "collaboration.left": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " 已离开"
+    }
+  ],
+  "collaboration.left-together": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " 人已离开"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "collaboration.left-wait": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " 已离开。如果对方没有回来，您几秒后即可编辑。"
+    }
+  ],
+  "collaboration.load-latest": [
+    {
+      "type": 0,
+      "value": "加载最新版本"
+    }
+  ],
+  "collaboration.nobody": [
+    {
+      "type": 0,
+      "value": "没有人在编辑"
+    }
+  ],
+  "collaboration.outdated": [
+    {
+      "type": 0,
+      "value": "其他人更改了导图。您最近的更改未保存。"
+    }
+  ],
+  "collaboration.outdated-by": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " 正在编辑。您最近的更改未保存。"
+    }
+  ],
+  "collaboration.outdated-viewer": [
+    {
+      "type": 0,
+      "value": "您现在只能查看此脑图。您最近的更改未保存。"
+    }
+  ],
+  "collaboration.people": [
+    {
+      "type": 0,
+      "value": "此导图中的人员"
+    }
+  ],
+  "collaboration.show-everybody": [
+    {
+      "type": 0,
+      "value": "显示所有人"
+    }
+  ],
+  "collaboration.start-editing": [
+    {
+      "type": 0,
+      "value": "开始编辑"
+    }
+  ],
+  "collaboration.viewing": [
+    {
+      "type": 0,
+      "value": "正在查看"
+    }
+  ],
+  "collaboration.viewing-shared": [
+    {
+      "type": 0,
+      "value": "您可以查看此导图。更改会实时显示在这里。"
+    }
+  ],
+  "collaboration.you": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "（您）"
+    }
+  ],
   "color-picker.color": [
     {
       "type": 0,
@@ -323,6 +519,12 @@
       "value": "关系样式"
     }
   ],
+  "editor-panel.tooltip-task": [
+    {
+      "type": 0,
+      "value": "任务"
+    }
+  ],
   "editor-panel.tooltip-topic-font-style": [
     {
       "type": 0,
@@ -333,6 +535,128 @@
     {
       "type": 0,
       "value": "主题和连接样式"
+    }
+  ],
+  "editor-tour.add-topics.description": [
+    {
+      "type": 0,
+      "value": "选中一个主题后，按 Tab 添加子主题，按 Enter 添加同级主题。使用方向键在主题之间移动，拖动主题即可移动它。"
+    }
+  ],
+  "editor-tour.add-topics.title": [
+    {
+      "type": 0,
+      "value": "添加您的想法"
+    }
+  ],
+  "editor-tour.central-topic.description": [
+    {
+      "type": 0,
+      "value": "每张导图都从这个主题展开。选中它并直接输入即可重命名，或双击来编辑文字。"
+    }
+  ],
+  "editor-tour.central-topic.title": [
+    {
+      "type": 0,
+      "value": "您的中心想法"
+    }
+  ],
+  "editor-tour.close": [
+    {
+      "type": 0,
+      "value": "关闭导览"
+    }
+  ],
+  "editor-tour.done": [
+    {
+      "type": 0,
+      "value": "完成"
+    }
+  ],
+  "editor-tour.export.description": [
+    {
+      "type": 0,
+      "value": "将导图下载为图片或 PDF、文本或 Markdown 文档，或其他思维导图工具可以打开的格式。"
+    }
+  ],
+  "editor-tour.export.title": [
+    {
+      "type": 0,
+      "value": "导出您的导图"
+    }
+  ],
+  "editor-tour.formatting.description": [
+    {
+      "type": 0,
+      "value": "更改所选主题的颜色、形状和字体，并添加图标、图片、笔记、链接和关系。"
+    }
+  ],
+  "editor-tour.formatting.title": [
+    {
+      "type": 0,
+      "value": "设置主题样式"
+    }
+  ],
+  "editor-tour.layout.description": [
+    {
+      "type": 0,
+      "value": "将导图显示为心智图、树形或列表。您可以随时切换，主题保持不变。"
+    }
+  ],
+  "editor-tour.layout.title": [
+    {
+      "type": 0,
+      "value": "选择布局"
+    }
+  ],
+  "editor-tour.next": [
+    {
+      "type": 0,
+      "value": "下一步"
+    }
+  ],
+  "editor-tour.previous": [
+    {
+      "type": 0,
+      "value": "上一步"
+    }
+  ],
+  "editor-tour.progress": [
+    {
+      "type": 1,
+      "value": "current"
+    },
+    {
+      "type": 0,
+      "value": " / "
+    },
+    {
+      "type": 1,
+      "value": "total"
+    }
+  ],
+  "editor-tour.share.description": [
+    {
+      "type": 0,
+      "value": "邀请他人查看或编辑您的导图，或让任何拥有链接的人查看。旁边的按钮还可以打印导图。"
+    }
+  ],
+  "editor-tour.share.title": [
+    {
+      "type": 0,
+      "value": "分享您的导图"
+    }
+  ],
+  "editor-tour.visualization.description": [
+    {
+      "type": 0,
+      "value": "缩放、查找主题、展开或折叠分支，并以幻灯片形式演示导图。键盘按钮列出了所有快捷键。"
+    }
+  ],
+  "editor-tour.visualization.title": [
+    {
+      "type": 0,
+      "value": "浏览您的导图"
     }
   ],
   "editor.edit-description-mobile": [
@@ -713,6 +1037,88 @@
       "value": "地址无效"
     }
   ],
+  "link.kind-map": [
+    {
+      "type": 0,
+      "value": "思维导图"
+    }
+  ],
+  "link.kind-url": [
+    {
+      "type": 0,
+      "value": "网址"
+    }
+  ],
+  "link.kinds": [
+    {
+      "type": 0,
+      "value": "链接到"
+    }
+  ],
+  "link.maps-failed": [
+    {
+      "type": 0,
+      "value": "无法加载您的思维导图。请稍后重试。"
+    }
+  ],
+  "link.maps-list": [
+    {
+      "type": 0,
+      "value": "您的思维导图"
+    }
+  ],
+  "link.maps-loading": [
+    {
+      "type": 0,
+      "value": "正在加载您的思维导图"
+    }
+  ],
+  "link.maps-more": [
+    {
+      "type": 0,
+      "value": "显示 "
+    },
+    {
+      "type": 1,
+      "value": "count"
+    },
+    {
+      "type": 0,
+      "value": " / "
+    },
+    {
+      "type": 1,
+      "value": "total"
+    },
+    {
+      "type": 0,
+      "value": "。搜索以查找其余导图。"
+    }
+  ],
+  "link.maps-no-match": [
+    {
+      "type": 0,
+      "value": "没有标题匹配的思维导图。"
+    }
+  ],
+  "link.maps-none": [
+    {
+      "type": 0,
+      "value": "您没有其他可链接的思维导图。"
+    }
+  ],
+  "link.maps-search": [
+    {
+      "type": 0,
+      "value": "搜索您的思维导图"
+    }
+  ],
+  "link.open-map": [
+    {
+      "type": 0,
+      "value": "在新标签页中打开链接的思维导图"
+    }
+  ],
   "link.placeholder": [
     {
       "type": 0,
@@ -741,6 +1147,16 @@
       "value": "折叠"
     }
   ],
+  "outline-editor.due": [
+    {
+      "type": 0,
+      "value": "截止日期："
+    },
+    {
+      "type": 1,
+      "value": "date"
+    }
+  ],
   "outline-editor.expand": [
     {
       "type": 0,
@@ -757,6 +1173,12 @@
     {
       "type": 0,
       "value": "有链接"
+    }
+  ],
+  "outline-editor.has-map-link": [
+    {
+      "type": 0,
+      "value": "有指向思维导图的链接"
     }
   ],
   "outline-editor.hint-enter": [
@@ -831,6 +1253,16 @@
     {
       "type": 0,
       "value": "打开笔记"
+    }
+  ],
+  "outline-editor.overdue": [
+    {
+      "type": 0,
+      "value": "已逾期："
+    },
+    {
+      "type": 1,
+      "value": "date"
     }
   ],
   "outline-editor.placeholder": [
@@ -1037,6 +1469,52 @@
     {
       "type": 0,
       "value": "下划线"
+    }
+  ],
+  "save-status.automatic": [
+    {
+      "type": 0,
+      "value": "更改会自动保存"
+    }
+  ],
+  "save-status.failed": [
+    {
+      "type": 0,
+      "value": "未保存，正在重试"
+    }
+  ],
+  "save-status.keep-open": [
+    {
+      "type": 0,
+      "value": "您最近的更改仅在此页面上，请不要关闭。"
+    }
+  ],
+  "save-status.refused": [
+    {
+      "type": 0,
+      "value": "无法保存导图："
+    },
+    {
+      "type": 1,
+      "value": "reason"
+    }
+  ],
+  "save-status.saved": [
+    {
+      "type": 0,
+      "value": "已保存"
+    }
+  ],
+  "save-status.saving": [
+    {
+      "type": 0,
+      "value": "正在保存…"
+    }
+  ],
+  "save-status.stopped": [
+    {
+      "type": 0,
+      "value": "未保存"
     }
   ],
   "shortcut-help-pane.action": [
@@ -1381,12 +1859,6 @@
       "value": "重做编辑"
     }
   ],
-  "shortcut-help-pane.save-changes": [
-    {
-      "type": 0,
-      "value": "保存更改"
-    }
-  ],
   "shortcut-help-pane.select-all-topics": [
     {
       "type": 0,
@@ -1403,6 +1875,12 @@
     {
       "type": 0,
       "value": "鼠标点击"
+    }
+  ],
+  "shortcut-help-pane.toggle-task": [
+    {
+      "type": 0,
+      "value": "将主题设为任务，或取消任务"
     }
   ],
   "shortcut-help-pane.undo": [
@@ -1433,6 +1911,52 @@
     {
       "type": 0,
       "value": "用滚轮放大或缩小"
+    }
+  ],
+  "task-editor.close": [
+    {
+      "type": 0,
+      "value": "关闭"
+    }
+  ],
+  "task-editor.derived": [
+    {
+      "type": 0,
+      "value": "其进度由子主题计算得出。"
+    }
+  ],
+  "task-editor.due-date": [
+    {
+      "type": 0,
+      "value": "截止日期"
+    }
+  ],
+  "task-editor.is-task": [
+    {
+      "type": 0,
+      "value": "任务"
+    }
+  ],
+  "task-editor.priority": [
+    {
+      "type": 0,
+      "value": "优先级"
+    }
+  ],
+  "task-editor.priority-value": [
+    {
+      "type": 0,
+      "value": "优先级 "
+    },
+    {
+      "type": 1,
+      "value": "value"
+    }
+  ],
+  "task-editor.progress": [
+    {
+      "type": 0,
+      "value": "进度"
     }
   ],
   "theme-editor.accept": [
@@ -1773,6 +2297,12 @@
       "value": "在导图中查找"
     }
   ],
+  "visualization-toolbar.tooltip-hide-completed": [
+    {
+      "type": 0,
+      "value": "隐藏已完成的主题"
+    }
+  ],
   "visualization-toolbar.tooltip-keyboard": [
     {
       "type": 0,
@@ -1783,6 +2313,12 @@
     {
       "type": 0,
       "value": "演示"
+    }
+  ],
+  "visualization-toolbar.tooltip-show-completed": [
+    {
+      "type": 0,
+      "value": "显示已完成的主题"
     }
   ],
   "visualization-toolbar.tooltip-switch-to-dark": [

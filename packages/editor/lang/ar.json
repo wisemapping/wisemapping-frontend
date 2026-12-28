@@ -26,14 +26,8 @@
   "appbar.tooltip-print": {
     "defaultMessage": "طباعة"
   },
-  "appbar.tooltip-publish": {
-    "defaultMessage": "نشر"
-  },
   "appbar.tooltip-redo": {
     "defaultMessage": "إعادة"
-  },
-  "appbar.tooltip-save": {
-    "defaultMessage": "حفظ"
   },
   "appbar.tooltip-shared": {
     "defaultMessage": "المشاركة للتعاون"
@@ -76,6 +70,63 @@
   },
   "editor-panel.font-family-mixed": {
     "defaultMessage": "مختلط"
+  },
+  "editor-tour.add-topics.description": {
+    "defaultMessage": "مع تحديد موضوع، اضغط Tab لإضافة موضوع فرعي وEnter لإضافة موضوع شقيق. استخدم مفاتيح الأسهم للتنقل بين المواضيع، واسحب أي موضوع لنقله."
+  },
+  "editor-tour.add-topics.title": {
+    "defaultMessage": "أضف أفكارك"
+  },
+  "editor-tour.central-topic.description": {
+    "defaultMessage": "تنمو كل خريطة من هذا الموضوع. حدّده وابدأ الكتابة لإعادة تسميته، أو انقر نقرًا مزدوجًا لتحرير نصه."
+  },
+  "editor-tour.central-topic.title": {
+    "defaultMessage": "فكرتك المركزية"
+  },
+  "editor-tour.close": {
+    "defaultMessage": "إغلاق الجولة"
+  },
+  "editor-tour.done": {
+    "defaultMessage": "تم"
+  },
+  "editor-tour.export.description": {
+    "defaultMessage": "نزّل خريطتك كصورة أو ملف PDF، أو كمستند نصي أو Markdown، أو بتنسيق تفتحه أدوات الخرائط الذهنية الأخرى."
+  },
+  "editor-tour.export.title": {
+    "defaultMessage": "صدّر خريطتك"
+  },
+  "editor-tour.formatting.description": {
+    "defaultMessage": "غيّر لون المواضيع المحددة وشكلها وخطها، وأضف الأيقونات والصور والملاحظات والروابط والعلاقات."
+  },
+  "editor-tour.formatting.title": {
+    "defaultMessage": "نسّق مواضيعك"
+  },
+  "editor-tour.layout.description": {
+    "defaultMessage": "اعرض خريطتك كخريطة ذهنية أو شجرة أو قائمة. يمكنك التبديل في أي وقت، وتبقى مواضيعك كما هي."
+  },
+  "editor-tour.layout.title": {
+    "defaultMessage": "اختر تخطيطًا"
+  },
+  "editor-tour.next": {
+    "defaultMessage": "التالي"
+  },
+  "editor-tour.previous": {
+    "defaultMessage": "رجوع"
+  },
+  "editor-tour.progress": {
+    "defaultMessage": "{current} من {total}"
+  },
+  "editor-tour.share.description": {
+    "defaultMessage": "ادعُ الآخرين لعرض خريطتك أو تحريرها، أو اسمح لأي شخص لديه الرابط بمشاهدتها. وبجانبه يمكنك أيضًا طباعتها."
+  },
+  "editor-tour.share.title": {
+    "defaultMessage": "شارك خريطتك"
+  },
+  "editor-tour.visualization.description": {
+    "defaultMessage": "كبّر وصغّر، وابحث عن موضوع، ووسّع الفروع أو اطوِها، واعرض خريطتك كشرائح. يعرض زر لوحة المفاتيح جميع الاختصارات."
+  },
+  "editor-tour.visualization.title": {
+    "defaultMessage": "تنقّل في خريطتك"
   },
   "editor.edit-description-mobile": {
     "defaultMessage": "تتوفر إمكانيات تعديل محدودة للخرائط الذهنية على الأجهزة المحمولة. استخدم متصفح سطح المكتب للحصول على كامل إمكانيات المحرر."
@@ -209,9 +260,6 @@
   "shortcut-help-pane.redo": {
     "defaultMessage": "إعادة التعديل"
   },
-  "shortcut-help-pane.save-changes": {
-    "defaultMessage": "حفظ التغييرات"
-  },
   "shortcut-help-pane.select-all-topics": {
     "defaultMessage": "تحديد جميع المواضيع"
   },
@@ -334,6 +382,9 @@
   },
   "editor-panel.tooltip-relationship-style": {
     "defaultMessage": "نمط العلاقة"
+  },
+  "editor-panel.tooltip-task": {
+    "defaultMessage": "مهمة"
   },
   "editor-panel.tooltip-unified-styling": {
     "defaultMessage": "تنسيق الموضوع والاتصالات"
@@ -722,8 +773,32 @@
   "shortcut-help-pane.zoom-wheel": {
     "defaultMessage": "التكبير والتصغير بعجلة الفأرة"
   },
+  "task-editor.close": {
+    "defaultMessage": "إغلاق"
+  },
+  "task-editor.derived": {
+    "defaultMessage": "يُحسب تقدمه من مواضيعه الفرعية."
+  },
+  "task-editor.due-date": {
+    "defaultMessage": "تاريخ الاستحقاق"
+  },
+  "task-editor.is-task": {
+    "defaultMessage": "مهمة"
+  },
+  "task-editor.priority": {
+    "defaultMessage": "الأولوية"
+  },
+  "task-editor.priority-value": {
+    "defaultMessage": "الأولوية {value}"
+  },
+  "task-editor.progress": {
+    "defaultMessage": "التقدم"
+  },
   "visualization-toolbar.tooltip-find-in-map": {
     "defaultMessage": "البحث في الخريطة"
+  },
+  "visualization-toolbar.tooltip-hide-completed": {
+    "defaultMessage": "إخفاء المواضيع المكتملة"
   },
   "find-in-map.placeholder": {
     "defaultMessage": "البحث عن موضوع..."
@@ -755,6 +830,9 @@
   "outline-editor.collapse": {
     "defaultMessage": "طي"
   },
+  "outline-editor.due": {
+    "defaultMessage": "تاريخ الاستحقاق: {date}"
+  },
   "outline-editor.expand": {
     "defaultMessage": "توسيع"
   },
@@ -778,6 +856,9 @@
   },
   "outline-editor.open-note": {
     "defaultMessage": "فتح الملاحظة"
+  },
+  "outline-editor.overdue": {
+    "defaultMessage": "متأخرة: {date}"
   },
   "outline-editor.placeholder": {
     "defaultMessage": "اكتب موضوعًا"
@@ -865,5 +946,143 @@
   },
   "visualization-toolbar.tooltip-present": {
     "defaultMessage": "تقديم"
+  },
+  "visualization-toolbar.tooltip-show-completed": {
+    "defaultMessage": "إظهار المواضيع المكتملة"
+  },
+  "shortcut-help-pane.toggle-task": {
+    "defaultMessage": "جعل الموضوع مهمة أو إلغاء ذلك"
+  },
+  "collaboration.joined": {
+    "defaultMessage": "انضم {name}"
+  },
+  "collaboration.left": {
+    "defaultMessage": "غادر {name}"
+  },
+  "collaboration.joined-together": {
+    "defaultMessage": "{count, plural, two {انضم شخصان} one {انضم شخص واحد} few {انضم # أشخاص} many {انضم # شخصًا} other {انضم # شخص}}"
+  },
+  "collaboration.left-together": {
+    "defaultMessage": "{count, plural, two {غادر شخصان} one {غادر شخص واحد} few {غادر # أشخاص} many {غادر # شخصًا} other {غادر # شخص}}"
+  },
+  "collaboration.you": {
+    "defaultMessage": "{name} (أنت)"
+  },
+  "collaboration.editing": {
+    "defaultMessage": "يحرر"
+  },
+  "collaboration.viewing": {
+    "defaultMessage": "يشاهد"
+  },
+  "collaboration.people": {
+    "defaultMessage": "الأشخاص على هذه الخريطة"
+  },
+  "collaboration.show-everybody": {
+    "defaultMessage": "عرض الجميع"
+  },
+  "collaboration.outdated-by": {
+    "defaultMessage": "{name} يحرر الخريطة الآن. لم يتم حفظ تغييراتك الأخيرة."
+  },
+  "collaboration.outdated-viewer": {
+    "defaultMessage": "يمكنك الآن عرض هذه الخريطة فقط. لم يتم حفظ تغييراتك الأخيرة."
+  },
+  "collaboration.outdated": {
+    "defaultMessage": "غيّر شخص آخر الخريطة. لم يتم حفظ تغييراتك الأخيرة."
+  },
+  "collaboration.load-latest": {
+    "defaultMessage": "تحميل أحدث إصدار"
+  },
+  "collaboration.became-editor": {
+    "defaultMessage": "لا أحد غيرك يحرر، لذا يمكنك الآن تحرير هذه الخريطة."
+  },
+  "collaboration.nobody": {
+    "defaultMessage": "لا أحد يحرر"
+  },
+  "collaboration.left-wait": {
+    "defaultMessage": "غادر {name}. إذا لم تحدث عودة، يمكنك التحرير خلال ثوانٍ قليلة."
+  },
+  "collaboration.is-editing-wait": {
+    "defaultMessage": "{name} يحرر الخريطة. يمكن لشخص واحد فقط التحرير في كل مرة، وستتمكن من التحرير بعد مغادرة {name}."
+  },
+  "collaboration.is-editing-view": {
+    "defaultMessage": "{name} يحرر الخريطة. تظهر التغييرات هنا فور إجرائها."
+  },
+  "collaboration.start-editing": {
+    "defaultMessage": "بدء التحرير"
+  },
+  "link.kinds": {
+    "defaultMessage": "نوع الرابط"
+  },
+  "link.kind-url": {
+    "defaultMessage": "عنوان ويب"
+  },
+  "link.kind-map": {
+    "defaultMessage": "خريطة ذهنية"
+  },
+  "link.maps-loading": {
+    "defaultMessage": "جارٍ تحميل خرائطك الذهنية"
+  },
+  "link.maps-failed": {
+    "defaultMessage": "تعذّر تحميل خرائطك الذهنية. حاول مرة أخرى لاحقًا."
+  },
+  "link.maps-none": {
+    "defaultMessage": "ليست لديك خرائط ذهنية أخرى للربط بها."
+  },
+  "link.maps-no-match": {
+    "defaultMessage": "لا توجد خريطة ذهنية يحتوي عنوانها على ذلك."
+  },
+  "link.maps-list": {
+    "defaultMessage": "خرائطك الذهنية"
+  },
+  "link.maps-more": {
+    "defaultMessage": "يتم عرض {count} من {total}. ابحث للعثور على الباقي."
+  },
+  "link.maps-search": {
+    "defaultMessage": "ابحث في خرائطك الذهنية"
+  },
+  "link.open-map": {
+    "defaultMessage": "فتح الخريطة الذهنية المرتبطة في علامة تبويب جديدة"
+  },
+  "outline-editor.has-map-link": {
+    "defaultMessage": "يحتوي على رابط لخريطة ذهنية"
+  },
+  "save-status.saved": {
+    "defaultMessage": "تم الحفظ"
+  },
+  "save-status.saving": {
+    "defaultMessage": "جارٍ الحفظ…"
+  },
+  "save-status.failed": {
+    "defaultMessage": "لم يُحفظ، تجري إعادة المحاولة"
+  },
+  "save-status.stopped": {
+    "defaultMessage": "لم يُحفظ"
+  },
+  "save-status.keep-open": {
+    "defaultMessage": "تغييراتك الأخيرة موجودة في هذه الصفحة فقط. أبقِها مفتوحة."
+  },
+  "save-status.automatic": {
+    "defaultMessage": "تُحفظ التغييرات تلقائيًا"
+  },
+  "collaboration.viewing-shared": {
+    "defaultMessage": "يمكنك عرض هذه الخريطة. تظهر التغييرات هنا فور إجرائها."
+  },
+  "collaboration.change-undone": {
+    "defaultMessage": "تم التراجع عن تغييرك الأخير: كان شخص آخر يغيّر الجزء نفسه من الخريطة."
+  },
+  "collaboration.change-too-large": {
+    "defaultMessage": "تم التراجع عن تغييرك الأخير: إنه كبير جدًا بينما يفتح أشخاص آخرون الخريطة."
+  },
+  "appbar.title-not-renamed": {
+    "defaultMessage": "تعذرت إعادة تسمية الخريطة الذهنية. حاول مرة أخرى لاحقًا."
+  },
+  "collaboration.change-not-allowed": {
+    "defaultMessage": "تم التراجع عن تغييرك الأخير: هذا المحتوى غير مسموح به في الخريطة."
+  },
+  "collaboration.change-not-permitted": {
+    "defaultMessage": "تم التراجع عن تغييرك الأخير: لم يعد بإمكانك تحرير هذه الخريطة."
+  },
+  "save-status.refused": {
+    "defaultMessage": "لا يمكن حفظ الخريطة: {reason}"
   }
 }

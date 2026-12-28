@@ -16,63 +16,19 @@
  *   limitations under the License.
  */
 import Command from '../Command';
-import type CommandContext from '../CommandContext';
 import type { CanvasStyleType } from '../model/CanvasStyleType';
+import type Mindmap from '../model/Mindmap';
 
 class ChangeCanvasStyleCommand extends Command {
   private _newStyle: CanvasStyleType | undefined;
 
-  private _oldStyle: CanvasStyleType | undefined;
-
-  private _applied: boolean;
-
   constructor(newStyle: CanvasStyleType | undefined) {
     super();
     this._newStyle = newStyle;
-    this._oldStyle = undefined;
-    this._applied = false;
   }
 
-  execute(commandContext: CommandContext): void {
-    if (!this._applied) {
-      const { designer } = commandContext;
-      const mindmap = designer.getMindmap();
-
-      // Store the old style for undo
-      this._oldStyle = mindmap.getCanvasStyle();
-
-      // Save the new style to the model (persistence)
-      mindmap.setCanvasStyle(this._newStyle);
-
-      // Re-render (reads from model + merges with theme defaults)
-      designer.applyCanvasStyle();
-      // The topic text colour contrasts with the canvas colour (BL5-58)
-      designer.redrawAllTopics();
-
-      this._applied = true;
-    } else {
-      throw new Error('ChangeCanvasStyleCommand can not be applied two times in a row.');
-    }
-  }
-
-  undoExecute(commandContext: CommandContext): void {
-    if (this._applied) {
-      const { designer } = commandContext;
-      const mindmap = designer.getMindmap();
-
-      // Restore the old style to the model (persistence)
-      mindmap.setCanvasStyle(this._oldStyle);
-
-      // Re-render (reads from model + merges with theme defaults)
-      designer.applyCanvasStyle();
-      // The topic text colour contrasts with the canvas colour (BL5-58)
-      designer.redrawAllTopics();
-
-      this._applied = false;
-      this._oldStyle = undefined;
-    } else {
-      throw new Error('ChangeCanvasStyleCommand undo can not be applied.');
-    }
+  change(mindmap: Mindmap): void {
+    mindmap.setCanvasStyle(this._newStyle);
   }
 }
 

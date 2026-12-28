@@ -20,15 +20,36 @@ export const config = {
   matcher: '/c/maps/:path*',
 };
 
+// A map is for the people it is shared with or who have its link: search engines are asked not to
+// list any of its pages. robots.txt lets them read the shared ones, or they would not see this.
+const NO_INDEX = { 'X-Robots-Tag': 'noindex' };
+
 export default async function middleware(request: Request) {
   const url = new URL(request.url);
   const pathname = url.pathname;
 
   // Check if this is a public map route
-  const publicMapMatch = pathname.match(/^\/c\/maps\/(\d+)\/public$/);
+  const publicMapMatch = pathname.match(/^\/c\/maps\/([0-9a-f]{32}|\d{1,10})\/public$/);
   if (publicMapMatch) {
     const mapId = publicMapMatch[1];
     const apiUrl = process.env.API_URL || 'https://api.wisemapping.com';
+
+    // A link from when maps were known by a number: it goes on to the address the map has now, where
+    // it is checked. When there is none, the app says so. Not a permanent redirect: browsers keep
+    // those, and the version before the hashes, after a rollback, does not have the new address.
+    if (mapId.length < 32) {
+      try {
+        const legacy = await fetch(`${apiUrl}/api/restful/maps/legacy/${mapId}`, {
+          headers: { Accept: 'application/json' },
+        });
+        if (legacy.ok) {
+          const { id } = (await legacy.json()) as { id: string };
+          return Response.redirect(`${url.origin}/c/maps/${id}/public${url.search}`, 302);
+        }
+      } catch (error) {
+        console.error('Error looking up the map of an old link:', error);
+      }
+    }
 
     try {
       // Check the API to see if the map is available
@@ -205,6 +226,7 @@ export default async function middleware(request: Request) {
             headers: {
               'Content-Type': 'text/html; charset=utf-8',
               'Cache-Control': 'no-cache, no-store, must-revalidate',
+              ...NO_INDEX,
             },
           },
         );
@@ -231,6 +253,7 @@ export default async function middleware(request: Request) {
         headers: {
           ...Object.fromEntries(response.headers),
           'Cache-Control': 'no-cache, no-store, must-revalidate',
+          ...NO_INDEX,
         },
       });
     }
@@ -244,6 +267,7 @@ export default async function middleware(request: Request) {
     status: 200,
     headers: {
       'Cache-Control': 'no-cache, no-store, must-revalidate',
+      ...NO_INDEX,
     },
   });
 }

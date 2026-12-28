@@ -26,14 +26,8 @@
   "appbar.tooltip-print": {
     "defaultMessage": "Друк"
   },
-  "appbar.tooltip-publish": {
-    "defaultMessage": "Опублікувати"
-  },
   "appbar.tooltip-redo": {
     "defaultMessage": "Повторити"
-  },
-  "appbar.tooltip-save": {
-    "defaultMessage": "Зберегти"
   },
   "appbar.tooltip-shared": {
     "defaultMessage": "Поділитися для співпраці"
@@ -70,6 +64,63 @@
   },
   "editor-panel.font-family-mixed": {
     "defaultMessage": "Змішаний"
+  },
+  "editor-tour.add-topics.description": {
+    "defaultMessage": "Вибравши тему, натисніть Tab, щоб додати дочірню тему, і Enter, щоб додати сестринську. Переходьте між темами стрілками, а щоб перемістити тему, перетягніть її."
+  },
+  "editor-tour.add-topics.title": {
+    "defaultMessage": "Додавайте ідеї"
+  },
+  "editor-tour.central-topic.description": {
+    "defaultMessage": "Кожна карта росте з цієї теми. Виберіть її та почніть друкувати, щоб перейменувати, або двічі клацніть, щоб змінити текст."
+  },
+  "editor-tour.central-topic.title": {
+    "defaultMessage": "Ваша центральна ідея"
+  },
+  "editor-tour.close": {
+    "defaultMessage": "Закрити тур"
+  },
+  "editor-tour.done": {
+    "defaultMessage": "Готово"
+  },
+  "editor-tour.export.description": {
+    "defaultMessage": "Завантажте карту як зображення або PDF, як текстовий документ чи Markdown або у форматі інших програм для карт розуму."
+  },
+  "editor-tour.export.title": {
+    "defaultMessage": "Експортуйте карту"
+  },
+  "editor-tour.formatting.description": {
+    "defaultMessage": "Змінюйте колір, форму та шрифт вибраних тем, додавайте іконки, зображення, примітки, посилання та зв’язки."
+  },
+  "editor-tour.formatting.title": {
+    "defaultMessage": "Оформлюйте теми"
+  },
+  "editor-tour.layout.description": {
+    "defaultMessage": "Покажіть карту як карту розуму, дерево або список. Макет можна змінити будь-коли — теми залишаться такими ж."
+  },
+  "editor-tour.layout.title": {
+    "defaultMessage": "Виберіть макет"
+  },
+  "editor-tour.next": {
+    "defaultMessage": "Далі"
+  },
+  "editor-tour.previous": {
+    "defaultMessage": "Назад"
+  },
+  "editor-tour.progress": {
+    "defaultMessage": "{current} з {total}"
+  },
+  "editor-tour.share.description": {
+    "defaultMessage": "Запросіть інших переглядати або редагувати вашу карту або дозвольте перегляд усім, хто має посилання. Поруч її також можна надрукувати."
+  },
+  "editor-tour.share.title": {
+    "defaultMessage": "Поділіться картою"
+  },
+  "editor-tour.visualization.description": {
+    "defaultMessage": "Масштабуйте, шукайте теми, розгортайте та згортайте гілки й показуйте карту як презентацію. Кнопка з клавіатурою показує всі комбінації клавіш."
+  },
+  "editor-tour.visualization.title": {
+    "defaultMessage": "Орієнтуйтеся на карті"
   },
   "editor.edit-description-mobile": {
     "defaultMessage": "Обмежені можливості редагування карт розуму підтримуються на мобільних пристроях. Використовуйте настільний браузер для повних можливостей редактора."
@@ -203,9 +254,6 @@
   "shortcut-help-pane.redo": {
     "defaultMessage": "Повторити редагування"
   },
-  "shortcut-help-pane.save-changes": {
-    "defaultMessage": "Зберегти зміни"
-  },
   "shortcut-help-pane.select-all-topics": {
     "defaultMessage": "Вибрати всі теми"
   },
@@ -325,6 +373,9 @@
   },
   "editor-panel.tooltip-relationship-style": {
     "defaultMessage": "Стиль зв'язку"
+  },
+  "editor-panel.tooltip-task": {
+    "defaultMessage": "Завдання"
   },
   "editor-panel.tooltip-unified-styling": {
     "defaultMessage": "Стиль теми та з'єднань"
@@ -722,8 +773,32 @@
   "shortcut-help-pane.zoom-wheel": {
     "defaultMessage": "Масштабування коліщатком"
   },
+  "task-editor.close": {
+    "defaultMessage": "Закрити"
+  },
+  "task-editor.derived": {
+    "defaultMessage": "Прогрес обчислюється за підтемами."
+  },
+  "task-editor.due-date": {
+    "defaultMessage": "Термін"
+  },
+  "task-editor.is-task": {
+    "defaultMessage": "Завдання"
+  },
+  "task-editor.priority": {
+    "defaultMessage": "Пріоритет"
+  },
+  "task-editor.priority-value": {
+    "defaultMessage": "Пріоритет {value}"
+  },
+  "task-editor.progress": {
+    "defaultMessage": "Прогрес"
+  },
   "visualization-toolbar.tooltip-find-in-map": {
     "defaultMessage": "Пошук на карті"
+  },
+  "visualization-toolbar.tooltip-hide-completed": {
+    "defaultMessage": "Приховати завершені теми"
   },
   "find-in-map.placeholder": {
     "defaultMessage": "Знайти тему..."
@@ -755,6 +830,9 @@
   "outline-editor.collapse": {
     "defaultMessage": "Згорнути"
   },
+  "outline-editor.due": {
+    "defaultMessage": "Термін: {date}"
+  },
   "outline-editor.expand": {
     "defaultMessage": "Розгорнути"
   },
@@ -778,6 +856,9 @@
   },
   "outline-editor.open-note": {
     "defaultMessage": "Відкрити нотатку"
+  },
+  "outline-editor.overdue": {
+    "defaultMessage": "Прострочено: {date}"
   },
   "outline-editor.placeholder": {
     "defaultMessage": "Введіть тему"
@@ -865,5 +946,143 @@
   },
   "visualization-toolbar.tooltip-present": {
     "defaultMessage": "Показати презентацію"
+  },
+  "visualization-toolbar.tooltip-show-completed": {
+    "defaultMessage": "Показати завершені теми"
+  },
+  "shortcut-help-pane.toggle-task": {
+    "defaultMessage": "Зробити тему завданням або скасувати це"
+  },
+  "collaboration.joined": {
+    "defaultMessage": "{name} тепер тут"
+  },
+  "collaboration.left": {
+    "defaultMessage": "{name} вже не тут"
+  },
+  "collaboration.joined-together": {
+    "defaultMessage": "{count, plural, one {Приєдналася # людина} few {Приєдналися # людини} many {Приєдналися # людей} other {Приєдналися # людини}}"
+  },
+  "collaboration.left-together": {
+    "defaultMessage": "{count, plural, one {Вийшла # людина} few {Вийшли # людини} many {Вийшли # людей} other {Вийшли # людини}}"
+  },
+  "collaboration.you": {
+    "defaultMessage": "{name} (ви)"
+  },
+  "collaboration.editing": {
+    "defaultMessage": "Редагує"
+  },
+  "collaboration.viewing": {
+    "defaultMessage": "Переглядає"
+  },
+  "collaboration.people": {
+    "defaultMessage": "Люди на цій карті"
+  },
+  "collaboration.show-everybody": {
+    "defaultMessage": "Показати всіх"
+  },
+  "collaboration.outdated-by": {
+    "defaultMessage": "Зараз редагує {name}. Ваші останні зміни не збережено."
+  },
+  "collaboration.outdated-viewer": {
+    "defaultMessage": "Тепер ви можете лише переглядати цю карту. Ваші останні зміни не збережено."
+  },
+  "collaboration.outdated": {
+    "defaultMessage": "Карту змінив хтось інший. Ваші останні зміни не збережено."
+  },
+  "collaboration.load-latest": {
+    "defaultMessage": "Завантажити останню версію"
+  },
+  "collaboration.became-editor": {
+    "defaultMessage": "Більше ніхто не редагує: тепер ви можете редагувати цю карту."
+  },
+  "collaboration.nobody": {
+    "defaultMessage": "Ніхто не редагує"
+  },
+  "collaboration.left-wait": {
+    "defaultMessage": "{name} вже не тут. Якщо {name} не повернеться, ви зможете редагувати за кілька секунд."
+  },
+  "collaboration.is-editing-wait": {
+    "defaultMessage": "Редагує {name}. Одночасно редагувати може лише одна людина: ви зможете, коли {name} залишить карту."
+  },
+  "collaboration.is-editing-view": {
+    "defaultMessage": "Редагує {name}. Зміни з’являються тут у міру внесення."
+  },
+  "collaboration.start-editing": {
+    "defaultMessage": "Почати редагування"
+  },
+  "link.kinds": {
+    "defaultMessage": "На що посилатися"
+  },
+  "link.kind-url": {
+    "defaultMessage": "Вебадреса"
+  },
+  "link.kind-map": {
+    "defaultMessage": "Карта розуму"
+  },
+  "link.maps-loading": {
+    "defaultMessage": "Завантаження ваших карт розуму"
+  },
+  "link.maps-failed": {
+    "defaultMessage": "Не вдалося завантажити ваші карти розуму. Спробуйте пізніше."
+  },
+  "link.maps-none": {
+    "defaultMessage": "У вас немає інших карт розуму для посилання."
+  },
+  "link.maps-no-match": {
+    "defaultMessage": "Немає карт розуму з таким текстом у назві."
+  },
+  "link.maps-list": {
+    "defaultMessage": "Ваші карти розуму"
+  },
+  "link.maps-more": {
+    "defaultMessage": "Показано {count} з {total}. Решту можна знайти пошуком."
+  },
+  "link.maps-search": {
+    "defaultMessage": "Пошук у ваших картах розуму"
+  },
+  "link.open-map": {
+    "defaultMessage": "Відкрити пов’язану карту розуму в новій вкладці"
+  },
+  "outline-editor.has-map-link": {
+    "defaultMessage": "Має посилання на карту розуму"
+  },
+  "save-status.saved": {
+    "defaultMessage": "Збережено"
+  },
+  "save-status.saving": {
+    "defaultMessage": "Збереження…"
+  },
+  "save-status.failed": {
+    "defaultMessage": "Не збережено, повторна спроба"
+  },
+  "save-status.stopped": {
+    "defaultMessage": "Не збережено"
+  },
+  "save-status.keep-open": {
+    "defaultMessage": "Останні зміни є лише на цій сторінці. Не закривайте її."
+  },
+  "save-status.automatic": {
+    "defaultMessage": "Зміни зберігаються автоматично"
+  },
+  "collaboration.viewing-shared": {
+    "defaultMessage": "Ви можете переглядати цю карту. Зміни з'являються тут одразу."
+  },
+  "collaboration.change-undone": {
+    "defaultMessage": "Вашу останню зміну скасовано: хтось інший змінював ту саму частину карти."
+  },
+  "collaboration.change-too-large": {
+    "defaultMessage": "Вашу останню зміну скасовано: вона завелика, поки карта відкрита в інших людей."
+  },
+  "appbar.title-not-renamed": {
+    "defaultMessage": "Не вдалося перейменувати карту. Спробуйте пізніше."
+  },
+  "collaboration.change-not-allowed": {
+    "defaultMessage": "Вашу останню зміну скасовано: такий вміст у карті не дозволено."
+  },
+  "collaboration.change-not-permitted": {
+    "defaultMessage": "Вашу останню зміну скасовано: ви більше не можете редагувати цю карту."
+  },
+  "save-status.refused": {
+    "defaultMessage": "Не вдається зберегти карту: {reason}"
   }
 }

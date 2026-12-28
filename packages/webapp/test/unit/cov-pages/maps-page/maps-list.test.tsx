@@ -66,7 +66,7 @@ import { installMatchMedia } from '../../cov-ui/helpers';
 const research: Label = { id: 7, title: 'Research', color: '#ff0000' };
 const travel: Label = { id: 8, title: 'Travel', color: '#00ff00' };
 
-const makeMap = (overrides: Partial<MapInfo> & { id: number; title: string }): MapInfo => ({
+const makeMap = (overrides: Partial<MapInfo> & { id: string; title: string }): MapInfo => ({
   description: '',
   starred: false,
   labels: [],
@@ -81,7 +81,7 @@ const makeMap = (overrides: Partial<MapInfo> & { id: number; title: string }): M
 
 const defaultMaps = (): MapInfo[] => [
   makeMap({
-    id: 1,
+    id: '1',
     title: 'Alpha plan',
     starred: true,
     labels: [research],
@@ -89,7 +89,7 @@ const defaultMaps = (): MapInfo[] => [
     createdBy: 'zed@wisemapping.com',
   }),
   makeMap({
-    id: 2,
+    id: '2',
     title: 'Beta notes',
     role: 'editor',
     public: true,
@@ -97,7 +97,7 @@ const defaultMaps = (): MapInfo[] => [
     createdBy: 'bob@wisemapping.com',
   }),
   makeMap({
-    id: 3,
+    id: '3',
     title: 'Gamma ideas',
     labels: [travel],
     lastModificationTime: '2026-04-01T00:00:00Z',
@@ -385,7 +385,7 @@ describe('MapsList', () => {
   test('a search from a later page shows its matches from the first page', async () => {
     const many = Array.from({ length: 12 }, (_, i) =>
       makeMap({
-        id: i + 1,
+        id: String(i + 1),
         title: `Map ${String(i + 1).padStart(2, '0')}`,
         lastModificationTime: `2026-01-${String(i + 1).padStart(2, '0')}T00:00:00Z`,
       }),
@@ -457,7 +457,7 @@ describe('MapsList', () => {
       .closest('button') as HTMLElement;
     fireEvent.click(star);
 
-    await waitFor(() => expect(client.updateStarred).toHaveBeenCalledWith(3, true));
+    await waitFor(() => expect(client.updateStarred).toHaveBeenCalledWith('3', true));
     // Starring does not select the row.
     expect(checkboxFor('Gamma ideas').checked).toBe(false);
     // The list is reloaded afterwards.
@@ -467,7 +467,7 @@ describe('MapsList', () => {
       .getByTestId('StarRateRoundedIcon')
       .closest('button') as HTMLElement;
     fireEvent.click(alphaStar);
-    await waitFor(() => expect(client.updateStarred).toHaveBeenCalledWith(1, false));
+    await waitFor(() => expect(client.updateStarred).toHaveBeenCalledWith('1', false));
   });
 
   test('the star on the mobile card works too, and a failure is logged', async () => {
@@ -485,7 +485,7 @@ describe('MapsList', () => {
     fireEvent.click(cardStar);
 
     await waitFor(() => expect(errorSpy).toHaveBeenCalledWith({ msg: 'boom' }));
-    expect(client.updateStarred).toHaveBeenCalledWith(2, true);
+    expect(client.updateStarred).toHaveBeenCalledWith('2', true);
   });
 
   test('the row menu opens for the map and its choice opens the matching dialog', async () => {
@@ -535,7 +535,7 @@ describe('MapsList', () => {
 
     fireEvent.click(within(rowFor('Alpha plan')).getByRole('button', { name: 'Delete tag' }));
 
-    await waitFor(() => expect(client.deleteLabelFromMap).toHaveBeenCalledWith(7, 1));
+    await waitFor(() => expect(client.deleteLabelFromMap).toHaveBeenCalledWith(7, '1'));
     await waitFor(() => expect(client.fetchAllMaps.mock.calls.length).toBeGreaterThan(1));
   });
 
@@ -554,7 +554,7 @@ describe('MapsList', () => {
   test('more maps than a page are paginated', async () => {
     const many = Array.from({ length: 12 }, (_, i) =>
       makeMap({
-        id: i + 1,
+        id: String(i + 1),
         title: `Map ${String(i + 1).padStart(2, '0')}`,
         lastModificationTime: `2026-01-${String(i + 1).padStart(2, '0')}T00:00:00Z`,
       }),
@@ -579,7 +579,7 @@ describe('MapsList', () => {
     setNarrowScreen(true);
     const many = Array.from({ length: 12 }, (_, i) =>
       makeMap({
-        id: i + 1,
+        id: String(i + 1),
         title: `Map ${String(i + 1).padStart(2, '0')}`,
         lastModificationTime: `2026-01-${String(i + 1).padStart(2, '0')}T00:00:00Z`,
       }),
@@ -645,8 +645,8 @@ describe('MapsList', () => {
 
 describe('getChangeLabelMutationFunction', () => {
   const maps = (): MapInfo[] => [
-    makeMap({ id: 1, title: 'A', labels: [research] }),
-    makeMap({ id: 2, title: 'B', labels: [] }),
+    makeMap({ id: '1', title: 'A', labels: [research] }),
+    makeMap({ id: '2', title: 'B', labels: [] }),
   ];
 
   test('adds the label to the maps that do not have it yet', async () => {
@@ -659,7 +659,7 @@ describe('getChangeLabelMutationFunction', () => {
 
     expect(client.createLabel).not.toHaveBeenCalled();
     expect(client.addLabelToMap).toHaveBeenCalledTimes(1);
-    expect(client.addLabelToMap).toHaveBeenCalledWith(7, 2);
+    expect(client.addLabelToMap).toHaveBeenCalledWith(7, '2');
   });
 
   test('removes the label from the maps that have it', async () => {
@@ -671,7 +671,7 @@ describe('getChangeLabelMutationFunction', () => {
     });
 
     expect(client.deleteLabelFromMap).toHaveBeenCalledTimes(1);
-    expect(client.deleteLabelFromMap).toHaveBeenCalledWith(7, 1);
+    expect(client.deleteLabelFromMap).toHaveBeenCalledWith(7, '1');
   });
 
   test('creates a label that has no id yet before assigning it', async () => {
@@ -685,7 +685,7 @@ describe('getChangeLabelMutationFunction', () => {
 
     expect(client.createLabel).toHaveBeenCalledWith('New', '#123456');
     expect(label.id).toBe(99);
-    expect(client.addLabelToMap).toHaveBeenCalledWith(99, 1);
-    expect(client.addLabelToMap).toHaveBeenCalledWith(99, 2);
+    expect(client.addLabelToMap).toHaveBeenCalledWith(99, '1');
+    expect(client.addLabelToMap).toHaveBeenCalledWith(99, '2');
   });
 });

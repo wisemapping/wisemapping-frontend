@@ -40,7 +40,7 @@ describe('fetchMindmap', () => {
       .spyOn(globalThis, 'fetch')
       .mockResolvedValue(new Response(MAP_XML, { status: 200 }));
 
-    const mindmap = await fetchMindmap(12);
+    const mindmap = await fetchMindmap('12');
 
     expect(fetchSpy).toHaveBeenCalledWith('http://api.test/api/restful/maps/12/document/xml', {
       method: 'get',
@@ -60,14 +60,14 @@ describe('fetchMindmap', () => {
       .spyOn(globalThis, 'fetch')
       .mockResolvedValue(new Response('', { status: 404, statusText: 'Not Found' }));
 
-    await expect(fetchMindmap(12)).rejects.toThrow('load error: 404');
+    await expect(fetchMindmap('12')).rejects.toThrow('load error: 404');
   });
 
   it('builds a placeholder map locally in the mock environment', async () => {
     await initAppConfig({ clientType: 'mock' });
     const fetchSpy = jest.spyOn(globalThis, 'fetch');
 
-    const mindmap = await fetchMindmap(7);
+    const mindmap = await fetchMindmap('7');
 
     expect(fetchSpy).not.toHaveBeenCalled();
     expect(mindmap.getId()).toBe('7');

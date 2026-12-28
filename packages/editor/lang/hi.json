@@ -26,14 +26,8 @@
   "appbar.tooltip-print": {
     "defaultMessage": "प्रिंट"
   },
-  "appbar.tooltip-publish": {
-    "defaultMessage": "प्रकाशित करें"
-  },
   "appbar.tooltip-redo": {
     "defaultMessage": "फिर से करें"
-  },
-  "appbar.tooltip-save": {
-    "defaultMessage": "सहेजें"
   },
   "appbar.tooltip-shared": {
     "defaultMessage": "सहयोग के लिए साझा करें"
@@ -67,6 +61,63 @@
   },
   "editor-panel.tooltip-topic-font-style": {
     "defaultMessage": "फ़ॉन्ट शैली"
+  },
+  "editor-tour.add-topics.description": {
+    "defaultMessage": "कोई विषय चुना होने पर, चाइल्ड विषय जोड़ने के लिए Tab और सिबलिंग विषय जोड़ने के लिए Enter दबाएँ। विषयों के बीच जाने के लिए तीर कुंजियों का उपयोग करें, और किसी विषय को खिसकाने के लिए उसे ड्रैग करें।"
+  },
+  "editor-tour.add-topics.title": {
+    "defaultMessage": "अपने विचार जोड़ें"
+  },
+  "editor-tour.central-topic.description": {
+    "defaultMessage": "हर मैप इसी विषय से आगे बढ़ता है। इसका नाम बदलने के लिए इसे चुनें और टाइप करना शुरू करें, या इसका टेक्स्ट संपादित करने के लिए डबल-क्लिक करें।"
+  },
+  "editor-tour.central-topic.title": {
+    "defaultMessage": "आपका केंद्रीय विचार"
+  },
+  "editor-tour.close": {
+    "defaultMessage": "टूर बंद करें"
+  },
+  "editor-tour.done": {
+    "defaultMessage": "हो गया"
+  },
+  "editor-tour.export.description": {
+    "defaultMessage": "अपने मैप को इमेज या PDF, टेक्स्ट या Markdown दस्तावेज़, या ऐसे फ़ॉर्मैट में डाउनलोड करें जिसे दूसरे माइंड-मैपिंग टूल खोल सकें।"
+  },
+  "editor-tour.export.title": {
+    "defaultMessage": "अपना मैप निर्यात करें"
+  },
+  "editor-tour.formatting.description": {
+    "defaultMessage": "चुने गए विषयों का रंग, आकार और फ़ॉन्ट बदलें, और आइकन, चित्र, नोट, लिंक और संबंध जोड़ें।"
+  },
+  "editor-tour.formatting.title": {
+    "defaultMessage": "विषयों को सजाएँ"
+  },
+  "editor-tour.layout.description": {
+    "defaultMessage": "अपने मैप को माइंडमैप, पेड़ या सूची के रूप में दिखाएँ। आप इसे कभी भी बदल सकते हैं, और आपके विषय वैसे ही रहते हैं।"
+  },
+  "editor-tour.layout.title": {
+    "defaultMessage": "लेआउट चुनें"
+  },
+  "editor-tour.next": {
+    "defaultMessage": "आगे"
+  },
+  "editor-tour.previous": {
+    "defaultMessage": "पीछे"
+  },
+  "editor-tour.progress": {
+    "defaultMessage": "{total} में से {current}"
+  },
+  "editor-tour.share.description": {
+    "defaultMessage": "दूसरों को अपना मैप देखने या संपादित करने के लिए आमंत्रित करें, या लिंक वाले किसी भी व्यक्ति को इसे देखने दें। इसके पास से आप इसे प्रिंट भी कर सकते हैं।"
+  },
+  "editor-tour.share.title": {
+    "defaultMessage": "अपना मैप साझा करें"
+  },
+  "editor-tour.visualization.description": {
+    "defaultMessage": "ज़ूम करें, कोई विषय खोजें, शाखाओं को खोलें या समेटें, और अपने मैप को स्लाइड की तरह प्रस्तुत करें। कीबोर्ड बटन सभी शॉर्टकट दिखाता है।"
+  },
+  "editor-tour.visualization.title": {
+    "defaultMessage": "अपने मैप में घूमें"
   },
   "editor.edit-description-mobile": {
     "defaultMessage": "मोबाइल उपकरणों पर सीमित संपादन क्षमताएं समर्थित हैं। पूर्ण क्षमताओं के लिए डेस्कटॉप ब्राउज़र का उपयोग करें।"
@@ -200,9 +251,6 @@
   "shortcut-help-pane.redo": {
     "defaultMessage": "पुनः करें"
   },
-  "shortcut-help-pane.save-changes": {
-    "defaultMessage": "परिवर्तन सहेजें"
-  },
   "shortcut-help-pane.select-all-topics": {
     "defaultMessage": "सभी विषयों का चयन करें"
   },
@@ -328,6 +376,9 @@
   },
   "editor-panel.tooltip-relationship-style": {
     "defaultMessage": "संबंध शैली"
+  },
+  "editor-panel.tooltip-task": {
+    "defaultMessage": "कार्य"
   },
   "editor-panel.tooltip-unified-styling": {
     "defaultMessage": "विषय और कनेक्शन शैली"
@@ -722,8 +773,32 @@
   "shortcut-help-pane.zoom-wheel": {
     "defaultMessage": "व्हील से ज़ूम इन/आउट करें"
   },
+  "task-editor.close": {
+    "defaultMessage": "बंद करें"
+  },
+  "task-editor.derived": {
+    "defaultMessage": "इसकी प्रगति इसके उपविषयों से निकाली जाती है।"
+  },
+  "task-editor.due-date": {
+    "defaultMessage": "नियत तिथि"
+  },
+  "task-editor.is-task": {
+    "defaultMessage": "कार्य"
+  },
+  "task-editor.priority": {
+    "defaultMessage": "प्राथमिकता"
+  },
+  "task-editor.priority-value": {
+    "defaultMessage": "प्राथमिकता {value}"
+  },
+  "task-editor.progress": {
+    "defaultMessage": "प्रगति"
+  },
   "visualization-toolbar.tooltip-find-in-map": {
     "defaultMessage": "मैप में खोजें"
+  },
+  "visualization-toolbar.tooltip-hide-completed": {
+    "defaultMessage": "पूर्ण विषय छिपाएँ"
   },
   "find-in-map.placeholder": {
     "defaultMessage": "विषय खोजें..."
@@ -755,6 +830,9 @@
   "outline-editor.collapse": {
     "defaultMessage": "संक्षिप्त करें"
   },
+  "outline-editor.due": {
+    "defaultMessage": "नियत तिथि: {date}"
+  },
   "outline-editor.expand": {
     "defaultMessage": "विस्तार करें"
   },
@@ -778,6 +856,9 @@
   },
   "outline-editor.open-note": {
     "defaultMessage": "नोट खोलें"
+  },
+  "outline-editor.overdue": {
+    "defaultMessage": "समय सीमा पार: {date}"
   },
   "outline-editor.placeholder": {
     "defaultMessage": "विषय लिखें"
@@ -865,5 +946,143 @@
   },
   "visualization-toolbar.tooltip-present": {
     "defaultMessage": "प्रस्तुत करें"
+  },
+  "visualization-toolbar.tooltip-show-completed": {
+    "defaultMessage": "पूर्ण विषय दिखाएँ"
+  },
+  "shortcut-help-pane.toggle-task": {
+    "defaultMessage": "विषय को कार्य बनाएँ, या कार्य हटाएँ"
+  },
+  "collaboration.joined": {
+    "defaultMessage": "{name} शामिल हुए"
+  },
+  "collaboration.left": {
+    "defaultMessage": "{name} चले गए"
+  },
+  "collaboration.joined-together": {
+    "defaultMessage": "{count, plural, one {# व्यक्ति शामिल हुआ} other {# लोग शामिल हुए}}"
+  },
+  "collaboration.left-together": {
+    "defaultMessage": "{count, plural, one {# व्यक्ति चला गया} other {# लोग चले गए}}"
+  },
+  "collaboration.you": {
+    "defaultMessage": "{name} (आप)"
+  },
+  "collaboration.editing": {
+    "defaultMessage": "संपादन कर रहे हैं"
+  },
+  "collaboration.viewing": {
+    "defaultMessage": "देख रहे हैं"
+  },
+  "collaboration.people": {
+    "defaultMessage": "इस मानचित्र पर लोग"
+  },
+  "collaboration.show-everybody": {
+    "defaultMessage": "सभी को दिखाएँ"
+  },
+  "collaboration.outdated-by": {
+    "defaultMessage": "{name} अभी संपादन कर रहे हैं। आपके अंतिम परिवर्तन सहेजे नहीं गए।"
+  },
+  "collaboration.outdated-viewer": {
+    "defaultMessage": "अब आप इस मैप को केवल देख सकते हैं। आपके अंतिम परिवर्तन सहेजे नहीं गए।"
+  },
+  "collaboration.outdated": {
+    "defaultMessage": "किसी और ने मानचित्र बदल दिया है। आपके अंतिम परिवर्तन सहेजे नहीं गए।"
+  },
+  "collaboration.load-latest": {
+    "defaultMessage": "नवीनतम संस्करण लोड करें"
+  },
+  "collaboration.became-editor": {
+    "defaultMessage": "कोई और संपादन नहीं कर रहा है, इसलिए अब आप इस मैप को संपादित कर सकते हैं।"
+  },
+  "collaboration.nobody": {
+    "defaultMessage": "कोई संपादन नहीं कर रहा है"
+  },
+  "collaboration.left-wait": {
+    "defaultMessage": "{name} चले गए। यदि वे वापस नहीं आते, तो आप कुछ सेकंड में संपादन कर सकेंगे।"
+  },
+  "collaboration.is-editing-wait": {
+    "defaultMessage": "{name} संपादन कर रहे हैं। एक समय में केवल एक व्यक्ति संपादन कर सकता है: उनके मैप छोड़ने के बाद आप संपादन कर सकेंगे।"
+  },
+  "collaboration.is-editing-view": {
+    "defaultMessage": "{name} संपादन कर रहे हैं। परिवर्तन किए जाते ही यहाँ दिखाई देते हैं।"
+  },
+  "collaboration.start-editing": {
+    "defaultMessage": "संपादन शुरू करें"
+  },
+  "link.kinds": {
+    "defaultMessage": "किससे लिंक करना है"
+  },
+  "link.kind-url": {
+    "defaultMessage": "वेब पता"
+  },
+  "link.kind-map": {
+    "defaultMessage": "माइंडमैप"
+  },
+  "link.maps-loading": {
+    "defaultMessage": "आपके माइंडमैप लोड हो रहे हैं"
+  },
+  "link.maps-failed": {
+    "defaultMessage": "आपके माइंडमैप लोड नहीं हो सके। बाद में फिर से कोशिश करें।"
+  },
+  "link.maps-none": {
+    "defaultMessage": "लिंक करने के लिए आपके पास कोई और माइंडमैप नहीं है।"
+  },
+  "link.maps-no-match": {
+    "defaultMessage": "किसी माइंडमैप के शीर्षक में यह नहीं है।"
+  },
+  "link.maps-list": {
+    "defaultMessage": "आपके माइंडमैप"
+  },
+  "link.maps-more": {
+    "defaultMessage": "{total} में से {count} दिखाए जा रहे हैं। बाकी खोजकर पाएँ।"
+  },
+  "link.maps-search": {
+    "defaultMessage": "अपने माइंडमैप खोजें"
+  },
+  "link.open-map": {
+    "defaultMessage": "लिंक किया गया माइंडमैप नए टैब में खोलें"
+  },
+  "outline-editor.has-map-link": {
+    "defaultMessage": "माइंडमैप का लिंक है"
+  },
+  "save-status.saved": {
+    "defaultMessage": "सहेजा गया"
+  },
+  "save-status.saving": {
+    "defaultMessage": "सहेजा जा रहा है…"
+  },
+  "save-status.failed": {
+    "defaultMessage": "सहेजा नहीं गया, फिर से कोशिश हो रही है"
+  },
+  "save-status.stopped": {
+    "defaultMessage": "सहेजा नहीं गया"
+  },
+  "save-status.keep-open": {
+    "defaultMessage": "आपके पिछले बदलाव केवल इस पेज पर हैं। इसे खुला रखें।"
+  },
+  "save-status.automatic": {
+    "defaultMessage": "बदलाव अपने आप सहेजे जाते हैं"
+  },
+  "collaboration.viewing-shared": {
+    "defaultMessage": "आप यह मैप देख सकते हैं। बदलाव होते ही यहाँ दिखते हैं।"
+  },
+  "collaboration.change-undone": {
+    "defaultMessage": "आपका पिछला बदलाव वापस ले लिया गया: कोई और मैप के उसी हिस्से को बदल रहा था।"
+  },
+  "collaboration.change-too-large": {
+    "defaultMessage": "आपका पिछला बदलाव वापस ले लिया गया: जब तक दूसरे लोगों ने मैप खोल रखा है, यह बहुत बड़ा है।"
+  },
+  "appbar.title-not-renamed": {
+    "defaultMessage": "माइंड मैप का नाम नहीं बदला जा सका। बाद में फिर से कोशिश करें।"
+  },
+  "collaboration.change-not-allowed": {
+    "defaultMessage": "आपका पिछला बदलाव वापस ले लिया गया: मैप में उस सामग्री की अनुमति नहीं है।"
+  },
+  "collaboration.change-not-permitted": {
+    "defaultMessage": "आपका पिछला बदलाव वापस ले लिया गया: अब आप इस मैप को संपादित नहीं कर सकते।"
+  },
+  "save-status.refused": {
+    "defaultMessage": "मैप सहेजा नहीं जा सकता: {reason}"
   }
 }

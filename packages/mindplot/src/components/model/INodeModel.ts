@@ -76,19 +76,7 @@ abstract class INodeModel {
 
   private static _nextUuid = 0;
 
-  private static _treeVersion = 0;
-
-  /**
-   * Notes that a node's id or the shape of a tree changed (a child appended or removed, a branch
-   * added or removed). Mindmap.findNodeById rebuilds its id index when this has moved on.
-   */
-  static treeChanged(): void {
-    INodeModel._treeVersion += 1;
-  }
-
-  static getTreeVersion(): number {
-    return INodeModel._treeVersion;
-  }
+  private static _idSlot = { slot: 0, slots: 1 };
 
   protected _mindmap: Mindmap;
 
@@ -483,8 +471,19 @@ abstract class INodeModel {
   abstract removeChild(child: INodeModel): void;
 
   static _nextUUID(): number {
-    INodeModel._nextUuid += 1;
+    const { slot, slots } = INodeModel._idSlot;
+    // The first one after the last id that is of this slot.
+    const next = INodeModel._nextUuid + 1;
+    INodeModel._nextUuid = next + ((((slot - next) % slots) + slots) % slots);
     return INodeModel._nextUuid;
+  }
+
+  /**
+   * Which ids this page gives to new topics, while others give theirs to the same map: those whose
+   * remainder by `slots` is `slot`. Without it, any.
+   */
+  static setIdSlot(slot = 0, slots = 1): void {
+    INodeModel._idSlot = { slot, slots };
   }
 }
 export default INodeModel;

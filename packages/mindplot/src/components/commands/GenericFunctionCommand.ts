@@ -17,76 +17,42 @@
  */
 import Command from '../Command';
 import type CommandContext from '../CommandContext';
+import type Mindmap from '../model/Mindmap';
+import type NodeModel from '../model/NodeModel';
 import type Topic from '../Topic';
 
+/** @param shown the topic on the canvas, only to read what it shows. */
+type TopicChange<T> = (node: NodeModel, value: T, shown: Topic) => void;
+
+/** The same change of the content of several topics. */
 class GenericFunctionCommand<T> extends Command {
   private _value: T;
 
   private _topicsIds: number[];
 
-  private _commandFunc: (topic: Topic, value: T) => T;
+  private _commandFunc: TopicChange<T>;
 
-  // Keyed by topic id: findTopics returns topics in model order, which can change between execute and undo.
-  private _oldValues: Map<number, T>;
-
-  private _applied: boolean;
-
-  constructor(commandFunc: (topic: Topic, value: T) => T, topicsIds: number[], value: T) {
+  constructor(commandFunc: TopicChange<T>, topicsIds: number[], value: T) {
     super();
     this._value = value;
     this._topicsIds = topicsIds;
     this._commandFunc = commandFunc;
-    this._oldValues = new Map();
-    this._applied = false;
   }
 
-  /**
-   * Overrides abstract parent method
-   */
-  execute(commandContext: CommandContext): void {
-    if (!this._applied) {
-      const topics = commandContext.findTopics(this._topicsIds);
-
-      topics.forEach((topic: Topic) => {
-        const oldValue = this._commandFunc(topic, this._value);
-        this._oldValues.set(topic.getId(), oldValue);
-      });
-      this._applied = true;
-    } else {
-      throw new Error('Command can not be applied two times in a row.');
-    }
-  }
-
-  undoExecute(commandContext: CommandContext): void {
-    if (this._applied) {
-      const topics = commandContext.findTopics(this._topicsIds);
-
-      topics.forEach((topic: Topic) => {
-        this._commandFunc(topic, this._oldValues.get(topic.getId()) as T);
-      });
-
-      this._applied = false;
-      this._oldValues = new Map();
-    } else {
-      throw new Error('undo can not be applied.');
-    }
+  change(mindmap: Mindmap, canvas: CommandContext): void {
+    canvas
+      .findTopics(this._topicsIds)
+      .forEach((topic) =>
+        this._commandFunc(mindmap.getNodeById(topic.getId()), this._value, topic),
+      );
   }
 
   override mergeWith(previous: Command): boolean {
-    if (!(previous instanceof GenericFunctionCommand) || !this._applied || !previous._applied) {
-      return false;
-    }
-
-    const sameTargets =
+    return (
+      previous instanceof GenericFunctionCommand &&
       previous._topicsIds.length === this._topicsIds.length &&
-      this._topicsIds.every((id) => previous._topicsIds.includes(id));
-    if (!sameTargets) {
-      return false;
-    }
-
-    // Undo must go back to the values before the first of the merged changes ...
-    this._oldValues = new Map(previous._oldValues as Map<number, T>);
-    return true;
+      this._topicsIds.every((id) => previous._topicsIds.includes(id))
+    );
   }
 }
 

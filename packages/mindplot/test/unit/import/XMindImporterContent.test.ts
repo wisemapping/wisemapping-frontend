@@ -117,10 +117,10 @@ describe('XMindImporter (JSON format) content', () => {
     const mindmap = await importSheet();
 
     const attached = findByText(mindmap, 'Attached');
-    expect(iconsOf(attached)).toEqual(['🔴']);
-    // The task progress is a WiseMapping task icon.
-    expect(attached.findFeatureByType('icon').map((icon) => icon.getIconType())).toEqual([
-      'task_100',
+    // The progress marker makes the topic a task, which takes the priority: it is not an icon.
+    expect(iconsOf(attached)).toEqual([]);
+    expect(attached.findFeatureByType('task').map((task) => task.getAttributes())).toEqual([
+      { progress: '100', priority: '1' },
     ]);
   });
 
@@ -201,8 +201,10 @@ describe('XMindImporter (XML format) content', () => {
     const root = findByText(loadMindmap(await new XMindImporter(xmind).import('test')), 'Root');
 
     expect(noteOf(root)).toBe('The note');
-    expect(iconsOf(root)).toEqual(['🔴']);
-    expect(root.findFeatureByType('icon').map((icon) => icon.getIconType())).toEqual(['task_100']);
+    expect(iconsOf(root)).toEqual([]);
+    expect(root.findFeatureByType('task').map((task) => task.getAttributes())).toEqual([
+      { progress: '100', priority: '1' },
+    ]);
   });
 
   // XMind 8 writes the labels of a topic as <labels><label>text</label></labels>.

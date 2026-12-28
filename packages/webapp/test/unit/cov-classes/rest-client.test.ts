@@ -65,7 +65,7 @@ describe('RestClient request headers', () => {
     localStorage.setItem('user.locale', 'es');
     const { client, calls } = newClient([{ data: { changes: [] } }]);
 
-    await client.fetchHistory(1);
+    await client.fetchHistory('1');
 
     expect(defined(calls[0]).header('Authorization')).toBe('Bearer abc');
     expect(defined(calls[0]).header('Accept-Language')).toBe('es');
@@ -74,19 +74,34 @@ describe('RestClient request headers', () => {
   it('omits the Authorization header when nobody is signed in', async () => {
     const { client, calls } = newClient([{ data: { changes: [] } }]);
 
-    await client.fetchHistory(1);
+    await client.fetchHistory('1');
 
     expect(defined(calls[0]).header('Authorization')).toBeFalsy();
   });
 });
 
 describe('RestClient maps', () => {
+  const HASH = 'c0ffee00c0ffee00c0ffee00c0ffee00';
+
+  it('fetchLegacyMapId gives the id that a map known by a number has now', async () => {
+    const { client, calls } = newClient([{ data: { id: HASH } }]);
+
+    await expect(client.fetchLegacyMapId('42')).resolves.toBe(HASH);
+    expect(defined(calls[0]).url).toBe(`${API}/api/restful/maps/legacy/42`);
+  });
+
+  it('fetchLegacyMapId fails for the number of a newer map', async () => {
+    const { client } = newClient([{ status: 403, data: { globalErrors: ['denied'] } }]);
+
+    await expect(client.fetchLegacyMapId('43')).rejects.toMatchObject({ isAuth: true });
+  });
+
   it('fetchMapMetadata gets the metadata, with the xml flag when asked', async () => {
-    const meta = { id: 3, title: 't', locked: false };
+    const meta = { id: 3, title: 't' };
     const { client, calls } = newClient([{ data: meta }, { data: meta }]);
 
-    await expect(client.fetchMapMetadata(3)).resolves.toMatchObject({ id: 3, title: 't' });
-    await client.fetchMapMetadata(3, true);
+    await expect(client.fetchMapMetadata('3')).resolves.toMatchObject({ id: '3', title: 't' });
+    await client.fetchMapMetadata('3', true);
 
     expect(calls.map((c) => [c.method, c.url])).toEqual([
       ['GET', `${API}/api/restful/maps/3/metadata`],
@@ -94,26 +109,21 @@ describe('RestClient maps', () => {
     ]);
   });
 
-  it('fetchMapMetadata reads the lock as the backend sends it, and fills in the id', async () => {
-    // RestMindmapMetadata serialises the lock as "locked" and sends no id. Reading "isLocked"
-    // made every map look unlocked: a second user got an editable map whose saves all failed.
-    const { client } = newClient([
-      { data: { title: 't', locked: true, isLockedBy: 'Ana', role: 'editor' } },
-      { data: { title: 't', locked: false, role: 'editor' } },
-    ]);
+  it('fetchMapMetadata fills in the id', async () => {
+    // RestMindmapMetadata sends no id.
+    const { client } = newClient([{ data: { title: 't', role: 'editor' } }]);
 
-    await expect(client.fetchMapMetadata(3)).resolves.toMatchObject({
-      id: 3,
-      isLocked: true,
-      isLockedBy: 'Ana',
+    await expect(client.fetchMapMetadata('3')).resolves.toEqual({
+      id: '3',
+      title: 't',
+      role: 'editor',
     });
-    await expect(client.fetchMapMetadata(3)).resolves.toMatchObject({ id: 3, isLocked: false });
   });
 
   it('fetchMapMetadata turns a 422 (spam map) into a 410 gone error', async () => {
     const { client } = newClient([{ status: 422, data: { globalErrors: ['spam'] } }]);
 
-    await expect(client.fetchMapMetadata(3)).rejects.toEqual({
+    await expect(client.fetchMapMetadata('3')).rejects.toEqual({
       msg: 'spam',
       status: 410,
       isAuth: false,
@@ -164,17 +174,17 @@ describe('RestClient maps', () => {
   });
 
   it('fetchMapInfo finds the map in the list, or fails when it is missing', async () => {
-    const reply = { data: { mindmapsInfo: [{ id: 5, title: 'Five' }] } };
+    const reply = { data: { mindmapsInfo: [{ id: '5', title: 'Five' }] } };
     const { client } = newClient([reply, reply]);
 
-    await expect(client.fetchMapInfo(5)).resolves.toMatchObject({ id: 5, title: 'Five' });
-    await expect(client.fetchMapInfo(6)).rejects.toThrow('Map with id 6 could not be found');
+    await expect(client.fetchMapInfo('5')).resolves.toMatchObject({ id: '5', title: 'Five' });
+    await expect(client.fetchMapInfo('6')).rejects.toThrow('Map with id 6 could not be found');
   });
 
   it('createMap posts title, description and the default theme and returns the new id', async () => {
     const { client, calls } = newClient([{ headers: { resourceid: '42' } }]);
 
-    await expect(client.createMap({ title: 'My map', description: 'a&b' })).resolves.toBe(42);
+    await expect(client.createMap({ title: 'My map', description: 'a&b' })).resolves.toBe('42');
 
     expect(defined(calls[0]).method).toBe('POST');
     expect(defined(calls[0]).url).toBe(
@@ -198,7 +208,7 @@ describe('RestClient maps', () => {
 
     await expect(
       client.importMap({ title: 'Imp', description: 'd', content: '<map/>' }),
-    ).resolves.toBe(7);
+    ).resolves.toBe('7');
     await client.importMap({ title: 'Imp2', content: '<map/>' });
 
     expect(defined(calls[0]).url).toBe(`${API}/api/restful/maps?title=Imp&description=d`);
@@ -210,8 +220,8 @@ describe('RestClient maps', () => {
   it('renameMap updates the title, then the description (blank when cleared)', async () => {
     const { client, calls } = newClient();
 
-    await client.renameMap(4, { title: 'New', description: 'Desc' });
-    await client.renameMap(4, { title: 'Other', description: '' });
+    await client.renameMap('4', { title: 'New', description: 'Desc' });
+    await client.renameMap('4', { title: 'Other', description: '' });
 
     expect(calls.map((c) => [c.method, c.url, c.data])).toEqual([
       ['PUT', `${API}/api/restful/maps/4/title`, 'New'],
@@ -225,7 +235,7 @@ describe('RestClient maps', () => {
     // The editor's app bar renames with the title only; the map keeps its description.
     const { client, calls } = newClient();
 
-    await client.renameMap(4, { title: 'Other' });
+    await client.renameMap('4', { title: 'Other' });
 
     expect(calls.map((c) => [c.method, c.url, c.data])).toEqual([
       ['PUT', `${API}/api/restful/maps/4/title`, 'Other'],
@@ -235,7 +245,7 @@ describe('RestClient maps', () => {
   it('renameMap without a title only updates the description', async () => {
     const { client, calls } = newClient();
 
-    await client.renameMap(4, { description: 'Desc' });
+    await client.renameMap('4', { description: 'Desc' });
 
     expect(calls.map((c) => [c.method, c.url, c.data])).toEqual([
       ['PUT', `${API}/api/restful/maps/4/description`, 'Desc'],
@@ -247,7 +257,7 @@ describe('RestClient maps', () => {
       { status: 400, data: { fieldErrors: { title: 'Title already in use' } } },
     ]);
 
-    await expect(client.renameMap(4, { title: 'Dup' })).rejects.toEqual({
+    await expect(client.renameMap('4', { title: 'Dup' })).rejects.toEqual({
       msg: 'Title already in use',
       fields: { title: 'Title already in use' },
       status: 400,
@@ -260,7 +270,7 @@ describe('RestClient maps', () => {
   it('duplicateMap posts the new title and returns the copy id', async () => {
     const { client, calls } = newClient([{ headers: { resourceid: '99' } }]);
 
-    await expect(client.duplicateMap(2, { title: 'Copy' })).resolves.toBe(99);
+    await expect(client.duplicateMap('2', { title: 'Copy' })).resolves.toBe('99');
 
     expect(defined(calls[0]).method).toBe('POST');
     expect(defined(calls[0]).url).toBe(`${API}/api/restful/maps/2`);
@@ -270,8 +280,8 @@ describe('RestClient maps', () => {
   it('deleteMap and deleteMaps call the delete endpoints', async () => {
     const { client, calls } = newClient();
 
-    await client.deleteMap(3);
-    await client.deleteMaps([1, 2, 3]);
+    await client.deleteMap('3');
+    await client.deleteMaps(['1', '2', '3']);
 
     expect(calls.map((c) => [c.method, c.url])).toEqual([
       ['DELETE', `${API}/api/restful/maps/3`],
@@ -282,8 +292,8 @@ describe('RestClient maps', () => {
   it('updateStarred and updateMapToPublic send the new flags', async () => {
     const { client, calls } = newClient();
 
-    await client.updateStarred(3, true);
-    await client.updateMapToPublic(3, false);
+    await client.updateStarred('3', true);
+    await client.updateMapToPublic('3', false);
 
     expect(calls[0]).toMatchObject({
       method: 'PUT',
@@ -299,10 +309,10 @@ describe('RestClient maps', () => {
       { data: { changes: [{ id: 1, creator: 'me', creationTime: 't' }] } },
     ]);
 
-    await expect(client.fetchHistory(9)).resolves.toEqual([
+    await expect(client.fetchHistory('9')).resolves.toEqual([
       { id: 1, lastModificationBy: 'me', lastModificationTime: 't' },
     ]);
-    await client.revertHistory(9, 1);
+    await client.revertHistory('9', 1);
 
     expect(calls.map((c) => [c.method, c.url])).toEqual([
       ['GET', `${API}/api/restful/maps/9/history/`],
@@ -321,7 +331,7 @@ describe('RestClient sharing', () => {
       },
     ]);
 
-    await expect(client.fetchMapPermissions(3)).resolves.toEqual([
+    await expect(client.fetchMapPermissions('3')).resolves.toEqual([
       { id: 1, email: 'a@b.c', name: 'A', role: 'editor' },
     ]);
     expect(defined(calls[0]).url).toBe(`${API}/api/restful/maps/3/collabs`);
@@ -331,7 +341,7 @@ describe('RestClient sharing', () => {
     const { client, calls } = newClient();
     const perms = [{ email: 'a@b.c', role: 'viewer' as const }];
 
-    await client.addMapPermissions(3, 'hello', perms);
+    await client.addMapPermissions('3', 'hello', perms);
 
     expect(calls[0]).toMatchObject({ method: 'PUT', url: `${API}/api/restful/maps/3/collabs/` });
     expect(JSON.parse(defined(calls[0]).data as string)).toEqual({
@@ -343,7 +353,7 @@ describe('RestClient sharing', () => {
   it('deleteMapPermission url-encodes the email', async () => {
     const { client, calls } = newClient();
 
-    await client.deleteMapPermission(3, 'a+b@c.d');
+    await client.deleteMapPermission('3', 'a+b@c.d');
 
     expect(calls[0]).toMatchObject({
       method: 'DELETE',
@@ -380,8 +390,8 @@ describe('RestClient labels', () => {
     const { client, calls } = newClient();
 
     await client.deleteLabel(5);
-    await client.addLabelToMap(5, 9);
-    await client.deleteLabelFromMap(5, 9);
+    await client.addLabelToMap(5, '9');
+    await client.deleteLabelFromMap(5, '9');
 
     expect(calls.map((c) => [c.method, c.url, c.data])).toEqual([
       ['DELETE', `${API}/api/restful/labels/5`, undefined],
@@ -737,7 +747,7 @@ describe('RestClient OAuth callbacks', () => {
 
 describe('RestClient error handling', () => {
   // Every endpoint shares the same error mapping; drive it through one call per case.
-  const failWith = (reply: Reply) => newClient([reply]).client.deleteMap(1);
+  const failWith = (reply: Reply) => newClient([reply]).client.deleteMap('1');
 
   it('uses the first global error as the message', async () => {
     await expect(
@@ -828,7 +838,7 @@ describe('RestClient error handling', () => {
     const { client } = newClient([{ status: 401 }]);
     client.onSessionExpired(expired);
 
-    await expect(client.deleteMap(1)).rejects.toEqual({
+    await expect(client.deleteMap('1')).rejects.toEqual({
       isAuth: true,
       msg: 'Your current session has expired. Please, sign in and try again.',
       status: 401,
@@ -853,7 +863,7 @@ describe('RestClient error handling', () => {
     const expired = jest.fn();
     const { client } = newClient([{ status, data: {} }]);
     client.onSessionExpired(expired);
-    await expect(client.deleteMap(1)).rejects.toBeDefined();
+    await expect(client.deleteMap('1')).rejects.toBeDefined();
     return expired.mock.calls.length > 0;
   };
 
@@ -886,8 +896,8 @@ describe('RestClient error handling', () => {
     const { client } = newClient([{ status: 500, data: {} }, 'network']);
     client.onSessionExpired(expired);
 
-    await expect(client.deleteMap(1)).rejects.toBeDefined();
-    await expect(client.deleteMap(1)).rejects.toBeDefined();
+    await expect(client.deleteMap('1')).rejects.toBeDefined();
+    await expect(client.deleteMap('1')).rejects.toBeDefined();
 
     expect(expired).not.toHaveBeenCalled();
   });
@@ -901,32 +911,32 @@ describe('RestClient error handling', () => {
   });
 
   it.each<[string, (c: RestClient) => Promise<unknown>]>([
-    ['fetchMapMetadata', (c) => c.fetchMapMetadata(1)],
-    ['deleteMapPermission', (c) => c.deleteMapPermission(1, 'a')],
-    ['addMapPermissions', (c) => c.addMapPermissions(1, 'm', [])],
-    ['fetchMapPermissions', (c) => c.fetchMapPermissions(1)],
+    ['fetchMapMetadata', (c) => c.fetchMapMetadata('1')],
+    ['deleteMapPermission', (c) => c.deleteMapPermission('1', 'a')],
+    ['addMapPermissions', (c) => c.addMapPermissions('1', 'm', [])],
+    ['fetchMapPermissions', (c) => c.fetchMapPermissions('1')],
     ['deleteAccount', (c) => c.deleteAccount()],
     ['updateAccountInfo', (c) => c.updateAccountInfo('a', 'b')],
     ['updateAccountPassword', (c) => c.updateAccountPassword('p')],
     ['importMap', (c) => c.importMap({ title: 't' })],
     ['fetchAccountInfo', (c) => c.fetchAccountInfo()],
-    ['deleteMaps', (c) => c.deleteMaps([1])],
-    ['updateMapToPublic', (c) => c.updateMapToPublic(1, true)],
-    ['revertHistory', (c) => c.revertHistory(1, 2)],
-    ['fetchHistory', (c) => c.fetchHistory(1)],
+    ['deleteMaps', (c) => c.deleteMaps(['1'])],
+    ['updateMapToPublic', (c) => c.updateMapToPublic('1', true)],
+    ['revertHistory', (c) => c.revertHistory('1', 2)],
+    ['fetchHistory', (c) => c.fetchHistory('1')],
     ['createMap', (c) => c.createMap({ title: 't' })],
     ['fetchAllMaps', (c) => c.fetchAllMaps()],
     ['registerNewUser', (c) => c.registerNewUser({} as never)],
     ['activateAccount', (c) => c.activateAccount('x')],
     ['resetPassword', (c) => c.resetPassword('e')],
     ['resetPasswordFromToken', (c) => c.resetPasswordFromToken('t', 'p')],
-    ['duplicateMap', (c) => c.duplicateMap(1, { title: 't' })],
-    ['updateStarred', (c) => c.updateStarred(1, true)],
+    ['duplicateMap', (c) => c.duplicateMap('1', { title: 't' })],
+    ['updateStarred', (c) => c.updateStarred('1', true)],
     ['fetchLabels', (c) => c.fetchLabels()],
     ['createLabel', (c) => c.createLabel('t', 'c')],
     ['deleteLabel', (c) => c.deleteLabel(1)],
-    ['addLabelToMap', (c) => c.addLabelToMap(1, 2)],
-    ['deleteLabelFromMap', (c) => c.deleteLabelFromMap(1, 2)],
+    ['addLabelToMap', (c) => c.addLabelToMap(1, '2')],
+    ['deleteLabelFromMap', (c) => c.deleteLabelFromMap(1, '2')],
   ])('%s rejects with the parsed server error', async (_name, call) => {
     const { client } = newClient(() => ({ status: 409, data: { globalErrors: ['Conflict'] } }));
 

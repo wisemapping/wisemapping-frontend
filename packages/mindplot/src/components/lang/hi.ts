@@ -20,8 +20,8 @@ import type { LocaleMessages } from './en';
 
 const HI: LocaleMessages = {
   LOADING: 'लोड हो रहा है ..',
-  SAVING: 'सहेजा जा रहा है ...',
-  SAVE_COMPLETE: 'सहेजना पूरा हो गया',
+  TOPIC_IN_USE: '{name} इस विषय पर काम कर रहे हैं। उनके पूरा करने के बाद फिर कोशिश करें।',
+  UNDO_NOT_POSSIBLE: 'यह बदलाव वापस नहीं लिया जा सकता: बाद में किसी और ने इसे बदल दिया।',
   ZOOM_IN_ERROR: 'ज़ूम बहुत अधिक है।',
   ZOOM_ERROR: 'अधिक ज़ूम नहीं किया जा सकता।',
   ONLY_ONE_TOPIC_MUST_BE_SELECTED: 'विषय नहीं बनाया जा सका। केवल एक विषय का चयन किया जाना चाहिए।',
@@ -40,15 +40,19 @@ const HI: LocaleMessages = {
   RELATIONSHIP_COULD_NOT_BE_CREATED:
     'संबंध नहीं बनाया जा सका। पहले एक मूल संबंध विषय का चयन किया जाना चाहिए।',
   SESSION_EXPIRED: 'आपका सत्र समाप्त हो गया है, कृपया फिर से लॉग इन करें।',
-  CENTRAL_TOPIC_CONNECTION_STYLE_CAN_NOT_BE_CHANGED:
-    'केंद्रीय विषय के लिए कनेक्शन शैली नहीं बदली जा सकती।',
+  CENTRAL_TOPIC_CONNECTION_STYLE_CAN_NOT_BE_CHANGED: 'केंद्रीय विषय के लिए कनेक्शन शैली नहीं बदली जा सकती।',
   CENTRAL_TOPIC_STYLE_CAN_NOT_BE_CHANGED: 'केंद्रीय विषय को लाइन शैली में नहीं बदला जा सकता।',
   TAB_TO_CREATE_CHILD: 'बच्चा बनाने के लिए',
   ENTER_TO_CREATE_SIBLING: 'सहोदर बनाने के लिए',
   PLUS_TOOLTIP_CREATE_CHILD: 'बच्चा विषय बनाएं',
   PLUS_TOOLTIP_CREATE_SIBLING: 'सहोदर विषय बनाएं',
   LINK: 'लिंक',
+  MAP_LINK: 'माइंड मैप',
   NOTE: 'नोट',
+  TASK_PRIORITY: 'प्राथमिकता',
+  TASK_DUE: 'नियत तिथि',
+  TASK_OVERDUE: 'समय सीमा पार',
+  TASK_PROGRESS_IS_DERIVED: 'इस विषय की प्रगति इसके उपविषयों से निकाली जाती है।',
 };
 
 export default HI;

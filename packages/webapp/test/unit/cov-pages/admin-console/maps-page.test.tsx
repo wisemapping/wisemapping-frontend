@@ -40,8 +40,6 @@ const busyMap = makeAdminMap({
   title: 'Busy map',
   public: true,
   starred: true,
-  isLocked: true,
-  isLockedBy: 'eve',
   spam: true,
   spamType: 'LINKS',
   creatorSuspended: true,
@@ -68,7 +66,7 @@ const chooseOption = async (combobox: HTMLElement, option: string) => {
   fireEvent.click(within(listbox).getByRole('option', { name: option }));
 };
 
-/** The four filter selects, in page order: public, locked, spam, date range. */
+/** The three filter selects, in page order: public, spam, date range. */
 const filterSelects = () => screen.getAllByRole('combobox');
 
 const dialogClosed = () => waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
@@ -96,7 +94,6 @@ describe('MapsManagement', () => {
       sortBy: 'title',
       sortOrder: 'asc',
       filterPublic: undefined,
-      filterLocked: undefined,
       filterSpam: undefined,
       dateFilter: '1',
     });
@@ -105,19 +102,16 @@ describe('MapsManagement', () => {
     const plain = rowOf('Plain map');
     expect(within(plain).getByRole('link', { name: '#11' })).toHaveProperty(
       'href',
-      expect.stringContaining('/c/maps/11/public'),
+      expect.stringContaining(`/c/maps/${plainMap.hash}/public`),
     );
     expect(within(plain).getByText('No description')).toBeTruthy();
     expect(within(plain).getByText('3')).toBeTruthy();
     expect(within(plain).getByText('Private')).toBeTruthy();
-    expect(within(plain).getByText('Unlocked')).toBeTruthy();
     expect(within(plain).getByText('Clean')).toBeTruthy();
     expect(within(plain).getByRole('button', { name: 'Suspend user' })).toBeTruthy();
 
     const busy = rowOf('Busy map');
     expect(within(busy).getByText('Public')).toBeTruthy();
-    expect(within(busy).getByText('Locked by eve')).toBeTruthy();
-    expect(within(busy).getByLabelText('Currently being edited by eve')).toBeTruthy();
     expect(within(busy).getByText('Suspended')).toBeTruthy();
     expect(within(busy).getByText('Spam (LINKS)')).toBeTruthy();
     expect(within(busy).getByTestId('StarIcon')).toBeTruthy();
@@ -290,17 +284,10 @@ describe('MapsManagement', () => {
     await waitFor(() => expect(lastParams()).toMatchObject({ filterPublic: false }));
 
     await waitForRows();
-    await chooseOption(defined(filterSelects()[1]), 'Locked');
-    await waitFor(() => expect(lastParams()).toMatchObject({ filterLocked: true }));
-    await waitForRows();
-    await chooseOption(defined(filterSelects()[1]), 'Unlocked');
-    await waitFor(() => expect(lastParams()).toMatchObject({ filterLocked: false }));
-
-    await waitForRows();
-    await chooseOption(defined(filterSelects()[2]), 'Spam');
+    await chooseOption(defined(filterSelects()[1]), 'Spam');
     await waitFor(() => expect(lastParams()).toMatchObject({ filterSpam: true }));
     await waitForRows();
-    await chooseOption(defined(filterSelects()[2]), 'Not Spam');
+    await chooseOption(defined(filterSelects()[1]), 'Not Spam');
     await waitFor(() => expect(lastParams()).toMatchObject({ filterSpam: false }));
 
     await waitForRows();
@@ -356,7 +343,7 @@ describe('MapsManagement', () => {
   });
 
   describe('editing', () => {
-    test('saves the edited title, description, visibility and lock', async () => {
+    test('saves the edited title, description and visibility', async () => {
       setup();
       await waitForRows();
 
@@ -368,9 +355,8 @@ describe('MapsManagement', () => {
       fireEvent.change(within(dialog).getByLabelText('Description'), {
         target: { value: 'Now described' },
       });
-      const [visibility, lock] = within(dialog).getAllByRole('combobox');
+      const [visibility] = within(dialog).getAllByRole('combobox');
       await chooseOption(defined(visibility), 'Public');
-      await chooseOption(defined(lock), 'Locked');
       fireEvent.click(within(dialog).getByRole('button', { name: 'Save' }));
 
       await waitFor(() =>
@@ -379,7 +365,6 @@ describe('MapsManagement', () => {
           title: 'Renamed',
           description: 'Now described',
           public: true,
-          isLocked: true,
         }),
       );
       await dialogClosed();
@@ -423,7 +408,6 @@ describe('MapsManagement', () => {
           title: `Plain map${BURST_TEXT}`,
           description: BURST_TEXT,
           public: false,
-          isLocked: false,
         }),
       );
       await dialogClosed();
@@ -685,7 +669,6 @@ describe('MapsManagement', () => {
       expect(client.getAdminUser).toHaveBeenCalledWith(50);
       expect(client.getUserMaps).toHaveBeenCalledWith(50);
       expect(within(dialog).getByText('User Information')).toBeTruthy();
-      expect(within(dialog).getAllByText('Unlocked')).toHaveLength(2);
       expect(within(dialog).getByText('Suspended')).toBeTruthy();
 
       fireEvent.click(within(dialog).getByRole('button', { name: 'Close' }));

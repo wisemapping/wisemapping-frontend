@@ -37,7 +37,7 @@ import { defined } from '../defined';
 const NOW = new Date('2026-03-15T12:00:00Z');
 
 const map = (overrides: Partial<MapInfo>): MapInfo => ({
-  id: 1,
+  id: '1',
   starred: false,
   title: 'm',
   labels: [],
@@ -114,9 +114,9 @@ describe('sitemap utils', () => {
   it('buildPublicMapUrls keeps recent public maps only', () => {
     const urls = buildPublicMapUrls(
       [
-        map({ id: 1 }),
-        map({ id: 2, public: false }),
-        map({ id: 3, lastModificationTime: '2025-01-01T00:00:00Z' }),
+        map({ id: '1' }),
+        map({ id: '2', public: false }),
+        map({ id: '3', lastModificationTime: '2025-01-01T00:00:00Z' }),
       ],
       'https://wm.test',
     );
@@ -129,7 +129,7 @@ describe('sitemap utils', () => {
         priority: '0.6',
       },
     ]);
-    expect(defined(buildPublicMapUrls([map({ id: 4 })])[0]).loc).toBe(
+    expect(defined(buildPublicMapUrls([map({ id: '4' })])[0]).loc).toBe(
       'https://app.wisemapping.com/c/maps/4/public',
     );
   });
@@ -138,7 +138,7 @@ describe('sitemap utils', () => {
     const staticCount = buildStaticUrls().length;
 
     expect(composeSitemapUrls()).toHaveLength(staticCount);
-    const withMaps = composeSitemapUrls([map({ id: 9 })], { baseUrl: 'https://wm.test' });
+    const withMaps = composeSitemapUrls([map({ id: '9' })], { baseUrl: 'https://wm.test' });
     expect(withMaps).toHaveLength(staticCount + 1);
     expect(defined(withMaps.at(-1)).loc).toBe('https://wm.test/c/maps/9/public');
   });

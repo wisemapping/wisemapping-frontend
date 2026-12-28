@@ -41,6 +41,12 @@
       "value": "共有"
     }
   ],
+  "appbar.title-not-renamed": [
+    {
+      "type": 0,
+      "value": "マインドマップの名前を変更できませんでした。後でもう一度お試しください。"
+    }
+  ],
   "appbar.title-renamed": [
     {
       "type": 0,
@@ -77,12 +83,6 @@
       "value": "印刷"
     }
   ],
-  "appbar.tooltip-publish": [
-    {
-      "type": 0,
-      "value": "公開"
-    }
-  ],
   "appbar.tooltip-redo": [
     {
       "type": 0,
@@ -93,12 +93,6 @@
     {
       "type": 0,
       "value": "リネーム"
-    }
-  ],
-  "appbar.tooltip-save": [
-    {
-      "type": 0,
-      "value": "保存"
     }
   ],
   "appbar.tooltip-shared": [
@@ -227,6 +221,220 @@
       "value": "グリッド色"
     }
   ],
+  "collaboration.became-editor": [
+    {
+      "type": 0,
+      "value": "ほかに編集中の人はいないため、このマップを編集できるようになりました。"
+    }
+  ],
+  "collaboration.change-not-allowed": [
+    {
+      "type": 0,
+      "value": "最後の変更は取り消されました。その内容はマップでは許可されていません。"
+    }
+  ],
+  "collaboration.change-not-permitted": [
+    {
+      "type": 0,
+      "value": "最後の変更は取り消されました。このマップはもう編集できません。"
+    }
+  ],
+  "collaboration.change-too-large": [
+    {
+      "type": 0,
+      "value": "最後の変更は取り消されました。他の人がマップを開いている間は大きすぎます。"
+    }
+  ],
+  "collaboration.change-undone": [
+    {
+      "type": 0,
+      "value": "最後の変更は取り消されました。他の人がマップの同じ部分を変更していました。"
+    }
+  ],
+  "collaboration.editing": [
+    {
+      "type": 0,
+      "value": "編集中"
+    }
+  ],
+  "collaboration.is-editing-view": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " さんが編集中です。変更はすぐにここに表示されます。"
+    }
+  ],
+  "collaboration.is-editing-wait": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " さんが編集中です。同時に編集できるのは 1 人だけです。"
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " さんが退出すると編集できます。"
+    }
+  ],
+  "collaboration.joined": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " さんが参加しました"
+    }
+  ],
+  "collaboration.joined-together": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " 人が参加しました"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "collaboration.left": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " さんが退出しました"
+    }
+  ],
+  "collaboration.left-together": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " 人が退出しました"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "collaboration.left-wait": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " さんが退出しました。戻らない場合は、数秒後に編集できます。"
+    }
+  ],
+  "collaboration.load-latest": [
+    {
+      "type": 0,
+      "value": "最新バージョンを読み込む"
+    }
+  ],
+  "collaboration.nobody": [
+    {
+      "type": 0,
+      "value": "編集中の人はいません"
+    }
+  ],
+  "collaboration.outdated": [
+    {
+      "type": 0,
+      "value": "他の人がマップを変更しました。最後の変更は保存されていません。"
+    }
+  ],
+  "collaboration.outdated-by": [
+    {
+      "type": 0,
+      "value": "現在 "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " さんが編集しています。最後の変更は保存されていません。"
+    }
+  ],
+  "collaboration.outdated-viewer": [
+    {
+      "type": 0,
+      "value": "このマップは閲覧のみ可能になりました。最後の変更は保存されませんでした。"
+    }
+  ],
+  "collaboration.people": [
+    {
+      "type": 0,
+      "value": "このマップを開いている人"
+    }
+  ],
+  "collaboration.show-everybody": [
+    {
+      "type": 0,
+      "value": "全員を表示"
+    }
+  ],
+  "collaboration.start-editing": [
+    {
+      "type": 0,
+      "value": "編集を開始"
+    }
+  ],
+  "collaboration.viewing": [
+    {
+      "type": 0,
+      "value": "閲覧中"
+    }
+  ],
+  "collaboration.viewing-shared": [
+    {
+      "type": 0,
+      "value": "このマップは閲覧できます。変更は行われるとすぐにここに表示されます。"
+    }
+  ],
+  "collaboration.you": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "（自分）"
+    }
+  ],
   "color-picker.color": [
     {
       "type": 0,
@@ -323,6 +531,12 @@
       "value": "関係スタイル"
     }
   ],
+  "editor-panel.tooltip-task": [
+    {
+      "type": 0,
+      "value": "タスク"
+    }
+  ],
   "editor-panel.tooltip-topic-font-style": [
     {
       "type": 0,
@@ -333,6 +547,128 @@
     {
       "type": 0,
       "value": "トピックと接続のスタイル"
+    }
+  ],
+  "editor-tour.add-topics.description": [
+    {
+      "type": 0,
+      "value": "トピックを選択した状態で Tab キーを押すと子トピックを、Enter キーを押すと兄弟トピックを追加できます。矢印キーでトピック間を移動し、ドラッグでトピックを移動できます。"
+    }
+  ],
+  "editor-tour.add-topics.title": [
+    {
+      "type": 0,
+      "value": "アイデアを追加"
+    }
+  ],
+  "editor-tour.central-topic.description": [
+    {
+      "type": 0,
+      "value": "すべてのマップはこのトピックから広がります。選択して入力すると名前を変更できます。ダブルクリックすると、テキストを編集できます。"
+    }
+  ],
+  "editor-tour.central-topic.title": [
+    {
+      "type": 0,
+      "value": "中心となるアイデア"
+    }
+  ],
+  "editor-tour.close": [
+    {
+      "type": 0,
+      "value": "ツアーを閉じる"
+    }
+  ],
+  "editor-tour.done": [
+    {
+      "type": 0,
+      "value": "完了"
+    }
+  ],
+  "editor-tour.export.description": [
+    {
+      "type": 0,
+      "value": "マップを画像や PDF、テキストや Markdown のドキュメント、または他のマインドマップツールで開ける形式でダウンロードできます。"
+    }
+  ],
+  "editor-tour.export.title": [
+    {
+      "type": 0,
+      "value": "マップをエクスポート"
+    }
+  ],
+  "editor-tour.formatting.description": [
+    {
+      "type": 0,
+      "value": "選択したトピックの色、形、フォントを変更し、アイコン、画像、ノート、リンク、関係を追加できます。"
+    }
+  ],
+  "editor-tour.formatting.title": [
+    {
+      "type": 0,
+      "value": "トピックのスタイル"
+    }
+  ],
+  "editor-tour.layout.description": [
+    {
+      "type": 0,
+      "value": "マップをマインドマップ、ツリー、リストのいずれかで表示できます。いつでも切り替えられ、トピックはそのまま残ります。"
+    }
+  ],
+  "editor-tour.layout.title": [
+    {
+      "type": 0,
+      "value": "レイアウトを選ぶ"
+    }
+  ],
+  "editor-tour.next": [
+    {
+      "type": 0,
+      "value": "次へ"
+    }
+  ],
+  "editor-tour.previous": [
+    {
+      "type": 0,
+      "value": "戻る"
+    }
+  ],
+  "editor-tour.progress": [
+    {
+      "type": 1,
+      "value": "current"
+    },
+    {
+      "type": 0,
+      "value": " / "
+    },
+    {
+      "type": 1,
+      "value": "total"
+    }
+  ],
+  "editor-tour.share.description": [
+    {
+      "type": 0,
+      "value": "他のユーザーを招待してマップを閲覧または編集してもらったり、リンクを知っている全員に閲覧を許可したりできます。隣のボタンから印刷もできます。"
+    }
+  ],
+  "editor-tour.share.title": [
+    {
+      "type": 0,
+      "value": "マップを共有"
+    }
+  ],
+  "editor-tour.visualization.description": [
+    {
+      "type": 0,
+      "value": "ズーム、トピックの検索、ブランチの展開や折りたたみ、スライドとしてのプレゼンテーションができます。キーボードボタンからすべてのショートカットを確認できます。"
+    }
+  ],
+  "editor-tour.visualization.title": [
+    {
+      "type": 0,
+      "value": "マップを見渡す"
     }
   ],
   "editor.edit-description-mobile": [
@@ -705,6 +1041,84 @@
       "value": "アドレスが無効です"
     }
   ],
+  "link.kind-map": [
+    {
+      "type": 0,
+      "value": "マインドマップ"
+    }
+  ],
+  "link.kind-url": [
+    {
+      "type": 0,
+      "value": "ウェブアドレス"
+    }
+  ],
+  "link.kinds": [
+    {
+      "type": 0,
+      "value": "リンク先の種類"
+    }
+  ],
+  "link.maps-failed": [
+    {
+      "type": 0,
+      "value": "マインドマップを読み込めませんでした。後でもう一度お試しください。"
+    }
+  ],
+  "link.maps-list": [
+    {
+      "type": 0,
+      "value": "あなたのマインドマップ"
+    }
+  ],
+  "link.maps-loading": [
+    {
+      "type": 0,
+      "value": "マインドマップを読み込み中"
+    }
+  ],
+  "link.maps-more": [
+    {
+      "type": 1,
+      "value": "total"
+    },
+    {
+      "type": 0,
+      "value": " 件中 "
+    },
+    {
+      "type": 1,
+      "value": "count"
+    },
+    {
+      "type": 0,
+      "value": " 件を表示しています。残りは検索してください。"
+    }
+  ],
+  "link.maps-no-match": [
+    {
+      "type": 0,
+      "value": "タイトルに一致するマインドマップがありません。"
+    }
+  ],
+  "link.maps-none": [
+    {
+      "type": 0,
+      "value": "リンクできる他のマインドマップがありません。"
+    }
+  ],
+  "link.maps-search": [
+    {
+      "type": 0,
+      "value": "マインドマップを検索"
+    }
+  ],
+  "link.open-map": [
+    {
+      "type": 0,
+      "value": "リンク先のマインドマップを新しいタブで開く"
+    }
+  ],
   "link.placeholder": [
     {
       "type": 0,
@@ -733,6 +1147,16 @@
       "value": "折りたたむ"
     }
   ],
+  "outline-editor.due": [
+    {
+      "type": 0,
+      "value": "期限: "
+    },
+    {
+      "type": 1,
+      "value": "date"
+    }
+  ],
   "outline-editor.expand": [
     {
       "type": 0,
@@ -749,6 +1173,12 @@
     {
       "type": 0,
       "value": "リンクあり"
+    }
+  ],
+  "outline-editor.has-map-link": [
+    {
+      "type": 0,
+      "value": "マインドマップへのリンクあり"
     }
   ],
   "outline-editor.hint-enter": [
@@ -823,6 +1253,16 @@
     {
       "type": 0,
       "value": "ノートを開く"
+    }
+  ],
+  "outline-editor.overdue": [
+    {
+      "type": 0,
+      "value": "期限切れ: "
+    },
+    {
+      "type": 1,
+      "value": "date"
     }
   ],
   "outline-editor.placeholder": [
@@ -1029,6 +1469,52 @@
     {
       "type": 0,
       "value": "下線"
+    }
+  ],
+  "save-status.automatic": [
+    {
+      "type": 0,
+      "value": "変更は自動的に保存されます"
+    }
+  ],
+  "save-status.failed": [
+    {
+      "type": 0,
+      "value": "未保存、再試行中"
+    }
+  ],
+  "save-status.keep-open": [
+    {
+      "type": 0,
+      "value": "最後の変更はこのページにしかありません。開いたままにしてください。"
+    }
+  ],
+  "save-status.refused": [
+    {
+      "type": 0,
+      "value": "マップを保存できません: "
+    },
+    {
+      "type": 1,
+      "value": "reason"
+    }
+  ],
+  "save-status.saved": [
+    {
+      "type": 0,
+      "value": "保存済み"
+    }
+  ],
+  "save-status.saving": [
+    {
+      "type": 0,
+      "value": "保存中…"
+    }
+  ],
+  "save-status.stopped": [
+    {
+      "type": 0,
+      "value": "未保存"
     }
   ],
   "shortcut-help-pane.action": [
@@ -1373,12 +1859,6 @@
       "value": "編集をやり直し"
     }
   ],
-  "shortcut-help-pane.save-changes": [
-    {
-      "type": 0,
-      "value": "変更を保存"
-    }
-  ],
   "shortcut-help-pane.select-all-topics": [
     {
       "type": 0,
@@ -1395,6 +1875,12 @@
     {
       "type": 0,
       "value": "マウスクリック"
+    }
+  ],
+  "shortcut-help-pane.toggle-task": [
+    {
+      "type": 0,
+      "value": "トピックをタスクにする／解除する"
     }
   ],
   "shortcut-help-pane.undo": [
@@ -1425,6 +1911,52 @@
     {
       "type": 0,
       "value": "ホイールで拡大・縮小"
+    }
+  ],
+  "task-editor.close": [
+    {
+      "type": 0,
+      "value": "閉じる"
+    }
+  ],
+  "task-editor.derived": [
+    {
+      "type": 0,
+      "value": "進捗はサブトピックから計算されます。"
+    }
+  ],
+  "task-editor.due-date": [
+    {
+      "type": 0,
+      "value": "期限"
+    }
+  ],
+  "task-editor.is-task": [
+    {
+      "type": 0,
+      "value": "タスク"
+    }
+  ],
+  "task-editor.priority": [
+    {
+      "type": 0,
+      "value": "優先度"
+    }
+  ],
+  "task-editor.priority-value": [
+    {
+      "type": 0,
+      "value": "優先度 "
+    },
+    {
+      "type": 1,
+      "value": "value"
+    }
+  ],
+  "task-editor.progress": [
+    {
+      "type": 0,
+      "value": "進捗"
     }
   ],
   "theme-editor.accept": [
@@ -1765,6 +2297,12 @@
       "value": "マップ内を検索"
     }
   ],
+  "visualization-toolbar.tooltip-hide-completed": [
+    {
+      "type": 0,
+      "value": "完了したトピックを隠す"
+    }
+  ],
   "visualization-toolbar.tooltip-keyboard": [
     {
       "type": 0,
@@ -1775,6 +2313,12 @@
     {
       "type": 0,
       "value": "プレゼンテーション"
+    }
+  ],
+  "visualization-toolbar.tooltip-show-completed": [
+    {
+      "type": 0,
+      "value": "完了したトピックを表示"
     }
   ],
   "visualization-toolbar.tooltip-switch-to-dark": [

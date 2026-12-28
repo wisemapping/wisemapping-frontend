@@ -41,6 +41,12 @@
       "value": "Поділитися"
     }
   ],
+  "appbar.title-not-renamed": [
+    {
+      "type": 0,
+      "value": "Не вдалося перейменувати карту. Спробуйте пізніше."
+    }
+  ],
   "appbar.title-renamed": [
     {
       "type": 0,
@@ -77,12 +83,6 @@
       "value": "Друк"
     }
   ],
-  "appbar.tooltip-publish": [
-    {
-      "type": 0,
-      "value": "Опублікувати"
-    }
-  ],
   "appbar.tooltip-redo": [
     {
       "type": 0,
@@ -93,12 +93,6 @@
     {
       "type": 0,
       "value": "Перейменувати"
-    }
-  ],
-  "appbar.tooltip-save": [
-    {
-      "type": 0,
-      "value": "Зберегти"
     }
   ],
   "appbar.tooltip-shared": [
@@ -227,6 +221,334 @@
       "value": "Колір сітки"
     }
   ],
+  "collaboration.became-editor": [
+    {
+      "type": 0,
+      "value": "Більше ніхто не редагує: тепер ви можете редагувати цю карту."
+    }
+  ],
+  "collaboration.change-not-allowed": [
+    {
+      "type": 0,
+      "value": "Вашу останню зміну скасовано: такий вміст у карті не дозволено."
+    }
+  ],
+  "collaboration.change-not-permitted": [
+    {
+      "type": 0,
+      "value": "Вашу останню зміну скасовано: ви більше не можете редагувати цю карту."
+    }
+  ],
+  "collaboration.change-too-large": [
+    {
+      "type": 0,
+      "value": "Вашу останню зміну скасовано: вона завелика, поки карта відкрита в інших людей."
+    }
+  ],
+  "collaboration.change-undone": [
+    {
+      "type": 0,
+      "value": "Вашу останню зміну скасовано: хтось інший змінював ту саму частину карти."
+    }
+  ],
+  "collaboration.editing": [
+    {
+      "type": 0,
+      "value": "Редагує"
+    }
+  ],
+  "collaboration.is-editing-view": [
+    {
+      "type": 0,
+      "value": "Редагує "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": ". Зміни з’являються тут у міру внесення."
+    }
+  ],
+  "collaboration.is-editing-wait": [
+    {
+      "type": 0,
+      "value": "Редагує "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": ". Одночасно редагувати може лише одна людина: ви зможете, коли "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " залишить карту."
+    }
+  ],
+  "collaboration.joined": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " тепер тут"
+    }
+  ],
+  "collaboration.joined-together": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Приєдналася "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " людина"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Приєдналися "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " людини"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Приєдналися "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " людей"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Приєдналися "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " людини"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "collaboration.left": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " вже не тут"
+    }
+  ],
+  "collaboration.left-together": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Вийшла "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " людина"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Вийшли "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " людини"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Вийшли "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " людей"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Вийшли "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " людини"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "collaboration.left-wait": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " вже не тут. Якщо "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " не повернеться, ви зможете редагувати за кілька секунд."
+    }
+  ],
+  "collaboration.load-latest": [
+    {
+      "type": 0,
+      "value": "Завантажити останню версію"
+    }
+  ],
+  "collaboration.nobody": [
+    {
+      "type": 0,
+      "value": "Ніхто не редагує"
+    }
+  ],
+  "collaboration.outdated": [
+    {
+      "type": 0,
+      "value": "Карту змінив хтось інший. Ваші останні зміни не збережено."
+    }
+  ],
+  "collaboration.outdated-by": [
+    {
+      "type": 0,
+      "value": "Зараз редагує "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": ". Ваші останні зміни не збережено."
+    }
+  ],
+  "collaboration.outdated-viewer": [
+    {
+      "type": 0,
+      "value": "Тепер ви можете лише переглядати цю карту. Ваші останні зміни не збережено."
+    }
+  ],
+  "collaboration.people": [
+    {
+      "type": 0,
+      "value": "Люди на цій карті"
+    }
+  ],
+  "collaboration.show-everybody": [
+    {
+      "type": 0,
+      "value": "Показати всіх"
+    }
+  ],
+  "collaboration.start-editing": [
+    {
+      "type": 0,
+      "value": "Почати редагування"
+    }
+  ],
+  "collaboration.viewing": [
+    {
+      "type": 0,
+      "value": "Переглядає"
+    }
+  ],
+  "collaboration.viewing-shared": [
+    {
+      "type": 0,
+      "value": "Ви можете переглядати цю карту. Зміни з'являються тут одразу."
+    }
+  ],
+  "collaboration.you": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " (ви)"
+    }
+  ],
   "color-picker.color": [
     {
       "type": 0,
@@ -323,6 +645,12 @@
       "value": "Стиль зв'язку"
     }
   ],
+  "editor-panel.tooltip-task": [
+    {
+      "type": 0,
+      "value": "Завдання"
+    }
+  ],
   "editor-panel.tooltip-topic-font-style": [
     {
       "type": 0,
@@ -333,6 +661,128 @@
     {
       "type": 0,
       "value": "Стиль теми та з'єднань"
+    }
+  ],
+  "editor-tour.add-topics.description": [
+    {
+      "type": 0,
+      "value": "Вибравши тему, натисніть Tab, щоб додати дочірню тему, і Enter, щоб додати сестринську. Переходьте між темами стрілками, а щоб перемістити тему, перетягніть її."
+    }
+  ],
+  "editor-tour.add-topics.title": [
+    {
+      "type": 0,
+      "value": "Додавайте ідеї"
+    }
+  ],
+  "editor-tour.central-topic.description": [
+    {
+      "type": 0,
+      "value": "Кожна карта росте з цієї теми. Виберіть її та почніть друкувати, щоб перейменувати, або двічі клацніть, щоб змінити текст."
+    }
+  ],
+  "editor-tour.central-topic.title": [
+    {
+      "type": 0,
+      "value": "Ваша центральна ідея"
+    }
+  ],
+  "editor-tour.close": [
+    {
+      "type": 0,
+      "value": "Закрити тур"
+    }
+  ],
+  "editor-tour.done": [
+    {
+      "type": 0,
+      "value": "Готово"
+    }
+  ],
+  "editor-tour.export.description": [
+    {
+      "type": 0,
+      "value": "Завантажте карту як зображення або PDF, як текстовий документ чи Markdown або у форматі інших програм для карт розуму."
+    }
+  ],
+  "editor-tour.export.title": [
+    {
+      "type": 0,
+      "value": "Експортуйте карту"
+    }
+  ],
+  "editor-tour.formatting.description": [
+    {
+      "type": 0,
+      "value": "Змінюйте колір, форму та шрифт вибраних тем, додавайте іконки, зображення, примітки, посилання та зв’язки."
+    }
+  ],
+  "editor-tour.formatting.title": [
+    {
+      "type": 0,
+      "value": "Оформлюйте теми"
+    }
+  ],
+  "editor-tour.layout.description": [
+    {
+      "type": 0,
+      "value": "Покажіть карту як карту розуму, дерево або список. Макет можна змінити будь-коли — теми залишаться такими ж."
+    }
+  ],
+  "editor-tour.layout.title": [
+    {
+      "type": 0,
+      "value": "Виберіть макет"
+    }
+  ],
+  "editor-tour.next": [
+    {
+      "type": 0,
+      "value": "Далі"
+    }
+  ],
+  "editor-tour.previous": [
+    {
+      "type": 0,
+      "value": "Назад"
+    }
+  ],
+  "editor-tour.progress": [
+    {
+      "type": 1,
+      "value": "current"
+    },
+    {
+      "type": 0,
+      "value": " з "
+    },
+    {
+      "type": 1,
+      "value": "total"
+    }
+  ],
+  "editor-tour.share.description": [
+    {
+      "type": 0,
+      "value": "Запросіть інших переглядати або редагувати вашу карту або дозвольте перегляд усім, хто має посилання. Поруч її також можна надрукувати."
+    }
+  ],
+  "editor-tour.share.title": [
+    {
+      "type": 0,
+      "value": "Поділіться картою"
+    }
+  ],
+  "editor-tour.visualization.description": [
+    {
+      "type": 0,
+      "value": "Масштабуйте, шукайте теми, розгортайте та згортайте гілки й показуйте карту як презентацію. Кнопка з клавіатурою показує всі комбінації клавіш."
+    }
+  ],
+  "editor-tour.visualization.title": [
+    {
+      "type": 0,
+      "value": "Орієнтуйтеся на карті"
     }
   ],
   "editor.edit-description-mobile": [
@@ -705,6 +1155,88 @@
       "value": "Адреса недійсна"
     }
   ],
+  "link.kind-map": [
+    {
+      "type": 0,
+      "value": "Карта розуму"
+    }
+  ],
+  "link.kind-url": [
+    {
+      "type": 0,
+      "value": "Вебадреса"
+    }
+  ],
+  "link.kinds": [
+    {
+      "type": 0,
+      "value": "На що посилатися"
+    }
+  ],
+  "link.maps-failed": [
+    {
+      "type": 0,
+      "value": "Не вдалося завантажити ваші карти розуму. Спробуйте пізніше."
+    }
+  ],
+  "link.maps-list": [
+    {
+      "type": 0,
+      "value": "Ваші карти розуму"
+    }
+  ],
+  "link.maps-loading": [
+    {
+      "type": 0,
+      "value": "Завантаження ваших карт розуму"
+    }
+  ],
+  "link.maps-more": [
+    {
+      "type": 0,
+      "value": "Показано "
+    },
+    {
+      "type": 1,
+      "value": "count"
+    },
+    {
+      "type": 0,
+      "value": " з "
+    },
+    {
+      "type": 1,
+      "value": "total"
+    },
+    {
+      "type": 0,
+      "value": ". Решту можна знайти пошуком."
+    }
+  ],
+  "link.maps-no-match": [
+    {
+      "type": 0,
+      "value": "Немає карт розуму з таким текстом у назві."
+    }
+  ],
+  "link.maps-none": [
+    {
+      "type": 0,
+      "value": "У вас немає інших карт розуму для посилання."
+    }
+  ],
+  "link.maps-search": [
+    {
+      "type": 0,
+      "value": "Пошук у ваших картах розуму"
+    }
+  ],
+  "link.open-map": [
+    {
+      "type": 0,
+      "value": "Відкрити пов’язану карту розуму в новій вкладці"
+    }
+  ],
   "link.placeholder": [
     {
       "type": 0,
@@ -733,6 +1265,16 @@
       "value": "Згорнути"
     }
   ],
+  "outline-editor.due": [
+    {
+      "type": 0,
+      "value": "Термін: "
+    },
+    {
+      "type": 1,
+      "value": "date"
+    }
+  ],
   "outline-editor.expand": [
     {
       "type": 0,
@@ -749,6 +1291,12 @@
     {
       "type": 0,
       "value": "Має посилання"
+    }
+  ],
+  "outline-editor.has-map-link": [
+    {
+      "type": 0,
+      "value": "Має посилання на карту розуму"
     }
   ],
   "outline-editor.hint-enter": [
@@ -823,6 +1371,16 @@
     {
       "type": 0,
       "value": "Відкрити нотатку"
+    }
+  ],
+  "outline-editor.overdue": [
+    {
+      "type": 0,
+      "value": "Прострочено: "
+    },
+    {
+      "type": 1,
+      "value": "date"
     }
   ],
   "outline-editor.placeholder": [
@@ -1029,6 +1587,52 @@
     {
       "type": 0,
       "value": "Підкреслений"
+    }
+  ],
+  "save-status.automatic": [
+    {
+      "type": 0,
+      "value": "Зміни зберігаються автоматично"
+    }
+  ],
+  "save-status.failed": [
+    {
+      "type": 0,
+      "value": "Не збережено, повторна спроба"
+    }
+  ],
+  "save-status.keep-open": [
+    {
+      "type": 0,
+      "value": "Останні зміни є лише на цій сторінці. Не закривайте її."
+    }
+  ],
+  "save-status.refused": [
+    {
+      "type": 0,
+      "value": "Не вдається зберегти карту: "
+    },
+    {
+      "type": 1,
+      "value": "reason"
+    }
+  ],
+  "save-status.saved": [
+    {
+      "type": 0,
+      "value": "Збережено"
+    }
+  ],
+  "save-status.saving": [
+    {
+      "type": 0,
+      "value": "Збереження…"
+    }
+  ],
+  "save-status.stopped": [
+    {
+      "type": 0,
+      "value": "Не збережено"
     }
   ],
   "shortcut-help-pane.action": [
@@ -1373,12 +1977,6 @@
       "value": "Повторити редагування"
     }
   ],
-  "shortcut-help-pane.save-changes": [
-    {
-      "type": 0,
-      "value": "Зберегти зміни"
-    }
-  ],
   "shortcut-help-pane.select-all-topics": [
     {
       "type": 0,
@@ -1395,6 +1993,12 @@
     {
       "type": 0,
       "value": "Натискання мишею"
+    }
+  ],
+  "shortcut-help-pane.toggle-task": [
+    {
+      "type": 0,
+      "value": "Зробити тему завданням або скасувати це"
     }
   ],
   "shortcut-help-pane.undo": [
@@ -1425,6 +2029,52 @@
     {
       "type": 0,
       "value": "Масштабування коліщатком"
+    }
+  ],
+  "task-editor.close": [
+    {
+      "type": 0,
+      "value": "Закрити"
+    }
+  ],
+  "task-editor.derived": [
+    {
+      "type": 0,
+      "value": "Прогрес обчислюється за підтемами."
+    }
+  ],
+  "task-editor.due-date": [
+    {
+      "type": 0,
+      "value": "Термін"
+    }
+  ],
+  "task-editor.is-task": [
+    {
+      "type": 0,
+      "value": "Завдання"
+    }
+  ],
+  "task-editor.priority": [
+    {
+      "type": 0,
+      "value": "Пріоритет"
+    }
+  ],
+  "task-editor.priority-value": [
+    {
+      "type": 0,
+      "value": "Пріоритет "
+    },
+    {
+      "type": 1,
+      "value": "value"
+    }
+  ],
+  "task-editor.progress": [
+    {
+      "type": 0,
+      "value": "Прогрес"
     }
   ],
   "theme-editor.accept": [
@@ -1765,6 +2415,12 @@
       "value": "Пошук на карті"
     }
   ],
+  "visualization-toolbar.tooltip-hide-completed": [
+    {
+      "type": 0,
+      "value": "Приховати завершені теми"
+    }
+  ],
   "visualization-toolbar.tooltip-keyboard": [
     {
       "type": 0,
@@ -1775,6 +2431,12 @@
     {
       "type": 0,
       "value": "Показати презентацію"
+    }
+  ],
+  "visualization-toolbar.tooltip-show-completed": [
+    {
+      "type": 0,
+      "value": "Показати завершені теми"
     }
   ],
   "visualization-toolbar.tooltip-switch-to-dark": [

@@ -20,8 +20,8 @@ import type { LocaleMessages } from './en';
 
 const ZH: LocaleMessages = {
   LOADING: '加载......',
-  SAVING: '保存......',
-  SAVE_COMPLETE: '保存完成',
+  TOPIC_IN_USE: '{name} 正在编辑此主题。请等对方完成后再试。',
+  UNDO_NOT_POSSIBLE: '无法撤销该更改：其他人之后修改了相同的内容。',
   ZOOM_IN_ERROR: '放大比例过高。',
   ZOOM_ERROR: '无法再缩放了。',
   ONLY_ONE_TOPIC_MUST_BE_SELECTED: '无法创建主题。只能选择一个主题。',
@@ -44,7 +44,12 @@ const ZH: LocaleMessages = {
   PLUS_TOOLTIP_CREATE_CHILD: '创建子主题',
   PLUS_TOOLTIP_CREATE_SIBLING: '创建同级主题',
   LINK: '链接',
+  MAP_LINK: '思维导图',
   NOTE: '笔记',
+  TASK_PRIORITY: '优先级',
+  TASK_DUE: '截止日期',
+  TASK_OVERDUE: '已逾期',
+  TASK_PROGRESS_IS_DERIVED: '此主题的进度由其子主题计算得出。',
 };
 
 export default ZH;

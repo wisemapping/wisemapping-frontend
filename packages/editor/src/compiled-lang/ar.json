@@ -41,6 +41,12 @@
       "value": "مشاركة"
     }
   ],
+  "appbar.title-not-renamed": [
+    {
+      "type": 0,
+      "value": "تعذرت إعادة تسمية الخريطة الذهنية. حاول مرة أخرى لاحقًا."
+    }
+  ],
   "appbar.title-renamed": [
     {
       "type": 0,
@@ -77,12 +83,6 @@
       "value": "طباعة"
     }
   ],
-  "appbar.tooltip-publish": [
-    {
-      "type": 0,
-      "value": "نشر"
-    }
-  ],
   "appbar.tooltip-redo": [
     {
       "type": 0,
@@ -93,12 +93,6 @@
     {
       "type": 0,
       "value": "إعادة تسمية"
-    }
-  ],
-  "appbar.tooltip-save": [
-    {
-      "type": 0,
-      "value": "حفظ"
     }
   ],
   "appbar.tooltip-shared": [
@@ -227,6 +221,320 @@
       "value": "لون الشبكة"
     }
   ],
+  "collaboration.became-editor": [
+    {
+      "type": 0,
+      "value": "لا أحد غيرك يحرر، لذا يمكنك الآن تحرير هذه الخريطة."
+    }
+  ],
+  "collaboration.change-not-allowed": [
+    {
+      "type": 0,
+      "value": "تم التراجع عن تغييرك الأخير: هذا المحتوى غير مسموح به في الخريطة."
+    }
+  ],
+  "collaboration.change-not-permitted": [
+    {
+      "type": 0,
+      "value": "تم التراجع عن تغييرك الأخير: لم يعد بإمكانك تحرير هذه الخريطة."
+    }
+  ],
+  "collaboration.change-too-large": [
+    {
+      "type": 0,
+      "value": "تم التراجع عن تغييرك الأخير: إنه كبير جدًا بينما يفتح أشخاص آخرون الخريطة."
+    }
+  ],
+  "collaboration.change-undone": [
+    {
+      "type": 0,
+      "value": "تم التراجع عن تغييرك الأخير: كان شخص آخر يغيّر الجزء نفسه من الخريطة."
+    }
+  ],
+  "collaboration.editing": [
+    {
+      "type": 0,
+      "value": "يحرر"
+    }
+  ],
+  "collaboration.is-editing-view": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " يحرر الخريطة. تظهر التغييرات هنا فور إجرائها."
+    }
+  ],
+  "collaboration.is-editing-wait": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " يحرر الخريطة. يمكن لشخص واحد فقط التحرير في كل مرة، وستتمكن من التحرير بعد مغادرة "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "collaboration.joined": [
+    {
+      "type": 0,
+      "value": "انضم "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    }
+  ],
+  "collaboration.joined-together": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "two": {
+          "value": [
+            {
+              "type": 0,
+              "value": "انضم شخصان"
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "انضم شخص واحد"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 0,
+              "value": "انضم "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " أشخاص"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "انضم "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " شخصًا"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "انضم "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " شخص"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "collaboration.left": [
+    {
+      "type": 0,
+      "value": "غادر "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    }
+  ],
+  "collaboration.left-together": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "two": {
+          "value": [
+            {
+              "type": 0,
+              "value": "غادر شخصان"
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "غادر شخص واحد"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 0,
+              "value": "غادر "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " أشخاص"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "غادر "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " شخصًا"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "غادر "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " شخص"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "collaboration.left-wait": [
+    {
+      "type": 0,
+      "value": "غادر "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": ". إذا لم تحدث عودة، يمكنك التحرير خلال ثوانٍ قليلة."
+    }
+  ],
+  "collaboration.load-latest": [
+    {
+      "type": 0,
+      "value": "تحميل أحدث إصدار"
+    }
+  ],
+  "collaboration.nobody": [
+    {
+      "type": 0,
+      "value": "لا أحد يحرر"
+    }
+  ],
+  "collaboration.outdated": [
+    {
+      "type": 0,
+      "value": "غيّر شخص آخر الخريطة. لم يتم حفظ تغييراتك الأخيرة."
+    }
+  ],
+  "collaboration.outdated-by": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " يحرر الخريطة الآن. لم يتم حفظ تغييراتك الأخيرة."
+    }
+  ],
+  "collaboration.outdated-viewer": [
+    {
+      "type": 0,
+      "value": "يمكنك الآن عرض هذه الخريطة فقط. لم يتم حفظ تغييراتك الأخيرة."
+    }
+  ],
+  "collaboration.people": [
+    {
+      "type": 0,
+      "value": "الأشخاص على هذه الخريطة"
+    }
+  ],
+  "collaboration.show-everybody": [
+    {
+      "type": 0,
+      "value": "عرض الجميع"
+    }
+  ],
+  "collaboration.start-editing": [
+    {
+      "type": 0,
+      "value": "بدء التحرير"
+    }
+  ],
+  "collaboration.viewing": [
+    {
+      "type": 0,
+      "value": "يشاهد"
+    }
+  ],
+  "collaboration.viewing-shared": [
+    {
+      "type": 0,
+      "value": "يمكنك عرض هذه الخريطة. تظهر التغييرات هنا فور إجرائها."
+    }
+  ],
+  "collaboration.you": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " (أنت)"
+    }
+  ],
   "color-picker.color": [
     {
       "type": 0,
@@ -323,6 +631,12 @@
       "value": "نمط العلاقة"
     }
   ],
+  "editor-panel.tooltip-task": [
+    {
+      "type": 0,
+      "value": "مهمة"
+    }
+  ],
   "editor-panel.tooltip-topic-font-style": [
     {
       "type": 0,
@@ -333,6 +647,128 @@
     {
       "type": 0,
       "value": "تنسيق الموضوع والاتصالات"
+    }
+  ],
+  "editor-tour.add-topics.description": [
+    {
+      "type": 0,
+      "value": "مع تحديد موضوع، اضغط Tab لإضافة موضوع فرعي وEnter لإضافة موضوع شقيق. استخدم مفاتيح الأسهم للتنقل بين المواضيع، واسحب أي موضوع لنقله."
+    }
+  ],
+  "editor-tour.add-topics.title": [
+    {
+      "type": 0,
+      "value": "أضف أفكارك"
+    }
+  ],
+  "editor-tour.central-topic.description": [
+    {
+      "type": 0,
+      "value": "تنمو كل خريطة من هذا الموضوع. حدّده وابدأ الكتابة لإعادة تسميته، أو انقر نقرًا مزدوجًا لتحرير نصه."
+    }
+  ],
+  "editor-tour.central-topic.title": [
+    {
+      "type": 0,
+      "value": "فكرتك المركزية"
+    }
+  ],
+  "editor-tour.close": [
+    {
+      "type": 0,
+      "value": "إغلاق الجولة"
+    }
+  ],
+  "editor-tour.done": [
+    {
+      "type": 0,
+      "value": "تم"
+    }
+  ],
+  "editor-tour.export.description": [
+    {
+      "type": 0,
+      "value": "نزّل خريطتك كصورة أو ملف PDF، أو كمستند نصي أو Markdown، أو بتنسيق تفتحه أدوات الخرائط الذهنية الأخرى."
+    }
+  ],
+  "editor-tour.export.title": [
+    {
+      "type": 0,
+      "value": "صدّر خريطتك"
+    }
+  ],
+  "editor-tour.formatting.description": [
+    {
+      "type": 0,
+      "value": "غيّر لون المواضيع المحددة وشكلها وخطها، وأضف الأيقونات والصور والملاحظات والروابط والعلاقات."
+    }
+  ],
+  "editor-tour.formatting.title": [
+    {
+      "type": 0,
+      "value": "نسّق مواضيعك"
+    }
+  ],
+  "editor-tour.layout.description": [
+    {
+      "type": 0,
+      "value": "اعرض خريطتك كخريطة ذهنية أو شجرة أو قائمة. يمكنك التبديل في أي وقت، وتبقى مواضيعك كما هي."
+    }
+  ],
+  "editor-tour.layout.title": [
+    {
+      "type": 0,
+      "value": "اختر تخطيطًا"
+    }
+  ],
+  "editor-tour.next": [
+    {
+      "type": 0,
+      "value": "التالي"
+    }
+  ],
+  "editor-tour.previous": [
+    {
+      "type": 0,
+      "value": "رجوع"
+    }
+  ],
+  "editor-tour.progress": [
+    {
+      "type": 1,
+      "value": "current"
+    },
+    {
+      "type": 0,
+      "value": " من "
+    },
+    {
+      "type": 1,
+      "value": "total"
+    }
+  ],
+  "editor-tour.share.description": [
+    {
+      "type": 0,
+      "value": "ادعُ الآخرين لعرض خريطتك أو تحريرها، أو اسمح لأي شخص لديه الرابط بمشاهدتها. وبجانبه يمكنك أيضًا طباعتها."
+    }
+  ],
+  "editor-tour.share.title": [
+    {
+      "type": 0,
+      "value": "شارك خريطتك"
+    }
+  ],
+  "editor-tour.visualization.description": [
+    {
+      "type": 0,
+      "value": "كبّر وصغّر، وابحث عن موضوع، ووسّع الفروع أو اطوِها، واعرض خريطتك كشرائح. يعرض زر لوحة المفاتيح جميع الاختصارات."
+    }
+  ],
+  "editor-tour.visualization.title": [
+    {
+      "type": 0,
+      "value": "تنقّل في خريطتك"
     }
   ],
   "editor.edit-description-mobile": [
@@ -705,6 +1141,88 @@
       "value": "العنوان غير صالح"
     }
   ],
+  "link.kind-map": [
+    {
+      "type": 0,
+      "value": "خريطة ذهنية"
+    }
+  ],
+  "link.kind-url": [
+    {
+      "type": 0,
+      "value": "عنوان ويب"
+    }
+  ],
+  "link.kinds": [
+    {
+      "type": 0,
+      "value": "نوع الرابط"
+    }
+  ],
+  "link.maps-failed": [
+    {
+      "type": 0,
+      "value": "تعذّر تحميل خرائطك الذهنية. حاول مرة أخرى لاحقًا."
+    }
+  ],
+  "link.maps-list": [
+    {
+      "type": 0,
+      "value": "خرائطك الذهنية"
+    }
+  ],
+  "link.maps-loading": [
+    {
+      "type": 0,
+      "value": "جارٍ تحميل خرائطك الذهنية"
+    }
+  ],
+  "link.maps-more": [
+    {
+      "type": 0,
+      "value": "يتم عرض "
+    },
+    {
+      "type": 1,
+      "value": "count"
+    },
+    {
+      "type": 0,
+      "value": " من "
+    },
+    {
+      "type": 1,
+      "value": "total"
+    },
+    {
+      "type": 0,
+      "value": ". ابحث للعثور على الباقي."
+    }
+  ],
+  "link.maps-no-match": [
+    {
+      "type": 0,
+      "value": "لا توجد خريطة ذهنية يحتوي عنوانها على ذلك."
+    }
+  ],
+  "link.maps-none": [
+    {
+      "type": 0,
+      "value": "ليست لديك خرائط ذهنية أخرى للربط بها."
+    }
+  ],
+  "link.maps-search": [
+    {
+      "type": 0,
+      "value": "ابحث في خرائطك الذهنية"
+    }
+  ],
+  "link.open-map": [
+    {
+      "type": 0,
+      "value": "فتح الخريطة الذهنية المرتبطة في علامة تبويب جديدة"
+    }
+  ],
   "link.placeholder": [
     {
       "type": 0,
@@ -733,6 +1251,16 @@
       "value": "طي"
     }
   ],
+  "outline-editor.due": [
+    {
+      "type": 0,
+      "value": "تاريخ الاستحقاق: "
+    },
+    {
+      "type": 1,
+      "value": "date"
+    }
+  ],
   "outline-editor.expand": [
     {
       "type": 0,
@@ -749,6 +1277,12 @@
     {
       "type": 0,
       "value": "يحتوي على رابط"
+    }
+  ],
+  "outline-editor.has-map-link": [
+    {
+      "type": 0,
+      "value": "يحتوي على رابط لخريطة ذهنية"
     }
   ],
   "outline-editor.hint-enter": [
@@ -823,6 +1357,16 @@
     {
       "type": 0,
       "value": "فتح الملاحظة"
+    }
+  ],
+  "outline-editor.overdue": [
+    {
+      "type": 0,
+      "value": "متأخرة: "
+    },
+    {
+      "type": 1,
+      "value": "date"
     }
   ],
   "outline-editor.placeholder": [
@@ -1029,6 +1573,52 @@
     {
       "type": 0,
       "value": "تسطير"
+    }
+  ],
+  "save-status.automatic": [
+    {
+      "type": 0,
+      "value": "تُحفظ التغييرات تلقائيًا"
+    }
+  ],
+  "save-status.failed": [
+    {
+      "type": 0,
+      "value": "لم يُحفظ، تجري إعادة المحاولة"
+    }
+  ],
+  "save-status.keep-open": [
+    {
+      "type": 0,
+      "value": "تغييراتك الأخيرة موجودة في هذه الصفحة فقط. أبقِها مفتوحة."
+    }
+  ],
+  "save-status.refused": [
+    {
+      "type": 0,
+      "value": "لا يمكن حفظ الخريطة: "
+    },
+    {
+      "type": 1,
+      "value": "reason"
+    }
+  ],
+  "save-status.saved": [
+    {
+      "type": 0,
+      "value": "تم الحفظ"
+    }
+  ],
+  "save-status.saving": [
+    {
+      "type": 0,
+      "value": "جارٍ الحفظ…"
+    }
+  ],
+  "save-status.stopped": [
+    {
+      "type": 0,
+      "value": "لم يُحفظ"
     }
   ],
   "shortcut-help-pane.action": [
@@ -1373,12 +1963,6 @@
       "value": "إعادة التعديل"
     }
   ],
-  "shortcut-help-pane.save-changes": [
-    {
-      "type": 0,
-      "value": "حفظ التغييرات"
-    }
-  ],
   "shortcut-help-pane.select-all-topics": [
     {
       "type": 0,
@@ -1395,6 +1979,12 @@
     {
       "type": 0,
       "value": "نقرة الفأرة"
+    }
+  ],
+  "shortcut-help-pane.toggle-task": [
+    {
+      "type": 0,
+      "value": "جعل الموضوع مهمة أو إلغاء ذلك"
     }
   ],
   "shortcut-help-pane.undo": [
@@ -1425,6 +2015,52 @@
     {
       "type": 0,
       "value": "التكبير والتصغير بعجلة الفأرة"
+    }
+  ],
+  "task-editor.close": [
+    {
+      "type": 0,
+      "value": "إغلاق"
+    }
+  ],
+  "task-editor.derived": [
+    {
+      "type": 0,
+      "value": "يُحسب تقدمه من مواضيعه الفرعية."
+    }
+  ],
+  "task-editor.due-date": [
+    {
+      "type": 0,
+      "value": "تاريخ الاستحقاق"
+    }
+  ],
+  "task-editor.is-task": [
+    {
+      "type": 0,
+      "value": "مهمة"
+    }
+  ],
+  "task-editor.priority": [
+    {
+      "type": 0,
+      "value": "الأولوية"
+    }
+  ],
+  "task-editor.priority-value": [
+    {
+      "type": 0,
+      "value": "الأولوية "
+    },
+    {
+      "type": 1,
+      "value": "value"
+    }
+  ],
+  "task-editor.progress": [
+    {
+      "type": 0,
+      "value": "التقدم"
     }
   ],
   "theme-editor.accept": [
@@ -1765,6 +2401,12 @@
       "value": "البحث في الخريطة"
     }
   ],
+  "visualization-toolbar.tooltip-hide-completed": [
+    {
+      "type": 0,
+      "value": "إخفاء المواضيع المكتملة"
+    }
+  ],
   "visualization-toolbar.tooltip-keyboard": [
     {
       "type": 0,
@@ -1775,6 +2417,12 @@
     {
       "type": 0,
       "value": "تقديم"
+    }
+  ],
+  "visualization-toolbar.tooltip-show-completed": [
+    {
+      "type": 0,
+      "value": "إظهار المواضيع المكتملة"
     }
   ],
   "visualization-toolbar.tooltip-switch-to-dark": [

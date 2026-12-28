@@ -27,7 +27,12 @@ type EditorEvents = { input: [Event, string] };
 class EditorComponent extends EventDispatcher<EditorEvents> {
   private _topic: Topic;
 
+  // The text on the map now, and the one when the editor opened: see keepText.
   private _oldText: string | undefined;
+
+  private _openedText: string | undefined;
+
+  private _closed = false;
 
   private _containerElem: HTMLElement;
 
@@ -46,6 +51,7 @@ class EditorComponent extends EventDispatcher<EditorEvents> {
     this.registerEvents(this._containerElem);
     // Use the model text: getText() falls back to the theme placeholder for empty topics ...
     this._oldText = topic.getModel().getText();
+    this._openedText = this._oldText;
     this._onClose = onClose;
   }
 
@@ -125,6 +131,7 @@ class EditorComponent extends EventDispatcher<EditorEvents> {
 
             this.setText(newText);
             this.fireEvent('input', [event, newText]);
+            this.tellTyping(newText);
 
             textareaElem.focus();
             const newCursorPosition = selectionStart + 1;
@@ -138,8 +145,7 @@ class EditorComponent extends EventDispatcher<EditorEvents> {
           break;
         }
         case 'KeyS':
-          // Ctrl/Cmd+S saves the map with the text typed: commit it, and let the key reach the
-          // map's save shortcut (the text box gone, it is no longer typed in a field).
+          // Everything is saved by itself: Ctrl/Cmd+S, pressed out of habit, only finishes the text.
           if (
             (keyboardEvent.metaKey || keyboardEvent.ctrlKey) &&
             !keyboardEvent.shiftKey &&
@@ -176,6 +182,7 @@ class EditorComponent extends EventDispatcher<EditorEvents> {
       this.scheduleRelayout();
 
       this.fireEvent('input', [event, text]);
+      this.tellTyping(text);
     });
 
     // If the user clicks on the input, all event must be ignored ...
@@ -196,6 +203,12 @@ class EditorComponent extends EventDispatcher<EditorEvents> {
     EventManager.bind(containerElem, 'touchend', (event: Event) => {
       event.stopPropagation();
     });
+  }
+
+  /** For whoever shows the text to others while it is typed. */
+  private tellTyping(text: string | undefined): void {
+    const typing = text === undefined ? undefined : { topicId: this._topic.getId(), text };
+    this._topic.getDesigner()?.fireEvent('textEdit', { typing });
   }
 
   private resize(text?: string): void {
@@ -232,7 +245,11 @@ class EditorComponent extends EventDispatcher<EditorEvents> {
 
     // Force relayout ...
     this._topic.getLayoutEventBus().fireEvent('forceLayout');
+    this.followTopic();
+  }
 
+  /** Places it over its topic, where it is now. */
+  followTopic(): void {
     // Adjust position: the editor is absolute, so place it relative to its offset parent ...
     const textShape = this._topic.getOrBuildTextShape();
     this._containerElem.style.position = 'absolute';
@@ -260,9 +277,13 @@ class EditorComponent extends EventDispatcher<EditorEvents> {
     this._containerElem.style.height = '0';
   }
 
-  private updateModel() {
-    const text = this.getTextAreaText();
+  private updateModel(text: string) {
     const topicId = this._topic.getId();
+
+    // The text as it was: no step to undo, and the redo steps stay.
+    if (text === (this._oldText ?? '')) {
+      return;
+    }
 
     const actionDispatcher = this._topic.getActionDispatcher();
     const commandContext = actionDispatcher.getCommandContext();
@@ -312,6 +333,7 @@ class EditorComponent extends EventDispatcher<EditorEvents> {
 
     // Focus the element and select the current text: positionCursor does both ...
     this.positionCursor(this.getTextareaElem(), textOverwrite === undefined);
+    this.tellTyping(text);
   }
 
   private setStyle(fontStyle: FontStyle) {
@@ -375,15 +397,33 @@ class EditorComponent extends EventDispatcher<EditorEvents> {
     textareaElem.setSelectionRange(start, length);
   }
 
+  /** Whether the map does not have the text typed. */
+  hasChanges(): boolean {
+    return !this._closed && this.getTextAreaText() !== (this._oldText ?? '');
+  }
+
+  /** Puts the text typed on the map, and goes on. Escape brings back the one there was at first. */
+  keepText(): void {
+    if (!this.hasChanges()) {
+      return;
+    }
+    const text = this.getTextAreaText();
+    this._topic.setText(this._oldText);
+    this.updateModel(text);
+    this._oldText = text;
+    // The change may have drawn the text of the topic again.
+    this._topic.getOrBuildTextShape().setVisibility(false);
+    this.resize(text);
+  }
+
   close(update: boolean): void {
     this.cancelRelayout();
+    this._closed = true;
 
     // Revert to all text ...
     this._topic.setText(this._oldText);
 
-    if (update) {
-      this.updateModel();
-    }
+    this.updateModel(update ? this.getTextAreaText() : (this._openedText ?? ''));
     // Remove it form the screen ...
     this._containerElem.remove();
 
@@ -391,6 +431,9 @@ class EditorComponent extends EventDispatcher<EditorEvents> {
     this._topic.getOrBuildTextShape().setVisibility(true);
 
     this.resize();
+
+    // After the change, if there was one: whoever follows it never sees the old text again.
+    this.tellTyping(undefined);
 
     // Purge ...
     this._onClose();
@@ -411,6 +454,20 @@ class MultitTextEditor {
 
   getActiveTopic(): Topic | undefined {
     return this._component?.getTopic();
+  }
+
+  hasChanges(): boolean {
+    return this._component?.hasChanges() ?? false;
+  }
+
+  /** Puts the text typed on the map without closing the editor, for a page that may not come back. */
+  keepText(): void {
+    this._component?.keepText();
+  }
+
+  /** The map changed around the topic being edited: the editor goes with it. */
+  followTopic(): void {
+    this._component?.followTopic();
   }
 
   show(topic: Topic, textOverwrite?: string): void {

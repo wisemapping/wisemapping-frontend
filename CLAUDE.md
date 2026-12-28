@@ -15,7 +15,7 @@ Each package declares every dependency its code, configs and scripts use (ESLint
 
 Top-level extras:
 
-- `middleware.ts` — Vercel Edge middleware that intercepts `/c/maps/:id/public` and proxies/handles 410 (deleted map) responses against `API_URL`.
+- `middleware.ts` — Vercel Edge middleware that intercepts `/c/maps/:id/public` and proxies/handles 410 (deleted map) responses against `API_URL`; an old link with the number of a map goes on to its hash.
 - `api/sitemap.ts` — Vercel serverless sitemap.
 - `vercel.json` — deploy config; the webapp is the deployable unit.
 
@@ -69,6 +69,65 @@ A layout (`mindmap`, `tree`, `list`) is two strategies in `packages/mindplot/src
 
 Both registries are `Record`s keyed by the layout type or orientation, so a layout missing from one does not compile. Something new that differs by layout is a member of the strategy, not an `if` on the layout in `Topic`, `TopicConnection` or `DragTopic`. A new layout also needs its orientation in web2d (`types.ts`, the line geometry), its option in the editor's layout selector, and its value in the backend's `mindmap.xsd`.
 
+## A change of the map has one path (mindplot)
+
+Every change, of this person or of somebody else, with one tab or with several, goes through the same steps; a command never touches the canvas:
+
+1. A `Command` changes a **copy of the data** (`change(mindmap, canvas)`, `components/commands/`). It reads `canvas` only for what is shown and is not in the map, such as what the theme gives.
+2. `DesignerActionRunner` works out the `RemoteAction` from the map before and after (`describeChange`, limited to the `ChangeScope` that `StandaloneActionDispatcher` gives), and adds it to the `EditedMap`. The undo is the action that goes back.
+3. `RemoteChanges.apply` draws the difference, with the same code for the actions that come from others.
+4. `actionDone` tells it to whoever saves: the browser by REST with one tab, the API with several. Only this step differs.
+
+What is only the view of this person (selection, centring, what a viewer collapses) goes in `prepare` and `finish` of the command. A map that is only viewed takes no change.
+
+## The map model has a copy in Java
+
+While several tabs have a map open, the API (`wisemapping-open-source`) receives each action, plays it on its own copy of the map, and saves the XML. Every browser plays the same actions on its own. They all must end with the same map, so the API's package `com.wisemapping.mindmap.live` (in `wise-api/src/main/java`) is a **1:1 copy of this repo's model, and this repo is the source of truth**: a change starts here and is then copied there, never the other way round.
+
+**When it applies.** You changed one of the files on the left, or what one of them reads, writes or applies:
+
+| Here (`packages/mindplot/src/components/`)                                                                                                                                                                                      | In the API (`mindmap/live/`)                                  |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| `model/Mindmap.ts`, `model/IMindmap.ts`; `normalized`, `renumber` and `putInOrder` of `remote/RemoteAction.ts`                                                                                                                  | `LiveMindmap`                                                 |
+| `model/NodeModel.ts`, `model/INodeModel.ts`                                                                                                                                                                                     | `LiveTopic`                                                   |
+| `CONTENT_KEYS` of `model/MindmapDiff.ts`                                                                                                                                                                                        | `ContentKey`                                                  |
+| `model/CanvasStyleType.ts`, `Mindmap.setCanvasStyle`                                                                                                                                                                            | `CanvasStyle`                                                 |
+| `model/{Feature,Note,Link,Task,SvgIcon,EmojiIcon}Model.ts`, `model/FeatureModelFactory.ts`, `isMapId` of `model/mapLink.ts`                                                                                                     | `LiveFeature`                                                 |
+| `model/RelationshipModel.ts`, `relationshipKey` of `model/MindmapDiff.ts`                                                                                                                                                       | `LiveRelationship`                                            |
+| `persistence/XMLSerializerTango.ts` (`loadFromDom`), `Pela2TangoMigrator.ts`, `TopicAttributeTypes.ts` and the lists it uses (themes, layouts, shapes, fonts, `LineType`, strokes), `progressOfIcon` of `model/taskProgress.ts` | `MindmapReader`                                               |
+| `persistence/XMLSerializerTango.ts` (`toXML`)                                                                                                                                                                                   | `MindmapWriter`                                               |
+| `persistence/iconToEmoji.json`                                                                                                                                                                                                  | `src/main/resources/mindmap/iconToEmoji.json` (the same file) |
+| `RemoteAction` and `playInto` of `remote/RemoteAction.ts`                                                                                                                                                                       | `MapAction`, `ActionPlayer`                                   |
+| The commands of `ActionDispatcher.ts`, and what the scopes of `StandaloneActionDispatcher.ts` say each one changes                                                                                                              | `ActionType`                                                  |
+| `remote/TopicLock.ts`                                                                                                                                                                                                           | `collaboration/LiveMap` (`isLocked`, `lock`)                  |
+
+**The rules of the copy:**
+
+1. **Same result, character by character.** For the same map and the same actions, both write the same XML: same attributes, in the same order, with the same escapes. The order of the attributes is that of `toXML`.
+2. **Same steps, in the same order.** `ActionPlayer.play` follows `playInto` step by step. Do not reorder, merge or "improve" a step on one side only: with two people editing, the order is what decides the result.
+3. **The same tolerance.** What the loader ignores (an unknown theme, a corrupted position, a second task), Java ignores too, with the same default; what makes it fail makes Java fail (`UnsupportedMapException`, and the map is then edited by one person at a time). Numbers are read as `parseInt` and `Number` do, not as `Long.parseLong` does.
+4. **Nothing from outside.** Playing an action depends only on the map and the action, and the id given to a topic that comes without one, or with a repeated one, only on the document: no clock, no random, no language, no order of a `HashMap`, no canvas (sizes and positions the layout works out).
+5. **An action says results, not gestures.** "Topic 5 is bold", never "toggle bold"; it is named by its type, and `ActionType` lists all that the type may change. The API refuses an action that changes anything else.
+6. **What a missing thing means is part of the rule.** A topic, a parent or a relationship that somebody else deleted is skipped in the same step on both sides.
+7. **`undefined` here is `null` there**, and an absent property is a key that is not in the topic's content. An empty string is not the same as an absent one where the serializer tells them apart.
+8. **One place for each thing.** Each Java class names in its javadoc the TypeScript it copies. Keep that, and the same names for the same things, so that both can be read side by side.
+
+Known difference: only the browser turns the full url of a map of its own server into a link by id (`ownMapIdOfUrl`; for now only for the number of an old map), as the API does not know that address.
+
+**How to bring a change to the API.** Follow this as a prompt:
+
+> The model of the map changed in `wisemapping-frontend`. Bring the change to its Java copy in `wisemapping-open-source`.
+>
+> 1. Take the diff of the files in the table above since the last sync. For each one, open the Java class of its row, and list what changes: a property, an attribute of the XML, a value of a list, a check of the loader, a step of `playInto`, a command.
+> 2. Make the same change in the Java class, following the rules of the copy. A new property of a topic goes in `ContentKey`, `MindmapReader`, `MindmapWriter` (in its place among the attributes) and the `ActionType` of the command that changes it. A new feature goes in `LiveFeature`. A new command goes in `ActionType`, with only what it changes.
+> 3. Make the shared cases cover it: add it to `randomEdit` in `packages/mindplot/test/unit/designer/random-edits.ts`, a new command also to `command-cases.ts` there, and, when it is about old or damaged maps, to `RARE` in `java-contract.test.ts`. A case that would pass without the change does not cover it.
+> 4. Write the cases again with `yarn workspace @wisemapping/mindplot contract:update`, and look at the diff of `packages/mindplot/test/contract/`: the results may only change in what the change is about.
+> 5. Copy those files, unchanged, to `wise-api/src/test/resources/mindmap-contract/`, and `iconToEmoji.json` to its place if it changed.
+> 6. In the API, run `cd wise-api && mvn test -Dtest=MindmapContractTest`, and fix the Java code until it passes. Never edit a case, nor an expected result, to make it pass.
+> 7. If the change also needs `wise-api/src/main/resources/mindmap.xsd` or the validators, do it too. Commit in both repos, and release the API first: it refuses an action that it does not know.
+
+A change to these files is not finished until `java-contract.test.ts` here and `MindmapContractTest` there pass with the same cases.
+
 ## Bundle size
 
 The webapp resolves `@wisemapping/editor`, `mindplot` and `web2d` to their sources (`vite.config.mts` aliases), and the editor and mindplot barrels can not be tree-shaken: one value import of `@wisemapping/editor` or `@wisemapping/mindplot` puts the whole editor (about 1.3 MB) in that chunk. So:
@@ -78,7 +137,7 @@ The webapp resolves `@wisemapping/editor`, `mindplot` and `web2d` to their sourc
 
 ## i18n
 
-`editor` and `webapp` use `react-intl` with FormatJS AST compilation. Source of truth is `lang/en.json`; other locales (es, fr, de, zh, zh-CN, ru, uk, ja, pt, it, hi, ar) are compiled into `src/compiled-lang/` at build time. Workflow:
+`editor` and `webapp` use `react-intl` with FormatJS AST compilation. Source of truth is `lang/en.json`; other locales (es, fr, de, zh, zh-CN, ru, uk, ja, pt, it, hi, ar, vi) are compiled into `src/compiled-lang/` at build time. Workflow:
 
 ```sh
 yarn workspace @wisemapping/editor i18n:extract   # regenerate en.json from source
@@ -120,7 +179,7 @@ yarn workspace @wisemapping/editor test:visual:update   # write missing / change
 
 - Visual regression is part of the normal run: `test:integration` (and so `yarn test` and the pre-push hook) compares in `verify` mode. `test:visual` runs the same specs with `VISUAL_SNAPSHOTS=verify`; `test:visual:update` with `VISUAL_SNAPSHOTS=update`. The editor's visual suite is its `playground` project; its `storybook` project's smoke specs take no snapshots.
 - After an intended visual change, regenerate the affected baselines with `test:visual:update`, review every changed PNG (`git status`, open the old and new image, or the diff in `playwright/test-results/` from the failing verify run) and commit them with the code. `update` only rewrites the baselines that differ; to drop obsolete ones, delete the spec's snapshot folder before updating.
-- Threshold (each package's `playwright.config.ts`): a snapshot fails when more than 10 pixels differ, with a per-pixel YIQ tolerance of 0.01, which still flags a darker shade of the same colour. Playwright stops CSS animations and transitions and hides the caret, and compares once two screenshots in a row are the same. The editor's `mapEditor.expectScreenshot` also moves the pointer off the page (a real pointer leaves the last-clicked control in its hover state), waits for the page markup, shadow roots included, to stay the same for 600 ms, hides MUI hover tooltips, click ripples and overlay scrollbars (the `style` option, during the capture only), and paints the third-party emoji-picker grid black (`mask`).
+- Threshold (each package's `playwright.config.ts`): a snapshot fails when more than 10 pixels differ, with a per-pixel YIQ tolerance of 0.01, which still flags a darker shade of the same colour. Playwright stops CSS animations and transitions and hides the caret, and compares once two screenshots in a row are the same. The editor's `mapEditor.expectScreenshot` also moves the pointer off the page (a real pointer leaves the last-clicked control in its hover state), waits for the page markup, shadow roots included, to stay the same for 600 ms, hides MUI hover tooltips, click ripples, overlay scrollbars and the saving status (`playwright/screenshot.css`, given as `stylePath`, during the capture only), and paints the third-party emoji-picker grid black (`mask`).
 - The specs also fail on the page's `console.error`, `console.warn` and uncaught errors: an automatic Playwright fixture. The editor allows the warnings its pages log on purpose (`ALLOWED_WARNINGS` in `playwright/fixtures.ts`), and a test that provokes one declares it with `pageConsole.expectWarning(text)`, which also fails the test if it is not logged.
 
 ## Playwright tests

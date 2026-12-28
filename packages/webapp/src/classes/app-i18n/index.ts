@@ -48,7 +48,7 @@ export default abstract class AppI18n {
 
     // Check if locale is in the URL path (e.g., /en/c/login, /es/c/registration)
     const localeMatch = path.match(
-      /^\/(en|es|fr|de|ru|uk|zh|zh-CN|ja|pt|it|hi|ar)\/c\/(login|registration|forgot-password)/,
+      /^\/(en|es|fr|de|ru|uk|zh|zh-CN|ja|pt|it|hi|ar|vi)\/c\/(login|registration|forgot-password)/,
     );
     if (localeMatch && localeMatch[1]) {
       try {
@@ -145,7 +145,20 @@ export default abstract class AppI18n {
 }
 
 export type LocaleCode =
-  'en' | 'es' | 'fr' | 'de' | 'ru' | 'uk' | 'zh' | 'zh-CN' | 'ja' | 'pt' | 'it' | 'hi' | 'ar';
+  | 'en'
+  | 'es'
+  | 'fr'
+  | 'de'
+  | 'ru'
+  | 'uk'
+  | 'zh'
+  | 'zh-CN'
+  | 'ja'
+  | 'pt'
+  | 'it'
+  | 'hi'
+  | 'ar'
+  | 'vi';
 
 export const Locales = {
   EN: new Locale('en', 'English'),
@@ -161,6 +174,7 @@ export const Locales = {
   IT: new Locale('it', 'Italiano'),
   HI: new Locale('hi', 'हिन्दी'),
   AR: new Locale('ar', 'العربية'),
+  VI: new Locale('vi', 'Tiếng Việt'),
 };
 
 export const localeFromStr = (code: string): Locale => {

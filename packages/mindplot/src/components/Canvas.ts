@@ -750,6 +750,16 @@ class Canvas {
   getZoom() {
     return this._zoom;
   }
+
+  /** The map position under a point of the page, in client pixels (as a mouse event gives them). */
+  clientToWorld(clientX: number, clientY: number): PositionType {
+    return this._workspace.clientToWorld(clientX, clientY);
+  }
+
+  /** Where a map position is on the page, in client pixels: the reverse of clientToWorld(). */
+  worldToClient(x: number, y: number): PositionType {
+    return this._workspace.worldToClient(x, y);
+  }
 }
 
 export default Canvas;

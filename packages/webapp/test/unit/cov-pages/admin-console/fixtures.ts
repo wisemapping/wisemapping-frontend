@@ -16,6 +16,7 @@
  *   limitations under the License.
  */
 
+import { mockMapId } from '../../../../src/classes/client/mock-map-id';
 import { AuthenticationType } from '../../../../src/classes/client';
 import type {
   AdminMap,
@@ -38,6 +39,7 @@ export const makeUser = (overrides: Partial<AdminUser> & { id: number }): AdminU
 });
 
 export const makeAdminMap = (overrides: Partial<AdminMap> & { id: number }): AdminMap => ({
+  hash: mockMapId(overrides.id),
   title: `Map ${overrides.id}`,
   description: `Description ${overrides.id}`,
   createdBy: 'owner@example.com',
@@ -47,7 +49,6 @@ export const makeAdminMap = (overrides: Partial<AdminMap> & { id: number }): Adm
   lastModificationById: 50,
   lastModificationTime: '2026-02-02T00:00:00Z',
   public: false,
-  isLocked: false,
   starred: false,
   labels: [],
   collaboratorCount: 0,
@@ -95,4 +96,7 @@ export const buildAdminClient = (): MockAdminClient => ({
   getAdminMapXml: jest.fn().mockResolvedValue(''),
   getSystemInfo: jest.fn(),
   getSystemHealth: jest.fn(),
+  getAdminJobs: jest.fn().mockResolvedValue([]),
+  getAdminJobRuns: jest.fn().mockResolvedValue(page([])),
+  startAdminJob: jest.fn().mockResolvedValue({}),
 });

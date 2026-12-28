@@ -18,15 +18,17 @@
 import Popover from '@mui/material/Popover';
 import type { PopoverOrigin } from '@mui/material/Popover';
 import Box from '@mui/material/Box';
-import React, { useState, useCallback, useEffect } from 'react';
+import React, { use, useState, useCallback, useEffect } from 'react';
 import Typography from '@mui/material/Typography';
-import { FormattedMessage, defineMessage } from 'react-intl';
+import { FormattedMessage, defineMessage, useIntl } from 'react-intl';
 import type { MessageDescriptor } from 'react-intl';
 import IconButton from '@mui/material/IconButton';
 import CloseIcon from '@mui/icons-material/Close';
 import { WidgetBuilder, WidgetEventType } from '@wisemapping/mindplot';
 import { Topic } from '@wisemapping/mindplot';
 import type { Designer } from '@wisemapping/mindplot';
+import { DraftsContext } from '../../contexts/DraftsContext';
+import { usePopoverFollowsSize } from '../../hooks/usePopoverFollowsSize';
 
 type WidgetPopoverProps = {
   widgetManager: WidgetBuilder;
@@ -56,7 +58,17 @@ export const WidgetPopover = ({
     horizontal: 'left',
   });
 
-  const closeEditor = () => {
+  const { actionRef, contentRef } = usePopoverFollowsSize();
+
+  const intl = useIntl();
+  const drafts = use(DraftsContext);
+  // Only a click outside keeps what is typed.
+  const closeEditor = (keeps: boolean) => {
+    if (keeps) {
+      drafts?.acceptDrafts();
+    } else {
+      drafts?.discardDrafts();
+    }
     setEvent('none');
     setAnchorElem(undefined);
   };
@@ -125,9 +137,10 @@ export const WidgetPopover = ({
       {isOpen && (
         <Popover
           id="popover"
+          action={actionRef}
           open={isOpen}
           anchorEl={anchorElem}
-          onClose={closeEditor}
+          onClose={(_event, reason) => closeEditor(reason === 'backdropClick')}
           anchorOrigin={anchorOrigin}
           transformOrigin={transformOrigin}
         >
@@ -158,8 +171,8 @@ export const WidgetPopover = ({
             </Typography>
 
             <IconButton
-              onClick={closeEditor}
-              aria-label={'Close'}
+              onClick={() => closeEditor(false)}
+              aria-label={intl.formatMessage({ id: 'common.close', defaultMessage: 'Close' })}
               size="small"
               sx={{
                 color: 'text.secondary',
@@ -171,7 +184,7 @@ export const WidgetPopover = ({
               <CloseIcon fontSize="small" />
             </IconButton>
           </Box>
-          {editorComponent}
+          <div ref={contentRef}>{editorComponent}</div>
         </Popover>
       )}
     </>

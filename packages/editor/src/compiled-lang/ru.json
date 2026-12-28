@@ -41,6 +41,12 @@
       "value": "Поделиться"
     }
   ],
+  "appbar.title-not-renamed": [
+    {
+      "type": 0,
+      "value": "Не удалось переименовать карту. Повторите попытку позже."
+    }
+  ],
   "appbar.title-renamed": [
     {
       "type": 0,
@@ -77,12 +83,6 @@
       "value": "Печать"
     }
   ],
-  "appbar.tooltip-publish": [
-    {
-      "type": 0,
-      "value": "Опубликовать"
-    }
-  ],
   "appbar.tooltip-redo": [
     {
       "type": 0,
@@ -93,12 +93,6 @@
     {
       "type": 0,
       "value": "Переименовать"
-    }
-  ],
-  "appbar.tooltip-save": [
-    {
-      "type": 0,
-      "value": "Сохранить"
     }
   ],
   "appbar.tooltip-shared": [
@@ -227,6 +221,334 @@
       "value": "Цвет сетки"
     }
   ],
+  "collaboration.became-editor": [
+    {
+      "type": 0,
+      "value": "Больше никто не редактирует: теперь вы можете редактировать эту карту."
+    }
+  ],
+  "collaboration.change-not-allowed": [
+    {
+      "type": 0,
+      "value": "Ваше последнее изменение отменено: такое содержимое в карте не допускается."
+    }
+  ],
+  "collaboration.change-not-permitted": [
+    {
+      "type": 0,
+      "value": "Ваше последнее изменение отменено: вы больше не можете редактировать эту карту."
+    }
+  ],
+  "collaboration.change-too-large": [
+    {
+      "type": 0,
+      "value": "Ваше последнее изменение отменено: оно слишком большое, пока карта открыта у других людей."
+    }
+  ],
+  "collaboration.change-undone": [
+    {
+      "type": 0,
+      "value": "Ваше последнее изменение отменено: кто-то другой менял ту же часть карты."
+    }
+  ],
+  "collaboration.editing": [
+    {
+      "type": 0,
+      "value": "Редактирует"
+    }
+  ],
+  "collaboration.is-editing-view": [
+    {
+      "type": 0,
+      "value": "Редактирует "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": ". Изменения появляются здесь по мере внесения."
+    }
+  ],
+  "collaboration.is-editing-wait": [
+    {
+      "type": 0,
+      "value": "Редактирует "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": ". Одновременно редактировать может только один человек: вы сможете, когда "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " покинет карту."
+    }
+  ],
+  "collaboration.joined": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " теперь здесь"
+    }
+  ],
+  "collaboration.joined-together": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Присоединился "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " человек"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Присоединились "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " человека"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Присоединились "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " человек"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Присоединились "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " человека"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "collaboration.left": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " больше не здесь"
+    }
+  ],
+  "collaboration.left-together": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Вышел "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " человек"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Вышли "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " человека"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Вышли "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " человек"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Вышли "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " человека"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "collaboration.left-wait": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " больше не здесь. Если "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " не вернётся, вы сможете редактировать через несколько секунд."
+    }
+  ],
+  "collaboration.load-latest": [
+    {
+      "type": 0,
+      "value": "Загрузить последнюю версию"
+    }
+  ],
+  "collaboration.nobody": [
+    {
+      "type": 0,
+      "value": "Никто не редактирует"
+    }
+  ],
+  "collaboration.outdated": [
+    {
+      "type": 0,
+      "value": "Карту изменил кто-то другой. Ваши последние изменения не сохранены."
+    }
+  ],
+  "collaboration.outdated-by": [
+    {
+      "type": 0,
+      "value": "Сейчас редактирует "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": ". Ваши последние изменения не сохранены."
+    }
+  ],
+  "collaboration.outdated-viewer": [
+    {
+      "type": 0,
+      "value": "Теперь вы можете только просматривать эту карту. Ваши последние изменения не сохранены."
+    }
+  ],
+  "collaboration.people": [
+    {
+      "type": 0,
+      "value": "Люди на этой карте"
+    }
+  ],
+  "collaboration.show-everybody": [
+    {
+      "type": 0,
+      "value": "Показать всех"
+    }
+  ],
+  "collaboration.start-editing": [
+    {
+      "type": 0,
+      "value": "Начать редактирование"
+    }
+  ],
+  "collaboration.viewing": [
+    {
+      "type": 0,
+      "value": "Просматривает"
+    }
+  ],
+  "collaboration.viewing-shared": [
+    {
+      "type": 0,
+      "value": "Вы можете просматривать эту карту. Изменения появляются здесь сразу."
+    }
+  ],
+  "collaboration.you": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " (вы)"
+    }
+  ],
   "color-picker.color": [
     {
       "type": 0,
@@ -323,6 +645,12 @@
       "value": "Стиль связи"
     }
   ],
+  "editor-panel.tooltip-task": [
+    {
+      "type": 0,
+      "value": "Задача"
+    }
+  ],
   "editor-panel.tooltip-topic-font-style": [
     {
       "type": 0,
@@ -333,6 +661,128 @@
     {
       "type": 0,
       "value": "Стиль темы и соединений"
+    }
+  ],
+  "editor-tour.add-topics.description": [
+    {
+      "type": 0,
+      "value": "Выбрав тему, нажмите Tab, чтобы добавить дочернюю тему, и Enter, чтобы добавить родственную. Перемещайтесь между темами стрелками, а чтобы переместить тему, перетащите её."
+    }
+  ],
+  "editor-tour.add-topics.title": [
+    {
+      "type": 0,
+      "value": "Добавляйте идеи"
+    }
+  ],
+  "editor-tour.central-topic.description": [
+    {
+      "type": 0,
+      "value": "Любая карта растёт из этой темы. Выберите её и начните печатать, чтобы переименовать, или дважды щёлкните, чтобы изменить текст."
+    }
+  ],
+  "editor-tour.central-topic.title": [
+    {
+      "type": 0,
+      "value": "Ваша центральная идея"
+    }
+  ],
+  "editor-tour.close": [
+    {
+      "type": 0,
+      "value": "Закрыть тур"
+    }
+  ],
+  "editor-tour.done": [
+    {
+      "type": 0,
+      "value": "Готово"
+    }
+  ],
+  "editor-tour.export.description": [
+    {
+      "type": 0,
+      "value": "Скачайте карту как изображение или PDF, как текстовый документ или Markdown либо в формате других программ для интеллект-карт."
+    }
+  ],
+  "editor-tour.export.title": [
+    {
+      "type": 0,
+      "value": "Экспортируйте карту"
+    }
+  ],
+  "editor-tour.formatting.description": [
+    {
+      "type": 0,
+      "value": "Меняйте цвет, форму и шрифт выбранных тем, добавляйте иконки, изображения, заметки, ссылки и связи."
+    }
+  ],
+  "editor-tour.formatting.title": [
+    {
+      "type": 0,
+      "value": "Оформляйте темы"
+    }
+  ],
+  "editor-tour.layout.description": [
+    {
+      "type": 0,
+      "value": "Покажите карту как интеллект-карту, дерево или список. Макет можно сменить в любой момент — темы останутся прежними."
+    }
+  ],
+  "editor-tour.layout.title": [
+    {
+      "type": 0,
+      "value": "Выберите макет"
+    }
+  ],
+  "editor-tour.next": [
+    {
+      "type": 0,
+      "value": "Далее"
+    }
+  ],
+  "editor-tour.previous": [
+    {
+      "type": 0,
+      "value": "Назад"
+    }
+  ],
+  "editor-tour.progress": [
+    {
+      "type": 1,
+      "value": "current"
+    },
+    {
+      "type": 0,
+      "value": " из "
+    },
+    {
+      "type": 1,
+      "value": "total"
+    }
+  ],
+  "editor-tour.share.description": [
+    {
+      "type": 0,
+      "value": "Пригласите других просматривать или редактировать вашу карту или разрешите просмотр всем, у кого есть ссылка. Рядом её также можно распечатать."
+    }
+  ],
+  "editor-tour.share.title": [
+    {
+      "type": 0,
+      "value": "Поделитесь картой"
+    }
+  ],
+  "editor-tour.visualization.description": [
+    {
+      "type": 0,
+      "value": "Масштабируйте, ищите темы, разворачивайте и сворачивайте ветви и показывайте карту как презентацию. Кнопка с клавиатурой показывает все сочетания клавиш."
+    }
+  ],
+  "editor-tour.visualization.title": [
+    {
+      "type": 0,
+      "value": "Ориентируйтесь на карте"
     }
   ],
   "editor.edit-description-mobile": [
@@ -705,6 +1155,88 @@
       "value": "Адрес недействителен"
     }
   ],
+  "link.kind-map": [
+    {
+      "type": 0,
+      "value": "Интеллект-карта"
+    }
+  ],
+  "link.kind-url": [
+    {
+      "type": 0,
+      "value": "Веб-адрес"
+    }
+  ],
+  "link.kinds": [
+    {
+      "type": 0,
+      "value": "На что ссылаться"
+    }
+  ],
+  "link.maps-failed": [
+    {
+      "type": 0,
+      "value": "Не удалось загрузить ваши интеллект-карты. Повторите попытку позже."
+    }
+  ],
+  "link.maps-list": [
+    {
+      "type": 0,
+      "value": "Ваши интеллект-карты"
+    }
+  ],
+  "link.maps-loading": [
+    {
+      "type": 0,
+      "value": "Загрузка ваших интеллект-карт"
+    }
+  ],
+  "link.maps-more": [
+    {
+      "type": 0,
+      "value": "Показано "
+    },
+    {
+      "type": 1,
+      "value": "count"
+    },
+    {
+      "type": 0,
+      "value": " из "
+    },
+    {
+      "type": 1,
+      "value": "total"
+    },
+    {
+      "type": 0,
+      "value": ". Остальные можно найти поиском."
+    }
+  ],
+  "link.maps-no-match": [
+    {
+      "type": 0,
+      "value": "Нет интеллект-карт с таким текстом в названии."
+    }
+  ],
+  "link.maps-none": [
+    {
+      "type": 0,
+      "value": "У вас нет других интеллект-карт для ссылки."
+    }
+  ],
+  "link.maps-search": [
+    {
+      "type": 0,
+      "value": "Поиск по вашим интеллект-картам"
+    }
+  ],
+  "link.open-map": [
+    {
+      "type": 0,
+      "value": "Открыть связанную интеллект-карту в новой вкладке"
+    }
+  ],
   "link.placeholder": [
     {
       "type": 0,
@@ -733,6 +1265,16 @@
       "value": "Свернуть"
     }
   ],
+  "outline-editor.due": [
+    {
+      "type": 0,
+      "value": "Срок: "
+    },
+    {
+      "type": 1,
+      "value": "date"
+    }
+  ],
   "outline-editor.expand": [
     {
       "type": 0,
@@ -749,6 +1291,12 @@
     {
       "type": 0,
       "value": "Есть ссылка"
+    }
+  ],
+  "outline-editor.has-map-link": [
+    {
+      "type": 0,
+      "value": "Есть ссылка на интеллект-карту"
     }
   ],
   "outline-editor.hint-enter": [
@@ -823,6 +1371,16 @@
     {
       "type": 0,
       "value": "Открыть заметку"
+    }
+  ],
+  "outline-editor.overdue": [
+    {
+      "type": 0,
+      "value": "Просрочено: "
+    },
+    {
+      "type": 1,
+      "value": "date"
     }
   ],
   "outline-editor.placeholder": [
@@ -1029,6 +1587,52 @@
     {
       "type": 0,
       "value": "Подчеркнутый"
+    }
+  ],
+  "save-status.automatic": [
+    {
+      "type": 0,
+      "value": "Изменения сохраняются автоматически"
+    }
+  ],
+  "save-status.failed": [
+    {
+      "type": 0,
+      "value": "Не сохранено, повторная попытка"
+    }
+  ],
+  "save-status.keep-open": [
+    {
+      "type": 0,
+      "value": "Последние изменения есть только на этой странице. Не закрывайте её."
+    }
+  ],
+  "save-status.refused": [
+    {
+      "type": 0,
+      "value": "Не удаётся сохранить карту: "
+    },
+    {
+      "type": 1,
+      "value": "reason"
+    }
+  ],
+  "save-status.saved": [
+    {
+      "type": 0,
+      "value": "Сохранено"
+    }
+  ],
+  "save-status.saving": [
+    {
+      "type": 0,
+      "value": "Сохранение…"
+    }
+  ],
+  "save-status.stopped": [
+    {
+      "type": 0,
+      "value": "Не сохранено"
     }
   ],
   "shortcut-help-pane.action": [
@@ -1373,12 +1977,6 @@
       "value": "Повторить редактирование"
     }
   ],
-  "shortcut-help-pane.save-changes": [
-    {
-      "type": 0,
-      "value": "Сохранить изменения"
-    }
-  ],
   "shortcut-help-pane.select-all-topics": [
     {
       "type": 0,
@@ -1395,6 +1993,12 @@
     {
       "type": 0,
       "value": "Клик мыши"
+    }
+  ],
+  "shortcut-help-pane.toggle-task": [
+    {
+      "type": 0,
+      "value": "Сделать тему задачей или отменить это"
     }
   ],
   "shortcut-help-pane.undo": [
@@ -1425,6 +2029,52 @@
     {
       "type": 0,
       "value": "Масштабирование колесом мыши"
+    }
+  ],
+  "task-editor.close": [
+    {
+      "type": 0,
+      "value": "Закрыть"
+    }
+  ],
+  "task-editor.derived": [
+    {
+      "type": 0,
+      "value": "Прогресс рассчитывается по подтемам."
+    }
+  ],
+  "task-editor.due-date": [
+    {
+      "type": 0,
+      "value": "Срок"
+    }
+  ],
+  "task-editor.is-task": [
+    {
+      "type": 0,
+      "value": "Задача"
+    }
+  ],
+  "task-editor.priority": [
+    {
+      "type": 0,
+      "value": "Приоритет"
+    }
+  ],
+  "task-editor.priority-value": [
+    {
+      "type": 0,
+      "value": "Приоритет "
+    },
+    {
+      "type": 1,
+      "value": "value"
+    }
+  ],
+  "task-editor.progress": [
+    {
+      "type": 0,
+      "value": "Прогресс"
     }
   ],
   "theme-editor.accept": [
@@ -1765,6 +2415,12 @@
       "value": "Поиск на карте"
     }
   ],
+  "visualization-toolbar.tooltip-hide-completed": [
+    {
+      "type": 0,
+      "value": "Скрыть завершённые темы"
+    }
+  ],
   "visualization-toolbar.tooltip-keyboard": [
     {
       "type": 0,
@@ -1775,6 +2431,12 @@
     {
       "type": 0,
       "value": "Показать презентацию"
+    }
+  ],
+  "visualization-toolbar.tooltip-show-completed": [
+    {
+      "type": 0,
+      "value": "Показать завершённые темы"
     }
   ],
   "visualization-toolbar.tooltip-switch-to-dark": [

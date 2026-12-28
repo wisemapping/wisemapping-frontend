@@ -106,7 +106,7 @@ describe('ExportDialog', () => {
   test('exports the map of its own editor, not the last designer built', async () => {
     const own = fakeDesigner('own map');
     renderWithProviders(
-      <ExportDialog mapId={1} enableImgExport={true} designer={own.designer} onClose={jest.fn()} />,
+      <ExportDialog mapId="1" enableImgExport={true} designer={own.designer} onClose={jest.fn()} />,
       { client },
     );
 
@@ -120,14 +120,14 @@ describe('ExportDialog', () => {
   test('from the map list, exports the selected map', async () => {
     const selected = fakeMindmap('selected map');
     mockFetchMindmap.mockResolvedValue(selected);
-    renderWithProviders(<ExportDialog mapId={7} enableImgExport={false} onClose={jest.fn()} />, {
+    renderWithProviders(<ExportDialog mapId="7" enableImgExport={false} onClose={jest.fn()} />, {
       client,
     });
 
     submit();
 
     await waitFor(() => expect(mockCreateTextExporter).toHaveBeenCalled());
-    expect(mockFetchMindmap).toHaveBeenCalledWith(7);
+    expect(mockFetchMindmap).toHaveBeenCalledWith('7');
     expect(mockCreateTextExporter).toHaveBeenCalledWith('txt', selected);
   });
 
@@ -139,7 +139,7 @@ describe('ExportDialog', () => {
     ) {
       downloads.push(this.download);
     });
-    renderWithProviders(<ExportDialog mapId={7} enableImgExport={false} onClose={jest.fn()} />, {
+    renderWithProviders(<ExportDialog mapId="7" enableImgExport={false} onClose={jest.fn()} />, {
       client,
     });
 
@@ -158,7 +158,7 @@ describe('ExportDialog', () => {
     const renderOwn = (own: ReturnType<typeof fakeDesigner>, enableImgExport = true) =>
       renderWithProviders(
         <ExportDialog
-          mapId={1}
+          mapId="1"
           enableImgExport={enableImgExport}
           designer={own.designer}
           onClose={jest.fn()}

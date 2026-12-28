@@ -191,6 +191,11 @@ class DesignerKeyboard extends Keyboard {
       designer.addNote();
     });
 
+    // The checklist keys of Google Docs.
+    this.addShortcut(['ctrl+shift+9', 'meta+shift+9'], () => {
+      designer.toggleTask();
+    });
+
     this.addShortcut(['ctrl+v', 'meta+v'], () => {
       designer.pasteClipboard();
     });
@@ -292,7 +297,7 @@ class DesignerKeyboard extends Keyboard {
 
     this._mouseLeaveListener = (event: Event) => {
       // A topic's text box sits over the canvas, outside its element: the pointer is still on
-      // the map, and Ctrl/Cmd+S typed in the box must reach the map's save.
+      // the map, whose keys must work once the box closes.
       const to = (event as MouseEvent).relatedTarget;
       if (to instanceof Element && to.closest('#textContainer')) {
         return;

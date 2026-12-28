@@ -26,14 +26,8 @@
   "appbar.tooltip-print": {
     "defaultMessage": "Imprimir"
   },
-  "appbar.tooltip-publish": {
-    "defaultMessage": "Publicar"
-  },
   "appbar.tooltip-redo": {
     "defaultMessage": "Refazer"
-  },
-  "appbar.tooltip-save": {
-    "defaultMessage": "Salvar"
   },
   "appbar.tooltip-shared": {
     "defaultMessage": "Compartilhar para colaboração"
@@ -70,6 +64,63 @@
   },
   "editor-panel.font-family-mixed": {
     "defaultMessage": "Misto"
+  },
+  "editor-tour.add-topics.description": {
+    "defaultMessage": "Com um tópico selecionado, pressione Tab para adicionar um tópico filho e Enter para adicionar um tópico irmão. Use as setas para navegar entre os tópicos e arraste um tópico para movê-lo."
+  },
+  "editor-tour.add-topics.title": {
+    "defaultMessage": "Adicione suas ideias"
+  },
+  "editor-tour.central-topic.description": {
+    "defaultMessage": "Todo mapa cresce a partir deste tópico. Selecione-o e comece a digitar para renomeá-lo, ou clique duas vezes para editar o texto."
+  },
+  "editor-tour.central-topic.title": {
+    "defaultMessage": "Sua ideia central"
+  },
+  "editor-tour.close": {
+    "defaultMessage": "Fechar o tour"
+  },
+  "editor-tour.done": {
+    "defaultMessage": "Concluir"
+  },
+  "editor-tour.export.description": {
+    "defaultMessage": "Baixe seu mapa como imagem ou PDF, como documento de texto ou Markdown, ou em um formato que outras ferramentas de mapas mentais abrem."
+  },
+  "editor-tour.export.title": {
+    "defaultMessage": "Exporte seu mapa"
+  },
+  "editor-tour.formatting.description": {
+    "defaultMessage": "Altere a cor, a forma e a fonte dos tópicos selecionados e adicione ícones, imagens, notas, links e relacionamentos."
+  },
+  "editor-tour.formatting.title": {
+    "defaultMessage": "Estilize seus tópicos"
+  },
+  "editor-tour.layout.description": {
+    "defaultMessage": "Mostre seu mapa como mapa mental, árvore ou lista. Você pode trocar a qualquer momento, e seus tópicos continuam como estão."
+  },
+  "editor-tour.layout.title": {
+    "defaultMessage": "Escolha um layout"
+  },
+  "editor-tour.next": {
+    "defaultMessage": "Próximo"
+  },
+  "editor-tour.previous": {
+    "defaultMessage": "Voltar"
+  },
+  "editor-tour.progress": {
+    "defaultMessage": "{current} de {total}"
+  },
+  "editor-tour.share.description": {
+    "defaultMessage": "Convide pessoas para ver ou editar seu mapa, ou deixe que qualquer pessoa com o link o veja. Ao lado, você também pode imprimi-lo."
+  },
+  "editor-tour.share.title": {
+    "defaultMessage": "Compartilhe seu mapa"
+  },
+  "editor-tour.visualization.description": {
+    "defaultMessage": "Aplique zoom, procure um tópico, expanda ou recolha ramos e apresente seu mapa como slides. O botão do teclado lista todos os atalhos."
+  },
+  "editor-tour.visualization.title": {
+    "defaultMessage": "Navegue pelo seu mapa"
   },
   "editor.edit-description-mobile": {
     "defaultMessage": "Funcionalidades limitadas de edição de mapa mental são suportadas em dispositivos móveis. Use um navegador desktop para funcionalidades completas do editor."
@@ -203,9 +254,6 @@
   "shortcut-help-pane.redo": {
     "defaultMessage": "Refazer edição"
   },
-  "shortcut-help-pane.save-changes": {
-    "defaultMessage": "Salvar alterações"
-  },
   "shortcut-help-pane.select-all-topics": {
     "defaultMessage": "Selecionar todos os tópicos"
   },
@@ -325,6 +373,9 @@
   },
   "editor-panel.tooltip-relationship-style": {
     "defaultMessage": "Estilo de relacionamento"
+  },
+  "editor-panel.tooltip-task": {
+    "defaultMessage": "Tarefa"
   },
   "editor-panel.tooltip-unified-styling": {
     "defaultMessage": "Estilo de tópico e conexões"
@@ -722,8 +773,32 @@
   "shortcut-help-pane.zoom-wheel": {
     "defaultMessage": "Ampliar ou reduzir com a roda"
   },
+  "task-editor.close": {
+    "defaultMessage": "Fechar"
+  },
+  "task-editor.derived": {
+    "defaultMessage": "O progresso é calculado a partir dos subtópicos."
+  },
+  "task-editor.due-date": {
+    "defaultMessage": "Prazo"
+  },
+  "task-editor.is-task": {
+    "defaultMessage": "Tarefa"
+  },
+  "task-editor.priority": {
+    "defaultMessage": "Prioridade"
+  },
+  "task-editor.priority-value": {
+    "defaultMessage": "Prioridade {value}"
+  },
+  "task-editor.progress": {
+    "defaultMessage": "Progresso"
+  },
   "visualization-toolbar.tooltip-find-in-map": {
     "defaultMessage": "Procurar no mapa"
+  },
+  "visualization-toolbar.tooltip-hide-completed": {
+    "defaultMessage": "Ocultar tópicos concluídos"
   },
   "find-in-map.placeholder": {
     "defaultMessage": "Procurar tópico..."
@@ -755,6 +830,9 @@
   "outline-editor.collapse": {
     "defaultMessage": "Recolher"
   },
+  "outline-editor.due": {
+    "defaultMessage": "Prazo: {date}"
+  },
   "outline-editor.expand": {
     "defaultMessage": "Expandir"
   },
@@ -778,6 +856,9 @@
   },
   "outline-editor.open-note": {
     "defaultMessage": "Abrir a nota"
+  },
+  "outline-editor.overdue": {
+    "defaultMessage": "Atrasada: {date}"
   },
   "outline-editor.placeholder": {
     "defaultMessage": "Digite um tópico"
@@ -865,5 +946,143 @@
   },
   "visualization-toolbar.tooltip-present": {
     "defaultMessage": "Apresentar"
+  },
+  "visualization-toolbar.tooltip-show-completed": {
+    "defaultMessage": "Mostrar tópicos concluídos"
+  },
+  "shortcut-help-pane.toggle-task": {
+    "defaultMessage": "Tornar o tópico uma tarefa, ou desfazer"
+  },
+  "collaboration.joined": {
+    "defaultMessage": "{name} entrou"
+  },
+  "collaboration.left": {
+    "defaultMessage": "{name} saiu"
+  },
+  "collaboration.joined-together": {
+    "defaultMessage": "{count, plural, one {# pessoa entrou} other {# pessoas entraram}}"
+  },
+  "collaboration.left-together": {
+    "defaultMessage": "{count, plural, one {# pessoa saiu} other {# pessoas saíram}}"
+  },
+  "collaboration.you": {
+    "defaultMessage": "{name} (você)"
+  },
+  "collaboration.editing": {
+    "defaultMessage": "Editando"
+  },
+  "collaboration.viewing": {
+    "defaultMessage": "Visualizando"
+  },
+  "collaboration.people": {
+    "defaultMessage": "Pessoas neste mapa"
+  },
+  "collaboration.show-everybody": {
+    "defaultMessage": "Mostrar todos"
+  },
+  "collaboration.outdated-by": {
+    "defaultMessage": "{name} está editando agora. Suas últimas alterações não foram salvas."
+  },
+  "collaboration.outdated-viewer": {
+    "defaultMessage": "Agora você só pode visualizar este mapa. Suas últimas alterações não foram salvas."
+  },
+  "collaboration.outdated": {
+    "defaultMessage": "Outra pessoa alterou o mapa. Suas últimas alterações não foram salvas."
+  },
+  "collaboration.load-latest": {
+    "defaultMessage": "Carregar a versão mais recente"
+  },
+  "collaboration.became-editor": {
+    "defaultMessage": "Ninguém mais está editando: agora você pode editar este mapa."
+  },
+  "collaboration.nobody": {
+    "defaultMessage": "Ninguém está editando"
+  },
+  "collaboration.left-wait": {
+    "defaultMessage": "{name} saiu. Se não voltar, você poderá editar em alguns segundos."
+  },
+  "collaboration.is-editing-wait": {
+    "defaultMessage": "{name} está editando. Só uma pessoa pode editar por vez: você poderá editar quando {name} sair do mapa."
+  },
+  "collaboration.is-editing-view": {
+    "defaultMessage": "{name} está editando. As alterações aparecem aqui à medida que são feitas."
+  },
+  "collaboration.start-editing": {
+    "defaultMessage": "Começar a editar"
+  },
+  "link.kinds": {
+    "defaultMessage": "Para onde vincular"
+  },
+  "link.kind-url": {
+    "defaultMessage": "Endereço web"
+  },
+  "link.kind-map": {
+    "defaultMessage": "Mapa mental"
+  },
+  "link.maps-loading": {
+    "defaultMessage": "Carregando seus mapas mentais"
+  },
+  "link.maps-failed": {
+    "defaultMessage": "Não foi possível carregar seus mapas mentais. Tente novamente mais tarde."
+  },
+  "link.maps-none": {
+    "defaultMessage": "Você não tem outros mapas mentais para vincular."
+  },
+  "link.maps-no-match": {
+    "defaultMessage": "Nenhum mapa mental tem isso no título."
+  },
+  "link.maps-list": {
+    "defaultMessage": "Seus mapas mentais"
+  },
+  "link.maps-more": {
+    "defaultMessage": "Mostrando {count} de {total}. Pesquise para encontrar o restante."
+  },
+  "link.maps-search": {
+    "defaultMessage": "Pesquise seus mapas mentais"
+  },
+  "link.open-map": {
+    "defaultMessage": "Abrir o mapa mental vinculado em uma nova aba"
+  },
+  "outline-editor.has-map-link": {
+    "defaultMessage": "Tem um link para um mapa mental"
+  },
+  "save-status.saved": {
+    "defaultMessage": "Salvo"
+  },
+  "save-status.saving": {
+    "defaultMessage": "Salvando…"
+  },
+  "save-status.failed": {
+    "defaultMessage": "Não salvo, tentando novamente"
+  },
+  "save-status.stopped": {
+    "defaultMessage": "Não salvo"
+  },
+  "save-status.keep-open": {
+    "defaultMessage": "Suas últimas alterações estão só nesta página. Mantenha-a aberta."
+  },
+  "save-status.automatic": {
+    "defaultMessage": "As alterações são salvas automaticamente"
+  },
+  "collaboration.viewing-shared": {
+    "defaultMessage": "Você pode ver este mapa. As alterações aparecem aqui à medida que são feitas."
+  },
+  "collaboration.change-undone": {
+    "defaultMessage": "Sua última alteração foi desfeita: outra pessoa estava alterando a mesma parte do mapa."
+  },
+  "collaboration.change-too-large": {
+    "defaultMessage": "Sua última alteração foi desfeita: é grande demais enquanto outras pessoas estão com o mapa aberto."
+  },
+  "appbar.title-not-renamed": {
+    "defaultMessage": "Não foi possível renomear o mapa mental. Tente novamente mais tarde."
+  },
+  "collaboration.change-not-allowed": {
+    "defaultMessage": "Sua última alteração foi desfeita: esse conteúdo não é permitido em um mapa."
+  },
+  "collaboration.change-not-permitted": {
+    "defaultMessage": "Sua última alteração foi desfeita: você não pode mais editar este mapa."
+  },
+  "save-status.refused": {
+    "defaultMessage": "Não é possível salvar o mapa: {reason}"
   }
 }

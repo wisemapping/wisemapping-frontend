@@ -15,26 +15,21 @@
  *   See the License for the specific language governing permissions and
  *   limitations under the License.
  */
-import flatten from 'lodash/flatten';
 import { $assert } from '../util/assert';
 import Command from '../Command';
 import type CommandContext from '../CommandContext';
+import { closeGap } from '../layout/childrenOrder';
+import type Mindmap from '../model/Mindmap';
 import type NodeModel from '../model/NodeModel';
-import type RelationshipModel from '../model/RelationshipModel';
-import type Relationship from '../Relationship';
-import type Topic from '../Topic';
+import { idsOf } from '../remote/RemoteAction';
 
 class DeleteCommand extends Command {
   private _relIds: number[];
 
   private _topicIds: number[];
 
-  private _deletedTopicModels: NodeModel[];
-
-  private _deletedRelModel: RelationshipModel[];
-
-  // One entry per deleted topic model, undefined for a floating topic.
-  private _parentTopicIds: (number | undefined)[];
+  // The topic that the last one deleted hung from.
+  private _parentId: number | undefined;
 
   constructor(topicIds: number[], relIds: number[]) {
     $assert(relIds, 'topicIds can not be null');
@@ -42,136 +37,44 @@ class DeleteCommand extends Command {
     super();
     this._relIds = relIds;
     this._topicIds = topicIds;
-    this._deletedTopicModels = [];
-    this._deletedRelModel = [];
-    this._parentTopicIds = [];
   }
 
-  /**
-   * Overrides abstract parent method
-   */
-  execute(commandContext: CommandContext) {
-    // If a parent has been selected for deletion, the children must be excluded from the delete ...
-    const topics = this._filterChildren(this._topicIds, commandContext);
+  change(mindmap: Mindmap, canvas: CommandContext): void {
+    const relationships = canvas.relationshipsOf(mindmap, this._relIds);
+    const isInDeleted = (node: NodeModel): boolean => {
+      const parent = node.getParent();
+      return (
+        parent !== undefined && (this._topicIds.includes(parent.getId()) || isInDeleted(parent))
+      );
+    };
+    // The branch of each one goes with it.
+    const topics = this._topicIds
+      .map((id) => mindmap.getNodeById(id))
+      .filter((node) => node.getType() !== 'CentralTopic' && !isInDeleted(node));
+    const deleted = new Set(topics.flatMap(idsOf));
 
-    if (topics.length > 0) {
-      topics.forEach((topic) => {
-        // In case that it's editing text node, force close without update ...
-        topic.closeEditors();
+    topics.forEach((node) => {
+      this._parentId = node.getParent()?.getId() ?? this._parentId;
+      closeGap(mindmap, node);
+      node.deleteNode();
+    });
+    mindmap
+      .getRelationships()
+      .filter(
+        (relationship) =>
+          relationships.includes(relationship) ||
+          deleted.has(relationship.getFromNode()) ||
+          deleted.has(relationship.getToNode()),
+      )
+      .forEach((relationship) => mindmap.deleteRelationship(relationship));
+  }
 
-        const model = topic.getModel();
-
-        // Delete relationships
-        const relationships = this._collectInDepthRelationships(topic);
-        this._deletedRelModel = this._deletedRelModel.concat(
-          relationships.map((rel) => rel.getModel().clone()),
-        );
-
-        relationships.forEach((relationship) => {
-          commandContext.deleteRelationship(relationship);
-        });
-
-        // Store information for undo ...
-        const clonedModel = model.clone();
-        this._deletedTopicModels.push(clonedModel);
-        const outTopic = topic.getOutgoingConnectedTopic();
-        this._parentTopicIds.push(outTopic?.getId());
-
-        // Finally, delete the topic from the workspace...
-        commandContext.deleteTopic(topic);
-      });
+  override finish({ designer }: CommandContext): void {
+    const parent =
+      this._parentId === undefined ? undefined : designer.getModel().findTopicById(this._parentId);
+    if (parent) {
+      designer.goToNode(parent);
     }
-
-    const rels = commandContext.findRelationships(this._relIds);
-    if (rels.length > 0) {
-      rels.forEach((rel) => {
-        this._deletedRelModel.push(rel.getModel().clone());
-        commandContext.deleteRelationship(rel);
-      });
-    }
-  }
-
-  /**
-   * Overrides abstract parent method
-   * @see {@link mindplot.Command.undoExecute}
-   */
-  undoExecute(commandContext: CommandContext) {
-    // Add all the topics ...
-    this._deletedTopicModels.forEach((model) => {
-      commandContext.createTopic(model);
-    });
-
-    // Do they need to be connected ?
-    this._deletedTopicModels.forEach((topicModel, index) => {
-      const topic = commandContext.findTopic(topicModel.getId());
-
-      // _parentTopicIds runs parallel to _deletedTopicModels: undefined is a floating topic.
-      const parentId = this._parentTopicIds[index];
-      if (parentId !== undefined) {
-        commandContext.connect(topic, commandContext.findTopic(parentId));
-      } else {
-        // A floating topic is a branch of the mindmap, put it back there ...
-        commandContext.addTopic(topic);
-      }
-    });
-
-    // Add rebuild relationships ...
-    this._deletedRelModel.forEach((model) => {
-      commandContext.addRelationship(model);
-    });
-
-    // Finally display the topics ...
-    this._deletedTopicModels.forEach((topicModel) => {
-      commandContext.findTopic(topicModel.getId()).setBranchVisibility(true);
-    });
-
-    // Focus on last recovered topic ..
-    const firstTopic = this._deletedTopicModels[0];
-    if (firstTopic) {
-      commandContext.findTopic(firstTopic.getId()).setOnFocus(true);
-    }
-
-    this._deletedTopicModels = [];
-    this._parentTopicIds = [];
-    this._deletedRelModel = [];
-  }
-
-  private _filterChildren(topicIds: number[], commandContext: CommandContext): Topic[] {
-    const topics = commandContext.findTopics(topicIds);
-
-    const result: Topic[] = [];
-    topics.forEach((topic: Topic) => {
-      let parent = topic.getParent();
-      let found = false;
-      while (parent !== undefined && !found) {
-        found = topicIds.includes(parent.getId());
-        if (found) {
-          break;
-        }
-        parent = parent.getParent();
-      }
-
-      if (!found) {
-        result.push(topic);
-      }
-    });
-
-    return result;
-  }
-
-  private _collectInDepthRelationships(topic: Topic): Relationship[] {
-    const result: Relationship[] = [];
-    result.push(...topic.getRelationships());
-
-    const children = topic.getChildren();
-    const rels: Relationship[][] = children.map((t: Topic) => this._collectInDepthRelationships(t));
-
-    // flatten and concact
-    result.push(...flatten(rels));
-
-    // Filter for unique: once sorted, a duplicate follows the relationship it repeats.
-    const sorted = result.sort((a, b) => a.getModel().getId() - b.getModel().getId());
-    return sorted.filter((rel, i) => sorted[i - 1] !== rel);
   }
 }
 

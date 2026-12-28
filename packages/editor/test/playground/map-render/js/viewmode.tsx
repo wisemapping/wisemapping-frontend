@@ -56,7 +56,7 @@ const options: EditorOptions = {
   enableAppBar: false,
 };
 
-const mapInfo = new MapInfoImpl(mapId, 'Develop Map Title', 'Paulo Veiga', false);
+const mapInfo = new MapInfoImpl(mapId, 'Develop Map Title', 'Paulo Veiga');
 const themeVariantStorage = createMockThemeVariantStorage();
 
 const Playground = () => {

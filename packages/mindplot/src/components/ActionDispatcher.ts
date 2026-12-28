@@ -15,6 +15,7 @@
  *   See the License for the specific language governing permissions and
  *   limitations under the License.
  */
+import type { TaskChange } from './model/TaskModel';
 import { $assert } from './util/assert';
 import type CommandContext from './CommandContext';
 import type { CanvasStyleType } from './model/CanvasStyleType';
@@ -33,9 +34,13 @@ import type { TopicShapeType } from './model/INodeModel';
 import type { LineType } from './ConnectionLine';
 import type ThemeType from './model/ThemeType';
 import type { LayoutType } from './layout/LayoutType';
+import type { OwnAction } from './remote/EditedMap';
 
-/** The events of the ActionDispatcher: 'modelUpdate' after every command, undo or redo. */
-type ActionDispatcherEvents = { modelUpdate: ModelUpdateEvent };
+/**
+ * The events of the ActionDispatcher: 'modelUpdate' after every command, undo or redo, and
+ * 'actionDone' with what it did, while other people edit the map too.
+ */
+type ActionDispatcherEvents = { modelUpdate: ModelUpdateEvent; actionDone: OwnAction };
 
 /**
  * The commands an ActionDispatcher runs, each one undoable. They are property signatures, not
@@ -88,6 +93,8 @@ export interface ActionDispatcherCommands {
   ) => void;
   changeFeatureToTopic: (topicId: number, featureId: number, attributes: FeatureAttributes) => void;
   removeFeatureFromTopic: (topicId: number, featureId: number) => void;
+  /** Changes the topics' tasks, making them tasks first; undefined makes them no longer tasks. */
+  changeTaskToTopic: (topicsIds: number[], change: TaskChange | undefined) => void;
 }
 
 /** A dispatcher with its commands: what a designer builds, and what getInstance returns. */

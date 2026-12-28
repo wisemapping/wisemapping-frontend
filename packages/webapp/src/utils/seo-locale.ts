@@ -33,6 +33,7 @@ export const SUPPORTED_LOCALES = [
   'it',
   'hi',
   'ar',
+  'vi',
 ] as const;
 
 export type SupportedLocale = (typeof SUPPORTED_LOCALES)[number];

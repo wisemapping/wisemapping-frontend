@@ -20,8 +20,9 @@ import type { LocaleMessages } from './en';
 
 const IT: LocaleMessages = {
   LOADING: 'Caricamento ..',
-  SAVING: 'Salvataggio ...',
-  SAVE_COMPLETE: 'Salvataggio completato',
+  TOPIC_IN_USE: '{name} sta lavorando su questo argomento. Riprova quando ha finito.',
+  UNDO_NOT_POSSIBLE:
+    'Questa modifica non può essere annullata: qualcun altro ha cambiato la stessa cosa nel frattempo.',
   ZOOM_IN_ERROR: 'Zoom troppo alto.',
   ZOOM_ERROR: 'Non è possibile applicare ulteriore zoom.',
   ONLY_ONE_TOPIC_MUST_BE_SELECTED:
@@ -51,7 +52,13 @@ const IT: LocaleMessages = {
   PLUS_TOOLTIP_CREATE_CHILD: 'Crea argomento figlio',
   PLUS_TOOLTIP_CREATE_SIBLING: 'Crea argomento fratello',
   LINK: 'Collegamento',
+  MAP_LINK: 'Mappa mentale',
   NOTE: 'Nota',
+  TASK_PRIORITY: 'Priorità',
+  TASK_DUE: 'Scadenza',
+  TASK_OVERDUE: 'Scaduta',
+  TASK_PROGRESS_IS_DERIVED:
+    "L'avanzamento di questo argomento è calcolato dai suoi sottoargomenti.",
 };
 
 export default IT;

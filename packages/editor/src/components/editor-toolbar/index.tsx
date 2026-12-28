@@ -43,6 +43,8 @@ const EditorToolbar = ({ model, capability, view = 'map' }: EditorToolbarProps):
       : buildEditorPanelConfig(model, intl, selection);
   }, [capability, intl, model, selection, view]);
 
-  return <span>{config ? <Toolbar configurations={config} /> : <></>}</span>;
+  return (
+    <span>{config ? <Toolbar configurations={config} data-testid="editor-toolbar" /> : <></>}</span>
+  );
 };
 export default EditorToolbar;

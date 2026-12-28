@@ -67,7 +67,12 @@ export type {
 };
 
 export type { default as LayoutEventBusType, LayoutEvents } from './components/LayoutEventBusType';
-export type { DesignerEvents, FeatureEditEvent, TopicBranch } from './components/Designer';
+export type { RefreshResult } from './components/MindplotWebComponent';
+export type { RemoteAction } from './components/remote/RemoteAction';
+export type { AcceptedAction, OwnAction } from './components/remote/EditedMap';
+export type { LockKind, TopicLock } from './components/remote/TopicLock';
+export type { default as PositionType } from './components/PositionType';
+export type { DesignerEvents, FeatureEditEvent, TopicBranch, Typing } from './components/Designer';
 export type { ModelUpdateEvent } from './components/DesignerUndoManager';
 export type { LayoutType, OrientationType } from './components/layout/LayoutType';
 export type { FontStyleType } from './components/FontStyleType';
@@ -109,12 +114,17 @@ export {
 };
 
 export type { TopicShapeType } from './components/model/INodeModel';
+export { mapIdOfUrl, mapUrlOf } from './components/model/mapLink';
 export { StrokeStyle } from './components/model/RelationshipModel';
 export { LineType } from './components/ConnectionLine';
 export { ContentType } from './components/ContentType';
 export { default as HtmlSanitizer } from './components/security/HtmlSanitizer';
 export { default as INodeModel } from './components/model/INodeModel';
 export { default as SvgIconModel } from './components/model/SvgIconModel';
+export { shownTaskOf, taskIconId, taskPercentage } from './components/model/taskProgress';
+export { DONE, PRIORITIES } from './components/model/TaskModel';
+export { longDueDate, shortDueDate } from './components/model/taskDueDate';
+export type { ShownTask, TaskProgressCache } from './components/model/taskProgress';
 export { GALLERY_ICON_NAMES } from './components/GalleryIconData';
 export { default as Relationship } from './components/Relationship';
 export type { default as ThemeType } from './components/model/ThemeType';

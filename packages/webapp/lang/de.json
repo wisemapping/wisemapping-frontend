@@ -65,9 +65,6 @@
   "action.print": {
     "defaultMessage": "Drucken"
   },
-  "action.publish": {
-    "defaultMessage": "Veröffentlichen"
-  },
   "action.rename": {
     "defaultMessage": "Umbenennen"
   },
@@ -224,6 +221,12 @@
   "help.support": {
     "defaultMessage": "Unterstützung"
   },
+  "help.take-tour": {
+    "defaultMessage": "Tour starten"
+  },
+  "help.video-tutorial": {
+    "defaultMessage": "Video-Tutorial"
+  },
   "history.no-changes": {
     "defaultMessage": "Es sind keine Änderungen verfügbar"
   },
@@ -326,6 +329,51 @@
   "map.tooltip-add": {
     "defaultMessage": "Label zur Auswahl hinzufügen"
   },
+  "maps-tour.close": {
+    "defaultMessage": "Tour schließen"
+  },
+  "maps-tour.create.description": {
+    "defaultMessage": "Starte hier eine neue Mindmap. Gib ihr einen Namen, und sie öffnet sich im Editor."
+  },
+  "maps-tour.create.title": {
+    "defaultMessage": "Erstelle eine Mindmap"
+  },
+  "maps-tour.done": {
+    "defaultMessage": "Fertig"
+  },
+  "maps-tour.filters.description": {
+    "defaultMessage": "Zeige nur deine eigenen Mindmaps, deine Favoriten, die mit dir geteilten oder die öffentlichen an, und ordne sie mit Labels."
+  },
+  "maps-tour.filters.title": {
+    "defaultMessage": "Finde deine Mindmaps"
+  },
+  "maps-tour.help.description": {
+    "defaultMessage": "Hier findest du Unterstützung, und du kannst diese Tour jederzeit wiederholen."
+  },
+  "maps-tour.help.title": {
+    "defaultMessage": "Brauchst du Hilfe?"
+  },
+  "maps-tour.import.description": {
+    "defaultMessage": "Hole Mindmaps aus anderen Programmen wie FreeMind, MindManager, XMind oder OPML-Gliederungen."
+  },
+  "maps-tour.import.title": {
+    "defaultMessage": "Importiere deine Mindmaps"
+  },
+  "maps-tour.list.description": {
+    "defaultMessage": "Hier sind deine Mindmaps aufgelistet. Öffne eine, um sie zu bearbeiten, oder nutze ihr Menü, um sie zu teilen, zu kopieren, mit einem Label zu versehen oder zu exportieren."
+  },
+  "maps-tour.list.title": {
+    "defaultMessage": "Deine Mindmaps"
+  },
+  "maps-tour.next": {
+    "defaultMessage": "Weiter"
+  },
+  "maps-tour.previous": {
+    "defaultMessage": "Zurück"
+  },
+  "maps-tour.progress": {
+    "defaultMessage": "{current} von {total}"
+  },
   "maps.choose-file": {
     "defaultMessage": "Wähle eine Datei"
   },
@@ -412,30 +460,6 @@
   },
   "menu.signout": {
     "defaultMessage": "Abmelden"
-  },
-  "publish.checkbox": {
-    "defaultMessage": "Aktiviere die öffentliche Freigabe"
-  },
-  "publish.copied": {
-    "defaultMessage": "In die Zwischenablage kopiert!"
-  },
-  "publish.description": {
-    "defaultMessage": "Mache deine Mindmap öffentlich. Jeder mit dem Link kann sie ansehen."
-  },
-  "publish.embedded": {
-    "defaultMessage": "Eingebettet"
-  },
-  "publish.embedded-msg": {
-    "defaultMessage": "Klicke auf den Code, um ihn in die Zwischenablage zu kopieren:"
-  },
-  "publish.public-url": {
-    "defaultMessage": "Öffentliche URL"
-  },
-  "publish.public-url-msg": {
-    "defaultMessage": "Klicke auf den Link, um ihn in die Zwischenablage zu kopieren:"
-  },
-  "publish.title": {
-    "defaultMessage": "Veröffentlichen"
   },
   "registation.success-title": {
     "defaultMessage": "Registrierung erfolgreich | WiseMapping"
@@ -758,9 +782,6 @@
   "common.login-form": {
     "defaultMessage": "Anmeldeformular"
   },
-  "admin.lock-status": {
-    "defaultMessage": "Sperrstatus"
-  },
   "common.emails": {
     "defaultMessage": "E-Mails"
   },
@@ -911,9 +932,6 @@
   "common.open-drawer": {
     "defaultMessage": "Menü öffnen"
   },
-  "admin.locked": {
-    "defaultMessage": "Gesperrt"
-  },
   "admin.maps.clean-tooltip": {
     "defaultMessage": "Nicht als Spam markiert"
   },
@@ -946,12 +964,6 @@
   },
   "admin.maps.filter.spam": {
     "defaultMessage": "Spam"
-  },
-  "admin.maps.locked-by": {
-    "defaultMessage": "Gesperrt von {user}"
-  },
-  "admin.maps.locked-tooltip": {
-    "defaultMessage": "Wird gerade von {user} bearbeitet"
   },
   "admin.maps.mark-as-not-spam": {
     "defaultMessage": "Als kein Spam markieren"
@@ -1049,12 +1061,6 @@
   "admin.maps.title": {
     "defaultMessage": "Titel"
   },
-  "admin.maps.unknown-user": {
-    "defaultMessage": "unbekannter Benutzer"
-  },
-  "admin.maps.unlocked-tooltip": {
-    "defaultMessage": "Wird derzeit nicht bearbeitet"
-  },
   "admin.maps.view-xml": {
     "defaultMessage": "XML anzeigen"
   },
@@ -1085,6 +1091,132 @@
   "admin.menu.maps": {
     "defaultMessage": "Mindmaps"
   },
+  "admin.menu.jobs": {
+    "defaultMessage": "Aufgaben"
+  },
+  "admin.jobs.title": {
+    "defaultMessage": "Geplante Aufgaben"
+  },
+  "admin.jobs.all": {
+    "defaultMessage": "Alle Aufgaben"
+  },
+  "admin.jobs.confirm.title": {
+    "defaultMessage": "Diese Aufgabe jetzt ausführen?"
+  },
+  "admin.jobs.disabled": {
+    "defaultMessage": "Deaktiviert"
+  },
+  "admin.jobs.error": {
+    "defaultMessage": "Die Aufgaben konnten nicht geladen werden"
+  },
+  "admin.jobs.start-error": {
+    "defaultMessage": "Die Aufgabe wurde nicht gestartet. Möglicherweise läuft sie bereits."
+  },
+  "admin.jobs.history": {
+    "defaultMessage": "Verlauf der Ausführungen"
+  },
+  "admin.jobs.never": {
+    "defaultMessage": "Nie"
+  },
+  "admin.jobs.no-runs": {
+    "defaultMessage": "Noch keine Ausführungen"
+  },
+  "admin.jobs.run-now": {
+    "defaultMessage": "Jetzt ausführen"
+  },
+  "admin.jobs.name.spam-detection": {
+    "defaultMessage": "Spam-Erkennung"
+  },
+  "admin.jobs.name.spam-user-suspension": {
+    "defaultMessage": "Sperrung von Spam-Konten"
+  },
+  "admin.jobs.name.inactive-user-suspension": {
+    "defaultMessage": "Sperrung inaktiver Konten"
+  },
+  "admin.jobs.name.inactive-mindmap-migration": {
+    "defaultMessage": "Archivierung inaktiver Maps"
+  },
+  "admin.jobs.name.history-cleanup": {
+    "defaultMessage": "Bereinigung des Verlaufs"
+  },
+  "admin.jobs.description.spam-detection": {
+    "defaultMessage": "Prüft die noch nicht geprüften öffentlichen Maps und markiert diejenigen, die Spam sind."
+  },
+  "admin.jobs.description.spam-user-suspension": {
+    "defaultMessage": "Sperrt neuere Konten mit mehreren Spam-Maps oder mit überwiegend Spam unter ihren öffentlichen Maps."
+  },
+  "admin.jobs.description.inactive-user-suspension": {
+    "defaultMessage": "Sperrt Konten, die seit Jahren nicht genutzt wurden."
+  },
+  "admin.jobs.description.inactive-mindmap-migration": {
+    "defaultMessage": "Verschiebt die Maps der wegen Inaktivität gesperrten Konten ins Archiv."
+  },
+  "admin.jobs.description.history-cleanup": {
+    "defaultMessage": "Löscht alte Versionen aus dem Verlauf der Maps."
+  },
+  "admin.jobs.result.spam-detection": {
+    "defaultMessage": "Als Spam markiert: {changed}. Geprüfte Maps: {processed}."
+  },
+  "admin.jobs.result.spam-user-suspension": {
+    "defaultMessage": "Gesperrte Konten: {changed}"
+  },
+  "admin.jobs.result.inactive-user-suspension": {
+    "defaultMessage": "Gesperrte Konten: {changed}. Geprüfte Konten: {processed}."
+  },
+  "admin.jobs.result.inactive-mindmap-migration": {
+    "defaultMessage": "Archivierte Maps: {changed}. Geprüfte Konten: {processed}."
+  },
+  "admin.jobs.result.history-cleanup": {
+    "defaultMessage": "Gelöschte Versionen: {changed}"
+  },
+  "admin.jobs.status.queued": {
+    "defaultMessage": "Wartet"
+  },
+  "admin.jobs.status.running": {
+    "defaultMessage": "Läuft"
+  },
+  "admin.jobs.status.succeeded": {
+    "defaultMessage": "Abgeschlossen"
+  },
+  "admin.jobs.status.failed": {
+    "defaultMessage": "Fehlgeschlagen"
+  },
+  "admin.jobs.status.interrupted": {
+    "defaultMessage": "Unterbrochen"
+  },
+  "admin.jobs.trigger.schedule": {
+    "defaultMessage": "Zeitplan"
+  },
+  "admin.jobs.trigger.startup": {
+    "defaultMessage": "Serverstart"
+  },
+  "admin.jobs.trigger.manual": {
+    "defaultMessage": "Administrator"
+  },
+  "admin.jobs.table.job": {
+    "defaultMessage": "Aufgabe"
+  },
+  "admin.jobs.table.next-run": {
+    "defaultMessage": "Nächste Ausführung"
+  },
+  "admin.jobs.table.last-run": {
+    "defaultMessage": "Letzte Ausführung"
+  },
+  "admin.jobs.table.started": {
+    "defaultMessage": "Beginn"
+  },
+  "admin.jobs.table.duration": {
+    "defaultMessage": "Dauer"
+  },
+  "admin.jobs.table.trigger": {
+    "defaultMessage": "Gestartet von"
+  },
+  "admin.jobs.table.status": {
+    "defaultMessage": "Zustand"
+  },
+  "admin.jobs.table.result": {
+    "defaultMessage": "Ergebnis"
+  },
   "admin.menu.system": {
     "defaultMessage": "System"
   },
@@ -1102,9 +1234,6 @@
   },
   "admin.system.title": {
     "defaultMessage": "Systeminformationen"
-  },
-  "admin.unlocked": {
-    "defaultMessage": "Entsperrt"
   },
   "admin.system.refresh": {
     "defaultMessage": "Aktualisieren"
@@ -1619,6 +1748,36 @@
   "share.people-with-access": {
     "defaultMessage": "Personen mit Zugriff"
   },
+  "share.access-link": {
+    "defaultMessage": "Jeder mit dem Link"
+  },
+  "share.access-link-help": {
+    "defaultMessage": "Jeder, der den Link hat, kann die Mindmap ohne Anmeldung ansehen."
+  },
+  "share.access-restricted": {
+    "defaultMessage": "Eingeschränkt"
+  },
+  "share.access-restricted-help": {
+    "defaultMessage": "Nur Personen mit Zugriff können die Mindmap öffnen."
+  },
+  "share.access-title": {
+    "defaultMessage": "Allgemeiner Zugriff"
+  },
+  "share.copied": {
+    "defaultMessage": "In die Zwischenablage kopiert!"
+  },
+  "share.embed": {
+    "defaultMessage": "Einbetten"
+  },
+  "share.embed-msg": {
+    "defaultMessage": "Klicke auf den Code, um ihn in die Zwischenablage zu kopieren:"
+  },
+  "share.link": {
+    "defaultMessage": "Link"
+  },
+  "share.link-msg": {
+    "defaultMessage": "Klicke auf den Link, um ihn in die Zwischenablage zu kopieren:"
+  },
   "info.subtitle": {
     "defaultMessage": "Details zu dieser Mindmap und den Personen, die daran arbeiten."
   },
@@ -1678,5 +1837,110 @@
   },
   "oauth.missing-code": {
     "defaultMessage": "Die Anmeldeantwort enthielt weder einen Code noch ein Token."
+  },
+  "editor.leaving": {
+    "defaultMessage": "Deine letzten Änderungen werden gespeichert…"
+  },
+  "expired.new-tab": {
+    "defaultMessage": "In einem neuen Tab anmelden"
+  },
+  "expired.unsaved": {
+    "defaultMessage": "Deine letzten Änderungen sind nur auf dieser Seite: Lass sie geöffnet. Melde dich in einem anderen Tab an und komm hierher zurück, dann werden sie gespeichert."
+  },
+  "welcome-map.center": {
+    "defaultMessage": "Willkommen bei WiseMapping"
+  },
+  "welcome-map.start": {
+    "defaultMessage": "Hier beginnen"
+  },
+  "welcome-map.open": {
+    "defaultMessage": "Öffne deine erste Mindmap"
+  },
+  "welcome-map.edit": {
+    "defaultMessage": "Doppelklicke auf ein Thema, um es zu bearbeiten"
+  },
+  "welcome-map.sibling": {
+    "defaultMessage": "Drücke Enter für ein Thema daneben"
+  },
+  "welcome-map.child": {
+    "defaultMessage": "Drücke Tab für ein Thema darunter"
+  },
+  "welcome-map.drag": {
+    "defaultMessage": "Ziehe ein Thema, um es zu verschieben"
+  },
+  "welcome-map.style": {
+    "defaultMessage": "Mach sie zu deiner"
+  },
+  "welcome-map.colors": {
+    "defaultMessage": "Designs, Farben und Formen"
+  },
+  "welcome-map.icons": {
+    "defaultMessage": "Symbole und Emojis"
+  },
+  "welcome-map.note": {
+    "defaultMessage": "Füge Notizen hinzu"
+  },
+  "welcome-map.note-text": {
+    "defaultMessage": "Halte Details in einer Notiz fest, damit die Mindmap übersichtlich bleibt. Eine Notiz kann enthalten:"
+  },
+  "welcome-map.note-format": {
+    "defaultMessage": "Fett, kursiv und Listen"
+  },
+  "welcome-map.note-links": {
+    "defaultMessage": "Links zu Webseiten"
+  },
+  "welcome-map.link": {
+    "defaultMessage": "Verlinke Webseiten und andere Mindmaps"
+  },
+  "welcome-map.plan": {
+    "defaultMessage": "Plane deine Arbeit"
+  },
+  "welcome-map.tasks": {
+    "defaultMessage": "Mach Themen zu Aufgaben"
+  },
+  "welcome-map.priority": {
+    "defaultMessage": "Lege Priorität und Fälligkeit fest"
+  },
+  "welcome-map.progress": {
+    "defaultMessage": "Sieh den Fortschritt eines ganzen Zweigs"
+  },
+  "welcome-map.view": {
+    "defaultMessage": "Zeig sie, wie du willst"
+  },
+  "welcome-map.present": {
+    "defaultMessage": "Präsentiere sie im Vollbild"
+  },
+  "welcome-map.outline": {
+    "defaultMessage": "Bearbeite sie als Gliederung (Ctrl/⌘ + O)"
+  },
+  "welcome-map.layout": {
+    "defaultMessage": "Als Mindmap, Baum oder Liste"
+  },
+  "welcome-map.find": {
+    "defaultMessage": "Finde jedes Thema (Ctrl/⌘ + F)"
+  },
+  "welcome-map.share": {
+    "defaultMessage": "Arbeitet zusammen"
+  },
+  "welcome-map.invite": {
+    "defaultMessage": "Lade andere ein, live mit dir zu bearbeiten"
+  },
+  "welcome-map.anyone": {
+    "defaultMessage": "Lass jeden mit dem Link sie ansehen"
+  },
+  "welcome-map.embed": {
+    "defaultMessage": "Bette sie in deine Website ein"
+  },
+  "welcome-map.files": {
+    "defaultMessage": "Importieren und exportieren"
+  },
+  "welcome-map.import": {
+    "defaultMessage": "Importiere aus XMind, FreeMind oder MindManager"
+  },
+  "welcome-map.export": {
+    "defaultMessage": "Exportiere als PDF, Bild oder Markdown"
+  },
+  "welcome-map.history": {
+    "defaultMessage": "Kehre zu einer früheren Version zurück"
   }
 }

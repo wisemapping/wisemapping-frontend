@@ -20,9 +20,26 @@ import type { Designer, Topic } from '@wisemapping/mindplot';
 
 jest.mock('@wisemapping/mindplot', () => ({
   SvgImageIcon: { getImageUrl: (id: string) => `/icons/${id}.svg` },
+  // The progress of a task is mindplot's to work out: here it is the one the stub is given.
+  shownTaskOf: (model: { progress?: number }) =>
+    model.progress === undefined
+      ? undefined
+      : {
+          progress: model.progress,
+          derived: false,
+          priority: 2,
+          dueDate: '2026-12-01',
+          overdue: true,
+        },
+  DONE: 100,
+  taskIconId: (progress: number) => `task_${progress}`,
+  taskPercentage: (progress: number) => `${progress}%`,
 }));
 
-import { buildOutlineRows } from '../../../src/components/outline-editor/outline-rows';
+import {
+  buildOutlineRows,
+  keepSameRows,
+} from '../../../src/components/outline-editor/outline-rows';
 
 type Feature = { type: string; id?: string; url?: string };
 
@@ -37,6 +54,8 @@ type StubOptions = {
   galleryIcon?: string;
   fontWeight?: string;
   fontStyle?: string;
+  progress?: number;
+  hidden?: boolean;
 };
 
 /** A topic as the outline reads it; `children` are attached to it. */
@@ -51,7 +70,9 @@ const topic = (id: number, options: StubOptions = {}, children: Topic[] = []): T
     getChildrenInReadingOrder: () =>
       [...children].sort((a, b) => (a.getOrder() ?? 0) - (b.getOrder() ?? 0)),
     areChildrenShrunken: () => options.collapsed === true,
+    isInHiddenBranch: () => options.hidden === true,
     getModel: () => ({
+      progress: options.progress,
       getText: () => ('text' in options ? options.text : `T${id}`),
       getImageEmojiChar: () => options.imageEmoji,
       getImageUrl: () => options.imageUrl,
@@ -64,6 +85,7 @@ const topic = (id: number, options: StubOptions = {}, children: Topic[] = []): T
           getIconType: () => feature.id,
           getAttributes: () => ({ id: feature.id }),
           getUrl: () => feature.url,
+          isMapLink: () => feature.url?.includes('/c/maps/') ?? false,
         })),
     }),
   } as unknown as Topic;
@@ -194,5 +216,55 @@ describe('buildOutlineRows', () => {
   it('answers no row before a map is loaded', () => {
     const designer = { findMindmap: () => undefined } as unknown as Designer;
     expect(buildOutlineRows(designer)).toEqual([]);
+  });
+
+  it('shows the progress of a task', () => {
+    const central = topic(0, { central: true }, [
+      topic(1, { order: 1, progress: 50 }),
+      topic(2, { order: 2 }),
+    ]);
+    const [, task, plain] = buildOutlineRows(designerOf(central));
+    expect(task!.task).toEqual({
+      iconUrl: '/icons/task_50.svg',
+      percentage: '50%',
+      priority: 2,
+      dueDate: '2026-12-01',
+      overdue: true,
+      done: false,
+    });
+    expect(plain!.task).toBeUndefined();
+  });
+
+  it('strikes finished topics through, not the central one', () => {
+    const central = topic(0, { central: true, progress: 100 }, [
+      topic(1, { order: 1, progress: 100 }),
+    ]);
+    expect(buildOutlineRows(designerOf(central)).map((row) => row.task?.done)).toEqual([
+      false,
+      true,
+    ]);
+  });
+
+  it('leaves out the topics hidden as completed, and a parent with no other has no children', () => {
+    const central = topic(0, { central: true }, [
+      topic(1, { order: 1 }, [topic(2, { hidden: true })]),
+      topic(3, { order: 2, hidden: true }),
+    ]);
+    const rows = buildOutlineRows(designerOf(central));
+    expect(rows.map((row) => row.text)).toEqual(['T0', 'T1']);
+    expect(rows[1]!.hasChildren).toBe(false);
+  });
+});
+
+describe('keepSameRows', () => {
+  it('gives the same object for each row that did not change, wherever it is now', () => {
+    const row = (id: number, text: string) =>
+      ({ id, text, markers: [id] }) as unknown as ReturnType<typeof buildOutlineRows>[number];
+    const before = [row(1, 'a'), row(2, 'b'), row(3, 'c')];
+    const after = keepSameRows(before, [row(1, 'a'), row(3, 'c'), row(2, 'changed'), row(4, 'd')]);
+    expect(after[0]).toBe(before[0]);
+    expect(after[1]).toBe(before[2]);
+    expect(after[2]).toEqual(row(2, 'changed'));
+    expect(after[3]).toEqual(row(4, 'd'));
   });
 });

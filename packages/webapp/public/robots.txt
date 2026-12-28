@@ -13,7 +13,9 @@ Allow: /c/registration
 # Allow localized versions of login and registration (using wildcard for locale)
 Allow: /*/c/login
 Allow: /*/c/registration
+# Shared maps: read only to find their noindex, so that they are not listed
 Allow: /c/maps/*/public
+Allow: /c/maps/*/embed
 
 # Disallow private/authenticated routes
 Disallow: /c/maps/*/edit
@@ -68,11 +70,12 @@ Allow: /c/registration
 # Allow localized versions of login and registration (using wildcard for locale)
 Allow: /*/c/login
 Allow: /*/c/registration
+# Shared maps: read only to find their noindex, so that they are not listed
 Allow: /c/maps/*/public
+Allow: /c/maps/*/embed
 Disallow: /c/maps/*/edit
 Disallow: /c/maps/*/view
 Disallow: /c/maps/*/print
-Disallow: /c/maps/*/embed
 Disallow: /c/maps/*/try
 Disallow: /c/admin/
 Disallow: /c/maps/
@@ -98,11 +101,12 @@ Allow: /c/registration
 # Allow localized versions of login and registration (using wildcard for locale)
 Allow: /*/c/login
 Allow: /*/c/registration
+# Shared maps: read only to find their noindex, so that they are not listed
 Allow: /c/maps/*/public
+Allow: /c/maps/*/embed
 Disallow: /c/maps/*/edit
 Disallow: /c/maps/*/view
 Disallow: /c/maps/*/print
-Disallow: /c/maps/*/embed
 Disallow: /c/maps/*/try
 Disallow: /c/admin/
 Disallow: /c/maps/
@@ -117,11 +121,12 @@ Allow: /c/registration
 # Allow localized versions of login and registration (using wildcard for locale)
 Allow: /*/c/login
 Allow: /*/c/registration
+# Shared maps: read only to find their noindex, so that they are not listed
 Allow: /c/maps/*/public
+Allow: /c/maps/*/embed
 Disallow: /c/maps/*/edit
 Disallow: /c/maps/*/view
 Disallow: /c/maps/*/print
-Disallow: /c/maps/*/embed
 Disallow: /c/maps/*/try
 Disallow: /c/admin/
 Disallow: /c/maps/
@@ -136,11 +141,12 @@ Allow: /c/registration
 # Allow localized versions of login and registration (using wildcard for locale)
 Allow: /*/c/login
 Allow: /*/c/registration
+# Shared maps: read only to find their noindex, so that they are not listed
 Allow: /c/maps/*/public
+Allow: /c/maps/*/embed
 Disallow: /c/maps/*/edit
 Disallow: /c/maps/*/view
 Disallow: /c/maps/*/print
-Disallow: /c/maps/*/embed
 Disallow: /c/maps/*/try
 Disallow: /c/admin/
 Disallow: /c/maps/

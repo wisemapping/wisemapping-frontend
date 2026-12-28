@@ -51,6 +51,23 @@ describe('AdminClient requests', () => {
     expect(defined(calls[0]).header('Accept-Language')).toBe('en');
   });
 
+  it('lists the jobs and their runs, and starts one', async () => {
+    const { client, calls } = newClient();
+
+    await client.getAdminJobs();
+    await client.getAdminJobRuns({ page: 0, pageSize: 20 });
+    await client.getAdminJobRuns({ jobId: 'spam-detection', page: 2, pageSize: 20 });
+    await client.startAdminJob('spam-detection');
+
+    expect(calls.map(({ url }) => url)).toEqual([
+      `${ADMIN}/jobs`,
+      `${ADMIN}/jobs/runs?page=0&pageSize=20`,
+      `${ADMIN}/jobs/runs?page=2&pageSize=20&jobId=spam-detection`,
+      `${ADMIN}/jobs/spam-detection/runs`,
+    ]);
+    expect(defined(calls[3]).method).toBe('POST');
+  });
+
   it('getAdminUsers lists users without a query string by default', async () => {
     const page = { data: [], page: 0 };
     const { client, calls } = newClient([{ data: page }, { data: page }]);
@@ -92,14 +109,13 @@ describe('AdminClient requests', () => {
       sortBy: 'title',
       sortOrder: 'asc',
       filterPublic: true,
-      filterLocked: false,
       filterSpam: true,
       dateFilter: '7d',
     });
 
     expect(defined(calls[0]).url).toBe(`${ADMIN}/maps`);
     expect(defined(calls[1]).url).toBe(
-      `${ADMIN}/maps?page=1&pageSize=5&search=x&sortBy=title&sortOrder=asc&filterPublic=true&filterLocked=false&filterSpam=true&dateFilter=7d`,
+      `${ADMIN}/maps?page=1&pageSize=5&search=x&sortBy=title&sortOrder=asc&filterPublic=true&filterSpam=true&dateFilter=7d`,
     );
   });
 
@@ -149,7 +165,7 @@ describe('AdminClient requests', () => {
     const { client, calls } = newClient([{ data: { id: 4 } }]);
 
     await expect(
-      client.updateAdminMap(4, { title: 'T', description: 'D', public: true, isLocked: false }),
+      client.updateAdminMap(4, { title: 'T', description: 'D', public: true }),
     ).resolves.toEqual({ id: 4 });
 
     expect(calls[0]).toMatchObject({ method: 'PUT', url: `${ADMIN}/maps/4` });
@@ -158,7 +174,6 @@ describe('AdminClient requests', () => {
       title: 'T',
       description: 'D',
       public: true,
-      isLocked: false,
     });
   });
 
@@ -188,8 +203,8 @@ describe('AdminClient requests', () => {
   it('fetchMapMetadata gets the map metadata, with xml when asked', async () => {
     const { client, calls } = newClient([{ data: { id: 1 } }, { data: { id: 1 } }]);
 
-    await expect(client.fetchMapMetadata(1)).resolves.toEqual({ id: 1 });
-    await client.fetchMapMetadata(1, true);
+    await expect(client.fetchMapMetadata('1')).resolves.toEqual({ id: 1 });
+    await client.fetchMapMetadata('1', true);
 
     expect(calls.map((c) => c.url)).toEqual([
       `${API}/api/restful/maps/1/metadata`,
@@ -306,7 +321,10 @@ describe('AdminClient errors', () => {
     ['deleteAdminMap', (c) => c.deleteAdminMap(1)],
     ['getAdminMapXml', (c) => c.getAdminMapXml(1)],
     ['getSystemHealth', (c) => c.getSystemHealth()],
-    ['fetchMapMetadata', (c) => c.fetchMapMetadata(1)],
+    ['getAdminJobs', (c) => c.getAdminJobs()],
+    ['getAdminJobRuns', (c) => c.getAdminJobRuns({ page: 0, pageSize: 20 })],
+    ['startAdminJob', (c) => c.startAdminJob('spam-detection')],
+    ['fetchMapMetadata', (c) => c.fetchMapMetadata('1')],
   ])('%s rejects with the parsed server error', async (_name, call) => {
     const { client } = newClient(() => ({ status: 409, data: 'Conflict' }));
 
@@ -320,27 +338,27 @@ describe('AdminClient regular-client stand-ins', () => {
 
     await expect(client.logout()).resolves.toBeUndefined();
     await expect(client.deleteAccount()).resolves.toBeUndefined();
-    await expect(client.importMap({ title: 't' })).resolves.toBe(1);
-    await expect(client.createMap({ title: 't' })).resolves.toBe(1);
-    await expect(client.deleteMaps([1])).resolves.toBeUndefined();
-    await expect(client.deleteMap(1)).resolves.toBeUndefined();
-    await expect(client.renameMap(1, { title: 't' })).resolves.toBeUndefined();
+    await expect(client.importMap({ title: 't' })).resolves.toBe('1');
+    await expect(client.createMap({ title: 't' })).resolves.toBe('1');
+    await expect(client.deleteMaps(['1'])).resolves.toBeUndefined();
+    await expect(client.deleteMap('1')).resolves.toBeUndefined();
+    await expect(client.renameMap('1', { title: 't' })).resolves.toBeUndefined();
     await expect(client.fetchAllMaps()).resolves.toEqual([]);
-    await expect(client.fetchMapInfo(9)).resolves.toMatchObject({ id: 1, role: 'owner' });
-    await expect(client.fetchMapPermissions(1)).resolves.toEqual([]);
-    await expect(client.addMapPermissions(1, 'm', [])).resolves.toBeUndefined();
-    await expect(client.deleteMapPermission(1, 'e')).resolves.toBeUndefined();
-    await expect(client.duplicateMap(1, { title: 't' })).resolves.toBe(1);
+    await expect(client.fetchMapInfo('9')).resolves.toMatchObject({ id: '1', role: 'owner' });
+    await expect(client.fetchMapPermissions('1')).resolves.toEqual([]);
+    await expect(client.addMapPermissions('1', 'm', [])).resolves.toBeUndefined();
+    await expect(client.deleteMapPermission('1', 'e')).resolves.toBeUndefined();
+    await expect(client.duplicateMap('1', { title: 't' })).resolves.toBe('1');
     await expect(client.updateAccountLanguage('en')).resolves.toBeUndefined();
     await expect(client.updateAccountPassword('p')).resolves.toBeUndefined();
     await expect(client.updateAccountInfo('a', 'b')).resolves.toBeUndefined();
-    await expect(client.updateStarred(1, true)).resolves.toBeUndefined();
-    await expect(client.updateMapToPublic(1, true)).resolves.toBeUndefined();
+    await expect(client.updateStarred('1', true)).resolves.toBeUndefined();
+    await expect(client.updateMapToPublic('1', true)).resolves.toBeUndefined();
     await expect(client.createLabel('t', 'c')).resolves.toBe(1);
     await expect(client.fetchLabels()).resolves.toEqual([]);
     await expect(client.deleteLabel(1)).resolves.toBeUndefined();
-    await expect(client.addLabelToMap(1, 2)).resolves.toBeUndefined();
-    await expect(client.deleteLabelFromMap(1, 2)).resolves.toBeUndefined();
+    await expect(client.addLabelToMap(1, '2')).resolves.toBeUndefined();
+    await expect(client.deleteLabelFromMap(1, '2')).resolves.toBeUndefined();
     await expect(client.fetchAccountInfo()).resolves.toMatchObject({
       email: 'admin@wisemapping.com',
       isAdmin: true,
@@ -354,8 +372,8 @@ describe('AdminClient regular-client stand-ins', () => {
     await expect(client.confirmAccountSync('e')).resolves.toMatchObject({
       email: 'admin@wisemapping.com',
     });
-    await expect(client.fetchHistory(1)).resolves.toEqual([]);
-    await expect(client.revertHistory(1, 2)).resolves.toBeUndefined();
+    await expect(client.fetchHistory('1')).resolves.toEqual([]);
+    await expect(client.revertHistory('1', 2)).resolves.toBeUndefined();
 
     expect(calls).toHaveLength(0);
   });

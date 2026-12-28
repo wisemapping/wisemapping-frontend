@@ -306,14 +306,6 @@ export const SHORTCUT_CATEGORIES: ShortcutCategory[] = [
         win: [{ keys: ['Esc'] }],
         mac: [{ keys: ['Esc'] }],
       },
-      {
-        message: defineMessage({
-          id: 'shortcut-help-pane.save-changes',
-          defaultMessage: 'Save changes',
-        }),
-        win: [{ keys: ['Ctrl', 'S'] }],
-        mac: [{ keys: ['⌘', 'S'] }],
-      },
     ],
   },
   {
@@ -345,6 +337,14 @@ export const SHORTCUT_CATEGORIES: ShortcutCategory[] = [
         message: defineMessage({ id: 'shortcut-help-pane.add-link', defaultMessage: 'Add link' }),
         win: [{ keys: ['Ctrl', 'L'] }],
         mac: [{ keys: ['⌘', 'L'] }],
+      },
+      {
+        message: defineMessage({
+          id: 'shortcut-help-pane.toggle-task',
+          defaultMessage: 'Make the topic a task, or no longer one',
+        }),
+        win: [{ keys: ['Ctrl', 'Shift', '9'] }],
+        mac: [{ keys: ['⌘', '⇧', '9'] }],
       },
     ],
   },
@@ -528,7 +528,6 @@ const SHARED_WITH_OUTLINE = [
   'shortcut-help-pane.add-note',
   'shortcut-help-pane.undo',
   'shortcut-help-pane.redo',
-  'shortcut-help-pane.save-changes',
   'shortcut-help-pane.outline-view',
 ];
 

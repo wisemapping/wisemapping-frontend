@@ -37,13 +37,19 @@ const linkModelOf = (topic: Topic): NodeProperty<string> => {
 
 describe('DefaultWidgetBuilder link editor', () => {
   it('reads an empty link when the topic has none', () => {
-    const topic = { getLinkValue: () => undefined } as unknown as Topic;
+    const topic = {
+      getDesigner: () => undefined,
+      getLinkValue: () => undefined,
+    } as unknown as Topic;
 
     expect(linkModelOf(topic).getValue()).toBe('');
   });
 
   it('reads the topic link', () => {
-    const topic = { getLinkValue: () => 'https://www.wisemapping.com' } as unknown as Topic;
+    const topic = {
+      getDesigner: () => undefined,
+      getLinkValue: () => 'https://www.wisemapping.com',
+    } as unknown as Topic;
 
     expect(linkModelOf(topic).getValue()).toBe('https://www.wisemapping.com');
   });

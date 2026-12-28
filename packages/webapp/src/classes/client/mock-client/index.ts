@@ -15,6 +15,7 @@
  *   See the License for the specific language governing permissions and
  *   limitations under the License.
  */
+import { mockMapId } from '../mock-map-id';
 import Client, {
   AccountInfo,
   AuthenticationType,
@@ -64,7 +65,7 @@ const copyMap = (map: MapInfo): MapInfo => ({ ...map, labels: [...map.labels] })
 class MockClient implements Client {
   private maps: MapInfo[] = [];
   private labels: Label[] = [];
-  private permissionsByMap: Map<number, Permission[]> = new Map();
+  private permissionsByMap: Map<string, Permission[]> = new Map();
 
   constructor() {
     // Remove, just for develop ....
@@ -82,7 +83,7 @@ class MockClient implements Client {
       role: 'owner' | 'viewer' | 'editor',
     ): MapInfo {
       return {
-        id,
+        id: mockMapId(id),
         title,
         labels,
         createdBy: creator,
@@ -234,7 +235,7 @@ class MockClient implements Client {
 
     this.labels = [label1, label2, label3];
   }
-  fetchMapInfo(id: number): Promise<MapInfo> {
+  fetchMapInfo(id: string): Promise<MapInfo> {
     const map = this.maps.find((m) => m.id === id);
     if (!map) {
       return Promise.reject(new Error(`Map could not be found ${id}`));
@@ -242,14 +243,18 @@ class MockClient implements Client {
     return Promise.resolve(copyMap(map));
   }
 
-  fetchMapMetadata(id: number, includeXml = false): Promise<MapMetadata> {
+  fetchLegacyMapId(legacyId: string): Promise<string> {
+    return Promise.resolve(mockMapId(Number(legacyId)));
+  }
+
+  fetchMapMetadata(id: string, includeXml = false): Promise<MapMetadata> {
     const metadata: MapMetadata = {
       title: 'my map',
       creatorFullName: 'The Map Creator',
       id: id,
-      isLocked: false,
       jsonProps: '{ "zoom": 0.8 }',
       role: 'owner',
+      public: this.maps.find((m) => m.id === id)?.public ?? false,
     };
 
     // Include mock XML if requested
@@ -277,21 +282,21 @@ class MockClient implements Client {
     return callback;
   }
 
-  deleteMapPermission(id: number, email: string): Promise<void> {
+  deleteMapPermission(id: string, email: string): Promise<void> {
     let perm = this.permissionsByMap.get(id) || [];
     perm = perm.filter((p) => p.email != email);
     this.permissionsByMap.set(id, perm);
     return Promise.resolve();
   }
 
-  addMapPermissions(id: number, _message: string, permissions: Permission[]): Promise<void> {
+  addMapPermissions(id: string, _message: string, permissions: Permission[]): Promise<void> {
     let perm = this.permissionsByMap.get(id) || [];
     perm = perm.concat(permissions);
     this.permissionsByMap.set(id, perm);
     return Promise.resolve();
   }
 
-  fetchMapPermissions(id: number): Promise<Permission[]> {
+  fetchMapPermissions(id: string): Promise<Permission[]> {
     let perm = this.permissionsByMap.get(id);
     if (!perm) {
       perm = [
@@ -335,9 +340,9 @@ class MockClient implements Client {
     return Promise.resolve();
   }
 
-  importMap(model: ImportMapInfo): Promise<number> {
+  importMap(model: ImportMapInfo): Promise<string> {
     log.debug('model:' + model);
-    return Promise.resolve(10);
+    return Promise.resolve(mockMapId(10));
   }
 
   fetchAccountInfo(): Promise<AccountInfo> {
@@ -354,21 +359,24 @@ class MockClient implements Client {
       locale: locale ? localeFromStr(locale) : undefined,
       authenticationType: AuthenticationType.DATABASE,
       isAdmin: true, // Mock admin user for testing
+      // A new account: the guided tours start on the first visit, as they do for a real one.
+      // The Playwright specs mark them seen unless a test asks for them (`tourSeen: false`).
+      creationDate: new Date(),
     });
   }
 
-  deleteMaps(ids: number[]): Promise<void> {
+  deleteMaps(ids: string[]): Promise<void> {
     ids.forEach((id) => this.deleteMap(id));
     return Promise.resolve();
   }
-  revertHistory(id: number, cid: number): Promise<void> {
+  revertHistory(id: string, cid: number): Promise<void> {
     log.debug('model:' + id + cid);
     return Promise.resolve();
   }
 
-  createMap(map: BasicMapInfo): Promise<number> {
+  createMap(map: BasicMapInfo): Promise<string> {
     const newMap: MapInfo = {
-      id: Math.floor(Math.random() * 10000) + 100,
+      id: mockMapId(Math.floor(Math.random() * 10000) + 100),
       description: map.description || '',
       title: map.title,
       starred: false,
@@ -389,7 +397,7 @@ class MockClient implements Client {
     return Promise.resolve(this.labels);
   }
 
-  updateMapToPublic(id: number, isPublic: boolean): Promise<void> {
+  updateMapToPublic(id: string, isPublic: boolean): Promise<void> {
     const mapInfo = this.maps.find((m) => m.id == id);
     if (mapInfo) {
       mapInfo.public = isPublic;
@@ -397,7 +405,7 @@ class MockClient implements Client {
     return Promise.resolve();
   }
 
-  updateStarred(id: number, starred: boolean): Promise<void> {
+  updateStarred(id: string, starred: boolean): Promise<void> {
     const mapInfo = this.maps.find((m) => m.id == id);
     if (!mapInfo) {
       log.debug(`Could not find the map iwth id ${id}`);
@@ -407,7 +415,7 @@ class MockClient implements Client {
     return Promise.resolve();
   }
 
-  renameMap(id: number, basicInfo: Partial<BasicMapInfo>): Promise<void> {
+  renameMap(id: string, basicInfo: Partial<BasicMapInfo>): Promise<void> {
     const exists =
       basicInfo.title !== undefined &&
       this.maps.find((m) => m.title == basicInfo.title) != undefined;
@@ -436,7 +444,7 @@ class MockClient implements Client {
     }
   }
 
-  fetchHistory(id: number): Promise<ChangeHistory[]> {
+  fetchHistory(id: string): Promise<ChangeHistory[]> {
     log.debug(`Fetching history for ${id}`);
     const result = [
       {
@@ -478,11 +486,11 @@ class MockClient implements Client {
     return Promise.resolve(result);
   }
 
-  duplicateMap(_id: number, basicInfo: BasicMapInfo): Promise<number> {
+  duplicateMap(_id: string, basicInfo: BasicMapInfo): Promise<string> {
     const exists = this.maps.find((m) => m.title == basicInfo.title) != undefined;
     if (!exists) {
       const newMap: MapInfo = {
-        id: Math.random() * 1000,
+        id: mockMapId(Math.floor(Math.random() * 10000) + 100),
         description: basicInfo.description || '',
         title: basicInfo.title,
         starred: false,
@@ -532,7 +540,7 @@ class MockClient implements Client {
     return Promise.resolve();
   }
 
-  addLabelToMap(labelId: number, mapId: number): Promise<void> {
+  addLabelToMap(labelId: number, mapId: string): Promise<void> {
     const labelToAdd = this.labels.find((l) => l.id === labelId);
     if (!labelToAdd) {
       return Promise.reject({ msg: `unable to find label with id ${labelId}` });
@@ -545,7 +553,7 @@ class MockClient implements Client {
     return Promise.resolve();
   }
 
-  deleteLabelFromMap(labelId: number, mapId: number): Promise<void> {
+  deleteLabelFromMap(labelId: number, mapId: string): Promise<void> {
     const map = this.maps.find((m) => m.id === mapId);
     if (!map) {
       return Promise.reject({ msg: `unable to find map with id ${mapId}` });
@@ -554,7 +562,7 @@ class MockClient implements Client {
     return Promise.resolve();
   }
 
-  deleteMap(id: number): Promise<void> {
+  deleteMap(id: string): Promise<void> {
     this.maps = this.maps.filter((m) => m.id != id);
     return Promise.resolve();
   }

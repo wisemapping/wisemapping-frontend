@@ -16,54 +16,19 @@
  *   limitations under the License.
  */
 import Command from '../Command';
-import type CommandContext from '../CommandContext';
+import type Mindmap from '../model/Mindmap';
 import type ThemeType from '../model/ThemeType';
 
 class ChangeThemeCommand extends Command {
   private _newTheme: ThemeType;
 
-  private _oldTheme: ThemeType | undefined;
-
-  private _applied: boolean;
-
   constructor(newTheme: ThemeType) {
     super();
     this._newTheme = newTheme;
-    this._oldTheme = undefined;
-    this._applied = false;
   }
 
-  execute(commandContext: CommandContext): void {
-    if (!this._applied) {
-      const { designer } = commandContext;
-      const mindmap = designer.getMindmap();
-
-      // Store the old theme for undo
-      this._oldTheme = mindmap.getTheme();
-
-      // Apply the new theme
-      designer.applyTheme(this._newTheme);
-
-      this._applied = true;
-    } else {
-      throw new Error('ChangeThemeCommand can not be applied two times in a row.');
-    }
-  }
-
-  undoExecute(commandContext: CommandContext): void {
-    if (this._applied) {
-      const { designer } = commandContext;
-
-      // Restore the old theme
-      if (this._oldTheme) {
-        designer.applyTheme(this._oldTheme);
-      }
-
-      this._applied = false;
-      this._oldTheme = undefined;
-    } else {
-      throw new Error('ChangeThemeCommand undo can not be applied.');
-    }
+  change(mindmap: Mindmap): void {
+    mindmap.setTheme(this._newTheme);
   }
 }
 

@@ -68,9 +68,6 @@
   "action.print": {
     "defaultMessage": "प्रिंट"
   },
-  "action.publish": {
-    "defaultMessage": "प्रकाशित करें"
-  },
   "action.rename": {
     "defaultMessage": "नाम बदलें"
   },
@@ -239,6 +236,12 @@
   "help.support": {
     "defaultMessage": "सहायता"
   },
+  "help.take-tour": {
+    "defaultMessage": "टूर देखें"
+  },
+  "help.video-tutorial": {
+    "defaultMessage": "वीडियो ट्यूटोरियल"
+  },
   "history.no-changes": {
     "defaultMessage": "कोई परिवर्तन उपलब्ध नहीं है"
   },
@@ -377,6 +380,51 @@
   "map.tooltip-add": {
     "defaultMessage": "चयनित में लेबल जोड़ें"
   },
+  "maps-tour.close": {
+    "defaultMessage": "टूर बंद करें"
+  },
+  "maps-tour.create.description": {
+    "defaultMessage": "यहाँ से नया माइंड मैप शुरू करें। इसे नाम दें, और यह एडिटर में खुल जाएगा।"
+  },
+  "maps-tour.create.title": {
+    "defaultMessage": "मानचित्र बनाएँ"
+  },
+  "maps-tour.done": {
+    "defaultMessage": "हो गया"
+  },
+  "maps-tour.filters.description": {
+    "defaultMessage": "केवल अपने मानचित्र, पसंदीदा, आपके साथ साझा किए गए या सार्वजनिक मानचित्र दिखाएँ, और उन्हें लेबल से व्यवस्थित करें।"
+  },
+  "maps-tour.filters.title": {
+    "defaultMessage": "अपने मानचित्र खोजें"
+  },
+  "maps-tour.help.description": {
+    "defaultMessage": "यहाँ सहायता पाएँ, और जब चाहें यह टूर दोबारा देखें।"
+  },
+  "maps-tour.help.title": {
+    "defaultMessage": "मदद चाहिए?"
+  },
+  "maps-tour.import.description": {
+    "defaultMessage": "दूसरे टूल में बने मानचित्र लाएँ, जैसे FreeMind, MindManager, XMind या OPML आउटलाइन।"
+  },
+  "maps-tour.import.title": {
+    "defaultMessage": "अपने मानचित्र आयात करें"
+  },
+  "maps-tour.list.description": {
+    "defaultMessage": "आपके मानचित्र यहाँ दिखते हैं। संपादित करने के लिए किसी को खोलें, या साझा करने, डुप्लिकेट करने, लेबल लगाने या निर्यात करने के लिए उसका मेनू इस्तेमाल करें।"
+  },
+  "maps-tour.list.title": {
+    "defaultMessage": "आपके मानचित्र"
+  },
+  "maps-tour.next": {
+    "defaultMessage": "आगे"
+  },
+  "maps-tour.previous": {
+    "defaultMessage": "पीछे"
+  },
+  "maps-tour.progress": {
+    "defaultMessage": "{total} में से {current}"
+  },
   "maps.choose-file": {
     "defaultMessage": "एक फ़ाइल चुनें"
   },
@@ -463,30 +511,6 @@
   },
   "menu.signout": {
     "defaultMessage": "साइन आउट करें"
-  },
-  "publish.checkbox": {
-    "defaultMessage": "सार्वजनिक साझाकरण सक्षम करें"
-  },
-  "publish.copied": {
-    "defaultMessage": "क्लिपबोर्ड पर कॉपी किया गया!"
-  },
-  "publish.description": {
-    "defaultMessage": "अपना मानचित्र सार्वजनिक करें। लिंक वाला कोई भी व्यक्ति इसे देख सकता है।"
-  },
-  "publish.embedded": {
-    "defaultMessage": "एम्बेडेड"
-  },
-  "publish.embedded-msg": {
-    "defaultMessage": "क्लिपबोर्ड पर कॉपी करने के लिए नीचे दिए गए कोड पर क्लिक करें:"
-  },
-  "publish.public-url": {
-    "defaultMessage": "सार्वजनिक URL"
-  },
-  "publish.public-url-msg": {
-    "defaultMessage": "क्लिपबोर्ड पर कॉपी करने के लिए नीचे दिए गए लिंक पर क्लिक करें:"
-  },
-  "publish.title": {
-    "defaultMessage": "प्रकाशित करें"
   },
   "registation.success-title": {
     "defaultMessage": "पंजीकरण सफल | WiseMapping"
@@ -761,9 +785,6 @@
   "common.login-form": {
     "defaultMessage": "लॉगिन फॉर्म"
   },
-  "admin.lock-status": {
-    "defaultMessage": "लॉक स्थिति"
-  },
   "common.emails": {
     "defaultMessage": "ईमेल"
   },
@@ -911,9 +932,6 @@
   "common.open-drawer": {
     "defaultMessage": "मेनू खोलें"
   },
-  "admin.locked": {
-    "defaultMessage": "लॉक"
-  },
   "admin.maps.clean-tooltip": {
     "defaultMessage": "स्पैम के रूप में चिह्नित नहीं"
   },
@@ -946,12 +964,6 @@
   },
   "admin.maps.filter.spam": {
     "defaultMessage": "स्पैम"
-  },
-  "admin.maps.locked-by": {
-    "defaultMessage": "{user} द्वारा लॉक किया गया"
-  },
-  "admin.maps.locked-tooltip": {
-    "defaultMessage": "वर्तमान में {user} द्वारा संपादित किया जा रहा है"
   },
   "admin.maps.mark-as-not-spam": {
     "defaultMessage": "गैर-स्पैम के रूप में चिह्नित करें"
@@ -1049,12 +1061,6 @@
   "admin.maps.title": {
     "defaultMessage": "शीर्षक"
   },
-  "admin.maps.unknown-user": {
-    "defaultMessage": "अज्ञात उपयोगकर्ता"
-  },
-  "admin.maps.unlocked-tooltip": {
-    "defaultMessage": "वर्तमान में संपादित नहीं किया जा रहा है"
-  },
   "admin.maps.view-xml": {
     "defaultMessage": "XML देखें"
   },
@@ -1085,6 +1091,132 @@
   "admin.menu.maps": {
     "defaultMessage": "मानचित्र"
   },
+  "admin.menu.jobs": {
+    "defaultMessage": "कार्य"
+  },
+  "admin.jobs.title": {
+    "defaultMessage": "निर्धारित कार्य"
+  },
+  "admin.jobs.all": {
+    "defaultMessage": "सभी कार्य"
+  },
+  "admin.jobs.confirm.title": {
+    "defaultMessage": "यह कार्य अभी चलाएँ?"
+  },
+  "admin.jobs.disabled": {
+    "defaultMessage": "अक्षम"
+  },
+  "admin.jobs.error": {
+    "defaultMessage": "कार्य लोड नहीं हो सके"
+  },
+  "admin.jobs.start-error": {
+    "defaultMessage": "कार्य शुरू नहीं हुआ। हो सकता है कि यह पहले से चल रहा हो।"
+  },
+  "admin.jobs.history": {
+    "defaultMessage": "चलने का इतिहास"
+  },
+  "admin.jobs.never": {
+    "defaultMessage": "कभी नहीं"
+  },
+  "admin.jobs.no-runs": {
+    "defaultMessage": "अभी तक कोई रन नहीं"
+  },
+  "admin.jobs.run-now": {
+    "defaultMessage": "अभी चलाएँ"
+  },
+  "admin.jobs.name.spam-detection": {
+    "defaultMessage": "स्पैम की पहचान"
+  },
+  "admin.jobs.name.spam-user-suspension": {
+    "defaultMessage": "स्पैम खातों का निलंबन"
+  },
+  "admin.jobs.name.inactive-user-suspension": {
+    "defaultMessage": "निष्क्रिय खातों का निलंबन"
+  },
+  "admin.jobs.name.inactive-mindmap-migration": {
+    "defaultMessage": "निष्क्रिय मैप का संग्रह"
+  },
+  "admin.jobs.name.history-cleanup": {
+    "defaultMessage": "इतिहास की सफ़ाई"
+  },
+  "admin.jobs.description.spam-detection": {
+    "defaultMessage": "अब तक न जाँचे गए सार्वजनिक मैप जाँचता है और स्पैम को चिह्नित करता है।"
+  },
+  "admin.jobs.description.spam-user-suspension": {
+    "defaultMessage": "कई स्पैम मैप वाले, या जिनके अधिकांश सार्वजनिक मैप स्पैम हैं, ऐसे हाल के खातों को निलंबित करता है।"
+  },
+  "admin.jobs.description.inactive-user-suspension": {
+    "defaultMessage": "वर्षों से उपयोग न किए गए खातों को निलंबित करता है।"
+  },
+  "admin.jobs.description.inactive-mindmap-migration": {
+    "defaultMessage": "निष्क्रियता के कारण निलंबित खातों के मैप संग्रह में ले जाता है।"
+  },
+  "admin.jobs.description.history-cleanup": {
+    "defaultMessage": "मैप के इतिहास से पुराने संस्करण हटाता है।"
+  },
+  "admin.jobs.result.spam-detection": {
+    "defaultMessage": "स्पैम के रूप में चिह्नित: {changed}. जाँचे गए मैप: {processed}."
+  },
+  "admin.jobs.result.spam-user-suspension": {
+    "defaultMessage": "निलंबित खाते: {changed}"
+  },
+  "admin.jobs.result.inactive-user-suspension": {
+    "defaultMessage": "निलंबित खाते: {changed}. जाँचे गए खाते: {processed}."
+  },
+  "admin.jobs.result.inactive-mindmap-migration": {
+    "defaultMessage": "संग्रहीत मैप: {changed}. जाँचे गए खाते: {processed}."
+  },
+  "admin.jobs.result.history-cleanup": {
+    "defaultMessage": "हटाए गए संस्करण: {changed}"
+  },
+  "admin.jobs.status.queued": {
+    "defaultMessage": "प्रतीक्षा में"
+  },
+  "admin.jobs.status.running": {
+    "defaultMessage": "चल रहा है"
+  },
+  "admin.jobs.status.succeeded": {
+    "defaultMessage": "पूर्ण"
+  },
+  "admin.jobs.status.failed": {
+    "defaultMessage": "विफल"
+  },
+  "admin.jobs.status.interrupted": {
+    "defaultMessage": "बाधित"
+  },
+  "admin.jobs.trigger.schedule": {
+    "defaultMessage": "समय-सारणी"
+  },
+  "admin.jobs.trigger.startup": {
+    "defaultMessage": "सर्वर प्रारंभ"
+  },
+  "admin.jobs.trigger.manual": {
+    "defaultMessage": "व्यवस्थापक"
+  },
+  "admin.jobs.table.job": {
+    "defaultMessage": "कार्य"
+  },
+  "admin.jobs.table.next-run": {
+    "defaultMessage": "अगला रन"
+  },
+  "admin.jobs.table.last-run": {
+    "defaultMessage": "पिछला रन"
+  },
+  "admin.jobs.table.started": {
+    "defaultMessage": "शुरुआत"
+  },
+  "admin.jobs.table.duration": {
+    "defaultMessage": "अवधि"
+  },
+  "admin.jobs.table.trigger": {
+    "defaultMessage": "किसने शुरू किया"
+  },
+  "admin.jobs.table.status": {
+    "defaultMessage": "स्थिति"
+  },
+  "admin.jobs.table.result": {
+    "defaultMessage": "परिणाम"
+  },
   "admin.menu.system": {
     "defaultMessage": "सिस्टम"
   },
@@ -1102,9 +1234,6 @@
   },
   "admin.system.title": {
     "defaultMessage": "सिस्टम जानकारी"
-  },
-  "admin.unlocked": {
-    "defaultMessage": "अनलॉक"
   },
   "admin.system.refresh": {
     "defaultMessage": "ताज़ा करें"
@@ -1619,6 +1748,36 @@
   "share.people-with-access": {
     "defaultMessage": "पहुँच वाले लोग"
   },
+  "share.access-link": {
+    "defaultMessage": "लिंक वाला कोई भी व्यक्ति"
+  },
+  "share.access-link-help": {
+    "defaultMessage": "जिसके पास लिंक है, वह साइन इन किए बिना मैप देख सकता है।"
+  },
+  "share.access-restricted": {
+    "defaultMessage": "प्रतिबंधित"
+  },
+  "share.access-restricted-help": {
+    "defaultMessage": "केवल पहुँच वाले लोग ही मैप खोल सकते हैं।"
+  },
+  "share.access-title": {
+    "defaultMessage": "सामान्य पहुँच"
+  },
+  "share.copied": {
+    "defaultMessage": "क्लिपबोर्ड पर कॉपी किया गया!"
+  },
+  "share.embed": {
+    "defaultMessage": "एम्बेड करें"
+  },
+  "share.embed-msg": {
+    "defaultMessage": "क्लिपबोर्ड पर कॉपी करने के लिए नीचे दिए गए कोड पर क्लिक करें:"
+  },
+  "share.link": {
+    "defaultMessage": "लिंक"
+  },
+  "share.link-msg": {
+    "defaultMessage": "क्लिपबोर्ड पर कॉपी करने के लिए नीचे दिए गए लिंक पर क्लिक करें:"
+  },
   "info.subtitle": {
     "defaultMessage": "इस मैप और इस पर काम करने वाले लोगों का विवरण।"
   },
@@ -1678,5 +1837,110 @@
   },
   "oauth.missing-code": {
     "defaultMessage": "साइन इन के उत्तर में कोई कोड या टोकन नहीं था।"
+  },
+  "editor.leaving": {
+    "defaultMessage": "आपके पिछले बदलाव सहेजे जा रहे हैं…"
+  },
+  "expired.new-tab": {
+    "defaultMessage": "नए टैब में साइन इन करें"
+  },
+  "expired.unsaved": {
+    "defaultMessage": "आपके पिछले बदलाव केवल इस पेज पर हैं: इसे खुला रखें। दूसरे टैब में साइन इन करके यहाँ लौटें, और वे सहेज लिए जाएँगे।"
+  },
+  "welcome-map.center": {
+    "defaultMessage": "WiseMapping में आपका स्वागत है"
+  },
+  "welcome-map.start": {
+    "defaultMessage": "यहाँ से शुरू करें"
+  },
+  "welcome-map.open": {
+    "defaultMessage": "अपना पहला मैप खोलें"
+  },
+  "welcome-map.edit": {
+    "defaultMessage": "संपादित करने के लिए विषय पर डबल-क्लिक करें"
+  },
+  "welcome-map.sibling": {
+    "defaultMessage": "बगल में विषय जोड़ने के लिए Enter दबाएँ"
+  },
+  "welcome-map.child": {
+    "defaultMessage": "नीचे विषय जोड़ने के लिए Tab दबाएँ"
+  },
+  "welcome-map.drag": {
+    "defaultMessage": "विषय को खींचकर उसकी जगह बदलें"
+  },
+  "welcome-map.style": {
+    "defaultMessage": "इसे अपना बनाएँ"
+  },
+  "welcome-map.colors": {
+    "defaultMessage": "थीम, रंग और आकार"
+  },
+  "welcome-map.icons": {
+    "defaultMessage": "आइकन और इमोजी"
+  },
+  "welcome-map.note": {
+    "defaultMessage": "नोट जोड़ें"
+  },
+  "welcome-map.note-text": {
+    "defaultMessage": "विवरण नोट में रखें, ताकि मैप पढ़ने में आसान रहे। नोट में हो सकते हैं:"
+  },
+  "welcome-map.note-format": {
+    "defaultMessage": "बोल्ड, इटैलिक और सूचियाँ"
+  },
+  "welcome-map.note-links": {
+    "defaultMessage": "वेब पेजों के लिंक"
+  },
+  "welcome-map.link": {
+    "defaultMessage": "वेब पेज और दूसरे मैप लिंक करें"
+  },
+  "welcome-map.plan": {
+    "defaultMessage": "अपने काम की योजना बनाएँ"
+  },
+  "welcome-map.tasks": {
+    "defaultMessage": "विषयों को कार्यों में बदलें"
+  },
+  "welcome-map.priority": {
+    "defaultMessage": "प्राथमिकता और नियत तिथि तय करें"
+  },
+  "welcome-map.progress": {
+    "defaultMessage": "पूरी शाखा की प्रगति देखें"
+  },
+  "welcome-map.view": {
+    "defaultMessage": "इसे अपने तरीके से देखें"
+  },
+  "welcome-map.present": {
+    "defaultMessage": "पूरी स्क्रीन पर प्रस्तुत करें"
+  },
+  "welcome-map.outline": {
+    "defaultMessage": "इसे आउटलाइन के रूप में संपादित करें (Ctrl/⌘ + O)"
+  },
+  "welcome-map.layout": {
+    "defaultMessage": "मैप, ट्री या सूची लेआउट"
+  },
+  "welcome-map.find": {
+    "defaultMessage": "कोई भी विषय खोजें (Ctrl/⌘ + F)"
+  },
+  "welcome-map.share": {
+    "defaultMessage": "साथ मिलकर काम करें"
+  },
+  "welcome-map.invite": {
+    "defaultMessage": "लोगों को अपने साथ लाइव संपादन के लिए बुलाएँ"
+  },
+  "welcome-map.anyone": {
+    "defaultMessage": "लिंक वाले किसी भी व्यक्ति को इसे देखने दें"
+  },
+  "welcome-map.embed": {
+    "defaultMessage": "इसे अपनी वेबसाइट में एम्बेड करें"
+  },
+  "welcome-map.files": {
+    "defaultMessage": "आयात और निर्यात करें"
+  },
+  "welcome-map.import": {
+    "defaultMessage": "XMind, FreeMind या MindManager से आयात करें"
+  },
+  "welcome-map.export": {
+    "defaultMessage": "PDF, चित्र या Markdown में निर्यात करें"
+  },
+  "welcome-map.history": {
+    "defaultMessage": "पिछले संस्करण पर वापस जाएँ"
   }
 }

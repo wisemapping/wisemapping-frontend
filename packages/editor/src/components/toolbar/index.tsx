@@ -15,7 +15,7 @@
  *   See the License for the specific language governing permissions and
  *   limitations under the License.
  */
-import React, { ReactElement, useRef, useState } from 'react';
+import React, { ReactElement, use, useRef, useState } from 'react';
 import AppBar from '@mui/material/AppBar';
 import Divider from '@mui/material/Divider';
 import IconButton from '@mui/material/IconButton';
@@ -27,6 +27,8 @@ import ToolbarPosition from '../../classes/model/toolbar-position';
 import type ActionConfig from '../../classes/action/action-config';
 import type { ButtonAction, MenuAction } from '../../classes/action/action-config';
 import { useTheme } from '@mui/material/styles';
+import { DraftsContext } from '../../contexts/DraftsContext';
+import { usePopoverFollowsSize } from '../../hooks/usePopoverFollowsSize';
 import { EDITOR_LAYOUT, EDITOR_Z_INDEX } from '../../theme/layout';
 
 /**
@@ -119,6 +121,8 @@ export const ToolbarSubmenu = ({
 }: ToolbarSubmenuProps): ReactElement => {
   const [uncontrolledOpen, setUncontrolledOpen] = useState(false);
   const itemRef = useRef(null);
+  const drafts = use(DraftsContext);
+  const { actionRef, contentRef } = usePopoverFollowsSize();
 
   // A submenu is controlled when the configuration supplies both `open` and
   // `onOpenChange`; otherwise it owns its own state as before. Controlled mode
@@ -159,8 +163,16 @@ export const ToolbarSubmenu = ({
       <Popover
         // 'submenu' is not an ARIA role; 'menu' is.
         role="menu"
+        action={actionRef}
         open={open}
-        onClose={() => setOpen(false)}
+        onClose={(_event, reason) => {
+          if (reason === 'backdropClick') {
+            drafts?.acceptDrafts();
+          } else {
+            drafts?.discardDrafts();
+          }
+          setOpen(false);
+        }}
         anchorEl={itemRef.current}
         container={itemRef.current}
         anchorOrigin={orientationProps.anchorOrigin}
@@ -186,7 +198,7 @@ export const ToolbarSubmenu = ({
           },
         }}
       >
-        <div style={{ display: 'flex' }} onScroll={(e) => e.stopPropagation()}>
+        <div ref={contentRef} style={{ display: 'flex' }} onScroll={(e) => e.stopPropagation()}>
           {configuration.options.map((o, i) => {
             if (o?.visible === false) {
               return null;
@@ -278,6 +290,8 @@ const defaultPosition: ToolbarPosition = {
 type ToolbarProps = {
   configurations: (ActionConfig | undefined)[];
   position?: ToolbarPosition;
+  /** Names the bar, for the tests and the guided tour. */
+  'data-testid'?: string;
 };
 // const getOrientationProps = (orientation: 'horizontal' | 'vertical'): [top:number, number, ]
 /**
@@ -285,7 +299,11 @@ type ToolbarProps = {
  * @param props.configurations the configurations array
  * @returns toolbar wich contains a button/submenu for each configuration in the array
  */
-const Toolbar = ({ configurations, position }: ToolbarProps): ReactElement => {
+const Toolbar = ({
+  configurations,
+  position,
+  'data-testid': testId,
+}: ToolbarProps): ReactElement => {
   const pos: ToolbarPosition = position || defaultPosition;
   const theme = useTheme();
   const containerRef = useRef<HTMLDivElement>(null);
@@ -355,6 +373,7 @@ const Toolbar = ({ configurations, position }: ToolbarProps): ReactElement => {
         zIndex: pos.zIndex ?? EDITOR_Z_INDEX.formattingToolbar,
       }}
       role="menu"
+      data-testid={testId}
       data-canvas-inset={pos.canvasInset}
       aria-orientation={pos.vertical ? 'vertical' : 'horizontal'}
     >
