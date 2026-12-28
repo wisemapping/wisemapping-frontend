@@ -246,7 +246,7 @@
     },
     {
       "type": 0,
-      "value": " modifie la carte. Ses modifications apparaissent ici dès leur enregistrement."
+      "value": " modifie la carte. Ses modifications apparaissent ici au fur et à mesure."
     }
   ],
   "collaboration.is-editing-wait": [

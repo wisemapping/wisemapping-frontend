@@ -35,6 +35,9 @@ export type ServerError = {
   globalErrors: string[];
 };
 
+/** The version of the map: the one loaded or saved in an answer, the one edited in a save. */
+export const MAP_VERSION_HEADER = 'X-Map-Version';
+
 export type PersistenceErrorCallback = (error: PersistenceError) => void;
 
 export type SaveEvents = {

@@ -215,6 +215,8 @@ describe('Editor, with other people on the map', () => {
     Object.assign(designer, {
       getWorkSpace: () => canvas,
       getContainer: () => document.createElement('div'),
+      getModel: () => ({ filterSelectedTopics: () => [] }),
+      showTyping: jest.fn(),
     });
     const setLiveSaving = jest.fn();
     Object.assign(model, { setLiveSaving });

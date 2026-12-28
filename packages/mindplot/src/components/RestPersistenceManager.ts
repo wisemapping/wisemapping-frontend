@@ -19,7 +19,7 @@ import { $assert } from './util/assert';
 import { $msg } from './Messages';
 import { AjaxUtils } from './util/AjaxUtils';
 import type { PersistenceError, SaveEvents, SaveOptions, ServerError } from './PersistenceManager';
-import PersistenceManager from './PersistenceManager';
+import PersistenceManager, { MAP_VERSION_HEADER } from './PersistenceManager';
 
 type PendingSave = {
   mapId: string;
@@ -30,9 +30,6 @@ type PendingSave = {
   action: string | undefined;
   events: SaveEvents[];
 };
-
-/** The version of the map: the one loaded or saved in an answer, the one edited in a save. */
-const MAP_VERSION_HEADER = 'X-Map-Version';
 
 /** The last change of the map that a save has: the server tells it to whoever follows the map. */
 const MAP_ACTION_HEADER = 'X-Map-Action';

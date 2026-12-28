@@ -38,6 +38,9 @@ export const LEAVE_TIMEOUT_MS = 3000;
 /** Alone on the map nobody sees the cursor: it only tells the server that the editor is active. */
 export const ALONE_CURSOR_MS = 60000;
 
+/** Whoever comes listens to the activity only once they are in: it is told to them again. */
+export const TELL_AGAIN_MS = 1000;
+
 /** How long the user is told that they are the editor now. */
 export const BECAME_EDITOR_MS = 8000;
 
@@ -133,6 +136,8 @@ export class MapSession {
   /** What the user was last doing, as the editor: told again to whoever comes. */
   private lastActivity: EditorActivity | undefined;
 
+  private tellAgainTimer: number | undefined;
+
   /** The user pressed the button to edit: they need not be told that they are the editor. */
   private askedToEdit = false;
 
@@ -192,6 +197,7 @@ export class MapSession {
   private async leave(): Promise<void> {
     window.clearTimeout(this.joinTimer);
     window.clearTimeout(this.becameEditorTimer);
+    window.clearTimeout(this.tellAgainTimer);
     this.refresher?.stop();
     await this.lastModel?.flushPendingChangesOnce();
     await this.connection?.leave();
@@ -275,6 +281,12 @@ export class MapSession {
     }
   };
 
+  private readonly tellLastActivity = (): void => {
+    if (this.lastActivity) {
+      this.sendActivity(this.lastActivity);
+    }
+  };
+
   private readonly subscribeActivity = (
     listener: (activity: ParticipantActivity) => void,
   ): (() => void) => {
@@ -347,14 +359,14 @@ export class MapSession {
     }
 
     // Whoever comes sees the pointer where it is, and what is being done, without waiting for more.
-    const { lastCursor, lastActivity } = this;
+    const { lastCursor } = this;
     if (presence.people.some(({ id }) => !known.includes(id))) {
       if (lastCursor?.position && Date.now() - lastCursor.at < ALONE_CURSOR_MS) {
         this.connection?.moveCursor(lastCursor.position);
       }
-      if (lastActivity) {
-        this.sendActivity(lastActivity);
-      }
+      this.tellLastActivity();
+      window.clearTimeout(this.tellAgainTimer);
+      this.tellAgainTimer = window.setTimeout(this.tellLastActivity, TELL_AGAIN_MS);
     }
   }
 

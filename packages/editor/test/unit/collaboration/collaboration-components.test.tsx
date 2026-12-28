@@ -170,7 +170,7 @@ describe('RoomNotice', () => {
     const [ana, me] = collaborationOf({}).people;
     show({ people: [ana!, { ...me!, canEdit: false }] });
     expect(screen.getByRole('status')).toHaveTextContent(
-      /^Ana Diaz is editing. Their changes appear here as they are saved.$/,
+      /^Ana Diaz is editing. Their changes appear here as they are made.$/,
     );
   });
 

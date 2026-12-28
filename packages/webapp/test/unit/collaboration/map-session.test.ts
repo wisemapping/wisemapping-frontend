@@ -26,6 +26,7 @@ import {
   JOIN_TIMEOUT_MS,
   LEAVE_TIMEOUT_MS,
   MapSession,
+  TELL_AGAIN_MS,
   type EditedMap,
 } from '../../../src/classes/collaboration/MapSession';
 import { RETRY_MS } from '../../../src/classes/collaboration/MapRefresher';
@@ -593,6 +594,10 @@ describe('MapSession', () => {
       expect(connection.sendActivity.mock.calls).toEqual([[{ topics: [3], typing }]]);
       room()?.sendActivity({ topics: [4], typing: undefined });
       expect(connection.sendActivity).toHaveBeenCalledTimes(2);
+      // Once more, for who was not listening yet: what is being done by then.
+      jest.advanceTimersByTime(TELL_AGAIN_MS);
+      expect(connection.sendActivity).toHaveBeenCalledTimes(3);
+      expect(connection.sendActivity).toHaveBeenLastCalledWith({ topics: [4], typing: undefined });
     });
 
     it('is shown, and taken off when the connection is lost', () => {

@@ -120,7 +120,7 @@
     "defaultMessage": "Editing"
   },
   "collaboration.is-editing-view": {
-    "defaultMessage": "{name} is editing. Their changes appear here as they are saved."
+    "defaultMessage": "{name} is editing. Their changes appear here as they are made."
   },
   "collaboration.is-editing-wait": {
     "defaultMessage": "{name} is editing. Only one person can edit at a time, so you can edit once they leave."
