@@ -2879,6 +2879,12 @@
       "value": "Take the tour"
     }
   ],
+  "help.video-tutorial": [
+    {
+      "type": 0,
+      "value": "Video tutorial"
+    }
+  ],
   "history.no-changes": [
     {
       "type": 0,

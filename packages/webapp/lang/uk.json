@@ -239,6 +239,9 @@
   "help.take-tour": {
     "defaultMessage": "Пройти тур"
   },
+  "help.video-tutorial": {
+    "defaultMessage": "Відеоурок"
+  },
   "history.no-changes": {
     "defaultMessage": "Немає доступних змін"
   },

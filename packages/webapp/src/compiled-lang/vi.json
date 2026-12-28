@@ -2849,6 +2849,12 @@
       "value": "Xem hướng dẫn"
     }
   ],
+  "help.video-tutorial": [
+    {
+      "type": 0,
+      "value": "Video hướng dẫn"
+    }
+  ],
   "history.no-changes": [
     {
       "type": 0,

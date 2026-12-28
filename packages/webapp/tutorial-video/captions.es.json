@@ -1,0 +1,130 @@
+{
+  "intro": {
+    "title": "Crea tu primer mapa mental",
+    "body": "Siete pasos cortos, con un viaje a Japón como ejemplo"
+  },
+  "create": {
+    "new": ["Crea un mapa", "En la página de tus mapas, haz clic en Nuevo mapa."],
+    "name": ["Ponle un nombre", "El nombre será la idea central del mapa."],
+    "open": ["Tu mapa se abre, listo para editar", "Se guarda solo mientras trabajas."]
+  },
+  "ideas": {
+    "child": [
+      "Presiona Tab para agregar un tópico",
+      "Sale del tópico seleccionado. Escribe el texto y presiona Enter."
+    ],
+    "sibling": [
+      "Presiona Enter para agregar otro al lado",
+      "Sigue así: Enter para un tópico nuevo, escribe, y Enter para terminar."
+    ],
+    "deeper": [
+      "Entra en detalle con Tab",
+      "Selecciona cualquier tópico y presiona Tab para abrir una rama."
+    ]
+  },
+  "organise": {
+    "drag": [
+      "Arrastra un tópico para moverlo",
+      "Suéltalo cerca del tópico al que pertenece y la línea lo sigue."
+    ],
+    "edit": [
+      "Haz doble clic para cambiar el texto",
+      "O selecciona el tópico y empieza a escribir."
+    ],
+    "undo": [
+      "¿Cambiaste de idea? Deshazlo",
+      "Todos los cambios se pueden deshacer, así que prueba sin miedo."
+    ]
+  },
+  "style": {
+    "theme": ["Elige un tema", "El botón de la paleta, arriba, cambia el estilo de todo el mapa."],
+    "icon": [
+      "Agrega un icono",
+      "Selecciona un tópico y usa las herramientas de la derecha. Así se encuentra rápido."
+    ],
+    "shape": [
+      "Cambia la forma",
+      "El pincel define la forma, el borde y las líneas de los tópicos seleccionados."
+    ]
+  },
+  "details": {
+    "note": [
+      "Guarda los detalles en una nota",
+      "Una nota admite textos largos sin llenar el mapa."
+    ],
+    "hover": [
+      "Pasa el puntero sobre la nota para leerla",
+      "Las notas no molestan hasta que las necesitas."
+    ],
+    "task": [
+      "Convierte un tópico en tarea",
+      "Activa Tarea para seguir su avance, prioridad y fecha límite."
+    ],
+    "progress": [
+      "Haz clic en el círculo a medida que avanzas",
+      "Cada clic suma un cuarto de la tarea."
+    ]
+  },
+  "views": {
+    "layout": [
+      "Míralo de otra manera",
+      "Elige Mapa Mental, Árbol o Lista. Tus tópicos no cambian."
+    ],
+    "outline": [
+      "¿Prefieres escribir listas? Abre el esquema",
+      "Es el mismo mapa como texto con sangrías, y también se edita aquí."
+    ],
+    "present": [
+      "Presenta tu mapa",
+      "Haz clic en Presentar y usa las flechas. Cada rama se abre cuando llegas a ella."
+    ]
+  },
+  "share": {
+    "invite": [
+      "Compártelo con otras personas",
+      "Haz clic en Compartir y escribe su correo. Elige si pueden editar."
+    ],
+    "export": [
+      "Llévatelo contigo",
+      "Exporta el mapa como imagen, PDF, documento o para otros programas."
+    ]
+  },
+  "outro": {
+    "title": "Ahora crea el tuyo",
+    "keys": [
+      ["Tab", "Agregar un tópico hijo"],
+      ["Enter", "Agregar uno al lado"],
+      ["F2", "Editar el texto"],
+      ["⌘ Z", "Deshacer (Ctrl Z en Windows)"]
+    ],
+    "body": "El botón del teclado, en el editor, muestra todos los atajos."
+  },
+  "map": {
+    "Trip to Japan": "Viaje a Japón",
+    "Cities": "Ciudades",
+    "Tokyo": "Tokio",
+    "Kyoto": "Kioto",
+    "Osaka": "Osaka",
+    "Food": "Comida",
+    "Ramen": "Ramen",
+    "Sushi": "Sushi",
+    "Money": "Dinero",
+    "Budget": "Presupuesto",
+    "Flights": "Vuelos",
+    "Hotels": "Hoteles",
+    "Packing": "Equipaje",
+    "Passport": "Pasaporte",
+    "Rail pass": "Pase de tren",
+    "Three nights. Visit Fushimi Inari early, before the crowds.": "Tres noches. Visitar Fushimi Inari temprano, antes de la multitud.",
+    "Team roadmap": "Plan del equipo",
+    "Weekly meeting notes": "Notas de la reunión semanal",
+    "Kitchen renovation": "Reforma de la cocina",
+    "Book club ideas": "Ideas para el club de lectura",
+    "Marketing plan": "Plan de marketing",
+    "Lisbon weekend": "Fin de semana en Lisboa",
+    "Biology exam": "Examen de biología",
+    "Travel": "Viajes",
+    "Work": "Trabajo",
+    "Home": "Casa"
+  }
+}

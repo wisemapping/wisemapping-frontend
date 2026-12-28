@@ -26,6 +26,7 @@ import HelpMenu from '../../../../src/components/maps-page/help-menu';
 import Client, { AccountInfo, AuthenticationType } from '../../../../src/classes/client';
 import { Locales } from '../../../../src/classes/app-i18n';
 import { renderWithProviders } from '../../helpers/render';
+import { intl } from '../../mocks/react-intl';
 import { resetRouter, routerState, setLocation } from '../router-mock';
 import { defined } from '../../defined';
 
@@ -226,6 +227,7 @@ describe('HelpMenu', () => {
       .getAllByRole('menuitem')
       .map((item) => item.getAttribute('href'));
     expect(hrefs).toEqual([
+      'https://youtu.be/AiU1V-KnPW4',
       'https://www.wisemapping.com/termsofuse.html',
       'https://www.wisemapping.com/privacy',
       'https://www.paypal.com/donate/?hosted_button_id=CF7GJ7T6E4RS4',
@@ -236,6 +238,17 @@ describe('HelpMenu', () => {
 
     fireEvent.click(defined(within(menu).getAllByRole('menuitem')[1]));
     await waitFor(() => expect(screen.queryByRole('menu')).toBeNull());
+  });
+
+  test('links the tutorial in Spanish for who uses the app in Spanish', async () => {
+    const locale = jest.replaceProperty(intl, 'locale', 'es');
+    renderWithProviders(<HelpMenu />);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Support' }));
+
+    const item = await screen.findByRole('menuitem', { name: 'Video tutorial' });
+    expect(item.getAttribute('href')).toBe('https://youtu.be/NllckfH6Wyc');
+    locale.restore();
   });
 });
 

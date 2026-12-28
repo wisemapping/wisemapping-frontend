@@ -17,6 +17,9 @@
   "help.take-tour": {
     "defaultMessage": "Faire la visite"
   },
+  "help.video-tutorial": {
+    "defaultMessage": "Tutoriel vidéo"
+  },
   "maps-tour.close": {
     "defaultMessage": "Fermer la visite"
   },

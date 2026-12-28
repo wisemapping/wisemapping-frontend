@@ -239,6 +239,9 @@
   "help.take-tour": {
     "defaultMessage": "Fazer o tour"
   },
+  "help.video-tutorial": {
+    "defaultMessage": "Tutorial em vídeo"
+  },
   "history.no-changes": {
     "defaultMessage": "Não há alterações disponíveis"
   },
