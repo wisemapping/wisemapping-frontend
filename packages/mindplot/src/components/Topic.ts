@@ -122,6 +122,9 @@ abstract class Topic extends NodeGraph {
   // Font height measured by the redraw in progress, so the text is measured once per redraw.
   private _measuredFontHeight: number | undefined;
 
+  // Temporary visual-only flag set by FocusMode so this topic renders like CentralTopic.
+  private _isFocusRoot = false;
+
   constructor(
     model: NodeModel,
     options: NodeOption,
@@ -784,6 +787,22 @@ abstract class Topic extends NodeGraph {
         this.getLayoutEventBus().fireEvent('topicUnselected', this.getModel());
       }
     }
+  }
+
+  setFocusRoot(value: boolean): void {
+    this._isFocusRoot = value;
+  }
+
+  isFocusRoot(): boolean {
+    return this._isFocusRoot;
+  }
+
+  /**
+   * True for the map's real central topic or the active focus-mode root.
+   * Used by themes and connections so drill-down renders like a new mind map.
+   */
+  isVisualRoot(): boolean {
+    return this.isCentralTopic() || this._isFocusRoot;
   }
 
   areChildrenShrunken(): boolean {
