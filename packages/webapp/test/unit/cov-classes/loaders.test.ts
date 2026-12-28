@@ -16,6 +16,7 @@
  *   limitations under the License.
  */
 
+import { waitFor } from '@testing-library/react';
 import type { LoaderFunctionArgs } from 'react-router';
 import ReactGA from 'react-ga4';
 import AppConfig from '../../../src/classes/app-config';
@@ -118,11 +119,12 @@ describe('root loader', () => {
     const set = jest.spyOn(ReactGA, 'set');
 
     await rootLoader();
-    await flushPromises();
-    await flushPromises();
 
+    // The id is hashed on another thread: it takes longer on a busy computer.
+    await waitFor(() =>
+      expect(set).toHaveBeenCalledWith({ userId: expect.stringMatching(/^[0-9a-f]{64}$/) }),
+    );
     expect(fetchAccountInfo).toHaveBeenCalled();
-    expect(set).toHaveBeenCalledWith({ userId: expect.stringMatching(/^[0-9a-f]{64}$/) });
   });
 
   it('shares the account it fetched with the account query', async () => {
