@@ -3840,5 +3840,197 @@
       "type": 0,
       "value": "शीर्षक आवश्यक है"
     }
+  ],
+  "welcome-map.anyone": [
+    {
+      "type": 0,
+      "value": "लिंक वाले किसी भी व्यक्ति को इसे देखने दें"
+    }
+  ],
+  "welcome-map.center": [
+    {
+      "type": 0,
+      "value": "WiseMapping में आपका स्वागत है"
+    }
+  ],
+  "welcome-map.child": [
+    {
+      "type": 0,
+      "value": "नीचे विषय जोड़ने के लिए Tab दबाएँ"
+    }
+  ],
+  "welcome-map.colors": [
+    {
+      "type": 0,
+      "value": "थीम, रंग और आकार"
+    }
+  ],
+  "welcome-map.drag": [
+    {
+      "type": 0,
+      "value": "विषय को खींचकर उसकी जगह बदलें"
+    }
+  ],
+  "welcome-map.edit": [
+    {
+      "type": 0,
+      "value": "संपादित करने के लिए विषय पर डबल-क्लिक करें"
+    }
+  ],
+  "welcome-map.embed": [
+    {
+      "type": 0,
+      "value": "इसे अपनी वेबसाइट में एम्बेड करें"
+    }
+  ],
+  "welcome-map.export": [
+    {
+      "type": 0,
+      "value": "PDF, चित्र या Markdown में निर्यात करें"
+    }
+  ],
+  "welcome-map.files": [
+    {
+      "type": 0,
+      "value": "आयात और निर्यात करें"
+    }
+  ],
+  "welcome-map.find": [
+    {
+      "type": 0,
+      "value": "कोई भी विषय खोजें (Ctrl/⌘ + F)"
+    }
+  ],
+  "welcome-map.history": [
+    {
+      "type": 0,
+      "value": "पिछले संस्करण पर वापस जाएँ"
+    }
+  ],
+  "welcome-map.icons": [
+    {
+      "type": 0,
+      "value": "आइकन और इमोजी"
+    }
+  ],
+  "welcome-map.import": [
+    {
+      "type": 0,
+      "value": "XMind, FreeMind या MindManager से आयात करें"
+    }
+  ],
+  "welcome-map.invite": [
+    {
+      "type": 0,
+      "value": "लोगों को अपने साथ लाइव संपादन के लिए बुलाएँ"
+    }
+  ],
+  "welcome-map.layout": [
+    {
+      "type": 0,
+      "value": "मैप, ट्री या सूची लेआउट"
+    }
+  ],
+  "welcome-map.link": [
+    {
+      "type": 0,
+      "value": "वेब पेज और दूसरे मैप लिंक करें"
+    }
+  ],
+  "welcome-map.note": [
+    {
+      "type": 0,
+      "value": "नोट जोड़ें"
+    }
+  ],
+  "welcome-map.note-format": [
+    {
+      "type": 0,
+      "value": "बोल्ड, इटैलिक और सूचियाँ"
+    }
+  ],
+  "welcome-map.note-links": [
+    {
+      "type": 0,
+      "value": "वेब पेजों के लिंक"
+    }
+  ],
+  "welcome-map.note-text": [
+    {
+      "type": 0,
+      "value": "विवरण नोट में रखें, ताकि मैप पढ़ने में आसान रहे। नोट में हो सकते हैं:"
+    }
+  ],
+  "welcome-map.open": [
+    {
+      "type": 0,
+      "value": "अपना पहला मैप खोलें"
+    }
+  ],
+  "welcome-map.outline": [
+    {
+      "type": 0,
+      "value": "इसे आउटलाइन के रूप में संपादित करें (Ctrl/⌘ + O)"
+    }
+  ],
+  "welcome-map.plan": [
+    {
+      "type": 0,
+      "value": "अपने काम की योजना बनाएँ"
+    }
+  ],
+  "welcome-map.present": [
+    {
+      "type": 0,
+      "value": "पूरी स्क्रीन पर प्रस्तुत करें"
+    }
+  ],
+  "welcome-map.priority": [
+    {
+      "type": 0,
+      "value": "प्राथमिकता और नियत तिथि तय करें"
+    }
+  ],
+  "welcome-map.progress": [
+    {
+      "type": 0,
+      "value": "पूरी शाखा की प्रगति देखें"
+    }
+  ],
+  "welcome-map.share": [
+    {
+      "type": 0,
+      "value": "साथ मिलकर काम करें"
+    }
+  ],
+  "welcome-map.sibling": [
+    {
+      "type": 0,
+      "value": "बगल में विषय जोड़ने के लिए Enter दबाएँ"
+    }
+  ],
+  "welcome-map.start": [
+    {
+      "type": 0,
+      "value": "यहाँ से शुरू करें"
+    }
+  ],
+  "welcome-map.style": [
+    {
+      "type": 0,
+      "value": "इसे अपना बनाएँ"
+    }
+  ],
+  "welcome-map.tasks": [
+    {
+      "type": 0,
+      "value": "विषयों को कार्यों में बदलें"
+    }
+  ],
+  "welcome-map.view": [
+    {
+      "type": 0,
+      "value": "इसे अपने तरीके से देखें"
+    }
   ]
 }

@@ -3908,5 +3908,197 @@
       "type": 0,
       "value": "Название обязательно"
     }
+  ],
+  "welcome-map.anyone": [
+    {
+      "type": 0,
+      "value": "Откройте просмотр всем, у кого есть ссылка"
+    }
+  ],
+  "welcome-map.center": [
+    {
+      "type": 0,
+      "value": "Добро пожаловать в WiseMapping"
+    }
+  ],
+  "welcome-map.child": [
+    {
+      "type": 0,
+      "value": "Нажмите Tab, чтобы добавить подтему"
+    }
+  ],
+  "welcome-map.colors": [
+    {
+      "type": 0,
+      "value": "Темы оформления, цвета и формы"
+    }
+  ],
+  "welcome-map.drag": [
+    {
+      "type": 0,
+      "value": "Перетащите тему, чтобы переместить её"
+    }
+  ],
+  "welcome-map.edit": [
+    {
+      "type": 0,
+      "value": "Дважды щёлкните тему, чтобы изменить её"
+    }
+  ],
+  "welcome-map.embed": [
+    {
+      "type": 0,
+      "value": "Встройте карту в свой сайт"
+    }
+  ],
+  "welcome-map.export": [
+    {
+      "type": 0,
+      "value": "Экспорт в PDF, изображение или Markdown"
+    }
+  ],
+  "welcome-map.files": [
+    {
+      "type": 0,
+      "value": "Импорт и экспорт"
+    }
+  ],
+  "welcome-map.find": [
+    {
+      "type": 0,
+      "value": "Находите любую тему (Ctrl/⌘ + F)"
+    }
+  ],
+  "welcome-map.history": [
+    {
+      "type": 0,
+      "value": "Возвращайтесь к прежней версии"
+    }
+  ],
+  "welcome-map.icons": [
+    {
+      "type": 0,
+      "value": "Значки и эмодзи"
+    }
+  ],
+  "welcome-map.import": [
+    {
+      "type": 0,
+      "value": "Импорт из XMind, FreeMind или MindManager"
+    }
+  ],
+  "welcome-map.invite": [
+    {
+      "type": 0,
+      "value": "Приглашайте людей редактировать вместе с вами"
+    }
+  ],
+  "welcome-map.layout": [
+    {
+      "type": 0,
+      "value": "Вид карты, дерева или списка"
+    }
+  ],
+  "welcome-map.link": [
+    {
+      "type": 0,
+      "value": "Ссылки на веб-страницы и другие карты"
+    }
+  ],
+  "welcome-map.note": [
+    {
+      "type": 0,
+      "value": "Добавляйте заметки"
+    }
+  ],
+  "welcome-map.note-format": [
+    {
+      "type": 0,
+      "value": "Жирный шрифт, курсив и списки"
+    }
+  ],
+  "welcome-map.note-links": [
+    {
+      "type": 0,
+      "value": "Ссылки на веб-страницы"
+    }
+  ],
+  "welcome-map.note-text": [
+    {
+      "type": 0,
+      "value": "Храните подробности в заметке, чтобы карта легко читалась. В заметке могут быть:"
+    }
+  ],
+  "welcome-map.open": [
+    {
+      "type": 0,
+      "value": "Откройте свою первую карту"
+    }
+  ],
+  "welcome-map.outline": [
+    {
+      "type": 0,
+      "value": "Редактируйте как список (Ctrl/⌘ + O)"
+    }
+  ],
+  "welcome-map.plan": [
+    {
+      "type": 0,
+      "value": "Планируйте работу"
+    }
+  ],
+  "welcome-map.present": [
+    {
+      "type": 0,
+      "value": "Показывайте на весь экран"
+    }
+  ],
+  "welcome-map.priority": [
+    {
+      "type": 0,
+      "value": "Задавайте приоритет и срок"
+    }
+  ],
+  "welcome-map.progress": [
+    {
+      "type": 0,
+      "value": "Следите за прогрессом всей ветви"
+    }
+  ],
+  "welcome-map.share": [
+    {
+      "type": 0,
+      "value": "Работайте вместе"
+    }
+  ],
+  "welcome-map.sibling": [
+    {
+      "type": 0,
+      "value": "Нажмите Enter, чтобы добавить тему рядом"
+    }
+  ],
+  "welcome-map.start": [
+    {
+      "type": 0,
+      "value": "Начните здесь"
+    }
+  ],
+  "welcome-map.style": [
+    {
+      "type": 0,
+      "value": "Оформите по-своему"
+    }
+  ],
+  "welcome-map.tasks": [
+    {
+      "type": 0,
+      "value": "Превращайте темы в задачи"
+    }
+  ],
+  "welcome-map.view": [
+    {
+      "type": 0,
+      "value": "Смотрите так, как удобно"
+    }
   ]
 }

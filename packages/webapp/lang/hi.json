@@ -1717,5 +1717,101 @@
   },
   "expired.unsaved": {
     "defaultMessage": "आपके पिछले बदलाव केवल इस पेज पर हैं: इसे खुला रखें। दूसरे टैब में साइन इन करके यहाँ लौटें, और वे सहेज लिए जाएँगे।"
+  },
+  "welcome-map.center": {
+    "defaultMessage": "WiseMapping में आपका स्वागत है"
+  },
+  "welcome-map.start": {
+    "defaultMessage": "यहाँ से शुरू करें"
+  },
+  "welcome-map.open": {
+    "defaultMessage": "अपना पहला मैप खोलें"
+  },
+  "welcome-map.edit": {
+    "defaultMessage": "संपादित करने के लिए विषय पर डबल-क्लिक करें"
+  },
+  "welcome-map.sibling": {
+    "defaultMessage": "बगल में विषय जोड़ने के लिए Enter दबाएँ"
+  },
+  "welcome-map.child": {
+    "defaultMessage": "नीचे विषय जोड़ने के लिए Tab दबाएँ"
+  },
+  "welcome-map.drag": {
+    "defaultMessage": "विषय को खींचकर उसकी जगह बदलें"
+  },
+  "welcome-map.style": {
+    "defaultMessage": "इसे अपना बनाएँ"
+  },
+  "welcome-map.colors": {
+    "defaultMessage": "थीम, रंग और आकार"
+  },
+  "welcome-map.icons": {
+    "defaultMessage": "आइकन और इमोजी"
+  },
+  "welcome-map.note": {
+    "defaultMessage": "नोट जोड़ें"
+  },
+  "welcome-map.note-text": {
+    "defaultMessage": "विवरण नोट में रखें, ताकि मैप पढ़ने में आसान रहे। नोट में हो सकते हैं:"
+  },
+  "welcome-map.note-format": {
+    "defaultMessage": "बोल्ड, इटैलिक और सूचियाँ"
+  },
+  "welcome-map.note-links": {
+    "defaultMessage": "वेब पेजों के लिंक"
+  },
+  "welcome-map.link": {
+    "defaultMessage": "वेब पेज और दूसरे मैप लिंक करें"
+  },
+  "welcome-map.plan": {
+    "defaultMessage": "अपने काम की योजना बनाएँ"
+  },
+  "welcome-map.tasks": {
+    "defaultMessage": "विषयों को कार्यों में बदलें"
+  },
+  "welcome-map.priority": {
+    "defaultMessage": "प्राथमिकता और नियत तिथि तय करें"
+  },
+  "welcome-map.progress": {
+    "defaultMessage": "पूरी शाखा की प्रगति देखें"
+  },
+  "welcome-map.view": {
+    "defaultMessage": "इसे अपने तरीके से देखें"
+  },
+  "welcome-map.present": {
+    "defaultMessage": "पूरी स्क्रीन पर प्रस्तुत करें"
+  },
+  "welcome-map.outline": {
+    "defaultMessage": "इसे आउटलाइन के रूप में संपादित करें (Ctrl/⌘ + O)"
+  },
+  "welcome-map.layout": {
+    "defaultMessage": "मैप, ट्री या सूची लेआउट"
+  },
+  "welcome-map.find": {
+    "defaultMessage": "कोई भी विषय खोजें (Ctrl/⌘ + F)"
+  },
+  "welcome-map.share": {
+    "defaultMessage": "साथ मिलकर काम करें"
+  },
+  "welcome-map.invite": {
+    "defaultMessage": "लोगों को अपने साथ लाइव संपादन के लिए बुलाएँ"
+  },
+  "welcome-map.anyone": {
+    "defaultMessage": "लिंक वाले किसी भी व्यक्ति को इसे देखने दें"
+  },
+  "welcome-map.embed": {
+    "defaultMessage": "इसे अपनी वेबसाइट में एम्बेड करें"
+  },
+  "welcome-map.files": {
+    "defaultMessage": "आयात और निर्यात करें"
+  },
+  "welcome-map.import": {
+    "defaultMessage": "XMind, FreeMind या MindManager से आयात करें"
+  },
+  "welcome-map.export": {
+    "defaultMessage": "PDF, चित्र या Markdown में निर्यात करें"
+  },
+  "welcome-map.history": {
+    "defaultMessage": "पिछले संस्करण पर वापस जाएँ"
   }
 }

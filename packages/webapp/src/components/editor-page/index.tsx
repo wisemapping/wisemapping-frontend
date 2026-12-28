@@ -27,7 +27,7 @@ import {
 } from '@wisemapping/editor';
 import type { PersistenceError, MapInfo } from '@wisemapping/editor';
 import type { EditorRenderMode } from '@wisemapping/mindplot';
-import { IntlProvider } from 'react-intl';
+import { createIntl, IntlProvider } from 'react-intl';
 import AppI18n, { Locales } from '../../classes/app-i18n';
 import { useLocaleMessages } from '../../classes/app-i18n/messages';
 import { useFetchAccount } from '../../classes/middleware';
@@ -53,6 +53,7 @@ import type { ActionType } from '../maps-page/action-chooser';
 import { isTourPending, markTourDone } from '../../classes/guided-tour';
 import LeavingProgress, { useLeavingProgress } from './leaving-progress';
 import SharedEditorPage, { type SharedMap } from './SharedEditorPage';
+import { buildWelcomeMap } from './welcomeMap';
 
 const buildPersistenceManagerForEditor = (
   mode: EditorRenderMode,
@@ -60,7 +61,12 @@ const buildPersistenceManagerForEditor = (
   hid: number | undefined,
   mapVersion: string | undefined,
   onSaveRefused: () => void,
+  welcomeMap: () => string,
 ): PersistenceManager => {
+  // The try page has its own map: nothing is asked of the API, and nothing is saved.
+  if (mode === 'showcase') {
+    return new MockPersistenceManager(welcomeMap());
+  }
   let result: PersistenceManager;
   if (AppConfig.isRestClient()) {
     const baseUrl = AppConfig.getApiBaseUrl();
@@ -83,7 +89,7 @@ const buildPersistenceManagerForEditor = (
       result = new LocalStorageManager(
         `${baseUrl}/api/restful/maps/{id}/${
           hid ? `${hid}/` : ''
-        }document/xml${mode === 'showcase' || mode === 'viewonly-public' ? '-pub' : ''}`,
+        }document/xml${mode === 'viewonly-public' ? '-pub' : ''}`,
         true,
         token,
       );
@@ -232,6 +238,14 @@ const LoadedEditorPage = ({
     // Otherwise the version is told with the map, when it is downloaded.
     editorMetadata.bootstrapXML !== undefined ? editorMetadata.mapMetadata.version : undefined,
     () => shared?.session.saveRefused(shared.copy.generation),
+    () =>
+      buildWelcomeMap(
+        createIntl({
+          locale: intlLocale.locale,
+          defaultLocale: Locales.EN.code,
+          messages: intlLocale.messages,
+        }),
+      ),
   );
 
   const existingMapInfo = mapInfoRef.current;

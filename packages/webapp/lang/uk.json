@@ -1717,5 +1717,101 @@
   },
   "expired.unsaved": {
     "defaultMessage": "Останні зміни є лише на цій сторінці: не закривайте її. Увійдіть в іншій вкладці й поверніться сюди — зміни буде збережено."
+  },
+  "welcome-map.center": {
+    "defaultMessage": "Ласкаво просимо до WiseMapping"
+  },
+  "welcome-map.start": {
+    "defaultMessage": "Почніть тут"
+  },
+  "welcome-map.open": {
+    "defaultMessage": "Відкрийте свою першу карту"
+  },
+  "welcome-map.edit": {
+    "defaultMessage": "Двічі клацніть тему, щоб змінити її"
+  },
+  "welcome-map.sibling": {
+    "defaultMessage": "Натисніть Enter, щоб додати тему поруч"
+  },
+  "welcome-map.child": {
+    "defaultMessage": "Натисніть Tab, щоб додати підтему"
+  },
+  "welcome-map.drag": {
+    "defaultMessage": "Перетягніть тему, щоб перемістити її"
+  },
+  "welcome-map.style": {
+    "defaultMessage": "Оформте по-своєму"
+  },
+  "welcome-map.colors": {
+    "defaultMessage": "Теми оформлення, кольори й форми"
+  },
+  "welcome-map.icons": {
+    "defaultMessage": "Значки та емодзі"
+  },
+  "welcome-map.note": {
+    "defaultMessage": "Додавайте нотатки"
+  },
+  "welcome-map.note-text": {
+    "defaultMessage": "Зберігайте подробиці в нотатці, щоб карту було легко читати. У нотатці можуть бути:"
+  },
+  "welcome-map.note-format": {
+    "defaultMessage": "Жирний шрифт, курсив і списки"
+  },
+  "welcome-map.note-links": {
+    "defaultMessage": "Посилання на вебсторінки"
+  },
+  "welcome-map.link": {
+    "defaultMessage": "Посилання на вебсторінки та інші карти"
+  },
+  "welcome-map.plan": {
+    "defaultMessage": "Плануйте роботу"
+  },
+  "welcome-map.tasks": {
+    "defaultMessage": "Перетворюйте теми на завдання"
+  },
+  "welcome-map.priority": {
+    "defaultMessage": "Задавайте пріоритет і термін"
+  },
+  "welcome-map.progress": {
+    "defaultMessage": "Стежте за прогресом усієї гілки"
+  },
+  "welcome-map.view": {
+    "defaultMessage": "Дивіться так, як зручно"
+  },
+  "welcome-map.present": {
+    "defaultMessage": "Показуйте на весь екран"
+  },
+  "welcome-map.outline": {
+    "defaultMessage": "Редагуйте як список (Ctrl/⌘ + O)"
+  },
+  "welcome-map.layout": {
+    "defaultMessage": "Вигляд карти, дерева або списку"
+  },
+  "welcome-map.find": {
+    "defaultMessage": "Знаходьте будь-яку тему (Ctrl/⌘ + F)"
+  },
+  "welcome-map.share": {
+    "defaultMessage": "Працюйте разом"
+  },
+  "welcome-map.invite": {
+    "defaultMessage": "Запрошуйте людей редагувати разом з вами"
+  },
+  "welcome-map.anyone": {
+    "defaultMessage": "Відкрийте перегляд усім, хто має посилання"
+  },
+  "welcome-map.embed": {
+    "defaultMessage": "Вбудуйте карту у свій сайт"
+  },
+  "welcome-map.files": {
+    "defaultMessage": "Імпорт та експорт"
+  },
+  "welcome-map.import": {
+    "defaultMessage": "Імпорт з XMind, FreeMind або MindManager"
+  },
+  "welcome-map.export": {
+    "defaultMessage": "Експорт у PDF, зображення або Markdown"
+  },
+  "welcome-map.history": {
+    "defaultMessage": "Повертайтеся до попередньої версії"
   }
 }

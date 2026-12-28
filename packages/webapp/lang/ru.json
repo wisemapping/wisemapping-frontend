@@ -1717,5 +1717,101 @@
   },
   "expired.unsaved": {
     "defaultMessage": "Последние изменения есть только на этой странице: не закрывайте её. Войдите в другой вкладке и вернитесь сюда — изменения будут сохранены."
+  },
+  "welcome-map.center": {
+    "defaultMessage": "Добро пожаловать в WiseMapping"
+  },
+  "welcome-map.start": {
+    "defaultMessage": "Начните здесь"
+  },
+  "welcome-map.open": {
+    "defaultMessage": "Откройте свою первую карту"
+  },
+  "welcome-map.edit": {
+    "defaultMessage": "Дважды щёлкните тему, чтобы изменить её"
+  },
+  "welcome-map.sibling": {
+    "defaultMessage": "Нажмите Enter, чтобы добавить тему рядом"
+  },
+  "welcome-map.child": {
+    "defaultMessage": "Нажмите Tab, чтобы добавить подтему"
+  },
+  "welcome-map.drag": {
+    "defaultMessage": "Перетащите тему, чтобы переместить её"
+  },
+  "welcome-map.style": {
+    "defaultMessage": "Оформите по-своему"
+  },
+  "welcome-map.colors": {
+    "defaultMessage": "Темы оформления, цвета и формы"
+  },
+  "welcome-map.icons": {
+    "defaultMessage": "Значки и эмодзи"
+  },
+  "welcome-map.note": {
+    "defaultMessage": "Добавляйте заметки"
+  },
+  "welcome-map.note-text": {
+    "defaultMessage": "Храните подробности в заметке, чтобы карта легко читалась. В заметке могут быть:"
+  },
+  "welcome-map.note-format": {
+    "defaultMessage": "Жирный шрифт, курсив и списки"
+  },
+  "welcome-map.note-links": {
+    "defaultMessage": "Ссылки на веб-страницы"
+  },
+  "welcome-map.link": {
+    "defaultMessage": "Ссылки на веб-страницы и другие карты"
+  },
+  "welcome-map.plan": {
+    "defaultMessage": "Планируйте работу"
+  },
+  "welcome-map.tasks": {
+    "defaultMessage": "Превращайте темы в задачи"
+  },
+  "welcome-map.priority": {
+    "defaultMessage": "Задавайте приоритет и срок"
+  },
+  "welcome-map.progress": {
+    "defaultMessage": "Следите за прогрессом всей ветви"
+  },
+  "welcome-map.view": {
+    "defaultMessage": "Смотрите так, как удобно"
+  },
+  "welcome-map.present": {
+    "defaultMessage": "Показывайте на весь экран"
+  },
+  "welcome-map.outline": {
+    "defaultMessage": "Редактируйте как список (Ctrl/⌘ + O)"
+  },
+  "welcome-map.layout": {
+    "defaultMessage": "Вид карты, дерева или списка"
+  },
+  "welcome-map.find": {
+    "defaultMessage": "Находите любую тему (Ctrl/⌘ + F)"
+  },
+  "welcome-map.share": {
+    "defaultMessage": "Работайте вместе"
+  },
+  "welcome-map.invite": {
+    "defaultMessage": "Приглашайте людей редактировать вместе с вами"
+  },
+  "welcome-map.anyone": {
+    "defaultMessage": "Откройте просмотр всем, у кого есть ссылка"
+  },
+  "welcome-map.embed": {
+    "defaultMessage": "Встройте карту в свой сайт"
+  },
+  "welcome-map.files": {
+    "defaultMessage": "Импорт и экспорт"
+  },
+  "welcome-map.import": {
+    "defaultMessage": "Импорт из XMind, FreeMind или MindManager"
+  },
+  "welcome-map.export": {
+    "defaultMessage": "Экспорт в PDF, изображение или Markdown"
+  },
+  "welcome-map.history": {
+    "defaultMessage": "Возвращайтесь к прежней версии"
   }
 }
