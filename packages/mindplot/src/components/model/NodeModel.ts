@@ -81,6 +81,12 @@ class NodeModel extends INodeModel {
    * @param {String} type the feature type, e.g. icon or link
    * @throws will throw an error if type is null or undefined
    */
+  /** Puts another feature in the place of one of them. */
+  replaceFeature(current: FeatureModel, next: FeatureModel): void {
+    $assert(this._features.includes(current), 'Only a feature of the topic can be replaced');
+    this._features = this._features.map((feature) => (feature === current ? next : feature));
+  }
+
   findFeatureByType<T extends FeatureType>(type: T): FeatureByType[T][] {
     $assert(type, 'type can not be null');
     return this._features.filter((feature): feature is FeatureByType[T] => feature.isOfType(type));

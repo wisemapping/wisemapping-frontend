@@ -16,8 +16,8 @@
  *   limitations under the License.
  */
 import Command from '../Command';
-import type CommandContext from '../CommandContext';
 import type { CanvasStyleType } from '../model/CanvasStyleType';
+import type Mindmap from '../model/Mindmap';
 
 class ChangeCanvasStyleCommand extends Command {
   private _newStyle: CanvasStyleType | undefined;
@@ -27,17 +27,8 @@ class ChangeCanvasStyleCommand extends Command {
     this._newStyle = newStyle;
   }
 
-  execute(commandContext: CommandContext): void {
-    const { designer } = commandContext;
-    const mindmap = designer.getMindmap();
-
-    // Save the new style to the model (persistence)
+  change(mindmap: Mindmap): void {
     mindmap.setCanvasStyle(this._newStyle);
-
-    // Re-render (reads from model + merges with theme defaults)
-    designer.applyCanvasStyle();
-    // The topic text colour contrasts with the canvas colour (BL5-58)
-    designer.redrawAllTopics();
   }
 }
 

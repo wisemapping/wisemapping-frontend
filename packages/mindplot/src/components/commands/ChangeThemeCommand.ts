@@ -16,7 +16,7 @@
  *   limitations under the License.
  */
 import Command from '../Command';
-import type CommandContext from '../CommandContext';
+import type Mindmap from '../model/Mindmap';
 import type ThemeType from '../model/ThemeType';
 
 class ChangeThemeCommand extends Command {
@@ -27,11 +27,8 @@ class ChangeThemeCommand extends Command {
     this._newTheme = newTheme;
   }
 
-  execute(commandContext: CommandContext): void {
-    const { designer } = commandContext;
-
-    // Apply the new theme
-    designer.applyTheme(this._newTheme);
+  change(mindmap: Mindmap): void {
+    mindmap.setTheme(this._newTheme);
   }
 }
 

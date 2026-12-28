@@ -17,6 +17,8 @@
  */
 import Command from '../Command';
 import type CommandContext from '../CommandContext';
+import type Mindmap from '../model/Mindmap';
+import type RelationshipModel from '../model/RelationshipModel';
 import type Relationship from '../Relationship';
 
 class GenericRelationshipFunctionCommand<T> extends Command {
@@ -25,10 +27,10 @@ class GenericRelationshipFunctionCommand<T> extends Command {
   // Ids, not objects: an undo rebuilds relationships as new objects.
   private _relationshipIds: number[];
 
-  private _commandFunc: (relationship: Relationship, value: T) => void;
+  private _commandFunc: (relationship: RelationshipModel, value: T) => void;
 
   constructor(
-    commandFunc: (relationship: Relationship, value: T) => void,
+    commandFunc: (relationship: RelationshipModel, value: T) => void,
     relationships: Relationship[],
     value: T,
   ) {
@@ -38,12 +40,9 @@ class GenericRelationshipFunctionCommand<T> extends Command {
     this._commandFunc = commandFunc;
   }
 
-  /**
-   * Overrides abstract parent method
-   */
-  execute(commandContext: CommandContext): void {
-    commandContext
-      .findRelationships(this._relationshipIds)
+  change(mindmap: Mindmap, canvas: CommandContext): void {
+    canvas
+      .relationshipsOf(mindmap, this._relationshipIds)
       .forEach((relationship) => this._commandFunc(relationship, this._value));
   }
 }

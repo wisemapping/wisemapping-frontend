@@ -17,29 +17,34 @@
  */
 import Command from '../Command';
 import type CommandContext from '../CommandContext';
+import type Mindmap from '../model/Mindmap';
+import type NodeModel from '../model/NodeModel';
 import type Topic from '../Topic';
 
+/** @param shown the topic on the canvas, only to read what it shows. */
+type TopicChange<T> = (node: NodeModel, value: T, shown: Topic) => void;
+
+/** The same change of the content of several topics. */
 class GenericFunctionCommand<T> extends Command {
   private _value: T;
 
   private _topicsIds: number[];
 
-  private _commandFunc: (topic: Topic, value: T) => void;
+  private _commandFunc: TopicChange<T>;
 
-  constructor(commandFunc: (topic: Topic, value: T) => void, topicsIds: number[], value: T) {
+  constructor(commandFunc: TopicChange<T>, topicsIds: number[], value: T) {
     super();
     this._value = value;
     this._topicsIds = topicsIds;
     this._commandFunc = commandFunc;
   }
 
-  /**
-   * Overrides abstract parent method
-   */
-  execute(commandContext: CommandContext): void {
-    commandContext
+  change(mindmap: Mindmap, canvas: CommandContext): void {
+    canvas
       .findTopics(this._topicsIds)
-      .forEach((topic) => this._commandFunc(topic, this._value));
+      .forEach((topic) =>
+        this._commandFunc(mindmap.getNodeById(topic.getId()), this._value, topic),
+      );
   }
 
   override mergeWith(previous: Command): boolean {

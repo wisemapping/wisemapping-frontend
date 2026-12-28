@@ -78,13 +78,7 @@ import type { ThemeVariant } from './theme/Theme';
 import type Theme from './theme/Theme';
 import type ChangeEvent from './layout/ChangeEvent';
 import type { ModelUpdateEvent } from './DesignerUndoManager';
-import {
-  describeChange,
-  normalized,
-  snapshotOf,
-  type ChangeScope,
-  type RemoteAction,
-} from './remote/RemoteAction';
+import { normalized, snapshotOf, type RemoteAction } from './remote/RemoteAction';
 import EditedMap, { type AcceptedAction, type OwnAction } from './remote/EditedMap';
 import { lockOfBranches, lockOfContent, type TopicLock } from './remote/TopicLock';
 import HTMLTopicSelected from './HTMLTopicSelected';
@@ -1422,37 +1416,12 @@ class Designer extends EventDispispatcher<DesignerEvents> {
     return this._remoteChanges;
   }
 
-  /** @internal Puts a version of the map on the canvas. */
-  showMap(next: Mindmap): void {
-    this.getRemoteChanges().apply(next);
-  }
-
-  /** @internal The canvas has this version already. */
-  setShownMap(shown: Mindmap): void {
-    this.getRemoteChanges().setShown(shown);
-  }
-
   /**
-   * @internal Gives the canvas what a change done on it left on the map, where it is not the same: a
-   * saved map can not have some characters, or repeat a relationship. Otherwise the next change
-   * there would have the difference too.
-   * @return whether something on the canvas changed.
+   * @internal Puts a version of the map on the canvas.
+   * @param own the change done here that leads to it, if it is one.
    */
-  showPlayed(action: RemoteAction): boolean {
-    return this.getRemoteChanges().showPlayed(action);
-  }
-
-  /** @internal What changed on the canvas since `before`, without the text being typed. */
-  describeCanvas(before: Mindmap, scope: ChangeScope): RemoteAction | undefined {
-    // The text editor is still open while its own change runs.
-    const editing =
-      scope.type === 'changeTextToTopic'
-        ? undefined
-        : this.getTextEditor().getActiveTopic()?.getId();
-    return this.getRemoteChanges().withoutTypings(
-      () => describeChange(before, this.getMindmap(), scope),
-      editing,
-    );
+  showMap(next: Mindmap, own?: RemoteAction): void {
+    this.getRemoteChanges().apply(next, own);
   }
 
   /**

@@ -537,21 +537,6 @@ abstract class Topic extends NodeGraph {
     return taskProgressOf(this.getModel())?.derived ?? false;
   }
 
-  /** Makes the topic this task, or no longer a task when it is undefined. */
-  setTask(state: TaskState | undefined): void {
-    const [task] = this.getModel().findFeatureByType('task');
-    if (task && state) {
-      task.setState(state);
-      this.refreshTaskIcon();
-    } else if (task) {
-      this.removeFeature(task);
-    } else if (state) {
-      const added = new TaskModel();
-      added.setState(state);
-      this.addFeature(added);
-    }
-  }
-
   findFeatureById(id: number) {
     const model = this.getModel();
     return model.findFeatureById(id);

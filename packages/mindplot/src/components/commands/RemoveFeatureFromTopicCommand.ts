@@ -18,6 +18,7 @@
 import { $assert } from '../util/assert';
 import Command from '../Command';
 import type CommandContext from '../CommandContext';
+import type Mindmap from '../model/Mindmap';
 
 class RemoveFeatureFromTopicCommand extends Command {
   private _topicId: number;
@@ -37,13 +38,9 @@ class RemoveFeatureFromTopicCommand extends Command {
     this._featureId = featureId;
   }
 
-  /**
-   * Overrides abstract parent method
-   */
-  execute(commandContext: CommandContext): void {
-    const topic = commandContext.findTopic(this._topicId);
-    const feature = topic.findFeatureById(this._featureId);
-    topic.removeFeature(feature);
+  change(mindmap: Mindmap, canvas: CommandContext): void {
+    const node = mindmap.getNodeById(this._topicId);
+    node.removeFeature(canvas.featureOf(node, this._featureId));
   }
 }
 

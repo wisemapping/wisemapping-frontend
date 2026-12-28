@@ -16,10 +16,12 @@
  *   limitations under the License.
  */
 import Command from '../Command';
-import type CommandContext from '../CommandContext';
 import type { FeatureAttributes } from '../model/FeatureModel';
+import FeatureModelFactory from '../model/FeatureModelFactory';
 import type FeatureType from '../model/FeatureType';
+import type Mindmap from '../model/Mindmap';
 
+/** Adds a feature to topics, e.g. an icon or a note. */
 class AddFeatureToTopicCommand extends Command {
   private _topicIds: number[];
 
@@ -27,16 +29,6 @@ class AddFeatureToTopicCommand extends Command {
 
   private _attributes: FeatureAttributes;
 
-  /*
-   * @classdesc This command class adds features to topics, e.g. an
-   * icon or a note. For a reference of existing features, refer to {@link mindplot.TopicFeature}
-   * @constructs
-   * @param {String} topicId the id of the topic
-   * @param {String} featureType the id of the feature type to add, e.g. "icon"
-   * @param {Object} attributes the attribute(s) of the respective feature model
-   * @extends mindplot.Command
-   * @see mindplot.model.FeatureModel and subclasses
-   */
   constructor(topicIds: number[], featureType: FeatureType, attributes: FeatureAttributes) {
     super();
     this._topicIds = topicIds;
@@ -44,11 +36,12 @@ class AddFeatureToTopicCommand extends Command {
     this._attributes = attributes;
   }
 
-  execute(commandContext: CommandContext): void {
-    const topics = commandContext.findTopics(this._topicIds);
-    topics.forEach((topic) => {
-      topic.addFeature(topic.getModel().createFeature(this._featureType, this._attributes));
-    });
+  change(mindmap: Mindmap): void {
+    this._topicIds.forEach((id) =>
+      mindmap
+        .getNodeById(id)
+        .addFeature(FeatureModelFactory.createModel(this._featureType, this._attributes)),
+    );
   }
 }
 

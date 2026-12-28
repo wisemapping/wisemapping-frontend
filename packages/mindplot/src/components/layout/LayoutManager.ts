@@ -159,6 +159,10 @@ class LayoutManager extends EventDispispatcher<LayoutManagerEvents> {
     const node = this._treeSet.find(id);
     const before = node.getPosition();
     node.setPosition(position);
+    if (!this._treeSet.getParent(node)) {
+      // The one it had among those it was with is not its own any more.
+      node.setOrder(undefined);
+    }
     if (node.getPosition() !== before) {
       this._changedSinceLayout = true;
     }
