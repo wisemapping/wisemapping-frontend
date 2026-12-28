@@ -162,12 +162,12 @@ class DefaultTheme implements Theme {
   protected getStyles(topic: Topic): TopicStyleType {
     let topicType: TopicType;
 
-    if (topic.isCentralTopic()) {
+    if (topic.isVisualRoot?.() ?? topic.isCentralTopic()) {
       topicType = 'CentralTopic';
     } else {
       const targetTopic = topic.getOutgoingConnectedTopic();
       if (targetTopic) {
-        if (targetTopic.isCentralTopic()) {
+        if (targetTopic.isVisualRoot?.() ?? targetTopic.isCentralTopic()) {
           topicType = 'MainTopic';
         } else {
           topicType = 'SubTopic';
@@ -216,7 +216,7 @@ class DefaultTheme implements Theme {
   getEmojiSpacing(topic: Topic): number {
     // Default spacing: central topics get more spacing than main topics
     const fontHeight = topic.getTextFontHeight();
-    return topic.isCentralTopic() ? fontHeight * 1.0 : fontHeight * 0.7;
+    return (topic.isVisualRoot?.() ?? topic.isCentralTopic()) ? fontHeight * 1.0 : fontHeight * 0.7;
   }
 
   getFontColor(topic: Topic): string {
@@ -234,7 +234,7 @@ class DefaultTheme implements Theme {
     // Default implementation ignores variant, subclasses can override
     const model = topic.getModel();
     let result = model.getBackgroundColor();
-    if (!result && !topic.isCentralTopic()) {
+    if (!result && !(topic.isVisualRoot?.() ?? topic.isCentralTopic())) {
       // Be sure that not overwride default background color ...
       const borderColor = model.getBorderColor();
       if (borderColor) {
@@ -408,7 +408,7 @@ class DefaultTheme implements Theme {
     // Style is infered looking recursivelly on the parent nodes.
     if (!result) {
       const parent = topic.getParent();
-      if (parent && parent.isCentralTopic()) {
+      if (parent && (parent.isVisualRoot?.() ?? parent.isCentralTopic())) {
         // This means that this is central main node, in this case, I will overwrite with the main color if it was defined.
         result = topic.getModel().getConnectionColor() || parent.getModel().getConnectionColor();
       } else {
