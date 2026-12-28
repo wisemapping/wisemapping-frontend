@@ -1,0 +1,95 @@
+{
+  "intro": {
+    "card": {
+      "ask": "I have never made a mind map. Is it hard?",
+      "guide": "Not at all! Let's plan a trip to Japan together, in seven short steps."
+    }
+  },
+  "create": {
+    "new": { "ask": "Where do I start?", "guide": "On your maps page. Click New map." },
+    "name": { "guide": "Give it a name. That becomes the idea at the centre of the map." },
+    "open": {
+      "ask": "Do I have to save it?",
+      "guide": "No. It saves by itself as you work."
+    }
+  },
+  "ideas": {
+    "child": {
+      "ask": "How do I add my ideas?",
+      "guide": "Press Tab. A new topic grows from the one you selected. Type its text, then press Enter."
+    },
+    "sibling": {
+      "ask": "And another one beside it?",
+      "guide": "Press Enter. Then keep going: Enter for a new topic, type, and Enter to finish."
+    },
+    "deeper": {
+      "guide": "To go into detail, select any topic and press Tab. It branches out from there."
+    }
+  },
+  "organise": {
+    "drag": {
+      "ask": "Oh, Osaka is in the wrong place!",
+      "guide": "Just drag it. Drop it near the topic it belongs to, and its line follows."
+    },
+    "edit": {
+      "guide": "To change the text, double-click the topic, or select it and start typing."
+    },
+    "undo": {
+      "ask": "What if I delete something by mistake?",
+      "guide": "Undo it. Every change can be undone, so try things freely."
+    }
+  },
+  "style": {
+    "theme": {
+      "ask": "Can I make it look nicer?",
+      "guide": "Of course. Pick a theme with the palette button, and the whole map changes at once."
+    },
+    "icon": {
+      "guide": "Icons make a topic easy to spot. Select it, then use the tools on the right."
+    },
+    "shape": { "guide": "And the brush changes its shape, its border and its lines." }
+  },
+  "details": {
+    "note": {
+      "ask": "I have a lot more to write about Kyoto.",
+      "guide": "Put it in a note. It holds longer text without crowding the map."
+    },
+    "hover": { "guide": "To read it, just point at the note icon." },
+    "task": {
+      "ask": "Can I keep track of what I still have to do?",
+      "guide": "Yes. Turn the topic into a task. It can have a priority and a due date too."
+    },
+    "progress": {
+      "guide": "Then click the circle as you make progress. Each click adds a quarter."
+    }
+  },
+  "views": {
+    "layout": {
+      "ask": "Is there another way to see it?",
+      "guide": "There are three: mind map, tree and list. Your topics stay the same."
+    },
+    "outline": {
+      "ask": "I usually write lists.",
+      "guide": "Then open the outline. It is the same map as text, and you can edit it there too."
+    },
+    "present": {
+      "guide": "And when you want to show it, press Present, then the arrow keys. Each branch opens as you reach it."
+    }
+  },
+  "share": {
+    "invite": {
+      "ask": "My friends are coming too. Can they help?",
+      "guide": "Sure. Click Share, enter their email, and choose whether they can edit."
+    },
+    "export": {
+      "ask": "And can I take it with me?",
+      "guide": "Yes. Export it as an image, a PDF or a document."
+    }
+  },
+  "outro": {
+    "card": {
+      "ask": "That was easy!",
+      "guide": "It was! Remember: Tab adds a topic inside, and Enter adds one beside. Now, make your own."
+    }
+  }
+}

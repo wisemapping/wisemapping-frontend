@@ -1,0 +1,115 @@
+{
+  "intro": {
+    "title": "Make your first mind map",
+    "body": "Seven short steps, using a trip to Japan"
+  },
+  "create": {
+    "new": ["Create a map", "On your maps page, click New map."],
+    "name": ["Give it a name", "The name becomes the idea at the centre of the map."],
+    "open": ["Your map opens, ready to edit", "It saves by itself as you work."]
+  },
+  "ideas": {
+    "child": [
+      "Press Tab to add a topic",
+      "It grows from the topic you have selected. Type its text, then press Enter."
+    ],
+    "sibling": [
+      "Press Enter to add another beside it",
+      "Keep going: Enter for a new topic, type, Enter to finish."
+    ],
+    "deeper": ["Go into detail with Tab", "Select any topic and press Tab to branch out from it."]
+  },
+  "organise": {
+    "drag": [
+      "Drag a topic to move it",
+      "Drop it near the topic it belongs to, and its line follows."
+    ],
+    "edit": ["Double-click a topic to change its text", "Or select it and just start typing."],
+    "undo": ["Changed your mind? Undo it", "Every change can be undone, so try things freely."]
+  },
+  "style": {
+    "theme": ["Pick a theme", "The palette button at the top restyles the whole map at once."],
+    "icon": [
+      "Add an icon",
+      "Select a topic, then use the tools on the right. Icons make it easy to spot."
+    ],
+    "shape": [
+      "Change the shape",
+      "The brush sets the shape, border and lines of the topics you select."
+    ]
+  },
+  "details": {
+    "note": ["Keep the details in a note", "A note holds longer text without crowding the map."],
+    "hover": [
+      "Point at the note icon to read it",
+      "Notes stay out of the way until you need them."
+    ],
+    "task": [
+      "Turn a topic into a task",
+      "Switch Task on to track its progress, priority and due date."
+    ],
+    "progress": [
+      "Click the circle as you make progress",
+      "Each click moves the task on by a quarter."
+    ]
+  },
+  "views": {
+    "layout": ["See it another way", "Choose Mindmap, Tree or List. Your topics stay the same."],
+    "outline": [
+      "Prefer writing lists? Open the outline",
+      "It is the same map as indented text, and you can edit it here too."
+    ],
+    "present": [
+      "Present your map",
+      "Press Present, then the arrow keys. Each branch opens as you reach it."
+    ]
+  },
+  "share": {
+    "invite": [
+      "Share it with other people",
+      "Click Share and enter their email. Choose whether they can edit."
+    ],
+    "export": [
+      "Take it with you",
+      "Export the map as an image, a PDF, a document or for other mind-map tools."
+    ]
+  },
+  "outro": {
+    "title": "Now make your own",
+    "keys": [
+      ["Tab", "Add a topic inside"],
+      ["Enter", "Add a topic beside"],
+      ["F2", "Edit the text"],
+      ["⌘ Z", "Undo (Ctrl Z on Windows)"]
+    ],
+    "body": "The keyboard button in the editor lists every shortcut."
+  },
+  "map": {
+    "Trip to Japan": "Trip to Japan",
+    "Cities": "Cities",
+    "Tokyo": "Tokyo",
+    "Kyoto": "Kyoto",
+    "Osaka": "Osaka",
+    "Food": "Food",
+    "Ramen": "Ramen",
+    "Sushi": "Sushi",
+    "Money": "Money",
+    "Budget": "Budget",
+    "Flights": "Flights",
+    "Hotels": "Hotels",
+    "Packing": "Packing",
+    "Passport": "Passport",
+    "Rail pass": "Rail pass",
+    "Three nights. Visit Fushimi Inari early, before the crowds.": "Three nights. Visit Fushimi Inari early, before the crowds.",
+    "Team roadmap": "Team roadmap",
+    "Weekly meeting notes": "Weekly meeting notes",
+    "Kitchen renovation": "Kitchen renovation",
+    "Book club ideas": "Book club ideas",
+    "Marketing plan": "Marketing plan",
+    "Lisbon weekend": "Lisbon weekend",
+    "Biology exam": "Biology exam",
+    "Travel": "Travel",
+    "Work": "Work",
+    "Home": "Home"
+  }
+}

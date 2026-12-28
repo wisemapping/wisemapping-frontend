@@ -2943,6 +2943,12 @@
       "value": "Пройти тур"
     }
   ],
+  "help.video-tutorial": [
+    {
+      "type": 0,
+      "value": "Видеоурок"
+    }
+  ],
   "history.no-changes": [
     {
       "type": 0,

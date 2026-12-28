@@ -1,0 +1,95 @@
+{
+  "intro": {
+    "card": {
+      "ask": "Nunca hice un mapa mental. ¿Es difícil?",
+      "guide": "¡Para nada! Vamos a planear juntos un viaje a Japón, en siete pasos cortos."
+    }
+  },
+  "create": {
+    "new": {
+      "ask": "¿Por dónde empiezo?",
+      "guide": "Por la página de tus mapas. Haz clic en Nuevo mapa."
+    },
+    "name": { "guide": "Ponle un nombre. Será la idea central del mapa." },
+    "open": { "ask": "¿Tengo que guardarlo?", "guide": "No. Se guarda solo mientras trabajas." }
+  },
+  "ideas": {
+    "child": {
+      "ask": "¿Cómo agrego mis ideas?",
+      "guide": "Presiona Tab. Del tópico seleccionado sale uno nuevo. Escribe el texto y presiona Enter."
+    },
+    "sibling": {
+      "ask": "¿Y otro al lado?",
+      "guide": "Presiona Enter. Y sigue así: Enter para un tópico nuevo, escribe, y Enter para terminar."
+    },
+    "deeper": {
+      "guide": "Para entrar en detalle, selecciona cualquier tópico y presiona Tab. Ahí se abre una rama."
+    }
+  },
+  "organise": {
+    "drag": {
+      "ask": "¡Uy, Osaka está en el lugar equivocado!",
+      "guide": "Arrástrala. Suéltala cerca del tópico al que pertenece, y la línea la sigue."
+    },
+    "edit": {
+      "guide": "Para cambiar el texto, haz doble clic, o selecciona el tópico y empieza a escribir."
+    },
+    "undo": {
+      "ask": "¿Y si borro algo sin querer?",
+      "guide": "Lo deshaces. Todos los cambios se pueden deshacer, así que prueba sin miedo."
+    }
+  },
+  "style": {
+    "theme": {
+      "ask": "¿Puedo hacerlo más lindo?",
+      "guide": "Claro. Elige un tema con el botón de la paleta, y cambia todo el mapa."
+    },
+    "icon": {
+      "guide": "Con un icono, un tópico se encuentra rápido. Selecciónalo y usa las herramientas de la derecha."
+    },
+    "shape": { "guide": "Y el pincel cambia la forma, el borde y las líneas." }
+  },
+  "details": {
+    "note": {
+      "ask": "Tengo mucho más para escribir sobre Kioto.",
+      "guide": "Guárdalo en una nota. Admite textos largos sin llenar el mapa."
+    },
+    "hover": { "guide": "Para leerla, pasa el puntero sobre el icono." },
+    "task": {
+      "ask": "¿Puedo seguir lo que me falta hacer?",
+      "guide": "Sí. Convierte el tópico en una tarea. También puede tener prioridad y fecha límite."
+    },
+    "progress": {
+      "guide": "Después, haz clic en el círculo a medida que avanzas. Cada clic suma un cuarto."
+    }
+  },
+  "views": {
+    "layout": {
+      "ask": "¿Se puede ver de otra manera?",
+      "guide": "Hay tres: mapa mental, árbol y lista. Tus tópicos no cambian."
+    },
+    "outline": {
+      "ask": "Yo suelo escribir listas.",
+      "guide": "Entonces abre el esquema. Es el mismo mapa como texto, y también se edita ahí."
+    },
+    "present": {
+      "guide": "Y para mostrarlo, haz clic en Presentar y usa las flechas. Cada rama se abre cuando llegas a ella."
+    }
+  },
+  "share": {
+    "invite": {
+      "ask": "Mis amigos también vienen. ¿Pueden ayudar?",
+      "guide": "Claro. Haz clic en Compartir, escribe su correo, y elige si pueden editar."
+    },
+    "export": {
+      "ask": "¿Y me lo puedo llevar?",
+      "guide": "Sí. Expórtalo como imagen, PDF o documento."
+    }
+  },
+  "outro": {
+    "card": {
+      "ask": "¡Qué fácil!",
+      "guide": "¿Viste? Recuerda: Tab agrega un tópico hijo, y Enter agrega uno al lado. Ahora, crea el tuyo."
+    }
+  }
+}

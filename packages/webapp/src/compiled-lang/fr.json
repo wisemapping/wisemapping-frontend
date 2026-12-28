@@ -2879,6 +2879,12 @@
       "value": "Faire la visite"
     }
   ],
+  "help.video-tutorial": [
+    {
+      "type": 0,
+      "value": "Tutoriel vidéo"
+    }
+  ],
   "history.no-changes": [
     {
       "type": 0,

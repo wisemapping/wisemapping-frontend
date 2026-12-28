@@ -2875,6 +2875,12 @@
       "value": "टूर देखें"
     }
   ],
+  "help.video-tutorial": [
+    {
+      "type": 0,
+      "value": "वीडियो ट्यूटोरियल"
+    }
+  ],
   "history.no-changes": [
     {
       "type": 0,

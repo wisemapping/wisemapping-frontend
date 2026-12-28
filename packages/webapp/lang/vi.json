@@ -1271,6 +1271,9 @@
   "help.take-tour": {
     "defaultMessage": "Xem hướng dẫn"
   },
+  "help.video-tutorial": {
+    "defaultMessage": "Video hướng dẫn"
+  },
   "history.no-changes": {
     "defaultMessage": "Không có thay đổi nào"
   },

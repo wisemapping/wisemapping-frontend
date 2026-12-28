@@ -2883,6 +2883,12 @@
       "value": "Tour starten"
     }
   ],
+  "help.video-tutorial": [
+    {
+      "type": 0,
+      "value": "Video-Tutorial"
+    }
+  ],
   "history.no-changes": [
     {
       "type": 0,
