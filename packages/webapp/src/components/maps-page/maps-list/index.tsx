@@ -60,8 +60,8 @@ const NO_MAPS: MapInfo[] = [];
 /** Below `sm` the list shows cards; the styles of both views switch at the same breakpoint. */
 const narrowScreen = (theme: Theme): string => theme.breakpoints.down('sm');
 
-type RowMenu = { anchor: HTMLElement; mapId: number };
-type ActiveDialog = { actionType: ActionType; mapsId: number[] };
+type RowMenu = { anchor: HTMLElement; mapId: string };
+type ActiveDialog = { actionType: ActionType; mapsId: string[] };
 
 interface MapsListProps {
   filter: Filter;
@@ -106,15 +106,15 @@ export const MapsList = ({ filter }: MapsListProps): React.ReactElement => {
   const { mutate: starMap } = useStarMap();
   const { mutate: removeLabel } = useRemoveLabel();
   const handleStar = useCallback(
-    (id: number, starred: boolean) => starMap({ id, starred }),
+    (id: string, starred: boolean) => starMap({ id, starred }),
     [starMap],
   );
   const handleRemoveLabel = useCallback(
-    (mapId: number, labelId: number) => removeLabel({ mapId, labelId }),
+    (mapId: string, labelId: number) => removeLabel({ mapId, labelId }),
     [removeLabel],
   );
   const handleOpenMenu = useCallback(
-    (mapId: number, anchor: HTMLElement) => setRowMenu({ mapId, anchor }),
+    (mapId: string, anchor: HTMLElement) => setRowMenu({ mapId, anchor }),
     [],
   );
 

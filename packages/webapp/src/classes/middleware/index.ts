@@ -28,7 +28,7 @@ import AppI18n from '../app-i18n';
  * key it stayed fresh for the 5-minute staleTime, and a dialog opened again showed, and saved
  * back, the values from before the change.
  */
-export const mapMetadataQueryKey = (id: number, withXml = false): unknown[] =>
+export const mapMetadataQueryKey = (id: string, withXml = false): unknown[] =>
   withXml ? ['maps', 'metadata', id, 'xml'] : ['maps', 'metadata', id];
 
 type MapLoadResult = {
@@ -37,13 +37,12 @@ type MapLoadResult = {
   data: MapInfo | undefined;
 };
 
-export const useFetchMapById = (id: number): MapLoadResult => {
+export const useFetchMapById = (id: string): MapLoadResult => {
   const client = use(ClientContext);
   const { isLoading, error, data } = useQuery<MapMetadata, ErrorInfo>({
     queryKey: mapMetadataQueryKey(id),
     queryFn: () => client.fetchMapMetadata(id),
-    // 0 is a valid map ID, only disable for NaN
-    enabled: !Number.isNaN(id),
+    enabled: id !== '',
   });
 
   // Convert MapMetadata to MapInfo format. Memoised on `data`: callers key
@@ -77,7 +76,7 @@ type MapMetadataLoadResult = {
   data: MapMetadata | undefined;
 };
 
-export const useFetchMapMetadata = (id: number): MapMetadataLoadResult => {
+export const useFetchMapMetadata = (id: string): MapMetadataLoadResult => {
   const client = use(ClientContext);
   const { isLoading, error, data } = useQuery<MapMetadata, ErrorInfo>({
     queryKey: mapMetadataQueryKey(id),

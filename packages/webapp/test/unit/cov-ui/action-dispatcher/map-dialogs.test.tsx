@@ -27,7 +27,7 @@ jest.mock('../../../../src/utils/redirect', () => ({
 }));
 jest.mock('../../../../src/classes/middleware', () => ({
   ...jest.requireActual('../../../../src/classes/middleware'),
-  useFetchMapById: (id: number) => mockUseFetchMapById(id),
+  useFetchMapById: (id: string) => mockUseFetchMapById(id),
 }));
 
 import RenameDialog from '../../../../src/components/maps-page/action-dispatcher/rename-dialog';
@@ -48,7 +48,7 @@ import { BURST_TEXT, typeInBurst } from '../../burst-typing';
 import { defined } from '../../defined';
 
 const map: MapInfo = {
-  id: 7,
+  id: '7',
   title: 'Travel plans',
   description: 'Summer trip',
   starred: true,
@@ -72,7 +72,7 @@ beforeEach(() => {
 });
 
 describe('RenameDialog', () => {
-  const setup = (mapId = 7) => {
+  const setup = (mapId = '7') => {
     const renameMap = jest.fn<Promise<void>, [number, unknown]>(() => Promise.resolve());
     const onClose = jest.fn();
     renderWithProviders(<RenameDialog mapId={mapId} onClose={onClose} />, {
@@ -109,7 +109,10 @@ describe('RenameDialog', () => {
     fireEvent.click(button('Rename'));
 
     await waitFor(() =>
-      expect(renameMap).toHaveBeenCalledWith(7, { title: 'Winter plans', description: 'Ski trip' }),
+      expect(renameMap).toHaveBeenCalledWith('7', {
+        title: 'Winter plans',
+        description: 'Ski trip',
+      }),
     );
     await waitFor(() => expect(onClose).toHaveBeenCalledTimes(1));
   });
@@ -124,7 +127,7 @@ describe('RenameDialog', () => {
     fireEvent.click(button('Rename'));
 
     await waitFor(() => expect(renameMap).toHaveBeenCalledTimes(1));
-    expect(renameMap.mock.calls[0]).toEqual([7, { description: 'Ski trip' }]);
+    expect(renameMap.mock.calls[0]).toEqual(['7', { description: 'Ski trip' }]);
     await waitFor(() => expect(onClose).toHaveBeenCalledTimes(1));
   });
 
@@ -136,7 +139,7 @@ describe('RenameDialog', () => {
     fireEvent.click(button('Rename'));
 
     await waitFor(() => expect(renameMap).toHaveBeenCalledTimes(1));
-    expect(renameMap.mock.calls[0]).toEqual([7, { title: 'Winter plans' }]);
+    expect(renameMap.mock.calls[0]).toEqual(['7', { title: 'Winter plans' }]);
   });
 
   test('takes 200 characters typed in one burst', async () => {
@@ -149,7 +152,7 @@ describe('RenameDialog', () => {
     fireEvent.click(button('Rename'));
 
     await waitFor(() =>
-      expect(renameMap).toHaveBeenCalledWith(7, {
+      expect(renameMap).toHaveBeenCalledWith('7', {
         title: BURST_TEXT,
         description: `Summer trip${BURST_TEXT}`,
       }),
@@ -176,7 +179,7 @@ describe('RenameDialog', () => {
   });
 
   test('refuses an invalid map id', async () => {
-    const { renameMap } = setup(Number.NaN);
+    const { renameMap } = setup('');
 
     expect(await screen.findByText('Invalid map ID')).toBeTruthy();
     fireEvent.submit(button('Rename').closest('form')!);
@@ -187,7 +190,7 @@ describe('RenameDialog', () => {
 
   test('the invalid map id error stays while the user types', async () => {
     // The error was state set once by an effect, and typing cleared it.
-    setup(Number.NaN);
+    setup('');
     expect(await screen.findByText('Invalid map ID')).toBeTruthy();
 
     fireEvent.change(textbox(/Name/), { target: { value: 'Something' } });
@@ -212,7 +215,7 @@ describe('DeleteDialog', () => {
     const fetchMapMetadata = jest.fn(() => Promise.resolve({ id: 7, title: 'Travel plans' }));
     const onClose = jest.fn();
     const client = { deleteMap, fetchMapMetadata } as unknown as Client;
-    renderWithProviders(<DeleteDialog mapId={7} onClose={onClose} />, { client });
+    renderWithProviders(<DeleteDialog mapId="7" onClose={onClose} />, { client });
     return { deleteMap, fetchMapMetadata, onClose };
   };
 
@@ -243,7 +246,7 @@ describe('DeleteDialog', () => {
 
     fireEvent.click(button('Delete'));
 
-    await waitFor(() => expect(deleteMap).toHaveBeenCalledWith(7));
+    await waitFor(() => expect(deleteMap).toHaveBeenCalledWith('7'));
     await waitFor(() => expect(onClose).toHaveBeenCalledWith(true));
   });
 
@@ -268,12 +271,12 @@ describe('DeleteDialog', () => {
 });
 
 describe('DeleteMultiselectDialog', () => {
-  const listed = (id: number, title: string): MapInfo => ({ ...map, id, title });
+  const listed = (id: string, title: string): MapInfo => ({ ...map, id, title });
 
-  const setup = (mapsId = [3, 4]) => {
+  const setup = (mapsId = ['3', '4']) => {
     const deleteMaps = jest.fn<Promise<void>, [number[]]>(() => Promise.resolve());
     const onClose = jest.fn();
-    const maps = Array.from({ length: 8 }, (_, i) => listed(i + 1, `Map ${i + 1}`));
+    const maps = Array.from({ length: 8 }, (_, i) => listed(String(i + 1), `Map ${i + 1}`));
     renderWithProviders(<DeleteMultiselectDialog mapsId={mapsId} onClose={onClose} />, {
       client: { deleteMaps } as unknown as Client,
       queryData: [[['maps'], maps]],
@@ -286,14 +289,14 @@ describe('DeleteMultiselectDialog', () => {
 
     fireEvent.click(button('Delete'));
 
-    await waitFor(() => expect(deleteMaps).toHaveBeenCalledWith([3, 4]));
+    await waitFor(() => expect(deleteMaps).toHaveBeenCalledWith(['3', '4']));
     await waitFor(() => expect(onClose).toHaveBeenCalledWith(true));
   });
 
   test('says how many maps will be deleted, and which', () => {
     // "Select all" takes the maps of every page: the confirmation used to say only "All
     // selected maps will be deleted".
-    setup([3, 4]);
+    setup(['3', '4']);
 
     expect(screen.getByText('2 maps will be deleted')).toBeTruthy();
     expect(screen.getByText('Map 3')).toBeTruthy();
@@ -301,7 +304,7 @@ describe('DeleteMultiselectDialog', () => {
   });
 
   test('names the first five maps and counts the rest', () => {
-    setup([1, 2, 3, 4, 5, 6, 7, 8]);
+    setup(['1', '2', '3', '4', '5', '6', '7', '8']);
 
     expect(screen.getByText('8 maps will be deleted')).toBeTruthy();
     expect(screen.getByText('Map 5')).toBeTruthy();
@@ -433,7 +436,7 @@ describe('CreateDialog', () => {
 describe('InfoDialog', () => {
   test('shows the map, its status and its details', () => {
     const onClose = jest.fn();
-    renderWithProviders(<InfoDialog mapId={7} onClose={onClose} />, { client: {} as Client });
+    renderWithProviders(<InfoDialog mapId="7" onClose={onClose} />, { client: {} as Client });
 
     expect(screen.getByText('Travel plans')).toBeTruthy();
     expect(screen.getByText('Summer trip')).toBeTruthy();
@@ -445,7 +448,7 @@ describe('InfoDialog', () => {
     expect(screen.queryByText('Public')).toBeNull();
     // Its own subtitle, not the publish dialog's.
     expect(screen.getByText('Details about this map and the people who work on it.')).toBeTruthy();
-    expect(mockUseFetchMapById).toHaveBeenCalledWith(7);
+    expect(mockUseFetchMapById).toHaveBeenCalledWith('7');
 
     // Info has nothing to submit: the only action closes it.
     expect(screen.queryByRole('button', { name: 'Accept' })).toBeNull();
@@ -459,7 +462,7 @@ describe('InfoDialog', () => {
       error: undefined,
       data: { ...map, public: true, starred: false },
     });
-    renderWithProviders(<InfoDialog mapId={7} onClose={jest.fn()} />, { client: {} as Client });
+    renderWithProviders(<InfoDialog mapId="7" onClose={jest.fn()} />, { client: {} as Client });
 
     expect(screen.getByText('Public')).toBeTruthy();
     expect(screen.queryByText('Starred')).toBeNull();
@@ -467,7 +470,7 @@ describe('InfoDialog', () => {
 
   test('while the map loads, dates are dashes rather than today', () => {
     mockUseFetchMapById.mockReturnValue({ isLoading: true, error: undefined, data: undefined });
-    renderWithProviders(<InfoDialog mapId={7} onClose={jest.fn()} />, { client: {} as Client });
+    renderWithProviders(<InfoDialog mapId="7" onClose={jest.fn()} />, { client: {} as Client });
 
     expect(screen.getByText('Basic Info')).toBeTruthy();
     expect(screen.getByText('No description')).toBeTruthy();
@@ -488,7 +491,7 @@ describe('HistoryDialog', () => {
     const fetchHistory = jest.fn(() => Promise.resolve(changes));
     const revertHistory = jest.fn<Promise<void>, [number, number]>(() => Promise.resolve());
     const onClose = jest.fn();
-    renderWithProviders(<HistoryDialog mapId={7} onClose={onClose} beforeRevert={beforeRevert} />, {
+    renderWithProviders(<HistoryDialog mapId="7" onClose={onClose} beforeRevert={beforeRevert} />, {
       client: { fetchHistory, revertHistory } as unknown as Client,
     });
     return { fetchHistory, revertHistory, onClose };
@@ -499,7 +502,7 @@ describe('HistoryDialog', () => {
   test('says when the map has no recorded changes', async () => {
     const { fetchHistory } = setup([]);
     expect(await screen.findByText('There is no changes available')).toBeTruthy();
-    expect(fetchHistory).toHaveBeenCalledWith(7);
+    expect(fetchHistory).toHaveBeenCalledWith('7');
   });
 
   test('lists each change with a link to view that version', async () => {
@@ -520,7 +523,7 @@ describe('HistoryDialog', () => {
 
     fireEvent.click(defined(screen.getAllByRole('button', { name: 'Revert' })[1]));
 
-    await waitFor(() => expect(revertHistory).toHaveBeenCalledWith(7, 32));
+    await waitFor(() => expect(revertHistory).toHaveBeenCalledWith('7', 32));
     await waitFor(() => expect(onClose).toHaveBeenCalledTimes(1));
     expect(reloadPage).toHaveBeenCalledTimes(1);
   });

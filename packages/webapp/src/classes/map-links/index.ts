@@ -20,7 +20,7 @@ import type Client from '../client';
 import queryClient from '../../queryClient';
 
 /** The maps, the user's own and shared, a topic of the map `mapId` can link to: the last changed first. */
-export const buildMapLinks = (mapId: number, client: Client): MapLinks => ({
+export const buildMapLinks = (mapId: string, client: Client): MapLinks => ({
   fetchMaps: async () => {
     const maps = await queryClient.fetchQuery({
       queryKey: ['maps'],

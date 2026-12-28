@@ -259,7 +259,7 @@ describe('getMapNodeDeepLink', () => {
   it('links to the map editor focused on one node, on the configured UI host', async () => {
     await initAppConfig({ uiBaseUrl: 'https://app.example.com' });
 
-    expect(getMapNodeDeepLink(12, 34)).toBe('https://app.example.com/c/maps/12/edit?node=34');
+    expect(getMapNodeDeepLink('12', 34)).toBe('https://app.example.com/c/maps/12/edit?node=34');
     expect(getMapNodeDeepLink('7', 1)).toBe('https://app.example.com/c/maps/7/edit?node=1');
   });
 });

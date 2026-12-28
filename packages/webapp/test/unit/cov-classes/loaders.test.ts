@@ -31,8 +31,12 @@ import I18nMsg from '@wisemapping/editor/classes/i18n-msg';
 import { initAppConfig, resetAppConfig } from './helpers/app-config';
 import { flushPromises, installWebCrypto } from './helpers/axios-stub';
 
+jest.mock('react-router', () => jest.requireActual('../cov-ui/router-mock'));
+
+const MAP_ID = 'c0ffee00c0ffee00c0ffee00c0ffee00';
+
 const metadata = (overrides: Partial<MapMetadata> = {}): MapMetadata => ({
-  id: 5,
+  id: MAP_ID,
   title: 'My map',
   creatorFullName: 'Ana',
   jsonProps: '{ "zoom": 1.2 }',
@@ -48,12 +52,14 @@ const runLoader = (
   id: string | undefined,
   bootstrap = false,
   hid?: string,
+  url = `http://localhost/c/maps/${id}/${pageMode}`,
 ) =>
   editorLoader(
     pageMode,
     bootstrap,
   )({
     params: id === undefined ? {} : hid === undefined ? { id } : { id, hid },
+    request: { url },
   } as unknown as LoaderFunctionArgs);
 
 let removeWebCrypto: () => void;
@@ -183,7 +189,7 @@ describe('editor page loader', () => {
     }
   });
 
-  it('rejects a non-numeric map id with a 400', async () => {
+  it('rejects what can not be a map id with a 400', async () => {
     stubClient(jest.fn());
 
     const response = await runLoader('edit', 'abc');
@@ -201,7 +207,7 @@ describe('editor page loader', () => {
     await expect(response.json()).resolves.toMatchObject({
       editorMode: 'showcase',
       zoom: 0.8,
-      mapMetadata: { id: 3, title: 'What is WiseMapping ?' },
+      mapMetadata: { id: '3', title: 'What is WiseMapping ?' },
     });
     expect(fetchMapMetadata).not.toHaveBeenCalled();
   });
@@ -210,22 +216,22 @@ describe('editor page loader', () => {
     const fetchMapMetadata = jest.fn().mockResolvedValue(metadata());
     stubClient(fetchMapMetadata);
 
-    const response = await runLoader('edit', '5');
+    const response = await runLoader('edit', MAP_ID);
 
     await expect(response.json()).resolves.toEqual({
       editorMode: 'edition-editor',
       mapMetadata: metadata(),
       zoom: 1.2,
     });
-    expect(fetchMapMetadata).toHaveBeenCalledWith(5, false);
+    expect(fetchMapMetadata).toHaveBeenCalledWith(MAP_ID, false);
   });
 
   it('reuses the cached metadata for the same map', async () => {
     const fetchMapMetadata = jest.fn().mockResolvedValue(metadata());
     stubClient(fetchMapMetadata);
 
-    await runLoader('edit', '5');
-    await runLoader('edit', '5');
+    await runLoader('edit', MAP_ID);
+    await runLoader('edit', MAP_ID);
 
     expect(fetchMapMetadata).toHaveBeenCalledTimes(1);
   });
@@ -235,7 +241,7 @@ describe('editor page loader', () => {
     // "none". An editable canvas would save to a read-only store and silently drop every edit.
     stubClient(jest.fn().mockResolvedValue(metadata({ role: 'none' })));
 
-    const response = await runLoader('edit', '5');
+    const response = await runLoader('edit', MAP_ID);
 
     await expect(response.json()).resolves.toMatchObject({ editorMode: 'viewonly-public' });
   });
@@ -244,7 +250,7 @@ describe('editor page loader', () => {
     // There is no public history endpoint ({id}/{hid}/document/xml-pub does not exist).
     stubClient(jest.fn().mockResolvedValue(metadata({ role: 'none' })));
 
-    const response = await runLoader('view-private', '5', true, '55');
+    const response = await runLoader('view-private', MAP_ID, true, '55');
 
     await expect(response.json()).resolves.toMatchObject({ editorMode: 'viewonly-private' });
   });
@@ -253,17 +259,17 @@ describe('editor page loader', () => {
     const fetchMapMetadata = jest.fn().mockResolvedValue(metadata({ xml: '<current/>' }));
     stubClient(fetchMapMetadata);
 
-    const data = await (await runLoader('view-private', '5', true, '55')).json();
+    const data = await (await runLoader('view-private', MAP_ID, true, '55')).json();
 
     // The editor then loads revision 55 from its own URL.
     expect(data.bootstrapXML).toBeUndefined();
-    expect(fetchMapMetadata).toHaveBeenCalledWith(5, false);
+    expect(fetchMapMetadata).toHaveBeenCalledWith(MAP_ID, false);
   });
 
   it('opens the private view read-only', async () => {
     stubClient(jest.fn().mockResolvedValue(metadata({ role: 'owner' })));
 
-    const response = await runLoader('view-private', '5');
+    const response = await runLoader('view-private', MAP_ID);
 
     await expect(response.json()).resolves.toMatchObject({ editorMode: 'viewonly-private' });
   });
@@ -278,7 +284,7 @@ describe('editor page loader', () => {
   ])('falls back to the default zoom for %s', async (_name, jsonProps) => {
     stubClient(jest.fn().mockResolvedValue(metadata({ jsonProps })));
 
-    const response = await runLoader('edit', '5');
+    const response = await runLoader('edit', MAP_ID);
 
     await expect(response.json()).resolves.toMatchObject({ zoom: 0.8 });
   });
@@ -287,16 +293,16 @@ describe('editor page loader', () => {
     const fetchMapMetadata = jest.fn().mockResolvedValue(metadata({ xml: '<map/>' }));
     stubClient(fetchMapMetadata);
 
-    const response = await runLoader('edit', '5', true);
+    const response = await runLoader('edit', MAP_ID, true);
 
     await expect(response.json()).resolves.toMatchObject({ bootstrapXML: '<map/>' });
-    expect(fetchMapMetadata).toHaveBeenCalledWith(5, true);
+    expect(fetchMapMetadata).toHaveBeenCalledWith(MAP_ID, true);
   });
 
   it('bootstraps without XML when the server sends none', async () => {
     stubClient(jest.fn().mockResolvedValue(metadata()));
 
-    const data = await (await runLoader('edit', '5', true)).json();
+    const data = await (await runLoader('edit', MAP_ID, true)).json();
 
     expect(data.bootstrapXML).toBeUndefined();
   });
@@ -305,7 +311,7 @@ describe('editor page loader', () => {
     window.history.pushState({}, '', '/c/maps/5/edit?zoom=2');
     stubClient(jest.fn().mockRejectedValue({ isAuth: true, status: 403 }));
 
-    const response = await runLoader('edit', '5');
+    const response = await runLoader('edit', MAP_ID);
 
     expect(response.status).toBe(302);
     expect(response.headers.get('Location')).toBe(
@@ -314,29 +320,70 @@ describe('editor page loader', () => {
     window.history.pushState({}, '', '/');
   });
 
+  it('sends a link with the number a map had to the address it has now', async () => {
+    const fetchMapMetadata = jest.fn();
+    const fetchLegacyMapId = jest.fn().mockResolvedValue(MAP_ID);
+    jest
+      .spyOn(AppConfig, 'getClient')
+      .mockReturnValue({ fetchMapMetadata, fetchLegacyMapId } as unknown as Client);
+
+    const response = await runLoader(
+      'edit',
+      '42',
+      false,
+      undefined,
+      'http://localhost/c/maps/42/edit?node=42',
+    );
+
+    expect(fetchLegacyMapId).toHaveBeenCalledWith('42');
+    expect(response.status).toBe(302);
+    expect(response.headers.get('Location')).toBe(`/c/maps/${MAP_ID}/edit?node=42`);
+    expect(fetchMapMetadata).not.toHaveBeenCalled();
+  });
+
+  it('asks to sign in when the number is of a map that can not be seen', async () => {
+    window.history.pushState({}, '', '/c/maps/42/edit');
+    const fetchLegacyMapId = jest.fn().mockRejectedValue({ isAuth: true, status: 403 });
+    jest.spyOn(AppConfig, 'getClient').mockReturnValue({ fetchLegacyMapId } as unknown as Client);
+
+    const response = await runLoader('edit', '42');
+
+    expect(response.headers.get('Location')).toBe(
+      `/c/login?redirect=${encodeURIComponent('/c/maps/42/edit')}`,
+    );
+  });
+
+  it('fails when the number can not be looked up', async () => {
+    const error = { msg: 'down', status: 500 };
+    const fetchLegacyMapId = jest.fn().mockRejectedValue(error);
+    jest.spyOn(AppConfig, 'getClient').mockReturnValue({ fetchLegacyMapId } as unknown as Client);
+
+    await expect(runLoader('view-public', '42')).rejects.toBe(error);
+  });
+
   it('rethrows other errors of the private pages', async () => {
     const error = { msg: 'Not found', status: 404 };
     stubClient(jest.fn().mockRejectedValue(error));
 
-    await expect(runLoader('view-private', '5')).rejects.toEqual(error);
+    await expect(runLoader('view-private', MAP_ID)).rejects.toEqual(error);
   });
 
   it('opens a public map read-only with the default zoom', async () => {
     stubClient(jest.fn().mockResolvedValue(metadata({ xml: '<map/>' })));
 
-    const plain = await (await runLoader('view-public', '5')).json();
+    const plain = await (await runLoader('view-public', MAP_ID)).json();
     expect(plain).toMatchObject({ editorMode: 'viewonly-public', zoom: 0.8 });
     expect(plain.bootstrapXML).toBeUndefined();
 
     queryClient.clear();
-    const boot = await (await runLoader('view-public', '5', true)).json();
+    const boot = await (await runLoader('view-public', MAP_ID, true)).json();
     expect(boot.bootstrapXML).toBe('<map/>');
   });
 
   it('answers a removed public map with a 410 response', async () => {
     stubClient(jest.fn().mockRejectedValue({ status: 410, msg: 'Flagged as spam' }));
 
-    const thrown = await runLoader('view-public', '5').catch((e: unknown) => e);
+    const thrown = await runLoader('view-public', MAP_ID).catch((e: unknown) => e);
 
     expect(thrown).toBeInstanceOf(Response);
     expect((thrown as Response).status).toBe(410);
@@ -346,7 +393,7 @@ describe('editor page loader', () => {
   it('uses a default message for a removed public map without one', async () => {
     stubClient(jest.fn().mockRejectedValue({ status: 410 }));
 
-    const thrown = (await runLoader('view-public', '5').catch((e: unknown) => e)) as Response;
+    const thrown = (await runLoader('view-public', MAP_ID).catch((e: unknown) => e)) as Response;
 
     await expect(thrown.text()).resolves.toBe(
       'The map you are looking for is no longer available.',
@@ -357,14 +404,14 @@ describe('editor page loader', () => {
     const plainError = new Error('boom');
     stubClient(jest.fn().mockRejectedValueOnce({ status: 500 }).mockRejectedValueOnce(plainError));
 
-    await expect(runLoader('view-public', '5')).rejects.toEqual({ status: 500 });
+    await expect(runLoader('view-public', MAP_ID)).rejects.toEqual({ status: 500 });
     queryClient.clear();
-    await expect(runLoader('view-public', '5')).rejects.toBe(plainError);
+    await expect(runLoader('view-public', MAP_ID)).rejects.toBe(plainError);
   });
 
   it('fails on an unknown page mode', async () => {
     stubClient(jest.fn());
 
-    await expect(runLoader('other' as PageModeType, '5')).rejects.toThrow('other');
+    await expect(runLoader('other' as PageModeType, MAP_ID)).rejects.toThrow('other');
   });
 });

@@ -149,7 +149,7 @@ export type RoomConnection = {
 export type Arrival = { copy: string; position: { epoch: number; seq: number } | undefined };
 
 export type ConnectToRoom = (
-  mapId: number,
+  mapId: string,
   events: RoomEvents,
   /** Asked each time that the room is entered, also after a cut. */
   arrival: () => Arrival,

@@ -15,7 +15,7 @@
  *   See the License for the specific language governing permissions and
  *   limitations under the License.
  */
-import axios, { AxiosInstance, AxiosResponse } from 'axios';
+import axios, { AxiosError, AxiosInstance, AxiosResponse } from 'axios';
 import Client, {
   ErrorInfo,
   MapInfo,
@@ -107,7 +107,7 @@ export default class RestClient implements Client {
     );
   }
 
-  fetchMapMetadata(id: number, includeXml = false): Promise<MapMetadata> {
+  fetchMapMetadata(id: string, includeXml = false): Promise<MapMetadata> {
     const handler = (
       success: (mapMetadata: MapMetadata) => void,
       reject: (error: ErrorInfo) => void,
@@ -128,6 +128,17 @@ export default class RestClient implements Client {
     };
 
     return new Promise(handler);
+  }
+
+  async fetchLegacyMapId(legacyId: string): Promise<string> {
+    try {
+      const response = await this.axios.get<{ id: string }>(
+        `${this.baseUrl}/api/restful/maps/legacy/${legacyId}`,
+      );
+      return response.data.id;
+    } catch (error) {
+      throw this.parseResponseOnError((error as AxiosError).response);
+    }
   }
 
   async logout(): Promise<void> {
@@ -197,7 +208,7 @@ export default class RestClient implements Client {
     }
   }
 
-  deleteMapPermission(id: number, email: string): Promise<void> {
+  deleteMapPermission(id: string, email: string): Promise<void> {
     const handler = (success: () => void, reject: (error: ErrorInfo) => void) => {
       this.axios
         .delete(
@@ -217,7 +228,7 @@ export default class RestClient implements Client {
     return new Promise(handler);
   }
 
-  addMapPermissions(id: number, message: string, permissions: Permission[]): Promise<void> {
+  addMapPermissions(id: string, message: string, permissions: Permission[]): Promise<void> {
     const handler = (success: () => void, reject: (error: ErrorInfo) => void) => {
       this.axios
         .put(
@@ -240,7 +251,7 @@ export default class RestClient implements Client {
     return new Promise(handler);
   }
 
-  fetchMapPermissions(id: number): Promise<Permission[]> {
+  fetchMapPermissions(id: string): Promise<Permission[]> {
     const handler = (
       success: (labels: Permission[]) => void,
       reject: (error: ErrorInfo) => void,
@@ -348,8 +359,8 @@ export default class RestClient implements Client {
     return new Promise(handler);
   }
 
-  importMap(model: ImportMapInfo): Promise<number> {
-    const handler = (success: (mapId: number) => void, reject: (error: ErrorInfo) => void) => {
+  importMap(model: ImportMapInfo): Promise<string> {
+    const handler = (success: (mapId: string) => void, reject: (error: ErrorInfo) => void) => {
       this.axios
         .post(
           `${this.baseUrl}/api/restful/maps?title=${encodeURIComponent(
@@ -359,7 +370,7 @@ export default class RestClient implements Client {
           { headers: { 'Content-Type': 'application/xml' } },
         )
         .then((response) => {
-          const mapId = Number.parseInt(response.headers['resourceid'], 10);
+          const mapId = String(response.headers['resourceid']);
           success(mapId);
         })
         .catch((error) => {
@@ -410,7 +421,7 @@ export default class RestClient implements Client {
     return new Promise(handler);
   }
 
-  deleteMaps(ids: number[]): Promise<void> {
+  deleteMaps(ids: string[]): Promise<void> {
     const handler = (success: () => void, reject: (error: ErrorInfo) => void) => {
       this.axios
         .delete(`${this.baseUrl}/api/restful/maps/batch?ids=${ids.join()}`, {
@@ -428,7 +439,7 @@ export default class RestClient implements Client {
     return new Promise(handler);
   }
 
-  updateMapToPublic(id: number, isPublic: boolean): Promise<void> {
+  updateMapToPublic(id: string, isPublic: boolean): Promise<void> {
     const handler = (success: () => void, reject: (error: ErrorInfo) => void) => {
       this.axios
         .put(
@@ -449,7 +460,7 @@ export default class RestClient implements Client {
     return new Promise(handler);
   }
 
-  revertHistory(id: number, hid: number): Promise<void> {
+  revertHistory(id: string, hid: number): Promise<void> {
     const handler = (success: () => void, reject: (error: ErrorInfo) => void) => {
       this.axios
         .post(`${this.baseUrl}/api/restful/maps/${id}/history/${hid}`, null, {
@@ -466,7 +477,7 @@ export default class RestClient implements Client {
     return new Promise(handler);
   }
 
-  fetchHistory(id: number): Promise<ChangeHistory[]> {
+  fetchHistory(id: string): Promise<ChangeHistory[]> {
     const handler = (
       success: (historyList: ChangeHistory[]) => void,
       reject: (error: ErrorInfo) => void,
@@ -498,7 +509,7 @@ export default class RestClient implements Client {
     return AppI18n.getDefaultLocale();
   }
 
-  renameMap(id: number, changes: Partial<BasicMapInfo>): Promise<void> {
+  renameMap(id: string, changes: Partial<BasicMapInfo>): Promise<void> {
     const handler = (success: () => void, reject: (error: ErrorInfo) => void) => {
       // Only what changed is sent: the backend refuses a title the user already has, the map's
       // own included, so resending an unchanged title would fail a description-only edit.
@@ -531,8 +542,8 @@ export default class RestClient implements Client {
     return new Promise(handler);
   }
 
-  createMap(model: BasicMapInfo): Promise<number> {
-    const handler = (success: (mapId: number) => void, reject: (error: ErrorInfo) => void) => {
+  createMap(model: BasicMapInfo): Promise<string> {
+    const handler = (success: (mapId: string) => void, reject: (error: ErrorInfo) => void) => {
       const theme = 'prism';
 
       this.axios
@@ -544,7 +555,7 @@ export default class RestClient implements Client {
           { headers: { 'Content-Type': 'application/json' } },
         )
         .then((response) => {
-          const mapId = Number.parseInt(response.headers['resourceid'], 10);
+          const mapId = String(response.headers['resourceid']);
           success(mapId);
         })
         .catch((error) => {
@@ -555,9 +566,9 @@ export default class RestClient implements Client {
     return new Promise(handler);
   }
 
-  fetchMapInfo(id: number): Promise<MapInfo> {
+  fetchMapInfo(id: string): Promise<MapInfo> {
     return this.fetchAllMaps().then((mapsInfo: MapInfo[]) => {
-      const result = mapsInfo.find((m) => m.id == id);
+      const result = mapsInfo.find((m) => m.id === id);
       if (!result) {
         throw Error(`Map with id ${id} could not be found. Please, reflesh the page.`);
       }
@@ -637,7 +648,7 @@ export default class RestClient implements Client {
     return new Promise(handler);
   }
 
-  deleteMap(id: number): Promise<void> {
+  deleteMap(id: string): Promise<void> {
     const handler = (success: () => void, reject: (error: ErrorInfo) => void) => {
       this.axios
         .delete(`${this.baseUrl}/api/restful/maps/${id}`, {
@@ -697,14 +708,14 @@ export default class RestClient implements Client {
     return new Promise(handler);
   }
 
-  duplicateMap(id: number, basicInfo: BasicMapInfo): Promise<number> {
-    const handler = (success: (mapId: number) => void, reject: (error: ErrorInfo) => void) => {
+  duplicateMap(id: string, basicInfo: BasicMapInfo): Promise<string> {
+    const handler = (success: (mapId: string) => void, reject: (error: ErrorInfo) => void) => {
       this.axios
         .post(`${this.baseUrl}/api/restful/maps/${id}`, JSON.stringify(basicInfo), {
           headers: { 'Content-Type': 'application/json' },
         })
         .then((response) => {
-          const mapId = Number.parseInt(response.headers['resourceid'], 10);
+          const mapId = String(response.headers['resourceid']);
           success(mapId);
         })
         .catch((error) => {
@@ -716,7 +727,7 @@ export default class RestClient implements Client {
     return new Promise(handler);
   }
 
-  updateStarred(id: number, starred: boolean): Promise<void> {
+  updateStarred(id: string, starred: boolean): Promise<void> {
     const handler = (success: () => void, reject: (error: ErrorInfo) => void) => {
       this.axios
         .put(`${this.baseUrl}/api/restful/maps/${id}/starred`, starred.toString(), {
@@ -772,8 +783,8 @@ export default class RestClient implements Client {
           },
         )
         .then((response) => {
-          const mapId = Number.parseInt(response.headers['resourceid'], 10);
-          success(mapId);
+          const labelId = Number.parseInt(response.headers['resourceid'], 10);
+          success(labelId);
         })
         .catch((error) => {
           const errorInfo = this.parseResponseOnError(error.response);
@@ -798,7 +809,7 @@ export default class RestClient implements Client {
     return new Promise(handler);
   }
 
-  addLabelToMap(labelId: number, mapId: number): Promise<void> {
+  addLabelToMap(labelId: number, mapId: string): Promise<void> {
     const handler = (success: () => void, reject: (error: ErrorInfo) => void) => {
       this.axios
         .post(`${this.baseUrl}/api/restful/maps/${mapId}/labels`, JSON.stringify(labelId), {
@@ -815,7 +826,7 @@ export default class RestClient implements Client {
     return new Promise(handler);
   }
 
-  deleteLabelFromMap(labelId: number, mapId: number): Promise<void> {
+  deleteLabelFromMap(labelId: number, mapId: string): Promise<void> {
     const handler = (success: () => void, reject: (error: ErrorInfo) => void) => {
       this.axios
         .delete(`${this.baseUrl}/api/restful/maps/${mapId}/labels/${labelId}`)

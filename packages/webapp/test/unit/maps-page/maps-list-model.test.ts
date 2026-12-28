@@ -27,7 +27,7 @@ import {
 const label = (id: number): Label => ({ id, title: `label ${id}`, color: '#fff' });
 
 const map = (overrides: Partial<MapInfo> = {}): MapInfo => ({
-  id: 1,
+  id: '1',
   title: 'Plan',
   starred: false,
   labels: [],
@@ -43,7 +43,11 @@ const map = (overrides: Partial<MapInfo> = {}): MapInfo => ({
 
 describe('getComparator and stableSort', () => {
   const titles = (maps: MapInfo[]) => maps.map((m) => m.title);
-  const maps = [map({ id: 1, title: 'b' }), map({ id: 2, title: 'c' }), map({ id: 3, title: 'a' })];
+  const maps = [
+    map({ id: '1', title: 'b' }),
+    map({ id: '2', title: 'c' }),
+    map({ id: '3', title: 'a' }),
+  ];
 
   test('ascending puts the smaller first, descending the greater', () => {
     expect(titles(stableSort(maps, getComparator('asc', 'title')))).toEqual(['a', 'b', 'c']);
@@ -52,54 +56,57 @@ describe('getComparator and stableSort', () => {
 
   test('equal items keep their original order, in both directions', () => {
     const same = [
-      map({ id: 1, title: 'x' }),
-      map({ id: 2, title: 'x' }),
-      map({ id: 3, title: 'x' }),
+      map({ id: '1', title: 'x' }),
+      map({ id: '2', title: 'x' }),
+      map({ id: '3', title: 'x' }),
     ];
     const ids = (list: MapInfo[]) => list.map((m) => m.id);
 
-    expect(ids(stableSort(same, getComparator('asc', 'title')))).toEqual([1, 2, 3]);
-    expect(ids(stableSort(same, getComparator('desc', 'title')))).toEqual([1, 2, 3]);
+    expect(ids(stableSort(same, getComparator('asc', 'title')))).toEqual(['1', '2', '3']);
+    expect(ids(stableSort(same, getComparator('desc', 'title')))).toEqual(['1', '2', '3']);
   });
 
   test('sorts booleans and does not change the list it is given', () => {
-    const starred = [map({ id: 1 }), map({ id: 2, starred: true })];
+    const starred = [map({ id: '1' }), map({ id: '2', starred: true })];
     const copy = [...starred];
 
-    expect(stableSort(starred, getComparator('desc', 'starred')).map((m) => m.id)).toEqual([2, 1]);
+    expect(stableSort(starred, getComparator('desc', 'starred')).map((m) => m.id)).toEqual([
+      '2',
+      '1',
+    ]);
     expect(starred).toEqual(copy);
   });
 
   test('a missing value compares as equal, so the order holds', () => {
-    type Described = { id: number; description?: string };
-    const list: Described[] = [{ id: 1 }, { id: 2, description: 'x' }];
+    type Described = { id: string; description?: string };
+    const list: Described[] = [{ id: '1' }, { id: '2', description: 'x' }];
     expect(
       stableSort(list, getComparator<Described>('asc', 'description')).map((m) => m.id),
-    ).toEqual([1, 2]);
+    ).toEqual(['1', '2']);
   });
 });
 
 describe('mapsFilter', () => {
-  const owned = map({ id: 1, title: 'Owned plan', role: 'owner' });
-  const shared = map({ id: 2, title: 'Shared plan', role: 'editor', public: true });
-  const starred = map({ id: 3, title: 'Starred', starred: true });
-  const tagged = map({ id: 4, title: 'Tagged', labels: [label(7)] });
+  const owned = map({ id: '1', title: 'Owned plan', role: 'owner' });
+  const shared = map({ id: '2', title: 'Shared plan', role: 'editor', public: true });
+  const starred = map({ id: '3', title: 'Starred', starred: true });
+  const tagged = map({ id: '4', title: 'Tagged', labels: [label(7)] });
   const maps = [owned, shared, starred, tagged];
   const ids = (filter: Parameters<typeof mapsFilter>[0], search = '') =>
     maps.filter(mapsFilter(filter, search)).map((m) => m.id);
 
   test.each([
-    ['all', { type: 'all' as const }, [1, 2, 3, 4]],
-    ['owned', { type: 'owned' as const }, [1, 3, 4]],
-    ['shared', { type: 'shared' as const }, [2]],
-    ['starred', { type: 'starred' as const }, [3]],
-    ['public', { type: 'public' as const }, [2]],
+    ['all', { type: 'all' as const }, ['1', '2', '3', '4']],
+    ['owned', { type: 'owned' as const }, ['1', '3', '4']],
+    ['shared', { type: 'shared' as const }, ['2']],
+    ['starred', { type: 'starred' as const }, ['3']],
+    ['public', { type: 'public' as const }, ['2']],
   ])('the %s entry', (_name, filter, expected) => {
     expect(ids(filter)).toEqual(expected);
   });
 
   test('the label entry lists the maps with that label', () => {
-    expect(ids({ type: 'label', label: label(7) })).toEqual([4]);
+    expect(ids({ type: 'label', label: label(7) })).toEqual(['4']);
     expect(ids({ type: 'label', label: label(9) })).toEqual([]);
   });
 
@@ -108,8 +115,8 @@ describe('mapsFilter', () => {
   });
 
   test('the search narrows the entry by title, ignoring case', () => {
-    expect(ids({ type: 'all' }, 'PLAN')).toEqual([1, 2]);
-    expect(ids({ type: 'shared' }, 'plan')).toEqual([2]);
+    expect(ids({ type: 'all' }, 'PLAN')).toEqual(['1', '2']);
+    expect(ids({ type: 'shared' }, 'plan')).toEqual(['2']);
     expect(ids({ type: 'all' }, 'nothing like this')).toEqual([]);
   });
 

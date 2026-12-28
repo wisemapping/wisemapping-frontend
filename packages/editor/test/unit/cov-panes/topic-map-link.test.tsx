@@ -26,17 +26,14 @@ import { property, renderPane } from './helpers';
 
 jest.mock('@wisemapping/mindplot', () => ({
   DesignerKeyboard: { pause: () => undefined, resume: () => undefined },
-  mapIdOfUrl: (url: string) => {
-    const id = /\/c\/maps\/(\d+)\/edit$/.exec(url)?.[1];
-    return id === undefined ? undefined : Number(id);
-  },
-  mapUrlOf: (id: number) => `https://maps.example.org/c/maps/${id}/edit`,
+  mapIdOfUrl: (url: string) => /\/c\/maps\/(\d+)\/edit$/.exec(url)?.[1],
+  mapUrlOf: (id: string) => `https://maps.example.org/c/maps/${id}/edit`,
 }));
 
 const urlOf = (id: number) => `https://maps.example.org/c/maps/${id}/edit`;
 const MAPS: LinkableMap[] = [
-  { id: 1, title: 'Product roadmap', lastModified: '2026-03-12T12:00:00Z' },
-  { id: 2, title: 'Marketing plan' },
+  { id: '1', title: 'Product roadmap', lastModified: '2026-03-12T12:00:00Z' },
+  { id: '2', title: 'Marketing plan' },
 ];
 
 const open = (link = '', fetchMaps: () => Promise<LinkableMap[]> = () => Promise.resolve(MAPS)) => {
@@ -158,7 +155,7 @@ describe('TopicLinkEditor with maps to link to', () => {
   });
 
   it('draws the first hundred of many maps, and says so', async () => {
-    const many = Array.from({ length: 150 }, (_, id) => ({ id, title: `Map ${id}` }));
+    const many = Array.from({ length: 150 }, (_, id) => ({ id: String(id), title: `Map ${id}` }));
     open('', () => Promise.resolve(many));
     showMaps();
     await screen.findByText('Map 0');

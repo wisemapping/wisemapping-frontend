@@ -91,7 +91,7 @@ const renderPage = (pageMode: PageModeType = 'edit'): (() => void) => {
   const Page = (): React.ReactElement => {
     const [, forceRender] = React.useReducer((renders: number) => renders + 1, 0);
     rerenderPage = () => act(() => forceRender());
-    return <EditorPage mapId={1} pageMode={pageMode} />;
+    return <EditorPage mapId="1" pageMode={pageMode} />;
   };
   renderWithProviders(<Page />, { client });
   return () => rerenderPage();

@@ -44,7 +44,7 @@ export interface MapsListState {
   /** The page shown, 0-based: always one that exists. */
   page: number;
   rowsPerPage: number;
-  selected: number[];
+  selected: string[];
   /** The maps the entry and the search list, on every page. */
   filteredMaps: MapInfo[];
   /** The maps of the page shown, sorted. */
@@ -53,10 +53,10 @@ export interface MapsListState {
   changePage: (newPage: number) => void;
   changeRowsPerPage: (count: number) => void;
   changeSearch: (value: string) => void;
-  toggleSelected: (id: number) => void;
+  toggleSelected: (id: string) => void;
   selectAll: (checked: boolean) => void;
   clearSelection: () => void;
-  isSelected: (id: number) => boolean;
+  isSelected: (id: string) => boolean;
 }
 
 export const useMapsListState = (filter: Filter, maps: MapInfo[]): MapsListState => {
@@ -65,7 +65,7 @@ export const useMapsListState = (filter: Filter, maps: MapInfo[]): MapsListState
   const [search, setSearch] = useState('');
   const [requestedPage, setRequestedPage] = useState(0);
   const [rowsPerPage, setRowsPerPage] = useState(10);
-  const [selected, setSelected] = useState<number[]>([]);
+  const [selected, setSelected] = useState<string[]>([]);
 
   // Adjusted while rendering, not in an effect: the list never shows a frame of the old entry's
   // selection or page.
@@ -105,7 +105,7 @@ export const useMapsListState = (filter: Filter, maps: MapInfo[]): MapsListState
     setRequestedPage(0);
   }, []);
   const toggleSelected = useCallback(
-    (id: number): void =>
+    (id: string): void =>
       setSelected((current) =>
         current.includes(id) ? current.filter((other) => other !== id) : [...current, id],
       ),
@@ -136,6 +136,6 @@ export const useMapsListState = (filter: Filter, maps: MapInfo[]): MapsListState
     selectAll: (checked: boolean): void =>
       setSelected(checked ? filteredMaps.map((map) => map.id) : []),
     clearSelection,
-    isSelected: (id: number): boolean => selected.includes(id),
+    isSelected: (id: string): boolean => selected.includes(id),
   };
 };

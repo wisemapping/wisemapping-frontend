@@ -38,7 +38,7 @@ export type Snapshot = { previous: MapInfo[] | undefined };
 /** Replaces the cached map `id` with `change(map)`; a list not loaded yet stays unloaded. */
 const updateCachedMap = async (
   queryClient: QueryClient,
-  id: number,
+  id: string,
   change: (map: MapInfo) => MapInfo,
 ): Promise<Snapshot> => {
   // A reload in flight would overwrite the optimistic list with the one from before the change.
@@ -56,7 +56,7 @@ const rollback = (queryClient: QueryClient, snapshot: Snapshot | undefined): voi
   }
 };
 
-export type StarMapVariables = { id: number; starred: boolean };
+export type StarMapVariables = { id: string; starred: boolean };
 
 /** Stars or unstars a map: `starred` is the new value. */
 export const useStarMap = (): UseMutationResult<void, ErrorInfo, StarMapVariables, Snapshot> => {
@@ -74,7 +74,7 @@ export const useStarMap = (): UseMutationResult<void, ErrorInfo, StarMapVariable
   });
 };
 
-export type RemoveLabelVariables = { mapId: number; labelId: number };
+export type RemoveLabelVariables = { mapId: string; labelId: number };
 
 /** Takes a label off one map (the label itself stays). */
 export const useRemoveLabel = (): UseMutationResult<

@@ -260,13 +260,13 @@ describe('App', () => {
   });
 
   test.each([
-    ['/c/maps/12/edit', 'edit', { pageMode: 'edit', mapId: 12 }],
-    ['/c/maps/12/edit?zoom=1.5', 'edit', { pageMode: 'edit', mapId: 12, zoom: 1.5 }],
-    ['/c/maps/12/print', 'view-private', { pageMode: 'view-private', mapId: 12 }],
-    ['/c/maps/12/7/view', 'view-private', { pageMode: 'view-private', mapId: 12, hid: 7 }],
-    ['/c/maps/12/public', 'view-public', { pageMode: 'view-public', mapId: 12 }],
-    ['/c/maps/12/embed', 'view-public', { pageMode: 'view-public', mapId: 12 }],
-    ['/c/maps/12/try', 'try', { pageMode: 'try', mapId: 12 }],
+    ['/c/maps/12/edit', 'edit', { pageMode: 'edit', mapId: '12' }],
+    ['/c/maps/12/edit?zoom=1.5', 'edit', { pageMode: 'edit', mapId: '12', zoom: 1.5 }],
+    ['/c/maps/12/print', 'view-private', { pageMode: 'view-private', mapId: '12' }],
+    ['/c/maps/12/7/view', 'view-private', { pageMode: 'view-private', mapId: '12', hid: 7 }],
+    ['/c/maps/12/public', 'view-public', { pageMode: 'view-public', mapId: '12' }],
+    ['/c/maps/12/embed', 'view-public', { pageMode: 'view-public', mapId: '12' }],
+    ['/c/maps/12/try', 'try', { pageMode: 'try', mapId: '12' }],
   ])('%s opens the editor in %s mode', async (url, mode, props) => {
     renderAt(url);
 

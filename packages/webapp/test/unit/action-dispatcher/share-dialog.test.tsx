@@ -39,7 +39,7 @@ const client = {
 } as unknown as Client;
 
 const renderDialog = (onClose = jest.fn()) => {
-  renderWithProviders(<ShareDialog mapId={101} onClose={onClose} />, { client });
+  renderWithProviders(<ShareDialog mapId="101" onClose={onClose} />, { client });
   return onClose;
 };
 
@@ -65,7 +65,7 @@ describe('ShareDialog', () => {
     expect(within(people).getByText('Diego Martin')).toBeDefined();
     expect(within(people).getByText('priya@wisemapping.com')).toBeDefined();
     expect(within(people).getByText('Owner')).toBeDefined();
-    expect(mockFetchMapPermissions).toHaveBeenCalledWith(101);
+    expect(mockFetchMapPermissions).toHaveBeenCalledWith('101');
   });
 
   test('keeps Share disabled until the typed address looks like an email', async () => {
@@ -87,7 +87,7 @@ describe('ShareDialog', () => {
     fireEvent.click(shareButton());
 
     await waitFor(() =>
-      expect(mockAddMapPermissions).toHaveBeenCalledWith(101, '', [
+      expect(mockAddMapPermissions).toHaveBeenCalledWith('101', '', [
         { email: 'sam@wisemapping.com', role: 'editor' },
       ]),
     );
@@ -102,7 +102,7 @@ describe('ShareDialog', () => {
     fireEvent.click(shareButton());
 
     await waitFor(() =>
-      expect(mockAddMapPermissions).toHaveBeenCalledWith(101, '', [
+      expect(mockAddMapPermissions).toHaveBeenCalledWith('101', '', [
         { email: 'sam@wisemapping.com', role: 'viewer' },
       ]),
     );
@@ -118,7 +118,7 @@ describe('ShareDialog', () => {
     fireEvent.click(shareButton());
 
     await waitFor(() =>
-      expect(mockAddMapPermissions).toHaveBeenCalledWith(101, '', [
+      expect(mockAddMapPermissions).toHaveBeenCalledWith('101', '', [
         { email: 'sam@wisemapping.com', role: 'editor' },
         { email: 'lee@wisemapping.com', role: 'editor' },
         { email: 'mo@wisemapping.com', role: 'editor' },
@@ -138,7 +138,7 @@ describe('ShareDialog', () => {
     fireEvent.click(shareButton());
 
     await waitFor(() =>
-      expect(mockAddMapPermissions).toHaveBeenCalledWith(101, 'Have a look at this.', [
+      expect(mockAddMapPermissions).toHaveBeenCalledWith('101', 'Have a look at this.', [
         { email: 'sam@wisemapping.com', role: 'editor' },
       ]),
     );
@@ -168,7 +168,7 @@ describe('ShareDialog', () => {
     fireEvent.click(shareButton());
 
     await waitFor(() =>
-      expect(mockAddMapPermissions).toHaveBeenCalledWith(101, '', [
+      expect(mockAddMapPermissions).toHaveBeenCalledWith('101', '', [
         { email: 'sam@wisemapping.com', role: 'editor' },
       ]),
     );
@@ -213,7 +213,7 @@ describe('ShareDialog', () => {
     fireEvent.click(shareButton());
 
     await waitFor(() =>
-      expect(mockAddMapPermissions).toHaveBeenCalledWith(101, BURST_TEXT, [
+      expect(mockAddMapPermissions).toHaveBeenCalledWith('101', BURST_TEXT, [
         { email: 'sam@wisemapping.com', role: 'editor' },
         { email: `${BURST_TEXT}@example.org`, role: 'editor' },
       ]),
@@ -227,7 +227,7 @@ describe('ShareDialog', () => {
     fireEvent.click(within(row).getByRole('button', { name: 'Delete collaborator' }));
 
     await waitFor(() =>
-      expect(mockDeleteMapPermission).toHaveBeenCalledWith(101, 'diego@wisemapping.com'),
+      expect(mockDeleteMapPermission).toHaveBeenCalledWith('101', 'diego@wisemapping.com'),
     );
   });
 

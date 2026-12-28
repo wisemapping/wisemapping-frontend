@@ -47,7 +47,7 @@ const wrapperFor = (
 describe('useFetchMapById', () => {
   it('keeps the same MapInfo reference across re-renders', async () => {
     const client = { fetchMapMetadata: jest.fn().mockResolvedValue(metadata) } as unknown as Client;
-    const { result, rerender } = renderHook(() => useFetchMapById(7), {
+    const { result, rerender } = renderHook(() => useFetchMapById('7'), {
       wrapper: wrapperFor(client),
     });
 
@@ -64,7 +64,7 @@ describe('useFetchMapById', () => {
 
   it('maps the metadata onto the MapInfo fields callers read', async () => {
     const client = { fetchMapMetadata: jest.fn().mockResolvedValue(metadata) } as unknown as Client;
-    const { result } = renderHook(() => useFetchMapById(7), { wrapper: wrapperFor(client) });
+    const { result } = renderHook(() => useFetchMapById('7'), { wrapper: wrapperFor(client) });
 
     await waitFor(() => expect(result.current.data).toBeDefined());
 
@@ -87,7 +87,7 @@ describe('useFetchMapById', () => {
       .mockResolvedValueOnce({ ...metadata, title: 'Renamed' });
     const client = { fetchMapMetadata } as unknown as Client;
 
-    const first = renderHook(() => useFetchMapById(7), {
+    const first = renderHook(() => useFetchMapById('7'), {
       wrapper: wrapperFor(client, queryClient),
     });
     await waitFor(() => expect(first.result.current.data?.title).toBe('A map'));
@@ -95,7 +95,7 @@ describe('useFetchMapById', () => {
 
     handleOnMutationSuccess(jest.fn(), queryClient);
 
-    const second = renderHook(() => useFetchMapById(7), {
+    const second = renderHook(() => useFetchMapById('7'), {
       wrapper: wrapperFor(client, queryClient),
     });
     await waitFor(() => expect(second.result.current.data?.title).toBe('Renamed'));

@@ -79,15 +79,13 @@ const PageEditorWrapper = ({ mode }: { mode: PageModeType }) => {
   const zoomStr = searchParams.get('zoom');
   const zoom = zoomStr ? Number.parseFloat(zoomStr) : undefined;
 
-  const mapId: number = Number.parseInt(id);
-
   // Is a history view ?
   const hidStr = useParams()['hid'];
   const hid = hidStr ? Number.parseInt(hidStr) : undefined;
 
   return (
     <Suspense fallback={<EditorLoadingSkeleton />}>
-      <EditorPage pageMode={mode} mapId={mapId} hid={hid} zoom={zoom} />
+      <EditorPage pageMode={mode} mapId={id} hid={hid} zoom={zoom} />
     </Suspense>
   );
 };

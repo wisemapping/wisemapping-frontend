@@ -85,7 +85,7 @@ test.describe('Maps list', () => {
     await expect(dialog).toBeVisible();
     await dialog.locator('input[name="title"]').fill('My Test Map');
     await dialog.getByRole('button', { name: 'Create' }).click();
-    await expect(page).toHaveURL(/\/c\/maps\/\d+\/edit/);
+    await expect(page).toHaveURL(/\/c\/maps\/[0-9a-f]{32}\/edit/);
   });
 
   test.describe('"El Mapa"', () => {

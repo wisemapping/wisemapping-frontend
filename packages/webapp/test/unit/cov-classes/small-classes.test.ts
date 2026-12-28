@@ -24,7 +24,7 @@ import Client from '../../../src/classes/client';
 import { appLogger } from '../../../src/utils/logger';
 
 describe('MapInfoImpl', () => {
-  const build = (client: Partial<Client>, starred?: boolean, id = 4) =>
+  const build = (client: Partial<Client>, starred?: boolean, id = '4') =>
     new MapInfoImpl(id, client as Client, 'Title', 'Ana Li', 1.5, starred);
 
   it('exposes the map details it was built with', () => {
@@ -56,7 +56,7 @@ describe('MapInfoImpl', () => {
 
     await info.updateStarred(true);
 
-    expect(updateStarred).toHaveBeenCalledWith(4, true);
+    expect(updateStarred).toHaveBeenCalledWith('4', true);
     await expect(info.isStarred()).resolves.toBe(true);
   });
 
@@ -66,7 +66,7 @@ describe('MapInfoImpl', () => {
 
     await info.updateTitle('  New title  ');
 
-    expect(renameMap).toHaveBeenCalledWith(4, { title: 'New title' });
+    expect(renameMap).toHaveBeenCalledWith('4', { title: 'New title' });
     expect(info.getTitle()).toBe('New title');
   });
 
@@ -81,9 +81,9 @@ describe('MapInfoImpl', () => {
 
   it('updateTitle refuses an invalid map id', async () => {
     const renameMap = jest.fn();
-    const info = build({ renameMap }, undefined, Number.NaN);
+    const info = build({ renameMap }, undefined, '');
 
-    await expect(info.updateTitle('x')).rejects.toThrow('Invalid map ID: NaN');
+    await expect(info.updateTitle('x')).rejects.toThrow('Invalid map ID: ');
     expect(renameMap).not.toHaveBeenCalled();
   });
 

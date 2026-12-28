@@ -34,7 +34,7 @@ const DeleteDialog = ({ mapId, onClose }: SimpleDialogProps): React.ReactElement
   const [error, setError] = React.useState<ErrorInfo>();
 
   const mutation = useMutation({
-    mutationFn: (id: number) => client.deleteMap(id),
+    mutationFn: (id: string) => client.deleteMap(id),
     onSuccess: (_data, id) => {
       // Everything under ['maps'] but the deleted map itself: this dialog still shows it, and
       // refetching it would ask for a map that no longer exists.

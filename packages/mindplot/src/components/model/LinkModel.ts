@@ -18,17 +18,18 @@
 import { $assert } from '../util/assert';
 import type { FeatureAttributes } from './FeatureModel';
 import FeatureModel from './FeatureModel';
-import { mapIdOfUrl, mapUrlOf, ownMapIdOfUrl } from './mapLink';
+import { isMapId, mapIdOfUrl, mapUrlOf, ownMapIdOfUrl } from './mapLink';
 
 /** The `urlType` of a link to a map of this server: its `url` is the id of the map. */
 const MAP_TYPE = 'map';
 
-const isMapId = (attributes: Record<string, unknown>): boolean =>
-  attributes['urlType'] === MAP_TYPE && /^\d+$/.test(String(attributes['url']));
+const isMap = (attributes: Record<string, unknown>): boolean =>
+  attributes['urlType'] === MAP_TYPE && isMapId(String(attributes['url']));
 
 /**
- * A link to a page, or to a map of this server. The latter is saved by the id of the map
- * (`<link url="42" urlType="map"/>`), so it still opens it if the server changes its address.
+ * A link to a page, or to a map of this server. The latter can be saved by the id of the map alone
+ * (`<link url="4f0c...9a" urlType="map"/>`), and then opens it if the server changes its address:
+ * see `ownMapIdOfUrl`.
  */
 class LinkModel extends FeatureModel {
   // As the browser reads it: after any space or control character.
@@ -38,8 +39,8 @@ class LinkModel extends FeatureModel {
   constructor(attributes: FeatureAttributes) {
     super('link');
     // A missing url is rejected by setUrl, as an empty one.
-    if (isMapId(attributes)) {
-      this.setMapId(Number(attributes['url']));
+    if (isMap(attributes)) {
+      this.setMapId(String(attributes['url']));
     } else {
       this.setUrl(attributes['url'] ?? '');
     }
@@ -49,7 +50,7 @@ class LinkModel extends FeatureModel {
   getUrl(): string {
     // setAttributes can remove the attribute (an undefined value in an undo snapshot).
     const url: string | undefined = this.getAttribute('url');
-    return this.getAttribute('urlType') === MAP_TYPE ? mapUrlOf(Number(url)) : (url ?? '');
+    return this.getAttribute('urlType') === MAP_TYPE ? mapUrlOf(url ?? '') : (url ?? '');
   }
 
   /** Whether it opens another mind map, rather than any other page. */
@@ -57,8 +58,8 @@ class LinkModel extends FeatureModel {
     return mapIdOfUrl(this.getUrl()) !== undefined;
   }
 
-  setMapId(id: number): void {
-    this.setAttribute('url', String(id));
+  setMapId(id: string): void {
+    this.setAttribute('url', id);
     this.setAttribute('urlType', MAP_TYPE);
   }
 
@@ -97,8 +98,8 @@ class LinkModel extends FeatureModel {
 
   override setAttributes(attributes: Record<string, unknown>): void {
     // The id of a map is no url to be fixed: both attributes go together (an undo has them).
-    if (isMapId(attributes)) {
-      this.setMapId(Number(attributes['url']));
+    if (isMap(attributes)) {
+      this.setMapId(String(attributes['url']));
       const others = { ...attributes };
       delete others['url'];
       delete others['urlType'];

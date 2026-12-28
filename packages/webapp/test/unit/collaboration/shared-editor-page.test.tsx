@@ -47,7 +47,7 @@ const metadata = (role: Role): EditorMetadata => ({
   zoom: 1,
   bootstrapXML: '<map/>',
   mapMetadata: {
-    id: 7,
+    id: '7',
     title: 'Map',
     creatorFullName: 'Ana',
     jsonProps: '',
@@ -63,7 +63,7 @@ describe('SharedEditorPage', () => {
   const show = (role: Role) =>
     render(
       <SharedEditorPage
-        mapId={7}
+        mapId="7"
         editorMetadata={metadata(role)}
         connect={(_id, given) => {
           events = given;
@@ -127,13 +127,13 @@ describe('SharedEditorPage', () => {
   });
 
   it('leaves the room and forgets the map it was opened with', async () => {
-    queryClient.setQueryData(mapMetadataQueryKey(7, true), metadata('owner').mapMetadata);
+    queryClient.setQueryData(mapMetadataQueryKey('7', true), metadata('owner').mapMetadata);
     const { unmount } = show('owner');
     join(presence(1, true));
     leave.mockClear();
     unmount();
     await act(async () => Promise.resolve());
     expect(leave).toHaveBeenCalledTimes(1);
-    expect(queryClient.getQueryData(mapMetadataQueryKey(7, true))).toBeUndefined();
+    expect(queryClient.getQueryData(mapMetadataQueryKey('7', true))).toBeUndefined();
   });
 });

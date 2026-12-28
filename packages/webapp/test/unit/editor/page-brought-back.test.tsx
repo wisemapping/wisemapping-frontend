@@ -40,7 +40,7 @@ const showPage = (persisted: boolean) => {
 test('a page that the browser brings back as it was loads the map again', () => {
   const { unmount } = render(
     <SharedEditorPage
-      mapId={7}
+      mapId="7"
       editorMetadata={{ editorMode: 'edition-owner', mapMetadata: {} } as EditorMetadata}
       connect={() => ({
         moveCursor: jest.fn(),

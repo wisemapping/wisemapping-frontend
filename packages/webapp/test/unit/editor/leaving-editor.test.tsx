@@ -128,7 +128,7 @@ const SAVING = 'Saving your last changes…';
 
 const show = async () => {
   const client = { fetchAccountInfo: () => new Promise(() => undefined) } as unknown as Client;
-  renderWithProviders(<EditorPage mapId={1} pageMode="edit" />, { client });
+  renderWithProviders(<EditorPage mapId="1" pageMode="edit" />, { client });
   await screen.findByRole('button', { name: 'sign out' });
 };
 

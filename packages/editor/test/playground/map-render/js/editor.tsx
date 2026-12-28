@@ -52,10 +52,10 @@ const mapLinks: MapLinks | undefined = new URLSearchParams(window.location.searc
   ? {
       fetchMaps: () =>
         Promise.resolve([
-          { id: 11, title: 'Product roadmap', lastModified: '2026-03-12T10:00:00Z' },
-          { id: 12, title: 'Marketing plan', lastModified: '2026-02-20T10:00:00Z' },
-          { id: 13, title: 'Team onboarding', lastModified: '2026-01-08T10:00:00Z' },
-          { id: 14, title: 'Research notes', lastModified: '2025-12-01T10:00:00Z' },
+          { id: '11', title: 'Product roadmap', lastModified: '2026-03-12T10:00:00Z' },
+          { id: '12', title: 'Marketing plan', lastModified: '2026-02-20T10:00:00Z' },
+          { id: '13', title: 'Team onboarding', lastModified: '2026-01-08T10:00:00Z' },
+          { id: '14', title: 'Research notes', lastModified: '2025-12-01T10:00:00Z' },
         ]),
     }
   : undefined;

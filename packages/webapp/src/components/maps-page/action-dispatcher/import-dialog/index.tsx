@@ -69,11 +69,11 @@ const ImportDialog = ({ onClose }: CreateProps): React.ReactElement => {
   const suggestedTitleRef = React.useRef('');
   const intl = useIntl();
 
-  const mutation = useMutation<number, ErrorInfo, ImportModel>({
+  const mutation = useMutation<string, ErrorInfo, ImportModel>({
     mutationFn: ({ content, ...model }: ImportModel) => {
       return client.importMap({ ...model, ...(content !== undefined && { content }) });
     },
-    onSuccess: (mapId: number) => {
+    onSuccess: (mapId: string) => {
       window.location.href = `/c/maps/${mapId}/edit`;
     },
     onError: (error) => {

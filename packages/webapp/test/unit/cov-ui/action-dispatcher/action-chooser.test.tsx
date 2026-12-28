@@ -53,7 +53,7 @@ const setup = (role: Role | undefined, open = true) => {
   document.body.appendChild(anchor);
   const onClose = jest.fn();
   renderWithProviders(
-    <ActionChooser mapId={9} onClose={onClose} anchor={open ? anchor : undefined} />,
+    <ActionChooser mapId="9" onClose={onClose} anchor={open ? anchor : undefined} />,
   );
   return onClose;
 };
@@ -68,7 +68,7 @@ describe('ActionChooser', () => {
   test('the owner gets every action', () => {
     setup('owner');
     expect(items()).toEqual(ALL);
-    expect(mockUseFetchMapById).toHaveBeenCalledWith(9);
+    expect(mockUseFetchMapById).toHaveBeenCalledWith('9');
   });
 
   test('an editor can not rename, publish or share', () => {

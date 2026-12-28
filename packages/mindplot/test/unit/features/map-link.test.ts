@@ -25,14 +25,16 @@ jest.mock('../../../src/components/export/PDFExporter', () => ({
   default: class MockPDFExporter {},
 }));
 
+const HASH = 'c0ffee00c0ffee00c0ffee00c0ffee00';
 const MAP_URL = 'https://app.wisemapping.com/c/maps/42/edit';
 
 describe('mapIdOfUrl', () => {
   it.each([
-    [MAP_URL, 42],
-    ['http://localhost:3000/c/maps/7/public', 7],
-    ['https://example.org/wise/c/maps/7/edit/', 7],
-    [`${MAP_URL}?node=12`, 42],
+    [MAP_URL, '42'],
+    ['http://localhost:3000/c/maps/7/public', '7'],
+    ['https://example.org/wise/c/maps/7/edit/', '7'],
+    [`${MAP_URL}?node=12`, '42'],
+    [`https://app.wisemapping.com/c/maps/${HASH}/public`, HASH],
   ])('reads the map of %s', (url, id) => {
     expect(mapIdOfUrl(url)).toBe(id);
   });
@@ -41,6 +43,8 @@ describe('mapIdOfUrl', () => {
     'https://www.wisemapping.com',
     'https://app.wisemapping.com/c/maps/',
     'https://app.wisemapping.com/c/maps/abc/edit',
+    `https://app.wisemapping.com/c/maps/${HASH}0/edit`,
+    `https://app.wisemapping.com/c/maps/${HASH.toUpperCase()}/edit`,
     // A revision, or the try page, is not the map.
     'https://app.wisemapping.com/c/maps/42/3/view',
     'https://app.wisemapping.com/c/maps/42/try',
@@ -99,11 +103,11 @@ describe('the icon of a link', () => {
     const { designer, save, topic } = await buildDesigner(MAP);
     const before = save();
 
-    topic(1).setLinkValue(mapUrlOf(42));
+    topic(1).setLinkValue(mapUrlOf('42'));
     const after = save();
     expect(after).toContain('<link url="42" urlType="map"/>');
     expect(after).not.toContain('/c/maps/');
-    expect(topic(1).getLinkValue()).toBe(mapUrlOf(42));
+    expect(topic(1).getLinkValue()).toBe(mapUrlOf('42'));
 
     designer.undo();
     expect(save()).toEqual(before);
@@ -116,11 +120,26 @@ describe('the icon of a link', () => {
     expect(save()).toEqual(after);
   });
 
+  it('of a map known by a hash is saved by its url, which the version before the hashes keeps', () => {
+    const url = mapUrlOf(HASH);
+    const link = new LinkModel({ url });
+
+    expect(link.getAttributes()).toEqual({ url, urlType: 'url' });
+    expect(link.isMapLink()).toBe(true);
+  });
+
+  it('by the hash alone opens the map', () => {
+    const link = new LinkModel({ url: HASH, urlType: 'map' });
+
+    expect(link.getUrl()).toBe(mapUrlOf(HASH));
+    expect(link.getAttributes()).toEqual({ url: HASH, urlType: 'map' });
+  });
+
   it('opens the map of the id it was saved with', async () => {
     const saved = MAP.replace('url="https://example.com" urlType="url"', 'url="42" urlType="map"');
     const { save, topic } = await buildDesigner(saved);
 
-    expect(topic(1).getLinkValue()).toBe(mapUrlOf(42));
+    expect(topic(1).getLinkValue()).toBe(mapUrlOf('42'));
     expect(save()).toContain('<link url="42" urlType="map"/>');
   });
 
@@ -128,8 +147,8 @@ describe('the icon of a link', () => {
     // The ids of another server are of other maps.
     MAP_URL,
     // The id alone would lose the topic, or the page.
-    `${mapUrlOf(42)}?node=3`,
-    mapUrlOf(42).replace('edit', 'public'),
+    `${mapUrlOf('42')}?node=3`,
+    mapUrlOf('42').replace('edit', 'public'),
   ])('keeps the whole of %s', (url) => {
     expect(new LinkModel({ url }).getAttributes()).toEqual({ url, urlType: 'url' });
   });

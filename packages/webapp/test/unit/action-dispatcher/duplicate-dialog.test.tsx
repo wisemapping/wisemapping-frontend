@@ -23,7 +23,7 @@ import { fireEvent, screen, waitFor } from '@testing-library/react';
 // query resolves. Stubbing it keeps this suite about the dialog itself.
 const mockUseFetchMapById = jest.fn();
 jest.mock('../../../src/classes/middleware', () => ({
-  useFetchMapById: (id: number) => mockUseFetchMapById(id),
+  useFetchMapById: (id: string) => mockUseFetchMapById(id),
 }));
 
 import DuplicateDialog from '../../../src/components/maps-page/action-dispatcher/duplicate-dialog';
@@ -36,7 +36,7 @@ import { renderWithProviders } from '../helpers/render';
 import { typeInBurst } from '../burst-typing';
 
 const map: MapInfo = {
-  id: 101,
+  id: '101',
   title: 'Original Mindmap',
   description: 'Original Description',
   starred: false,
@@ -53,7 +53,7 @@ const mockDuplicateMap = jest.fn<Promise<number>, [number, unknown]>();
 
 const client = { duplicateMap: mockDuplicateMap } as unknown as Client;
 
-const renderDialog = (mapId = 101, onClose = jest.fn()) =>
+const renderDialog = (mapId = '101', onClose = jest.fn()) =>
   renderWithProviders(<DuplicateDialog mapId={mapId} onClose={onClose} />, { client });
 
 const submitButton = (): HTMLElement => screen.getByRole('button', { name: 'Duplicate' });
@@ -89,7 +89,7 @@ describe('DuplicateDialog', () => {
   });
 
   test('submits the edited title and description to duplicateMap', async () => {
-    renderDialog(101);
+    renderDialog('101');
 
     const title = await screen.findByDisplayValue('Copy of Original Mindmap');
     fireEvent.change(title, { target: { value: 'New Copy Map' } });
@@ -100,7 +100,7 @@ describe('DuplicateDialog', () => {
     fireEvent.click(submitButton());
 
     await waitFor(() =>
-      expect(mockDuplicateMap).toHaveBeenCalledWith(101, {
+      expect(mockDuplicateMap).toHaveBeenCalledWith('101', {
         title: 'New Copy Map',
         description: 'New Copy Description',
       }),
@@ -108,7 +108,7 @@ describe('DuplicateDialog', () => {
   });
 
   test('takes 200 characters typed in one burst', async () => {
-    renderDialog(101);
+    renderDialog('101');
     const title = (await screen.findByDisplayValue('Copy of Original Mindmap')) as HTMLInputElement;
     const description = screen.getByDisplayValue('Original Description') as HTMLInputElement;
     fireEvent.change(title, { target: { value: '' } });
@@ -118,7 +118,7 @@ describe('DuplicateDialog', () => {
     fireEvent.click(submitButton());
 
     await waitFor(() =>
-      expect(mockDuplicateMap).toHaveBeenCalledWith(101, {
+      expect(mockDuplicateMap).toHaveBeenCalledWith('101', {
         title: title.value,
         description: description.value,
       }),
@@ -126,14 +126,14 @@ describe('DuplicateDialog', () => {
   });
 
   test('trims the submitted title', async () => {
-    renderDialog(101);
+    renderDialog('101');
 
     const title = await screen.findByDisplayValue('Copy of Original Mindmap');
     fireEvent.change(title, { target: { value: '  Padded Title  ' } });
     fireEvent.click(submitButton());
 
     await waitFor(() =>
-      expect(mockDuplicateMap).toHaveBeenCalledWith(101, {
+      expect(mockDuplicateMap).toHaveBeenCalledWith('101', {
         title: 'Padded Title',
         description: 'Original Description',
       }),
@@ -141,7 +141,7 @@ describe('DuplicateDialog', () => {
   });
 
   test('refuses to submit a blank title', async () => {
-    renderDialog(101);
+    renderDialog('101');
 
     const title = (await screen.findByDisplayValue('Copy of Original Mindmap')) as HTMLInputElement;
     fireEvent.change(title, { target: { value: '   ' } });
@@ -160,7 +160,7 @@ describe('DuplicateDialog', () => {
   test('surfaces a server error instead of closing the dialog', async () => {
     mockDuplicateMap.mockRejectedValue({ msg: 'Map could not be duplicated' });
     const onClose = jest.fn();
-    renderDialog(101, onClose);
+    renderDialog('101', onClose);
 
     await screen.findByDisplayValue('Copy of Original Mindmap');
     fireEvent.click(submitButton());
@@ -172,7 +172,7 @@ describe('DuplicateDialog', () => {
   test('reports an invalid map id without calling the client', async () => {
     mockUseFetchMapById.mockReturnValue({ isLoading: false, error: undefined, data: undefined });
 
-    renderDialog(Number.NaN);
+    renderDialog('');
 
     expect(await screen.findByText('Invalid map ID')).toBeDefined();
     expect(mockDuplicateMap).not.toHaveBeenCalled();
@@ -180,7 +180,7 @@ describe('DuplicateDialog', () => {
 
   test('Cancel closes the dialog without duplicating', async () => {
     const onClose = jest.fn();
-    renderDialog(101, onClose);
+    renderDialog('101', onClose);
 
     await screen.findByDisplayValue('Copy of Original Mindmap');
     fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));

@@ -42,8 +42,8 @@ const DeleteMultiselectDialog = ({ onClose, mapsId }: MultiDialogProps): React.R
     return mapsId.flatMap((id) => maps.find((m) => m.id === id) ?? []);
   });
 
-  const mutation = useMutation<void, ErrorInfo, number[]>({
-    mutationFn: (ids: number[]) => client.deleteMaps(ids),
+  const mutation = useMutation<void, ErrorInfo, string[]>({
+    mutationFn: (ids: string[]) => client.deleteMaps(ids),
     onSuccess: () => handleOnMutationSuccess(() => onClose(true), queryClient),
     onError: (error) => setError(error),
   });

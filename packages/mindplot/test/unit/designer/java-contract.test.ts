@@ -137,13 +137,14 @@ const RARE: Record<string, string> = {
     <topic central="true" text="C" id="1" shrink="true" shape="rounded rectagle" position="4,5">
     <topic id="2" order="0" position="NaN,NaN" fontStyle="Arial;x;#fff;heavy;italic;" shape="star"
       connStyle="42" brStyle="wavy" metadata="{&quot;a&quot;:1}" imageGallery="Cloud">
-      <topic id="3" order="4" position="10,20"/><topic id="5" order="2" shrink="true"/>
+      <topic id="3" order="4" position="10,20"><link url="example.org"/></topic><topic id="5" order="2" shrink="true"><link url="0042" urlType="map"/></topic>
       <icon id="task_50"/><icon id="flag_red"/><task progress="20"/><icon id="unknown_icon"/>
-      <link url="example.org"/><note text="Old%20note%u00f1"/></topic>
+      <link url="c0ffee00c0ffee00c0ffee00c0ffee00" urlType="map"/><note text="Old%20note%u00f1"/></topic>
     <topic id="6" order="2" shape="image" image="30,40:https://example.org/a:b.png">
       <text>  </text><note>Plain note</note><task progress="150" priority="12" due="2026-02-30"/>
       <link url="javascript:alert(1)"/><note contentType="html"><![CDATA[<b>x</b>]]></note></topic>
-    </topic><topic id="7" text="Free" order="3"/></map>`,
+    </topic><topic id="7" text="Free" order="3"><link url="C0FFEE00C0FFEE00C0FFEE00C0FFEE00"
+      urlType="map"/></topic></map>`,
   'rare-pela': `<map name="x" version="pela"><topic central="true" text="C"><topic text="A" order="0"
     position="-200,30"><topic text="A1" order="1"/><topic text="A2" order="0"/></topic>
     <topic text="B" order="1" position="200,-30"/><topic text="D" order="4"/>

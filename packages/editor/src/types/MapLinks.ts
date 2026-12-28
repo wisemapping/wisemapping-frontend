@@ -18,7 +18,7 @@
 
 /** A mind map a topic can link to. */
 export type LinkableMap = {
-  id: number;
+  id: string;
   title: string;
   /** When it was last changed, as an ISO date. */
   lastModified?: string | undefined;

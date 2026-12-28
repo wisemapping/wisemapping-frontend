@@ -20,7 +20,7 @@ import type Client from '../../../src/classes/client';
 import type { MapInfo } from '../../../src/classes/client';
 import queryClient from '../../../src/queryClient';
 
-const map = (id: number, lastModificationTime: string): MapInfo =>
+const map = (id: string, lastModificationTime: string): MapInfo =>
   ({ id, title: `Map ${id}`, lastModificationTime }) as MapInfo;
 
 const clientWith = (fetchAllMaps: () => Promise<MapInfo[]>): Client =>
@@ -32,22 +32,22 @@ describe('buildMapLinks', () => {
   test('offers the other maps, the last changed first', async () => {
     const client = clientWith(() =>
       Promise.resolve([
-        map(1, '2026-01-01T00:00:00Z'),
-        map(2, '2026-02-01T00:00:00Z'),
-        map(3, '2026-03-01T00:00:00Z'),
+        map('1', '2026-01-01T00:00:00Z'),
+        map('2', '2026-02-01T00:00:00Z'),
+        map('3', '2026-03-01T00:00:00Z'),
       ]),
     );
 
-    await expect(buildMapLinks(2, client).fetchMaps()).resolves.toEqual([
-      { id: 3, title: 'Map 3', lastModified: '2026-03-01T00:00:00Z' },
-      { id: 1, title: 'Map 1', lastModified: '2026-01-01T00:00:00Z' },
+    await expect(buildMapLinks('2', client).fetchMaps()).resolves.toEqual([
+      { id: '3', title: 'Map 3', lastModified: '2026-03-01T00:00:00Z' },
+      { id: '1', title: 'Map 1', lastModified: '2026-01-01T00:00:00Z' },
     ]);
   });
 
   test('fails at once when the maps can not be loaded', async () => {
     const fetchAllMaps = jest.fn(() => Promise.reject({ msg: 'down', status: 500 }));
 
-    await expect(buildMapLinks(1, clientWith(fetchAllMaps)).fetchMaps()).rejects.toEqual({
+    await expect(buildMapLinks('1', clientWith(fetchAllMaps)).fetchMaps()).rejects.toEqual({
       msg: 'down',
       status: 500,
     });

@@ -18,10 +18,16 @@
 
 // A map page of the app: the deployment it is on is not checked, so links made before a change of
 // domain, or to another WiseMapping server, are still links to a map.
-const MAP_PATH = /\/c\/maps\/(\d+)\/(?:edit|public|embed|print)\/?$/;
+const MAP_PATH = /\/c\/maps\/([0-9a-f]{32}|\d{1,10})\/(?:edit|public|embed|print)\/?$/;
+
+/**
+ * Whether it can be the id of a map: a hash, or the number that maps were known by before, which the
+ * links made then still have.
+ */
+export const isMapId = (id: string): boolean => /^(?:[0-9a-f]{32}|\d{1,10})$/.test(id);
 
 /** The id of the mind map a url opens, or undefined when it is any other url. */
-export const mapIdOfUrl = (url: string): number | undefined => {
+export const mapIdOfUrl = (url: string): string | undefined => {
   let parsed: URL;
   try {
     parsed = new URL(url);
@@ -31,8 +37,7 @@ export const mapIdOfUrl = (url: string): number | undefined => {
   if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') {
     return undefined;
   }
-  const id = MAP_PATH.exec(parsed.pathname)?.[1];
-  return id === undefined ? undefined : Number(id);
+  return MAP_PATH.exec(parsed.pathname)?.[1];
 };
 
 /** The address the app is served from: where the maps are, as only this server knows their ids. */
@@ -43,13 +48,17 @@ const appOrigin = (): string => {
 };
 
 /** The url that opens a map of this server. */
-export const mapUrlOf = (id: number): string => `${appOrigin()}/c/maps/${id}/edit`;
+export const mapUrlOf = (id: string): string => `${appOrigin()}/c/maps/${id}/edit`;
 
 /**
- * The id of the map of this server a url opens, when the id says all of it: not the url of a map
+ * The number of the map of this server a url opens, when it says all of it: not the url of a map
  * on another server, whose ids are others, nor one that also names a topic or another page.
+ *
+ * A hash is left in its url, which is a link to the map all the same: the version before the hashes
+ * takes one alone for the address of a page, and would save it so after a rollback. A link by hash
+ * alone can be read already; the next release can write it.
  */
-export const ownMapIdOfUrl = (url: string): number | undefined => {
+export const ownMapIdOfUrl = (url: string): string | undefined => {
   const id = mapIdOfUrl(url);
-  return id !== undefined && url === mapUrlOf(id) ? id : undefined;
+  return id !== undefined && /^\d+$/.test(id) && url === mapUrlOf(id) ? id : undefined;
 };

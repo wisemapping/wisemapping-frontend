@@ -19,7 +19,7 @@ import AppConfig from '../../classes/app-config';
 import { LocalStorageManager, Mindmap, XMLSerializerFactory } from '@wisemapping/editor';
 import JwtTokenConfig from '../../classes/jwt-token-config';
 
-export const fetchMindmap = async (mapId: number): Promise<Mindmap> => {
+export const fetchMindmap = async (mapId: string): Promise<Mindmap> => {
   let mindmap: Mindmap;
   if (AppConfig.isRestClient()) {
     const token = JwtTokenConfig.retreiveToken();
@@ -30,7 +30,7 @@ export const fetchMindmap = async (mapId: number): Promise<Mindmap> => {
       true,
       token,
     );
-    mindmap = await persistence.load(String(mapId));
+    mindmap = await persistence.load(mapId);
   } else {
     const parser = new DOMParser();
     const xmlDoc = parser.parseFromString(
@@ -43,7 +43,7 @@ export const fetchMindmap = async (mapId: number): Promise<Mindmap> => {
     );
 
     const serializer = XMLSerializerFactory.getSerializer('tango');
-    mindmap = await Promise.resolve(serializer.loadFromDom(xmlDoc, String(mapId)));
+    mindmap = await Promise.resolve(serializer.loadFromDom(xmlDoc, mapId));
   }
   return mindmap;
 };

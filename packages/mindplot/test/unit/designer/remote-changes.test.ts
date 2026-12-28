@@ -141,12 +141,12 @@ const EDITS: Record<string, (editor: Harness) => void> = {
   'a link that turns into one to a map': (e) => {
     const link = () => e.topic(3).getModel().findFeatureByType('link')[0]!;
     actions(e).addFeatureToTopic([3], 'link', { url: 'https://example.org' });
-    actions(e).changeFeatureToTopic(3, link().getId(), { url: mapUrlOf(42) });
+    actions(e).changeFeatureToTopic(3, link().getId(), { url: mapUrlOf('42') });
     expect(e.save()).toContain('url="42"');
   },
   'a link to a map that turns into another': (e) => {
     const link = () => e.topic(3).getModel().findFeatureByType('link')[0]!;
-    actions(e).addFeatureToTopic([3], 'link', { url: mapUrlOf(42) });
+    actions(e).addFeatureToTopic([3], 'link', { url: mapUrlOf('42') });
     actions(e).changeFeatureToTopic(3, link().getId(), { url: 'https://example.org' });
     expect(e.save()).not.toContain('url="42"');
   },

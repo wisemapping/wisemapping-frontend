@@ -29,5 +29,5 @@ test.each([
   ['', `${window.location.origin}/c/maps/7/edit?node=3`],
 ])('links to a topic when the server says its address is "%s"', (baseUrl, url) => {
   mockBaseUrl = baseUrl;
-  expect(getMapNodeDeepLink(7, 3)).toBe(url);
+  expect(getMapNodeDeepLink('7', 3)).toBe(url);
 });

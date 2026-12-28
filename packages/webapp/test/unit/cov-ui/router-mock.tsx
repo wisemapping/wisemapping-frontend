@@ -98,4 +98,8 @@ export const routeErrorResponse = (
   data,
 });
 
+/** What a loader returns to send the browser to another page. */
+export const redirect = (url: string): Response =>
+  new Response(null, { status: 302, headers: { Location: url } });
+
 export const Outlet = (): React.ReactElement => <div data-testid="outlet" />;
