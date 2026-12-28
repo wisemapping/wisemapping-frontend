@@ -48,6 +48,7 @@ const SUPPORTED_LOCALES = [
   'it',
   'hi',
   'ar',
+  'vi',
 ] as const;
 
 // Pages that should have localized versions

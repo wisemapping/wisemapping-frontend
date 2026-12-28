@@ -137,7 +137,7 @@ The webapp resolves `@wisemapping/editor`, `mindplot` and `web2d` to their sourc
 
 ## i18n
 
-`editor` and `webapp` use `react-intl` with FormatJS AST compilation. Source of truth is `lang/en.json`; other locales (es, fr, de, zh, zh-CN, ru, uk, ja, pt, it, hi, ar) are compiled into `src/compiled-lang/` at build time. Workflow:
+`editor` and `webapp` use `react-intl` with FormatJS AST compilation. Source of truth is `lang/en.json`; other locales (es, fr, de, zh, zh-CN, ru, uk, ja, pt, it, hi, ar, vi) are compiled into `src/compiled-lang/` at build time. Workflow:
 
 ```sh
 yarn workspace @wisemapping/editor i18n:extract   # regenerate en.json from source
