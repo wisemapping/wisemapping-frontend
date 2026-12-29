@@ -20,6 +20,7 @@ import React, { useCallback, use, useMemo } from 'react';
 import { FormattedMessage, defineMessages, useIntl } from 'react-intl';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { ErrorInfo } from '../../../../classes/client';
+import AsyncButton from '../../../form/async-button';
 import Input from '../../../form/input';
 import BaseDialog from '../../action-dispatcher/base-dialog';
 import Alert from '@mui/material/Alert';
@@ -114,6 +115,9 @@ const AccountInfoDialog = ({ onClose }: AccountInfoDialogProps): React.ReactElem
       setError(error);
     },
   });
+
+  // After it is deleted too, until the login page replaces this one.
+  const isDeleting = mutationRemove.isPending || mutationRemove.isSuccess;
 
   const mutationChangeLanguage = useMutation<void, ErrorInfo, LocaleCode>({
     mutationFn: (locale: LocaleCode) => {
@@ -272,7 +276,12 @@ const AccountInfoDialog = ({ onClose }: AccountInfoDialogProps): React.ReactElem
   );
 
   const handleDeleteAccountSubmit = () => {
+    // Enter in the field submits the form too, whatever its buttons show.
+    if (isDeleting) {
+      return;
+    }
     if (deleteConfirmationText === deleteChallenge) {
+      setError(undefined);
       mutationRemove.mutate();
     } else {
       setError({
@@ -346,6 +355,7 @@ const AccountInfoDialog = ({ onClose }: AccountInfoDialogProps): React.ReactElem
       title={intl.formatMessage({ id: 'accountinfo.title', defaultMessage: 'Account Settings' })}
       submitButton={shouldShowSubmitButton() ? getSubmitButtonText() : undefined}
       maxWidth="md"
+      isLoading={isDeleting}
     >
       <TabContext value={activeTab}>
         <Box sx={{ borderBottom: 1, borderColor: 'divider', mb: 2 }}>
@@ -554,13 +564,23 @@ const AccountInfoDialog = ({ onClose }: AccountInfoDialogProps): React.ReactElem
                   />
 
                   <Box sx={{ mt: 2, display: 'flex', gap: 2 }}>
-                    <Button variant="outlined" onClick={handleCancelDelete} sx={{ flex: 1 }}>
+                    <Button
+                      variant="outlined"
+                      onClick={handleCancelDelete}
+                      disabled={isDeleting}
+                      sx={{ flex: 1 }}
+                    >
                       <FormattedMessage id="action.cancel-button" defaultMessage="Cancel" />
                     </Button>
-                    <Button
+                    <AsyncButton
                       variant="contained"
                       color="error"
                       disabled={deleteConfirmationText !== deleteChallenge}
+                      isLoading={isDeleting}
+                      loadingText={intl.formatMessage({
+                        id: 'common.wait',
+                        defaultMessage: 'Please wait ...',
+                      })}
                       onClick={handleDeleteAccountSubmit}
                       sx={{ flex: 1 }}
                     >
@@ -568,7 +588,7 @@ const AccountInfoDialog = ({ onClose }: AccountInfoDialogProps): React.ReactElem
                         id="account.delete-confirm"
                         defaultMessage="Delete Account"
                       />
-                    </Button>
+                    </AsyncButton>
                   </Box>
                 </Box>
               )}
