@@ -288,6 +288,10 @@ export default class RestClient implements Client {
           headers: { 'Content-Type': 'text/plain' },
         })
         .then(() => {
+          // The session of an account that is gone: it would be good again for a new account
+          // with the same email.
+          JwtTokenConfig.removeToken();
+          clearAnalyticsUserId();
           success();
         })
         .catch((error) => {

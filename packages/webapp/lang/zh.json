@@ -1430,6 +1430,18 @@
   "account.delete-challenge-error": {
     "defaultMessage": "请输入“{challengePhrase}”以确认删除账号。"
   },
+  "account.deleted-title": {
+    "defaultMessage": "您的账号已删除"
+  },
+  "account.deleted-description": {
+    "defaultMessage": "您的导图和数据已移除，并且您已退出登录。"
+  },
+  "account.deleted-countdown": {
+    "defaultMessage": "{seconds, plural, other {# 秒后前往登录页面}}"
+  },
+  "account.deleted-leave": {
+    "defaultMessage": "立即前往登录"
+  },
   "account.delete-confirm": {
     "defaultMessage": "删除账号"
   },

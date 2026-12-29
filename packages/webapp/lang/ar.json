@@ -1430,6 +1430,18 @@
   "account.delete-challenge-error": {
     "defaultMessage": "يرجى كتابة \"{challengePhrase}\" لتأكيد حذف الحساب."
   },
+  "account.deleted-title": {
+    "defaultMessage": "تم حذف حسابك"
+  },
+  "account.deleted-description": {
+    "defaultMessage": "تمت إزالة خرائطك وبياناتك، وتم تسجيل خروجك."
+  },
+  "account.deleted-countdown": {
+    "defaultMessage": "{seconds, plural, zero {الانتقال إلى صفحة تسجيل الدخول الآن} one {الانتقال إلى صفحة تسجيل الدخول خلال ثانية واحدة} two {الانتقال إلى صفحة تسجيل الدخول خلال ثانيتين} few {الانتقال إلى صفحة تسجيل الدخول خلال # ثوانٍ} many {الانتقال إلى صفحة تسجيل الدخول خلال # ثانية} other {الانتقال إلى صفحة تسجيل الدخول خلال # ثانية}}"
+  },
+  "account.deleted-leave": {
+    "defaultMessage": "الانتقال إلى تسجيل الدخول الآن"
+  },
   "account.delete-confirm": {
     "defaultMessage": "حذف الحساب"
   },

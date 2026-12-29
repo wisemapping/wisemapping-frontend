@@ -1430,6 +1430,18 @@
   "account.delete-challenge-error": {
     "defaultMessage": "Por favor, escribe \"{challengePhrase}\" para confirmar la eliminación de la cuenta."
   },
+  "account.deleted-title": {
+    "defaultMessage": "Tu cuenta ha sido eliminada"
+  },
+  "account.deleted-description": {
+    "defaultMessage": "Tus mapas y tus datos se han eliminado, y tu sesión se ha cerrado."
+  },
+  "account.deleted-countdown": {
+    "defaultMessage": "{seconds, plural, one {Irás a la página de inicio de sesión en # segundo} other {Irás a la página de inicio de sesión en # segundos}}"
+  },
+  "account.deleted-leave": {
+    "defaultMessage": "Ir al inicio de sesión"
+  },
   "account.delete-confirm": {
     "defaultMessage": "Eliminar Cuenta"
   },

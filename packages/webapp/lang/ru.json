@@ -1430,6 +1430,18 @@
   "account.delete-challenge-error": {
     "defaultMessage": "Введите «{challengePhrase}», чтобы подтвердить удаление аккаунта."
   },
+  "account.deleted-title": {
+    "defaultMessage": "Ваш аккаунт удалён"
+  },
+  "account.deleted-description": {
+    "defaultMessage": "Ваши карты и данные удалены, вы вышли из системы."
+  },
+  "account.deleted-countdown": {
+    "defaultMessage": "{seconds, plural, one {Переход на страницу входа через # секунду} few {Переход на страницу входа через # секунды} many {Переход на страницу входа через # секунд} other {Переход на страницу входа через # секунды}}"
+  },
+  "account.deleted-leave": {
+    "defaultMessage": "Перейти ко входу"
+  },
   "account.delete-confirm": {
     "defaultMessage": "Удалить аккаунт"
   },

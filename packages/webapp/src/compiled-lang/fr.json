@@ -107,6 +107,64 @@
       "value": "Supprimer le compte"
     }
   ],
+  "account.deleted-countdown": [
+    {
+      "type": 6,
+      "value": "seconds",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Retour à la page de connexion dans "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " seconde"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Retour à la page de connexion dans "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " secondes"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "account.deleted-description": [
+    {
+      "type": 0,
+      "value": "Vos cartes et vos données ont été supprimées, et vous avez été déconnecté."
+    }
+  ],
+  "account.deleted-leave": [
+    {
+      "type": 0,
+      "value": "Aller à la connexion"
+    }
+  ],
+  "account.deleted-title": [
+    {
+      "type": 0,
+      "value": "Votre compte a été supprimé"
+    }
+  ],
   "accountinfo.account-settings": [
     {
       "type": 0,

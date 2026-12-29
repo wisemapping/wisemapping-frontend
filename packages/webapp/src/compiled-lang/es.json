@@ -107,6 +107,64 @@
       "value": "Eliminar Cuenta"
     }
   ],
+  "account.deleted-countdown": [
+    {
+      "type": 6,
+      "value": "seconds",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Irás a la página de inicio de sesión en "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " segundo"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Irás a la página de inicio de sesión en "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " segundos"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "account.deleted-description": [
+    {
+      "type": 0,
+      "value": "Tus mapas y tus datos se han eliminado, y tu sesión se ha cerrado."
+    }
+  ],
+  "account.deleted-leave": [
+    {
+      "type": 0,
+      "value": "Ir al inicio de sesión"
+    }
+  ],
+  "account.deleted-title": [
+    {
+      "type": 0,
+      "value": "Tu cuenta ha sido eliminada"
+    }
+  ],
   "accountinfo.account-settings": [
     {
       "type": 0,

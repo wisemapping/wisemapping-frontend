@@ -45,6 +45,7 @@ import LockIcon from '@mui/icons-material/Lock';
 import { useFetchAccount } from '../../../../classes/middleware';
 import { ClientContext } from '../../../../classes/provider/client-context';
 import AppI18n, { LocaleCode, Locales } from '../../../../classes/app-i18n';
+import AccountDeletedDialog from '../account-deleted-dialog';
 import { DeleteAccountButton } from './styled';
 
 type AccountInfoDialogProps = {
@@ -107,17 +108,12 @@ const AccountInfoDialog = ({ onClose }: AccountInfoDialogProps): React.ReactElem
     mutationFn: () => {
       return client.deleteAccount();
     },
-    onSuccess: () => {
-      window.location.href = '/c/login';
-      onClose();
-    },
     onError: (error) => {
       setError(error);
     },
   });
 
-  // After it is deleted too, until the login page replaces this one.
-  const isDeleting = mutationRemove.isPending || mutationRemove.isSuccess;
+  const isDeleting = mutationRemove.isPending;
 
   const mutationChangeLanguage = useMutation<void, ErrorInfo, LocaleCode>({
     mutationFn: (locale: LocaleCode) => {
@@ -346,6 +342,11 @@ const AccountInfoDialog = ({ onClose }: AccountInfoDialogProps): React.ReactElem
   const shouldShowSubmitButton = () => {
     return activeTab === '1' || activeTab === '3' || (activeTab === '2' && showDeleteDialog);
   };
+
+  // It stays until the login page takes the place of this one.
+  if (mutationRemove.isSuccess) {
+    return <AccountDeletedDialog />;
+  }
 
   return (
     <BaseDialog

@@ -1430,6 +1430,18 @@
   "account.delete-challenge-error": {
     "defaultMessage": "アカウントの削除を確認するには「{challengePhrase}」と入力してください。"
   },
+  "account.deleted-title": {
+    "defaultMessage": "アカウントが削除されました"
+  },
+  "account.deleted-description": {
+    "defaultMessage": "マップとデータは削除され、サインアウトしました。"
+  },
+  "account.deleted-countdown": {
+    "defaultMessage": "{seconds, plural, other {# 秒後にログインページへ移動します}}"
+  },
+  "account.deleted-leave": {
+    "defaultMessage": "今すぐログインページへ"
+  },
   "account.delete-confirm": {
     "defaultMessage": "アカウントを削除"
   },

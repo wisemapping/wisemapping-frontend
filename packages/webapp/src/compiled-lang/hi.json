@@ -107,6 +107,56 @@
       "value": "खाता हटाएं"
     }
   ],
+  "account.deleted-countdown": [
+    {
+      "type": 6,
+      "value": "seconds",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " सेकंड में लॉगिन पेज पर जाएंगे"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " सेकंड में लॉगिन पेज पर जाएंगे"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "account.deleted-description": [
+    {
+      "type": 0,
+      "value": "आपके मानचित्र और डेटा हटा दिए गए हैं, और आपको साइन आउट कर दिया गया है।"
+    }
+  ],
+  "account.deleted-leave": [
+    {
+      "type": 0,
+      "value": "अभी लॉगिन पर जाएं"
+    }
+  ],
+  "account.deleted-title": [
+    {
+      "type": 0,
+      "value": "आपका खाता हटा दिया गया है"
+    }
+  ],
   "accountinfo.account-settings": [
     {
       "type": 0,

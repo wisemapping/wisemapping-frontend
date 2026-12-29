@@ -107,6 +107,64 @@
       "value": "Delete Account"
     }
   ],
+  "account.deleted-countdown": [
+    {
+      "type": 6,
+      "value": "seconds",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Going to the login page in "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " second"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Going to the login page in "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " seconds"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "account.deleted-description": [
+    {
+      "type": 0,
+      "value": "Your maps and your data have been removed, and you have been signed out."
+    }
+  ],
+  "account.deleted-leave": [
+    {
+      "type": 0,
+      "value": "Go to login now"
+    }
+  ],
+  "account.deleted-title": [
+    {
+      "type": 0,
+      "value": "Your account has been deleted"
+    }
+  ],
   "accountinfo.account-settings": [
     {
       "type": 0,
