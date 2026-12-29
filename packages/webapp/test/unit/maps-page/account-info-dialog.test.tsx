@@ -99,4 +99,18 @@ describe('AccountInfoDialog delete account', () => {
 
     await waitFor(() => expect(deleteAccount).toHaveBeenCalledTimes(1));
   });
+
+  test('while the account is being deleted it says so, and a second try does nothing', async () => {
+    const { deleteAccount } = renderDialog();
+    const input = await openDeleteConfirmation();
+    type(input, CHALLENGE);
+    fireEvent.click(confirmButton());
+
+    // The red button and the one of the form.
+    const waiting = await screen.findAllByRole('button', { name: 'Please wait ...' });
+    expect(waiting.map((button) => (button as HTMLButtonElement).disabled)).toEqual([true, true]);
+    submitForm(input);
+
+    expect(deleteAccount).toHaveBeenCalledTimes(1);
+  });
 });
