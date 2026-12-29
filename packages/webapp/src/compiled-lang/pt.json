@@ -107,6 +107,64 @@
       "value": "Excluir conta"
     }
   ],
+  "account.deleted-countdown": [
+    {
+      "type": 6,
+      "value": "seconds",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Indo para a página de login em "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " segundo"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Indo para a página de login em "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " segundos"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "account.deleted-description": [
+    {
+      "type": 0,
+      "value": "Seus mapas e seus dados foram removidos e sua sessão foi encerrada."
+    }
+  ],
+  "account.deleted-leave": [
+    {
+      "type": 0,
+      "value": "Ir para o login agora"
+    }
+  ],
+  "account.deleted-title": [
+    {
+      "type": 0,
+      "value": "Sua conta foi excluída"
+    }
+  ],
   "accountinfo.account-settings": [
     {
       "type": 0,

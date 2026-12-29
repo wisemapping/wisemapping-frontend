@@ -107,6 +107,45 @@
       "value": "アカウントを削除"
     }
   ],
+  "account.deleted-countdown": [
+    {
+      "type": 6,
+      "value": "seconds",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " 秒後にログインページへ移動します"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "account.deleted-description": [
+    {
+      "type": 0,
+      "value": "マップとデータは削除され、サインアウトしました。"
+    }
+  ],
+  "account.deleted-leave": [
+    {
+      "type": 0,
+      "value": "今すぐログインページへ"
+    }
+  ],
+  "account.deleted-title": [
+    {
+      "type": 0,
+      "value": "アカウントが削除されました"
+    }
+  ],
   "accountinfo.account-settings": [
     {
       "type": 0,

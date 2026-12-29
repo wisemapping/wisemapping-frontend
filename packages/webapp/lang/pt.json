@@ -1430,6 +1430,18 @@
   "account.delete-challenge-error": {
     "defaultMessage": "Digite \"{challengePhrase}\" para confirmar a exclusão da conta."
   },
+  "account.deleted-title": {
+    "defaultMessage": "Sua conta foi excluída"
+  },
+  "account.deleted-description": {
+    "defaultMessage": "Seus mapas e seus dados foram removidos e sua sessão foi encerrada."
+  },
+  "account.deleted-countdown": {
+    "defaultMessage": "{seconds, plural, one {Indo para a página de login em # segundo} other {Indo para a página de login em # segundos}}"
+  },
+  "account.deleted-leave": {
+    "defaultMessage": "Ir para o login agora"
+  },
   "account.delete-confirm": {
     "defaultMessage": "Excluir conta"
   },

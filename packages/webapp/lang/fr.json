@@ -1430,6 +1430,18 @@
   "account.delete-challenge-error": {
     "defaultMessage": "Veuillez taper « {challengePhrase} » pour confirmer la suppression du compte."
   },
+  "account.deleted-title": {
+    "defaultMessage": "Votre compte a été supprimé"
+  },
+  "account.deleted-description": {
+    "defaultMessage": "Vos cartes et vos données ont été supprimées, et vous avez été déconnecté."
+  },
+  "account.deleted-countdown": {
+    "defaultMessage": "{seconds, plural, one {Retour à la page de connexion dans # seconde} other {Retour à la page de connexion dans # secondes}}"
+  },
+  "account.deleted-leave": {
+    "defaultMessage": "Aller à la connexion"
+  },
   "account.delete-confirm": {
     "defaultMessage": "Supprimer le compte"
   },

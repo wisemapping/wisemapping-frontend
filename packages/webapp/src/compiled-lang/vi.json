@@ -107,6 +107,49 @@
       "value": "Xóa tài khoản"
     }
   ],
+  "account.deleted-countdown": [
+    {
+      "type": 6,
+      "value": "seconds",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Chuyển đến trang đăng nhập sau "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " giây"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "account.deleted-description": [
+    {
+      "type": 0,
+      "value": "Các bản đồ và dữ liệu của bạn đã được xóa, và bạn đã được đăng xuất."
+    }
+  ],
+  "account.deleted-leave": [
+    {
+      "type": 0,
+      "value": "Đến trang đăng nhập ngay"
+    }
+  ],
+  "account.deleted-title": [
+    {
+      "type": 0,
+      "value": "Tài khoản của bạn đã bị xóa"
+    }
+  ],
   "accountinfo.account-settings": [
     {
       "type": 0,

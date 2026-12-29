@@ -107,6 +107,94 @@
       "value": "Видалити акаунт"
     }
   ],
+  "account.deleted-countdown": [
+    {
+      "type": 6,
+      "value": "seconds",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Перехід на сторінку входу через "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " секунду"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Перехід на сторінку входу через "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " секунди"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Перехід на сторінку входу через "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " секунд"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Перехід на сторінку входу через "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " секунди"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "account.deleted-description": [
+    {
+      "type": 0,
+      "value": "Ваші карти та дані видалено, ви вийшли із системи."
+    }
+  ],
+  "account.deleted-leave": [
+    {
+      "type": 0,
+      "value": "Перейти до входу"
+    }
+  ],
+  "account.deleted-title": [
+    {
+      "type": 0,
+      "value": "Ваш акаунт видалено"
+    }
+  ],
   "accountinfo.account-settings": [
     {
       "type": 0,

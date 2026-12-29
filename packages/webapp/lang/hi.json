@@ -1430,6 +1430,18 @@
   "account.delete-challenge-error": {
     "defaultMessage": "खाता हटाने की पुष्टि करने के लिए कृपया \"{challengePhrase}\" टाइप करें।"
   },
+  "account.deleted-title": {
+    "defaultMessage": "आपका खाता हटा दिया गया है"
+  },
+  "account.deleted-description": {
+    "defaultMessage": "आपके मानचित्र और डेटा हटा दिए गए हैं, और आपको साइन आउट कर दिया गया है।"
+  },
+  "account.deleted-countdown": {
+    "defaultMessage": "{seconds, plural, one {# सेकंड में लॉगिन पेज पर जाएंगे} other {# सेकंड में लॉगिन पेज पर जाएंगे}}"
+  },
+  "account.deleted-leave": {
+    "defaultMessage": "अभी लॉगिन पर जाएं"
+  },
   "account.delete-confirm": {
     "defaultMessage": "खाता हटाएं"
   },

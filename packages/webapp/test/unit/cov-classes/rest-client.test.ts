@@ -470,6 +470,17 @@ describe('RestClient account', () => {
     ]);
   });
 
+  it('deleteAccount ends the session, and only once the account is deleted', async () => {
+    JwtTokenConfig.storeToken('tok');
+    const { client: failing } = newClient([{ status: 500, data: { globalErrors: ['Nope'] } }]);
+    await expect(failing.deleteAccount()).rejects.toMatchObject({ msg: 'Nope' });
+    expect(JwtTokenConfig.retreiveToken()).toBe('tok');
+
+    const { client } = newClient();
+    await client.deleteAccount();
+    expect(JwtTokenConfig.retreiveToken()).toBeUndefined();
+  });
+
   it('updateAccountLanguage puts the locale and adds it to the error message', async () => {
     const { client, calls } = newClient([{}, { status: 400, data: { globalErrors: ['Nope'] } }]);
 

@@ -107,6 +107,94 @@
       "value": "Удалить аккаунт"
     }
   ],
+  "account.deleted-countdown": [
+    {
+      "type": 6,
+      "value": "seconds",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Переход на страницу входа через "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " секунду"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Переход на страницу входа через "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " секунды"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Переход на страницу входа через "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " секунд"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Переход на страницу входа через "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " секунды"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "account.deleted-description": [
+    {
+      "type": 0,
+      "value": "Ваши карты и данные удалены, вы вышли из системы."
+    }
+  ],
+  "account.deleted-leave": [
+    {
+      "type": 0,
+      "value": "Перейти ко входу"
+    }
+  ],
+  "account.deleted-title": [
+    {
+      "type": 0,
+      "value": "Ваш аккаунт удалён"
+    }
+  ],
   "accountinfo.account-settings": [
     {
       "type": 0,

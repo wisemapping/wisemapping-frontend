@@ -107,6 +107,103 @@
       "value": "حذف الحساب"
     }
   ],
+  "account.deleted-countdown": [
+    {
+      "type": 6,
+      "value": "seconds",
+      "options": {
+        "zero": {
+          "value": [
+            {
+              "type": 0,
+              "value": "الانتقال إلى صفحة تسجيل الدخول الآن"
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "الانتقال إلى صفحة تسجيل الدخول خلال ثانية واحدة"
+            }
+          ]
+        },
+        "two": {
+          "value": [
+            {
+              "type": 0,
+              "value": "الانتقال إلى صفحة تسجيل الدخول خلال ثانيتين"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 0,
+              "value": "الانتقال إلى صفحة تسجيل الدخول خلال "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " ثوانٍ"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "الانتقال إلى صفحة تسجيل الدخول خلال "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " ثانية"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "الانتقال إلى صفحة تسجيل الدخول خلال "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " ثانية"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "account.deleted-description": [
+    {
+      "type": 0,
+      "value": "تمت إزالة خرائطك وبياناتك، وتم تسجيل خروجك."
+    }
+  ],
+  "account.deleted-leave": [
+    {
+      "type": 0,
+      "value": "الانتقال إلى تسجيل الدخول الآن"
+    }
+  ],
+  "account.deleted-title": [
+    {
+      "type": 0,
+      "value": "تم حذف حسابك"
+    }
+  ],
   "accountinfo.account-settings": [
     {
       "type": 0,

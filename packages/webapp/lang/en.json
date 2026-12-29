@@ -41,6 +41,18 @@
   "account.delete-warning-title": {
     "defaultMessage": "Delete Account"
   },
+  "account.deleted-countdown": {
+    "defaultMessage": "{seconds, plural, one {Going to the login page in # second} other {Going to the login page in # seconds}}"
+  },
+  "account.deleted-description": {
+    "defaultMessage": "Your maps and your data have been removed, and you have been signed out."
+  },
+  "account.deleted-leave": {
+    "defaultMessage": "Go to login now"
+  },
+  "account.deleted-title": {
+    "defaultMessage": "Your account has been deleted"
+  },
   "accountinfo.account-settings": {
     "defaultMessage": "Account Settings"
   },

@@ -5,6 +5,18 @@
   "account.delete-challenge-error": {
     "defaultMessage": "Vui lòng nhập \"{challengePhrase}\" để xác nhận xóa tài khoản."
   },
+  "account.deleted-title": {
+    "defaultMessage": "Tài khoản của bạn đã bị xóa"
+  },
+  "account.deleted-description": {
+    "defaultMessage": "Các bản đồ và dữ liệu của bạn đã được xóa, và bạn đã được đăng xuất."
+  },
+  "account.deleted-countdown": {
+    "defaultMessage": "{seconds, plural, other {Chuyển đến trang đăng nhập sau # giây}}"
+  },
+  "account.deleted-leave": {
+    "defaultMessage": "Đến trang đăng nhập ngay"
+  },
   "account.delete-confirm": {
     "defaultMessage": "Xóa tài khoản"
   },

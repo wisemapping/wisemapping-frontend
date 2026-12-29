@@ -1430,6 +1430,18 @@
   "account.delete-challenge-error": {
     "defaultMessage": "Bitte gib „{challengePhrase}“ ein, um die Löschung des Kontos zu bestätigen."
   },
+  "account.deleted-title": {
+    "defaultMessage": "Dein Konto wurde gelöscht"
+  },
+  "account.deleted-description": {
+    "defaultMessage": "Deine Maps und deine Daten wurden entfernt, und du wurdest abgemeldet."
+  },
+  "account.deleted-countdown": {
+    "defaultMessage": "{seconds, plural, one {Weiter zur Anmeldeseite in # Sekunde} other {Weiter zur Anmeldeseite in # Sekunden}}"
+  },
+  "account.deleted-leave": {
+    "defaultMessage": "Jetzt zur Anmeldung"
+  },
   "account.delete-confirm": {
     "defaultMessage": "Konto löschen"
   },

@@ -107,6 +107,64 @@
       "value": "Konto löschen"
     }
   ],
+  "account.deleted-countdown": [
+    {
+      "type": 6,
+      "value": "seconds",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Weiter zur Anmeldeseite in "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " Sekunde"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Weiter zur Anmeldeseite in "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " Sekunden"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "account.deleted-description": [
+    {
+      "type": 0,
+      "value": "Deine Maps und deine Daten wurden entfernt, und du wurdest abgemeldet."
+    }
+  ],
+  "account.deleted-leave": [
+    {
+      "type": 0,
+      "value": "Jetzt zur Anmeldung"
+    }
+  ],
+  "account.deleted-title": [
+    {
+      "type": 0,
+      "value": "Dein Konto wurde gelöscht"
+    }
+  ],
   "accountinfo.account-settings": [
     {
       "type": 0,

@@ -107,6 +107,45 @@
       "value": "删除账号"
     }
   ],
+  "account.deleted-countdown": [
+    {
+      "type": 6,
+      "value": "seconds",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " 秒后前往登录页面"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "account.deleted-description": [
+    {
+      "type": 0,
+      "value": "您的导图和数据已移除，并且您已退出登录。"
+    }
+  ],
+  "account.deleted-leave": [
+    {
+      "type": 0,
+      "value": "立即前往登录"
+    }
+  ],
+  "account.deleted-title": [
+    {
+      "type": 0,
+      "value": "您的账号已删除"
+    }
+  ],
   "accountinfo.account-settings": [
     {
       "type": 0,

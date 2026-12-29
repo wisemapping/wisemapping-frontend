@@ -1430,6 +1430,18 @@
   "account.delete-challenge-error": {
     "defaultMessage": "Введіть «{challengePhrase}», щоб підтвердити видалення акаунта."
   },
+  "account.deleted-title": {
+    "defaultMessage": "Ваш акаунт видалено"
+  },
+  "account.deleted-description": {
+    "defaultMessage": "Ваші карти та дані видалено, ви вийшли із системи."
+  },
+  "account.deleted-countdown": {
+    "defaultMessage": "{seconds, plural, one {Перехід на сторінку входу через # секунду} few {Перехід на сторінку входу через # секунди} many {Перехід на сторінку входу через # секунд} other {Перехід на сторінку входу через # секунди}}"
+  },
+  "account.deleted-leave": {
+    "defaultMessage": "Перейти до входу"
+  },
   "account.delete-confirm": {
     "defaultMessage": "Видалити акаунт"
   },
