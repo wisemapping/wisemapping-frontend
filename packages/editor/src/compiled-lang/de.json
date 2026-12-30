@@ -689,12 +689,6 @@
       "value": "Behalte den Überblick"
     }
   ],
-  "editor.edit-description-mobile": [
-    {
-      "type": 0,
-      "value": "Auf Mobilgeräten ist das Bearbeiten von Mindmaps nur eingeschränkt möglich. Verwende einen Desktop-Browser für alle Editorfunktionen."
-    }
-  ],
   "editor.try-welcome": [
     {
       "type": 0,
@@ -705,18 +699,6 @@
     {
       "type": 0,
       "value": "Registriere dich, um kostenlos unbegrenzt viele Mindmaps zu erstellen, zu teilen und zu veröffentlichen."
-    }
-  ],
-  "editor.try-welcome-description-mobile": [
-    {
-      "type": 0,
-      "value": "Registriere dich, um kostenlos unbegrenzt viele Mindmaps zu erstellen, zu teilen und zu veröffentlichen. Auf Mobilgeräten ist das Bearbeiten von Mindmaps nur eingeschränkt möglich. Verwende einen Desktop-Browser für alle Editorfunktionen."
-    }
-  ],
-  "editor.try-welcome-mobile": [
-    {
-      "type": 0,
-      "value": "Diese Edition zeigt einige der Mindmap-Funktionen!"
     }
   ],
   "emoji-picker.search-placeholder": [
@@ -2185,6 +2167,130 @@
     {
       "type": 0,
       "value": "Auf Standard zurücksetzen"
+    }
+  ],
+  "touch.add-child": [
+    {
+      "type": 0,
+      "value": "Unterthema hinzufügen"
+    }
+  ],
+  "touch.add-sibling": [
+    {
+      "type": 0,
+      "value": "Thema auf gleicher Ebene hinzufügen"
+    }
+  ],
+  "touch.add-topic": [
+    {
+      "type": 0,
+      "value": "Thema hinzufügen"
+    }
+  ],
+  "touch.cancel": [
+    {
+      "type": 0,
+      "value": "Abbrechen"
+    }
+  ],
+  "touch.copy": [
+    {
+      "type": 0,
+      "value": "Kopieren"
+    }
+  ],
+  "touch.done": [
+    {
+      "type": 0,
+      "value": "Fertig"
+    }
+  ],
+  "touch.edit-text": [
+    {
+      "type": 0,
+      "value": "Text bearbeiten"
+    }
+  ],
+  "touch.indent": [
+    {
+      "type": 0,
+      "value": "Eine Ebene tiefer"
+    }
+  ],
+  "touch.map-tools": [
+    {
+      "type": 0,
+      "value": "Karte"
+    }
+  ],
+  "touch.more": [
+    {
+      "type": 0,
+      "value": "Mehr"
+    }
+  ],
+  "touch.move-down": [
+    {
+      "type": 0,
+      "value": "Nach unten"
+    }
+  ],
+  "touch.move-up": [
+    {
+      "type": 0,
+      "value": "Nach oben"
+    }
+  ],
+  "touch.new-line": [
+    {
+      "type": 0,
+      "value": "Neue Zeile"
+    }
+  ],
+  "touch.outdent": [
+    {
+      "type": 0,
+      "value": "Eine Ebene höher"
+    }
+  ],
+  "touch.paste": [
+    {
+      "type": 0,
+      "value": "Als Unterthema einfügen"
+    }
+  ],
+  "touch.relate-to": [
+    {
+      "type": 0,
+      "value": "Auf das zu verbindende Thema tippen"
+    }
+  ],
+  "touch.select-several": [
+    {
+      "type": 0,
+      "value": "Mehrere Themen auswählen"
+    }
+  ],
+  "touch.selected": [
+    {
+      "type": 1,
+      "value": "count"
+    },
+    {
+      "type": 0,
+      "value": " ausgewählt"
+    }
+  ],
+  "touch.tap-to-select": [
+    {
+      "type": 0,
+      "value": "Auf die gewünschten Themen tippen"
+    }
+  ],
+  "touch.topic-tools": [
+    {
+      "type": 0,
+      "value": "Thema"
     }
   ],
   "unified-styling.background-color": [

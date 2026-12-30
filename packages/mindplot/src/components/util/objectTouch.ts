@@ -33,3 +33,22 @@ export function markObjectTouch(event: Event): void {
 export function isObjectTouch(event: Event): boolean {
   return objectTouches.has(event);
 }
+
+/**
+ * What a finger drags, through the mouse events sent to `element`: a topic once the finger rests
+ * on it, as a swipe pans the map; a handle at once.
+ */
+export type Grab = { element: Element; kind: 'topic' | 'handle' };
+
+const grabs = new WeakMap<Event, Grab>();
+
+/** As markObjectTouch, for an object that a finger can drag. */
+export function markGrabTouch(event: Event, grab: Grab): void {
+  markObjectTouch(event);
+  grabs.set(event, grab);
+}
+
+/** What the touchstart can drag, if it started on something that can be. */
+export function grabOf(event: Event): Grab | undefined {
+  return grabs.get(event);
+}

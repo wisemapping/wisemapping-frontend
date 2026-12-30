@@ -62,15 +62,6 @@
   "editor.try-welcome-description": {
     "defaultMessage": "Regístrate para comenzar a crear, compartir y publicar una cantidad ilimitada de mapas mentales de forma gratuita."
   },
-  "editor.try-welcome-mobile": {
-    "defaultMessage": "¡Este espacio de edición muestra algunas de las capacidades de mapas mentales!"
-  },
-  "editor.try-welcome-description-mobile": {
-    "defaultMessage": "Regístrate para comenzar a crear, compartir y publicar una cantidad ilimitada de mapas mentales de forma gratuita. En dispositivos móviles las funciones son limitadas. Usa la versión de escritorio para tener las funciones completas."
-  },
-  "editor.edit-description-mobile": {
-    "defaultMessage": "En dispositivos móviles las funciones son limitadas. Usa la versión de escritorio para tener las funciones completas."
-  },
   "action.accept": {
     "defaultMessage": "Aceptar"
   },
@@ -1084,5 +1075,65 @@
   },
   "save-status.refused": {
     "defaultMessage": "No se puede guardar el mapa: {reason}"
+  },
+  "touch.more": {
+    "defaultMessage": "Más"
+  },
+  "touch.add-child": {
+    "defaultMessage": "Agregar subtema"
+  },
+  "touch.add-sibling": {
+    "defaultMessage": "Agregar tema al mismo nivel"
+  },
+  "touch.add-topic": {
+    "defaultMessage": "Agregar tema"
+  },
+  "touch.edit-text": {
+    "defaultMessage": "Editar texto"
+  },
+  "touch.copy": {
+    "defaultMessage": "Copiar"
+  },
+  "touch.paste": {
+    "defaultMessage": "Pegar como subtema"
+  },
+  "touch.select-several": {
+    "defaultMessage": "Seleccionar varios temas"
+  },
+  "touch.tap-to-select": {
+    "defaultMessage": "Toca los temas para seleccionarlos"
+  },
+  "touch.selected": {
+    "defaultMessage": "{count} seleccionados"
+  },
+  "touch.done": {
+    "defaultMessage": "Listo"
+  },
+  "touch.cancel": {
+    "defaultMessage": "Cancelar"
+  },
+  "touch.new-line": {
+    "defaultMessage": "Nueva línea"
+  },
+  "touch.relate-to": {
+    "defaultMessage": "Toca el tema con el que conectarlo"
+  },
+  "touch.topic-tools": {
+    "defaultMessage": "Tema"
+  },
+  "touch.map-tools": {
+    "defaultMessage": "Mapa"
+  },
+  "touch.outdent": {
+    "defaultMessage": "Subir un nivel"
+  },
+  "touch.indent": {
+    "defaultMessage": "Bajar un nivel"
+  },
+  "touch.move-up": {
+    "defaultMessage": "Mover arriba"
+  },
+  "touch.move-down": {
+    "defaultMessage": "Mover abajo"
   }
 }

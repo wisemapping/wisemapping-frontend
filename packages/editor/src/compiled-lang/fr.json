@@ -681,12 +681,6 @@
       "value": "Repérez-vous dans la carte"
     }
   ],
-  "editor.edit-description-mobile": [
-    {
-      "type": 0,
-      "value": "La carte mentale est optimisée pour une utilisation sur un ordinateur de bureau. Changez de support pour plus de confort et de fonctionnalités."
-    }
-  ],
   "editor.try-welcome": [
     {
       "type": 0,
@@ -697,18 +691,6 @@
     {
       "type": 0,
       "value": "Inscrivez-vous pour commencer à créer, partager et publier gratuitement un nombre illimité de cartes mentales."
-    }
-  ],
-  "editor.try-welcome-description-mobile": [
-    {
-      "type": 0,
-      "value": "Inscrivez-vous pour commencer à créer, partager et publier gratuitement un nombre illimité de cartes mentales. La carte mentale est optimisée pour une utilisation sur un ordinateur de bureau. Changez de support pour plus de confort et de fonctionnalités."
-    }
-  ],
-  "editor.try-welcome-mobile": [
-    {
-      "type": 0,
-      "value": "Cet espace d'édition présente certaines des fonctionnalités des cartes mentales !"
     }
   ],
   "emoji-picker.search-placeholder": [
@@ -2177,6 +2159,130 @@
     {
       "type": 0,
       "value": "Rétablir les valeurs par défaut"
+    }
+  ],
+  "touch.add-child": [
+    {
+      "type": 0,
+      "value": "Ajouter un sous-sujet"
+    }
+  ],
+  "touch.add-sibling": [
+    {
+      "type": 0,
+      "value": "Ajouter un sujet au même niveau"
+    }
+  ],
+  "touch.add-topic": [
+    {
+      "type": 0,
+      "value": "Ajouter un sujet"
+    }
+  ],
+  "touch.cancel": [
+    {
+      "type": 0,
+      "value": "Annuler"
+    }
+  ],
+  "touch.copy": [
+    {
+      "type": 0,
+      "value": "Copier"
+    }
+  ],
+  "touch.done": [
+    {
+      "type": 0,
+      "value": "Terminé"
+    }
+  ],
+  "touch.edit-text": [
+    {
+      "type": 0,
+      "value": "Modifier le texte"
+    }
+  ],
+  "touch.indent": [
+    {
+      "type": 0,
+      "value": "Descendre d’un niveau"
+    }
+  ],
+  "touch.map-tools": [
+    {
+      "type": 0,
+      "value": "Carte"
+    }
+  ],
+  "touch.more": [
+    {
+      "type": 0,
+      "value": "Plus"
+    }
+  ],
+  "touch.move-down": [
+    {
+      "type": 0,
+      "value": "Descendre"
+    }
+  ],
+  "touch.move-up": [
+    {
+      "type": 0,
+      "value": "Monter"
+    }
+  ],
+  "touch.new-line": [
+    {
+      "type": 0,
+      "value": "Nouvelle ligne"
+    }
+  ],
+  "touch.outdent": [
+    {
+      "type": 0,
+      "value": "Monter d’un niveau"
+    }
+  ],
+  "touch.paste": [
+    {
+      "type": 0,
+      "value": "Coller comme sous-sujet"
+    }
+  ],
+  "touch.relate-to": [
+    {
+      "type": 0,
+      "value": "Touchez le sujet à relier"
+    }
+  ],
+  "touch.select-several": [
+    {
+      "type": 0,
+      "value": "Sélectionner plusieurs sujets"
+    }
+  ],
+  "touch.selected": [
+    {
+      "type": 1,
+      "value": "count"
+    },
+    {
+      "type": 0,
+      "value": " sélectionnés"
+    }
+  ],
+  "touch.tap-to-select": [
+    {
+      "type": 0,
+      "value": "Touchez les sujets à sélectionner"
+    }
+  ],
+  "touch.topic-tools": [
+    {
+      "type": 0,
+      "value": "Sujet"
     }
   ],
   "unified-styling.background-color": [

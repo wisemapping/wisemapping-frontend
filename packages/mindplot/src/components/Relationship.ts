@@ -154,7 +154,7 @@ class Relationship extends BaseConnectionLine<CurvedLine> {
     this._onFocusHandler = (event) => {
       const mouseEvent = event as MouseEvent;
       let focus = true;
-      if (hasShortcutModifier(mouseEvent)) {
+      if (hasShortcutModifier(mouseEvent) || this._sourceTopic.getDesigner()?.isMultiSelecting()) {
         focus = !this.isOnFocus();
         mouseEvent.preventDefault();
       }

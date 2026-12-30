@@ -170,9 +170,7 @@ class Canvas {
    */
   dispose(): void {
     this._stopViewportAnimation();
-    if (this._cancelPan) {
-      this._cancelPan();
-    }
+    this.cancelPan();
 
     if (this._stopResizeObserver) {
       this._stopResizeObserver();
@@ -487,6 +485,22 @@ class Canvas {
 
     this._workspace.setCoordOrigin(newOriginX, newOriginY);
     this._screenManager.fireEvent('update');
+    this._layoutEventBus.fireEvent('canvasPanned');
+  }
+
+  /** Ends the pan in progress, if any: what started it is not a click on the background either. */
+  cancelPan(): void {
+    this._cancelPan?.();
+  }
+
+  /**
+   * As panBy, for a map that moves on its own while a topic is edited: what is open over the map
+   * stays open.
+   */
+  shiftBy(deltaX: number, deltaY: number): void {
+    this._stopViewportAnimation();
+    const origin = this._workspace.getCoordOrigin();
+    this._workspace.setCoordOrigin(origin.x + deltaX * this._zoom, origin.y + deltaY * this._zoom);
     this._layoutEventBus.fireEvent('canvasPanned');
   }
 

@@ -128,20 +128,11 @@
   "editor-tour.visualization.title": {
     "defaultMessage": "تنقّل في خريطتك"
   },
-  "editor.edit-description-mobile": {
-    "defaultMessage": "تتوفر إمكانيات تعديل محدودة للخرائط الذهنية على الأجهزة المحمولة. استخدم متصفح سطح المكتب للحصول على كامل إمكانيات المحرر."
-  },
   "editor.try-welcome": {
     "defaultMessage": "تعرض هذه المساحة بعض إمكانيات محرر الخرائط الذهنية!"
   },
   "editor.try-welcome-description": {
     "defaultMessage": "سجّل الآن لإنشاء ومشاركة ونشر عدد غير محدود من الخرائط الذهنية مجانًا."
-  },
-  "editor.try-welcome-description-mobile": {
-    "defaultMessage": "سجّل الآن لإنشاء ومشاركة ونشر عدد غير محدود من الخرائط الذهنية مجانًا. تتوفر إمكانيات تعديل محدودة على الأجهزة المحمولة. استخدم متصفح سطح المكتب للحصول على كامل إمكانيات المحرر."
-  },
-  "editor.try-welcome-mobile": {
-    "defaultMessage": "تعرض هذه المساحة بعض إمكانيات محرر الخرائط الذهنية!"
   },
   "icon-picker.show-images": {
     "defaultMessage": "إظهار الصور"
@@ -1084,5 +1075,65 @@
   },
   "save-status.refused": {
     "defaultMessage": "لا يمكن حفظ الخريطة: {reason}"
+  },
+  "touch.more": {
+    "defaultMessage": "المزيد"
+  },
+  "touch.add-child": {
+    "defaultMessage": "إضافة موضوع فرعي"
+  },
+  "touch.add-sibling": {
+    "defaultMessage": "إضافة موضوع في نفس المستوى"
+  },
+  "touch.add-topic": {
+    "defaultMessage": "إضافة موضوع"
+  },
+  "touch.edit-text": {
+    "defaultMessage": "تحرير النص"
+  },
+  "touch.copy": {
+    "defaultMessage": "نسخ"
+  },
+  "touch.paste": {
+    "defaultMessage": "لصق كموضوع فرعي"
+  },
+  "touch.select-several": {
+    "defaultMessage": "تحديد عدة مواضيع"
+  },
+  "touch.tap-to-select": {
+    "defaultMessage": "انقر على المواضيع لتحديدها"
+  },
+  "touch.selected": {
+    "defaultMessage": "تم تحديد {count}"
+  },
+  "touch.done": {
+    "defaultMessage": "تم"
+  },
+  "touch.cancel": {
+    "defaultMessage": "إلغاء"
+  },
+  "touch.new-line": {
+    "defaultMessage": "سطر جديد"
+  },
+  "touch.relate-to": {
+    "defaultMessage": "انقر على الموضوع المراد ربطه"
+  },
+  "touch.topic-tools": {
+    "defaultMessage": "الموضوع"
+  },
+  "touch.map-tools": {
+    "defaultMessage": "الخريطة"
+  },
+  "touch.outdent": {
+    "defaultMessage": "الانتقال مستوى للأعلى"
+  },
+  "touch.indent": {
+    "defaultMessage": "الانتقال مستوى للأسفل"
+  },
+  "touch.move-up": {
+    "defaultMessage": "نقل للأعلى"
+  },
+  "touch.move-down": {
+    "defaultMessage": "نقل للأسفل"
   }
 }

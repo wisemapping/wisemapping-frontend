@@ -16,6 +16,7 @@
  *   limitations under the License.
  */
 
+import Toolbar from '@mui/material/Toolbar';
 import { styled } from '@mui/material/styles';
 
 export const SaveStatusLabel = styled('div', {
@@ -54,3 +55,29 @@ export const SaveStatusText = styled('span', {
 
 /** For screen readers. */
 export const SaveStatusAlert = styled('span')(onlyRead);
+
+/** The bar of a phone or a tablet: every button is as big as a finger needs, and all of them fit. */
+export const TouchMaterialToolbar = styled(Toolbar)(({ theme }) => ({
+  paddingLeft: `max(${theme.spacing(0.5)}, env(safe-area-inset-left))`,
+  paddingRight: `max(${theme.spacing(0.5)}, env(safe-area-inset-right))`,
+  '& .MuiIconButton-root': {
+    width: 44,
+    height: 44,
+  },
+  '& .MuiButton-root': {
+    flexShrink: 0,
+    margin: theme.spacing(0, 1),
+    whiteSpace: 'nowrap',
+  },
+}));
+
+/** It takes the room the buttons leave, and cuts a longer title. */
+export const TouchTitle = styled('div')({
+  flex: '1 1 0',
+  minWidth: 0,
+  '& .MuiTextField-root': { width: '100%' },
+  '& input': { textOverflow: 'ellipsis' },
+});
+
+/** The tools of the map, which put themselves here where there is room (see MapDock). */
+export const TouchTools = styled('div')({ display: 'flex', flexShrink: 0 });

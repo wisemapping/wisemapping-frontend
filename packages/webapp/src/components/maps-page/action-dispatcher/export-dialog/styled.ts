@@ -26,6 +26,12 @@ const formatField: CSSObject = {
   width: '300px',
   fontSize: '14px',
   margin: '0px 40px',
+  // On a phone, the width that there is, whatever the chosen format's name takes.
+  '@media (max-width: 599.95px)': {
+    width: 0,
+    minWidth: 'calc(100% - 40px)',
+    marginRight: 0,
+  },
 };
 
 /** An export group: image, document or mindmap tool. */

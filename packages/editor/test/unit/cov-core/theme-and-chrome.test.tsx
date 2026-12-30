@@ -35,7 +35,7 @@ import type MapInfo from '../../../src/classes/model/map-info';
 import { createThemeStorage, Providers } from './helpers';
 import { defined } from '../defined';
 
-jest.mock('@wisemapping/mindplot', () => ({}));
+jest.mock('@wisemapping/mindplot', () => ({ isTouchDevice: () => false }));
 
 describe('EditorThemeProvider', () => {
   it('starts from the stored variant', () => {
@@ -264,15 +264,6 @@ describe('WarningDialog', () => {
     expect(screen.queryByText(/showcases some of the mindmap editor/)).not.toBeInTheDocument();
   });
 
-  it('warns mobile editors about the limited capabilities', () => {
-    render(
-      <Providers>
-        <WarningDialog capability={capability('edition-editor', true)} />
-      </Providers>,
-    );
-    expect(screen.getByText(/Limited mindmap edition capabilities/)).toBeInTheDocument();
-  });
-
   it('welcomes desktop visitors of the showcase', () => {
     render(
       <Providers>
@@ -284,23 +275,28 @@ describe('WarningDialog', () => {
     ).toBeInTheDocument();
   });
 
-  it('welcomes mobile visitors of the showcase and mentions the limits', () => {
+  it('welcomes mobile visitors of the showcase in the same way', () => {
     render(
       <Providers>
         <WarningDialog capability={capability('showcase', true)} />
       </Providers>,
     );
-    expect(screen.getByText(/Limited mindmap edition capabilties/)).toBeInTheDocument();
+    expect(
+      screen.getByText(/showcases some of the mindmap editor capabilities! Sign Up/),
+    ).toBeInTheDocument();
   });
 
-  it.each(['viewonly-public', 'viewonly-private'])('shows no mobile warning in %s mode', (mode) => {
-    const { container } = render(
-      <Providers>
-        <WarningDialog capability={capability(mode, true)} />
-      </Providers>,
-    );
-    expect(container).toBeEmptyDOMElement();
-  });
+  it.each(['edition-editor', 'viewonly-public', 'viewonly-private'])(
+    'shows no mobile warning in %s mode',
+    (mode) => {
+      const { container } = render(
+        <Providers>
+          <WarningDialog capability={capability(mode, true)} />
+        </Providers>,
+      );
+      expect(container).toBeEmptyDOMElement();
+    },
+  );
 });
 
 describe('WidgetPopover', () => {

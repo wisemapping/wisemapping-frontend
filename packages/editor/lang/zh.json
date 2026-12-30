@@ -104,15 +104,6 @@
   "editor.try-welcome-description": {
     "defaultMessage": "注册后可以免费创建、分享和发布无限数量的思维导图。"
   },
-  "editor.try-welcome-mobile": {
-    "defaultMessage": "这个版本空间展示了一些思维导图功能！"
-  },
-  "editor.try-welcome-description-mobile": {
-    "defaultMessage": "注册以开始免费创建、共享和发布无限数量的思维导图。 移动设备支持有限的思维导图编辑功能。 使用桌面浏览器获得完整的编辑器功能。"
-  },
-  "editor.edit-description-mobile": {
-    "defaultMessage": "移动设备支持有限的思维导图编辑功能。 使用桌面浏览器获得完整的编辑器功能。"
-  },
   "theme.dark": {
     "defaultMessage": "深色"
   },
@@ -1084,5 +1075,65 @@
   },
   "save-status.refused": {
     "defaultMessage": "无法保存导图：{reason}"
+  },
+  "touch.more": {
+    "defaultMessage": "更多"
+  },
+  "touch.add-child": {
+    "defaultMessage": "添加子主题"
+  },
+  "touch.add-sibling": {
+    "defaultMessage": "添加同级主题"
+  },
+  "touch.add-topic": {
+    "defaultMessage": "添加主题"
+  },
+  "touch.edit-text": {
+    "defaultMessage": "编辑文本"
+  },
+  "touch.copy": {
+    "defaultMessage": "复制"
+  },
+  "touch.paste": {
+    "defaultMessage": "粘贴为子主题"
+  },
+  "touch.select-several": {
+    "defaultMessage": "选择多个主题"
+  },
+  "touch.tap-to-select": {
+    "defaultMessage": "点按要选择的主题"
+  },
+  "touch.selected": {
+    "defaultMessage": "已选择 {count} 个"
+  },
+  "touch.done": {
+    "defaultMessage": "完成"
+  },
+  "touch.cancel": {
+    "defaultMessage": "取消"
+  },
+  "touch.new-line": {
+    "defaultMessage": "换行"
+  },
+  "touch.relate-to": {
+    "defaultMessage": "点按要连接的主题"
+  },
+  "touch.topic-tools": {
+    "defaultMessage": "主题"
+  },
+  "touch.map-tools": {
+    "defaultMessage": "导图"
+  },
+  "touch.outdent": {
+    "defaultMessage": "提升一级"
+  },
+  "touch.indent": {
+    "defaultMessage": "降低一级"
+  },
+  "touch.move-up": {
+    "defaultMessage": "上移"
+  },
+  "touch.move-down": {
+    "defaultMessage": "下移"
   }
 }

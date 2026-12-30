@@ -785,12 +785,6 @@
       "value": "Ориентируйтесь на карте"
     }
   ],
-  "editor.edit-description-mobile": [
-    {
-      "type": 0,
-      "value": "На мобильных устройствах редактирование майнд-карт ограничено. Используйте настольный браузер, чтобы получить все возможности редактора."
-    }
-  ],
   "editor.try-welcome": [
     {
       "type": 0,
@@ -801,18 +795,6 @@
     {
       "type": 0,
       "value": "Чтобы получить бесплатный неограниченный доступ — нужна только регистрация."
-    }
-  ],
-  "editor.try-welcome-description-mobile": [
-    {
-      "type": 0,
-      "value": "Зарегистрируйтесь, чтобы бесплатно создавать, делиться и публиковать неограниченное количество майнд-карт. На мобильных устройствах редактирование майнд-карт ограничено. Используйте настольный браузер, чтобы получить все возможности редактора."
-    }
-  ],
-  "editor.try-welcome-mobile": [
-    {
-      "type": 0,
-      "value": "Здесь можно попробовать некоторые возможности редактора майнд-карт!"
     }
   ],
   "emoji-picker.search-placeholder": [
@@ -2285,6 +2267,130 @@
     {
       "type": 0,
       "value": "Сбросить до значений по умолчанию"
+    }
+  ],
+  "touch.add-child": [
+    {
+      "type": 0,
+      "value": "Добавить подтему"
+    }
+  ],
+  "touch.add-sibling": [
+    {
+      "type": 0,
+      "value": "Добавить тему того же уровня"
+    }
+  ],
+  "touch.add-topic": [
+    {
+      "type": 0,
+      "value": "Добавить тему"
+    }
+  ],
+  "touch.cancel": [
+    {
+      "type": 0,
+      "value": "Отмена"
+    }
+  ],
+  "touch.copy": [
+    {
+      "type": 0,
+      "value": "Копировать"
+    }
+  ],
+  "touch.done": [
+    {
+      "type": 0,
+      "value": "Готово"
+    }
+  ],
+  "touch.edit-text": [
+    {
+      "type": 0,
+      "value": "Изменить текст"
+    }
+  ],
+  "touch.indent": [
+    {
+      "type": 0,
+      "value": "Уровнем ниже"
+    }
+  ],
+  "touch.map-tools": [
+    {
+      "type": 0,
+      "value": "Карта"
+    }
+  ],
+  "touch.more": [
+    {
+      "type": 0,
+      "value": "Ещё"
+    }
+  ],
+  "touch.move-down": [
+    {
+      "type": 0,
+      "value": "Переместить вниз"
+    }
+  ],
+  "touch.move-up": [
+    {
+      "type": 0,
+      "value": "Переместить вверх"
+    }
+  ],
+  "touch.new-line": [
+    {
+      "type": 0,
+      "value": "Новая строка"
+    }
+  ],
+  "touch.outdent": [
+    {
+      "type": 0,
+      "value": "Уровнем выше"
+    }
+  ],
+  "touch.paste": [
+    {
+      "type": 0,
+      "value": "Вставить как подтему"
+    }
+  ],
+  "touch.relate-to": [
+    {
+      "type": 0,
+      "value": "Коснитесь темы для связи"
+    }
+  ],
+  "touch.select-several": [
+    {
+      "type": 0,
+      "value": "Выбрать несколько тем"
+    }
+  ],
+  "touch.selected": [
+    {
+      "type": 0,
+      "value": "Выбрано: "
+    },
+    {
+      "type": 1,
+      "value": "count"
+    }
+  ],
+  "touch.tap-to-select": [
+    {
+      "type": 0,
+      "value": "Коснитесь нужных тем"
+    }
+  ],
+  "touch.topic-tools": [
+    {
+      "type": 0,
+      "value": "Тема"
     }
   ],
   "unified-styling.background-color": [

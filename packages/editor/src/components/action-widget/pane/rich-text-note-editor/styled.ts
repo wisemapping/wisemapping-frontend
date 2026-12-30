@@ -24,6 +24,9 @@ import IconButton from '@mui/material/IconButton';
 import Select from '@mui/material/Select';
 import { styled } from '@mui/material/styles';
 
+/** In the sheet of a touch screen, which is narrower and lower than the popover. */
+const IN_SHEET = '@container sheet (min-width: 0px)';
+
 /** The note editor's frame: toolbar on top, the note below, the counter and buttons at the foot. */
 export const NoteEditorFrame = styled(Box)(({ theme }) => ({
   paddingLeft: 0,
@@ -38,6 +41,7 @@ export const NoteEditorFrame = styled(Box)(({ theme }) => ({
   ...theme.applyStyles('dark', {
     boxShadow: '0 4px 12px rgba(255, 255, 255, 0.1)',
   }),
+  [IN_SHEET]: { height: 'auto' },
 }));
 
 export const CloseNoteButton = styled(IconButton)(({ theme }) => ({
@@ -71,6 +75,8 @@ export const ToolbarFrame = styled(Box)(({ theme }) => ({
   ...theme.applyStyles('dark', {
     boxShadow: '0 2px 4px rgba(255, 255, 255, 0.05)',
   }),
+  // The tools slide beside the close button, not under it.
+  [IN_SHEET]: { justifyContent: 'flex-start', paddingRight: theme.spacing(6) },
 }));
 
 /** All the tools on one row, scrolling sideways when the window is narrow. */
@@ -132,6 +138,8 @@ export const NoteFrame = styled(Box)(({ theme }) => ({
   ...theme.applyStyles('dark', {
     boxShadow: 'inset 0 1px 3px rgba(255, 255, 255, 0.1)',
   }),
+  // Leaves the buttons at the foot in sight.
+  [IN_SHEET]: { height: 'min(350px, 30dvh)' },
 }));
 
 /** The editable note: lists, links and a slim scrollbar, in both colour modes. */

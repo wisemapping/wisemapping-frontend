@@ -771,12 +771,6 @@
       "value": "تنقّل في خريطتك"
     }
   ],
-  "editor.edit-description-mobile": [
-    {
-      "type": 0,
-      "value": "تتوفر إمكانيات تعديل محدودة للخرائط الذهنية على الأجهزة المحمولة. استخدم متصفح سطح المكتب للحصول على كامل إمكانيات المحرر."
-    }
-  ],
   "editor.try-welcome": [
     {
       "type": 0,
@@ -787,18 +781,6 @@
     {
       "type": 0,
       "value": "سجّل الآن لإنشاء ومشاركة ونشر عدد غير محدود من الخرائط الذهنية مجانًا."
-    }
-  ],
-  "editor.try-welcome-description-mobile": [
-    {
-      "type": 0,
-      "value": "سجّل الآن لإنشاء ومشاركة ونشر عدد غير محدود من الخرائط الذهنية مجانًا. تتوفر إمكانيات تعديل محدودة على الأجهزة المحمولة. استخدم متصفح سطح المكتب للحصول على كامل إمكانيات المحرر."
-    }
-  ],
-  "editor.try-welcome-mobile": [
-    {
-      "type": 0,
-      "value": "تعرض هذه المساحة بعض إمكانيات محرر الخرائط الذهنية!"
     }
   ],
   "emoji-picker.search-placeholder": [
@@ -2271,6 +2253,130 @@
     {
       "type": 0,
       "value": "إعادة التعيين إلى الافتراضي"
+    }
+  ],
+  "touch.add-child": [
+    {
+      "type": 0,
+      "value": "إضافة موضوع فرعي"
+    }
+  ],
+  "touch.add-sibling": [
+    {
+      "type": 0,
+      "value": "إضافة موضوع في نفس المستوى"
+    }
+  ],
+  "touch.add-topic": [
+    {
+      "type": 0,
+      "value": "إضافة موضوع"
+    }
+  ],
+  "touch.cancel": [
+    {
+      "type": 0,
+      "value": "إلغاء"
+    }
+  ],
+  "touch.copy": [
+    {
+      "type": 0,
+      "value": "نسخ"
+    }
+  ],
+  "touch.done": [
+    {
+      "type": 0,
+      "value": "تم"
+    }
+  ],
+  "touch.edit-text": [
+    {
+      "type": 0,
+      "value": "تحرير النص"
+    }
+  ],
+  "touch.indent": [
+    {
+      "type": 0,
+      "value": "الانتقال مستوى للأسفل"
+    }
+  ],
+  "touch.map-tools": [
+    {
+      "type": 0,
+      "value": "الخريطة"
+    }
+  ],
+  "touch.more": [
+    {
+      "type": 0,
+      "value": "المزيد"
+    }
+  ],
+  "touch.move-down": [
+    {
+      "type": 0,
+      "value": "نقل للأسفل"
+    }
+  ],
+  "touch.move-up": [
+    {
+      "type": 0,
+      "value": "نقل للأعلى"
+    }
+  ],
+  "touch.new-line": [
+    {
+      "type": 0,
+      "value": "سطر جديد"
+    }
+  ],
+  "touch.outdent": [
+    {
+      "type": 0,
+      "value": "الانتقال مستوى للأعلى"
+    }
+  ],
+  "touch.paste": [
+    {
+      "type": 0,
+      "value": "لصق كموضوع فرعي"
+    }
+  ],
+  "touch.relate-to": [
+    {
+      "type": 0,
+      "value": "انقر على الموضوع المراد ربطه"
+    }
+  ],
+  "touch.select-several": [
+    {
+      "type": 0,
+      "value": "تحديد عدة مواضيع"
+    }
+  ],
+  "touch.selected": [
+    {
+      "type": 0,
+      "value": "تم تحديد "
+    },
+    {
+      "type": 1,
+      "value": "count"
+    }
+  ],
+  "touch.tap-to-select": [
+    {
+      "type": 0,
+      "value": "انقر على المواضيع لتحديدها"
+    }
+  ],
+  "touch.topic-tools": [
+    {
+      "type": 0,
+      "value": "الموضوع"
     }
   ],
   "unified-styling.background-color": [

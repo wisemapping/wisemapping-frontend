@@ -55,9 +55,27 @@ class RelationshipPivot {
     this._endArrow = undefined;
   }
 
-  start(sourceTopic: Topic, targetPos: PositionType): void {
+  /** Without `targetPos` no line follows the pointer, and the map can be panned meanwhile. */
+  start(sourceTopic: Topic, targetPos?: PositionType): void {
     this.dispose();
     this._sourceTopic = sourceTopic;
+    if (targetPos) {
+      this._drawPivot(sourceTopic, targetPos);
+    }
+    // The click on the background that the canvas tells when a press ends with no move: while the
+    // canvas takes no press (above), the one of the browser is enough.
+    this._canvas.getScreenManager().addEvent('click', this._onClickEvent);
+
+    // Register focus events on all topics ...
+    const model = this._designer.getModel();
+    const topics = model.getTopics();
+    topics.forEach((topic) => {
+      topic.addEvent('ontfocus', this._onTopicClick);
+    });
+    this._designer.fireEvent('relationshipPivot', { active: true });
+  }
+
+  private _drawPivot(sourceTopic: Topic, targetPos: PositionType): void {
     this._canvas.enableWorkspaceEvents(false);
     this._lastUpdateTime = 0; // Reset throttling timer
 
@@ -94,21 +112,13 @@ class RelationshipPivot {
 
     this._canvas.addEvent('mousemove', this._mouseMoveEvent);
     this._canvas.addEvent('click', this._onClickEvent);
-
-    // Register focus events on all topics ...
-    const model = this._designer.getModel();
-    const topics = model.getTopics();
-    topics.forEach((topic) => {
-      topic.addEvent('ontfocus', this._onTopicClick);
-    });
   }
 
   dispose(): void {
     const workspace = this._canvas;
 
     if (this._isActive()) {
-      workspace.removeEvent('mousemove', this._mouseMoveEvent);
-      workspace.removeEvent('click', this._onClickEvent);
+      workspace.getScreenManager().removeEvent('click', this._onClickEvent);
 
       const model = this._designer.getModel();
       const topics = model.getTopics();
@@ -118,15 +128,19 @@ class RelationshipPivot {
       });
 
       if (this._pivot) {
+        workspace.removeEvent('mousemove', this._mouseMoveEvent);
+        workspace.removeEvent('click', this._onClickEvent);
         workspace.removeChild(this._pivot);
+        workspace.enableWorkspaceEvents(true);
       }
       if (this._endArrow) {
         workspace.removeChild(this._endArrow);
       }
-      workspace.enableWorkspaceEvents(true);
 
       this._sourceTopic = undefined;
       this._pivot = undefined;
+      this._endArrow = undefined;
+      this._designer.fireEvent('relationshipPivot', { active: false });
     }
   }
 
@@ -223,7 +237,7 @@ class RelationshipPivot {
   }
 
   private _isActive() {
-    return this._pivot !== undefined;
+    return this._sourceTopic !== undefined;
   }
 }
 

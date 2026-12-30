@@ -25,9 +25,14 @@ import React, {
   useSyncExternalStore,
 } from 'react';
 import MaterialToolbar from '@mui/material/Toolbar';
+import useMediaQuery from '@mui/material/useMediaQuery';
 import MaterialAppBar from '@mui/material/AppBar';
 import { ToolbarMenuItem } from '../toolbar';
-import ActionConfig from '../../classes/action/action-config';
+import type ActionConfig from '../../classes/action/action-config';
+import type { ButtonAction, CustomAction, MenuAction } from '../../classes/action/action-config';
+import ShareOutlinedIcon from '@mui/icons-material/ShareOutlined';
+import MoreMenu from '../touch/more-menu';
+import { TouchMaterialToolbar, TouchTitle, TouchTools } from './styled';
 import Editor from '../../classes/model/editor';
 import Capability from '../../classes/action/capability';
 import Tooltip from '@mui/material/Tooltip';
@@ -66,6 +71,8 @@ interface AppBarProps {
   mapInfo: MapInfo;
   capability: Capability;
   onAction: (type: ToolbarActionType) => void;
+  /** Receives the place for the tools of the map, on a touch screen. */
+  touchToolsRef?: ((place: HTMLElement | null) => void) | undefined;
   accountConfig?: React.ReactElement | undefined;
   /** The other people on the map, when it is shared with them. */
   participants?: React.ReactElement | undefined;
@@ -88,6 +95,7 @@ const AppBar = ({
   mapInfo,
   capability,
   onAction,
+  touchToolsRef,
   accountConfig,
   participants,
 }: AppBarProps): ReactElement => {
@@ -142,6 +150,7 @@ const AppBar = ({
   const inputRef = useRef<HTMLInputElement>(null);
   const intl = useIntl();
   const { mode, toggleMode } = useTheme();
+  const isWide = useMediaQuery('(min-width: 600px)');
 
   const handleStarredOnClick = () => {
     const newStatus = !isStarred;
@@ -292,19 +301,257 @@ const AppBar = ({
     };
   }, [capability, mapInfo]);
 
-  const config: (ActionConfig | undefined)[] = [
-    {
-      icon: <ArrowBackIosNewOutlinedIcon />,
-      tooltip: intl.formatMessage({
-        id: 'appbar.back-to-map-list',
-        defaultMessage: 'Back to maps list',
-      }),
-      'data-testid': 'app-bar-back-button',
-      onClick: () => {
-        trackAppBarAction('back_to_maps_list');
-        onAction('back');
-      },
+  const back: ButtonAction = {
+    icon: <ArrowBackIosNewOutlinedIcon />,
+    tooltip: intl.formatMessage({
+      id: 'appbar.back-to-map-list',
+      defaultMessage: 'Back to maps list',
+    }),
+    'data-testid': 'app-bar-back-button',
+    onClick: () => {
+      trackAppBarAction('back_to_maps_list');
+      onAction('back');
     },
+  };
+
+  const saveStatus: CustomAction = {
+    render: () => (model ? <SaveStatus model={model} /> : <></>),
+    visible: capability.savesMap(),
+  };
+
+  const undo: CustomAction = {
+    render: () => (
+      <UndoAndRedo
+        configuration={{
+          icon: <UndoOutlinedIcon />,
+          tooltip: formatTooltip(
+            intl.formatMessage({ id: 'appbar.tooltip-undo', defaultMessage: 'Undo' }),
+            'Z',
+          ),
+          onClick: () => {
+            trackAppBarAction('undo');
+            model!.getDesigner().undo();
+          },
+        }}
+        isEnabled={(event) => event.undoSteps > 0}
+        model={model}
+      />
+    ),
+    visible: !capability.isHidden('undo-changes'),
+  };
+
+  const redo: CustomAction = {
+    render: () => (
+      <UndoAndRedo
+        configuration={{
+          icon: <RedoOutlinedIcon />,
+          tooltip: formatTooltip(
+            intl.formatMessage({ id: 'appbar.tooltip-redo', defaultMessage: 'Redo' }),
+            'Shift + Z',
+          ),
+          onClick: () => {
+            trackAppBarAction('redo');
+            model!.getDesigner().redo();
+          },
+        }}
+        isEnabled={(event) => event.redoSteps > 0}
+        model={model}
+      />
+    ),
+    visible: !capability.isHidden('redo-changes'),
+  };
+
+  const info: ButtonAction = {
+    icon: <HelpOutlineOutlinedIcon />,
+    onClick: () => {
+      trackAppBarAction('info');
+      onAction('info');
+    },
+    tooltip: intl.formatMessage({ id: 'appbar.tooltip-info', defaultMessage: 'Information' }),
+    visible: !capability.isHidden('info'),
+  };
+
+  const history: ButtonAction = {
+    icon: <RestoreOutlinedIcon />,
+    onClick: () => {
+      trackAppBarAction('history');
+      onAction('history');
+    },
+    tooltip: intl.formatMessage({
+      id: 'appbar.tooltip-history',
+      defaultMessage: 'Changes History',
+    }),
+    visible: !capability.isHidden('history'),
+  };
+
+  const theme: MenuAction = {
+    icon: <PaletteOutlinedIcon />,
+    tooltip: intl.formatMessage({ id: 'appbar.tooltip-theme', defaultMessage: 'Theme' }),
+    options: [
+      {
+        render: (closeModal) => {
+          if (model) {
+            return (
+              <ThemeEditor
+                closeModal={closeModal}
+                themeModel={buildNodeProperties(model.getDesigner()).theme}
+              />
+            );
+          }
+          return <div>Theme Editor not available</div>;
+        },
+      },
+    ],
+    visible: !capability.isHidden('theme'),
+    disabled: () => !isMapLoaded,
+  };
+
+  const layout: MenuAction = {
+    icon: <AccountTreeIcon />,
+    'data-testid': 'app-bar-layout-button',
+    tooltip: intl.formatMessage({
+      id: 'appbar.tooltip-change-layout',
+      defaultMessage: 'Change Layout',
+    }),
+    options: [
+      {
+        render: (closeModal) => {
+          if (model) {
+            return (
+              <LayoutSelector
+                closeModal={closeModal}
+                layoutModel={buildNodeProperties(model.getDesigner()).layout}
+              />
+            );
+          }
+          return <div>Layout Selector not available</div>;
+        },
+      },
+    ],
+    visible: !capability.isHidden('layout'),
+    disabled: () => !isMapLoaded,
+  };
+
+  const print: ButtonAction = {
+    icon: <PrintOutlinedIcon />,
+    onClick: () => {
+      trackAppBarAction('print');
+      onAction('print');
+    },
+    tooltip: intl.formatMessage({ id: 'appbar.tooltip-print', defaultMessage: 'Print' }),
+    visible: !capability.isHidden('print'),
+  };
+
+  const exportMap: ButtonAction = {
+    icon: <FileDownloadOutlinedIcon />,
+    'data-testid': 'app-bar-export-button',
+    onClick: () => {
+      trackAppBarAction('export');
+      onAction('export');
+    },
+    tooltip: intl.formatMessage({ id: 'appbar.tooltip-export', defaultMessage: 'Export' }),
+    visible: !capability.isHidden('export'),
+    disabled: () => !isMapLoaded,
+  };
+
+  const darkMode: ButtonAction = {
+    icon: mode === 'dark' ? <Brightness7 /> : <Brightness4 />,
+    tooltip: intl.formatMessage({
+      id: 'appbar.tooltip-theme-toggle',
+      defaultMessage: 'Toggle Theme',
+    }),
+    onClick: () => {
+      trackAppBarAction('theme_toggle');
+      toggleMode();
+    },
+  };
+
+  const people: CustomAction = {
+    render: () => participants,
+    visible: participants !== undefined,
+  };
+
+  const account: CustomAction = {
+    // Renders nothing when no account configuration is provided.
+    render: () => accountConfig,
+    visible: !capability.isHidden('account'),
+  };
+
+  const signUp: CustomAction = {
+    render: () => (
+      <Tooltip
+        title={intl.formatMessage({ id: 'appbar.tooltip-signup', defaultMessage: 'Sign Up' })}
+      >
+        <Button
+          variant="contained"
+          onClick={() => {
+            trackAppBarAction('sign_up');
+            window.location.href = '/c/registration';
+          }}
+        >
+          {intl.formatMessage({ id: 'appbar.button-signup', defaultMessage: 'Sign Up' })}
+        </Button>
+      </Tooltip>
+    ),
+    visible: !capability.isHidden('sign-up'),
+  };
+
+  const share: CustomAction = {
+    render: () => (
+      <Tooltip
+        title={intl.formatMessage({
+          id: 'appbar.tooltip-shared',
+          defaultMessage: 'Share for Collaboration',
+        })}
+      >
+        <Button
+          variant="contained"
+          data-testid="app-bar-share-button"
+          onClick={() => {
+            trackAppBarAction('share');
+            onAction('share');
+          }}
+        >
+          {intl.formatMessage({ id: 'appbar.shared-button', defaultMessage: 'Share' })}
+        </Button>
+      </Tooltip>
+    ),
+    visible: !capability.isHidden('share'),
+  };
+
+  const titleField =
+    isEditingTitle && canRename ? (
+      <TextField
+        ref={inputRef}
+        value={editedTitle}
+        onChange={(e) => setEditedTitle(e.target.value)}
+        onKeyDown={handleTitleKeyDown}
+        onBlur={handleTitleSave}
+        variant="outlined"
+        size="small"
+        data-testid="app-bar-title"
+        sx={{
+          '& .MuiOutlinedInput-root': {
+            fontSize: '1rem',
+            height: '32px',
+            outline: (theme) => `2px solid ${theme.palette.primary.main}`,
+            borderRadius: '4px',
+            '& fieldset': {
+              border: 'none',
+            },
+          },
+          '& .MuiOutlinedInput-input': {
+            padding: '6px 8px',
+          },
+        }}
+        disabled={isSaving}
+      />
+    ) : (
+      readOnlyTitleDisplay
+    );
+
+  const desktopConfig: (ActionConfig | undefined)[] = [
+    back,
     {
       render: () => (
         <img
@@ -328,106 +575,18 @@ const AppBar = ({
             gap: '8px',
           }}
         >
-          {isEditingTitle && canRename ? (
-            <TextField
-              ref={inputRef}
-              value={editedTitle}
-              onChange={(e) => setEditedTitle(e.target.value)}
-              onKeyDown={handleTitleKeyDown}
-              onBlur={handleTitleSave}
-              variant="outlined"
-              size="small"
-              data-testid="app-bar-title"
-              sx={{
-                '& .MuiOutlinedInput-root': {
-                  fontSize: '1rem',
-                  height: '32px',
-                  outline: (theme) => `2px solid ${theme.palette.primary.main}`,
-                  borderRadius: '4px',
-                  '& fieldset': {
-                    border: 'none',
-                  },
-                },
-                '& .MuiOutlinedInput-input': {
-                  padding: '6px 8px',
-                },
-              }}
-              disabled={isSaving}
-            />
-          ) : (
-            readOnlyTitleDisplay
-          )}
+          {titleField}
         </div>
       ),
       visible: !capability.isHidden('appbar-title'),
     },
-    {
-      render: () => (model ? <SaveStatus model={model} /> : <></>),
-      visible: capability.savesMap(),
-    },
+    saveStatus,
     undefined,
-    {
-      render: () => (
-        <UndoAndRedo
-          configuration={{
-            icon: <UndoOutlinedIcon />,
-            tooltip: formatTooltip(
-              intl.formatMessage({ id: 'appbar.tooltip-undo', defaultMessage: 'Undo' }),
-              'Z',
-            ),
-            onClick: () => {
-              trackAppBarAction('undo');
-              model!.getDesigner().undo();
-            },
-          }}
-          isEnabled={(event) => event.undoSteps > 0}
-          model={model}
-        />
-      ),
-      visible: !capability.isHidden('undo-changes'),
-    },
-    {
-      render: () => (
-        <UndoAndRedo
-          configuration={{
-            icon: <RedoOutlinedIcon />,
-            tooltip: formatTooltip(
-              intl.formatMessage({ id: 'appbar.tooltip-redo', defaultMessage: 'Redo' }),
-              'Shift + Z',
-            ),
-            onClick: () => {
-              trackAppBarAction('redo');
-              model!.getDesigner().redo();
-            },
-          }}
-          isEnabled={(event) => event.redoSteps > 0}
-          model={model}
-        />
-      ),
-      visible: !capability.isHidden('redo-changes'),
-    },
+    undo,
+    redo,
     undefined,
-    {
-      icon: <HelpOutlineOutlinedIcon />,
-      onClick: () => {
-        trackAppBarAction('info');
-        onAction('info');
-      },
-      tooltip: intl.formatMessage({ id: 'appbar.tooltip-info', defaultMessage: 'Information' }),
-      visible: !capability.isHidden('info'),
-    },
-    {
-      icon: <RestoreOutlinedIcon />,
-      onClick: () => {
-        trackAppBarAction('history');
-        onAction('history');
-      },
-      tooltip: intl.formatMessage({
-        id: 'appbar.tooltip-history',
-        defaultMessage: 'Changes History',
-      }),
-      visible: !capability.isHidden('history'),
-    },
+    info,
+    history,
     {
       render: () => (
         <Tooltip
@@ -444,133 +603,68 @@ const AppBar = ({
       visible: !capability.isHidden('starred'),
     },
     appBarDivisor,
-    {
-      icon: <PaletteOutlinedIcon />,
-      tooltip: intl.formatMessage({ id: 'appbar.tooltip-theme', defaultMessage: 'Theme' }),
-      options: [
-        {
-          render: (closeModal) => {
-            if (model) {
-              return (
-                <ThemeEditor
-                  closeModal={closeModal}
-                  themeModel={buildNodeProperties(model.getDesigner()).theme}
-                />
-              );
-            }
-            return <div>Theme Editor not available</div>;
-          },
-        },
-      ],
-      visible: !capability.isHidden('theme'),
-      disabled: () => !isMapLoaded,
-    },
-    {
-      icon: <AccountTreeIcon />,
-      'data-testid': 'app-bar-layout-button',
-      tooltip: intl.formatMessage({
-        id: 'appbar.tooltip-change-layout',
-        defaultMessage: 'Change Layout',
-      }),
-      options: [
-        {
-          render: (closeModal) => {
-            if (model) {
-              return (
-                <LayoutSelector
-                  closeModal={closeModal}
-                  layoutModel={buildNodeProperties(model.getDesigner()).layout}
-                />
-              );
-            }
-            return <div>Layout Selector not available</div>;
-          },
-        },
-      ],
-      visible: !capability.isHidden('layout'),
-      disabled: () => !isMapLoaded,
-    },
-    {
-      icon: <PrintOutlinedIcon />,
-      onClick: () => {
-        trackAppBarAction('print');
-        onAction('print');
-      },
-      tooltip: intl.formatMessage({ id: 'appbar.tooltip-print', defaultMessage: 'Print' }),
-      visible: !capability.isHidden('print'),
-    },
-    {
-      icon: <FileDownloadOutlinedIcon />,
-      'data-testid': 'app-bar-export-button',
-      onClick: () => {
-        trackAppBarAction('export');
-        onAction('export');
-      },
-      tooltip: intl.formatMessage({ id: 'appbar.tooltip-export', defaultMessage: 'Export' }),
-      visible: !capability.isHidden('export'),
-      disabled: () => !isMapLoaded,
-    },
-    {
-      icon: mode === 'dark' ? <Brightness7 /> : <Brightness4 />,
-      tooltip: intl.formatMessage({
-        id: 'appbar.tooltip-theme-toggle',
-        defaultMessage: 'Toggle Theme',
-      }),
-      onClick: () => {
-        trackAppBarAction('theme_toggle');
-        toggleMode();
-      },
-    },
-    {
-      render: () => participants,
-      visible: participants !== undefined,
-    },
-    {
-      render: () => (
-        <Tooltip
-          title={intl.formatMessage({
-            id: 'appbar.tooltip-shared',
-            defaultMessage: 'Share for Collaboration',
-          })}
-        >
-          <Button
-            variant="contained"
-            data-testid="app-bar-share-button"
-            onClick={() => {
-              trackAppBarAction('share');
-              onAction('share');
-            }}
-          >
-            {intl.formatMessage({ id: 'appbar.shared-button', defaultMessage: 'Share' })}
-          </Button>
-        </Tooltip>
-      ),
-      visible: !capability.isHidden('share'),
-    },
-    {
-      // Renders nothing when no account configuration is provided.
-      render: () => accountConfig,
-      visible: !capability.isHidden('account'),
-    },
-    {
-      render: () => (
-        <Tooltip
-          title={intl.formatMessage({ id: 'appbar.tooltip-signup', defaultMessage: 'Sign Up' })}
-        >
-          <Button
-            variant="contained"
-            onClick={() => {
-              trackAppBarAction('sign_up');
-              window.location.href = '/c/registration';
-            }}
-          >
-            {intl.formatMessage({ id: 'appbar.button-signup', defaultMessage: 'Sign Up' })}
-          </Button>
-        </Tooltip>
-      ),
-      visible: !capability.isHidden('sign-up'),
-    },
+    theme,
+    layout,
+    print,
+    exportMap,
+    darkMode,
+    people,
+    share,
+    account,
+    signUp,
   ];
+
+  if (capability.isMobile) {
+    // The tools that do not fit go to a menu, by their names.
+    const more: (ButtonAction | MenuAction)[] = [
+      {
+        icon: <ShareOutlinedIcon />,
+        tooltip: intl.formatMessage({ id: 'appbar.shared-button', defaultMessage: 'Share' }),
+        'data-testid': 'app-bar-share-menu-item',
+        onClick: () => {
+          trackAppBarAction('share');
+          onAction('share');
+        },
+        visible: !capability.isHidden('share'),
+      },
+      {
+        icon: <StarRateRoundedIcon style={isStarred ? StarredOnStyle : StarredOffStyle} />,
+        tooltip: intl.formatMessage({ id: 'appbar.tooltip-starred', defaultMessage: 'Starred' }),
+        onClick: handleStarredOnClick,
+        visible: !capability.isHidden('starred'),
+      },
+      theme,
+      layout,
+      exportMap,
+      print,
+      history,
+      info,
+      darkMode,
+    ];
+    return (
+      <MaterialAppBar
+        role="menubar"
+        position="absolute"
+        data-canvas-inset="top"
+        color="default"
+        className="no-print"
+      >
+        <TouchMaterialToolbar disableGutters>
+          <ToolbarMenuItem configuration={back} />
+          <TouchTitle>{!capability.isHidden('appbar-title') && titleField}</TouchTitle>
+          <ToolbarMenuItem configuration={saveStatus} />
+          <TouchTools ref={touchToolsRef} />
+          <ToolbarMenuItem configuration={undo} />
+          <ToolbarMenuItem configuration={redo} />
+          <ToolbarMenuItem configuration={people} />
+          {isWide && <ToolbarMenuItem configuration={share} />}
+          <ToolbarMenuItem configuration={account} />
+          <ToolbarMenuItem configuration={signUp} />
+          <MoreMenu actions={more} />
+        </TouchMaterialToolbar>
+      </MaterialAppBar>
+    );
+  }
 
   return (
     <>
@@ -587,7 +681,7 @@ const AppBar = ({
         }}
       >
         <MaterialToolbar>
-          {config.map((c, i) => {
+          {desktopConfig.map((c, i) => {
             // eslint-disable-next-line @eslint-react/no-array-index-key -- a toolbar built once, never reordered
             return <ToolbarMenuItem key={i} configuration={c} />;
           })}
