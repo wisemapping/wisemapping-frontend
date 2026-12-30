@@ -659,12 +659,6 @@
       "value": "浏览您的导图"
     }
   ],
-  "editor.edit-description-mobile": [
-    {
-      "type": 0,
-      "value": "移动设备支持有限的思维导图编辑功能。 使用桌面浏览器获得完整的编辑器功能。"
-    }
-  ],
   "editor.try-welcome": [
     {
       "type": 0,
@@ -675,18 +669,6 @@
     {
       "type": 0,
       "value": "注册后可以免费创建、分享和发布无限数量的思维导图。"
-    }
-  ],
-  "editor.try-welcome-description-mobile": [
-    {
-      "type": 0,
-      "value": "注册以开始免费创建、共享和发布无限数量的思维导图。 移动设备支持有限的思维导图编辑功能。 使用桌面浏览器获得完整的编辑器功能。"
-    }
-  ],
-  "editor.try-welcome-mobile": [
-    {
-      "type": 0,
-      "value": "这个版本空间展示了一些思维导图功能！"
     }
   ],
   "emoji-picker.search-placeholder": [
@@ -2167,6 +2149,134 @@
     {
       "type": 0,
       "value": "恢复默认"
+    }
+  ],
+  "touch.add-child": [
+    {
+      "type": 0,
+      "value": "添加子主题"
+    }
+  ],
+  "touch.add-sibling": [
+    {
+      "type": 0,
+      "value": "添加同级主题"
+    }
+  ],
+  "touch.add-topic": [
+    {
+      "type": 0,
+      "value": "添加主题"
+    }
+  ],
+  "touch.cancel": [
+    {
+      "type": 0,
+      "value": "取消"
+    }
+  ],
+  "touch.copy": [
+    {
+      "type": 0,
+      "value": "复制"
+    }
+  ],
+  "touch.done": [
+    {
+      "type": 0,
+      "value": "完成"
+    }
+  ],
+  "touch.edit-text": [
+    {
+      "type": 0,
+      "value": "编辑文本"
+    }
+  ],
+  "touch.indent": [
+    {
+      "type": 0,
+      "value": "降低一级"
+    }
+  ],
+  "touch.map-tools": [
+    {
+      "type": 0,
+      "value": "导图"
+    }
+  ],
+  "touch.more": [
+    {
+      "type": 0,
+      "value": "更多"
+    }
+  ],
+  "touch.move-down": [
+    {
+      "type": 0,
+      "value": "下移"
+    }
+  ],
+  "touch.move-up": [
+    {
+      "type": 0,
+      "value": "上移"
+    }
+  ],
+  "touch.new-line": [
+    {
+      "type": 0,
+      "value": "换行"
+    }
+  ],
+  "touch.outdent": [
+    {
+      "type": 0,
+      "value": "提升一级"
+    }
+  ],
+  "touch.paste": [
+    {
+      "type": 0,
+      "value": "粘贴为子主题"
+    }
+  ],
+  "touch.relate-to": [
+    {
+      "type": 0,
+      "value": "点按要连接的主题"
+    }
+  ],
+  "touch.select-several": [
+    {
+      "type": 0,
+      "value": "选择多个主题"
+    }
+  ],
+  "touch.selected": [
+    {
+      "type": 0,
+      "value": "已选择 "
+    },
+    {
+      "type": 1,
+      "value": "count"
+    },
+    {
+      "type": 0,
+      "value": " 个"
+    }
+  ],
+  "touch.tap-to-select": [
+    {
+      "type": 0,
+      "value": "点按要选择的主题"
+    }
+  ],
+  "touch.topic-tools": [
+    {
+      "type": 0,
+      "value": "主题"
     }
   ],
   "unified-styling.background-color": [

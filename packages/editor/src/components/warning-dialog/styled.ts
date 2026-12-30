@@ -72,10 +72,13 @@ export const CloseButton = styled('div')`
   }
 `;
 
-export const InfoDialog = styled('div')`
+export const InfoDialog = styled('div', {
+  shouldForwardProp: (prop) => prop !== 'aboveBar',
+})<{ aboveBar: boolean }>`
   position: fixed;
   text-align: center;
-  bottom: 20px;
+  /* The bar of a touch screen is at the bottom of the page. */
+  bottom: ${({ aboveBar }) => (aboveBar ? '88px' : '20px')};
   left: 50%;
   transform: translateX(-50%);
   background-color: ${({ theme }) => (theme.palette.mode === 'dark' ? '#424242' : 'white')};

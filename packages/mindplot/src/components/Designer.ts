@@ -83,6 +83,8 @@ import EditedMap, { type AcceptedAction, type OwnAction } from './remote/EditedM
 import { lockOfBranches, lockOfContent, type TopicLock } from './remote/TopicLock';
 import HTMLTopicSelected from './HTMLTopicSelected';
 import { hasShortcutModifier, isContextMenuPress } from './util/platform';
+import isTouchDevice from './util/touchDevice';
+import TouchGestures from './TouchGestures';
 
 /**
  * The zoom range, in workspace units per screen pixel, shared by setZoom(), zoomIn() (down to
@@ -147,10 +149,20 @@ export type DesignerEvents = {
   loadSuccess: void;
   /** The finished topics are hidden, or shown again (setCompletedHidden). */
   completedHidden: { hidden: boolean };
+  /** The next topic pressed gets a relationship (startRelationship), or not any more. */
+  relationshipPivot: { active: boolean };
+  /** A press adds to the selection, or not any more (setMultiSelecting). */
+  multiSelect: { active: boolean };
 };
 
 /** A topic and its children, as a pasted outline describes them. */
 export type TopicBranch = { text: string; children: TopicBranch[] };
+
+/** The space kept around a topic being typed on a touch screen, in pixels. */
+const TYPING_MARGIN = 12;
+
+/** What the host puts right over the keyboard of a touch screen, in pixels. */
+const TYPING_BAR_HEIGHT = 56;
 
 /** How long the second click of a double click may take, in ms. */
 const DOUBLE_CLICK_TIME = 300;
@@ -214,6 +226,13 @@ class Designer extends EventDispispatcher<DesignerEvents> {
   private _keyboard: DesignerKeyboard | undefined;
 
   private _disposed = false;
+
+  private _touchGestures: TouchGestures | undefined;
+
+  private _multiSelecting = false;
+
+  // The keyboard of a touch screen opened or closed (see _keepTextEditorInView).
+  private _keyboardListener: (() => void) | undefined;
 
   private _viewportInsets: ViewportInsets | (() => ViewportInsets) = {};
 
@@ -292,6 +311,7 @@ class Designer extends EventDispispatcher<DesignerEvents> {
       this._dragManager = this._buildDragManager(this._canvas);
     }
     this._registerWheelEvents();
+    this._registerTouchEvents();
     this._registerFontLoadRelayout();
 
     this._relPivot = new RelationshipPivot(this._canvas, this);
@@ -398,6 +418,54 @@ class Designer extends EventDispispatcher<DesignerEvents> {
 
   getActionDispatcher(): StandaloneActionDispatcher {
     return this._actionDispatcher;
+  }
+
+  private _registerTouchEvents(): void {
+    this._touchGestures = new TouchGestures(this, this._canvas);
+    if (isTouchDevice() && window.visualViewport) {
+      this._keyboardListener = () => this._keepTextEditorInView();
+      window.visualViewport.addEventListener('resize', this._keyboardListener);
+    }
+  }
+
+  /**
+   * Moves the map so that the topic being typed is in what the keyboard of a touch screen leaves
+   * to see. The page keeps its size when the keyboard opens: the topic can be under it.
+   */
+  private _keepTextEditorInView(): void {
+    const topic = this.getTextEditor().getActiveTopic();
+    const viewport = window.visualViewport;
+    if (!topic || !viewport) {
+      return;
+    }
+    const position = topic.getPosition();
+    const size = topic.getSize();
+    const canvas = this._canvas;
+    const start = canvas.worldToClient(position.x - size.width / 2, position.y - size.height / 2);
+    const end = canvas.worldToClient(position.x + size.width / 2, position.y + size.height / 2);
+    // How far to go along one axis: the end in view, and then the start, if both do not fit.
+    const shift = (from: number, to: number, low: number, high: number): number => {
+      const past = Math.max(to - high, 0);
+      return from - past < low ? from - low : past;
+    };
+    const top = viewport.offsetTop + (this.getViewportInsets().top ?? 0);
+    const dx = shift(
+      start.x,
+      end.x,
+      viewport.offsetLeft + TYPING_MARGIN,
+      viewport.offsetLeft + viewport.width - TYPING_MARGIN,
+    );
+    const dy = shift(
+      start.y,
+      end.y,
+      top + TYPING_MARGIN,
+      // The host has its typing buttons there.
+      viewport.offsetTop + viewport.height - TYPING_BAR_HEIGHT - TYPING_MARGIN,
+    );
+    if (dx !== 0 || dy !== 0) {
+      canvas.shiftBy(dx, dy);
+      this.getTextEditor().followTopic();
+    }
   }
 
   private _registerMouseEvents() {
@@ -553,8 +621,32 @@ class Designer extends EventDispispatcher<DesignerEvents> {
 
     // Unselect every other entity, unless the shortcut modifier (Cmd on a Mac, Ctrl elsewhere)
     // is held: the same key the topic toggles its selection on ...
-    if (event === undefined || !hasShortcutModifier(event)) {
+    if (event === undefined || !(hasShortcutModifier(event) || this._multiSelecting)) {
       this._setFocusOfAll(false, currentObject);
+    }
+  }
+
+  /**
+   * While it is on, a press adds a topic or a relationship to the selection, or takes it out, as
+   * with the shortcut modifier: for who has no keyboard.
+   */
+  setMultiSelecting(active: boolean): void {
+    if (this._multiSelecting !== active) {
+      this._multiSelecting = active;
+      this.fireEvent('multiSelect', { active });
+    }
+  }
+
+  isMultiSelecting(): boolean {
+    return this._multiSelecting;
+  }
+
+  /** Opens the text editor on the topic selected, if it is only one, as a double click does. */
+  editSelectedTopic(): void {
+    const [topic, another] = this.getModel().filterSelectedTopics();
+    if (topic && !another && !this.isReadOnly()) {
+      this._topicEventDispatcher.show(topic);
+      this._keepTextEditorInView();
     }
   }
 
@@ -723,6 +815,23 @@ class Designer extends EventDispispatcher<DesignerEvents> {
     this._viewportInsets = insets;
   }
 
+  /** The part of each edge of the canvas the host covers now. */
+  getViewportInsets(): ViewportInsets {
+    return typeof this._viewportInsets === 'function'
+      ? this._viewportInsets()
+      : this._viewportInsets;
+  }
+
+  /**
+   * Zooms, within the zoom range, so that `position` (in workspace coordinates) is drawn at
+   * `screenPoint` (in pixels from the container's top-left corner), as the fingers of a pinch do.
+   */
+  zoomAt(zoom: number, position: PositionType, screenPoint: PositionType): void {
+    const inRange = Math.min(Math.max(zoom, ZOOM_RANGE.min), ZOOM_RANGE.max);
+    this.getModel().setZoom(inRange);
+    this._canvas.setZoomAt(inRange, position, screenPoint);
+  }
+
   /**
    * Zooms and pans so that the whole map is visible, centred in the part of the canvas that the
    * insets leave uncovered. It never zooms in beyond 1x (a small map is only centred), nor out
@@ -753,9 +862,7 @@ class Designer extends EventDispispatcher<DesignerEvents> {
   }
 
   private _fit(topics: () => Topic[], options: FitTopicsOptions): void {
-    const configured =
-      typeof this._viewportInsets === 'function' ? this._viewportInsets() : this._viewportInsets;
-    const insets = options.insets ?? configured;
+    const insets = options.insets ?? this.getViewportInsets();
     const inset = (value: number | undefined): number =>
       Number.isFinite(value) ? Math.max(value as number, 0) : 0;
     const top = inset(insets.top);
@@ -1271,6 +1378,23 @@ class Designer extends EventDispispatcher<DesignerEvents> {
 
     // create a connection ...
     this._relPivot.start(topic, pos);
+  }
+
+  /**
+   * As showRelPivot, with no line that follows the pointer, as a finger has none: the next topic
+   * pressed gets the relationship, and the map can be panned to it meanwhile. A press on the
+   * background gives it up.
+   */
+  startRelationship(): void {
+    const [topic] = this.getModel().filterSelectedTopics();
+    if (topic) {
+      this.setMultiSelecting(false);
+      this._relPivot.start(topic);
+    }
+  }
+
+  cancelRelationship(): void {
+    this._relPivot.dispose();
   }
 
   getMindmapProperties(): { zoom: number } {
@@ -2676,6 +2800,13 @@ class Designer extends EventDispispatcher<DesignerEvents> {
     if (this._wheelListener) {
       this.getContainer().removeEventListener('wheel', this._wheelListener);
       this._wheelListener = undefined;
+    }
+
+    this._touchGestures?.dispose();
+    this._touchGestures = undefined;
+    if (this._keyboardListener) {
+      window.visualViewport?.removeEventListener('resize', this._keyboardListener);
+      this._keyboardListener = undefined;
     }
 
     if (this._fontLoadListener) {

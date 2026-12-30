@@ -62,13 +62,30 @@ const panel = (
   options: [{ render: content }],
 });
 
+type PanelConfigs = Record<
+  | 'styleConfiguration'
+  | 'fontFormatToolbarConfiguration'
+  | 'editIconConfiguration'
+  | 'editTopicImageConfiguration'
+  | 'editTaskConfiguration'
+  | 'editNoteConfiguration'
+  | 'editLinkUrlConfiguration'
+  | 'relationshipStyleConfiguration'
+  | 'editCanvasStyleConfiguration',
+  MenuAction
+> & { addRelationConfiguration: ButtonAction };
+
 /**
  * `selection` is a snapshot from useSelection rather than something read off
  * the designer here: these `disabled` thunks are evaluated during render, and
  * polling the designer made them correct only when an unrelated re-render
  * happened to occur after the selection changed.
  */
-const buildPanelConfigs = (model: Editor, intl: IntlShape, selection: SelectionSnapshot) => {
+export const buildPanelConfigs = (
+  model: Editor,
+  intl: IntlShape,
+  selection: SelectionSnapshot,
+): PanelConfigs => {
   const properties = buildNodeProperties(model.getDesigner());
   const noTopicSelected = () => selection.topicCount === 0;
   const noRelationshipSelected = () => selection.relationshipCount === 0;

@@ -88,6 +88,20 @@ describe('Capability.isHidden', () => {
       expect(new Capability('edition-owner').isMobile).toBe(true);
     });
 
+    it('reports mobile for an iPad, which says it is a Mac with fingers', () => {
+      setUserAgent(DESKTOP_UA);
+      const { platform, maxTouchPoints } = window.navigator;
+      const set = (values: { platform: string; maxTouchPoints: number }) =>
+        Object.entries(values).forEach(([key, value]) =>
+          Object.defineProperty(window.navigator, key, { value, configurable: true }),
+        );
+      set({ platform: 'MacIntel', maxTouchPoints: 0 });
+      expect(new Capability('edition-owner').isMobile).toBe(false);
+      set({ platform: 'MacIntel', maxTouchPoints: 5 });
+      expect(new Capability('edition-owner').isMobile).toBe(true);
+      set({ platform, maxTouchPoints });
+    });
+
     it('is captured once at construction, so later UA changes are ignored', () => {
       setUserAgent(DESKTOP_UA);
       const capability = new Capability('edition-owner');
@@ -167,9 +181,9 @@ describe('Capability.isHidden', () => {
       expect(new Capability('showcase').isHidden('outline-view')).toBe(false);
     });
 
-    it('but not on a phone', () => {
+    it('and on a phone', () => {
       setUserAgent(MOBILE_UA);
-      expect(new Capability('showcase').isHidden('outline-view')).toBe(true);
+      expect(new Capability('showcase').isHidden('outline-view')).toBe(false);
     });
   });
 
@@ -239,93 +253,9 @@ describe('Capability.isHidden', () => {
       layout: ['showcase', 'viewonly-public', 'viewonly-private', 'edition-viewer', 'desktop'],
     };
 
+    // The fingers do all that the mouse does; there are no keys to list.
     const HIDDEN_MOBILE_EXTRA: Partial<Record<ActionType, EditorRenderMode[]>> = {
-      print: [
-        'viewonly-public',
-        'viewonly-private',
-        'showcase',
-        'edition-viewer',
-        'edition-editor',
-        'edition-owner',
-        'desktop',
-      ],
-      share: [
-        'viewonly-public',
-        'viewonly-private',
-        'showcase',
-        'edition-viewer',
-        'edition-editor',
-        'edition-owner',
-        'desktop',
-      ],
-      info: [
-        'viewonly-public',
-        'viewonly-private',
-        'showcase',
-        'edition-viewer',
-        'edition-editor',
-        'edition-owner',
-        'desktop',
-      ],
       'keyboard-shortcuts': ['edition-editor', 'edition-owner', 'showcase'],
-      history: [
-        'viewonly-public',
-        'viewonly-private',
-        'showcase',
-        'edition-viewer',
-        'edition-editor',
-        'edition-owner',
-        'desktop',
-      ],
-      export: [
-        'viewonly-public',
-        'viewonly-private',
-        'showcase',
-        'edition-viewer',
-        'edition-editor',
-        'edition-owner',
-      ],
-      'appbar-title': [
-        'viewonly-public',
-        'viewonly-private',
-        'showcase',
-        'edition-viewer',
-        'edition-editor',
-        'edition-owner',
-      ],
-      starred: [
-        'viewonly-public',
-        'viewonly-private',
-        'showcase',
-        'edition-viewer',
-        'edition-editor',
-        'edition-owner',
-        'desktop',
-      ],
-      theme: [
-        'viewonly-public',
-        'viewonly-private',
-        'showcase',
-        'edition-viewer',
-        'edition-editor',
-        'edition-owner',
-      ],
-      rename: [
-        'viewonly-public',
-        'viewonly-private',
-        'showcase',
-        'edition-viewer',
-        'edition-editor',
-        'edition-owner',
-      ],
-      'outline-view': [
-        'viewonly-public',
-        'viewonly-private',
-        'showcase',
-        'edition-viewer',
-        'edition-editor',
-        'edition-owner',
-      ],
     };
 
     const expectedHidden = (

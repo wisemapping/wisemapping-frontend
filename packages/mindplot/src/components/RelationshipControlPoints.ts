@@ -21,7 +21,8 @@ import type Canvas from './Canvas';
 import type PositionType from './PositionType';
 import type Relationship from './Relationship';
 import RelationshipSnap from './RelationshipSnap';
-import { markObjectTouch } from './util/objectTouch';
+import { markGrabTouch } from './util/objectTouch';
+import isTouchDevice from './util/touchDevice';
 
 /** Which end of a relationship a control point belongs to. */
 export const PivotType = {
@@ -30,6 +31,10 @@ export const PivotType = {
 } as const;
 
 export type PivotType = (typeof PivotType)[keyof typeof PivotType];
+
+/** The dot that bends the line, and the one a finger can take. */
+const DOT_SIZE = 6;
+const TOUCH_DOT_SIZE = 22;
 
 class ControlPivotLine {
   private _dot: Ellipse;
@@ -58,6 +63,9 @@ class ControlPivotLine {
 
   private _keyDownHandler: (event: KeyboardEvent) => void;
 
+  private _touchHandler = (event: Event): void =>
+    markGrabTouch(event, { element: this._dot.getNode(), kind: 'handle' });
+
   // The control point as it was when the drag started, put back if Escape abandons the drag ...
   private _dragStart:
     | {
@@ -79,9 +87,10 @@ class ControlPivotLine {
     this._relationship = relationship;
 
     // Build dot controller ...
+    const size = isTouchDevice() ? TOUCH_DOT_SIZE : DOT_SIZE;
     this._dot = new Ellipse({
-      width: 6,
-      height: 6,
+      width: size,
+      height: size,
       strokeWidth: 1,
       strokeStyle: 'solid',
       strokeColor: '#6589de',
@@ -152,12 +161,12 @@ class ControlPivotLine {
         this.removeDragListeners();
         this._dragStart = undefined;
         this._dot.removeEvent('mousedown', this._mouseDownHandler);
-        this._dot.removeEvent('touchstart', markObjectTouch);
+        this._dot.removeEvent('touchstart', this._touchHandler);
       } else {
         // Register events ...
         this._dot.addEvent('mousedown', this._mouseDownHandler);
         // A tap on the dot is no click on the background, which would unselect the relationship.
-        this._dot.addEvent('touchstart', markObjectTouch);
+        this._dot.addEvent('touchstart', this._touchHandler);
       }
 
       // Make it visible ...

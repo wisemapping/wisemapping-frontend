@@ -24,10 +24,11 @@ import { FormattedMessage, defineMessage, useIntl } from 'react-intl';
 import type { MessageDescriptor } from 'react-intl';
 import IconButton from '@mui/material/IconButton';
 import CloseIcon from '@mui/icons-material/Close';
-import { WidgetBuilder, WidgetEventType } from '@wisemapping/mindplot';
+import { isTouchDevice, WidgetBuilder, WidgetEventType } from '@wisemapping/mindplot';
 import { Topic } from '@wisemapping/mindplot';
 import type { Designer } from '@wisemapping/mindplot';
 import { DraftsContext } from '../../contexts/DraftsContext';
+import BottomSheet from '../touch/bottom-sheet';
 import { usePopoverFollowsSize } from '../../hooks/usePopoverFollowsSize';
 
 type WidgetPopoverProps = {
@@ -132,6 +133,20 @@ export const WidgetPopover = ({
   }, [widgetManager, handleWidgetEvent]);
 
   const isOpen = event != 'none';
+  if (isTouchDevice()) {
+    // As the same panels from the bar, which keep or drop what is typed by themselves.
+    return (
+      <BottomSheet
+        open={isOpen}
+        onClose={() => {
+          setEvent('none');
+          setAnchorElem(undefined);
+        }}
+      >
+        {isOpen && editorComponent}
+      </BottomSheet>
+    );
+  }
   return (
     <>
       {isOpen && (

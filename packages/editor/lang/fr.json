@@ -62,15 +62,6 @@
   "editor.try-welcome-description": {
     "defaultMessage": "Inscrivez-vous pour commencer à créer, partager et publier gratuitement un nombre illimité de cartes mentales."
   },
-  "editor.try-welcome-mobile": {
-    "defaultMessage": "Cet espace d'édition présente certaines des fonctionnalités des cartes mentales !"
-  },
-  "editor.try-welcome-description-mobile": {
-    "defaultMessage": "Inscrivez-vous pour commencer à créer, partager et publier gratuitement un nombre illimité de cartes mentales. La carte mentale est optimisée pour une utilisation sur un ordinateur de bureau. Changez de support pour plus de confort et de fonctionnalités."
-  },
-  "editor.edit-description-mobile": {
-    "defaultMessage": "La carte mentale est optimisée pour une utilisation sur un ordinateur de bureau. Changez de support pour plus de confort et de fonctionnalités."
-  },
   "action.accept": {
     "defaultMessage": "Accepter"
   },
@@ -1084,5 +1075,65 @@
   },
   "save-status.refused": {
     "defaultMessage": "La carte ne peut pas être enregistrée : {reason}"
+  },
+  "touch.more": {
+    "defaultMessage": "Plus"
+  },
+  "touch.add-child": {
+    "defaultMessage": "Ajouter un sous-sujet"
+  },
+  "touch.add-sibling": {
+    "defaultMessage": "Ajouter un sujet au même niveau"
+  },
+  "touch.add-topic": {
+    "defaultMessage": "Ajouter un sujet"
+  },
+  "touch.edit-text": {
+    "defaultMessage": "Modifier le texte"
+  },
+  "touch.copy": {
+    "defaultMessage": "Copier"
+  },
+  "touch.paste": {
+    "defaultMessage": "Coller comme sous-sujet"
+  },
+  "touch.select-several": {
+    "defaultMessage": "Sélectionner plusieurs sujets"
+  },
+  "touch.tap-to-select": {
+    "defaultMessage": "Touchez les sujets à sélectionner"
+  },
+  "touch.selected": {
+    "defaultMessage": "{count} sélectionnés"
+  },
+  "touch.done": {
+    "defaultMessage": "Terminé"
+  },
+  "touch.cancel": {
+    "defaultMessage": "Annuler"
+  },
+  "touch.new-line": {
+    "defaultMessage": "Nouvelle ligne"
+  },
+  "touch.relate-to": {
+    "defaultMessage": "Touchez le sujet à relier"
+  },
+  "touch.topic-tools": {
+    "defaultMessage": "Sujet"
+  },
+  "touch.map-tools": {
+    "defaultMessage": "Carte"
+  },
+  "touch.outdent": {
+    "defaultMessage": "Monter d’un niveau"
+  },
+  "touch.indent": {
+    "defaultMessage": "Descendre d’un niveau"
+  },
+  "touch.move-up": {
+    "defaultMessage": "Monter"
+  },
+  "touch.move-down": {
+    "defaultMessage": "Descendre"
   }
 }

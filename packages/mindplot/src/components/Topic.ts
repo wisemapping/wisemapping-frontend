@@ -24,7 +24,7 @@ import type {
 } from '@wisemapping/web2d';
 import { $assert } from './util/assert';
 import { hasShortcutModifier } from './util/platform';
-import { markObjectTouch } from './util/objectTouch';
+import { markGrabTouch } from './util/objectTouch';
 
 import type { NodeOption } from './NodeGraph';
 import NodeGraph from './NodeGraph';
@@ -839,7 +839,7 @@ abstract class Topic extends NodeGraph {
       if (!me.isReadOnly()) {
         // Disable topic selection of readOnly mode ...
         let value = true;
-        if (hasShortcutModifier(mouseEvent)) {
+        if (hasShortcutModifier(mouseEvent) || me.getDesigner()?.isMultiSelecting()) {
           value = !me.isOnFocus();
           mouseEvent.stopPropagation();
           mouseEvent.preventDefault();
@@ -860,7 +860,9 @@ abstract class Topic extends NodeGraph {
     // A tap selects through the mousedown the browser emulates for it, which the handler above
     // keeps from the canvas. The touch itself still reaches it, to pan on a swipe, but its release
     // must not be a click on the background ...
-    elem.addEvent('touchstart', markObjectTouch);
+    elem.addEvent('touchstart', (event: Event) =>
+      markGrabTouch(event, { element: elem.getNode(), kind: 'topic' }),
+    );
   }
 
   setOnFocus(focus: boolean) {

@@ -16,7 +16,7 @@
  *   limitations under the License.
  */
 
-import React, { ReactElement, useMemo, useRef } from 'react';
+import React, { ReactElement, useMemo, useRef, useState } from 'react';
 
 import { IntlProvider } from 'react-intl';
 import { Designer } from '@wisemapping/mindplot';
@@ -48,6 +48,8 @@ import PresentationControls from './presentation';
 import OutlineEditor from './outline-editor';
 import ViewSwitch from './outline-editor/view-switch';
 import OutlineVisualizationToolbar from './visualization-toolbar/outline-toolbar';
+import MapDock from './touch/map-dock';
+import OutlineDock from './touch/outline-dock';
 import EditorTour from './editor-tour';
 import type { TourEnd } from './guided-tour';
 import type { Collaboration } from '../types/Collaboration';
@@ -144,6 +146,9 @@ const EditorContent = ({
     Boolean(options.enableAppBar) &&
     (capability.mode === 'edition-owner' || capability.mode === 'edition-editor') &&
     !capability.isMobile;
+
+  // Where the app bar of a tablet has the tools of the map (see MapDock).
+  const [topSlot, setTopSlot] = useState<HTMLElement | null>(null);
 
   const cursors = useRemoteCursors(collaboration);
 
@@ -255,6 +260,7 @@ const EditorContent = ({
                   mapInfo={mapInfo}
                   capability={capability}
                   onAction={onAction}
+                  touchToolsRef={setTopSlot}
                   accountConfig={accountConfiguration}
                   participants={
                     collaboration && (
@@ -270,7 +276,19 @@ const EditorContent = ({
 
               {!presenting && <WidgetPopover widgetManager={widgetBulder} designer={designer} />}
 
-              {model && view === 'map' && !presenting && (
+              {model && loaded && view === 'map' && !presenting && capability.isMobile && (
+                <MapDock
+                  model={model}
+                  capability={capability}
+                  getDeepLink={getDeepLink}
+                  onPresent={presentation.start}
+                  onShowOutline={outlineAvailable ? () => setView('outline') : undefined}
+                  topSlot={topSlot ?? undefined}
+                  raised={!options.enableAppBar}
+                />
+              )}
+
+              {model && view === 'map' && !presenting && !capability.isMobile && (
                 <div className="no-print">
                   <EditorToolbar model={model} capability={capability} />
                   <VisualizationToolbar
@@ -293,10 +311,18 @@ const EditorContent = ({
               {model && view === 'outline' && (
                 <>
                   <OutlineEditor model={model} showHelp={capability.mode === 'showcase'} />
-                  <div className="no-print">
-                    <EditorToolbar model={model} capability={capability} view="outline" />
-                    <OutlineVisualizationToolbar model={model} capability={capability} />
-                  </div>
+                  {capability.isMobile ? (
+                    <OutlineDock
+                      model={model}
+                      capability={capability}
+                      onShowMap={() => setView('map')}
+                    />
+                  ) : (
+                    <div className="no-print">
+                      <EditorToolbar model={model} capability={capability} view="outline" />
+                      <OutlineVisualizationToolbar model={model} capability={capability} />
+                    </div>
+                  )}
                 </>
               )}
               {collaboration && designer && loaded && view === 'map' && !presenting && (
@@ -312,7 +338,9 @@ const EditorContent = ({
               {collaboration && loaded && !presenting && (
                 <RoomNotice collaboration={collaboration} />
               )}
-              {outlineAvailable && <ViewSwitch view={view} onChange={setView} />}
+              {outlineAvailable && !capability.isMobile && (
+                <ViewSwitch view={view} onChange={setView} />
+              )}
               {presenting && <PresentationControls controls={presentation} />}
               {tourAvailable && designer && (
                 <EditorTour designer={designer} onEnd={(end) => onTourEnd?.(end)} />

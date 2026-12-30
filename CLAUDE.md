@@ -135,6 +135,16 @@ The webapp resolves `@wisemapping/editor`, `mindplot` and `web2d` to their sourc
 - Outside the editor page, import an editor module by path (`@wisemapping/editor/components/editor-loading-skeleton`, `@wisemapping/editor/theme/dialog`), use `import type` for types, and load anything that needs the editor with `React.lazy` / `import()` (the export and import dialogs do). `test/unit/bundle/entry-imports.test.ts` fails, naming the chain, when the entry or the map list reaches a barrel.
 - Large libraries used by one action load on demand: jspdf and html2canvas on PDF export, emoji-picker-react when a picker opens, each locale's messages when it is the user's (English is bundled as the fallback; route loaders preload the user's locale so the first paint is translated).
 
+## Phones and tablets (editor on the web)
+
+`isTouchDevice()` (mindplot: a coarse pointer, or an iPad, which says it is a Mac) decides it, read once as `Capability.isMobile`. The desktop keeps its toolbars and popovers; a touch screen gets its own around the same actions, so an action added for the desktop needs a place there too:
+
+- **One path for the fingers.** `TouchGestures` (mindplot) turns them into the mouse events the canvas already listens to: a finger that rests on a topic (400 ms) drags it, a double tap is a double click, two fingers zoom. A swipe pans. Do not add a touch version of what the mouse does in `Topic` or `DragTopic`.
+- **One bar, at the bottom** (`components/touch/map-dock.tsx`), which follows the selection: a topic, several, a relationship, the text being typed, or the map. A tablet has the map tools in the app bar. What does not fit in the app bar goes in its More menu.
+- **Panels open in a bottom sheet**, the same panels as the desktop's popovers; one that must look different there uses `@container sheet (...)`.
+- What the desktop does only with a key or a modifier has a button: `editSelectedTopic`, `setMultiSelecting`, `startRelationship`, `insertNewLine`.
+- `playwright/playground/touch.spec.ts` runs each test on a phone and on a tablet, with touches sent to the browser.
+
 ## i18n
 
 `editor` and `webapp` use `react-intl` with FormatJS AST compilation. Source of truth is `lang/en.json`; other locales (es, fr, de, zh, zh-CN, ru, uk, ja, pt, it, hi, ar, vi) are compiled into `src/compiled-lang/` at build time. Workflow:

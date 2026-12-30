@@ -27,6 +27,7 @@ import { $msg } from './Messages';
 import type { LayoutEventPayloads } from './layout/LayoutEventBus';
 import type { LayoutEventBusType } from './LayoutEventBusType';
 import type NodeModel from './model/NodeModel';
+import isTouchDevice from './util/touchDevice';
 
 /**
  * Stacking layer for the canvas affordances appended straight to the container
@@ -613,9 +614,11 @@ class HTMLTopicSelected {
 
     const { container, tabRow, enterRow } = helper;
     // Hide helper text if topic has children
-    container.style.display = hasChildren ? 'none' : 'flex';
+    // They are of keys, which a touch screen does not have.
+    const hidden = hasChildren || isTouchDevice();
+    container.style.display = hidden ? 'none' : 'flex';
 
-    if (hasChildren) {
+    if (hidden) {
       return;
     }
 
@@ -791,6 +794,8 @@ class HTMLTopicSelected {
       event.preventDefault();
       touchHandled = true;
       handler();
+      // With no key to start typing on: the topic added opens for it, and the keyboard with it.
+      this._topic.getDesigner()?.editSelectedTopic();
       // Reset to base color after a short delay
       const baseColor = getBaseColor();
       if (baseColor) {

@@ -144,6 +144,7 @@ const buildDesigner = (topics: FakeTopic[]) => {
     onObjectFocusEvent(currentObject?: Topic, event?: MouseEvent) {
       Designer.prototype.onObjectFocusEvent.call(this, currentObject, event);
     },
+    isMultiSelecting: () => false,
     selectOnClick(topic: Topic, focus: boolean, event: MouseEvent) {
       Designer.prototype.selectOnClick.call(this, topic, focus, event);
     },
