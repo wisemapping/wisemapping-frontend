@@ -148,7 +148,9 @@ export const ToolbarEnd = styled('div')({
   flex: '1 1 0',
   minWidth: 0,
   display: 'flex',
+  alignItems: 'center',
   justifyContent: 'flex-end',
+  gap: '12px',
 });
 
 export const PaginationDesktop = styled('div')({

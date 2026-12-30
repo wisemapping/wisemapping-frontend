@@ -138,6 +138,11 @@ export default defineConfig(({ mode }) => {
           replacement: path.resolve(import.meta.dirname, '../mindplot/src/$1'),
         },
         {
+          // The preview of a map, imported by path as the modules of the editor.
+          find: /^@wisemapping\/mindplot\/(.+)/,
+          replacement: path.resolve(import.meta.dirname, '../mindplot/src/$1'),
+        },
+        {
           find: /^@wisemapping\/mindplot$/,
           replacement: path.resolve(import.meta.dirname, '../mindplot/src/index.ts'),
         },

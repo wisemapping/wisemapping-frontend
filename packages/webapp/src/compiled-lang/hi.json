@@ -3593,6 +3593,24 @@
       "value": "देखें"
     }
   ],
+  "maps.view-grid": [
+    {
+      "type": 0,
+      "value": "थंबनेल"
+    }
+  ],
+  "maps.view-list": [
+    {
+      "type": 0,
+      "value": "सूची"
+    }
+  ],
+  "maps.view-mode": [
+    {
+      "type": 0,
+      "value": "दृश्य"
+    }
+  ],
   "menu.account": [
     {
       "type": 0,

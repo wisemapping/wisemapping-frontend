@@ -1954,5 +1954,14 @@
   },
   "welcome-map.history": {
     "defaultMessage": "以前のバージョンに戻す"
+  },
+  "maps.view-mode": {
+    "defaultMessage": "表示"
+  },
+  "maps.view-list": {
+    "defaultMessage": "リスト"
+  },
+  "maps.view-grid": {
+    "defaultMessage": "サムネイル"
   }
 }

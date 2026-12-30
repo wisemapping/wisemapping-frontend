@@ -1954,5 +1954,14 @@
   },
   "welcome-map.history": {
     "defaultMessage": "Повертайтеся до попередньої версії"
+  },
+  "maps.view-mode": {
+    "defaultMessage": "Вигляд"
+  },
+  "maps.view-list": {
+    "defaultMessage": "Список"
+  },
+  "maps.view-grid": {
+    "defaultMessage": "Мініатюри"
   }
 }

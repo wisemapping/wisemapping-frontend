@@ -1954,5 +1954,14 @@
   },
   "welcome-map.history": {
     "defaultMessage": "Revenez à une version antérieure"
+  },
+  "maps.view-mode": {
+    "defaultMessage": "Affichage"
+  },
+  "maps.view-list": {
+    "defaultMessage": "Liste"
+  },
+  "maps.view-grid": {
+    "defaultMessage": "Miniatures"
   }
 }

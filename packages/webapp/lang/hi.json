@@ -1954,5 +1954,14 @@
   },
   "welcome-map.history": {
     "defaultMessage": "पिछले संस्करण पर वापस जाएँ"
+  },
+  "maps.view-mode": {
+    "defaultMessage": "दृश्य"
+  },
+  "maps.view-list": {
+    "defaultMessage": "सूची"
+  },
+  "maps.view-grid": {
+    "defaultMessage": "थंबनेल"
   }
 }

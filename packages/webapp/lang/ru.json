@@ -1954,5 +1954,14 @@
   },
   "welcome-map.history": {
     "defaultMessage": "Возвращайтесь к прежней версии"
+  },
+  "maps.view-mode": {
+    "defaultMessage": "Вид"
+  },
+  "maps.view-list": {
+    "defaultMessage": "Список"
+  },
+  "maps.view-grid": {
+    "defaultMessage": "Миниатюры"
   }
 }

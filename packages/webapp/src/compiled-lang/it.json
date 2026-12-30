@@ -3609,6 +3609,24 @@
       "value": "Visualizza"
     }
   ],
+  "maps.view-grid": [
+    {
+      "type": 0,
+      "value": "Miniature"
+    }
+  ],
+  "maps.view-list": [
+    {
+      "type": 0,
+      "value": "Elenco"
+    }
+  ],
+  "maps.view-mode": [
+    {
+      "type": 0,
+      "value": "Vista"
+    }
+  ],
   "menu.account": [
     {
       "type": 0,

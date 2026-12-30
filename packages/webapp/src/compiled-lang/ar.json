@@ -3737,6 +3737,24 @@
       "value": "عرض"
     }
   ],
+  "maps.view-grid": [
+    {
+      "type": 0,
+      "value": "صور مصغرة"
+    }
+  ],
+  "maps.view-list": [
+    {
+      "type": 0,
+      "value": "قائمة"
+    }
+  ],
+  "maps.view-mode": [
+    {
+      "type": 0,
+      "value": "العرض"
+    }
+  ],
   "menu.account": [
     {
       "type": 0,

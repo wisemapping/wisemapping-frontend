@@ -1954,5 +1954,14 @@
   },
   "welcome-map.view": {
     "defaultMessage": "Xem theo cách của bạn"
+  },
+  "maps.view-mode": {
+    "defaultMessage": "Chế độ xem"
+  },
+  "maps.view-list": {
+    "defaultMessage": "Danh sách"
+  },
+  "maps.view-grid": {
+    "defaultMessage": "Hình thu nhỏ"
   }
 }

@@ -1954,5 +1954,14 @@
   },
   "welcome-map.history": {
     "defaultMessage": "恢复到早期版本"
+  },
+  "maps.view-mode": {
+    "defaultMessage": "视图"
+  },
+  "maps.view-list": {
+    "defaultMessage": "列表"
+  },
+  "maps.view-grid": {
+    "defaultMessage": "缩略图"
   }
 }

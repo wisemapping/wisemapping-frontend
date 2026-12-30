@@ -43,27 +43,33 @@ export const buildMapLinks = (mapId: string, client: Client): MapLinks => ({
   },
 });
 
-/** A map, with only what its preview draws: the notes and the deep topics are not sent. */
+/**
+ * The XML of a map with only what its preview draws: the notes and the deep topics are not sent. Empty when
+ * the map has no preview, as it is too big.
+ */
+export const fetchPreviewXml = async (mapId: string, signal?: AbortSignal): Promise<string> => {
+  const token = JwtTokenConfig.retreiveToken();
+  const response = await fetch(
+    `${AppConfig.getApiBaseUrl()}/api/restful/maps/${mapId}/document/preview`,
+    {
+      headers: {
+        Accept: 'application/xml',
+        ...(token && { Authorization: `Bearer ${token}` }),
+      },
+      ...(signal && { signal }),
+    },
+  );
+  if (!response.ok) {
+    throw new Error(`The map could not be read: ${response.status}`);
+  }
+  return response.text();
+};
+
+/** A map that a topic links to, for the box of the link. */
 export const fetchLinkedMap: FetchLinkedMap = (mapId) =>
   queryClient.fetchQuery({
     queryKey: ['linkedMap', mapId],
-    queryFn: async () => {
-      const token = JwtTokenConfig.retreiveToken();
-      const response = await fetch(
-        `${AppConfig.getApiBaseUrl()}/api/restful/maps/${mapId}/document/preview`,
-        {
-          headers: {
-            Accept: 'application/xml',
-            ...(token && { Authorization: `Bearer ${token}` }),
-          },
-        },
-      );
-      if (!response.ok) {
-        throw new Error(`The linked map could not be read: ${response.status}`);
-      }
-      // Empty when the map is too big to preview (204).
-      return response.text();
-    },
+    queryFn: () => fetchPreviewXml(mapId),
     // The pointer goes over the same icon again and again.
     staleTime: 60_000,
     retry: false,

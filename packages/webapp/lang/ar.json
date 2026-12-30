@@ -1954,5 +1954,14 @@
   },
   "welcome-map.history": {
     "defaultMessage": "ارجع إلى إصدار سابق"
+  },
+  "maps.view-mode": {
+    "defaultMessage": "العرض"
+  },
+  "maps.view-list": {
+    "defaultMessage": "قائمة"
+  },
+  "maps.view-grid": {
+    "defaultMessage": "صور مصغرة"
   }
 }
