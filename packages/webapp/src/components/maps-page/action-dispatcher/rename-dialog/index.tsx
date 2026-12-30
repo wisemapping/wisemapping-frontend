@@ -126,7 +126,12 @@ const RenameDialog = ({ mapId, onClose }: SimpleDialogProps): React.ReactElement
   // Only set model from map data on initial load. Adjusted while rendering, not in an effect, so
   // the form never shows a frame of empty fields once the map is there.
   if (map && !isInitialized) {
-    setModel(map);
+    // What was typed before the map was there stays.
+    setModel({
+      ...map,
+      title: model.title || map.title,
+      description: model.description || map.description,
+    });
     setIsInitialized(true);
   }
 

@@ -1954,5 +1954,23 @@
   },
   "welcome-map.history": {
     "defaultMessage": "Revenez à une version antérieure"
+  },
+  "app-login.page-title": {
+    "defaultMessage": "Se connecter à l’application | WiseMapping"
+  },
+  "app-login.title": {
+    "defaultMessage": "Se connecter à l’application"
+  },
+  "app-login.invalid": {
+    "defaultMessage": "Cette connexion n’est pas valide. Veuillez la recommencer depuis l’application WiseMapping."
+  },
+  "app-login.description": {
+    "defaultMessage": "L’application WiseMapping de cet appareil sera connectée en tant que {email}. Continuez uniquement si vous l’avez demandé depuis l’application."
+  },
+  "app-login.continue": {
+    "defaultMessage": "Continuer dans l’application"
+  },
+  "app-login.done": {
+    "defaultMessage": "Vous pouvez fermer cette page et revenir à l’application."
   }
 }

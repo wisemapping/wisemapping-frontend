@@ -989,6 +989,24 @@
   "admin.view-xml": {
     "defaultMessage": "View XML"
   },
+  "app-login.continue": {
+    "defaultMessage": "Continue in the app"
+  },
+  "app-login.description": {
+    "defaultMessage": "The WiseMapping app on this device will be signed in as {email}. Continue only if you started it from the app."
+  },
+  "app-login.done": {
+    "defaultMessage": "You can close this page and go back to the app."
+  },
+  "app-login.invalid": {
+    "defaultMessage": "This sign-in is not valid. Please, start it again from the WiseMapping app."
+  },
+  "app-login.page-title": {
+    "defaultMessage": "Sign in to the app | WiseMapping"
+  },
+  "app-login.title": {
+    "defaultMessage": "Sign in to the app"
+  },
   "changepwd.confirm-password": {
     "defaultMessage": "Confirm Password"
   },

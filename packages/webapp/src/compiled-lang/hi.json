@@ -2259,6 +2259,50 @@
       "value": "XML देखें"
     }
   ],
+  "app-login.continue": [
+    {
+      "type": 0,
+      "value": "ऐप में जारी रखें"
+    }
+  ],
+  "app-login.description": [
+    {
+      "type": 0,
+      "value": "इस डिवाइस पर WiseMapping ऐप "
+    },
+    {
+      "type": 1,
+      "value": "email"
+    },
+    {
+      "type": 0,
+      "value": " के रूप में साइन इन होगा। केवल तभी जारी रखें जब आपने इसे ऐप से शुरू किया हो।"
+    }
+  ],
+  "app-login.done": [
+    {
+      "type": 0,
+      "value": "आप यह पेज बंद करके ऐप पर वापस जा सकते हैं।"
+    }
+  ],
+  "app-login.invalid": [
+    {
+      "type": 0,
+      "value": "यह साइन इन मान्य नहीं है। कृपया इसे WiseMapping ऐप से फिर शुरू करें।"
+    }
+  ],
+  "app-login.page-title": [
+    {
+      "type": 0,
+      "value": "ऐप में साइन इन करें | WiseMapping"
+    }
+  ],
+  "app-login.title": [
+    {
+      "type": 0,
+      "value": "ऐप में साइन इन करें"
+    }
+  ],
   "changepwd.confirm-password": [
     {
       "type": 0,
