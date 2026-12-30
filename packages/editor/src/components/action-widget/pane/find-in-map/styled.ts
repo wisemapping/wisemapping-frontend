@@ -16,17 +16,16 @@
  *   limitations under the License.
  */
 import { styled } from '@mui/material/styles';
+import { floatingSurface } from '../../../../theme/surface';
 import Box from '@mui/material/Box';
 import Paper from '@mui/material/Paper';
 import Typography from '@mui/material/Typography';
 
 export const PanelContainer = styled(Paper)(({ theme }) => ({
+  ...floatingSurface(theme),
   width: '320px',
   maxWidth: '85vw',
   padding: theme.spacing(1.5),
-  borderRadius: '8px',
-  backgroundColor: theme.palette.background.paper,
-  color: theme.palette.text.primary,
 }));
 
 export const HeaderRow = styled(Box)({

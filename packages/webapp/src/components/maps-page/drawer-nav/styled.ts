@@ -32,19 +32,24 @@ export const LogoBox = styled('div')({
   zIndex: 0,
 });
 
-export const Logo = styled('img')({
+/** With the drawer collapsed, only the drawing of the logo: its text has no room. */
+export const Logo = styled('img', { shouldForwardProp: (prop) => prop !== 'collapsed' })<{
+  collapsed: boolean;
+}>(({ collapsed }) => ({
   height: '32px',
-  width: 'auto',
-});
+  width: collapsed ? '43px' : 'auto',
+  marginLeft: collapsed ? '-5px' : 0,
+  objectFit: 'cover',
+  objectPosition: 'left',
+}));
 
 /** The signed-in user's name and email, above the filters. */
-export const UserInfoBox = styled(Box)({
+export const UserInfoBox = styled(Box)(({ theme }) => ({
   padding: '16px',
   margin: '0 8px 16px 8px',
-  backgroundColor: 'rgba(255, 255, 255, 0.05)',
-  borderRadius: '8px',
-  border: '1px solid rgba(255, 255, 255, 0.1)',
-});
+  backgroundColor: theme.palette.action.hover,
+  borderRadius: '10px',
+}));
 
 export const UserName = styled(Typography)(({ theme }) => ({
   color: theme.palette.text.primary,
@@ -77,34 +82,22 @@ export const FilterItemRoot = styled(Box)({
 // https://stackoverflow.com/questions/61486061/how-to-set-selected-and-hover-color-of-listitem-in-mui
 export const FilterListItemButton = styled(ListItemButton)(({ theme }) => ({
   position: 'relative',
-  '&.Mui-selected': {
-    backgroundColor: alpha(theme.palette.common.white, 0.2),
-    color: theme.palette.primary.contrastText,
-    '& .MuiListItemIcon-root': {
-      color: theme.palette.primary.contrastText,
+  '&.Mui-selected, &.Mui-selected:hover': {
+    backgroundColor: alpha(theme.palette.primary.main, 0.16),
+    color: theme.palette.text.primary,
+    '& .MuiTypography-root': {
+      fontWeight: 700,
     },
-    ...theme.applyStyles('dark', {
-      backgroundColor: theme.palette.grey[800],
-      color: theme.palette.text.primary,
-      '& .MuiListItemIcon-root': {
-        color: theme.palette.text.primary,
-      },
-    }),
   },
-  '&.Mui-selected:hover': {
-    backgroundColor: alpha(theme.palette.common.white, 0.25),
-    color: theme.palette.primary.contrastText,
-    '& .MuiListItemIcon-root': {
-      color: theme.palette.primary.contrastText,
+  // The icon of a label keeps its colour.
+  '&.Mui-selected .MuiSvgIcon-colorSecondary': {
+    color: theme.palette.primary.main,
+  },
+  ...theme.applyStyles('dark', {
+    '&:not(.Mui-selected) .MuiSvgIcon-colorSecondary': {
+      color: theme.palette.text.secondary,
     },
-    ...theme.applyStyles('dark', {
-      backgroundColor: theme.palette.grey[700],
-      color: theme.palette.text.primary,
-      '& .MuiListItemIcon-root': {
-        color: theme.palette.text.primary,
-      },
-    }),
-  },
+  }),
   '&:hover ~ .MuiListItemSecondaryAction-root .label-delete-button': {
     opacity: '1 !important',
   },

@@ -49,7 +49,7 @@ export const TouchDockRoot = styled('div', {
   transition: theme.transitions.create('opacity', { duration: theme.transitions.duration.shorter }),
   'body:has([data-testid="bottom-sheet"]) &': { opacity: 0 },
   // The credits of an embedded map are below.
-  ...(raised && { bottom: theme.spacing(7) }),
+  ...(raised && { bottom: theme.spacing(8) }),
   [TABLET]: {
     paddingLeft: theme.spacing(2),
     paddingRight: theme.spacing(2),
@@ -158,7 +158,8 @@ export const SheetPanel = styled(Box)({
   justifyContent: 'center',
   minWidth: 0,
   touchAction: 'pan-y',
-  '& > *': {
+  // Twice, to win over the panel's own border and shadow whichever style comes first.
+  '&& > *': {
     flex: '1 1 auto',
     minWidth: 0,
     width: '100%',

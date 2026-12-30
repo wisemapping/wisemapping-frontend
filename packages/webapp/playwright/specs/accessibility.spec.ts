@@ -47,7 +47,7 @@ const PAGES: {
     signedOut: true,
     ready: 'input[name="email"]',
   },
-  { name: 'Maps', path: '/c/maps', ready: 'tbody tr >> nth=9' },
+  { name: 'Maps', path: '/c/maps', ready: '[data-testid="map-picture"] >> nth=11' },
   { name: 'Admin accounts', path: '/c/admin/accounts', ready: '.MuiTableBody-root' },
   { name: 'Admin jobs', path: '/c/admin/jobs', ready: '#job-filter-label' },
 ];

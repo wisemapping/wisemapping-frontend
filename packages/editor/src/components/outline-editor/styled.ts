@@ -21,6 +21,7 @@ import IconButton from '@mui/material/IconButton';
 import InputBase from '@mui/material/InputBase';
 import Paper from '@mui/material/Paper';
 import { styled } from '@mui/material/styles';
+import { floatingSurface } from '../../theme/surface';
 
 /** The outline: the whole page below the app bar, over the map, which stays loaded under it. */
 export const OutlinePage = styled('main')(({ theme }) => ({
@@ -162,12 +163,23 @@ export const ViewSwitchRoot = styled(Paper)(({ theme }) => ({
   left: theme.spacing(2),
   bottom: theme.spacing(2),
   zIndex: theme.zIndex.appBar,
-  borderRadius: theme.spacing(1),
+  ...floatingSurface(theme),
+  padding: 3,
+  // The choice of the map list between its two views, which is made the same way.
+  '& .MuiToggleButtonGroup-root': { gap: 2 },
   '& .MuiToggleButton-root': {
     gap: theme.spacing(0.75),
-    paddingLeft: theme.spacing(1.5),
-    paddingRight: theme.spacing(1.5),
+    margin: 0,
+    padding: theme.spacing(0.625, 1.5),
+    border: 0,
+    borderRadius: 9,
+    color: theme.palette.text.secondary,
     textTransform: 'none',
+    '&.Mui-selected, &.Mui-selected:hover': {
+      color: theme.palette.text.primary,
+      backgroundColor: theme.palette.action.selected,
+      '& .MuiSvgIcon-root': { color: theme.palette.primary.main },
+    },
   },
 }));
 

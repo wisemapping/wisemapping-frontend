@@ -1981,5 +1981,8 @@
   },
   "maps.view-grid": {
     "defaultMessage": "صور مصغرة"
+  },
+  "maps.sort-by": {
+    "defaultMessage": "ترتيب حسب"
   }
 }

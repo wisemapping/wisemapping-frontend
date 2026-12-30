@@ -71,6 +71,35 @@ export const TouchMaterialToolbar = styled(Toolbar)(({ theme }) => ({
   },
 }));
 
+/** The bar of the desktop: closer together where the window is narrow, so that all of it fits. */
+export const DesktopToolbar = styled(Toolbar)(({ theme }) => ({
+  '& .MuiIconButton-root': { margin: theme.spacing(0, 0.5) },
+  '& .MuiButton-root': { flexShrink: 0, margin: theme.spacing(0, 1.5), whiteSpace: 'nowrap' },
+  '& .MuiDivider-root': { margin: theme.spacing(2.5, 1) },
+  [theme.breakpoints.down('lg')]: {
+    paddingLeft: theme.spacing(1),
+    paddingRight: theme.spacing(1),
+    '& .MuiIconButton-root': { margin: 0 },
+    '& .MuiButton-root': { margin: theme.spacing(0, 1) },
+    '& .MuiDivider-root': { margin: theme.spacing(2.5, 0.5) },
+  },
+  // The name of the map says more than the logo.
+  [theme.breakpoints.down('md')]: { '& img': { display: 'none' } },
+}));
+
+/** As wide as the title, so that what follows is beside it; where the bar is full, it is cut. */
+export const DesktopTitle = styled('div')(({ theme }) => ({
+  display: 'flex',
+  alignItems: 'center',
+  flex: '0 1 auto',
+  minWidth: theme.spacing(8),
+  maxWidth: 320,
+  margin: theme.spacing(0, 0.5, 0, 2),
+  '& .MuiTextField-root': { minWidth: 0 },
+  '& input': { fieldSizing: 'content', minWidth: 0, maxWidth: '100%', textOverflow: 'ellipsis' },
+  [theme.breakpoints.down('lg')]: { marginLeft: theme.spacing(1) },
+}));
+
 /** It takes the room the buttons leave, and cuts a longer title. */
 export const TouchTitle = styled('div')({
   flex: '1 1 0',

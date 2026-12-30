@@ -1138,5 +1138,8 @@
   },
   "link.map-preview": {
     "defaultMessage": "Aperçu de la carte mentale liée"
+  },
+  "appbar.tooltip-help": {
+    "defaultMessage": "Aide"
   }
 }

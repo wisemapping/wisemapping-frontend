@@ -17,6 +17,7 @@
  */
 
 import Menu from '@mui/material/Menu';
+import MenuList from '@mui/material/MenuList';
 import Fab from '@mui/material/Fab';
 import { styled } from '@mui/material/styles';
 
@@ -24,6 +25,15 @@ import { styled } from '@mui/material/styles';
 export const HelpMenuList = styled(Menu)(({ theme }) => ({
   '& .MuiMenuItem-root': {
     color: theme.palette.text.secondary,
+  },
+}));
+
+export const HelpPanelList = styled(MenuList)(({ theme }) => ({
+  color: theme.palette.text.secondary,
+  // The app bar of the editor spaces out its buttons, and these are inside it.
+  '&&& .MuiMenuItem-root': {
+    margin: 0,
+    padding: theme.spacing(1, 2.5),
   },
 }));
 

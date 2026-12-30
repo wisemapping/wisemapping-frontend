@@ -19,10 +19,23 @@
 import Card from '@mui/material/Card';
 import CardHeader from '@mui/material/CardHeader';
 import TableCell from '@mui/material/TableCell';
-import { styled } from '@mui/material/styles';
+import { type CSSObject, styled, type Theme } from '@mui/material/styles';
 
 // What the map list and its loading placeholder share: kept apart from styled.ts so that the
 // placeholder, which every page's loading screen shows, does not bring the list's styles along.
+
+/** As wide as the page, up to where a line is still easy to follow. */
+export const listWidth = (theme: Theme): CSSObject => ({
+  maxWidth: 1560,
+  margin: theme.spacing(0, 'auto', 2),
+  padding: theme.spacing(0, 5),
+  [theme.breakpoints.down('md')]: {
+    padding: theme.spacing(0, 3),
+  },
+  [theme.breakpoints.down('sm')]: {
+    padding: 0,
+  },
+});
 
 export const BodyCell = styled(TableCell)(({ theme }) => ({
   fontSize: '0.96rem',
@@ -30,9 +43,19 @@ export const BodyCell = styled(TableCell)(({ theme }) => ({
   padding: theme.spacing(1, 1.5),
 }));
 export const CompactCardHeader = styled(CardHeader)(({ theme }) => ({
-  padding: theme.spacing(0.5),
+  padding: theme.spacing(1),
+  '& .MuiCardHeader-content': {
+    minWidth: 0,
+  },
+  '& .MuiCardHeader-action': {
+    alignSelf: 'center',
+    margin: 0,
+  },
 }));
-export const MapCardRoot = styled(Card)({
-  maxWidth: '94vw',
-  margin: '3vw',
-});
+export const MapCardRoot = styled(Card)(({ theme }) => ({
+  margin: theme.spacing(0, 2, 1.25),
+  borderRadius: 14,
+  border: `1px solid ${theme.palette.divider}`,
+  boxShadow: 'none',
+  backgroundImage: 'none',
+}));

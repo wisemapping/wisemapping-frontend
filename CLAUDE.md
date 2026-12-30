@@ -75,7 +75,7 @@ Both registries are `Record`s keyed by the layout type or orientation, so a layo
 
 The box of a link to a map (the tooltip of its icon, in `WidgetBuilder`, and the link panel of the editor) shows it. The host gives the XML with `fetchLinkedMap`, from `GET /maps/{id}/document/preview`: the same format without what is not drawn, which the API removes in `MapPreviewDocument.java`. When the preview starts to draw something else, or deeper than two levels, keep it there too and release the API first.
 
-The map list of the webapp shows it too, as its thumbnails view (`classes/map-picture/`): only for the maps on the screen, two requests at a time, and once for each version of a map, as its XML stays in `sessionStorage` until the tab closes or the user signs out.
+The map list of the webapp shows it too, in both of its views (`classes/map-picture/`), the thumbnails, which it opens with, and the rows of the list: only for the maps on the screen, two requests at a time, and once for each version of a map, as its XML stays in `sessionStorage` until the tab closes or the user signs out.
 
 It only owns the size of the text and how the SVG is written. The loader, the themes, the layout and the geometry of the lines are those of the editor, so they take what they need of a topic as a narrow type (`StyledTopic`, `ConnectedTopic`) and not as `Topic`, and what both draw lives in modules without the canvas (`LineType`, `connectionWidth`, `topicBox`, `shape/shapeArc`, `layout/layoutInput`). `test/unit/preview/preview-matches-editor.test.ts` puts the same maps through both, and `preview-imports.test.ts` fails when the preview reaches the canvas.
 

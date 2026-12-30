@@ -3713,6 +3713,12 @@
       "value": "title"
     }
   ],
+  "maps.sort-by": [
+    {
+      "type": 0,
+      "value": "Сортувати за"
+    }
+  ],
   "maps.sorted-ascending": [
     {
       "type": 0,

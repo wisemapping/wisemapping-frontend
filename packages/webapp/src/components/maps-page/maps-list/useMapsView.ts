@@ -26,10 +26,10 @@ const STORAGE_KEY = 'mapsView';
 /** A grid of 12 has no holes with 2, 3, 4 or 6 maps in a row. */
 export const ROWS_PER_PAGE: Record<MapsView, number> = { list: 10, grid: 12 };
 
-/** How the maps are shown: the choice is still there the next time. */
+/** How the maps are shown, as thumbnails at first: the choice is still there the next time. */
 export const useMapsView = (): [MapsView, (view: MapsView) => void] => {
   const [view, setView] = useState<MapsView>(() =>
-    readStorage(STORAGE_KEY) === 'grid' ? 'grid' : 'list',
+    readStorage(STORAGE_KEY) === 'list' ? 'list' : 'grid',
   );
   const changeView = useCallback((next: MapsView): void => {
     setView(next);

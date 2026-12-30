@@ -1981,5 +1981,8 @@
   },
   "maps.view-grid": {
     "defaultMessage": "Hình thu nhỏ"
+  },
+  "maps.sort-by": {
+    "defaultMessage": "Sắp xếp theo"
   }
 }

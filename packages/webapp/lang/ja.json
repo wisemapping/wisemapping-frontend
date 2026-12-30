@@ -1981,5 +1981,8 @@
   },
   "maps.view-grid": {
     "defaultMessage": "サムネイル"
+  },
+  "maps.sort-by": {
+    "defaultMessage": "並べ替え"
   }
 }

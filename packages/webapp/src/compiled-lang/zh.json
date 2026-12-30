@@ -3582,6 +3582,12 @@
       "value": "title"
     }
   ],
+  "maps.sort-by": [
+    {
+      "type": 0,
+      "value": "排序方式"
+    }
+  ],
   "maps.sorted-ascending": [
     {
       "type": 0,

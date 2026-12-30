@@ -1138,5 +1138,8 @@
   },
   "link.map-preview": {
     "defaultMessage": "Xem trước sơ đồ tư duy được liên kết"
+  },
+  "appbar.tooltip-help": {
+    "defaultMessage": "Trợ giúp"
   }
 }

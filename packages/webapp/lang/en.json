@@ -1598,6 +1598,9 @@
   "maps.select-map": {
     "defaultMessage": "Select {title}"
   },
+  "maps.sort-by": {
+    "defaultMessage": "Sort by"
+  },
   "maps.sorted-ascending": {
     "defaultMessage": "sorted ascending"
   },

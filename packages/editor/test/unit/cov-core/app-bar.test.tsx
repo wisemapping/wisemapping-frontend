@@ -116,6 +116,7 @@ const renderAppBar = (
     model?: Editor | undefined;
     mapInfo?: MapInfo;
     accountConfig?: React.ReactElement;
+    renderHelp?: (close: () => void) => React.ReactElement;
     storage?: ReturnType<typeof createThemeStorage>;
   } = {},
 ) => {
@@ -132,6 +133,7 @@ const renderAppBar = (
         capability={capability}
         onAction={onAction}
         accountConfig={props.accountConfig}
+        renderHelp={props.renderHelp}
       />
     </Providers>,
   );
@@ -223,6 +225,18 @@ describe('AppBar actions', () => {
   it('renders the host account configuration', () => {
     renderAppBar({ accountConfig: <span>Account menu</span> });
     expect(screen.getByText('Account menu')).toBeInTheDocument();
+  });
+
+  it('shows the help of the host, which can close it', async () => {
+    renderAppBar({ renderHelp: (close) => <button onClick={close}>Video tutorial</button> });
+    fireEvent.click(screen.getByTestId('app-bar-help-button'));
+    fireEvent.click(await screen.findByText('Video tutorial'));
+    await waitFor(() => expect(screen.queryByText('Video tutorial')).toBeNull());
+  });
+
+  it('has no help when the host gives none', () => {
+    renderAppBar();
+    expect(screen.queryByTestId('app-bar-help-button')).toBeNull();
   });
 
   it('opens the theme picker', async () => {

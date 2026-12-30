@@ -22,7 +22,8 @@ import { useTheme } from '@mui/material/styles';
 import type { MapInfo } from '../../../classes/client';
 import { loadMapPicture, mapPictureKey, type PicturedMap } from '../../../classes/map-picture';
 import { ClientContext } from '../../../classes/provider/client-context';
-import { PictureFrame, PictureImage } from './grid.styled';
+import { PictureCover, PictureFrame, PictureImage } from './grid.styled';
+import { PicturePlaceholder } from './PicturePlaceholder';
 
 /** What is about to be seen is read too, for it to be there when it is. */
 const AHEAD = '200px';
@@ -71,7 +72,13 @@ const MapPictureComponent = ({
 
   return (
     <PictureFrame ref={ref} data-testid="map-picture" aria-busy={isPending}>
-      {picture ? <PictureImage src={picture} alt="" /> : !isPending && initial.toUpperCase()}
+      {isPending ? (
+        <PicturePlaceholder />
+      ) : picture ? (
+        <PictureImage src={picture} alt="" />
+      ) : (
+        <PictureCover seed={map.id}>{initial.toUpperCase()}</PictureCover>
+      )}
     </PictureFrame>
   );
 };

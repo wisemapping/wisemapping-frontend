@@ -92,6 +92,8 @@ type EditorProps = {
    * desktop browser.
    */
   showTour?: boolean | undefined;
+  /** What the help of the app bar shows. When omitted, there is no help. */
+  renderHelp?: ((close: () => void) => React.ReactElement) | undefined;
   /** Runs once, when the user finishes or closes the tour. */
   onTourEnd?: ((end: TourEnd) => void) | undefined;
   /** The other people who have the map open: their avatars, their cursors and who edits. */
@@ -114,6 +116,7 @@ const EditorContent = ({
   getDeepLink,
   showTour,
   onTourEnd,
+  renderHelp,
   collaboration,
   fetchLinkedMap,
 }: EditorProps): ReactElement => {
@@ -273,6 +276,7 @@ const EditorContent = ({
                     onAction={onAction}
                     touchToolsRef={setTopSlot}
                     accountConfig={accountConfiguration}
+                    renderHelp={renderHelp}
                     participants={
                       collaboration && (
                         <Participants

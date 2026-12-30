@@ -3751,6 +3751,12 @@
       "value": "title"
     }
   ],
+  "maps.sort-by": [
+    {
+      "type": 0,
+      "value": "ترتيب حسب"
+    }
+  ],
   "maps.sorted-ascending": [
     {
       "type": 0,

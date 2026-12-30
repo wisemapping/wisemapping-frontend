@@ -21,22 +21,20 @@ import Divider from '@mui/material/Divider';
 import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
 import { styled } from '@mui/material/styles';
+import { floatingSurface } from '../../../../theme/surface';
 
 /**
  * The parts the style panes (canvas, topic, font, relationship) are made of: a card with a close
  * button, sections with a small title, and centred rows of controls.
  */
 export const PaneCard = styled(Box)(({ theme }) => ({
+  ...floatingSurface(theme),
   paddingTop: theme.spacing(1.5),
   paddingLeft: theme.spacing(1.5),
   paddingRight: theme.spacing(1.5),
   paddingBottom: theme.spacing(1),
   minWidth: '280px',
   maxWidth: '320px',
-  backgroundColor: theme.palette.background.paper,
-  borderRadius: '8px',
-  border: '1px solid',
-  borderColor: theme.palette.divider,
   position: 'relative',
 }));
 

@@ -21,24 +21,32 @@ import { styled } from '@mui/material/styles';
 import ClearIcon from '@mui/icons-material/Clear';
 import LabelTwoTone from '@mui/icons-material/LabelTwoTone';
 
-export const LabelContainer = styled('div')`
-  display: inline-flex;
-  flex-direction: row;
-  margin: 2px;
-  padding: 4px;
-  align-items: center;
-  font-size: 0.96rem;
-  font-family: 'Figtree', 'Noto Sans JP', 'Helvetica', 'system-ui', 'Arial', 'sans-serif';
-
-  .delete-button {
-    opacity: 0;
-    transition: opacity 0.2s ease;
-  }
-
-  &:hover .delete-button {
-    opacity: 1;
-  }
-`;
+/** A tag tinted with the colour of the label, which may be any CSS colour. */
+export const LabelContainer = styled('div', {
+  shouldForwardProp: (prop) => prop !== 'color',
+})<{ color: string }>(({ theme, color }) => ({
+  display: 'inline-flex',
+  flexShrink: 0,
+  alignItems: 'center',
+  margin: 2,
+  padding: theme.spacing(0.25, 0.5, 0.25, 1),
+  borderRadius: 999,
+  backgroundColor: `color-mix(in srgb, ${color} 14%, transparent)`,
+  fontSize: '0.8rem',
+  fontFamily: theme.typography.fontFamily,
+  whiteSpace: 'nowrap',
+  ...theme.applyStyles('dark', {
+    boxShadow: `inset 0 0 0 1px ${theme.palette.divider}`,
+    backgroundColor: `color-mix(in srgb, ${color} 35%, transparent)`,
+  }),
+  '& .delete-button': {
+    opacity: 0,
+    transition: theme.transitions.create('opacity'),
+  },
+  '&:hover .delete-button, & .delete-button:focus-visible': {
+    opacity: 1,
+  },
+}));
 
 export const LabelText = styled('span')`
   margin-left: 4px;
@@ -71,9 +79,8 @@ export const DeleteLabelButton = styled(IconButton)({
 }) as typeof IconButton;
 
 export const DeleteLabelIcon = styled(ClearIcon, { shouldForwardProp: notBig })<LabelIconProps>(
-  (props) => ({
-    ...iconSize(props),
-    color: 'rgba(255, 255, 255, 0.95)',
-    filter: 'drop-shadow(0 1px 2px rgba(0, 0, 0, 0.3))',
+  ({ theme, big }) => ({
+    ...iconSize(big === undefined ? {} : { big }),
+    color: theme.palette.text.secondary,
   }),
 );

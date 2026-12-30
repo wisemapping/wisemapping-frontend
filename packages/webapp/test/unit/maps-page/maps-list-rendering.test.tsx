@@ -105,6 +105,7 @@ const rowFor = (title: string): HTMLElement => {
 };
 
 beforeEach(() => {
+  localStorage.setItem('mapsView', 'list');
   mockDateReads.length = 0;
 });
 afterEach(() => setNarrowScreen(false));
@@ -142,7 +143,7 @@ describe('MapsList rows are memoized', () => {
     const before = renders();
 
     fireEvent.click(
-      within(rowFor('Gamma ideas')).getByTestId('StarRateRoundedIcon').closest('button')!,
+      within(rowFor('Gamma ideas')).getByTestId('StarBorderRoundedIcon').closest('button')!,
     );
 
     // The optimistic star, then the list reloaded once the server has answered.

@@ -50,6 +50,7 @@ export interface MapsListState {
   /** The maps of the page shown, sorted. */
   pagedMaps: MapInfo[];
   requestSort: (property: keyof MapInfo) => void;
+  sortBy: (property: keyof MapInfo, order: Order) => void;
   changePage: (newPage: number) => void;
   changeRowsPerPage: (count: number) => void;
   changeSearch: (value: string) => void;
@@ -131,6 +132,11 @@ export const useMapsListState = (
     requestSort: (property: keyof MapInfo): void => {
       setOrder(orderBy === property && order === 'asc' ? 'desc' : 'asc');
       setOrderBy(property);
+    },
+    sortBy: (property: keyof MapInfo, newOrder: Order): void => {
+      setOrder(newOrder);
+      setOrderBy(property);
+      setRequestedPage(0);
     },
     changePage,
     changeRowsPerPage,

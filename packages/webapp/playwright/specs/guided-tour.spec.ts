@@ -41,7 +41,7 @@ test.describe('Guided tour, the first time', () => {
     await popover(page).getByRole('button', { name: 'Done' }).click();
     await expect(popover(page)).toHaveCount(0);
 
-    await page.locator('tbody tr a').first().click();
+    await page.getByTestId('maps-grid').getByRole('link').first().click();
     await app.waitForEditor();
 
     await expect(popoverTitle(page)).toHaveText('Your central idea');
@@ -66,7 +66,7 @@ test.describe('Guided tour, the first time', () => {
     await app.waitForEditor();
     await expect(popover(page)).toHaveCount(0);
     await page.goto('/c/maps');
-    await expect(page.locator('tbody tr')).toHaveCount(10);
+    await expect(page.getByTestId('map-picture')).toHaveCount(12);
     await expect(popover(page)).toHaveCount(0);
   });
 });
@@ -75,7 +75,7 @@ test.describe('Guided tour, once seen', () => {
   test('does not start on its own, and the help menu shows it again', async ({ app, page }) => {
     await page.goto('/c/maps');
     await app.waitForPage();
-    await expect(page.locator('tbody tr')).toHaveCount(10);
+    await expect(page.getByTestId('map-picture')).toHaveCount(12);
     await expect(popover(page)).toHaveCount(0);
 
     await page.getByTestId('help-button').click();

@@ -24,30 +24,43 @@ import DeleteOutlined from '@mui/icons-material/DeleteOutlined';
 import LabelTwoTone from '@mui/icons-material/LabelTwoTone';
 import SearchIcon from '@mui/icons-material/Search';
 import {
+  ListCount,
+  ListTitle,
+  ListTitleText,
   ListToolbar,
-  SearchBox,
   SearchContainer,
-  SearchIconWrapper,
   SearchInput,
+  SelectCheckbox,
   ToolbarActions,
-  ToolbarEnd,
 } from './styled';
 
 interface MapsListToolbarProps {
+  /** What the maps are: the entry chosen in the sidebar. */
+  title?: string | undefined;
+  /** How many they are, once known. */
+  count?: number | undefined;
   selectedCount: number;
+  /** Selects every map, or none. Without it, the maps below have their own way. */
+  onSelectAll?: ((checked: boolean) => void) | undefined;
   onDeleteSelected: () => void;
   onLabelSelected: () => void;
   onSearchChange: (value: string) => void;
-  /** Shown at the end of the toolbar: the pagination, on wide screens. */
+  /** The order of the maps, before the search: the search does not move when there is none. */
+  sort?: React.ReactNode;
+  /** Shown at the end of the toolbar: how the maps are shown. */
   end?: React.ReactNode;
 }
 
-/** Above the list: the actions on the selected maps, the search box and the pagination. */
+/** Above the list: its title, or the actions on the selected maps, and what changes what is listed. */
 export const MapsListToolbar = ({
+  title,
+  count,
   selectedCount,
+  onSelectAll,
   onDeleteSelected,
   onLabelSelected,
   onSearchChange,
+  sort,
   end,
 }: MapsListToolbarProps): React.ReactElement => {
   const intl = useIntl();
@@ -55,6 +68,33 @@ export const MapsListToolbar = ({
   return (
     <ListToolbar variant="dense">
       <ToolbarActions>
+        {selectedCount === 0 && title && (
+          <ListTitle>
+            <ListTitleText>{title}</ListTitleText>
+            {count !== undefined && <ListCount>{count}</ListCount>}
+          </ListTitle>
+        )}
+        {selectedCount > 0 && (
+          <>
+            {onSelectAll && (
+              <SelectCheckbox
+                size="small"
+                checked={selectedCount === count}
+                indeterminate={selectedCount !== count}
+                onChange={(event) => onSelectAll(event.target.checked)}
+                slotProps={{
+                  input: {
+                    'aria-label': intl.formatMessage({
+                      id: 'maps.select-all',
+                      defaultMessage: 'Select all',
+                    }),
+                  },
+                }}
+              />
+            )}
+            <ListCount data-testid="maps-selected">{selectedCount}</ListCount>
+          </>
+        )}
         {selectedCount > 0 && (
           <Tooltip
             arrow={true}
@@ -92,7 +132,6 @@ export const MapsListToolbar = ({
               size="medium"
               variant="outlined"
               type="button"
-              sx={{ marginLeft: '10px' }}
               disableElevation={true}
               startIcon={<LabelTwoTone />}
               onClick={onLabelSelected}
@@ -105,30 +144,27 @@ export const MapsListToolbar = ({
         )}
       </ToolbarActions>
 
+      {sort}
       <SearchContainer>
-        <SearchBox>
-          <SearchIconWrapper>
-            <SearchIcon />
-          </SearchIconWrapper>
-          <SearchInput
-            placeholder={intl.formatMessage({
-              id: 'maps.search-action',
-              defaultMessage: 'Search ...',
-            })}
-            slotProps={{
-              input: {
-                'aria-label': intl.formatMessage({
-                  id: 'maps.search-label',
-                  defaultMessage: 'Search maps',
-                }),
-              },
-            }}
-            onChange={(event) => onSearchChange(event.target.value)}
-          />
-        </SearchBox>
+        <SearchInput
+          startAdornment={<SearchIcon fontSize="small" />}
+          placeholder={intl.formatMessage({
+            id: 'maps.search-action',
+            defaultMessage: 'Search ...',
+          })}
+          slotProps={{
+            input: {
+              'aria-label': intl.formatMessage({
+                id: 'maps.search-label',
+                defaultMessage: 'Search maps',
+              }),
+            },
+          }}
+          onChange={(event) => onSearchChange(event.target.value)}
+        />
       </SearchContainer>
 
-      <ToolbarEnd>{end}</ToolbarEnd>
+      {end}
     </ListToolbar>
   );
 };

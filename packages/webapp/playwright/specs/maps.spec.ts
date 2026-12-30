@@ -36,8 +36,45 @@ const mapAction = async (page: Page, title: string, action: string) => {
   await page.getByRole('menuitem', { name: action }).click();
 };
 
+/** Someone who chose the list before. */
+const preferList = (page: Page) =>
+  page.addInitScript(() => localStorage.setItem('mapsView', 'list'));
+
+test.describe('Maps as thumbnails', () => {
+  test('are shown at first, and a list that is chosen is still there after a reload', async ({
+    page,
+  }) => {
+    await page.goto('/c/maps');
+    const grid = page.getByTestId('maps-grid');
+    await expect(grid.getByRole('listitem')).toHaveCount(12);
+    await expect(grid.getByRole('listitem').first().locator('img')).toBeVisible();
+
+    await page.getByRole('button', { name: 'List', exact: true }).click();
+    await expect(rows(page)).toHaveCount(10);
+    await page.reload();
+    await expect(rows(page)).toHaveCount(10);
+    await expect(grid).toHaveCount(0);
+  });
+
+  test('open the map from anywhere in the card', async ({ page }) => {
+    await page.goto('/c/maps');
+    const card = page.getByTestId('maps-grid').getByRole('listitem').first();
+    const box = (await card.boundingBox())!;
+    await card.click({ position: { x: box.width / 2, y: box.height - 6 } });
+    await expect(page).toHaveURL(/\/c\/maps\/[0-9a-f]{32}\/edit/);
+  });
+
+  test('open the map', async ({ page }) => {
+    await page.goto('/c/maps');
+    await search(page).fill('El Mapa');
+    await page.getByTestId('maps-grid').getByRole('link', { name: 'El Mapa', exact: true }).click();
+    await expect(page).toHaveURL(/\/c\/maps\/[0-9a-f]{32}\/edit/);
+  });
+});
+
 test.describe('Maps list', () => {
   test.beforeEach(async ({ app, page }) => {
+    await preferList(page);
     await page.goto('/c/maps');
     await app.waitForPage();
     await expect(rows(page)).toHaveCount(10);
@@ -77,19 +114,6 @@ test.describe('Maps list', () => {
       await search(page).fill('');
       await expect(rows(page)).toHaveCount(10);
     });
-  });
-
-  test('shows them as thumbnails, and still does after a reload', async ({ page }) => {
-    await page.getByRole('button', { name: 'Thumbnails' }).click();
-    const grid = page.getByTestId('maps-grid');
-    await expect(grid.getByRole('listitem')).toHaveCount(12);
-    await expect(grid.getByRole('listitem').first().locator('img')).toBeVisible();
-    await page.reload();
-    await expect(grid.getByRole('listitem')).toHaveCount(12);
-
-    await search(page).fill('El Mapa');
-    await grid.getByRole('link', { name: 'El Mapa', exact: true }).click();
-    await expect(page).toHaveURL(/\/c\/maps\/[0-9a-f]{32}\/edit/);
   });
 
   test('creates a map and opens it in the editor', async ({ page }) => {
@@ -155,8 +179,7 @@ test.describe('Maps list on a phone (iPhone 5)', () => {
   test.beforeEach(async ({ app, page }) => {
     await page.goto('/c/maps');
     await app.waitForPage();
-    // A phone shows the maps as cards.
-    await expect(page.locator('.MuiCard-root')).toHaveCount(10);
+    await expect(page.getByTestId('map-picture')).toHaveCount(12);
   });
 
   test('opens the menu from its button', async ({ page }) => {
@@ -167,10 +190,13 @@ test.describe('Maps list on a phone (iPhone 5)', () => {
     await expect(drawer).toBeVisible();
   });
 
-  test('shows them as thumbnails, one in a row', async ({ page }) => {
-    await page.getByRole('button', { name: 'Thumbnails' }).click();
+  test('shows the list as cards', async ({ page }) => {
+    await page.getByRole('button', { name: 'List', exact: true }).click();
+    await expect(page.getByTestId('maps-cards').locator('.MuiCard-root')).toHaveCount(10);
+  });
+
+  test('draws the thumbnails that are about to be seen', async ({ page }) => {
     const pictures = page.getByTestId('map-picture');
-    await expect(pictures).toHaveCount(12);
     await expect(pictures.first()).toBeInViewport({ ratio: 1 });
     // Those far below are not drawn yet.
     await expect(pictures.last().locator('img')).toHaveCount(0);

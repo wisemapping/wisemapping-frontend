@@ -52,7 +52,7 @@ const byTooltip = (
   config: ReturnType<typeof buildEditorPanelConfig>,
   fragment: string,
 ): (() => boolean) | undefined =>
-  config.find((entry) => entry.tooltip?.includes(fragment))?.disabled;
+  config.find((entry) => entry?.tooltip?.includes(fragment))?.disabled;
 
 /**
  * Every topic-scoped entry used to carry
@@ -95,7 +95,7 @@ describe('buildEditorPanelConfig disabled state', () => {
 
   it('leaves the canvas background always available', () => {
     // Background styling is map-scoped, so it carries no disabled thunk.
-    const entry = build(0).find((e) => e.tooltip?.includes('Background'));
+    const entry = build(0).find((e) => e?.tooltip?.includes('Background'));
     expect(entry).toBeDefined();
     expect(entry!.disabled).toBeUndefined();
   });
@@ -121,7 +121,7 @@ describe('buildEditorPanelConfig disabled state', () => {
     const config = buildEditorPanelConfig(spyModel, intl, selection(2, 0));
 
     // getDesignerModel() throws, so reaching for it at all would surface here.
-    expect(() => config.forEach((entry) => entry.disabled?.())).not.toThrow();
+    expect(() => config.forEach((entry) => entry?.disabled?.())).not.toThrow();
 
     // And the snapshot alone produced the right answers: two topics, no
     // relationship, so the topic entries are live and the relationship one is not.
@@ -133,7 +133,7 @@ describe('buildEditorPanelConfig disabled state', () => {
 
 describe('the task button', () => {
   it("opens the task panel, with the map's keys for the task alone", () => {
-    const button = build(1).find((entry) => entry.tooltip?.startsWith('Task'));
+    const button = build(1).find((entry) => entry?.tooltip?.startsWith('Task'));
     expect(button?.tooltip).toMatch(/^Task \(.+\+Shift\+9\)$/);
     expect(button?.options).toHaveLength(1);
   });

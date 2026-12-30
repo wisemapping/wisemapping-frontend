@@ -3619,6 +3619,12 @@
       "value": "title"
     }
   ],
+  "maps.sort-by": [
+    {
+      "type": 0,
+      "value": "Sort by"
+    }
+  ],
   "maps.sorted-ascending": [
     {
       "type": 0,
