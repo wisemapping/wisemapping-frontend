@@ -51,6 +51,7 @@ import LayoutEventBus from './layout/LayoutEventBus';
 import EventBusDispatcher from './layout/EventBusDispatcher';
 
 import LayoutManager from './layout/LayoutManager';
+import { childrenToConnect } from './layout/layoutInput';
 import type { LayoutType } from './layout/LayoutType';
 
 import { $notify } from './model/ToolbarNotifier';
@@ -1866,8 +1867,7 @@ class Designer extends EventDispispatcher<DesignerEvents> {
   }
 
   nodeModelToTopic(nodeModel: NodeModel): Topic {
-    let children = nodeModel.getChildren().slice();
-    children = children.sort((a, b) => (a.getOrder() ?? 0) - (b.getOrder() ?? 0));
+    const children = childrenToConnect(nodeModel.getChildren());
 
     const result = this._buildNodeGraph(nodeModel, this.isReadOnly());
     result.setVisibility(false);

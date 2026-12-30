@@ -19,22 +19,10 @@
 import { CurvedLine, PolyLine, HeartbeatLine, NeuronLine } from '@wisemapping/web2d';
 import type { Line, StrokeStyle } from '@wisemapping/web2d';
 import type Canvas from './Canvas';
+import { LineType } from './LineType';
+import { THIN_CURVE_WIDTH } from './connectionWidth';
 
-/**
- * The values are persisted (a topic's connStyle="N"), so each one is pinned: reordering the
- * members, or inserting one, must not renumber them.
- */
-export enum LineType {
-  THIN_CURVED = 0,
-  POLYLINE_MIDDLE = 1,
-  POLYLINE_CURVED = 2,
-  POLYLINE_STRAIGHT = 3,
-  THICK_CURVED = 4,
-  THICK_CURVED_ORGANIC = 5,
-  ARC = 6,
-  HEARTBEAT = 7,
-  NEURON = 8,
-}
+export { LineType };
 
 /**
  * Base class for all connection lines (both hierarchical and relationship). `L` is the type of
@@ -79,7 +67,7 @@ abstract class BaseConnectionLine<L extends Line = Line> {
         (line as PolyLine).setStyle('Straight');
         break;
       case LineType.THIN_CURVED:
-        line = BaseConnectionLine.createCurvedLine(BaseConnectionLine.THIN_CURVE_WIDTH);
+        line = BaseConnectionLine.createCurvedLine(THIN_CURVE_WIDTH);
         break;
       case LineType.THICK_CURVED:
         line = BaseConnectionLine.createCurvedLine(this.getLineWidth());
@@ -103,8 +91,6 @@ abstract class BaseConnectionLine<L extends Line = Line> {
     }
     return line;
   }
-
-  protected static readonly THIN_CURVE_WIDTH = 10;
 
   /** A curved line of `width`. */
   protected static createCurvedLine(width: number): CurvedLine {

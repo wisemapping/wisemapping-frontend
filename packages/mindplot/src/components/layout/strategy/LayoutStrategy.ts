@@ -18,6 +18,7 @@
 import type PositionType from '../../PositionType';
 import type SizeType from '../../SizeType';
 import type Topic from '../../Topic';
+import type ConnectedTopic from './ConnectedTopic';
 import type { DropSearch } from './DropSearch';
 import type TopicNavigator from './TopicNavigator';
 
@@ -46,10 +47,10 @@ export interface LayoutStrategy {
   // --- Lines from a parent to its children ---
 
   /** Where the line to the child at `childPosition` leaves `parent`. */
-  parentConnectionPoint(parent: Topic, childPosition: PositionType): PositionType;
+  parentConnectionPoint(parent: ConnectedTopic, childPosition: PositionType): PositionType;
 
   /** Where the line from the parent at `parentPosition` reaches `child`. */
-  childConnectionPoint(child: Topic, parentPosition: PositionType): PositionType;
+  childConnectionPoint(child: ConnectedTopic, parentPosition: PositionType): PositionType;
 
   /**
    * The control points of a curved line, each relative to its end: the parent's, the child's.
@@ -65,7 +66,7 @@ export interface LayoutStrategy {
   curveWidth(styleWidth: number): number;
 
   /** Where an arc that leaves `parent` at `point` starts, clear of the collapse connector. */
-  arcStart(point: PositionType, parent: Topic, child: Topic): PositionType;
+  arcStart(point: PositionType, parent: ConnectedTopic, child: ConnectedTopic): PositionType;
 
   /** Top left corner of the collapse connector of `parent`, relative to the topic's own. */
   collapseConnectorPosition(parent: Topic): PositionType;

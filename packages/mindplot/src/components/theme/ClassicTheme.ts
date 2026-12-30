@@ -32,7 +32,7 @@
  *   See the License for the specific language governing permissions and
  *   limitations under the License.
  */
-import type Topic from '../Topic';
+import type StyledTopic from './StyledTopic';
 import DefaultTheme from './DefaultTheme';
 import type { ThemeVariant } from './Theme';
 import { ThemeStyle } from './ThemeStyle';
@@ -43,7 +43,7 @@ class ClassicTheme extends DefaultTheme {
     super(themeStyle, variant);
   }
 
-  override getBackgroundColor(topic: Topic): string {
+  override getBackgroundColor(topic: StyledTopic): string {
     return this.getInheritedBackgroundColor(topic);
   }
 }

@@ -15,7 +15,7 @@
  *   See the License for the specific language governing permissions and
  *   limitations under the License.
  */
-import { LineType } from '../ConnectionLine';
+import { LineType } from '../LineType';
 import type { FontWeightType } from '../FontWeightType';
 import { FONT_WEIGHT_TYPES } from '../FontWeightType';
 import type { FontStyleType } from '../FontStyleType';

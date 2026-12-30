@@ -22,6 +22,7 @@ import type Topic from '../../Topic';
 import TopicConfig from '../../TopicConfig';
 import BorderDropSearch, { type Border } from './BorderDropSearch';
 import childrenByOrder from './childrenByOrder';
+import type ConnectedTopic from './ConnectedTopic';
 import type { DropSearch } from './DropSearch';
 import type { AddButtons, ArrowDirection, LayoutStrategy } from './LayoutStrategy';
 import organicVariation from './organicVariation';
@@ -47,13 +48,13 @@ class TreeStrategy implements LayoutStrategy {
   readonly addButtons: AddButtons = { child: 'bottom', childOnParents: false, twoSided: true };
 
   /** The centre of the bottom of the parent. */
-  parentConnectionPoint(parent: Topic): PositionType {
+  parentConnectionPoint(parent: ConnectedTopic): PositionType {
     const { x, y } = parent.getPosition();
     return { x, y: y + parent.getSize().height / 2 };
   }
 
   /** The centre of the top of the child. */
-  childConnectionPoint(child: Topic): PositionType {
+  childConnectionPoint(child: ConnectedTopic): PositionType {
     const { x, y } = child.getPosition();
     return { x, y: y - child.getSize().height / 2 };
   }
@@ -86,7 +87,7 @@ class TreeStrategy implements LayoutStrategy {
     return styleWidth;
   }
 
-  arcStart(point: PositionType, parent: Topic, child: Topic): PositionType {
+  arcStart(point: PositionType, parent: ConnectedTopic, child: ConnectedTopic): PositionType {
     return parent.isCentralTopic()
       ? { x: point.x, y: Math.sign(child.getPosition().y) * 10 }
       : { x: point.x, y: point.y + 3 * Math.sign(point.y) };
