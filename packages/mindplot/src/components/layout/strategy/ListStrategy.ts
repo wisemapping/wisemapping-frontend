@@ -22,6 +22,7 @@ import TopicConfig from '../../TopicConfig';
 import Shape from '../../util/Shape';
 import { LIST_LINE_WIDTH, listSpineOffset } from '../listGeometry';
 import childrenByOrder from './childrenByOrder';
+import type ConnectedTopic from './ConnectedTopic';
 import type { DropSearch } from './DropSearch';
 import type { AddButtons, ArrowDirection, LayoutStrategy } from './LayoutStrategy';
 import ListDropSearch from './ListDropSearch';
@@ -35,13 +36,13 @@ class ListStrategy implements LayoutStrategy {
   // Nothing is ever beside a topic, so its child button has room there with children too.
   readonly addButtons: AddButtons = { child: 'side', childOnParents: true, twoSided: false };
 
-  parentConnectionPoint(parent: Topic): PositionType {
+  parentConnectionPoint(parent: ConnectedTopic): PositionType {
     const { x, y } = parent.getPosition();
     const { width, height } = parent.getSize();
     return { x: x - width / 2 + listSpineOffset(width), y: y + height / 2 };
   }
 
-  childConnectionPoint(child: Topic): PositionType {
+  childConnectionPoint(child: ConnectedTopic): PositionType {
     return Shape.sideConnectionPoint(child, true);
   }
 

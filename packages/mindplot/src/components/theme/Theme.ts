@@ -16,33 +16,33 @@
  *   limitations under the License.
  */
 
-import type { LineType } from '../ConnectionLine';
+import type { LineType } from '../LineType';
 import type { FontStyleType } from '../FontStyleType';
 import type { FontWeightType } from '../FontWeightType';
 import type { TopicShapeType } from '../model/INodeModel';
-import type Topic from '../Topic';
+import type StyledTopic from './StyledTopic';
 
 export type TopicType = 'CentralTopic' | 'MainTopic' | 'SubTopic' | 'IsolatedTopic';
 export type ThemeVariant = 'light' | 'dark';
 
 interface Theme {
-  getText(topic: Topic): string;
+  getText(topic: StyledTopic): string;
 
-  getFontFamily(topic: Topic): string;
+  getFontFamily(topic: StyledTopic): string;
 
-  getFontSize(topic: Topic): number;
+  getFontSize(topic: StyledTopic): number;
 
-  getFontStyle(topic: Topic): FontStyleType;
+  getFontStyle(topic: StyledTopic): FontStyleType;
 
-  getFontWeight(topic: Topic): FontWeightType;
+  getFontWeight(topic: StyledTopic): FontWeightType;
 
-  getInnerPadding(topic: Topic): number;
+  getInnerPadding(topic: StyledTopic): number;
 
-  getShapeType(topic: Topic): TopicShapeType;
+  getShapeType(topic: StyledTopic): TopicShapeType;
 
-  getConnectionType(topic: Topic): LineType;
+  getConnectionType(topic: StyledTopic): LineType;
 
-  getEmojiSpacing(topic: Topic): number;
+  getEmojiSpacing(topic: StyledTopic): number;
 
   // Individual canvas style properties for Designer integration
   getCanvasBackgroundColor(): string;
@@ -51,16 +51,16 @@ interface Theme {
   getCanvasShowGrid(): boolean;
   getCanvasGridPattern(): 'solid' | 'grid' | 'dots';
 
-  getFontColor(topic: Topic): string;
+  getFontColor(topic: StyledTopic): string;
 
-  getBackgroundColor(topic: Topic): string;
+  getBackgroundColor(topic: StyledTopic): string;
 
-  getBorderColor(topic: Topic): string;
+  getBorderColor(topic: StyledTopic): string;
 
-  getOuterBackgroundColor(topic: Topic, onFocus: boolean): string;
+  getOuterBackgroundColor(topic: StyledTopic, onFocus: boolean): string;
 
-  getOuterBorderColor(topic: Topic): string;
+  getOuterBorderColor(topic: StyledTopic): string;
 
-  getConnectionColor(topic: Topic): string;
+  getConnectionColor(topic: StyledTopic): string;
 }
 export default Theme;

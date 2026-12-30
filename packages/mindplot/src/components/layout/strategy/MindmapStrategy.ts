@@ -25,6 +25,7 @@ import { sideOf } from '../../util/side';
 import { splitBySide } from '../mindmapSides';
 import BorderDropSearch, { type Border } from './BorderDropSearch';
 import childrenByOrder from './childrenByOrder';
+import type ConnectedTopic from './ConnectedTopic';
 import type { DropSearch } from './DropSearch';
 import type { AddButtons, ArrowDirection, LayoutStrategy } from './LayoutStrategy';
 import organicVariation from './organicVariation';
@@ -52,14 +53,14 @@ class SideDropSearch extends BorderDropSearch {
 class MindmapStrategy implements LayoutStrategy {
   readonly addButtons: AddButtons = { child: 'side', childOnParents: false, twoSided: true };
 
-  parentConnectionPoint(parent: Topic, childPosition: PositionType): PositionType {
+  parentConnectionPoint(parent: ConnectedTopic, childPosition: PositionType): PositionType {
     // The lines of the central topic come out of its centre, whatever side the child is on.
     return parent.isCentralTopic()
       ? parent.getPosition()
       : Shape.workoutIncomingConnectionPoint(parent, childPosition);
   }
 
-  childConnectionPoint(child: Topic, parentPosition: PositionType): PositionType {
+  childConnectionPoint(child: ConnectedTopic, parentPosition: PositionType): PositionType {
     return Shape.sideConnectionPoint(child, Shape.isAtRight(parentPosition, child.getPosition()));
   }
 
@@ -92,7 +93,7 @@ class MindmapStrategy implements LayoutStrategy {
     return styleWidth;
   }
 
-  arcStart(point: PositionType, parent: Topic, child: Topic): PositionType {
+  arcStart(point: PositionType, parent: ConnectedTopic, child: ConnectedTopic): PositionType {
     return parent.isCentralTopic()
       ? { x: Math.sign(child.getPosition().x) * 10, y: point.y }
       : { x: point.x + 3 * Math.sign(point.x), y: point.y };

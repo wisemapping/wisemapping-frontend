@@ -21,6 +21,7 @@ import type Topic from '../Topic';
 import LineTopicShape from './LineTopicShape';
 import NoneTopicShape from './NoneTopicShape';
 import RectTopicShape from './RectTopicShape';
+import SHAPE_ARC from './shapeArc';
 import type TopicShape from './TopicShape';
 
 class TopicShapeFactory {
@@ -28,13 +29,9 @@ class TopicShapeFactory {
     let result: TopicShape;
     switch (value) {
       case 'rectangle':
-        result = new RectTopicShape(0, value);
-        break;
       case 'elipse':
-        result = new RectTopicShape(0.9, value);
-        break;
       case 'rounded rectangle':
-        result = new RectTopicShape(0.6, value);
+        result = new RectTopicShape(SHAPE_ARC[value], value);
         break;
       case 'line':
         result = new LineTopicShape(topic.getBorderColor(topic.getThemeVariant()));

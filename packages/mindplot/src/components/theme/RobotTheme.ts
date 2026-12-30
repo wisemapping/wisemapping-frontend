@@ -32,7 +32,7 @@
  *   See the License for the specific language governing permissions and
  *   limitations under the License.
  */
-import type Topic from '../Topic';
+import type StyledTopic from './StyledTopic';
 import PaletteTheme from './PaletteTheme';
 import type { ThemeVariant } from './Theme';
 
@@ -42,7 +42,7 @@ class RobotTheme extends PaletteTheme {
   }
 
   // Unlike the other palette themes, a fill picked on an ancestor is inherited.
-  override getBackgroundColor(topic: Topic): string {
+  override getBackgroundColor(topic: StyledTopic): string {
     return this.getInheritedBackgroundColor(topic);
   }
 }

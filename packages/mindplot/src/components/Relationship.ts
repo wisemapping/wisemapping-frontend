@@ -28,6 +28,7 @@ import Shape from './util/Shape';
 import { hasShortcutModifier } from './util/platform';
 import { markObjectTouch } from './util/objectTouch';
 import RelationshipSnap from './RelationshipSnap';
+import DEFAULT_RELATIONSHIP_COLOR from './relationshipColor';
 import type Canvas from './Canvas';
 
 /** The relationship's own events: it fires them, with itself as detail, on a focus change. */
@@ -730,7 +731,7 @@ class Relationship extends BaseConnectionLine<CurvedLine> {
   }
 
   static getStrokeColor() {
-    return '#9b74e6';
+    return DEFAULT_RELATIONSHIP_COLOR;
   }
 }
 

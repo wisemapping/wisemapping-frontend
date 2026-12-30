@@ -16,13 +16,13 @@
  *   limitations under the License.
  */
 
-import type { LineType } from '../ConnectionLine';
+import type { LineType } from '../LineType';
 import type { FontStyleType } from '../FontStyleType';
 import type { FontWeightType } from '../FontWeightType';
 import type { TopicShapeType } from '../model/INodeModel';
 import type NodeModel from '../model/NodeModel';
 import ColorUtil from './ColorUtil';
-import type Topic from '../Topic';
+import type StyledTopic from './StyledTopic';
 import type { TopicType, ThemeVariant } from './Theme';
 import type Theme from './Theme';
 import { $msg } from '../Messages';
@@ -124,22 +124,22 @@ class DefaultTheme implements Theme {
    * The style of the topic: set on its model or the closest ancestor's, else the theme default
    * for its kind of topic (unless resolveDefault is false, when it is the model value or undefined).
    */
-  protected resolve<K extends ModelStyleKey>(key: K, topic: Topic): TopicStyleType[K];
+  protected resolve<K extends ModelStyleKey>(key: K, topic: StyledTopic): TopicStyleType[K];
 
   protected resolve<K extends ModelStyleKey>(
     key: K,
-    topic: Topic,
+    topic: StyledTopic,
     resolveDefault: false,
   ): ModelStyleType[K] | undefined;
 
   protected resolve<K extends ModelStyleKey>(
     key: K,
-    topic: Topic,
+    topic: StyledTopic,
     resolveDefault = true,
   ): ModelStyleType[K] | TopicStyleType[K] | undefined {
     // Search parent value. It only reads the models, so during a redraw pass it is
     // found once per topic and key, and a descendant stops at its parent's value ...
-    const recurviveModelStrategy = (t: Topic): ModelStyleType[K] | undefined =>
+    const recurviveModelStrategy = (t: StyledTopic): ModelStyleType[K] | undefined =>
       ThemeResolutionCache.memo(t, `model:${key}`, () => {
         const model = t.getModel();
         let result = keyToModel[key](model);
@@ -159,7 +159,7 @@ class DefaultTheme implements Theme {
     return result;
   }
 
-  protected getStyles(topic: Topic): TopicStyleType {
+  protected getStyles(topic: StyledTopic): TopicStyleType {
     let topicType: TopicType;
 
     if (topic.isCentralTopic()) {
@@ -180,46 +180,46 @@ class DefaultTheme implements Theme {
     return this._themeStyle.getStyles(topicType);
   }
 
-  getShapeType(topic: Topic): TopicShapeType {
+  getShapeType(topic: StyledTopic): TopicShapeType {
     return this.resolve('shapeType', topic);
   }
 
-  getConnectionType(topic: Topic): LineType {
+  getConnectionType(topic: StyledTopic): LineType {
     return this.resolve('connectionStyle', topic);
   }
 
-  getFontFamily(topic: Topic): string {
+  getFontFamily(topic: StyledTopic): string {
     return this.resolve('fontFamily', topic);
   }
 
-  getFontSize(topic: Topic): number {
+  getFontSize(topic: StyledTopic): number {
     return this.resolve('fontSize', topic);
   }
 
-  getFontStyle(topic: Topic): FontStyleType {
+  getFontStyle(topic: StyledTopic): FontStyleType {
     return this.resolve('fontStyle', topic);
   }
 
-  getFontWeight(topic: Topic): FontWeightType {
+  getFontWeight(topic: StyledTopic): FontWeightType {
     return this.resolve('fontWeight', topic);
   }
 
-  getInnerPadding(topic: Topic): number {
+  getInnerPadding(topic: StyledTopic): number {
     return topic.getTextFontHeight() * 0.8;
   }
 
-  getText(topic: Topic): string {
+  getText(topic: StyledTopic): string {
     const { msgKey } = this.getStyles(topic);
     return $msg(msgKey);
   }
 
-  getEmojiSpacing(topic: Topic): number {
+  getEmojiSpacing(topic: StyledTopic): number {
     // Default spacing: central topics get more spacing than main topics
     const fontHeight = topic.getTextFontHeight();
     return topic.isCentralTopic() ? fontHeight * 1.0 : fontHeight * 0.7;
   }
 
-  getFontColor(topic: Topic): string {
+  getFontColor(topic: StyledTopic): string {
     // A color picked by the user (on the topic or an ancestor) is used as is ...
     const picked = this.resolve('fontColor', topic, false);
     if (picked) {
@@ -230,7 +230,7 @@ class DefaultTheme implements Theme {
     return this.readableTextColor(topic, this.getStyles(topic).fontColor);
   }
 
-  getBackgroundColor(topic: Topic): string {
+  getBackgroundColor(topic: StyledTopic): string {
     // Default implementation ignores variant, subclasses can override
     const model = topic.getModel();
     let result = model.getBackgroundColor();
@@ -253,7 +253,7 @@ class DefaultTheme implements Theme {
    * The fill set on the topic, else the one picked on its closest ancestor, else the theme
    * palette entry of the topic order (Classic and Robot).
    */
-  protected getInheritedBackgroundColor(topic: Topic): string {
+  protected getInheritedBackgroundColor(topic: StyledTopic): string {
     const model = topic.getModel();
     let result = model.getBackgroundColor();
 
@@ -268,7 +268,7 @@ class DefaultTheme implements Theme {
     return result;
   }
 
-  getBorderColor(topic: Topic): string {
+  getBorderColor(topic: StyledTopic): string {
     // Default implementation ignores variant, subclasses can override
     const model = topic.getModel();
     let result = model.getBorderColor();
@@ -296,7 +296,7 @@ class DefaultTheme implements Theme {
    * The colour behind the topic text: the canvas when the shape draws no fill (line, none),
    * otherwise the fill as seen over the canvas (a transparent fill shows the canvas).
    */
-  protected getTextBackdropColor(topic: Topic): string {
+  protected getTextBackdropColor(topic: StyledTopic): string {
     const canvasColor = this.getMapCanvasColor(topic);
     const shapeType = this.getShapeType(topic);
     if (shapeType === 'line' || shapeType === 'none') {
@@ -310,7 +310,7 @@ class DefaultTheme implements Theme {
    * A theme text colour that can be read on what is behind the text: the colour itself, or black
    * or white (whichever contrasts more) when its contrast is below MIN_TEXT_CONTRAST.
    */
-  protected readableTextColor(topic: Topic, color: string): string {
+  protected readableTextColor(topic: StyledTopic, color: string): string {
     const backdrop = this.getTextBackdropColor(topic);
     const contrast = ColorUtil.contrastRatio(color, backdrop);
     if (contrast === undefined || contrast >= MIN_TEXT_CONTRAST) {
@@ -323,12 +323,12 @@ class DefaultTheme implements Theme {
   }
 
   /** The canvas colour of the map: the one the map sets, or else the theme one. */
-  private getMapCanvasColor(topic: Topic): string {
+  private getMapCanvasColor(topic: StyledTopic): string {
     const canvasStyle = topic.getModel().getMindmap().getCanvasStyle();
     return canvasStyle?.backgroundColor || this.getCanvasBackgroundColor();
   }
 
-  getOuterBackgroundColor(topic: Topic, onFocus: boolean): string {
+  getOuterBackgroundColor(topic: StyledTopic, onFocus: boolean): string {
     // Default implementation ignores variant, subclasses can override
     let result: string;
     let tint: string;
@@ -352,7 +352,12 @@ class DefaultTheme implements Theme {
    * fainter until the text contrasts: the theme text colour is readable on the canvas, so at worst
    * the halo is the canvas and only its border shows.
    */
-  private readableHaloColor(topic: Topic, halo: string, tint: string, onFocus: boolean): string {
+  private readableHaloColor(
+    topic: StyledTopic,
+    halo: string,
+    tint: string,
+    onFocus: boolean,
+  ): string {
     const shapeType = this.getShapeType(topic);
     const fill =
       shapeType === 'line' || shapeType === 'none' ? undefined : this.getBackgroundColor(topic);
@@ -388,7 +393,7 @@ class DefaultTheme implements Theme {
     return readableOn(canvas) ? canvas : halo;
   }
 
-  getOuterBorderColor(topic: Topic): string {
+  getOuterBorderColor(topic: StyledTopic): string {
     // Default implementation ignores variant, subclasses can override
     let result: string;
     if (topic.getShapeType() === 'line') {
@@ -400,7 +405,7 @@ class DefaultTheme implements Theme {
     return result;
   }
 
-  getConnectionColor(topic: Topic): string {
+  getConnectionColor(topic: StyledTopic): string {
     // Default implementation ignores variant, subclasses can override
     const model = topic.getModel();
     let result: string | undefined = model.getConnectionColor();
