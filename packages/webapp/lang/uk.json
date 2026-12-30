@@ -1133,6 +1133,18 @@
   "admin.jobs.name.inactive-user-suspension": {
     "defaultMessage": "Блокування неактивних акаунтів"
   },
+  "admin.jobs.name.map-content-migration": {
+    "defaultMessage": "Перенесення в бакет карт, які ніхто не відкриває"
+  },
+  "admin.jobs.name.map-content-reconcile": {
+    "defaultMessage": "Пошук файлів-сиріт у бакеті"
+  },
+  "admin.jobs.name.map-content-release-database": {
+    "defaultMessage": "Видалення копій з бази даних"
+  },
+  "admin.jobs.name.map-content-sweep": {
+    "defaultMessage": "Очищення невикористаних файлів бакета"
+  },
   "admin.jobs.name.inactive-mindmap-migration": {
     "defaultMessage": "Архівація неактивних карт"
   },
@@ -1148,6 +1160,18 @@
   "admin.jobs.description.inactive-user-suspension": {
     "defaultMessage": "Блокує акаунти, якими не користуються роками."
   },
+  "admin.jobs.description.map-content-migration": {
+    "defaultMessage": "Переносить у бакет карти, які ніхто не відкриває: відкриті карти переносяться самі. Завдання копіює їх, починаючи з нещодавно змінених, а база даних зберігає свою копію. Запускайте вручну після очищення історії: кожен запуск триває не більше 3 годин і продовжує з того місця, де зупинився попередній."
+  },
+  "admin.jobs.description.map-content-reconcile": {
+    "defaultMessage": "Знаходить файли, залишені в бакеті через збій, наприклад коли сервер зупинився посеред збереження: файли, на які не посилається жодна карта. Типово лише повідомляє про них. Запускається саме першого числа кожного місяця."
+  },
+  "admin.jobs.description.map-content-release-database": {
+    "defaultMessage": "Звільняє місце, яке карти займають у базі даних, після того як вони потрапили в бакет. Для кожної карти, чий файл у бакеті має точно такий самий вміст, завдання очищає копію в базі даних. Запускайте вручну після перенесення і лише тоді, коли бакет використовується остаточно: після цього такі карти відкриваються лише з бакета."
+  },
+  "admin.jobs.description.map-content-sweep": {
+    "defaultMessage": "Не дає бакету зберігати вміст, яким більше ніхто не користується, наприклад вміст видалених карт. Коли збереження, очищення історії або видалення замінює файл, завдання видаляє цей файл через 15 хвилин. Запускається саме кожні 15 хвилин."
+  },
   "admin.jobs.description.inactive-mindmap-migration": {
     "defaultMessage": "Переносить до архіву карти акаунтів, заблокованих через неактивність."
   },
@@ -1162,6 +1186,18 @@
   },
   "admin.jobs.result.inactive-user-suspension": {
     "defaultMessage": "Заблоковано акаунтів: {changed}. Перевірено акаунтів: {processed}."
+  },
+  "admin.jobs.result.map-content-migration": {
+    "defaultMessage": "Перенесено вмісту: {changed}. Перевірено карт: {processed}."
+  },
+  "admin.jobs.result.map-content-reconcile": {
+    "defaultMessage": "Надіслано на видалення: {changed}. Файлів у бакеті: {processed}."
+  },
+  "admin.jobs.result.map-content-release-database": {
+    "defaultMessage": "Звільнено копій: {changed}. Перевірено вмісту: {processed}."
+  },
+  "admin.jobs.result.map-content-sweep": {
+    "defaultMessage": "Видалено файлів: {changed}. Перевірено файлів: {processed}."
   },
   "admin.jobs.result.inactive-mindmap-migration": {
     "defaultMessage": "Архівовано карт: {changed}. Перевірено акаунтів: {processed}."

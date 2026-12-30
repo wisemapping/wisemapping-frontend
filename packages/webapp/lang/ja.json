@@ -1133,6 +1133,18 @@
   "admin.jobs.name.inactive-user-suspension": {
     "defaultMessage": "非アクティブなアカウントの停止"
   },
+  "admin.jobs.name.map-content-migration": {
+    "defaultMessage": "誰も開かないマップのバケットへの移動"
+  },
+  "admin.jobs.name.map-content-reconcile": {
+    "defaultMessage": "バケット内の孤立ファイルの確認"
+  },
+  "admin.jobs.name.map-content-release-database": {
+    "defaultMessage": "データベースのコピーの削除"
+  },
+  "admin.jobs.name.map-content-sweep": {
+    "defaultMessage": "バケットの未使用ファイルの削除"
+  },
   "admin.jobs.name.inactive-mindmap-migration": {
     "defaultMessage": "非アクティブなマップのアーカイブ"
   },
@@ -1148,6 +1160,18 @@
   "admin.jobs.description.inactive-user-suspension": {
     "defaultMessage": "何年も使われていないアカウントを停止します。"
   },
+  "admin.jobs.description.map-content-migration": {
+    "defaultMessage": "誰も開かないマップをバケットに移します。開かれたマップは自動で移動します。最近編集されたものから順にコピーし、データベースにもコピーが残ります。履歴の整理の後に手動で実行してください。1 回の実行は最長 3 時間で、前回止まったところから続行します。"
+  },
+  "admin.jobs.description.map-content-reconcile": {
+    "defaultMessage": "障害によってバケットに残ったファイル（保存の途中でサーバーが停止した場合など）、つまりどのマップからも参照されていないファイルを見つけます。既定では報告するだけです。毎月 1 日に自動で実行されます。"
+  },
+  "admin.jobs.description.map-content-release-database": {
+    "defaultMessage": "マップがバケットに移った後、データベースでマップが占める容量を解放します。バケットのファイルがまったく同じ内容を持つマップごとに、データベースのコピーを空にします。移動の後、バケットを今後も使い続けると決めてから手動で実行してください。実行後、それらのマップはバケットからのみ開かれます。"
+  },
+  "admin.jobs.description.map-content-sweep": {
+    "defaultMessage": "誰も使わなくなった内容（削除されたマップの内容など）をバケットに残さないためのジョブです。保存、履歴の整理、削除によってファイルが置き換えられると、その 15 分後にそのファイルを削除します。15 分ごとに自動で実行されます。"
+  },
   "admin.jobs.description.inactive-mindmap-migration": {
     "defaultMessage": "非アクティブのため停止されたアカウントのマップをアーカイブに移動します。"
   },
@@ -1162,6 +1186,18 @@
   },
   "admin.jobs.result.inactive-user-suspension": {
     "defaultMessage": "停止したアカウント: {changed}、確認したアカウント: {processed}"
+  },
+  "admin.jobs.result.map-content-migration": {
+    "defaultMessage": "移動した内容: {changed}。確認したマップ: {processed}。"
+  },
+  "admin.jobs.result.map-content-reconcile": {
+    "defaultMessage": "削除に回したもの: {changed}。バケット内のファイル: {processed}。"
+  },
+  "admin.jobs.result.map-content-release-database": {
+    "defaultMessage": "解放したコピー: {changed}。確認した内容: {processed}。"
+  },
+  "admin.jobs.result.map-content-sweep": {
+    "defaultMessage": "削除したファイル: {changed}。確認したファイル: {processed}。"
   },
   "admin.jobs.result.inactive-mindmap-migration": {
     "defaultMessage": "アーカイブしたマップ: {changed}、確認したアカウント: {processed}"

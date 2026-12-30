@@ -437,6 +437,18 @@
   "admin.jobs.description.inactive-user-suspension": {
     "defaultMessage": "Tạm ngưng các tài khoản không được sử dụng trong nhiều năm."
   },
+  "admin.jobs.description.map-content-migration": {
+    "defaultMessage": "Đưa vào bucket các bản đồ không ai mở, vì các bản đồ được mở sẽ tự chuyển. Tác vụ sao chép chúng, bản đồ sửa gần đây nhất trước, và cơ sở dữ liệu vẫn giữ bản sao của nó. Hãy chạy thủ công sau khi dọn lịch sử: mỗi lần chạy tối đa 3 giờ và tiếp tục từ chỗ lần trước dừng lại."
+  },
+  "admin.jobs.description.map-content-reconcile": {
+    "defaultMessage": "Tìm các tệp mà một sự cố để lại trong bucket, chẳng hạn máy chủ dừng giữa chừng khi đang lưu: những tệp không bản đồ nào trỏ tới. Mặc định chỉ báo cáo chúng. Tự chạy vào ngày đầu tiên của mỗi tháng."
+  },
+  "admin.jobs.description.map-content-release-database": {
+    "defaultMessage": "Giải phóng dung lượng mà các bản đồ chiếm trong cơ sở dữ liệu, sau khi chúng đã ở trong bucket. Với mỗi bản đồ có tệp trong bucket chứa đúng cùng nội dung, tác vụ làm trống bản sao trong cơ sở dữ liệu. Hãy chạy thủ công sau khi chuyển, và chỉ khi bucket được dùng lâu dài: sau đó các bản đồ này chỉ mở từ bucket."
+  },
+  "admin.jobs.description.map-content-sweep": {
+    "defaultMessage": "Giữ cho bucket không chứa nội dung mà không ai còn dùng, chẳng hạn nội dung của các bản đồ đã xóa. Khi một lần lưu, một lần dọn lịch sử hoặc một lần xóa thay thế một tệp, tác vụ xóa tệp đó sau 15 phút. Tự chạy mỗi 15 phút."
+  },
   "admin.jobs.description.spam-detection": {
     "defaultMessage": "Kiểm tra các sơ đồ công khai chưa được kiểm tra và đánh dấu những sơ đồ là spam."
   },
@@ -461,6 +473,18 @@
   "admin.jobs.name.inactive-user-suspension": {
     "defaultMessage": "Tạm ngưng tài khoản không hoạt động"
   },
+  "admin.jobs.name.map-content-migration": {
+    "defaultMessage": "Chuyển sang bucket các bản đồ không ai mở"
+  },
+  "admin.jobs.name.map-content-reconcile": {
+    "defaultMessage": "Tìm tệp mồ côi trong bucket"
+  },
+  "admin.jobs.name.map-content-release-database": {
+    "defaultMessage": "Xóa bản sao trong cơ sở dữ liệu"
+  },
+  "admin.jobs.name.map-content-sweep": {
+    "defaultMessage": "Dọn tệp không dùng trong bucket"
+  },
   "admin.jobs.name.spam-detection": {
     "defaultMessage": "Phát hiện spam"
   },
@@ -481,6 +505,18 @@
   },
   "admin.jobs.result.inactive-user-suspension": {
     "defaultMessage": "Số tài khoản đã tạm ngưng: {changed}. Số tài khoản đã kiểm tra: {processed}."
+  },
+  "admin.jobs.result.map-content-migration": {
+    "defaultMessage": "Nội dung đã chuyển: {changed}. Bản đồ đã kiểm tra: {processed}."
+  },
+  "admin.jobs.result.map-content-reconcile": {
+    "defaultMessage": "Đã gửi để xóa: {changed}. Tệp trong bucket: {processed}."
+  },
+  "admin.jobs.result.map-content-release-database": {
+    "defaultMessage": "Bản sao đã giải phóng: {changed}. Nội dung đã kiểm tra: {processed}."
+  },
+  "admin.jobs.result.map-content-sweep": {
+    "defaultMessage": "Tệp đã xóa: {changed}. Tệp đã kiểm tra: {processed}."
   },
   "admin.jobs.result.spam-detection": {
     "defaultMessage": "Đã đánh dấu là spam: {changed}. Số sơ đồ đã kiểm tra: {processed}."

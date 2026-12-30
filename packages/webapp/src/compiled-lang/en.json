@@ -1005,6 +1005,30 @@
       "value": "Suspends the accounts not used for years."
     }
   ],
+  "admin.jobs.description.map-content-migration": [
+    {
+      "type": 0,
+      "value": "Brings into the bucket the maps that nobody opens, as the ones people open move by themselves. It copies them, the most recently edited first, and the database keeps its copy. Run it by hand after the history cleanup: each run lasts at most 3 hours and continues where the last one stopped."
+    }
+  ],
+  "admin.jobs.description.map-content-reconcile": [
+    {
+      "type": 0,
+      "value": "Finds the files that a failure left in the bucket, such as a server that stopped in the middle of a save: files that no map points to. By default it only reports them. Runs by itself on the first of each month."
+    }
+  ],
+  "admin.jobs.description.map-content-release-database": [
+    {
+      "type": 0,
+      "value": "Frees the space the maps take in the database, once they are in the bucket. For each map whose bucket file holds exactly the same content, it empties the database copy. Run it by hand after the move, and only once the bucket is there to stay: afterwards those maps open only from the bucket."
+    }
+  ],
+  "admin.jobs.description.map-content-sweep": [
+    {
+      "type": 0,
+      "value": "Keeps the bucket free of contents that nobody uses any more, such as those of deleted maps. When a save, a history cleanup or a deletion replaces a file, it deletes that file 15 minutes later. Runs by itself every 15 minutes."
+    }
+  ],
   "admin.jobs.description.spam-detection": [
     {
       "type": 0,
@@ -1051,6 +1075,30 @@
     {
       "type": 0,
       "value": "Suspension of inactive accounts"
+    }
+  ],
+  "admin.jobs.name.map-content-migration": [
+    {
+      "type": 0,
+      "value": "Move of unopened maps to the bucket"
+    }
+  ],
+  "admin.jobs.name.map-content-reconcile": [
+    {
+      "type": 0,
+      "value": "Check for orphan files in the bucket"
+    }
+  ],
+  "admin.jobs.name.map-content-release-database": [
+    {
+      "type": 0,
+      "value": "Removal of the database copies"
+    }
+  ],
+  "admin.jobs.name.map-content-sweep": [
+    {
+      "type": 0,
+      "value": "Cleanup of unused bucket files"
     }
   ],
   "admin.jobs.name.spam-detection": [
@@ -1121,6 +1169,94 @@
     {
       "type": 0,
       "value": ". Accounts checked: "
+    },
+    {
+      "type": 1,
+      "value": "processed"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "admin.jobs.result.map-content-migration": [
+    {
+      "type": 0,
+      "value": "Contents moved: "
+    },
+    {
+      "type": 1,
+      "value": "changed"
+    },
+    {
+      "type": 0,
+      "value": ". Maps checked: "
+    },
+    {
+      "type": 1,
+      "value": "processed"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "admin.jobs.result.map-content-reconcile": [
+    {
+      "type": 0,
+      "value": "Sent for deletion: "
+    },
+    {
+      "type": 1,
+      "value": "changed"
+    },
+    {
+      "type": 0,
+      "value": ". Files in the bucket: "
+    },
+    {
+      "type": 1,
+      "value": "processed"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "admin.jobs.result.map-content-release-database": [
+    {
+      "type": 0,
+      "value": "Copies released: "
+    },
+    {
+      "type": 1,
+      "value": "changed"
+    },
+    {
+      "type": 0,
+      "value": ". Contents checked: "
+    },
+    {
+      "type": 1,
+      "value": "processed"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "admin.jobs.result.map-content-sweep": [
+    {
+      "type": 0,
+      "value": "Files deleted: "
+    },
+    {
+      "type": 1,
+      "value": "changed"
+    },
+    {
+      "type": 0,
+      "value": ". Files checked: "
     },
     {
       "type": 1,

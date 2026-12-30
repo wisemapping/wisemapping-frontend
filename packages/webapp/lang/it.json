@@ -1133,6 +1133,18 @@
   "admin.jobs.name.inactive-user-suspension": {
     "defaultMessage": "Sospensione degli account inattivi"
   },
+  "admin.jobs.name.map-content-migration": {
+    "defaultMessage": "Spostamento nel bucket delle mappe che nessuno apre"
+  },
+  "admin.jobs.name.map-content-reconcile": {
+    "defaultMessage": "Ricerca di file orfani nel bucket"
+  },
+  "admin.jobs.name.map-content-release-database": {
+    "defaultMessage": "Rimozione delle copie del database"
+  },
+  "admin.jobs.name.map-content-sweep": {
+    "defaultMessage": "Pulizia dei file inutilizzati del bucket"
+  },
   "admin.jobs.name.inactive-mindmap-migration": {
     "defaultMessage": "Archiviazione delle mappe inattive"
   },
@@ -1148,6 +1160,18 @@
   "admin.jobs.description.inactive-user-suspension": {
     "defaultMessage": "Sospende gli account non usati da anni."
   },
+  "admin.jobs.description.map-content-migration": {
+    "defaultMessage": "Porta nel bucket le mappe che nessuno apre, perché quelle aperte si spostano da sole. Le copia, prima le modificate più di recente, e il database conserva la sua copia. Avvialo a mano dopo la pulizia della cronologia: ogni esecuzione dura al massimo 3 ore e riprende da dove si è fermata la precedente."
+  },
+  "admin.jobs.description.map-content-reconcile": {
+    "defaultMessage": "Trova i file che un guasto ha lasciato nel bucket, per esempio un server fermatosi a metà di un salvataggio: file a cui nessuna mappa rimanda. Per impostazione predefinita si limita a segnalarli. Viene eseguito da solo il primo di ogni mese."
+  },
+  "admin.jobs.description.map-content-release-database": {
+    "defaultMessage": "Libera lo spazio che le mappe occupano nel database, una volta che sono nel bucket. Per ogni mappa il cui file nel bucket ha esattamente lo stesso contenuto, svuota la copia del database. Avvialo a mano dopo lo spostamento, e solo quando il bucket è lì per restare: dopo, quelle mappe si aprono solo dal bucket."
+  },
+  "admin.jobs.description.map-content-sweep": {
+    "defaultMessage": "Mantiene il bucket libero da contenuti che nessuno usa più, come quelli delle mappe eliminate. Quando un salvataggio, una pulizia della cronologia o un’eliminazione sostituisce un file, elimina quel file 15 minuti dopo. Viene eseguito da solo ogni 15 minuti."
+  },
   "admin.jobs.description.inactive-mindmap-migration": {
     "defaultMessage": "Sposta nell’archivio le mappe degli account sospesi per inattività."
   },
@@ -1162,6 +1186,18 @@
   },
   "admin.jobs.result.inactive-user-suspension": {
     "defaultMessage": "Account sospesi: {changed}. Account controllati: {processed}."
+  },
+  "admin.jobs.result.map-content-migration": {
+    "defaultMessage": "Contenuti spostati: {changed}. Mappe controllate: {processed}."
+  },
+  "admin.jobs.result.map-content-reconcile": {
+    "defaultMessage": "Inviati all’eliminazione: {changed}. File nel bucket: {processed}."
+  },
+  "admin.jobs.result.map-content-release-database": {
+    "defaultMessage": "Copie rilasciate: {changed}. Contenuti controllati: {processed}."
+  },
+  "admin.jobs.result.map-content-sweep": {
+    "defaultMessage": "File eliminati: {changed}. File controllati: {processed}."
   },
   "admin.jobs.result.inactive-mindmap-migration": {
     "defaultMessage": "Mappe archiviate: {changed}. Account controllati: {processed}."

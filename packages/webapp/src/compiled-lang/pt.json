@@ -1005,6 +1005,30 @@
       "value": "Suspende as contas não usadas há anos."
     }
   ],
+  "admin.jobs.description.map-content-migration": [
+    {
+      "type": 0,
+      "value": "Leva para o bucket os mapas que ninguém abre, já que os que são abertos se movem sozinhos. Ele os copia, primeiro os editados mais recentemente, e o banco de dados mantém sua cópia. Execute-o manualmente depois da limpeza do histórico: cada execução dura no máximo 3 horas e continua de onde a anterior parou."
+    }
+  ],
+  "admin.jobs.description.map-content-reconcile": [
+    {
+      "type": 0,
+      "value": "Encontra os arquivos que uma falha deixou no bucket, como um servidor que parou no meio de um salvamento: arquivos para os quais nenhum mapa aponta. Por padrão, apenas os relata. É executado sozinho no primeiro dia de cada mês."
+    }
+  ],
+  "admin.jobs.description.map-content-release-database": [
+    {
+      "type": 0,
+      "value": "Libera o espaço que os mapas ocupam no banco de dados, depois que estão no bucket. Para cada mapa cujo arquivo no bucket tem exatamente o mesmo conteúdo, esvazia a cópia do banco de dados. Execute-o manualmente depois da transferência, e só quando o bucket veio para ficar: depois disso, esses mapas abrem apenas a partir do bucket."
+    }
+  ],
+  "admin.jobs.description.map-content-sweep": [
+    {
+      "type": 0,
+      "value": "Mantém o bucket livre de conteúdos que ninguém mais usa, como os de mapas excluídos. Quando um salvamento, uma limpeza do histórico ou uma exclusão substitui um arquivo, ele exclui esse arquivo 15 minutos depois. É executado sozinho a cada 15 minutos."
+    }
+  ],
   "admin.jobs.description.spam-detection": [
     {
       "type": 0,
@@ -1051,6 +1075,30 @@
     {
       "type": 0,
       "value": "Suspensão de contas inativas"
+    }
+  ],
+  "admin.jobs.name.map-content-migration": [
+    {
+      "type": 0,
+      "value": "Transferência para o bucket dos mapas que ninguém abre"
+    }
+  ],
+  "admin.jobs.name.map-content-reconcile": [
+    {
+      "type": 0,
+      "value": "Busca de arquivos órfãos no bucket"
+    }
+  ],
+  "admin.jobs.name.map-content-release-database": [
+    {
+      "type": 0,
+      "value": "Remoção das cópias do banco de dados"
+    }
+  ],
+  "admin.jobs.name.map-content-sweep": [
+    {
+      "type": 0,
+      "value": "Limpeza dos arquivos sem uso do bucket"
     }
   ],
   "admin.jobs.name.spam-detection": [
@@ -1121,6 +1169,94 @@
     {
       "type": 0,
       "value": ". Contas verificadas: "
+    },
+    {
+      "type": 1,
+      "value": "processed"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "admin.jobs.result.map-content-migration": [
+    {
+      "type": 0,
+      "value": "Conteúdos transferidos: "
+    },
+    {
+      "type": 1,
+      "value": "changed"
+    },
+    {
+      "type": 0,
+      "value": ". Mapas verificados: "
+    },
+    {
+      "type": 1,
+      "value": "processed"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "admin.jobs.result.map-content-reconcile": [
+    {
+      "type": 0,
+      "value": "Enviados para exclusão: "
+    },
+    {
+      "type": 1,
+      "value": "changed"
+    },
+    {
+      "type": 0,
+      "value": ". Arquivos no bucket: "
+    },
+    {
+      "type": 1,
+      "value": "processed"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "admin.jobs.result.map-content-release-database": [
+    {
+      "type": 0,
+      "value": "Cópias liberadas: "
+    },
+    {
+      "type": 1,
+      "value": "changed"
+    },
+    {
+      "type": 0,
+      "value": ". Conteúdos verificados: "
+    },
+    {
+      "type": 1,
+      "value": "processed"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "admin.jobs.result.map-content-sweep": [
+    {
+      "type": 0,
+      "value": "Arquivos apagados: "
+    },
+    {
+      "type": 1,
+      "value": "changed"
+    },
+    {
+      "type": 0,
+      "value": ". Arquivos verificados: "
     },
     {
       "type": 1,

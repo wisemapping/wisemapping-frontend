@@ -986,6 +986,30 @@
       "value": "何年も使われていないアカウントを停止します。"
     }
   ],
+  "admin.jobs.description.map-content-migration": [
+    {
+      "type": 0,
+      "value": "誰も開かないマップをバケットに移します。開かれたマップは自動で移動します。最近編集されたものから順にコピーし、データベースにもコピーが残ります。履歴の整理の後に手動で実行してください。1 回の実行は最長 3 時間で、前回止まったところから続行します。"
+    }
+  ],
+  "admin.jobs.description.map-content-reconcile": [
+    {
+      "type": 0,
+      "value": "障害によってバケットに残ったファイル（保存の途中でサーバーが停止した場合など）、つまりどのマップからも参照されていないファイルを見つけます。既定では報告するだけです。毎月 1 日に自動で実行されます。"
+    }
+  ],
+  "admin.jobs.description.map-content-release-database": [
+    {
+      "type": 0,
+      "value": "マップがバケットに移った後、データベースでマップが占める容量を解放します。バケットのファイルがまったく同じ内容を持つマップごとに、データベースのコピーを空にします。移動の後、バケットを今後も使い続けると決めてから手動で実行してください。実行後、それらのマップはバケットからのみ開かれます。"
+    }
+  ],
+  "admin.jobs.description.map-content-sweep": [
+    {
+      "type": 0,
+      "value": "誰も使わなくなった内容（削除されたマップの内容など）をバケットに残さないためのジョブです。保存、履歴の整理、削除によってファイルが置き換えられると、その 15 分後にそのファイルを削除します。15 分ごとに自動で実行されます。"
+    }
+  ],
   "admin.jobs.description.spam-detection": [
     {
       "type": 0,
@@ -1032,6 +1056,30 @@
     {
       "type": 0,
       "value": "非アクティブなアカウントの停止"
+    }
+  ],
+  "admin.jobs.name.map-content-migration": [
+    {
+      "type": 0,
+      "value": "誰も開かないマップのバケットへの移動"
+    }
+  ],
+  "admin.jobs.name.map-content-reconcile": [
+    {
+      "type": 0,
+      "value": "バケット内の孤立ファイルの確認"
+    }
+  ],
+  "admin.jobs.name.map-content-release-database": [
+    {
+      "type": 0,
+      "value": "データベースのコピーの削除"
+    }
+  ],
+  "admin.jobs.name.map-content-sweep": [
+    {
+      "type": 0,
+      "value": "バケットの未使用ファイルの削除"
     }
   ],
   "admin.jobs.name.spam-detection": [
@@ -1102,6 +1150,94 @@
     {
       "type": 1,
       "value": "processed"
+    }
+  ],
+  "admin.jobs.result.map-content-migration": [
+    {
+      "type": 0,
+      "value": "移動した内容: "
+    },
+    {
+      "type": 1,
+      "value": "changed"
+    },
+    {
+      "type": 0,
+      "value": "。確認したマップ: "
+    },
+    {
+      "type": 1,
+      "value": "processed"
+    },
+    {
+      "type": 0,
+      "value": "。"
+    }
+  ],
+  "admin.jobs.result.map-content-reconcile": [
+    {
+      "type": 0,
+      "value": "削除に回したもの: "
+    },
+    {
+      "type": 1,
+      "value": "changed"
+    },
+    {
+      "type": 0,
+      "value": "。バケット内のファイル: "
+    },
+    {
+      "type": 1,
+      "value": "processed"
+    },
+    {
+      "type": 0,
+      "value": "。"
+    }
+  ],
+  "admin.jobs.result.map-content-release-database": [
+    {
+      "type": 0,
+      "value": "解放したコピー: "
+    },
+    {
+      "type": 1,
+      "value": "changed"
+    },
+    {
+      "type": 0,
+      "value": "。確認した内容: "
+    },
+    {
+      "type": 1,
+      "value": "processed"
+    },
+    {
+      "type": 0,
+      "value": "。"
+    }
+  ],
+  "admin.jobs.result.map-content-sweep": [
+    {
+      "type": 0,
+      "value": "削除したファイル: "
+    },
+    {
+      "type": 1,
+      "value": "changed"
+    },
+    {
+      "type": 0,
+      "value": "。確認したファイル: "
+    },
+    {
+      "type": 1,
+      "value": "processed"
+    },
+    {
+      "type": 0,
+      "value": "。"
     }
   ],
   "admin.jobs.result.spam-detection": [

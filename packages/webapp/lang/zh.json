@@ -1133,6 +1133,18 @@
   "admin.jobs.name.inactive-user-suspension": {
     "defaultMessage": "停用不活跃账户"
   },
+  "admin.jobs.name.map-content-migration": {
+    "defaultMessage": "將無人開啟的導圖移至存儲桶"
+  },
+  "admin.jobs.name.map-content-reconcile": {
+    "defaultMessage": "檢查存儲桶中的孤立檔案"
+  },
+  "admin.jobs.name.map-content-release-database": {
+    "defaultMessage": "刪除資料庫中的副本"
+  },
+  "admin.jobs.name.map-content-sweep": {
+    "defaultMessage": "清理存儲桶中未使用的檔案"
+  },
   "admin.jobs.name.inactive-mindmap-migration": {
     "defaultMessage": "归档不活跃的脑图"
   },
@@ -1148,6 +1160,18 @@
   "admin.jobs.description.inactive-user-suspension": {
     "defaultMessage": "停用多年未使用的账户。"
   },
+  "admin.jobs.description.map-content-migration": {
+    "defaultMessage": "把無人開啟的導圖移入存儲桶，因為被開啟的導圖會自動遷移。它會複製這些導圖，最近編輯的優先，資料庫保留其副本。請在歷史清理之後手動執行：每次執行最長 3 小時，並從上次停止的地方繼續。"
+  },
+  "admin.jobs.description.map-content-reconcile": {
+    "defaultMessage": "尋找因故障而留在存儲桶中的檔案，例如伺服器在儲存過程中停止：沒有任何導圖指向的檔案。預設只回報，不刪除。每月 1 日自動執行。"
+  },
+  "admin.jobs.description.map-content-release-database": {
+    "defaultMessage": "導圖進入存儲桶後，釋放它們在資料庫中佔用的空間。對於存儲桶中檔案內容完全相同的每個導圖，它會清空資料庫中的副本。請在遷移之後手動執行，並且僅在確定長期使用存儲桶時執行：之後這些導圖只能從存儲桶開啟。"
+  },
+  "admin.jobs.description.map-content-sweep": {
+    "defaultMessage": "讓存儲桶中不保留無人再使用的內容，例如已刪除導圖的內容。當儲存、歷史清理或刪除取代了某個檔案時，它會在 15 分鐘後刪除該檔案。每 15 分鐘自動執行一次。"
+  },
   "admin.jobs.description.inactive-mindmap-migration": {
     "defaultMessage": "将因不活跃而停用的账户的脑图移至归档。"
   },
@@ -1162,6 +1186,18 @@
   },
   "admin.jobs.result.inactive-user-suspension": {
     "defaultMessage": "已停用账户：{changed}。已检查账户：{processed}。"
+  },
+  "admin.jobs.result.map-content-migration": {
+    "defaultMessage": "已移動內容：{changed}。已檢查導圖：{processed}。"
+  },
+  "admin.jobs.result.map-content-reconcile": {
+    "defaultMessage": "已送去刪除：{changed}。存儲桶中的檔案：{processed}。"
+  },
+  "admin.jobs.result.map-content-release-database": {
+    "defaultMessage": "已釋放副本：{changed}。已檢查內容：{processed}。"
+  },
+  "admin.jobs.result.map-content-sweep": {
+    "defaultMessage": "已刪除檔案：{changed}。已檢查檔案：{processed}。"
   },
   "admin.jobs.result.inactive-mindmap-migration": {
     "defaultMessage": "已归档脑图：{changed}。已检查账户：{processed}。"
