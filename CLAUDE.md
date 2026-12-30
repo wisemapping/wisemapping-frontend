@@ -71,7 +71,9 @@ Both registries are `Record`s keyed by the layout type or orientation, so a layo
 
 ## The preview of a map (mindplot)
 
-`createMapPreview(xml, options)` (`packages/mindplot/src/components/preview/mapPreview.ts`) gives a small, simplified SVG of a map from its XML, without a canvas. Import it by path, not from the barrel, and show the SVG in an `<img>`. A map that is too big, or that can not be read, comes back as `skipped`.
+`createMapPreview(xml, options)` (`packages/mindplot/src/components/preview/mapPreview.ts`) gives a small, simplified SVG of a map from its XML, without a canvas. Outside the editor, import it by path and not from the barrel, and show the SVG in an `<img>`. A map that is too big, or that can not be read, comes back as `skipped`.
+
+The box of a link to a map (the tooltip of its icon, in `WidgetBuilder`, and the link panel of the editor) shows it. The host gives the XML with `fetchLinkedMap`, from `GET /maps/{id}/document/preview`: the same format without what is not drawn, which the API removes in `MapPreviewDocument.java`. When the preview starts to draw something else, or deeper than two levels, keep it there too and release the API first.
 
 It only owns the size of the text and how the SVG is written. The loader, the themes, the layout and the geometry of the lines are those of the editor, so they take what they need of a topic as a narrow type (`StyledTopic`, `ConnectedTopic`) and not as `Topic`, and what both draw lives in modules without the canvas (`LineType`, `connectionWidth`, `topicBox`, `shape/shapeArc`, `layout/layoutInput`). `test/unit/preview/preview-matches-editor.test.ts` puts the same maps through both, and `preview-imports.test.ts` fails when the preview reaches the canvas.
 

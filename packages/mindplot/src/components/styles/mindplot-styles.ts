@@ -148,6 +148,17 @@ const mindplotStyles: string = `
     overflow: hidden;
 }
 
+.mindplot-svg-tooltip-content-map img {
+    display: block;
+    width: 320px;
+    height: 160px;
+    max-width: 100%;
+    object-fit: contain;
+    box-sizing: border-box;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+}
+
 .mindplot-svg-tooltip-content-link::before {
     content: '';
     position: absolute;

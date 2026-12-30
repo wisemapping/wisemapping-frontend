@@ -1141,6 +1141,12 @@
       "value": "نوع الرابط"
     }
   ],
+  "link.map-preview": [
+    {
+      "type": 0,
+      "value": "معاينة الخريطة الذهنية المرتبطة"
+    }
+  ],
   "link.maps-failed": [
     {
       "type": 0,

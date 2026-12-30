@@ -31,3 +31,9 @@ export type MapLinks = {
   /** The user's maps, in the order they are offered. */
   fetchMaps: () => Promise<LinkableMap[]>;
 };
+
+/**
+ * Gives the XML of another map of this server, for the preview of a link to it: whole, or with only what is
+ * drawn. Undefined when it has no preview; it rejects when the map can not be read by this person.
+ */
+export type FetchLinkedMap = (mapId: string) => Promise<string | undefined>;

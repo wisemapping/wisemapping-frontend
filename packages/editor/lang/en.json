@@ -473,6 +473,9 @@
   "link.kinds": {
     "defaultMessage": "What to link to"
   },
+  "link.map-preview": {
+    "defaultMessage": "Preview of the linked mind map"
+  },
   "link.maps-failed": {
     "defaultMessage": "Your mind maps could not be loaded. Try again later."
   },

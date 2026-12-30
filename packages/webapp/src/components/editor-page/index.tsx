@@ -34,7 +34,7 @@ import { useFetchAccount } from '../../classes/middleware';
 import { trackPageView } from '../../utils/analytics';
 import { getMapNodeDeepLink } from '../../utils/map-urls';
 import { useTheme as useMuiTheme } from '@mui/material/styles';
-import { buildMapLinks } from '../../classes/map-links';
+import { buildMapLinks, fetchLinkedMap } from '../../classes/map-links';
 import MapInfoImpl from '../../classes/editor-map-info';
 import AppConfig from '../../classes/app-config';
 import exampleMap from '../../classes/client/mock-client/example-map.wxml';
@@ -373,6 +373,10 @@ const LoadedEditorPage = ({
         collaboration={shared?.collaboration}
         getDeepLink={getDeepLink}
         mapLinks={mapLinks}
+        // The try page asks nothing of the API.
+        fetchLinkedMap={
+          AppConfig.isRestClient() && editorMode !== 'showcase' ? fetchLinkedMap : undefined
+        }
         showTour={showTour}
         onTourEnd={handleTourEnd}
         accountConfiguration={

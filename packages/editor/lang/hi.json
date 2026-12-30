@@ -1135,5 +1135,8 @@
   },
   "touch.move-down": {
     "defaultMessage": "नीचे ले जाएँ"
+  },
+  "link.map-preview": {
+    "defaultMessage": "लिंक किए गए माइंड मैप का पूर्वावलोकन"
   }
 }

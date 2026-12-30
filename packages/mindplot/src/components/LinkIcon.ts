@@ -63,7 +63,8 @@ class LinkIcon extends ImageIcon {
     }
 
     const wm = designer.getWidgetManager();
-    wm.createTooltipForLink(this._topic, this._linksModel, this);
+    // Whoever only views the map has nothing to edit: a click shows where the link goes.
+    wm.createTooltipForLink(this._topic, this._linksModel, this, this._readOnly);
 
     if (!this._readOnly) {
       this.getElement().addEvent('click', (evt) => {

@@ -19,7 +19,7 @@ import { createRoot } from 'react-dom/client';
 import { LocalStorageManager, Designer } from '@wisemapping/mindplot';
 import MapInfoImpl from './MapInfoImpl';
 import Editor, { EditorOptions, useEditor } from '../../../../src';
-import type { MapLinks } from '../../../../src';
+import type { FetchLinkedMap, MapLinks } from '../../../../src';
 import { createMockThemeVariantStorage } from './MockThemeVariantStorage';
 
 const initialization = (designer: Designer) => {
@@ -60,6 +60,12 @@ const mapLinks: MapLinks | undefined = new URLSearchParams(window.location.searc
     }
   : undefined;
 
+// Any map linked to is one of the samples, but one that can not be read.
+const fetchLinkedMap: FetchLinkedMap = async (mapId) => {
+  if (mapId === '404') throw new Error('Not found');
+  return (await fetch('/map-render/samples/welcome-prism.wxml')).text();
+};
+
 const themeVariantStorage = createMockThemeVariantStorage();
 
 const Playground = () => {
@@ -76,6 +82,7 @@ const Playground = () => {
       onLoad={initialization}
       themeVariantStorage={themeVariantStorage}
       mapLinks={mapLinks}
+      fetchLinkedMap={mapLinks && fetchLinkedMap}
     />
   );
 };

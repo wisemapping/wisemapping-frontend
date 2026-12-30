@@ -1135,5 +1135,8 @@
   },
   "touch.move-down": {
     "defaultMessage": "Переместить вниз"
+  },
+  "link.map-preview": {
+    "defaultMessage": "Предпросмотр связанной интеллект-карты"
   }
 }
