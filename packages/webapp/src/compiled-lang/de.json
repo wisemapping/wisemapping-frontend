@@ -2275,6 +2275,50 @@
       "value": "XML anzeigen"
     }
   ],
+  "app-login.continue": [
+    {
+      "type": 0,
+      "value": "In der App fortfahren"
+    }
+  ],
+  "app-login.description": [
+    {
+      "type": 0,
+      "value": "Die WiseMapping-App auf diesem Gerät wird als "
+    },
+    {
+      "type": 1,
+      "value": "email"
+    },
+    {
+      "type": 0,
+      "value": " angemeldet. Fahre nur fort, wenn du dies in der App gestartet hast."
+    }
+  ],
+  "app-login.done": [
+    {
+      "type": 0,
+      "value": "Du kannst diese Seite schließen und zur App zurückkehren."
+    }
+  ],
+  "app-login.invalid": [
+    {
+      "type": 0,
+      "value": "Diese Anmeldung ist nicht gültig. Bitte starte sie erneut in der WiseMapping-App."
+    }
+  ],
+  "app-login.page-title": [
+    {
+      "type": 0,
+      "value": "Bei der App anmelden | WiseMapping"
+    }
+  ],
+  "app-login.title": [
+    {
+      "type": 0,
+      "value": "Bei der App anmelden"
+    }
+  ],
   "changepwd.confirm-password": [
     {
       "type": 0,

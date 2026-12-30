@@ -271,7 +271,7 @@ const ActionConfigByRenderMode: Record<ActionType, CapabilitySupport> = {
   presentation: {},
   layout: {
     desktop: {
-      hidden: ['showcase', 'viewonly-public', 'viewonly-private', 'edition-viewer', 'desktop'],
+      hidden: ['showcase', 'viewonly-public', 'viewonly-private', 'edition-viewer'],
     },
   },
 };

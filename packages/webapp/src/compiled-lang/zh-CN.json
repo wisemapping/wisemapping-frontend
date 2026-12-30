@@ -2237,6 +2237,50 @@
       "value": "查看 XML"
     }
   ],
+  "app-login.continue": [
+    {
+      "type": 0,
+      "value": "在应用中继续"
+    }
+  ],
+  "app-login.description": [
+    {
+      "type": 0,
+      "value": "此设备上的 WiseMapping 应用将以 "
+    },
+    {
+      "type": 1,
+      "value": "email"
+    },
+    {
+      "type": 0,
+      "value": " 登录。仅当您从应用中发起时才继续。"
+    }
+  ],
+  "app-login.done": [
+    {
+      "type": 0,
+      "value": "您可以关闭此页面并返回应用。"
+    }
+  ],
+  "app-login.invalid": [
+    {
+      "type": 0,
+      "value": "此登录无效。请从 WiseMapping 应用重新开始。"
+    }
+  ],
+  "app-login.page-title": [
+    {
+      "type": 0,
+      "value": "登录应用 | WiseMapping"
+    }
+  ],
+  "app-login.title": [
+    {
+      "type": 0,
+      "value": "登录应用"
+    }
+  ],
   "changepwd.confirm-password": [
     {
       "type": 0,

@@ -2237,6 +2237,50 @@
       "value": "Xem XML"
     }
   ],
+  "app-login.continue": [
+    {
+      "type": 0,
+      "value": "Tiếp tục trong ứng dụng"
+    }
+  ],
+  "app-login.description": [
+    {
+      "type": 0,
+      "value": "Ứng dụng WiseMapping trên thiết bị này sẽ đăng nhập với "
+    },
+    {
+      "type": 1,
+      "value": "email"
+    },
+    {
+      "type": 0,
+      "value": ". Chỉ tiếp tục nếu bạn đã bắt đầu từ ứng dụng."
+    }
+  ],
+  "app-login.done": [
+    {
+      "type": 0,
+      "value": "Bạn có thể đóng trang này và quay lại ứng dụng."
+    }
+  ],
+  "app-login.invalid": [
+    {
+      "type": 0,
+      "value": "Lần đăng nhập này không hợp lệ. Vui lòng bắt đầu lại từ ứng dụng WiseMapping."
+    }
+  ],
+  "app-login.page-title": [
+    {
+      "type": 0,
+      "value": "Đăng nhập vào ứng dụng | WiseMapping"
+    }
+  ],
+  "app-login.title": [
+    {
+      "type": 0,
+      "value": "Đăng nhập vào ứng dụng"
+    }
+  ],
   "changepwd.confirm-password": [
     {
       "type": 0,

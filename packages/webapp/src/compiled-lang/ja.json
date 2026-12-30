@@ -2221,6 +2221,50 @@
       "value": "XMLを表示"
     }
   ],
+  "app-login.continue": [
+    {
+      "type": 0,
+      "value": "アプリで続ける"
+    }
+  ],
+  "app-login.description": [
+    {
+      "type": 0,
+      "value": "このデバイスの WiseMapping アプリに "
+    },
+    {
+      "type": 1,
+      "value": "email"
+    },
+    {
+      "type": 0,
+      "value": " としてサインインします。アプリから始めた場合のみ続けてください。"
+    }
+  ],
+  "app-login.done": [
+    {
+      "type": 0,
+      "value": "このページを閉じてアプリに戻れます。"
+    }
+  ],
+  "app-login.invalid": [
+    {
+      "type": 0,
+      "value": "このサインインは無効です。WiseMapping アプリからもう一度始めてください。"
+    }
+  ],
+  "app-login.page-title": [
+    {
+      "type": 0,
+      "value": "アプリにサインイン | WiseMapping"
+    }
+  ],
+  "app-login.title": [
+    {
+      "type": 0,
+      "value": "アプリにサインイン"
+    }
+  ],
   "changepwd.confirm-password": [
     {
       "type": 0,

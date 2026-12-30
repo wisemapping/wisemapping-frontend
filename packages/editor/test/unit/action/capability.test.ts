@@ -236,7 +236,7 @@ describe('Capability.isHidden', () => {
         'edition-viewer',
         'edition-editor',
       ],
-      layout: ['showcase', 'viewonly-public', 'viewonly-private', 'edition-viewer', 'desktop'],
+      layout: ['showcase', 'viewonly-public', 'viewonly-private', 'edition-viewer'],
     };
 
     const HIDDEN_MOBILE_EXTRA: Partial<Record<ActionType, EditorRenderMode[]>> = {

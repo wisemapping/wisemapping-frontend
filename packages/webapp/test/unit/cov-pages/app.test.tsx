@@ -47,6 +47,7 @@ jest.mock('../../../src/components/registration-success-page', () =>
   mockStub('registration-success-page'),
 );
 jest.mock('../../../src/components/activation-page', () => mockStub('activation-page'));
+jest.mock('../../../src/components/app-login-page', () => mockStub('app-login-page'));
 jest.mock('../../../src/components/oauth-callback', () => mockStub('oauth-callback-page'));
 jest.mock('../../../src/components/error-page', () => mockStub('error-page'));
 jest.mock('../../../src/components/loading-fallback', () => mockStub('loading-fallback'));
@@ -200,6 +201,7 @@ describe('App', () => {
     ['/c/registration-google', 'oauth-callback-page'],
     ['/c/registration-facebook', 'oauth-callback-page'],
     ['/c/oauth-callback', 'oauth-callback-page'],
+    ['/c/app-login', 'app-login-page'],
     ['/c/registration-success', 'registration-success-page'],
     ['/c/activation', 'activation-page'],
     ['/c/no-such-page', 'error-page'],

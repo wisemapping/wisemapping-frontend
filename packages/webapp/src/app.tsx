@@ -42,6 +42,7 @@ import RegistrationSuccessPage from './components/registration-success-page';
 import ActivationPage from './components/activation-page';
 import { ThemeProvider } from '@emotion/react';
 import { AppThemeProvider, useTheme } from './contexts/ThemeContext';
+import AppLoginPage from './components/app-login-page';
 import OAuthCallbackPage from './components/oauth-callback';
 import ErrorPage from './components/error-page';
 import LoadingFallback from './components/loading-fallback';
@@ -165,6 +166,8 @@ const buildRouter = () =>
           {createRegistrationRoutes()}
           {/* OAuth sign-in comes back here whether or not registration is open. */}
           <Route path="/c/oauth-callback" element={<OAuthCallbackPage />} />
+          {/* Where the desktop and mobile app sends the user to sign in with the browser. */}
+          <Route path="/c/app-login" element={<AppLoginPage />} />
           <Route path="/c/registration-google" element={<OAuthCallbackPage />} />
           <Route path="/c/registration-facebook" element={<OAuthCallbackPage />} />
           <Route path="/:locale/c/registration" element={<RegistationPage />} />

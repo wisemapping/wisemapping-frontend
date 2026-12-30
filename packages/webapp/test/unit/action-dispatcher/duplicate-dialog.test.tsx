@@ -107,6 +107,17 @@ describe('DuplicateDialog', () => {
     );
   });
 
+  test('keeps what was typed when the map is fetched again, and takes the rest from it', async () => {
+    renderDialog('101');
+    const title = await screen.findByDisplayValue('Copy of Original Mindmap');
+    const data = { ...map, title: 'Renamed Meanwhile', description: 'Newer Description' };
+    mockUseFetchMapById.mockReturnValue({ isLoading: false, error: undefined, data });
+    fireEvent.change(title, { target: { value: 'My Own Name' } });
+
+    expect(await screen.findByDisplayValue('Newer Description')).toBeDefined();
+    expect(screen.getByDisplayValue('My Own Name')).toBeDefined();
+  });
+
   test('takes 200 characters typed in one burst', async () => {
     renderDialog('101');
     const title = (await screen.findByDisplayValue('Copy of Original Mindmap')) as HTMLInputElement;

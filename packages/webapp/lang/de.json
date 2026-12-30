@@ -1954,5 +1954,23 @@
   },
   "welcome-map.history": {
     "defaultMessage": "Kehre zu einer früheren Version zurück"
+  },
+  "app-login.page-title": {
+    "defaultMessage": "Bei der App anmelden | WiseMapping"
+  },
+  "app-login.title": {
+    "defaultMessage": "Bei der App anmelden"
+  },
+  "app-login.invalid": {
+    "defaultMessage": "Diese Anmeldung ist nicht gültig. Bitte starte sie erneut in der WiseMapping-App."
+  },
+  "app-login.description": {
+    "defaultMessage": "Die WiseMapping-App auf diesem Gerät wird als {email} angemeldet. Fahre nur fort, wenn du dies in der App gestartet hast."
+  },
+  "app-login.continue": {
+    "defaultMessage": "In der App fortfahren"
+  },
+  "app-login.done": {
+    "defaultMessage": "Du kannst diese Seite schließen und zur App zurückkehren."
   }
 }

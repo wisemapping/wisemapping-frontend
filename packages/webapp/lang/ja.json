@@ -1954,5 +1954,23 @@
   },
   "welcome-map.history": {
     "defaultMessage": "以前のバージョンに戻す"
+  },
+  "app-login.page-title": {
+    "defaultMessage": "アプリにサインイン | WiseMapping"
+  },
+  "app-login.title": {
+    "defaultMessage": "アプリにサインイン"
+  },
+  "app-login.invalid": {
+    "defaultMessage": "このサインインは無効です。WiseMapping アプリからもう一度始めてください。"
+  },
+  "app-login.description": {
+    "defaultMessage": "このデバイスの WiseMapping アプリに {email} としてサインインします。アプリから始めた場合のみ続けてください。"
+  },
+  "app-login.continue": {
+    "defaultMessage": "アプリで続ける"
+  },
+  "app-login.done": {
+    "defaultMessage": "このページを閉じてアプリに戻れます。"
   }
 }
