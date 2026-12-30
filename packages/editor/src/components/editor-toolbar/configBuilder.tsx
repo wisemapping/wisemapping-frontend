@@ -280,18 +280,22 @@ export function buildEditorPanelConfig(
   model: Editor,
   intl: IntlShape,
   selection: SelectionSnapshot,
-): ActionConfig[] {
+): (ActionConfig | undefined)[] {
   const configs = buildPanelConfigs(model, intl, selection);
+  // In groups: how a topic looks, what it holds, the relationships, and the map.
   return [
     configs.styleConfiguration,
     configs.fontFormatToolbarConfiguration,
+    undefined,
     configs.editIconConfiguration,
     configs.editTopicImageConfiguration,
     configs.editTaskConfiguration,
     configs.editNoteConfiguration,
     configs.editLinkUrlConfiguration,
+    undefined,
     configs.addRelationConfiguration,
     configs.relationshipStyleConfiguration,
+    undefined,
     configs.editCanvasStyleConfiguration,
   ];
 }

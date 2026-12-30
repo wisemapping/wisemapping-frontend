@@ -149,11 +149,11 @@ const createModel = (
   return { model, designer, state, fire };
 };
 
-const entry = (config: ActionConfig[], tooltip: string): ActionConfig =>
-  config.find((c) => c.tooltip?.startsWith(tooltip))!;
+const entry = (config: (ActionConfig | undefined)[], tooltip: string): ActionConfig =>
+  config.find((c) => c?.tooltip?.startsWith(tooltip))!;
 
 type PaneProps = Record<string, unknown> & { closeModal?: () => void };
-const pane = (config: ActionConfig[], tooltip: string, close: () => void) =>
+const pane = (config: (ActionConfig | undefined)[], tooltip: string, close: () => void) =>
   entry(config, tooltip).options![0]!.render!(close) as ReactElement<PaneProps>;
 
 const value = (model: unknown) => (model as NodeProperty<unknown>).getValue();

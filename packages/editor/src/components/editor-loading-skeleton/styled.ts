@@ -19,6 +19,7 @@
 import { styled } from '@mui/material/styles';
 import Skeleton from '@mui/material/Skeleton';
 import { EDITOR_LAYOUT, EDITOR_Z_INDEX } from '../../theme/layout';
+import { floatingSurface } from '../../theme/surface';
 
 export const LoadingContainer = styled('div')(({ theme }) => ({
   position: 'absolute',
@@ -71,12 +72,9 @@ export const FormattingToolbarSkeleton = styled('div')(({ theme }) => ({
   gap: theme.spacing(0.5),
   alignItems: 'center',
   justifyContent: 'center',
-  backgroundColor: theme.palette.background.default,
-  borderRadius: '8px',
+  ...floatingSurface(theme),
   padding: theme.spacing(1),
-  boxShadow: '0 2px 8px rgba(0,0,0,0.15)',
   zIndex: EDITOR_Z_INDEX.formattingToolbar,
-  ...theme.applyStyles('dark', { boxShadow: '0 2px 8px rgba(255,255,255,0.15)' }),
 }));
 
 export const ZoomToolbarSkeleton = styled('div')(({ theme }) => ({
@@ -86,12 +84,9 @@ export const ZoomToolbarSkeleton = styled('div')(({ theme }) => ({
   display: 'flex',
   gap: theme.spacing(1),
   alignItems: 'center',
-  backgroundColor: theme.palette.background.default,
-  borderRadius: '8px',
+  ...floatingSurface(theme),
   padding: theme.spacing(1),
-  boxShadow: '0 2px 8px rgba(0,0,0,0.15)',
   zIndex: EDITOR_Z_INDEX.canvasChrome,
-  ...theme.applyStyles('dark', { boxShadow: '0 2px 8px rgba(255,255,255,0.15)' }),
 }));
 
 export const CanvasSkeleton = styled('div')({
