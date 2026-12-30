@@ -1972,5 +1972,14 @@
   },
   "app-login.done": {
     "defaultMessage": "Bạn có thể đóng trang này và quay lại ứng dụng."
+  },
+  "maps.view-mode": {
+    "defaultMessage": "Chế độ xem"
+  },
+  "maps.view-list": {
+    "defaultMessage": "Danh sách"
+  },
+  "maps.view-grid": {
+    "defaultMessage": "Hình thu nhỏ"
   }
 }

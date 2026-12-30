@@ -3645,6 +3645,24 @@
       "value": "Visualizar"
     }
   ],
+  "maps.view-grid": [
+    {
+      "type": 0,
+      "value": "Miniaturas"
+    }
+  ],
+  "maps.view-list": [
+    {
+      "type": 0,
+      "value": "Lista"
+    }
+  ],
+  "maps.view-mode": [
+    {
+      "type": 0,
+      "value": "Visualização"
+    }
+  ],
   "menu.account": [
     {
       "type": 0,

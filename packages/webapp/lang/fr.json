@@ -1972,5 +1972,14 @@
   },
   "app-login.done": {
     "defaultMessage": "Vous pouvez fermer cette page et revenir à l’application."
+  },
+  "maps.view-mode": {
+    "defaultMessage": "Affichage"
+  },
+  "maps.view-list": {
+    "defaultMessage": "Liste"
+  },
+  "maps.view-grid": {
+    "defaultMessage": "Miniatures"
   }
 }

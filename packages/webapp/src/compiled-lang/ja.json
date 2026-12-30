@@ -3588,6 +3588,24 @@
       "value": "表示"
     }
   ],
+  "maps.view-grid": [
+    {
+      "type": 0,
+      "value": "サムネイル"
+    }
+  ],
+  "maps.view-list": [
+    {
+      "type": 0,
+      "value": "リスト"
+    }
+  ],
+  "maps.view-mode": [
+    {
+      "type": 0,
+      "value": "表示"
+    }
+  ],
   "menu.account": [
     {
       "type": 0,

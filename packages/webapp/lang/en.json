@@ -1613,6 +1613,15 @@
   "maps.view": {
     "defaultMessage": "View"
   },
+  "maps.view-grid": {
+    "defaultMessage": "Thumbnails"
+  },
+  "maps.view-list": {
+    "defaultMessage": "List"
+  },
+  "maps.view-mode": {
+    "defaultMessage": "View"
+  },
   "menu.account": {
     "defaultMessage": "Account"
   },

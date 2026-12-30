@@ -1972,5 +1972,14 @@
   },
   "app-login.done": {
     "defaultMessage": "您可以关闭此页面并返回应用。"
+  },
+  "maps.view-mode": {
+    "defaultMessage": "视图"
+  },
+  "maps.view-list": {
+    "defaultMessage": "列表"
+  },
+  "maps.view-grid": {
+    "defaultMessage": "缩略图"
   }
 }

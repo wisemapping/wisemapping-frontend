@@ -79,6 +79,19 @@ test.describe('Maps list', () => {
     });
   });
 
+  test('shows them as thumbnails, and still does after a reload', async ({ page }) => {
+    await page.getByRole('button', { name: 'Thumbnails' }).click();
+    const grid = page.getByTestId('maps-grid');
+    await expect(grid.getByRole('listitem')).toHaveCount(12);
+    await expect(grid.getByRole('listitem').first().locator('img')).toBeVisible();
+    await page.reload();
+    await expect(grid.getByRole('listitem')).toHaveCount(12);
+
+    await search(page).fill('El Mapa');
+    await grid.getByRole('link', { name: 'El Mapa', exact: true }).click();
+    await expect(page).toHaveURL(/\/c\/maps\/[0-9a-f]{32}\/edit/);
+  });
+
   test('creates a map and opens it in the editor', async ({ page }) => {
     await page.getByTestId('create').click();
     const dialog = page.getByRole('dialog');
@@ -152,5 +165,16 @@ test.describe('Maps list on a phone (iPhone 5)', () => {
     await expect(drawer).toBeHidden();
     await page.locator('#open-main-drawer').click();
     await expect(drawer).toBeVisible();
+  });
+
+  test('shows them as thumbnails, one in a row', async ({ page }) => {
+    await page.getByRole('button', { name: 'Thumbnails' }).click();
+    const pictures = page.getByTestId('map-picture');
+    await expect(pictures).toHaveCount(12);
+    await expect(pictures.first()).toBeInViewport({ ratio: 1 });
+    // Those far below are not drawn yet.
+    await expect(pictures.last().locator('img')).toHaveCount(0);
+    await pictures.last().scrollIntoViewIfNeeded();
+    await expect(pictures.last().locator('img')).toBeVisible();
   });
 });

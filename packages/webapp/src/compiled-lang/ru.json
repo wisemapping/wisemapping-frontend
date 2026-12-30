@@ -3743,6 +3743,24 @@
       "value": "Просмотр"
     }
   ],
+  "maps.view-grid": [
+    {
+      "type": 0,
+      "value": "Миниатюры"
+    }
+  ],
+  "maps.view-list": [
+    {
+      "type": 0,
+      "value": "Список"
+    }
+  ],
+  "maps.view-mode": [
+    {
+      "type": 0,
+      "value": "Вид"
+    }
+  ],
   "menu.account": [
     {
       "type": 0,

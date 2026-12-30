@@ -1972,5 +1972,14 @@
   },
   "app-login.done": {
     "defaultMessage": "このページを閉じてアプリに戻れます。"
+  },
+  "maps.view-mode": {
+    "defaultMessage": "表示"
+  },
+  "maps.view-list": {
+    "defaultMessage": "リスト"
+  },
+  "maps.view-grid": {
+    "defaultMessage": "サムネイル"
   }
 }

@@ -59,12 +59,16 @@ export interface MapsListState {
   isSelected: (id: string) => boolean;
 }
 
-export const useMapsListState = (filter: Filter, maps: MapInfo[]): MapsListState => {
+export const useMapsListState = (
+  filter: Filter,
+  maps: MapInfo[],
+  initialRowsPerPage = 10,
+): MapsListState => {
   const [order, setOrder] = useState<Order>('desc');
   const [orderBy, setOrderBy] = useState<keyof MapInfo>('lastModificationTime');
   const [search, setSearch] = useState('');
   const [requestedPage, setRequestedPage] = useState(0);
-  const [rowsPerPage, setRowsPerPage] = useState(10);
+  const [rowsPerPage, setRowsPerPage] = useState(initialRowsPerPage);
   const [selected, setSelected] = useState<string[]>([]);
 
   // Adjusted while rendering, not in an effect: the list never shows a frame of the old entry's

@@ -35,6 +35,7 @@ import ActionDispatcher from '../action-dispatcher';
 import { CardSkeleton, MapsListSkeleton } from './MapsListSkeleton';
 import { MapCard } from './MapCard';
 import { MapRow } from './MapRow';
+import { MapThumbnail, ThumbnailSkeleton } from './MapThumbnail';
 import { MapsListToolbar } from './MapsListToolbar';
 import { MapsTableHead } from './MapsTableHead';
 import { ChangeLabelMutationFunctionParam, getChangeLabelMutationFunction } from './model';
@@ -47,8 +48,11 @@ import {
   PaginationDesktop,
   PaginationMobile,
 } from './styled';
+import { MapsGrid } from './grid.styled';
+import { ViewSwitch } from './ViewSwitch';
 import { useRemoveLabel, useStarMap } from './useMapMutations';
 import { useMapsListState } from './useMapsListState';
+import { type MapsView, ROWS_PER_PAGE, useMapsView } from './useMapsView';
 
 // The label dialog imports these from here.
 export type { ChangeLabelMutationFunctionParam };
@@ -71,6 +75,7 @@ export const MapsList = ({ filter }: MapsListProps): React.ReactElement => {
   const client = use(ClientContext);
   // Read on the first render (`noSsr`): the page never paints the other view first.
   const isMobile = useMediaQuery(narrowScreen, { noSsr: true });
+  const [view, setView] = useMapsView();
 
   const {
     data: maps = NO_MAPS,
@@ -97,7 +102,7 @@ export const MapsList = ({ filter }: MapsListProps): React.ReactElement => {
     toggleSelected,
     selectAll,
     clearSelection,
-  } = useMapsListState(filter, maps);
+  } = useMapsListState(filter, maps, ROWS_PER_PAGE[view]);
 
   const [rowMenu, setRowMenu] = useState<RowMenu | undefined>(undefined);
   const [activeDialog, setActiveDialog] = useState<ActiveDialog | undefined>(undefined);
@@ -117,6 +122,12 @@ export const MapsList = ({ filter }: MapsListProps): React.ReactElement => {
     (mapId: string, anchor: HTMLElement) => setRowMenu({ mapId, anchor }),
     [],
   );
+
+  const handleViewChange = (next: MapsView): void => {
+    trackToolbarAction(`view_${next}`);
+    setView(next);
+    changeRowsPerPage(ROWS_PER_PAGE[next]);
+  };
 
   const handleMenuClose = (action: ActionType): void => {
     if (action && rowMenu) {
@@ -159,6 +170,35 @@ export const MapsList = ({ filter }: MapsListProps): React.ReactElement => {
       onRowsPerPageChange={(event) => changeRowsPerPage(parseInt(event.target.value, 10))}
       component="div"
     />
+  );
+
+  const grid = isLoadingMaps ? (
+    <MapsGrid data-testid="maps-loading" aria-busy="true">
+      {Array.from({ length: 6 }).map((_, index) => (
+        <ThumbnailSkeleton
+          // eslint-disable-next-line @eslint-react/no-array-index-key -- identical placeholders in a fixed-length list that never reorders
+          key={index}
+        />
+      ))}
+    </MapsGrid>
+  ) : message ? (
+    <Card>
+      <CardContent>{message}</CardContent>
+    </Card>
+  ) : (
+    <MapsGrid data-testid="maps-grid">
+      {pagedMaps.map((map) => (
+        <MapThumbnail
+          key={map.id}
+          map={map}
+          selected={selected.includes(map.id)}
+          onToggleSelected={toggleSelected}
+          onStar={handleStar}
+          onOpenMenu={handleOpenMenu}
+          onRemoveLabel={handleRemoveLabel}
+        />
+      ))}
+    </MapsGrid>
   );
 
   const cards = isLoadingMaps ? (
@@ -227,13 +267,22 @@ export const MapsList = ({ filter }: MapsListProps): React.ReactElement => {
           onDeleteSelected={() => openBulkDialog('delete', 'delete_selected')}
           onLabelSelected={() => openBulkDialog('label', 'add_label_selected')}
           onSearchChange={changeSearch}
-          end={!isMobile && pagination && <PaginationDesktop>{pagination}</PaginationDesktop>}
+          end={
+            <>
+              {!isMobile && pagination && <PaginationDesktop>{pagination}</PaginationDesktop>}
+              <ViewSwitch view={view} onChange={handleViewChange} />
+            </>
+          }
         />
 
-        <ListTableContainer>
-          {/* Only the view the screen shows: the other one would be rendered for nothing. */}
-          {isMobile ? <div data-testid="maps-cards">{cards}</div> : table}
-        </ListTableContainer>
+        {/* Only the view that is shown: the others would be rendered for nothing. */}
+        {view === 'grid' ? (
+          grid
+        ) : (
+          <ListTableContainer>
+            {isMobile ? <div data-testid="maps-cards">{cards}</div> : table}
+          </ListTableContainer>
+        )}
 
         {isMobile && pagination && <PaginationMobile>{pagination}</PaginationMobile>}
       </ListPaper>
