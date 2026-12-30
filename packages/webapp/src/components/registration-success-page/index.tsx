@@ -26,6 +26,7 @@ import Button from '@mui/material/Button';
 import { trackPageView } from '../../utils/analytics';
 import { SEOHead } from '../seo';
 import { getCanonicalUrl, getAlternateLanguageUrls } from '../../utils/seo-locale';
+import { readAfterSignUp, withRedirect } from '../../utils/after-login';
 
 const RegistrationSuccessPage = (): React.ReactElement => {
   const intl = useIntl();
@@ -107,7 +108,7 @@ const RegistrationSuccessPage = (): React.ReactElement => {
             />
           </Typography>
 
-          <ButtonLink to="/c/login">
+          <ButtonLink to={withRedirect('/c/login', readAfterSignUp())}>
             <Button
               color="primary"
               size="medium"

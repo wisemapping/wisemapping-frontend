@@ -105,15 +105,7 @@ const LoginPage = (): React.ReactElement => {
       return;
     }
 
-    // Pass redirect URL via OAuth state parameter
-    let finalAuthUrl = authUrl;
-    const target = redirectUrl ? safeRedirectPath(redirectUrl) : undefined;
-    if (target) {
-      const url = new URL(authUrl);
-      url.searchParams.set('state', target);
-      finalAuthUrl = url.toString();
-    }
-    startOAuthFlow(finalAuthUrl, target);
+    startOAuthFlow(authUrl, redirectUrl ? safeRedirectPath(redirectUrl) : undefined);
   };
 
   useEffect(() => {

@@ -74,6 +74,27 @@ test.describe('Signed out', () => {
     });
   });
 
+  test('an account registered from the WiseMapping app ends in the app', async ({ page }) => {
+    // What its Sign Up opens: the registration, and then the page that gives it the session.
+    const appLogin = `/c/app-login?state=${'s'.repeat(22)}&key=${'k'.repeat(87)}`;
+    await page.goto(`/c/login?redirect=${encodeURIComponent(appLogin)}`);
+    await page.getByRole('link', { name: 'Sign Up' }).click();
+    await page.locator('input[name="email"]').fill('newuser@example.com');
+    await page.locator('input[name="firstname"]').fill('John');
+    await page.locator('input[name="lastname"]').fill('Doe');
+    await page.locator('input[name="password"]').fill('password123');
+    await page.locator('input[name="password"]').press('Enter');
+    await expect(page.getByText('Registration Successful!')).toBeVisible();
+
+    // The link of the email knows nothing of the app.
+    await page.goto('/c/activation?code=1234567890');
+    await page.getByRole('button', { name: 'Sign In' }).click();
+    await page.locator('input[name="email"]').fill('test@example.com');
+    await page.locator('input[name="password"]').fill('password123');
+    await page.locator('input[name="password"]').press('Enter');
+    await expect(page.getByRole('button', { name: 'Continue in the app' })).toBeVisible();
+  });
+
   test.describe('Registration success', () => {
     test.beforeEach(async ({ app, page }) => {
       await page.goto('/c/registration-success');
