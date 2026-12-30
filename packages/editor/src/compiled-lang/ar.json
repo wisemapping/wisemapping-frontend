@@ -65,6 +65,12 @@
       "value": "تصدير"
     }
   ],
+  "appbar.tooltip-help": [
+    {
+      "type": 0,
+      "value": "مساعدة"
+    }
+  ],
   "appbar.tooltip-history": [
     {
       "type": 0,

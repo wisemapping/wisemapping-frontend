@@ -50,6 +50,7 @@ import SessionExpiredDialog from '../common-page/session-expired-dialog';
 import type { EditorConfiguration } from '@wisemapping/editor';
 import { createThemeVariantStorage } from '../../services/createThemeVariantStorage';
 import type { ActionType } from '../maps-page/action-chooser';
+import HelpPanel from '../maps-page/help-menu/HelpPanel';
 import { isTourPending, markTourDone } from '../../classes/guided-tour';
 import LeavingProgress, { useLeavingProgress } from './leaving-progress';
 import SharedEditorPage, { type SharedMap } from './SharedEditorPage';
@@ -377,6 +378,16 @@ const LoadedEditorPage = ({
         fetchLinkedMap={
           AppConfig.isRestClient() && editorMode !== 'showcase' ? fetchLinkedMap : undefined
         }
+        renderHelp={(close) => (
+          <IntlProvider locale={intlLocale.locale} messages={intlLocale.messages}>
+            <HelpPanel
+              onClose={close}
+              onStartTour={
+                pageMode === 'edit' && !isTouchDevice() ? () => setTourOpen(true) : undefined
+              }
+            />
+          </IntlProvider>
+        )}
         showTour={showTour}
         onTourEnd={handleTourEnd}
         accountConfiguration={

@@ -19,13 +19,27 @@
 import React, { memo } from 'react';
 import { useIntl } from 'react-intl';
 import IconButton from '@mui/material/IconButton';
+import Link from '@mui/material/Link';
 import TableRow from '@mui/material/TableRow';
 import Tooltip from '@mui/material/Tooltip';
 import MoreHorizIcon from '@mui/icons-material/MoreHoriz';
 import { Label, MapInfo } from '../../../classes/client';
 import { useDate } from '../../../classes/app-i18n/dates';
+import { SmallPicture } from './grid.styled';
 import { LabelsCell } from './labels-cell';
-import { BodyCell, CellText, LabelsBodyCell, SelectCheckbox, StarIcon, TitleLink } from './styled';
+import { MapFlags } from './MapFlags';
+import { MapPicture } from './MapPicture';
+import {
+  BodyCell,
+  CellText,
+  CreatorAvatar,
+  CreatorCell,
+  LabelsBodyCell,
+  NameCell,
+  SelectCheckbox,
+  TitleLink,
+} from './styled';
+import { StarIcon } from './StarIcon';
 
 /**
  * What a row or a card hands back to the list. The handlers take the map's id rather than
@@ -90,24 +104,39 @@ const MapRowComponent = ({
         />
       </BodyCell>
       <BodyCell>
-        <Tooltip
-          arrow={true}
-          title={intl.formatMessage({
-            id: 'maps.tooltip-open',
-            defaultMessage: 'Open for edition',
-          })}
-          placement="bottom-start"
-        >
-          <TitleLink
-            id={`map-title-${map.id}`}
+        <NameCell>
+          {/* The same link as the title, which is the one for the keyboard and the screen readers. */}
+          <Link
             href={`/c/maps/${map.id}/edit`}
-            color="textPrimary"
-            underline="always"
+            underline="none"
+            tabIndex={-1}
+            aria-hidden
             onClick={(e) => e.stopPropagation()}
           >
-            {map.title}
-          </TitleLink>
-        </Tooltip>
+            <SmallPicture>
+              <MapPicture map={map} />
+            </SmallPicture>
+          </Link>
+          <Tooltip
+            arrow={true}
+            title={intl.formatMessage({
+              id: 'maps.tooltip-open',
+              defaultMessage: 'Open for edition',
+            })}
+            placement="bottom-start"
+          >
+            <TitleLink
+              id={`map-title-${map.id}`}
+              href={`/c/maps/${map.id}/edit`}
+              color="textPrimary"
+              underline="hover"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {map.title}
+            </TitleLink>
+          </Tooltip>
+          <MapFlags map={map} />
+        </NameCell>
       </BodyCell>
       <LabelsBodyCell>
         <LabelsCell
@@ -116,7 +145,14 @@ const MapRowComponent = ({
         />
       </LabelsBodyCell>
       <BodyCell>
-        <CellText variant="body2">{map.createdBy}</CellText>
+        <CreatorCell>
+          <CreatorAvatar seed={map.createdBy} aria-hidden>
+            {[...map.createdBy][0]?.toUpperCase()}
+          </CreatorAvatar>
+          <CellText variant="body2" noWrap>
+            {map.createdBy}
+          </CellText>
+        </CreatorCell>
       </BodyCell>
       <BodyCell>
         <Tooltip
@@ -136,7 +172,7 @@ const MapRowComponent = ({
           title={intl.formatMessage({ id: 'maps.tooltip-starred', defaultMessage: 'Starred' })}
         >
           <IconButton size="small" onClick={handleStar}>
-            <StarIcon color="action" starred={map.starred} />
+            <StarIcon starred={map.starred} />
           </IconButton>
         </Tooltip>
       </BodyCell>

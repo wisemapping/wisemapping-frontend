@@ -23,24 +23,20 @@ import FormControl from '@mui/material/FormControl';
 import IconButton from '@mui/material/IconButton';
 import Select from '@mui/material/Select';
 import { styled } from '@mui/material/styles';
+import { floatingSurface } from '../../../../theme/surface';
 
 /** In the sheet of a touch screen, which is narrower and lower than the popover. */
 const IN_SHEET = '@container sheet (min-width: 0px)';
 
 /** The note editor's frame: toolbar on top, the note below, the counter and buttons at the foot. */
 export const NoteEditorFrame = styled(Box)(({ theme }) => ({
+  ...floatingSurface(theme),
   paddingLeft: 0,
   paddingRight: 0,
   paddingBottom: theme.spacing(0.375),
   width: '650px',
   height: '470px',
-  backgroundColor: theme.palette.background.paper,
-  borderRadius: Number(theme.shape.borderRadius) * 2,
-  boxShadow: '0 4px 12px rgba(0, 0, 0, 0.1)',
   position: 'relative',
-  ...theme.applyStyles('dark', {
-    boxShadow: '0 4px 12px rgba(255, 255, 255, 0.1)',
-  }),
   [IN_SHEET]: { height: 'auto' },
 }));
 
@@ -69,7 +65,7 @@ export const ToolbarFrame = styled(Box)(({ theme }) => ({
   justifyContent: 'center',
   border: `1px solid ${theme.palette.divider}`,
   borderBottom: 'none',
-  borderRadius: '8px 8px 0 0',
+  borderRadius: '11px 11px 0 0',
   backgroundColor: theme.palette.background.default,
   boxShadow: '0 2px 4px rgba(0, 0, 0, 0.05)',
   ...theme.applyStyles('dark', {
@@ -132,7 +128,7 @@ export const NoteFrame = styled(Box)(({ theme }) => ({
   height: '350px',
   border: `1px solid ${theme.palette.divider}`,
   borderTop: 'none',
-  borderRadius: '0 0 8px 8px',
+  borderRadius: '0 0 11px 11px',
   backgroundColor: theme.palette.background.paper,
   boxShadow: 'inset 0 1px 3px rgba(0, 0, 0, 0.1)',
   ...theme.applyStyles('dark', {

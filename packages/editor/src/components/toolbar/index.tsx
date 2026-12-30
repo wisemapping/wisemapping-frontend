@@ -26,10 +26,10 @@ import Box from '@mui/material/Box';
 import ToolbarPosition from '../../classes/model/toolbar-position';
 import type ActionConfig from '../../classes/action/action-config';
 import type { ButtonAction, MenuAction } from '../../classes/action/action-config';
-import { useTheme } from '@mui/material/styles';
 import { DraftsContext } from '../../contexts/DraftsContext';
 import { usePopoverFollowsSize } from '../../hooks/usePopoverFollowsSize';
 import { EDITOR_LAYOUT, EDITOR_Z_INDEX } from '../../theme/layout';
+import { floatingSurface } from '../../theme/surface';
 
 /**
  * Common button
@@ -95,7 +95,7 @@ const verticalAligment: { anchorOrigin: PopoverOrigin; transformOrigin: PopoverO
 const horizontalAligment: { anchorOrigin: PopoverOrigin; transformOrigin: PopoverOrigin } = {
   anchorOrigin: {
     vertical: 'center',
-    horizontal: -3,
+    horizontal: -8,
   },
   transformOrigin: {
     vertical: 'center',
@@ -250,9 +250,7 @@ export const ToolbarMenuItem = ({
         data-testid="divider"
         orientation={!vertical ? 'vertical' : 'horizontal'}
         flexItem
-        sx={{
-          borderLeftWidth: 1,
-        }}
+        sx={!vertical ? { my: 1 } : { mx: 1, my: 0.5 }}
       />
     );
 
@@ -305,7 +303,6 @@ const Toolbar = ({
   'data-testid': testId,
 }: ToolbarProps): ReactElement => {
   const pos: ToolbarPosition = position || defaultPosition;
-  const theme = useTheme();
   const containerRef = useRef<HTMLDivElement>(null);
 
   /**
@@ -357,29 +354,36 @@ const Toolbar = ({
       ref={containerRef}
       onKeyDown={handleKeyDown}
       position="absolute"
-      sx={{
-        flexDirection: pos.vertical ? 'column' : 'row',
-        width: pos.vertical ? EDITOR_LAYOUT.formattingToolbar.width : 'unset',
-        right: pos.position?.right,
-        top: pos.position?.top,
-        marginTop: pos.position?.marginTop,
-        transform: pos.position?.transform,
-        backgroundColor: theme.palette.background.default,
-        color: theme.palette.text.primary,
-        boxShadow: `0 2px 8px ${theme.palette.mode === 'light' ? 'rgba(0,0,0,0.15)' : 'rgba(255,255,255,0.15)'}`,
-        borderRadius: '8px',
-        alignItems: 'center',
-        justifyContent: pos.vertical ? 'center' : 'center',
-        zIndex: pos.zIndex ?? EDITOR_Z_INDEX.formattingToolbar,
-      }}
+      sx={[
+        floatingSurface,
+        {
+          flexDirection: pos.vertical ? 'column' : 'row',
+          width: pos.vertical ? EDITOR_LAYOUT.formattingToolbar.width : 'unset',
+          right: pos.position?.right,
+          top: pos.position?.top,
+          marginTop: pos.position?.marginTop,
+          transform: pos.position?.transform,
+          alignItems: 'center',
+          justifyContent: 'center',
+          zIndex: pos.zIndex ?? EDITOR_Z_INDEX.formattingToolbar,
+        },
+      ]}
       role="menu"
       data-testid={testId}
       data-canvas-inset={pos.canvasInset}
       aria-orientation={pos.vertical ? 'vertical' : 'horizontal'}
     >
       {configurations.map((c, i) => {
-        // eslint-disable-next-line @eslint-react/no-array-index-key -- a toolbar built once, never reordered
-        return <ToolbarMenuItem key={i} configuration={c} elevation={2} vertical={!pos.vertical} />;
+        return (
+          <ToolbarMenuItem
+            // eslint-disable-next-line @eslint-react/no-array-index-key -- a toolbar built once, never reordered
+            key={i}
+            configuration={c}
+            elevation={2}
+            // A divider goes across the bar; a submenu opens to its other side.
+            vertical={c ? !pos.vertical : Boolean(pos.vertical)}
+          />
+        );
       })}
     </AppBar>
   );

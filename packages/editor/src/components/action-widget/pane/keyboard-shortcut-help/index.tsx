@@ -28,6 +28,7 @@ import TableRow from '@mui/material/TableRow';
 import Tab from '@mui/material/Tab';
 import Tabs from '@mui/material/Tabs';
 import Paper from '@mui/material/Paper';
+import { floatingSurface } from '../../../../theme/surface';
 import Typography from '@mui/material/Typography';
 import CloseIcon from '@mui/icons-material/Close';
 import type { Theme } from '@mui/material/styles';
@@ -88,21 +89,20 @@ const KeyboardShorcutsHelp = ({
 
   return (
     <Box
-      sx={{
-        pt: 1.5,
-        px: 1.5,
-        pb: 1,
-        width: '470px',
-        maxWidth: '92vw',
-        maxHeight: '70vh',
-        display: 'flex',
-        flexDirection: 'column',
-        backgroundColor: 'background.paper',
-        borderRadius: '8px',
-        border: '1px solid',
-        borderColor: 'divider',
-        position: 'relative',
-      }}
+      sx={[
+        floatingSurface,
+        {
+          pt: 1.5,
+          px: 1.5,
+          pb: 1,
+          width: '470px',
+          maxWidth: '92vw',
+          maxHeight: '70vh',
+          display: 'flex',
+          flexDirection: 'column',
+          position: 'relative',
+        },
+      ]}
     >
       {closeModal && (
         <IconButton

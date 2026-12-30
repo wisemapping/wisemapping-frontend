@@ -1981,5 +1981,8 @@
   },
   "maps.view-grid": {
     "defaultMessage": "缩略图"
+  },
+  "maps.sort-by": {
+    "defaultMessage": "排序方式"
   }
 }

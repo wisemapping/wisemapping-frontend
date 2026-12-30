@@ -24,7 +24,6 @@ import React, {
   useRef,
   useSyncExternalStore,
 } from 'react';
-import MaterialToolbar from '@mui/material/Toolbar';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import MaterialAppBar from '@mui/material/AppBar';
 import { ToolbarMenuItem } from '../toolbar';
@@ -32,7 +31,13 @@ import type ActionConfig from '../../classes/action/action-config';
 import type { ButtonAction, CustomAction, MenuAction } from '../../classes/action/action-config';
 import ShareOutlinedIcon from '@mui/icons-material/ShareOutlined';
 import MoreMenu from '../touch/more-menu';
-import { TouchMaterialToolbar, TouchTitle, TouchTools } from './styled';
+import {
+  DesktopTitle,
+  DesktopToolbar,
+  TouchMaterialToolbar,
+  TouchTitle,
+  TouchTools,
+} from './styled';
 import Editor from '../../classes/model/editor';
 import Capability from '../../classes/action/capability';
 import Tooltip from '@mui/material/Tooltip';
@@ -47,6 +52,8 @@ import ArrowBackIosNewOutlinedIcon from '@mui/icons-material/ArrowBackIosNewOutl
 import PaletteOutlinedIcon from '@mui/icons-material/PaletteOutlined';
 import Brightness4 from '@mui/icons-material/Brightness4';
 import Brightness7 from '@mui/icons-material/Brightness7';
+import HelpOutlineIcon from '@mui/icons-material/HelpOutlineOutlined';
+import Paper from '@mui/material/Paper';
 import AccountTreeIcon from '@mui/icons-material/AccountTree';
 import Typography from '@mui/material/Typography';
 import SaveStatus from './save-status';
@@ -74,6 +81,8 @@ interface AppBarProps {
   /** Receives the place for the tools of the map, on a touch screen. */
   touchToolsRef?: ((place: HTMLElement | null) => void) | undefined;
   accountConfig?: React.ReactElement | undefined;
+  /** What the help shows: without it, there is no help. */
+  renderHelp?: ((close: () => void) => React.ReactElement) | undefined;
   /** The other people on the map, when it is shared with them. */
   participants?: React.ReactElement | undefined;
 }
@@ -97,6 +106,7 @@ const AppBar = ({
   onAction,
   touchToolsRef,
   accountConfig,
+  renderHelp,
   participants,
 }: AppBarProps): ReactElement => {
   const [isStarred, setIsStarred] = useState<undefined | boolean>(undefined);
@@ -259,6 +269,7 @@ const AppBar = ({
         '& .MuiOutlinedInput-input': {
           padding: '6px 8px',
           cursor: canRename ? 'pointer' : 'default',
+          fontWeight: 600,
         },
       }}
       slotProps={{
@@ -466,6 +477,21 @@ const AppBar = ({
     },
   };
 
+  const help: MenuAction = {
+    icon: <HelpOutlineIcon />,
+    'data-testid': 'app-bar-help-button',
+    tooltip: intl.formatMessage({ id: 'appbar.tooltip-help', defaultMessage: 'Help' }),
+    onClick: () => trackAppBarAction('help'),
+    options: [
+      {
+        render: (closeModal) => (
+          <Paper elevation={capability.isMobile ? 0 : 4}>{renderHelp?.(closeModal)}</Paper>
+        ),
+      },
+    ],
+    visible: renderHelp !== undefined,
+  };
+
   const people: CustomAction = {
     render: () => participants,
     visible: participants !== undefined,
@@ -565,28 +591,9 @@ const AppBar = ({
       visible: !capability.isHidden('appbar-title'),
     },
     {
-      render: () => (
-        <div
-          style={{
-            marginLeft: '1.5rem',
-            marginRight: '1.5rem',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '8px',
-          }}
-        >
-          {titleField}
-        </div>
-      ),
+      render: () => <DesktopTitle>{titleField}</DesktopTitle>,
       visible: !capability.isHidden('appbar-title'),
     },
-    saveStatus,
-    undefined,
-    undo,
-    redo,
-    undefined,
-    info,
-    history,
     {
       render: () => (
         <Tooltip
@@ -602,12 +609,21 @@ const AppBar = ({
       ),
       visible: !capability.isHidden('starred'),
     },
+    saveStatus,
+    undefined,
+    undo,
+    redo,
     appBarDivisor,
     theme,
     layout,
+    undefined,
+    history,
+    info,
     print,
     exportMap,
+    undefined,
     darkMode,
+    help,
     people,
     share,
     account,
@@ -640,6 +656,7 @@ const AppBar = ({
       history,
       info,
       darkMode,
+      help,
     ];
     return (
       <MaterialAppBar
@@ -668,24 +685,13 @@ const AppBar = ({
 
   return (
     <>
-      <MaterialAppBar
-        role="menubar"
-        position="absolute"
-        data-canvas-inset="top"
-        color="default"
-        className="material-menubar"
-        sx={{
-          '& .MuiButtonBase-root': {
-            marginX: '1rem',
-          },
-        }}
-      >
-        <MaterialToolbar>
+      <MaterialAppBar role="menubar" position="absolute" data-canvas-inset="top" color="default">
+        <DesktopToolbar>
           {desktopConfig.map((c, i) => {
             // eslint-disable-next-line @eslint-react/no-array-index-key -- a toolbar built once, never reordered
-            return <ToolbarMenuItem key={i} configuration={c} />;
+            return <ToolbarMenuItem key={i} configuration={c} vertical={c === help} />;
           })}
-        </MaterialToolbar>
+        </DesktopToolbar>
       </MaterialAppBar>
     </>
   );

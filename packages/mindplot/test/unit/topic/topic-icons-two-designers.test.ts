@@ -45,11 +45,12 @@ describe('Topic icons with two designers on the page', () => {
   });
 
   it.each([
-    ['link', { url: 'https://example.com' }, 'createTooltipForLink'],
-    ['note', { text: 'hello' }, 'configureTooltipForNode'],
+    // The link's also takes whether the map is only read.
+    ['link', { url: 'https://example.com' }, 'createTooltipForLink', [false]],
+    ['note', { text: 'hello' }, 'configureTooltipForNode', []],
   ] as const)(
     'wires a %s icon to the designer of its topic, not the last designer built',
-    async (type, attributes, tooltip) => {
+    async (type, attributes, tooltip, more) => {
       const first = await buildDesigner();
       const second = await buildDesigner();
       const firstWidgets = stubWidgetManager(first);
@@ -62,7 +63,7 @@ describe('Topic icons with two designers on the page', () => {
       const topic = first.topic(1);
       const icon = topic.addFeature(topic.getModel().createFeature(type, attributes));
 
-      expect(firstWidgets[tooltip]).toHaveBeenCalledWith(topic, expect.anything(), icon);
+      expect(firstWidgets[tooltip]).toHaveBeenCalledWith(topic, expect.anything(), icon, ...more);
       expect(secondWidgets[tooltip]).not.toHaveBeenCalled();
 
       icon.getElement().trigger('click', { stopPropagation: () => undefined });

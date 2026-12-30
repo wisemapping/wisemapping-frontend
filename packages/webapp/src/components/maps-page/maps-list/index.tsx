@@ -32,10 +32,10 @@ import { trackToolbarAction } from '../../../utils/analytics';
 import { Filter } from '..';
 import ActionChooser, { ActionType } from '../action-chooser';
 import ActionDispatcher from '../action-dispatcher';
-import { CardSkeleton, MapsListSkeleton } from './MapsListSkeleton';
+import { CardSkeleton, MapsGridSkeleton, MapsListSkeleton } from './MapsListSkeleton';
 import { MapCard } from './MapCard';
 import { MapRow } from './MapRow';
-import { MapThumbnail, ThumbnailSkeleton } from './MapThumbnail';
+import { MapThumbnail } from './MapThumbnail';
 import { MapsListToolbar } from './MapsListToolbar';
 import { MapsTableHead } from './MapsTableHead';
 import { ChangeLabelMutationFunctionParam, getChangeLabelMutationFunction } from './model';
@@ -45,10 +45,10 @@ import {
   ListRoot,
   ListTable,
   ListTableContainer,
-  PaginationDesktop,
-  PaginationMobile,
+  PaginationBar,
 } from './styled';
 import { MapsGrid } from './grid.styled';
+import { SortMenu } from './SortMenu';
 import { ViewSwitch } from './ViewSwitch';
 import { useRemoveLabel, useStarMap } from './useMapMutations';
 import { useMapsListState } from './useMapsListState';
@@ -69,9 +69,10 @@ type ActiveDialog = { actionType: ActionType; mapsId: string[] };
 
 interface MapsListProps {
   filter: Filter;
+  title?: string;
 }
 
-export const MapsList = ({ filter }: MapsListProps): React.ReactElement => {
+export const MapsList = ({ filter, title }: MapsListProps): React.ReactElement => {
   const client = use(ClientContext);
   // Read on the first render (`noSsr`): the page never paints the other view first.
   const isMobile = useMediaQuery(narrowScreen, { noSsr: true });
@@ -96,6 +97,7 @@ export const MapsList = ({ filter }: MapsListProps): React.ReactElement => {
     filteredMaps,
     pagedMaps,
     requestSort,
+    sortBy,
     changePage,
     changeRowsPerPage,
     changeSearch,
@@ -166,21 +168,17 @@ export const MapsList = ({ filter }: MapsListProps): React.ReactElement => {
       rowsPerPageOptions={[]}
       rowsPerPage={rowsPerPage}
       page={page}
-      onPageChange={(_event, newPage) => changePage(newPage)}
+      onPageChange={(_event, newPage) => {
+        changePage(newPage);
+        window.scrollTo(0, 0);
+      }}
       onRowsPerPageChange={(event) => changeRowsPerPage(parseInt(event.target.value, 10))}
       component="div"
     />
   );
 
   const grid = isLoadingMaps ? (
-    <MapsGrid data-testid="maps-loading" aria-busy="true">
-      {Array.from({ length: 6 }).map((_, index) => (
-        <ThumbnailSkeleton
-          // eslint-disable-next-line @eslint-react/no-array-index-key -- identical placeholders in a fixed-length list that never reorders
-          key={index}
-        />
-      ))}
-    </MapsGrid>
+    <MapsGridSkeleton data-testid="maps-loading" />
   ) : message ? (
     <Card>
       <CardContent>{message}</CardContent>
@@ -263,16 +261,19 @@ export const MapsList = ({ filter }: MapsListProps): React.ReactElement => {
       )}
       <ListPaper elevation={0}>
         <MapsListToolbar
+          title={title}
+          count={isLoadingMaps || mapsLoadFailed ? undefined : filteredMaps.length}
           selectedCount={selected.length}
+          onSelectAll={view === 'grid' ? selectAll : undefined}
           onDeleteSelected={() => openBulkDialog('delete', 'delete_selected')}
           onLabelSelected={() => openBulkDialog('label', 'add_label_selected')}
           onSearchChange={changeSearch}
-          end={
-            <>
-              {!isMobile && pagination && <PaginationDesktop>{pagination}</PaginationDesktop>}
-              <ViewSwitch view={view} onChange={handleViewChange} />
-            </>
+          sort={
+            (view === 'grid' || isMobile) && (
+              <SortMenu order={order} orderBy={orderBy} onSort={sortBy} />
+            )
           }
+          end={<ViewSwitch view={view} onChange={handleViewChange} />}
         />
 
         {/* Only the view that is shown: the others would be rendered for nothing. */}
@@ -284,7 +285,7 @@ export const MapsList = ({ filter }: MapsListProps): React.ReactElement => {
           </ListTableContainer>
         )}
 
-        {isMobile && pagination && <PaginationMobile>{pagination}</PaginationMobile>}
+        {pagination && <PaginationBar>{pagination}</PaginationBar>}
       </ListPaper>
       <ActionDispatcher
         action={activeDialog?.actionType}

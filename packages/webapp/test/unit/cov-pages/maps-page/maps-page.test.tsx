@@ -191,7 +191,7 @@ describe('MapsPage', () => {
     expect(within(toggle).getByTestId('NavigateBeforeIcon')).toBeTruthy();
 
     fireEvent.click(toggle);
-    expect(localStorage.getItem('desktopDrawerOpen')).toBeNull();
+    expect(localStorage.getItem('desktopDrawerOpen')).toBe('false');
   });
 
   test('starts with the desktop drawer open when it was left open', async () => {

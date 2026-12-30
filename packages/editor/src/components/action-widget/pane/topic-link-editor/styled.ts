@@ -20,15 +20,14 @@ import IconButton from '@mui/material/IconButton';
 import Link from '@mui/material/Link';
 import List from '@mui/material/List';
 import { styled } from '@mui/material/styles';
+import { floatingSurface } from '../../../../theme/surface';
 
 export const LinkPanel = styled(Box)(({ theme }) => ({
+  ...floatingSurface(theme),
   position: 'relative',
   minWidth: '320px',
   maxWidth: '380px',
   padding: theme.spacing(1.5, 1.5, 1),
-  backgroundColor: theme.palette.background.paper,
-  border: `1px solid ${theme.palette.divider}`,
-  borderRadius: '8px',
 }));
 
 export const PanelCloseButton = styled(IconButton)(({ theme }) => ({

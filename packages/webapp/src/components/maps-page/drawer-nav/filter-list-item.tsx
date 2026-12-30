@@ -82,13 +82,7 @@ const StyleListItem = (props: ListItemProps): ReactElement => {
               size="small"
               className="label-delete-button"
             >
-              <ClearIcon
-                sx={{
-                  fontSize: '1rem',
-                  color: 'rgba(255, 255, 255, 0.95)',
-                  filter: 'drop-shadow(0 1px 2px rgba(0, 0, 0, 0.3))',
-                }}
-              />
+              <ClearIcon sx={{ fontSize: '1rem', color: 'text.secondary' }} />
             </DeleteLabelButton>
           </ListItemSecondaryAction>
         )}

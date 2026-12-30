@@ -28,11 +28,11 @@
  */
 
 /** Width of the vertical formatting toolbar, and its inset from the edge. */
-const FORMATTING_TOOLBAR_WIDTH = 40;
-const EDGE_INSET = 7;
+const FORMATTING_TOOLBAR_WIDTH = 42;
+const EDGE_INSET = 16;
 
-/** Inset used when the formatting toolbar is absent (public / embedded views). */
-const COMPACT_EDGE_INSET = 5;
+/** The credits of a public map, which share the bottom with the zoom toolbar. */
+const CREATOR_PANE_HEIGHT = 40;
 
 export const EDITOR_LAYOUT = {
   formattingToolbar: {
@@ -43,14 +43,15 @@ export const EDITOR_LAYOUT = {
   zoomToolbar: {
     /** Clears the formatting toolbar sitting to its right. */
     right: `${EDGE_INSET + FORMATTING_TOOLBAR_WIDTH}px`,
-    /** No formatting toolbar to clear, so it can sit against the edge. */
-    rightCompact: `${COMPACT_EDGE_INSET}px`,
-    top: 'calc(100% - 55px)',
+    /** No formatting toolbar to clear, so it takes the inset of the edge. */
+    rightCompact: `${EDGE_INSET}px`,
+    /** Its height and the inset: level with the view switch, at the other side. */
+    top: `calc(100% - ${FORMATTING_TOOLBAR_WIDTH + EDGE_INSET}px)`,
   },
   creatorInfoPane: {
     left: `${EDGE_INSET}px`,
-    top: `calc(100% - ${FORMATTING_TOOLBAR_WIDTH + EDGE_INSET}px)`,
-    height: `${FORMATTING_TOOLBAR_WIDTH}px`,
+    top: `calc(100% - ${CREATOR_PANE_HEIGHT + EDGE_INSET}px)`,
+    height: `${CREATOR_PANE_HEIGHT}px`,
   },
 } as const;
 

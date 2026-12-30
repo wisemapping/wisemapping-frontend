@@ -15,8 +15,9 @@
  *   See the License for the specific language governing permissions and
  *   limitations under the License.
  */
-import React, { ReactElement } from 'react';
+import React, { Fragment, ReactElement } from 'react';
 import Box from '@mui/material/Box';
+import Divider from '@mui/material/Divider';
 import List from '@mui/material/List';
 
 import logoIconBlack from '../../../../images/logo-and-text-black.svg';
@@ -65,6 +66,7 @@ const DrawerNav = ({
     <>
       <LogoBox key="logo">
         <Logo
+          collapsed={!drawerOpen}
           src={mode === 'dark' ? logoIconWhite : logoIconBlack}
           alt={intl.formatMessage({ id: 'common.logo', defaultMessage: 'WiseMapping logo' })}
         />
@@ -85,17 +87,21 @@ const DrawerNav = ({
       )}
 
       <List component="nav">
-        {filterButtons.map((buttonInfo) => {
+        {filterButtons.map((buttonInfo, index) => {
+          const firstLabel =
+            buttonInfo.filter.type === 'label' && filterButtons[index - 1]?.filter.type !== 'label';
           return (
-            <StyleListItem
-              icon={buttonInfo.icon}
-              label={buttonInfo.label}
-              filter={buttonInfo.filter}
-              active={activeFilter}
-              onClick={onFilterClick}
-              onDelete={onLabelDelete}
-              key={`${buttonInfo.filter.type}:${buttonInfo.label}`}
-            />
+            <Fragment key={`${buttonInfo.filter.type}:${buttonInfo.label}`}>
+              {firstLabel && <Divider sx={{ m: 2 }} />}
+              <StyleListItem
+                icon={buttonInfo.icon}
+                label={buttonInfo.label}
+                filter={buttonInfo.filter}
+                active={activeFilter}
+                onClick={onFilterClick}
+                onDelete={onLabelDelete}
+              />
+            </Fragment>
           );
         })}
       </List>

@@ -39,10 +39,6 @@ const openedMixin = (theme: Theme, drawerWidth: number): CSSObject => ({
     duration: theme.transitions.duration.enteringScreen,
   }),
   overflowX: 'hidden',
-  borderTopRightRadius: '12px',
-  borderBottomRightRadius: '12px',
-  borderTopLeftRadius: '0px',
-  borderBottomLeftRadius: '0px',
 });
 
 const closedMixin = (theme: Theme): CSSObject => ({
@@ -52,10 +48,6 @@ const closedMixin = (theme: Theme): CSSObject => ({
   }),
   overflowX: 'hidden',
   width: `calc(${theme.spacing(7)} + 1px)`,
-  borderTopRightRadius: '12px',
-  borderBottomRightRadius: '12px',
-  borderTopLeftRadius: '0px',
-  borderBottomLeftRadius: '0px',
   [theme.breakpoints.up('sm')]: {
     width: `calc(${theme.spacing(8)} + 1px)`,
   },
@@ -74,10 +66,9 @@ export const mobileAppbarButton: CSSObject = {
   },
 };
 
-/** The drawer's paper: the primary colour in light mode. */
+/** The drawer's paper: a quiet surface, for the maps to be what stands out. */
 const drawerPaper = (theme: Theme, expanded: boolean): CSSObject => ({
-  background: theme.palette.primary.main,
-  ...theme.applyStyles('dark', { background: theme.palette.grey[900] }),
+  background: theme.palette.background.paper,
   width: drawerWidthOf(expanded),
   [theme.breakpoints.down('sm')]: {
     width: 240,
@@ -94,12 +85,6 @@ const desktopDrawer = (theme: Theme, expanded: boolean): CSSObject => {
     },
     whiteSpace: 'nowrap',
     boxSizing: 'border-box',
-    '& .MuiDrawer-paper': {
-      borderTopRightRadius: '12px',
-      borderBottomRightRadius: '12px',
-      borderTopLeftRadius: '0px',
-      borderBottomLeftRadius: '0px',
-    },
     ...(expanded && {
       ...openedMixin(theme, drawerWidth),
       '& .MuiDrawer-paper': openedMixin(theme, drawerWidth),
@@ -112,8 +97,8 @@ const desktopDrawer = (theme: Theme, expanded: boolean): CSSObject => {
       display: 'block',
       marginLeft: '5px',
       '& .MuiTypography-root': {
-        fontSize: '16px',
-        fontWeight: 400,
+        fontSize: '15px',
+        fontWeight: 500,
         fontFamily: 'Figtree, "Noto Sans JP", Helvetica, "system-ui", Arial, sans-serif',
       },
       ...(!expanded && {
@@ -139,15 +124,6 @@ const desktopDrawer = (theme: Theme, expanded: boolean): CSSObject => {
       minHeight: '44px',
       borderRadius: '8px',
       margin: '2px 8px',
-      '&:hover': {
-        backgroundColor: 'rgba(255, 255, 255, 0.08)',
-      },
-      '&.Mui-selected': {
-        backgroundColor: 'rgba(255, 168, 0, 0.15)',
-        '&:hover': {
-          backgroundColor: 'rgba(255, 168, 0, 0.2)',
-        },
-      },
     },
     '& .MuiListItemSecondaryAction-root, & .poweredByIcon': {
       display: 'block',
@@ -169,6 +145,7 @@ export const PageAppBar = styled(AppBar, { shouldForwardProp: notExpanded })<Exp
   return {
     background: theme.palette.background.paper,
     color: theme.palette.text.primary,
+    '&&': { boxShadow: 'none', border: 0, borderBottom: `1px solid ${theme.palette.divider}` },
     zIndex: theme.zIndex.drawer + 1,
     marginLeft: drawerWidth,
     width: `calc(100% - ${drawerWidth}px)`,
@@ -180,7 +157,7 @@ export const PageAppBar = styled(AppBar, { shouldForwardProp: notExpanded })<Exp
 
 /** Opens the drawer on phones. */
 export const MobileDrawerToggle = styled(IconButton)(({ theme }) => ({
-  marginRight: theme.spacing(2),
+  marginRight: theme.spacing(1),
   [theme.breakpoints.up('sm')]: {
     display: 'none',
   },
@@ -202,7 +179,7 @@ export const DesktopDrawerToggle = styled(IconButton)(({ theme }) => ({
   position: 'relative',
 }));
 
-/** New map, AI Copilot and Import: icon-only on phones. */
+/** New map, Import and AI Copilot: icon-only on phones. */
 export const ToolbarButton = styled(Button)(({ theme }) => ({
   marginRight: 10,
   minWidth: '130px',
@@ -223,10 +200,23 @@ export const RightButtonGroup = styled('div')(({ theme }) => ({
   display: 'flex',
   alignItems: 'center',
   justifyContent: 'flex-end',
-  gap: '8px',
+  gap: '4px',
+  // Settings of the page: quieter than what is done with the maps.
+  '& .MuiButton-root': {
+    minWidth: 'unset',
+    padding: theme.spacing(0.75, 1.5),
+    borderColor: 'transparent',
+    color: theme.palette.text.secondary,
+    '&:hover': {
+      borderColor: 'transparent',
+      backgroundColor: theme.palette.action.hover,
+    },
+  },
   [theme.breakpoints.down('sm')]: {
     minWidth: 'unset',
     marginRight: 0,
+    gap: 0,
+    '& .MuiButton-root': mobileAppbarButton,
   },
 }));
 
@@ -238,10 +228,6 @@ export const MobileDrawer = styled(Drawer, { shouldForwardProp: notExpanded })<E
       [theme.breakpoints.down('sm')]: {
         display: 'block',
         '& .MuiDrawer-paper': {
-          borderTopRightRadius: '12px',
-          borderBottomRightRadius: '12px',
-          borderTopLeftRadius: '0px',
-          borderBottomLeftRadius: '0px',
           width: '240px',
         },
       },
@@ -261,7 +247,9 @@ export const DesktopDrawer = styled(Drawer, { shouldForwardProp: notExpanded })<
 
 export const PageContent = styled('main')({
   flexGrow: 1,
-  padding: '24px 0px',
+  // Without it a wide table, and not the window, says how wide the page is.
+  minWidth: 0,
+  padding: '20px 0px 24px',
 });
 
 /** Keeps the content below the fixed app bar. */

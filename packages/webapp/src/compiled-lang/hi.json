@@ -3607,6 +3607,12 @@
       "value": " चुनें"
     }
   ],
+  "maps.sort-by": [
+    {
+      "type": 0,
+      "value": "इसके अनुसार क्रमबद्ध करें"
+    }
+  ],
   "maps.sorted-ascending": [
     {
       "type": 0,

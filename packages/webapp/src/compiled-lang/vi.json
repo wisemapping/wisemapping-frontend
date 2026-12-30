@@ -3574,6 +3574,12 @@
       "value": "title"
     }
   ],
+  "maps.sort-by": [
+    {
+      "type": 0,
+      "value": "Sắp xếp theo"
+    }
+  ],
   "maps.sorted-ascending": [
     {
       "type": 0,

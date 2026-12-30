@@ -3623,6 +3623,12 @@
       "value": "title"
     }
   ],
+  "maps.sort-by": [
+    {
+      "type": 0,
+      "value": "Ordina per"
+    }
+  ],
   "maps.sorted-ascending": [
     {
       "type": 0,

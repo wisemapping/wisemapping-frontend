@@ -71,15 +71,8 @@ beforeEach(() => {
 });
 
 describe('MapsList as thumbnails', () => {
-  test('opens as a list, and draws nothing until the thumbnails are chosen', async () => {
+  test('shows at first a picture of each map of the page, that opens it', async () => {
     await renderList();
-    expect(screen.getByRole('table')).toBeTruthy();
-    expect(mockLoad).not.toHaveBeenCalled();
-  });
-
-  test('shows a picture of each map of the page, that opens it', async () => {
-    await renderList();
-    choose('Thumbnails');
     expect(screen.queryByRole('table')).toBeNull();
     expect(screen.getAllByTestId('map-picture')).toHaveLength(12);
     await waitFor(() =>
@@ -92,21 +85,52 @@ describe('MapsList as thumbnails', () => {
     );
   });
 
-  test('remembers the choice', async () => {
+  test('remembers the list, with a small picture in each row', async () => {
     const { unmount } = await renderList();
-    choose('Thumbnails');
+    choose('List');
+    expect(screen.getAllByRole('row')).toHaveLength(11);
     unmount();
     await renderList();
-    expect(screen.getByTestId('maps-grid')).toBeTruthy();
-    choose('List');
     expect(screen.getByRole('table')).toBeTruthy();
-    expect(screen.getAllByRole('row')).toHaveLength(11);
+    expect(screen.getAllByTestId('map-picture')).toHaveLength(10);
+
+    choose('Thumbnails');
+    expect(screen.getAllByTestId('map-picture')).toHaveLength(12);
+  });
+
+  test('shows the outline of a map until its picture arrives', async () => {
+    mockLoad.mockReturnValue(new Promise(() => undefined));
+    await renderList();
+    expect(within(card('Map 1')).getByTestId('map-picture-loading')).toBeTruthy();
+    expect(card('Map 1').querySelector('img')).toBeNull();
+  });
+
+  test('sorts by what is chosen, and reverses it when it is chosen again', async () => {
+    await renderList();
+    const sortBy = (name: string): void => {
+      fireEvent.click(screen.getByRole('button', { name: 'Sort by' }));
+      fireEvent.click(screen.getByRole('menuitem', { name }));
+    };
+    const first = (): string | null | undefined =>
+      screen.getAllByRole('listitem')[0]?.querySelector('a[title]')?.textContent;
+    sortBy('Name');
+    const smallest = first();
+    sortBy('Name');
+    expect(first()).not.toBe(smallest);
+  });
+
+  test('selects every map once one is selected', async () => {
+    await renderList();
+    expect(screen.queryByRole('checkbox', { name: 'Select all' })).toBeNull();
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Select Map 1' }));
+    expect(screen.getByTestId('maps-selected').textContent).toBe('1');
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Select all' }));
+    expect(Number(screen.getByTestId('maps-selected').textContent)).toBeGreaterThan(12);
   });
 
   test('shows the first letter of a map without a picture', async () => {
     mockLoad.mockResolvedValue(undefined);
     await renderList();
-    choose('Thumbnails');
     await waitFor(() =>
       expect(within(card('Map 1')).getByTestId('map-picture').textContent).toBe('M'),
     );
@@ -114,7 +138,6 @@ describe('MapsList as thumbnails', () => {
 
   test('selects maps for the actions of the toolbar', async () => {
     await renderList();
-    choose('Thumbnails');
     fireEvent.click(screen.getByRole('checkbox', { name: 'Select Map 1' }));
     fireEvent.click(screen.getByRole('checkbox', { name: 'Select Map 3' }));
     choose('Delete selected');
@@ -123,7 +146,6 @@ describe('MapsList as thumbnails', () => {
 
   test('stars a map, and takes a label off it', async () => {
     const { client } = await renderList();
-    choose('Thumbnails');
     fireEvent.click(within(card('Map 2')).getByRole('button', { name: 'Starred' }));
     await waitFor(() => expect(client.updateStarred).toHaveBeenCalledWith('2', true));
     fireEvent.click(within(card('Map 1')).getByLabelText('Delete tag'));

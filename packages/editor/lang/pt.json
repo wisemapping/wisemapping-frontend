@@ -1138,5 +1138,8 @@
   },
   "link.map-preview": {
     "defaultMessage": "Pré-visualização do mapa mental vinculado"
+  },
+  "appbar.tooltip-help": {
+    "defaultMessage": "Ajuda"
   }
 }

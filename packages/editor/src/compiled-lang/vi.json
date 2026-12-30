@@ -65,6 +65,12 @@
       "value": "Xuất"
     }
   ],
+  "appbar.tooltip-help": [
+    {
+      "type": 0,
+      "value": "Trợ giúp"
+    }
+  ],
   "appbar.tooltip-history": [
     {
       "type": 0,

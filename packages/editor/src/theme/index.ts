@@ -22,6 +22,10 @@ const createEditorTheme = (mode: PaletteMode): Theme => {
   const isLight = mode === 'light';
 
   return createTheme({
+    // The webapp's, which loads it: the editor alone falls back to the ones of the system.
+    typography: {
+      fontFamily: 'Figtree, "Noto Sans JP", Helvetica, "system-ui", Arial, sans-serif',
+    },
     palette: {
       mode,
       primary: {

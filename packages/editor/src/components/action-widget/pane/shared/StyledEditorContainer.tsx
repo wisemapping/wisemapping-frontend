@@ -18,6 +18,7 @@
 
 import Box from '@mui/material/Box';
 import { styled } from '@mui/material/styles';
+import { floatingSurface } from '../../../../theme/surface';
 
 /**
  * Shared styled container for editor dialog boxes
@@ -25,15 +26,12 @@ import { styled } from '@mui/material/styles';
  * Responsive sizing adapts to mobile screens
  */
 export const StyledEditorContainer = styled(Box)(({ theme }) => ({
+  ...floatingSurface(theme),
   padding: theme.spacing(1),
   width: 'clamp(220px, 85vw, 280px)',
   height: 'auto',
   maxHeight: '90vh',
   overflow: 'hidden',
-  backgroundColor: theme.palette.background.paper,
-  borderRadius: '8px',
-  border: '1px solid',
-  borderColor: theme.palette.divider,
   position: 'relative',
   display: 'flex',
   flexDirection: 'column',
