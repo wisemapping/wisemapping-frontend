@@ -34,6 +34,7 @@ export type OAuthFlow = {
   redirect?: string;
 };
 
+/** Goes to the provider, which gives `redirect` back in the OAuth `state`. */
 export const startOAuthFlow = (authUrl: string, redirect?: string): void => {
   const flow: OAuthFlow = { startedAt: Date.now(), ...(redirect ? { redirect } : {}) };
   try {
@@ -41,7 +42,13 @@ export const startOAuthFlow = (authUrl: string, redirect?: string): void => {
   } catch {
     // No storage (private mode): the callback will ask the user to confirm instead.
   }
-  leaveTo(authUrl);
+  if (!redirect) {
+    leaveTo(authUrl);
+    return;
+  }
+  const url = new URL(authUrl);
+  url.searchParams.set('state', redirect);
+  leaveTo(url.toString());
 };
 
 /** Returns the sign-in started in this tab, if any and recent, without forgetting it. */

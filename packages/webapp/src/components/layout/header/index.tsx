@@ -20,11 +20,12 @@ import { StyledNav, StyledDiv, Logo } from './styled';
 
 import React from 'react';
 import { FormattedMessage, useIntl } from 'react-intl';
-import { Link } from 'react-router';
+import { Link, useLocation } from 'react-router';
 import Button from '@mui/material/Button';
 import { useTheme } from '@mui/material/styles';
 
 import { JSX } from '@emotion/react/jsx-runtime';
+import { redirectIn, withRedirect } from '../../../utils/after-login';
 
 interface HeaderProps {
   type: 'only-signup' | 'only-signin' | 'none';
@@ -86,17 +87,9 @@ interface ButtonProps {
   className?: string;
 }
 
+/** The login and the registration lead to each other without losing where the person was going. */
 export const SignInButton = (props: ButtonProps): React.ReactElement => {
-  return (
-    <span className={`${props.className}`}>
-      <Button color="primary" size="medium" variant="outlined" component={Link} to="/c/login">
-        <FormattedMessage id="login.signin" defaultMessage="Sign In" />
-      </Button>
-    </span>
-  );
-};
-
-const SignUpButton = (props: ButtonProps): React.ReactElement => {
+  const { search } = useLocation();
   return (
     <span className={`${props.className}`}>
       <Button
@@ -104,7 +97,24 @@ const SignUpButton = (props: ButtonProps): React.ReactElement => {
         size="medium"
         variant="outlined"
         component={Link}
-        to="/c/registration"
+        to={withRedirect('/c/login', redirectIn(search))}
+      >
+        <FormattedMessage id="login.signin" defaultMessage="Sign In" />
+      </Button>
+    </span>
+  );
+};
+
+const SignUpButton = (props: ButtonProps): React.ReactElement => {
+  const { search } = useLocation();
+  return (
+    <span className={`${props.className}`}>
+      <Button
+        color="primary"
+        size="medium"
+        variant="outlined"
+        component={Link}
+        to={withRedirect('/c/registration', redirectIn(search))}
       >
         <FormattedMessage id="login.signup" defaultMessage="Sign Up" />
       </Button>

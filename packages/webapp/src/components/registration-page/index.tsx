@@ -23,7 +23,7 @@ import {
   GoogleReCaptchaCheckbox,
   useGoogleReCaptcha,
 } from '@google-recaptcha/react';
-import { useNavigate } from 'react-router';
+import { useLocation, useNavigate } from 'react-router';
 import { ErrorInfo } from '../../classes/client';
 
 import AccountAccessLayout from '../layout/AccountAccessLayout';
@@ -50,6 +50,7 @@ import Link from '@mui/material/Link';
 import { SEOHead } from '../seo';
 import { getCanonicalUrl, getAlternateLanguageUrls } from '../../utils/seo-locale';
 import { startOAuthFlow } from '../../utils/oauth-flow';
+import { redirectIn, rememberAfterSignUp, withRedirect } from '../../utils/after-login';
 
 export type Model = {
   email: string;
@@ -97,12 +98,16 @@ const RegistrationForm = ({ onCaptchaReset }: { onCaptchaReset?: () => void }) =
   const [model, setModel] = useState<Model>(defaultModel);
   const [error, setError] = useState<ErrorInfo>();
   const navigate = useNavigate();
+  const redirect = redirectIn(useLocation().search);
   const intl = useIntl();
 
   const client = use(ClientContext);
   const mutation = useMutation<void, ErrorInfo, Model>({
     mutationFn: (model: Model) => client.registerNewUser({ ...model }),
-    onSuccess: () => navigate('/c/registration-success'),
+    onSuccess: () => {
+      rememberAfterSignUp(redirect);
+      navigate('/c/registration-success');
+    },
     onError: (error) => {
       setError(error);
       onCaptchaReset?.();
@@ -155,7 +160,7 @@ const RegistrationForm = ({ onCaptchaReset }: { onCaptchaReset?: () => void }) =
       console.error(`${providerName} OAuth callback URL is null`);
       return;
     }
-    startOAuthFlow(authUrl);
+    startOAuthFlow(authUrl, redirect);
   };
 
   return (
@@ -401,7 +406,7 @@ const RegistrationForm = ({ onCaptchaReset }: { onCaptchaReset?: () => void }) =
         </Grid>
       </Grid>
       <Grid size={12} sx={{ textAlign: 'center', mt: 2 }}>
-        <Link component={RouterLink} to="/c/login">
+        <Link component={RouterLink} to={withRedirect('/c/login', redirect)}>
           <FormattedMessage id="header.haveaccount" defaultMessage="Already have an account?" />
         </Link>
       </Grid>
@@ -412,6 +417,7 @@ const RegistrationForm = ({ onCaptchaReset }: { onCaptchaReset?: () => void }) =
 const RegistationPage = (): React.ReactElement => {
   const intl = useIntl();
   const navigate = useNavigate();
+  const loginPath = withRedirect('/c/login', redirectIn(useLocation().search));
 
   useEffect(() => {
     document.title = intl.formatMessage({
@@ -428,9 +434,9 @@ const RegistationPage = (): React.ReactElement => {
   // Redirect to login if registration is disabled
   useEffect(() => {
     if (!AppConfig.isRegistrationEnabled()) {
-      navigate('/c/login');
+      navigate(loginPath);
     }
-  }, [navigate]);
+  }, [navigate, loginPath]);
 
   // Don't render if registration is disabled
   if (!AppConfig.isRegistrationEnabled()) {

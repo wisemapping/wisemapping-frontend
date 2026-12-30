@@ -16,7 +16,7 @@
  *   limitations under the License.
  */
 
-import { fireEvent, screen, waitFor } from '@testing-library/react';
+import { cleanup, fireEvent, screen, waitFor } from '@testing-library/react';
 
 jest.mock('react-router', () => jest.requireActual('../router-mock'));
 jest.mock('../../../../src/components/seo', () => ({ SEOHead: () => null }));
@@ -75,9 +75,11 @@ import { initAppConfig, installMatchMedia, renderPage, stubConfig } from '../hel
 import { resetRouter, routerState, setLocation } from '../router-mock';
 import { BURST_TEXT, typeInBurst } from '../../burst-typing';
 import { defined } from '../../defined';
+import { readAfterSignUp } from '../../../../src/utils/after-login';
+import { peekOAuthFlow } from '../../../../src/utils/oauth-flow';
 
-const setup = () => {
-  setLocation('/c/registration');
+const setup = (path = '/c/registration') => {
+  setLocation(path);
   const client = {
     registerNewUser: jest.fn<Promise<void>, [unknown]>(() => Promise.resolve()),
   };
@@ -196,6 +198,49 @@ describe('RegistrationPage', () => {
     setup();
     const links = screen.getAllByRole('link', { name: 'Already have an account?' });
     expect(links.map((link) => link.getAttribute('href'))).toContain('/c/login');
+  });
+
+  // The WiseMapping app sends here who has no account, and waits for the session.
+  describe('with somewhere to go afterwards', () => {
+    const APP_LOGIN = '/c/app-login?state=abc&key=xyz';
+    const PAGE = `/c/registration?redirect=${encodeURIComponent(APP_LOGIN)}`;
+    const LOGIN = `/c/login?redirect=${encodeURIComponent(APP_LOGIN)}`;
+
+    test('a provider brings the person back to it', () => {
+      stubConfig({ googleOauth2Enabled: true, googleOauth2Url: 'https://accounts.example.com/a' });
+      setup(PAGE);
+      fireEvent.click(screen.getByRole('button', { name: 'Sign up with Google' }));
+
+      expect(peekOAuthFlow()?.redirect).toBe(APP_LOGIN);
+    });
+
+    test('the login keeps it, from the links of the page', () => {
+      setup(PAGE);
+      expect(
+        screen.getByRole('link', { name: 'Already have an account?' }).getAttribute('href'),
+      ).toBe(LOGIN);
+      expect(screen.getByRole('link', { name: 'Sign In' }).getAttribute('href')).toBe(LOGIN);
+    });
+
+    test('it waits for the activation email, until another account is registered', async () => {
+      setup(PAGE);
+      fill();
+      submit();
+      await waitFor(() => expect(readAfterSignUp()).toBe(APP_LOGIN));
+      cleanup();
+
+      setup();
+      fill();
+      submit();
+      await waitFor(() => expect(readAfterSignUp()).toBeUndefined());
+    });
+
+    test('only inside of this site', () => {
+      setup('/c/registration?redirect=https%3A%2F%2Fevil.example');
+      expect(
+        screen.getByRole('link', { name: 'Already have an account?' }).getAttribute('href'),
+      ).toBe('/c/login');
+    });
   });
 
   test('offers sign-up with the enabled OAuth providers', () => {

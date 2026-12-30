@@ -29,6 +29,7 @@ import { trackPageView } from '../../utils/analytics';
 import { ClientContext } from '../../classes/provider/client-context';
 import { SEOHead } from '../seo';
 import { getCanonicalUrl, getAlternateLanguageUrls } from '../../utils/seo-locale';
+import { readAfterSignUp, withRedirect } from '../../utils/after-login';
 
 const ActivationPage = (): React.ReactElement => {
   const intl = useIntl();
@@ -141,7 +142,7 @@ const ActivationPage = (): React.ReactElement => {
                 />
               </Alert>
 
-              <ButtonLink to="/c/login">
+              <ButtonLink to={withRedirect('/c/login', readAfterSignUp())}>
                 <Button color="primary" size="medium" variant="contained" disableElevation={true}>
                   <FormattedMessage id="login.signin" defaultMessage="Sign In" />
                 </Button>

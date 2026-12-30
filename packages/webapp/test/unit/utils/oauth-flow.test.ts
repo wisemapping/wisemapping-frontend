@@ -38,7 +38,7 @@ describe('OAuth flow mark', () => {
   test('starting a flow goes to the provider and remembers where to come back to', () => {
     startOAuthFlow('https://accounts.example.com/auth', '/c/maps/3');
 
-    expect(leaveTo).toHaveBeenCalledWith('https://accounts.example.com/auth');
+    expect(leaveTo).toHaveBeenCalledWith('https://accounts.example.com/auth?state=%2Fc%2Fmaps%2F3');
     expect(takeOAuthFlow()).toMatchObject({ redirect: '/c/maps/3' });
   });
 
