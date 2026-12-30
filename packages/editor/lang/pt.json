@@ -122,20 +122,11 @@
   "editor-tour.visualization.title": {
     "defaultMessage": "Navegue pelo seu mapa"
   },
-  "editor.edit-description-mobile": {
-    "defaultMessage": "Funcionalidades limitadas de edição de mapa mental são suportadas em dispositivos móveis. Use um navegador desktop para funcionalidades completas do editor."
-  },
   "editor.try-welcome": {
     "defaultMessage": "Este espaço de edição mostra algumas das capacidades do editor de mapas mentais!"
   },
   "editor.try-welcome-description": {
     "defaultMessage": "Cadastre-se para começar a criar, compartilhar e publicar um número ilimitado de mapas mentais gratuitamente."
-  },
-  "editor.try-welcome-description-mobile": {
-    "defaultMessage": "Cadastre-se para começar a criar, compartilhar e publicar um número ilimitado de mapas mentais gratuitamente. Funcionalidades limitadas de edição de mapa mental são suportadas em dispositivos móveis. Use um navegador desktop para funcionalidades completas do editor."
-  },
-  "editor.try-welcome-mobile": {
-    "defaultMessage": "Este espaço de edição mostra algumas das capacidades do editor de mapas mentais!"
   },
   "icon-picker.show-images": {
     "defaultMessage": "Mostrar imagens"
@@ -1084,5 +1075,65 @@
   },
   "save-status.refused": {
     "defaultMessage": "Não é possível salvar o mapa: {reason}"
+  },
+  "touch.more": {
+    "defaultMessage": "Mais"
+  },
+  "touch.add-child": {
+    "defaultMessage": "Adicionar subtópico"
+  },
+  "touch.add-sibling": {
+    "defaultMessage": "Adicionar tópico no mesmo nível"
+  },
+  "touch.add-topic": {
+    "defaultMessage": "Adicionar tópico"
+  },
+  "touch.edit-text": {
+    "defaultMessage": "Editar texto"
+  },
+  "touch.copy": {
+    "defaultMessage": "Copiar"
+  },
+  "touch.paste": {
+    "defaultMessage": "Colar como subtópico"
+  },
+  "touch.select-several": {
+    "defaultMessage": "Selecionar vários tópicos"
+  },
+  "touch.tap-to-select": {
+    "defaultMessage": "Toque nos tópicos para selecionar"
+  },
+  "touch.selected": {
+    "defaultMessage": "{count} selecionados"
+  },
+  "touch.done": {
+    "defaultMessage": "Concluído"
+  },
+  "touch.cancel": {
+    "defaultMessage": "Cancelar"
+  },
+  "touch.new-line": {
+    "defaultMessage": "Nova linha"
+  },
+  "touch.relate-to": {
+    "defaultMessage": "Toque no tópico a conectar"
+  },
+  "touch.topic-tools": {
+    "defaultMessage": "Tópico"
+  },
+  "touch.map-tools": {
+    "defaultMessage": "Mapa"
+  },
+  "touch.outdent": {
+    "defaultMessage": "Subir um nível"
+  },
+  "touch.indent": {
+    "defaultMessage": "Descer um nível"
+  },
+  "touch.move-up": {
+    "defaultMessage": "Mover para cima"
+  },
+  "touch.move-down": {
+    "defaultMessage": "Mover para baixo"
   }
 }

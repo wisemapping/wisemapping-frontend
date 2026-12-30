@@ -37,6 +37,7 @@ import { createThemeStorage, Providers } from './helpers';
 
 const platform = { mac: false, keyboardDisabled: false };
 jest.mock('@wisemapping/mindplot', () => ({
+  isTouchDevice: () => false,
   isMacPlatform: () => platform.mac,
   DesignerKeyboard: {
     isDisabled: () => platform.keyboardDisabled,

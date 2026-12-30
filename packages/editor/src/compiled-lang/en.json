@@ -681,12 +681,6 @@
       "value": "Find your way around"
     }
   ],
-  "editor.edit-description-mobile": [
-    {
-      "type": 0,
-      "value": "Limited mindmap edition capabilities are supported in Mobile devices. Use Desktop browser for full editor capabilities."
-    }
-  ],
   "editor.try-welcome": [
     {
       "type": 0,
@@ -697,18 +691,6 @@
     {
       "type": 0,
       "value": "Sign Up to start creating, sharing and publishing unlimited number of mindmaps for free."
-    }
-  ],
-  "editor.try-welcome-description-mobile": [
-    {
-      "type": 0,
-      "value": "Sign Up to start creating, sharing and publishing unlimited number of mindmaps for free. Limited mindmap edition capabilties are supported in Mobile devices. Use Desktop browser for full editor capabilies."
-    }
-  ],
-  "editor.try-welcome-mobile": [
-    {
-      "type": 0,
-      "value": "This edition space showcases some of the mindmap editor capabilities!"
     }
   ],
   "emoji-picker.search-placeholder": [
@@ -2181,6 +2163,130 @@
     {
       "type": 0,
       "value": "Reset to Default"
+    }
+  ],
+  "touch.add-child": [
+    {
+      "type": 0,
+      "value": "Add subtopic"
+    }
+  ],
+  "touch.add-sibling": [
+    {
+      "type": 0,
+      "value": "Add topic at the same level"
+    }
+  ],
+  "touch.add-topic": [
+    {
+      "type": 0,
+      "value": "Add topic"
+    }
+  ],
+  "touch.cancel": [
+    {
+      "type": 0,
+      "value": "Cancel"
+    }
+  ],
+  "touch.copy": [
+    {
+      "type": 0,
+      "value": "Copy"
+    }
+  ],
+  "touch.done": [
+    {
+      "type": 0,
+      "value": "Done"
+    }
+  ],
+  "touch.edit-text": [
+    {
+      "type": 0,
+      "value": "Edit text"
+    }
+  ],
+  "touch.indent": [
+    {
+      "type": 0,
+      "value": "Move a level down"
+    }
+  ],
+  "touch.map-tools": [
+    {
+      "type": 0,
+      "value": "Map"
+    }
+  ],
+  "touch.more": [
+    {
+      "type": 0,
+      "value": "More"
+    }
+  ],
+  "touch.move-down": [
+    {
+      "type": 0,
+      "value": "Move down"
+    }
+  ],
+  "touch.move-up": [
+    {
+      "type": 0,
+      "value": "Move up"
+    }
+  ],
+  "touch.new-line": [
+    {
+      "type": 0,
+      "value": "New line"
+    }
+  ],
+  "touch.outdent": [
+    {
+      "type": 0,
+      "value": "Move a level up"
+    }
+  ],
+  "touch.paste": [
+    {
+      "type": 0,
+      "value": "Paste as subtopic"
+    }
+  ],
+  "touch.relate-to": [
+    {
+      "type": 0,
+      "value": "Tap the topic to connect it to"
+    }
+  ],
+  "touch.select-several": [
+    {
+      "type": 0,
+      "value": "Select several topics"
+    }
+  ],
+  "touch.selected": [
+    {
+      "type": 1,
+      "value": "count"
+    },
+    {
+      "type": 0,
+      "value": " selected"
+    }
+  ],
+  "touch.tap-to-select": [
+    {
+      "type": 0,
+      "value": "Tap the topics to select"
+    }
+  ],
+  "touch.topic-tools": [
+    {
+      "type": 0,
+      "value": "Topic"
     }
   ],
   "unified-styling.background-color": [

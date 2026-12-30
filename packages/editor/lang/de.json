@@ -62,15 +62,6 @@
   "editor.try-welcome-description": {
     "defaultMessage": "Registriere dich, um kostenlos unbegrenzt viele Mindmaps zu erstellen, zu teilen und zu veröffentlichen."
   },
-  "editor.try-welcome-mobile": {
-    "defaultMessage": "Diese Edition zeigt einige der Mindmap-Funktionen!"
-  },
-  "editor.try-welcome-description-mobile": {
-    "defaultMessage": "Registriere dich, um kostenlos unbegrenzt viele Mindmaps zu erstellen, zu teilen und zu veröffentlichen. Auf Mobilgeräten ist das Bearbeiten von Mindmaps nur eingeschränkt möglich. Verwende einen Desktop-Browser für alle Editorfunktionen."
-  },
-  "editor.edit-description-mobile": {
-    "defaultMessage": "Auf Mobilgeräten ist das Bearbeiten von Mindmaps nur eingeschränkt möglich. Verwende einen Desktop-Browser für alle Editorfunktionen."
-  },
   "action.accept": {
     "defaultMessage": "Akzeptieren"
   },
@@ -1084,5 +1075,65 @@
   },
   "save-status.refused": {
     "defaultMessage": "Die Mindmap kann nicht gespeichert werden: {reason}"
+  },
+  "touch.more": {
+    "defaultMessage": "Mehr"
+  },
+  "touch.add-child": {
+    "defaultMessage": "Unterthema hinzufügen"
+  },
+  "touch.add-sibling": {
+    "defaultMessage": "Thema auf gleicher Ebene hinzufügen"
+  },
+  "touch.add-topic": {
+    "defaultMessage": "Thema hinzufügen"
+  },
+  "touch.edit-text": {
+    "defaultMessage": "Text bearbeiten"
+  },
+  "touch.copy": {
+    "defaultMessage": "Kopieren"
+  },
+  "touch.paste": {
+    "defaultMessage": "Als Unterthema einfügen"
+  },
+  "touch.select-several": {
+    "defaultMessage": "Mehrere Themen auswählen"
+  },
+  "touch.tap-to-select": {
+    "defaultMessage": "Auf die gewünschten Themen tippen"
+  },
+  "touch.selected": {
+    "defaultMessage": "{count} ausgewählt"
+  },
+  "touch.done": {
+    "defaultMessage": "Fertig"
+  },
+  "touch.cancel": {
+    "defaultMessage": "Abbrechen"
+  },
+  "touch.new-line": {
+    "defaultMessage": "Neue Zeile"
+  },
+  "touch.relate-to": {
+    "defaultMessage": "Auf das zu verbindende Thema tippen"
+  },
+  "touch.topic-tools": {
+    "defaultMessage": "Thema"
+  },
+  "touch.map-tools": {
+    "defaultMessage": "Karte"
+  },
+  "touch.outdent": {
+    "defaultMessage": "Eine Ebene höher"
+  },
+  "touch.indent": {
+    "defaultMessage": "Eine Ebene tiefer"
+  },
+  "touch.move-up": {
+    "defaultMessage": "Nach oben"
+  },
+  "touch.move-down": {
+    "defaultMessage": "Nach unten"
   }
 }

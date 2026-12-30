@@ -119,20 +119,11 @@
   "editor-tour.visualization.title": {
     "defaultMessage": "マップを見渡す"
   },
-  "editor.edit-description-mobile": {
-    "defaultMessage": "モバイルデバイスでは限定的なマインドマップ編集機能がサポートされています。完全なエディター機能にはデスクトップブラウザを使用してください。"
-  },
   "editor.try-welcome": {
     "defaultMessage": "この編集スペースでは、マインドマップエディターの機能の一部をご紹介しています！"
   },
   "editor.try-welcome-description": {
     "defaultMessage": "無料で無制限のマインドマップを作成、共有、公開するためにサインアップしてください。"
-  },
-  "editor.try-welcome-description-mobile": {
-    "defaultMessage": "無料で無制限のマインドマップを作成、共有、公開するためにサインアップしてください。モバイルデバイスでは限定的なマインドマップ編集機能がサポートされています。完全なエディター機能にはデスクトップブラウザを使用してください。"
-  },
-  "editor.try-welcome-mobile": {
-    "defaultMessage": "この編集スペースでは、マインドマップエディターの機能の一部をご紹介しています！"
   },
   "icon-picker.show-images": {
     "defaultMessage": "画像を表示"
@@ -1084,5 +1075,65 @@
   },
   "save-status.refused": {
     "defaultMessage": "マップを保存できません: {reason}"
+  },
+  "touch.more": {
+    "defaultMessage": "その他"
+  },
+  "touch.add-child": {
+    "defaultMessage": "サブトピックを追加"
+  },
+  "touch.add-sibling": {
+    "defaultMessage": "同じレベルにトピックを追加"
+  },
+  "touch.add-topic": {
+    "defaultMessage": "トピックを追加"
+  },
+  "touch.edit-text": {
+    "defaultMessage": "テキストを編集"
+  },
+  "touch.copy": {
+    "defaultMessage": "コピー"
+  },
+  "touch.paste": {
+    "defaultMessage": "サブトピックとして貼り付け"
+  },
+  "touch.select-several": {
+    "defaultMessage": "複数のトピックを選択"
+  },
+  "touch.tap-to-select": {
+    "defaultMessage": "選択するトピックをタップ"
+  },
+  "touch.selected": {
+    "defaultMessage": "{count} 件選択中"
+  },
+  "touch.done": {
+    "defaultMessage": "完了"
+  },
+  "touch.cancel": {
+    "defaultMessage": "キャンセル"
+  },
+  "touch.new-line": {
+    "defaultMessage": "改行"
+  },
+  "touch.relate-to": {
+    "defaultMessage": "接続先のトピックをタップ"
+  },
+  "touch.topic-tools": {
+    "defaultMessage": "トピック"
+  },
+  "touch.map-tools": {
+    "defaultMessage": "マップ"
+  },
+  "touch.outdent": {
+    "defaultMessage": "レベルを上げる"
+  },
+  "touch.indent": {
+    "defaultMessage": "レベルを下げる"
+  },
+  "touch.move-up": {
+    "defaultMessage": "上へ移動"
+  },
+  "touch.move-down": {
+    "defaultMessage": "下へ移動"
   }
 }

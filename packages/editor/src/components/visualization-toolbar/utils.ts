@@ -16,7 +16,7 @@
  *   limitations under the License.
  */
 
-import { isMacPlatform } from '@wisemapping/mindplot';
+import { isMacPlatform, isTouchDevice } from '@wisemapping/mindplot';
 
 /**
  * Appends the platform's shortcut modifier to a tooltip, e.g. "Zoom In (⌘+=)".
@@ -24,8 +24,12 @@ import { isMacPlatform } from '@wisemapping/mindplot';
  * The single formatter for the whole editor; `keyTooltip` in the app bar and in
  * the editor-panel config builder were two further copies of the same logic
  * with a different separator.
+ * A touch screen has no keys: there it is the message alone.
  */
 export const formatTooltip = (message: string, shortcut: string): string => {
+  if (isTouchDevice()) {
+    return message;
+  }
   const modifierKey = isMacPlatform() ? '⌘' : 'Ctrl';
   return `${message} (${modifierKey}+${shortcut})`;
 };

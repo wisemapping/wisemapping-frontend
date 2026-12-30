@@ -15,16 +15,17 @@
  *   See the License for the specific language governing permissions and
  *   limitations under the License.
  */
-import { EditorRenderMode } from '@wisemapping/mindplot';
+import { type EditorRenderMode, isTouchDevice } from '@wisemapping/mindplot';
 import ActionType from '../action-type';
 
 class Capability {
   readonly mode: EditorRenderMode;
+  /** A phone or a tablet: the editor has its toolbars for the fingers there. */
   readonly isMobile: boolean;
 
   constructor(mode: EditorRenderMode) {
     this.mode = mode;
-    this.isMobile = this.parseMobile();
+    this.isMobile = isTouchDevice() || this.parseMobile();
   }
 
   private parseMobile = () => {
@@ -81,17 +82,6 @@ const ActionConfigByRenderMode: Record<ActionType, CapabilitySupport> = {
     desktop: {
       hidden: ['showcase', 'desktop'],
     },
-    mobile: {
-      hidden: [
-        'viewonly-public',
-        'viewonly-private',
-        'showcase',
-        'edition-viewer',
-        'edition-editor',
-        'edition-owner',
-        'desktop',
-      ],
-    },
   },
   share: {
     desktop: {
@@ -104,32 +94,10 @@ const ActionConfigByRenderMode: Record<ActionType, CapabilitySupport> = {
         'desktop',
       ],
     },
-    mobile: {
-      hidden: [
-        'viewonly-public',
-        'viewonly-private',
-        'showcase',
-        'edition-viewer',
-        'edition-editor',
-        'edition-owner',
-        'desktop',
-      ],
-    },
   },
   info: {
     desktop: {
       hidden: ['showcase', 'desktop'],
-    },
-    mobile: {
-      hidden: [
-        'viewonly-public',
-        'viewonly-private',
-        'showcase',
-        'edition-viewer',
-        'edition-editor',
-        'edition-owner',
-        'desktop',
-      ],
     },
   },
   account: {
@@ -154,42 +122,9 @@ const ActionConfigByRenderMode: Record<ActionType, CapabilitySupport> = {
     desktop: {
       hidden: ['viewonly-public', 'viewonly-private', 'edition-viewer', 'showcase', 'desktop'],
     },
-    mobile: {
-      hidden: [
-        'viewonly-public',
-        'viewonly-private',
-        'showcase',
-        'edition-viewer',
-        'edition-editor',
-        'edition-owner',
-        'desktop',
-      ],
-    },
   },
-  export: {
-    mobile: {
-      hidden: [
-        'viewonly-public',
-        'viewonly-private',
-        'showcase',
-        'edition-viewer',
-        'edition-editor',
-        'edition-owner',
-      ],
-    },
-  },
-  'appbar-title': {
-    mobile: {
-      hidden: [
-        'viewonly-public',
-        'viewonly-private',
-        'showcase',
-        'edition-viewer',
-        'edition-editor',
-        'edition-owner',
-      ],
-    },
-  },
+  export: {},
+  'appbar-title': {},
   'sign-up': {
     desktop: {
       hidden: [
@@ -206,31 +141,10 @@ const ActionConfigByRenderMode: Record<ActionType, CapabilitySupport> = {
     desktop: {
       hidden: ['showcase', 'viewonly-private', 'viewonly-public', 'desktop'],
     },
-    mobile: {
-      hidden: [
-        'viewonly-public',
-        'viewonly-private',
-        'showcase',
-        'edition-viewer',
-        'edition-editor',
-        'edition-owner',
-        'desktop',
-      ],
-    },
   },
   theme: {
     desktop: {
       hidden: ['viewonly-public', 'viewonly-private', 'edition-viewer'],
-    },
-    mobile: {
-      hidden: [
-        'viewonly-public',
-        'viewonly-private',
-        'showcase',
-        'edition-viewer',
-        'edition-editor',
-        'edition-owner',
-      ],
     },
   },
   rename: {
@@ -243,30 +157,9 @@ const ActionConfigByRenderMode: Record<ActionType, CapabilitySupport> = {
         'edition-editor',
       ],
     },
-    mobile: {
-      hidden: [
-        'viewonly-public',
-        'viewonly-private',
-        'showcase',
-        'edition-viewer',
-        'edition-editor',
-        'edition-owner',
-      ],
-    },
   },
-  // Shown in every mode on a desktop, try (showcase) included: there it opens with a guide.
-  'outline-view': {
-    mobile: {
-      hidden: [
-        'viewonly-public',
-        'viewonly-private',
-        'showcase',
-        'edition-viewer',
-        'edition-editor',
-        'edition-owner',
-      ],
-    },
-  },
+  // Shown in every mode, try (showcase) included: there it opens with a guide.
+  'outline-view': {},
   // Every mode presents: a talk is given from the editor, a shared link or an embedded map.
   presentation: {},
   layout: {

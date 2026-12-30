@@ -659,12 +659,6 @@
       "value": "Làm quen với giao diện"
     }
   ],
-  "editor.edit-description-mobile": [
-    {
-      "type": 0,
-      "value": "Trên thiết bị di động, khả năng chỉnh sửa sơ đồ tư duy bị giới hạn. Hãy dùng trình duyệt trên máy tính để có đầy đủ tính năng."
-    }
-  ],
   "editor.try-welcome": [
     {
       "type": 0,
@@ -675,18 +669,6 @@
     {
       "type": 0,
       "value": "Đăng ký để bắt đầu tạo, chia sẻ và xuất bản miễn phí không giới hạn số sơ đồ tư duy."
-    }
-  ],
-  "editor.try-welcome-description-mobile": [
-    {
-      "type": 0,
-      "value": "Đăng ký để bắt đầu tạo, chia sẻ và xuất bản miễn phí không giới hạn số sơ đồ tư duy. Trên thiết bị di động, khả năng chỉnh sửa bị giới hạn. Hãy dùng trình duyệt trên máy tính để có đầy đủ tính năng."
-    }
-  ],
-  "editor.try-welcome-mobile": [
-    {
-      "type": 0,
-      "value": "Không gian chỉnh sửa này giới thiệu một số tính năng của trình chỉnh sửa sơ đồ tư duy!"
     }
   ],
   "emoji-picker.search-placeholder": [
@@ -2159,6 +2141,130 @@
     {
       "type": 0,
       "value": "Đặt lại mặc định"
+    }
+  ],
+  "touch.add-child": [
+    {
+      "type": 0,
+      "value": "Thêm chủ đề con"
+    }
+  ],
+  "touch.add-sibling": [
+    {
+      "type": 0,
+      "value": "Thêm chủ đề cùng cấp"
+    }
+  ],
+  "touch.add-topic": [
+    {
+      "type": 0,
+      "value": "Thêm chủ đề"
+    }
+  ],
+  "touch.cancel": [
+    {
+      "type": 0,
+      "value": "Hủy"
+    }
+  ],
+  "touch.copy": [
+    {
+      "type": 0,
+      "value": "Sao chép"
+    }
+  ],
+  "touch.done": [
+    {
+      "type": 0,
+      "value": "Xong"
+    }
+  ],
+  "touch.edit-text": [
+    {
+      "type": 0,
+      "value": "Sửa văn bản"
+    }
+  ],
+  "touch.indent": [
+    {
+      "type": 0,
+      "value": "Xuống một cấp"
+    }
+  ],
+  "touch.map-tools": [
+    {
+      "type": 0,
+      "value": "Bản đồ"
+    }
+  ],
+  "touch.more": [
+    {
+      "type": 0,
+      "value": "Thêm"
+    }
+  ],
+  "touch.move-down": [
+    {
+      "type": 0,
+      "value": "Di chuyển xuống"
+    }
+  ],
+  "touch.move-up": [
+    {
+      "type": 0,
+      "value": "Di chuyển lên"
+    }
+  ],
+  "touch.new-line": [
+    {
+      "type": 0,
+      "value": "Dòng mới"
+    }
+  ],
+  "touch.outdent": [
+    {
+      "type": 0,
+      "value": "Lên một cấp"
+    }
+  ],
+  "touch.paste": [
+    {
+      "type": 0,
+      "value": "Dán làm chủ đề con"
+    }
+  ],
+  "touch.relate-to": [
+    {
+      "type": 0,
+      "value": "Chạm vào chủ đề cần kết nối"
+    }
+  ],
+  "touch.select-several": [
+    {
+      "type": 0,
+      "value": "Chọn nhiều chủ đề"
+    }
+  ],
+  "touch.selected": [
+    {
+      "type": 0,
+      "value": "Đã chọn "
+    },
+    {
+      "type": 1,
+      "value": "count"
+    }
+  ],
+  "touch.tap-to-select": [
+    {
+      "type": 0,
+      "value": "Chạm vào các chủ đề để chọn"
+    }
+  ],
+  "touch.topic-tools": [
+    {
+      "type": 0,
+      "value": "Chủ đề"
     }
   ],
   "unified-styling.background-color": [

@@ -689,12 +689,6 @@
       "value": "Navegue pelo seu mapa"
     }
   ],
-  "editor.edit-description-mobile": [
-    {
-      "type": 0,
-      "value": "Funcionalidades limitadas de edição de mapa mental são suportadas em dispositivos móveis. Use um navegador desktop para funcionalidades completas do editor."
-    }
-  ],
   "editor.try-welcome": [
     {
       "type": 0,
@@ -705,18 +699,6 @@
     {
       "type": 0,
       "value": "Cadastre-se para começar a criar, compartilhar e publicar um número ilimitado de mapas mentais gratuitamente."
-    }
-  ],
-  "editor.try-welcome-description-mobile": [
-    {
-      "type": 0,
-      "value": "Cadastre-se para começar a criar, compartilhar e publicar um número ilimitado de mapas mentais gratuitamente. Funcionalidades limitadas de edição de mapa mental são suportadas em dispositivos móveis. Use um navegador desktop para funcionalidades completas do editor."
-    }
-  ],
-  "editor.try-welcome-mobile": [
-    {
-      "type": 0,
-      "value": "Este espaço de edição mostra algumas das capacidades do editor de mapas mentais!"
     }
   ],
   "emoji-picker.search-placeholder": [
@@ -2189,6 +2171,130 @@
     {
       "type": 0,
       "value": "Restaurar padrão"
+    }
+  ],
+  "touch.add-child": [
+    {
+      "type": 0,
+      "value": "Adicionar subtópico"
+    }
+  ],
+  "touch.add-sibling": [
+    {
+      "type": 0,
+      "value": "Adicionar tópico no mesmo nível"
+    }
+  ],
+  "touch.add-topic": [
+    {
+      "type": 0,
+      "value": "Adicionar tópico"
+    }
+  ],
+  "touch.cancel": [
+    {
+      "type": 0,
+      "value": "Cancelar"
+    }
+  ],
+  "touch.copy": [
+    {
+      "type": 0,
+      "value": "Copiar"
+    }
+  ],
+  "touch.done": [
+    {
+      "type": 0,
+      "value": "Concluído"
+    }
+  ],
+  "touch.edit-text": [
+    {
+      "type": 0,
+      "value": "Editar texto"
+    }
+  ],
+  "touch.indent": [
+    {
+      "type": 0,
+      "value": "Descer um nível"
+    }
+  ],
+  "touch.map-tools": [
+    {
+      "type": 0,
+      "value": "Mapa"
+    }
+  ],
+  "touch.more": [
+    {
+      "type": 0,
+      "value": "Mais"
+    }
+  ],
+  "touch.move-down": [
+    {
+      "type": 0,
+      "value": "Mover para baixo"
+    }
+  ],
+  "touch.move-up": [
+    {
+      "type": 0,
+      "value": "Mover para cima"
+    }
+  ],
+  "touch.new-line": [
+    {
+      "type": 0,
+      "value": "Nova linha"
+    }
+  ],
+  "touch.outdent": [
+    {
+      "type": 0,
+      "value": "Subir um nível"
+    }
+  ],
+  "touch.paste": [
+    {
+      "type": 0,
+      "value": "Colar como subtópico"
+    }
+  ],
+  "touch.relate-to": [
+    {
+      "type": 0,
+      "value": "Toque no tópico a conectar"
+    }
+  ],
+  "touch.select-several": [
+    {
+      "type": 0,
+      "value": "Selecionar vários tópicos"
+    }
+  ],
+  "touch.selected": [
+    {
+      "type": 1,
+      "value": "count"
+    },
+    {
+      "type": 0,
+      "value": " selecionados"
+    }
+  ],
+  "touch.tap-to-select": [
+    {
+      "type": 0,
+      "value": "Toque nos tópicos para selecionar"
+    }
+  ],
+  "touch.topic-tools": [
+    {
+      "type": 0,
+      "value": "Tópico"
     }
   ],
   "unified-styling.background-color": [

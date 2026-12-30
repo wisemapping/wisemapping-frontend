@@ -122,20 +122,11 @@
   "editor-tour.visualization.title": {
     "defaultMessage": "Орієнтуйтеся на карті"
   },
-  "editor.edit-description-mobile": {
-    "defaultMessage": "Обмежені можливості редагування карт розуму підтримуються на мобільних пристроях. Використовуйте настільний браузер для повних можливостей редактора."
-  },
   "editor.try-welcome": {
     "defaultMessage": "Цей простір редагування демонструє деякі можливості редактора карт розуму!"
   },
   "editor.try-welcome-description": {
     "defaultMessage": "Зареєструйтеся, щоб почати створювати, ділитися та публікувати необмежену кількість карт розуму безкоштовно."
-  },
-  "editor.try-welcome-description-mobile": {
-    "defaultMessage": "Зареєструйтеся, щоб почати створювати, ділитися та публікувати необмежену кількість карт розуму безкоштовно. Обмежені можливості редагування карт розуму підтримуються на мобільних пристроях. Використовуйте настільний браузер для повних можливостей редактора."
-  },
-  "editor.try-welcome-mobile": {
-    "defaultMessage": "Цей простір редагування демонструє деякі можливості редактора карт розуму!"
   },
   "icon-picker.show-images": {
     "defaultMessage": "Показати зображення"
@@ -1084,5 +1075,65 @@
   },
   "save-status.refused": {
     "defaultMessage": "Не вдається зберегти карту: {reason}"
+  },
+  "touch.more": {
+    "defaultMessage": "Більше"
+  },
+  "touch.add-child": {
+    "defaultMessage": "Додати підтему"
+  },
+  "touch.add-sibling": {
+    "defaultMessage": "Додати тему того ж рівня"
+  },
+  "touch.add-topic": {
+    "defaultMessage": "Додати тему"
+  },
+  "touch.edit-text": {
+    "defaultMessage": "Редагувати текст"
+  },
+  "touch.copy": {
+    "defaultMessage": "Копіювати"
+  },
+  "touch.paste": {
+    "defaultMessage": "Вставити як підтему"
+  },
+  "touch.select-several": {
+    "defaultMessage": "Вибрати кілька тем"
+  },
+  "touch.tap-to-select": {
+    "defaultMessage": "Торкніться потрібних тем"
+  },
+  "touch.selected": {
+    "defaultMessage": "Вибрано: {count}"
+  },
+  "touch.done": {
+    "defaultMessage": "Готово"
+  },
+  "touch.cancel": {
+    "defaultMessage": "Скасувати"
+  },
+  "touch.new-line": {
+    "defaultMessage": "Новий рядок"
+  },
+  "touch.relate-to": {
+    "defaultMessage": "Торкніться теми для зв’язку"
+  },
+  "touch.topic-tools": {
+    "defaultMessage": "Тема"
+  },
+  "touch.map-tools": {
+    "defaultMessage": "Карта"
+  },
+  "touch.outdent": {
+    "defaultMessage": "Рівнем вище"
+  },
+  "touch.indent": {
+    "defaultMessage": "Рівнем нижче"
+  },
+  "touch.move-up": {
+    "defaultMessage": "Перемістити вгору"
+  },
+  "touch.move-down": {
+    "defaultMessage": "Перемістити вниз"
   }
 }

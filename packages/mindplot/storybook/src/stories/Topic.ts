@@ -48,6 +48,7 @@ const storyDesignerFor = (layoutEventBus: LayoutEventBus, container: HTMLDivElem
     getModel: () => ({ setTopicSelected: () => {} }),
     getContainer: () => container,
     isContentLocked: () => false,
+    isMultiSelecting: () => false,
   }) as unknown as Designer;
 
 const registerRefreshHook = (topic: Topic) => {

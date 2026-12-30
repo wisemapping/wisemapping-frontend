@@ -35,6 +35,7 @@ import { collaborationOf } from '../collaboration/fixtures';
 import { createThemeStorage } from './helpers';
 
 jest.mock('@wisemapping/mindplot', () => ({
+  isTouchDevice: () => false,
   WidgetBuilder: class {
     addHander = jest.fn();
   },
@@ -94,6 +95,16 @@ jest.mock('../../../src/components/outline-editor', () => ({
   default: ({ showHelp }: { showHelp?: boolean }) => (
     <div>{showHelp ? 'outline of the map, with its guide' : 'outline of the map'}</div>
   ),
+}));
+jest.mock('../../../src/components/touch/map-dock', () => ({
+  __esModule: true,
+  default: ({ onShowOutline }: { onShowOutline?: () => void }) => (
+    <button onClick={onShowOutline}>touch bar of the map</button>
+  ),
+}));
+jest.mock('../../../src/components/touch/outline-dock', () => ({
+  __esModule: true,
+  default: () => <div>touch bar of the outline</div>,
 }));
 jest.mock('../../../src/components/editor-tour', () => ({
   __esModule: true,
@@ -502,5 +513,28 @@ describe('Editor tour', () => {
 
     expect(screen.getByText('outline of the map')).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'editor tour' })).not.toBeInTheDocument();
+  });
+});
+
+describe('Editor on a phone or a tablet', () => {
+  it('has the touch bar of the view instead of the desktop toolbars', () => {
+    const { model } = createModel();
+    const config = configOf(model);
+    Object.defineProperty(config.capability, 'isMobile', { value: true });
+    renderEditor(config);
+
+    expect(screen.queryByText('editor toolbar')).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'touch bar of the map' }));
+
+    expect(screen.getByText('outline of the map')).toBeInTheDocument();
+    expect(screen.getByText('touch bar of the outline')).toBeInTheDocument();
+    expect(screen.queryByText('touch bar of the map')).not.toBeInTheDocument();
+  });
+
+  it('has only the toolbars of the mouse on a desktop', () => {
+    renderEditor(configOf(createModel().model));
+
+    expect(screen.getByText('editor toolbar')).toBeInTheDocument();
+    expect(screen.queryByText('touch bar of the map')).not.toBeInTheDocument();
   });
 });

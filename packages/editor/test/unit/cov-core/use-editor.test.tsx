@@ -30,6 +30,7 @@ import { defined } from '../defined';
 
 const keyboard = { pause: jest.fn(), resume: jest.fn() };
 jest.mock('@wisemapping/mindplot', () => ({
+  isTouchDevice: () => false,
   DesignerKeyboard: {
     pause: () => keyboard.pause(),
     resume: () => keyboard.resume(),

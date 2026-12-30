@@ -119,20 +119,11 @@
   "editor-tour.visualization.title": {
     "defaultMessage": "Orientati nella mappa"
   },
-  "editor.edit-description-mobile": {
-    "defaultMessage": "Le capacità di modifica delle mappe mentali sono limitate sui dispositivi mobili. Usa un browser desktop per le funzionalità complete dell'editor."
-  },
   "editor.try-welcome": {
     "defaultMessage": "Questo spazio di modifica mostra alcune delle capacità dell'editor di mappe mentali!"
   },
   "editor.try-welcome-description": {
     "defaultMessage": "Registrati per iniziare a creare, condividere e pubblicare un numero illimitato di mappe mentali gratuitamente."
-  },
-  "editor.try-welcome-description-mobile": {
-    "defaultMessage": "Registrati per iniziare a creare, condividere e pubblicare un numero illimitato di mappe mentali gratuitamente. Le capacità di modifica delle mappe mentali sono limitate sui dispositivi mobili. Usa un browser desktop per le funzionalità complete dell'editor."
-  },
-  "editor.try-welcome-mobile": {
-    "defaultMessage": "Questo spazio di modifica mostra alcune delle capacità dell'editor di mappe mentali!"
   },
   "icon-picker.show-images": {
     "defaultMessage": "Mostra immagini"
@@ -1084,5 +1075,65 @@
   },
   "save-status.refused": {
     "defaultMessage": "Impossibile salvare la mappa: {reason}"
+  },
+  "touch.more": {
+    "defaultMessage": "Altro"
+  },
+  "touch.add-child": {
+    "defaultMessage": "Aggiungi sottoargomento"
+  },
+  "touch.add-sibling": {
+    "defaultMessage": "Aggiungi argomento allo stesso livello"
+  },
+  "touch.add-topic": {
+    "defaultMessage": "Aggiungi argomento"
+  },
+  "touch.edit-text": {
+    "defaultMessage": "Modifica testo"
+  },
+  "touch.copy": {
+    "defaultMessage": "Copia"
+  },
+  "touch.paste": {
+    "defaultMessage": "Incolla come sottoargomento"
+  },
+  "touch.select-several": {
+    "defaultMessage": "Seleziona più argomenti"
+  },
+  "touch.tap-to-select": {
+    "defaultMessage": "Tocca gli argomenti da selezionare"
+  },
+  "touch.selected": {
+    "defaultMessage": "{count} selezionati"
+  },
+  "touch.done": {
+    "defaultMessage": "Fatto"
+  },
+  "touch.cancel": {
+    "defaultMessage": "Annulla"
+  },
+  "touch.new-line": {
+    "defaultMessage": "Nuova riga"
+  },
+  "touch.relate-to": {
+    "defaultMessage": "Tocca l’argomento da collegare"
+  },
+  "touch.topic-tools": {
+    "defaultMessage": "Argomento"
+  },
+  "touch.map-tools": {
+    "defaultMessage": "Mappa"
+  },
+  "touch.outdent": {
+    "defaultMessage": "Sali di un livello"
+  },
+  "touch.indent": {
+    "defaultMessage": "Scendi di un livello"
+  },
+  "touch.move-up": {
+    "defaultMessage": "Sposta su"
+  },
+  "touch.move-down": {
+    "defaultMessage": "Sposta giù"
   }
 }

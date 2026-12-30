@@ -119,20 +119,11 @@
   "editor-tour.visualization.title": {
     "defaultMessage": "अपने मैप में घूमें"
   },
-  "editor.edit-description-mobile": {
-    "defaultMessage": "मोबाइल उपकरणों पर सीमित संपादन क्षमताएं समर्थित हैं। पूर्ण क्षमताओं के लिए डेस्कटॉप ब्राउज़र का उपयोग करें।"
-  },
   "editor.try-welcome": {
     "defaultMessage": "यह संपादन स्थान कुछ क्षमताओं को प्रदर्शित करता है!"
   },
   "editor.try-welcome-description": {
     "defaultMessage": "निःशुल्क साइन अप करें और असीमित माइंडमैप बनाना, साझा करना और प्रकाशित करना शुरू करें।"
-  },
-  "editor.try-welcome-description-mobile": {
-    "defaultMessage": "निःशुल्क साइन अप करें और असीमित माइंडमैप बनाना, साझा करना और प्रकाशित करना शुरू करें। मोबाइल पर सीमित क्षमताएं समर्थित हैं।"
-  },
-  "editor.try-welcome-mobile": {
-    "defaultMessage": "यह संपादन स्थान क्षमताओं को प्रदर्शित करता है!"
   },
   "icon-picker.show-images": {
     "defaultMessage": "छवियां दिखाएं"
@@ -1084,5 +1075,65 @@
   },
   "save-status.refused": {
     "defaultMessage": "मैप सहेजा नहीं जा सकता: {reason}"
+  },
+  "touch.more": {
+    "defaultMessage": "अधिक"
+  },
+  "touch.add-child": {
+    "defaultMessage": "उपविषय जोड़ें"
+  },
+  "touch.add-sibling": {
+    "defaultMessage": "समान स्तर पर विषय जोड़ें"
+  },
+  "touch.add-topic": {
+    "defaultMessage": "विषय जोड़ें"
+  },
+  "touch.edit-text": {
+    "defaultMessage": "पाठ संपादित करें"
+  },
+  "touch.copy": {
+    "defaultMessage": "कॉपी करें"
+  },
+  "touch.paste": {
+    "defaultMessage": "उपविषय के रूप में पेस्ट करें"
+  },
+  "touch.select-several": {
+    "defaultMessage": "कई विषय चुनें"
+  },
+  "touch.tap-to-select": {
+    "defaultMessage": "चुनने के लिए विषयों पर टैप करें"
+  },
+  "touch.selected": {
+    "defaultMessage": "{count} चयनित"
+  },
+  "touch.done": {
+    "defaultMessage": "पूर्ण"
+  },
+  "touch.cancel": {
+    "defaultMessage": "रद्द करें"
+  },
+  "touch.new-line": {
+    "defaultMessage": "नई पंक्ति"
+  },
+  "touch.relate-to": {
+    "defaultMessage": "जोड़ने के लिए विषय पर टैप करें"
+  },
+  "touch.topic-tools": {
+    "defaultMessage": "विषय"
+  },
+  "touch.map-tools": {
+    "defaultMessage": "मैप"
+  },
+  "touch.outdent": {
+    "defaultMessage": "एक स्तर ऊपर करें"
+  },
+  "touch.indent": {
+    "defaultMessage": "एक स्तर नीचे करें"
+  },
+  "touch.move-up": {
+    "defaultMessage": "ऊपर ले जाएँ"
+  },
+  "touch.move-down": {
+    "defaultMessage": "नीचे ले जाएँ"
   }
 }

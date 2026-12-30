@@ -98,6 +98,7 @@ export function buildVisualizationToolbarConfig(
       icon: <CenterFocusStrongOutlinedIcon />,
       tooltip: formatTooltip(zoomToFitLabel, '0'),
       ariaLabel: zoomToFitLabel,
+      'data-testid': 'zoom-to-fit-button',
       onClick: () => {
         trackEditorInteraction('zoom_to_fit');
         model.getDesigner().zoomToFit();
@@ -259,12 +260,13 @@ type VisualizationToolbarProps = {
   onPresent?: (() => void) | undefined;
 };
 
-const VisualizationToolbar = ({
+/** The entries of the map's toolbar, with their state and their keys. */
+export const useVisualizationConfig = ({
   model,
   capability,
   getDeepLink,
   onPresent,
-}: VisualizationToolbarProps): ReactElement => {
+}: VisualizationToolbarProps): (ActionConfig | undefined)[] => {
   const intl = useIntl();
   const selection = useSelection(model);
   const completed = useCompletedTopics(model);
@@ -326,7 +328,7 @@ const VisualizationToolbar = ({
     };
   }, [model, expandLevel]);
 
-  const config = useMemo(
+  return useMemo(
     () =>
       buildVisualizationToolbarConfig(
         model,
@@ -356,6 +358,11 @@ const VisualizationToolbar = ({
       completed,
     ],
   );
+};
+
+const VisualizationToolbar = (props: VisualizationToolbarProps): ReactElement => {
+  const { capability } = props;
+  const config = useVisualizationConfig(props);
 
   // Check if we're in public or embedded view
   const isPublicOrEmbedded =

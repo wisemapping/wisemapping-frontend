@@ -34,6 +34,7 @@ import { trackEditorPanelAction, trackRelationshipAction } from '../../../src/ut
 import { Providers } from './helpers';
 
 jest.mock('@wisemapping/mindplot', () => ({
+  isTouchDevice: () => false,
   $notify: jest.fn(),
   isMacPlatform: () => false,
   StrokeStyle: { SOLID: 'solid', DASHED: 'dashed', DOTTED: 'dotted' },

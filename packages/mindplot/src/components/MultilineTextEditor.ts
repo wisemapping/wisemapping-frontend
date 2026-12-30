@@ -20,6 +20,7 @@ import type { FontStyle } from '@wisemapping/web2d';
 import EventManager from './util/EventManager';
 import EventDispatcher from './EventDispatcher';
 import type Topic from './Topic';
+import isTouchDevice from './util/touchDevice';
 
 /** 'input' sends the DOM event and the new text. */
 type EditorEvents = { input: [Event, string] };
@@ -84,6 +85,8 @@ class EditorComponent extends EventDispatcher<EditorEvents> {
     textareaElem.setAttribute('tabindex', '-1');
     textareaElem.setAttribute('value', '');
     textareaElem.setAttribute('wrap', 'off');
+    // What the Enter key of a touch screen says.
+    textareaElem.setAttribute('enterkeyhint', 'done');
     // Prevent browser extensions from interfering with this textarea
     textareaElem.setAttribute('autocomplete', 'off');
     textareaElem.setAttribute('data-lpignore', 'true'); // LastPass ignore
@@ -113,7 +116,8 @@ class EditorComponent extends EventDispatcher<EditorEvents> {
         return;
       }
 
-      switch (keyboardEvent.code) {
+      // The keyboard of a touch screen has no physical keys, so no code: only what they type.
+      switch (keyboardEvent.code || keyboardEvent.key) {
         case 'Escape':
           // Revert to previous text ...
           this.close(false);
@@ -121,21 +125,7 @@ class EditorComponent extends EventDispatcher<EditorEvents> {
         case 'Enter': {
           if (keyboardEvent.metaKey || keyboardEvent.ctrlKey) {
             keyboardEvent.preventDefault();
-
-            const text = this.getTextAreaText();
-            const selectionStart = textareaElem.selectionStart ?? text.length;
-            const selectionEnd = textareaElem.selectionEnd ?? selectionStart;
-            const head = text.substring(0, selectionStart);
-            const tail = text.substring(selectionEnd);
-            const newText = `${head}\n${tail}`;
-
-            this.setText(newText);
-            this.fireEvent('input', [event, newText]);
-            this.tellTyping(newText);
-
-            textareaElem.focus();
-            const newCursorPosition = selectionStart + 1;
-            textareaElem.setSelectionRange(newCursorPosition, newCursorPosition);
+            this.insertNewLine(event);
           } else {
             // Without this, the browser adds the new line to the textarea after closing,
             // and the input listener would write it into the topic ...
@@ -160,6 +150,14 @@ class EditorComponent extends EventDispatcher<EditorEvents> {
           break;
       }
       event.stopPropagation();
+    });
+
+    // Some keyboards of Android do not tell their Enter as a key, only as the line it adds.
+    EventManager.bind(textareaElem, 'beforeinput', (event: Event) => {
+      if (['insertLineBreak', 'insertParagraph'].includes((event as InputEvent).inputType)) {
+        event.preventDefault();
+        this.close(true);
+      }
     });
 
     // The designer opens the editor on keypress, so keep it from reaching the document ...
@@ -203,6 +201,25 @@ class EditorComponent extends EventDispatcher<EditorEvents> {
     EventManager.bind(containerElem, 'touchend', (event: Event) => {
       event.stopPropagation();
     });
+  }
+
+  /** Adds a line where the cursor is. */
+  insertNewLine(event: Event = new Event('input')): void {
+    const textareaElem = this.getTextareaElem();
+    const text = this.getTextAreaText();
+    const selectionStart = textareaElem.selectionStart ?? text.length;
+    const selectionEnd = textareaElem.selectionEnd ?? selectionStart;
+    const head = text.substring(0, selectionStart);
+    const tail = text.substring(selectionEnd);
+    const newText = `${head}\n${tail}`;
+
+    this.setText(newText);
+    this.fireEvent('input', [event, newText]);
+    this.tellTyping(newText);
+
+    textareaElem.focus();
+    const newCursorPosition = selectionStart + 1;
+    textareaElem.setSelectionRange(newCursorPosition, newCursorPosition);
   }
 
   /** For whoever shows the text to others while it is typed. */
@@ -393,7 +410,9 @@ class EditorComponent extends EventDispatcher<EditorEvents> {
   private positionCursor(textareaElem: HTMLTextAreaElement, selectText: boolean) {
     const { length } = this.getTextAreaText();
     const start = selectText ? 0 : length;
-    textareaElem.focus();
+    // The browser would scroll the page to it, over the keyboard of a touch screen: the designer
+    // moves the map instead.
+    textareaElem.focus({ preventScroll: isTouchDevice() });
     textareaElem.setSelectionRange(start, length);
   }
 
@@ -463,6 +482,11 @@ class MultitTextEditor {
   /** Puts the text typed on the map without closing the editor, for a page that may not come back. */
   keepText(): void {
     this._component?.keepText();
+  }
+
+  /** Adds a line to the text being typed, for a keyboard with no Ctrl+Enter. */
+  insertNewLine(): void {
+    this._component?.insertNewLine();
   }
 
   /** The map changed around the topic being edited: the editor goes with it. */

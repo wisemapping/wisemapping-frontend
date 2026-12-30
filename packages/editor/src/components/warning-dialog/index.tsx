@@ -34,32 +34,7 @@ const WarningDialog = ({ capability }: FooterPropsType): React.ReactElement => {
     let msgExtValue: string = '';
     let msgValue: string = '';
 
-    if (
-      capability.mode !== 'viewonly-private' &&
-      capability.mode !== 'viewonly-public' &&
-      capability.mode !== 'showcase' &&
-      capability.isMobile
-    ) {
-      msgExtValue = intl.formatMessage({
-        id: 'editor.edit-description-mobile',
-        defaultMessage:
-          'Limited mindmap edition capabilities are supported in Mobile devices. Use Desktop browser for full editor capabilities.',
-      });
-    }
-
-    if (capability.mode === 'showcase' && capability.isMobile) {
-      msgValue = intl.formatMessage({
-        id: 'editor.try-welcome-mobile',
-        defaultMessage: 'This edition space showcases some of the mindmap editor capabilities!',
-      });
-      msgExtValue = intl.formatMessage({
-        id: 'editor.try-welcome-description-mobile',
-        defaultMessage:
-          'Sign Up to start creating, sharing and publishing unlimited number of mindmaps for free. Limited mindmap edition capabilties are supported in Mobile devices. Use Desktop browser for full editor capabilies.',
-      });
-    }
-
-    if (capability.mode === 'showcase' && !capability.isMobile) {
+    if (capability.mode === 'showcase') {
       msgValue = intl.formatMessage({
         id: 'editor.try-welcome',
         defaultMessage: 'This edition space showcases some of the mindmap editor capabilities!',
@@ -72,13 +47,13 @@ const WarningDialog = ({ capability }: FooterPropsType): React.ReactElement => {
     }
 
     return { msgExt: msgExtValue, msg: msgValue };
-  }, [capability.mode, capability.isMobile, intl]);
+  }, [capability.mode, intl]);
 
   const [open, setOpen] = useState<boolean>(Boolean(msgExt));
   return (
     <>
       {open && (
-        <InfoDialog>
+        <InfoDialog aboveBar={capability.isMobile}>
           <InfoDialogContent>
             <CloseButton>
               <button

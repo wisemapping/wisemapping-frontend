@@ -681,12 +681,6 @@
       "value": "अपने मैप में घूमें"
     }
   ],
-  "editor.edit-description-mobile": [
-    {
-      "type": 0,
-      "value": "मोबाइल उपकरणों पर सीमित संपादन क्षमताएं समर्थित हैं। पूर्ण क्षमताओं के लिए डेस्कटॉप ब्राउज़र का उपयोग करें।"
-    }
-  ],
   "editor.try-welcome": [
     {
       "type": 0,
@@ -697,18 +691,6 @@
     {
       "type": 0,
       "value": "निःशुल्क साइन अप करें और असीमित माइंडमैप बनाना, साझा करना और प्रकाशित करना शुरू करें।"
-    }
-  ],
-  "editor.try-welcome-description-mobile": [
-    {
-      "type": 0,
-      "value": "निःशुल्क साइन अप करें और असीमित माइंडमैप बनाना, साझा करना और प्रकाशित करना शुरू करें। मोबाइल पर सीमित क्षमताएं समर्थित हैं।"
-    }
-  ],
-  "editor.try-welcome-mobile": [
-    {
-      "type": 0,
-      "value": "यह संपादन स्थान क्षमताओं को प्रदर्शित करता है!"
     }
   ],
   "emoji-picker.search-placeholder": [
@@ -2177,6 +2159,130 @@
     {
       "type": 0,
       "value": "डिफ़ॉल्ट पर रीसेट करें"
+    }
+  ],
+  "touch.add-child": [
+    {
+      "type": 0,
+      "value": "उपविषय जोड़ें"
+    }
+  ],
+  "touch.add-sibling": [
+    {
+      "type": 0,
+      "value": "समान स्तर पर विषय जोड़ें"
+    }
+  ],
+  "touch.add-topic": [
+    {
+      "type": 0,
+      "value": "विषय जोड़ें"
+    }
+  ],
+  "touch.cancel": [
+    {
+      "type": 0,
+      "value": "रद्द करें"
+    }
+  ],
+  "touch.copy": [
+    {
+      "type": 0,
+      "value": "कॉपी करें"
+    }
+  ],
+  "touch.done": [
+    {
+      "type": 0,
+      "value": "पूर्ण"
+    }
+  ],
+  "touch.edit-text": [
+    {
+      "type": 0,
+      "value": "पाठ संपादित करें"
+    }
+  ],
+  "touch.indent": [
+    {
+      "type": 0,
+      "value": "एक स्तर नीचे करें"
+    }
+  ],
+  "touch.map-tools": [
+    {
+      "type": 0,
+      "value": "मैप"
+    }
+  ],
+  "touch.more": [
+    {
+      "type": 0,
+      "value": "अधिक"
+    }
+  ],
+  "touch.move-down": [
+    {
+      "type": 0,
+      "value": "नीचे ले जाएँ"
+    }
+  ],
+  "touch.move-up": [
+    {
+      "type": 0,
+      "value": "ऊपर ले जाएँ"
+    }
+  ],
+  "touch.new-line": [
+    {
+      "type": 0,
+      "value": "नई पंक्ति"
+    }
+  ],
+  "touch.outdent": [
+    {
+      "type": 0,
+      "value": "एक स्तर ऊपर करें"
+    }
+  ],
+  "touch.paste": [
+    {
+      "type": 0,
+      "value": "उपविषय के रूप में पेस्ट करें"
+    }
+  ],
+  "touch.relate-to": [
+    {
+      "type": 0,
+      "value": "जोड़ने के लिए विषय पर टैप करें"
+    }
+  ],
+  "touch.select-several": [
+    {
+      "type": 0,
+      "value": "कई विषय चुनें"
+    }
+  ],
+  "touch.selected": [
+    {
+      "type": 1,
+      "value": "count"
+    },
+    {
+      "type": 0,
+      "value": " चयनित"
+    }
+  ],
+  "touch.tap-to-select": [
+    {
+      "type": 0,
+      "value": "चुनने के लिए विषयों पर टैप करें"
+    }
+  ],
+  "touch.topic-tools": [
+    {
+      "type": 0,
+      "value": "विषय"
     }
   ],
   "unified-styling.background-color": [

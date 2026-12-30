@@ -26,7 +26,7 @@ import {
   MockPersistenceManager,
 } from '@wisemapping/editor';
 import type { PersistenceError, MapInfo } from '@wisemapping/editor';
-import type { EditorRenderMode } from '@wisemapping/mindplot';
+import { type EditorRenderMode, isTouchDevice } from '@wisemapping/mindplot';
 import { createIntl, IntlProvider } from 'react-intl';
 import AppI18n, { Locales } from '../../classes/app-i18n';
 import { useLocaleMessages } from '../../classes/app-i18n/messages';
@@ -210,8 +210,21 @@ const LoadedEditorPage = ({
     document.body.style.touchAction = 'none';
     document.documentElement.style.touchAction = 'none';
 
+    // Safari zooms the page into a text field whose letters are small, as those of a topic are when
+    // the map is zoomed out, and stays there. And the bars reach the edges of a phone's screen.
+    const viewport = isTouchDevice()
+      ? document.querySelector<HTMLMetaElement>('meta[name="viewport"]')
+      : null;
+    const originalViewport = viewport?.content ?? '';
+    if (viewport) {
+      viewport.content = `${originalViewport}, maximum-scale=1, viewport-fit=cover`;
+    }
+
     // Cleanup: restore original styles when component unmounts
     return () => {
+      if (viewport) {
+        viewport.content = originalViewport;
+      }
       document.body.style.touchAction = originalBodyTouchAction;
       document.documentElement.style.touchAction = originalHtmlTouchAction;
     };

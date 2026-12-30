@@ -296,20 +296,11 @@
   "editor-tour.visualization.title": {
     "defaultMessage": "Làm quen với giao diện"
   },
-  "editor.edit-description-mobile": {
-    "defaultMessage": "Trên thiết bị di động, khả năng chỉnh sửa sơ đồ tư duy bị giới hạn. Hãy dùng trình duyệt trên máy tính để có đầy đủ tính năng."
-  },
   "editor.try-welcome": {
     "defaultMessage": "Không gian chỉnh sửa này giới thiệu một số tính năng của trình chỉnh sửa sơ đồ tư duy!"
   },
   "editor.try-welcome-description": {
     "defaultMessage": "Đăng ký để bắt đầu tạo, chia sẻ và xuất bản miễn phí không giới hạn số sơ đồ tư duy."
-  },
-  "editor.try-welcome-description-mobile": {
-    "defaultMessage": "Đăng ký để bắt đầu tạo, chia sẻ và xuất bản miễn phí không giới hạn số sơ đồ tư duy. Trên thiết bị di động, khả năng chỉnh sửa bị giới hạn. Hãy dùng trình duyệt trên máy tính để có đầy đủ tính năng."
-  },
-  "editor.try-welcome-mobile": {
-    "defaultMessage": "Không gian chỉnh sửa này giới thiệu một số tính năng của trình chỉnh sửa sơ đồ tư duy!"
   },
   "emoji-picker.search-placeholder": {
     "defaultMessage": "Tìm biểu tượng cảm xúc..."
@@ -1084,5 +1075,65 @@
   },
   "visualization-toolbar.tooltip-zoom-to-fit": {
     "defaultMessage": "Thu phóng vừa màn hình"
+  },
+  "touch.more": {
+    "defaultMessage": "Thêm"
+  },
+  "touch.add-child": {
+    "defaultMessage": "Thêm chủ đề con"
+  },
+  "touch.add-sibling": {
+    "defaultMessage": "Thêm chủ đề cùng cấp"
+  },
+  "touch.add-topic": {
+    "defaultMessage": "Thêm chủ đề"
+  },
+  "touch.edit-text": {
+    "defaultMessage": "Sửa văn bản"
+  },
+  "touch.copy": {
+    "defaultMessage": "Sao chép"
+  },
+  "touch.paste": {
+    "defaultMessage": "Dán làm chủ đề con"
+  },
+  "touch.select-several": {
+    "defaultMessage": "Chọn nhiều chủ đề"
+  },
+  "touch.tap-to-select": {
+    "defaultMessage": "Chạm vào các chủ đề để chọn"
+  },
+  "touch.selected": {
+    "defaultMessage": "Đã chọn {count}"
+  },
+  "touch.done": {
+    "defaultMessage": "Xong"
+  },
+  "touch.cancel": {
+    "defaultMessage": "Hủy"
+  },
+  "touch.new-line": {
+    "defaultMessage": "Dòng mới"
+  },
+  "touch.relate-to": {
+    "defaultMessage": "Chạm vào chủ đề cần kết nối"
+  },
+  "touch.topic-tools": {
+    "defaultMessage": "Chủ đề"
+  },
+  "touch.map-tools": {
+    "defaultMessage": "Bản đồ"
+  },
+  "touch.outdent": {
+    "defaultMessage": "Lên một cấp"
+  },
+  "touch.indent": {
+    "defaultMessage": "Xuống một cấp"
+  },
+  "touch.move-up": {
+    "defaultMessage": "Di chuyển lên"
+  },
+  "touch.move-down": {
+    "defaultMessage": "Di chuyển xuống"
   }
 }

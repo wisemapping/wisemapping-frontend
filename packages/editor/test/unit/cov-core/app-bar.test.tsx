@@ -34,6 +34,7 @@ import { createThemeStorage, Providers } from './helpers';
 import { BURST_TEXT, typeInBurst } from '../burst-typing';
 
 jest.mock('@wisemapping/mindplot', () => ({
+  isTouchDevice: () => false,
   $notify: jest.fn(),
   isMacPlatform: () => false,
 }));

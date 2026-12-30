@@ -62,15 +62,6 @@
   "editor.try-welcome-description": {
     "defaultMessage": "Чтобы получить бесплатный неограниченный доступ — нужна только регистрация."
   },
-  "editor.try-welcome-mobile": {
-    "defaultMessage": "Здесь можно попробовать некоторые возможности редактора майнд-карт!"
-  },
-  "editor.try-welcome-description-mobile": {
-    "defaultMessage": "Зарегистрируйтесь, чтобы бесплатно создавать, делиться и публиковать неограниченное количество майнд-карт. На мобильных устройствах редактирование майнд-карт ограничено. Используйте настольный браузер, чтобы получить все возможности редактора."
-  },
-  "editor.edit-description-mobile": {
-    "defaultMessage": "На мобильных устройствах редактирование майнд-карт ограничено. Используйте настольный браузер, чтобы получить все возможности редактора."
-  },
   "action.accept": {
     "defaultMessage": "Принять"
   },
@@ -1084,5 +1075,65 @@
   },
   "save-status.refused": {
     "defaultMessage": "Не удаётся сохранить карту: {reason}"
+  },
+  "touch.more": {
+    "defaultMessage": "Ещё"
+  },
+  "touch.add-child": {
+    "defaultMessage": "Добавить подтему"
+  },
+  "touch.add-sibling": {
+    "defaultMessage": "Добавить тему того же уровня"
+  },
+  "touch.add-topic": {
+    "defaultMessage": "Добавить тему"
+  },
+  "touch.edit-text": {
+    "defaultMessage": "Изменить текст"
+  },
+  "touch.copy": {
+    "defaultMessage": "Копировать"
+  },
+  "touch.paste": {
+    "defaultMessage": "Вставить как подтему"
+  },
+  "touch.select-several": {
+    "defaultMessage": "Выбрать несколько тем"
+  },
+  "touch.tap-to-select": {
+    "defaultMessage": "Коснитесь нужных тем"
+  },
+  "touch.selected": {
+    "defaultMessage": "Выбрано: {count}"
+  },
+  "touch.done": {
+    "defaultMessage": "Готово"
+  },
+  "touch.cancel": {
+    "defaultMessage": "Отмена"
+  },
+  "touch.new-line": {
+    "defaultMessage": "Новая строка"
+  },
+  "touch.relate-to": {
+    "defaultMessage": "Коснитесь темы для связи"
+  },
+  "touch.topic-tools": {
+    "defaultMessage": "Тема"
+  },
+  "touch.map-tools": {
+    "defaultMessage": "Карта"
+  },
+  "touch.outdent": {
+    "defaultMessage": "Уровнем выше"
+  },
+  "touch.indent": {
+    "defaultMessage": "Уровнем ниже"
+  },
+  "touch.move-up": {
+    "defaultMessage": "Переместить вверх"
+  },
+  "touch.move-down": {
+    "defaultMessage": "Переместить вниз"
   }
 }
