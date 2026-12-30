@@ -17,6 +17,7 @@
  */
 import Box from '@mui/material/Box';
 import IconButton from '@mui/material/IconButton';
+import Link from '@mui/material/Link';
 import List from '@mui/material/List';
 import { styled } from '@mui/material/styles';
 
@@ -63,9 +64,30 @@ export const CurrentMap = styled(Box)(({ theme }) => ({
   color: theme.palette.text.secondary,
 }));
 
+/** The preview of that map. */
+export const MapPicture = styled(Link)(({ theme }) => ({
+  display: 'block',
+  marginBottom: theme.spacing(1),
+  overflow: 'hidden',
+  border: `1px solid ${theme.palette.divider}`,
+  borderRadius: '8px',
+  '&:hover': {
+    borderColor: theme.palette.primary.main,
+  },
+  '& img': {
+    display: 'block',
+    width: '100%',
+    height: '158px',
+    objectFit: 'cover',
+  },
+}));
+
 /** As tall while the maps load, or few match, as when it is full: the panel does not jump. */
-export const MapsArea = styled(Box)(({ theme }) => ({
-  height: '240px',
+export const MapsArea = styled(Box, {
+  shouldForwardProp: (prop) => prop !== 'belowPicture',
+})<{ belowPicture: boolean }>(({ theme, belowPicture }) => ({
+  // The whole panel has to fit in a small window.
+  height: belowPicture ? '140px' : '240px',
   marginTop: theme.spacing(1),
   overflowY: 'auto',
 }));

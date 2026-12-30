@@ -1135,5 +1135,8 @@
   },
   "touch.move-down": {
     "defaultMessage": "نقل للأسفل"
+  },
+  "link.map-preview": {
+    "defaultMessage": "معاينة الخريطة الذهنية المرتبطة"
   }
 }

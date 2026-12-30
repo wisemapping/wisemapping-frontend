@@ -64,7 +64,7 @@ import type {
   Refusal,
   TopicWork,
 } from './types/Collaboration';
-import type { LinkableMap, MapLinks } from './types/MapLinks';
+import type { FetchLinkedMap, LinkableMap, MapLinks } from './types/MapLinks';
 import type { TourEnd } from './components/guided-tour';
 
 export type {
@@ -78,6 +78,7 @@ export type {
   Refusal,
   TopicWork,
   Saver,
+  FetchLinkedMap,
   LinkableMap,
   MapLinks,
   DesignerView,

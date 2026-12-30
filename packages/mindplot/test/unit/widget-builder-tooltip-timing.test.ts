@@ -197,6 +197,96 @@ describe('WidgetBuilder tooltip timing', () => {
   });
 });
 
+describe('WidgetBuilder preview of a linked map', () => {
+  const MAP_URL = 'https://app.wisemapping.com/c/maps/1/edit';
+  const PICTURE = 'data:image/svg+xml,picture';
+  const preview = () => shadowRoot.getElementById('mindplot-svg-tooltip-content-map')!;
+  const isShown = () => preview().style.display === 'block';
+  const settle = async () => {
+    await Promise.resolve();
+    await Promise.resolve();
+  };
+
+  /** An icon of a link to `url`, for a builder whose pictures are given by `load`. */
+  const link = (
+    url: string,
+    load: (url: string) => Promise<string | undefined>,
+    { builder = new TestWidgetBuilder(), showOnClick = false } = {},
+  ) => {
+    builder.setMapPictureLoader(load);
+    const { icon, fire } = fakeIcon(rect(100, 100, 20, 20));
+    builder.createTooltipForLink(topic, new LinkModel({ url }), icon, showOnClick);
+    return { builder, fire };
+  };
+
+  it('shows the map, as a link that opens it', async () => {
+    const { fire } = link(MAP_URL, () => Promise.resolve(PICTURE));
+    fire('mouseenter');
+    jest.advanceTimersByTime(600);
+    await settle();
+    expect(isShown()).toBe(true);
+    expect(preview().getAttribute('href')).toBe(MAP_URL);
+    expect(preview().querySelector('img')!.getAttribute('src')).toBe(PICTURE);
+  });
+
+  it('is left without it when there is no picture', async () => {
+    const { fire } = link(MAP_URL, () => Promise.resolve(undefined));
+    fire('mouseenter');
+    jest.advanceTimersByTime(600);
+    await settle();
+    expect(tooltip().style.display).toBe('block');
+    expect(isShown()).toBe(false);
+  });
+
+  it('asks nothing for a web address', () => {
+    const load = jest.fn(() => Promise.resolve(PICTURE));
+    link('https://example.org', load).fire('mouseenter');
+    jest.advanceTimersByTime(600);
+    expect(load).not.toHaveBeenCalled();
+  });
+
+  it('does not show a late picture in the tooltip of another link', async () => {
+    let arrive: (src: string) => void = () => undefined;
+    const late = link(MAP_URL, () => new Promise((resolve) => (arrive = resolve)));
+    late.fire('mouseenter');
+    jest.advanceTimersByTime(600);
+    const other = link('https://example.org', () => Promise.resolve(undefined), {
+      builder: late.builder,
+    });
+    other.fire('mouseenter');
+    jest.advanceTimersByTime(600);
+    arrive(PICTURE);
+    await settle();
+    expect(isShown()).toBe(false);
+  });
+
+  it('places the tooltip again when the picture makes it bigger', async () => {
+    let arrive: (src: string) => void = () => undefined;
+    const { fire } = link(MAP_URL, () => new Promise((resolve) => (arrive = resolve)));
+    const setHeight = (value: number) =>
+      Object.defineProperty(tooltip(), 'offsetHeight', { configurable: true, value });
+    setHeight(40);
+    fire('mouseenter');
+    jest.advanceTimersByTime(600);
+    expect(tooltip().style.top).toBe('128px');
+    setHeight(200);
+    arrive(PICTURE);
+    await settle();
+    // It would end past the 300 of the map.
+    expect(tooltip().style.top).toBe('100px');
+  });
+
+  it('opens at once with a click where the map is only viewed, and closes with a press outside', () => {
+    const { fire } = link(MAP_URL, () => Promise.resolve(PICTURE), { showOnClick: true });
+    fire('click');
+    expect(tooltip().style.display).toBe('block');
+    tooltip().dispatchEvent(new Event('pointerdown', { bubbles: true, composed: true }));
+    expect(tooltip().style.display).toBe('block');
+    document.body.dispatchEvent(new Event('pointerdown', { bubbles: true, composed: true }));
+    expect(tooltip().style.display).toBe('none');
+  });
+});
+
 describe('WidgetBuilder tooltip position', () => {
   const show = (iconRect: DOMRect, size?: { width: number; height: number }) => {
     const { fire } = hoverLink(iconRect, size);

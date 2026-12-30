@@ -31,9 +31,11 @@ import SearchIcon from '@mui/icons-material/Search';
 import { DesignerKeyboard, mapIdOfUrl, mapUrlOf } from '@wisemapping/mindplot';
 import type NodeProperty from '../../../../classes/model/node-property';
 import type { LinkableMap, MapLinks } from '../../../../types/MapLinks';
+import { useMapPicture } from '../../../../contexts/MapPictureContext';
 import { useTopicWork } from '../../../collaboration/useTopicWork';
 import Input from '../../input';
 import SaveAndDelete from '../save-and-delete';
+import LinkedMapPicture from './linked-map-picture';
 import { CurrentMap, MapsArea, MapsList, MapsMessage } from './styled';
 
 /** The rows drawn at once: an account can have thousands of maps, and the search finds the rest. */
@@ -58,6 +60,8 @@ const MapPicker = ({ mapLinks, urlModel, closeModal }: MapPickerProps): ReactEle
 
   const currentUrl = urlModel.getValue() ?? '';
   const currentId = mapIdOfUrl(currentUrl);
+  const loadPicture = useMapPicture();
+  const showPicture = currentId !== undefined && loadPicture !== undefined;
 
   // The map's shortcuts stay off while the focus is on the list too, not only in the field.
   useEffect(() => {
@@ -220,6 +224,9 @@ const MapPicker = ({ mapLinks, urlModel, closeModal }: MapPickerProps): ReactEle
           </IconButton>
         </CurrentMap>
       )}
+      {showPicture && (
+        <LinkedMapPicture key={currentUrl} url={currentUrl} loadPicture={loadPicture} />
+      )}
       <Input
         autoFocus
         fullWidth
@@ -242,7 +249,7 @@ const MapPicker = ({ mapLinks, urlModel, closeModal }: MapPickerProps): ReactEle
           },
         }}
       />
-      <MapsArea>{renderMaps()}</MapsArea>
+      <MapsArea belowPicture={showPicture}>{renderMaps()}</MapsArea>
       <SaveAndDelete model={urlModel} closeModal={closeModal} />
     </>
   );

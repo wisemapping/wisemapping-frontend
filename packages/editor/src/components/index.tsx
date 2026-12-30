@@ -54,9 +54,11 @@ import EditorTour from './editor-tour';
 import type { TourEnd } from './guided-tour';
 import type { Collaboration } from '../types/Collaboration';
 import ActivityLayer from './collaboration/ActivityLayer';
-import type { MapLinks } from '../types/MapLinks';
+import type { FetchLinkedMap, MapLinks } from '../types/MapLinks';
 import { DraftsContext } from '../contexts/DraftsContext';
 import { MapLinksContext } from '../contexts/MapLinksContext';
+import { MapPictureContext } from '../contexts/MapPictureContext';
+import { useMapPictureLoader } from '../hooks/useMapPictureLoader';
 import CursorLayer from './collaboration/CursorLayer';
 import Participants from './collaboration/Participants';
 import WorkProvider from './collaboration/WorkProvider';
@@ -96,6 +98,11 @@ type EditorProps = {
   collaboration?: Collaboration | undefined;
   /** The other maps a topic can link to. When omitted, a topic links only to web addresses. */
   mapLinks?: MapLinks | undefined;
+  /**
+   * Reads a map that a topic links to, also for whoever only views this one: the box of the link shows a
+   * preview of it. Keep the same function between renders. When omitted, there are no previews.
+   */
+  fetchLinkedMap?: FetchLinkedMap | undefined;
 };
 
 const EditorContent = ({
@@ -108,6 +115,7 @@ const EditorContent = ({
   showTour,
   onTourEnd,
   collaboration,
+  fetchLinkedMap,
 }: EditorProps): ReactElement => {
   // We can access editor instance and other configuration from editor props
   const { model, mindplotRef, mapInfo, capability, options } = config;
@@ -177,6 +185,8 @@ const EditorContent = ({
     () => designer?.getWidgetManager() ?? defaultWidgetBuilderRef.current!,
     [designer],
   );
+
+  const loadMapPicture = useMapPictureLoader(widgetBulder, fetchLinkedMap, mode);
 
   // Memoize theme creation - this is expensive and should only run when mode changes
   const theme = useMemo(() => createEditorTheme(mode), [mode]);
@@ -253,109 +263,111 @@ const EditorContent = ({
         <CssBaseline />
         <IntlProvider locale={intlLocale.locale} messages={intlLocale.messages}>
           <DraftsContext value={model}>
-            <WorkProvider designer={designer} collaboration={collaboration}>
-              {options.enableAppBar && !presenting && (
-                <AppBar
-                  model={model}
-                  mapInfo={mapInfo}
-                  capability={capability}
-                  onAction={onAction}
-                  touchToolsRef={setTopSlot}
-                  accountConfig={accountConfiguration}
-                  participants={
-                    collaboration && (
-                      <Participants
-                        collaboration={collaboration}
-                        cursors={cursors}
-                        onLocate={locatePerson}
-                      />
-                    )
-                  }
-                />
-              )}
+            <MapPictureContext value={loadMapPicture}>
+              <WorkProvider designer={designer} collaboration={collaboration}>
+                {options.enableAppBar && !presenting && (
+                  <AppBar
+                    model={model}
+                    mapInfo={mapInfo}
+                    capability={capability}
+                    onAction={onAction}
+                    touchToolsRef={setTopSlot}
+                    accountConfig={accountConfiguration}
+                    participants={
+                      collaboration && (
+                        <Participants
+                          collaboration={collaboration}
+                          cursors={cursors}
+                          onLocate={locatePerson}
+                        />
+                      )
+                    }
+                  />
+                )}
 
-              {!presenting && <WidgetPopover widgetManager={widgetBulder} designer={designer} />}
+                {!presenting && <WidgetPopover widgetManager={widgetBulder} designer={designer} />}
 
-              {model && loaded && view === 'map' && !presenting && capability.isMobile && (
-                <MapDock
-                  model={model}
-                  capability={capability}
-                  getDeepLink={getDeepLink}
-                  onPresent={presentation.start}
-                  onShowOutline={outlineAvailable ? () => setView('outline') : undefined}
-                  topSlot={topSlot ?? undefined}
-                  raised={!options.enableAppBar}
-                />
-              )}
-
-              {model && view === 'map' && !presenting && !capability.isMobile && (
-                <div className="no-print">
-                  <EditorToolbar model={model} capability={capability} />
-                  <VisualizationToolbar
+                {model && loaded && view === 'map' && !presenting && capability.isMobile && (
+                  <MapDock
                     model={model}
                     capability={capability}
                     getDeepLink={getDeepLink}
                     onPresent={presentation.start}
+                    onShowOutline={outlineAvailable ? () => setView('outline') : undefined}
+                    topSlot={topSlot ?? undefined}
+                    raised={!options.enableAppBar}
                   />
-                </div>
-              )}
+                )}
 
-              {React.createElement('mindplot-component', {
-                ref: mindplotRef,
-                id: 'mindmap-comp',
-                mode: options.mode,
-                locale: locale,
-                zoom: options.zoom,
-              })}
-
-              {model && view === 'outline' && (
-                <>
-                  <OutlineEditor model={model} showHelp={capability.mode === 'showcase'} />
-                  {capability.isMobile ? (
-                    <OutlineDock
+                {model && view === 'map' && !presenting && !capability.isMobile && (
+                  <div className="no-print">
+                    <EditorToolbar model={model} capability={capability} />
+                    <VisualizationToolbar
                       model={model}
                       capability={capability}
-                      onShowMap={() => setView('map')}
+                      getDeepLink={getDeepLink}
+                      onPresent={presentation.start}
                     />
-                  ) : (
-                    <div className="no-print">
-                      <EditorToolbar model={model} capability={capability} view="outline" />
-                      <OutlineVisualizationToolbar model={model} capability={capability} />
-                    </div>
-                  )}
-                </>
-              )}
-              {collaboration && designer && loaded && view === 'map' && !presenting && (
-                <>
-                  <ActivityLayer designer={designer} collaboration={collaboration} />
-                  <CursorLayer
-                    designer={designer}
-                    collaboration={collaboration}
-                    cursors={cursors}
-                  />
-                </>
-              )}
-              {collaboration && loaded && !presenting && (
-                <RoomNotice collaboration={collaboration} />
-              )}
-              {outlineAvailable && !capability.isMobile && (
-                <ViewSwitch view={view} onChange={setView} />
-              )}
-              {presenting && <PresentationControls controls={presentation} />}
-              {tourAvailable && designer && (
-                <EditorTour designer={designer} onEnd={(end) => onTourEnd?.(end)} />
-              )}
+                  </div>
+                )}
 
-              <Notifier id="headerNotifier" />
+                {React.createElement('mindplot-component', {
+                  ref: mindplotRef,
+                  id: 'mindmap-comp',
+                  mode: options.mode,
+                  locale: locale,
+                  zoom: options.zoom,
+                })}
 
-              {!options.enableAppBar && !presenting && (
-                <CreatorInfoPane mapInfo={mapInfo} showInfo={!options.hideCreatorInfo} />
-              )}
+                {model && view === 'outline' && (
+                  <>
+                    <OutlineEditor model={model} showHelp={capability.mode === 'showcase'} />
+                    {capability.isMobile ? (
+                      <OutlineDock
+                        model={model}
+                        capability={capability}
+                        onShowMap={() => setView('map')}
+                      />
+                    ) : (
+                      <div className="no-print">
+                        <EditorToolbar model={model} capability={capability} view="outline" />
+                        <OutlineVisualizationToolbar model={model} capability={capability} />
+                      </div>
+                    )}
+                  </>
+                )}
+                {collaboration && designer && loaded && view === 'map' && !presenting && (
+                  <>
+                    <ActivityLayer designer={designer} collaboration={collaboration} />
+                    <CursorLayer
+                      designer={designer}
+                      collaboration={collaboration}
+                      cursors={cursors}
+                    />
+                  </>
+                )}
+                {collaboration && loaded && !presenting && (
+                  <RoomNotice collaboration={collaboration} />
+                )}
+                {outlineAvailable && !capability.isMobile && (
+                  <ViewSwitch view={view} onChange={setView} />
+                )}
+                {presenting && <PresentationControls controls={presentation} />}
+                {tourAvailable && designer && (
+                  <EditorTour designer={designer} onEnd={(end) => onTourEnd?.(end)} />
+                )}
 
-              <WarningDialog capability={capability} />
+                <Notifier id="headerNotifier" />
 
-              {!model?.isMapLoadded() && <EditorLoadingSkeleton />}
-            </WorkProvider>
+                {!options.enableAppBar && !presenting && (
+                  <CreatorInfoPane mapInfo={mapInfo} showInfo={!options.hideCreatorInfo} />
+                )}
+
+                <WarningDialog capability={capability} />
+
+                {!model?.isMapLoadded() && <EditorLoadingSkeleton />}
+              </WorkProvider>
+            </MapPictureContext>
           </DraftsContext>
         </IntlProvider>
       </ThemeProvider>

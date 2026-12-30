@@ -15,7 +15,9 @@
  *   See the License for the specific language governing permissions and
  *   limitations under the License.
  */
-import { buildMapLinks } from '../../../src/classes/map-links';
+import AppConfig from '../../../src/classes/app-config';
+import JwtTokenConfig from '../../../src/classes/jwt-token-config';
+import { buildMapLinks, fetchLinkedMap } from '../../../src/classes/map-links';
 import type Client from '../../../src/classes/client';
 import type { MapInfo } from '../../../src/classes/client';
 import queryClient from '../../../src/queryClient';
@@ -52,5 +54,53 @@ describe('buildMapLinks', () => {
       status: 500,
     });
     expect(fetchAllMaps).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('fetchLinkedMap', () => {
+  const originalFetch = globalThis.fetch;
+  const answer = (status: number, body = '') => {
+    const fetchMock = jest.fn(() =>
+      Promise.resolve({ ok: status < 300, status, text: () => Promise.resolve(body) }),
+    );
+    globalThis.fetch = fetchMock as unknown as typeof fetch;
+    return fetchMock;
+  };
+
+  beforeEach(() => {
+    jest.spyOn(AppConfig, 'getApiBaseUrl').mockReturnValue('https://api.example.org');
+  });
+  afterEach(() => {
+    globalThis.fetch = originalFetch;
+    jest.restoreAllMocks();
+    queryClient.clear();
+  });
+
+  test('asks for the simplified map, once', async () => {
+    jest.spyOn(JwtTokenConfig, 'retreiveToken').mockReturnValue('a-token');
+    const fetchMock = answer(200, '<map/>');
+
+    await expect(fetchLinkedMap('42')).resolves.toBe('<map/>');
+    await expect(fetchLinkedMap('42')).resolves.toBe('<map/>');
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(fetchMock).toHaveBeenCalledWith(
+      'https://api.example.org/api/restful/maps/42/document/preview',
+      { headers: { Accept: 'application/xml', Authorization: 'Bearer a-token' } },
+    );
+  });
+
+  test('sends no token for a visitor', async () => {
+    jest.spyOn(JwtTokenConfig, 'retreiveToken').mockReturnValue(undefined);
+    const fetchMock = answer(204);
+
+    await expect(fetchLinkedMap('42')).resolves.toBe('');
+    expect(fetchMock).toHaveBeenCalledWith(expect.any(String), {
+      headers: { Accept: 'application/xml' },
+    });
+  });
+
+  test('fails for a map that is not shared with the user', async () => {
+    answer(403);
+    await expect(fetchLinkedMap('42')).rejects.toThrow('403');
   });
 });

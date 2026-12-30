@@ -1059,6 +1059,12 @@
       "value": "A cosa collegare"
     }
   ],
+  "link.map-preview": [
+    {
+      "type": 0,
+      "value": "Anteprima della mappa mentale collegata"
+    }
+  ],
   "link.maps-failed": [
     {
       "type": 0,

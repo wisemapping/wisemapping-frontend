@@ -1059,6 +1059,12 @@
       "value": "Para onde vincular"
     }
   ],
+  "link.map-preview": [
+    {
+      "type": 0,
+      "value": "Pré-visualização do mapa mental vinculado"
+    }
+  ],
   "link.maps-failed": [
     {
       "type": 0,

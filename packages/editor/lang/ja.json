@@ -1135,5 +1135,8 @@
   },
   "touch.move-down": {
     "defaultMessage": "下へ移動"
+  },
+  "link.map-preview": {
+    "defaultMessage": "リンク先のマインドマップのプレビュー"
   }
 }

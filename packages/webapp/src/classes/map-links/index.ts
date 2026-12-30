@@ -15,9 +15,11 @@
  *   See the License for the specific language governing permissions and
  *   limitations under the License.
  */
-import type { MapLinks } from '@wisemapping/editor';
+import type { FetchLinkedMap, MapLinks } from '@wisemapping/editor';
 import type Client from '../client';
 import queryClient from '../../queryClient';
+import AppConfig from '../app-config';
+import JwtTokenConfig from '../jwt-token-config';
 
 /** The maps, the user's own and shared, a topic of the map `mapId` can link to: the last changed first. */
 export const buildMapLinks = (mapId: string, client: Client): MapLinks => ({
@@ -40,3 +42,29 @@ export const buildMapLinks = (mapId: string, client: Client): MapLinks => ({
       }));
   },
 });
+
+/** A map, with only what its preview draws: the notes and the deep topics are not sent. */
+export const fetchLinkedMap: FetchLinkedMap = (mapId) =>
+  queryClient.fetchQuery({
+    queryKey: ['linkedMap', mapId],
+    queryFn: async () => {
+      const token = JwtTokenConfig.retreiveToken();
+      const response = await fetch(
+        `${AppConfig.getApiBaseUrl()}/api/restful/maps/${mapId}/document/preview`,
+        {
+          headers: {
+            Accept: 'application/xml',
+            ...(token && { Authorization: `Bearer ${token}` }),
+          },
+        },
+      );
+      if (!response.ok) {
+        throw new Error(`The linked map could not be read: ${response.status}`);
+      }
+      // Empty when the map is too big to preview (204).
+      return response.text();
+    },
+    // The pointer goes over the same icon again and again.
+    staleTime: 60_000,
+    retry: false,
+  });

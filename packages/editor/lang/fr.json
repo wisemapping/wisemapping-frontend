@@ -1135,5 +1135,8 @@
   },
   "touch.move-down": {
     "defaultMessage": "Descendre"
+  },
+  "link.map-preview": {
+    "defaultMessage": "Aperçu de la carte mentale liée"
   }
 }

@@ -29,6 +29,12 @@ import HtmlSanitizer from './security/HtmlSanitizer';
 
 export type WidgetEventType = 'none' | 'link' | 'note';
 
+/** Gives the address of a picture of the map that a url opens, or undefined when it has none to show. It never rejects. */
+export type MapPictureLoader = (url: string) => Promise<string | undefined>;
+
+/** What a link opens, and the picture of it that is on its way. */
+type MapPicture = { url: string; src: Promise<string | undefined> };
+
 // Tooltip timing constants
 const TOOLTIP_SHOW_DELAY = 600; // milliseconds to wait before showing tooltip
 const TOOLTIP_HIDE_DELAY = 1000; // milliseconds to wait before hiding tooltip
@@ -37,6 +43,11 @@ abstract class WidgetBuilder {
   protected _listener: (event: WidgetEventType, topic?: Topic) => void;
 
   private _showTimeout: number | undefined;
+
+  private _loadMapPicture: MapPictureLoader | undefined;
+
+  // How many times a tooltip was shown: a picture that arrives late is not of what is shown now.
+  private _timesShown = 0;
 
   // Hides the tooltip it is given last, once the pointer has been away from it for a while.
   private _hideTooltip: ReturnType<typeof debounce<(tooltip: HTMLElement) => void>>;
@@ -59,6 +70,65 @@ abstract class WidgetBuilder {
     return root instanceof ShadowRoot ? root : undefined;
   }
 
+  /** Near the icon, and inside the visible part of the map. */
+  private static placeTooltip(tooltip: HTMLElement, icon: Element, mindmapComp: Element): void {
+    const targetRect = icon.getBoundingClientRect();
+    const tooltipWidth = tooltip.offsetWidth || 0;
+    const tooltipHeight = tooltip.offsetHeight || 0;
+
+    const containerRect = mindmapComp.getBoundingClientRect();
+    const containerWidth = containerRect.width;
+    const containerHeight = containerRect.height;
+
+    // Decide whether to place tooltip above or below the icon.
+    // Add a small margin so it does not sit directly over the icon.
+    const margin = 8;
+    const placeAbove =
+      targetRect.bottom - containerRect.top + tooltipHeight + margin > containerHeight &&
+      targetRect.top - containerRect.top > tooltipHeight + margin;
+
+    let top = placeAbove
+      ? targetRect.top - containerRect.top - tooltipHeight - margin
+      : targetRect.bottom - containerRect.top + margin;
+
+    // Center horizontally relative to the icon
+    let left = targetRect.left - containerRect.left + targetRect.width / 2 - tooltipWidth / 2;
+
+    // Clamp horizontally so the tooltip stays within the mindmap container
+    if (left < 0) {
+      left = 0;
+    } else if (left + tooltipWidth > containerWidth) {
+      left = Math.max(0, containerWidth - tooltipWidth);
+    }
+
+    // Final safety clamp for top within the container
+    if (top < 0) {
+      top = 0;
+    } else if (top + tooltipHeight > containerHeight) {
+      top = Math.max(0, containerHeight - tooltipHeight);
+    }
+
+    tooltip.style.top = `${top}px`;
+    tooltip.style.left = `${left}px`;
+    tooltip.style.position = 'absolute';
+  }
+
+  /** A finger does not leave the icon as a mouse does: a press anywhere else closes it. */
+  private hideOnPressOutside(tooltip: HTMLElement | null): void {
+    const handlePress = (evt: Event): void => {
+      if (tooltip && !evt.composedPath().includes(tooltip)) {
+        tooltip.style.display = 'none';
+        document.removeEventListener('pointerdown', handlePress, true);
+      }
+    };
+    document.addEventListener('pointerdown', handlePress, true);
+  }
+
+  /** The host gives the pictures of the maps: without it, a link to a map shows its url only. */
+  setMapPictureLoader(loader: MapPictureLoader | undefined): void {
+    this._loadMapPicture = loader;
+  }
+
   private createTooltip(
     topic: Topic,
     mindmapElement: ElementClass<ElementPeer>,
@@ -66,6 +136,8 @@ abstract class WidgetBuilder {
     title: () => string,
     linkModel?: LinkModel,
     noteModel?: NoteModel,
+    // Where a click does nothing else, it shows the tooltip at once.
+    showOnClick = false,
   ) {
     const webcomponentShadowRoot = WidgetBuilder.shadowRootOf(topic);
     if (!webcomponentShadowRoot) {
@@ -81,6 +153,7 @@ abstract class WidgetBuilder {
         '<div id="mindplot-svg-tooltip" class="mindplot-svg-tooltip">' +
         '<div id="mindplot-svg-tooltip-content" class="mindplot-svg-tooltip-content">' +
         '<a id="mindplot-svg-tooltip-content-link" alt="Open in new window ..." class="mindplot-svg-tooltip-content-link" target="_blank" rel="nofollow noopener noreferrer"></a>' +
+        '<a id="mindplot-svg-tooltip-content-map" class="mindplot-svg-tooltip-content-map" target="_blank" rel="nofollow noopener noreferrer" style="display: none"><img></a>' +
         '<p id="mindplot-svg-tooltip-content-note" class="mindplot-svg-tooltip-content-note"></p>' +
         '</div>' +
         '<div id="mindplot-svg-tooltip-title" class="mindplot-svg-tooltip-title"></div>' +
@@ -105,6 +178,74 @@ abstract class WidgetBuilder {
       }
     }
 
+    const loadPicture = (): MapPicture | undefined =>
+      linkModel?.isMapLink() && this._loadMapPicture
+        ? { url: linkModel.getUrl(), src: this._loadMapPicture(linkModel.getUrl()) }
+        : undefined;
+
+    const show = (targetElement: Element, picture: MapPicture | undefined): void => {
+      // Built together with the tooltip, above.
+      const tooltipTitle = webcomponentShadowRoot.getElementById('mindplot-svg-tooltip-title');
+      const tooltipLink = webcomponentShadowRoot.getElementById(
+        'mindplot-svg-tooltip-content-link',
+      );
+      const tooltipMap = webcomponentShadowRoot.getElementById('mindplot-svg-tooltip-content-map');
+      const tooltipNote = webcomponentShadowRoot.getElementById(
+        'mindplot-svg-tooltip-content-note',
+      );
+      if (!tooltipTitle || !tooltipLink || !tooltipMap || !tooltipNote) {
+        return;
+      }
+      tooltipTitle.textContent = title();
+      tooltipMap.style.display = 'none';
+
+      // Configure content based on tooltip type
+      if (linkModel) {
+        tooltipLink.setAttribute('href', linkModel.getUrl());
+        tooltipLink.setAttribute('rel', 'nofollow noopener noreferrer');
+        tooltipLink.textContent = linkModel.getUrl();
+        tooltipLink.style.display = 'block';
+        tooltipNote.style.display = 'none';
+      }
+
+      if (noteModel) {
+        if (noteModel.getContentType() === ContentType.HTML) {
+          try {
+            // Its links open in a new tab, so the map stays open.
+            tooltipNote.innerHTML = HtmlSanitizer.sanitizeForDisplay(noteModel.getText());
+          } catch {
+            // Too large to sanitize: show its text instead.
+            tooltipNote.textContent = noteModel.getPlainText();
+          }
+        } else {
+          tooltipNote.textContent = noteModel.getText();
+        }
+        tooltipNote.style.display = 'block';
+        tooltipLink.style.display = 'none';
+      }
+
+      if (tooltip) {
+        // Shown first: hidden, it has no size to place it by.
+        tooltip.style.display = 'block';
+        WidgetBuilder.placeTooltip(tooltip, targetElement, mindmapComp);
+      }
+
+      this._timesShown += 1;
+      const shown = this._timesShown;
+      void picture?.src.then((src) => {
+        if (src === undefined || shown !== this._timesShown || !tooltip) {
+          return;
+        }
+        tooltipMap.setAttribute('href', picture.url);
+        const image = tooltipMap.querySelector('img');
+        image?.setAttribute('src', src);
+        image?.setAttribute('alt', $msg('MAP_LINK'));
+        tooltipMap.style.display = 'block';
+        // It is bigger now.
+        WidgetBuilder.placeTooltip(tooltip, targetElement, mindmapComp);
+      });
+    };
+
     mindmapElement.addEvent('mouseenter', (evt: Event) => {
       // Cancel any pending hide operation
       this._hideTooltip.cancel();
@@ -112,96 +253,29 @@ abstract class WidgetBuilder {
       // Capture target element for positioning
       const targetElement = evt.target as Element;
 
+      // Asked for now, so that it can be there when the tooltip shows.
+      const picture = loadPicture();
+
       // Delay showing tooltip to avoid flashing on quick hover
+      window.clearTimeout(this._showTimeout);
       this._showTimeout = window.setTimeout(() => {
-        // Built together with the tooltip, above.
-        const tooltipTitle = webcomponentShadowRoot.getElementById('mindplot-svg-tooltip-title');
-        const tooltipLink = webcomponentShadowRoot.getElementById(
-          'mindplot-svg-tooltip-content-link',
-        );
-        const tooltipNote = webcomponentShadowRoot.getElementById(
-          'mindplot-svg-tooltip-content-note',
-        );
-        if (!tooltipTitle || !tooltipLink || !tooltipNote) {
-          return;
-        }
-        tooltipTitle.textContent = title();
-
-        // Configure content based on tooltip type
-        if (linkModel) {
-          tooltipLink.setAttribute('href', linkModel.getUrl());
-          tooltipLink.setAttribute('rel', 'nofollow noopener noreferrer');
-          tooltipLink.textContent = linkModel.getUrl();
-          tooltipLink.style.display = 'block';
-          tooltipNote.style.display = 'none';
-        }
-
-        if (noteModel) {
-          if (noteModel.getContentType() === ContentType.HTML) {
-            try {
-              // Its links open in a new tab, so the map stays open.
-              tooltipNote.innerHTML = HtmlSanitizer.sanitizeForDisplay(noteModel.getText());
-            } catch {
-              // Too large to sanitize: show its text instead.
-              tooltipNote.textContent = noteModel.getPlainText();
-            }
-          } else {
-            tooltipNote.textContent = noteModel.getText();
-          }
-          tooltipNote.style.display = 'block';
-          tooltipLink.style.display = 'none';
-        }
-
-        // Position tooltip near the icon while keeping it inside the visible mindmap container
-        const targetRect = targetElement.getBoundingClientRect();
-
-        if (tooltip) {
-          const tooltipWidth = tooltip.offsetWidth || 0;
-          const tooltipHeight = tooltip.offsetHeight || 0;
-
-          const containerRect = mindmapComp.getBoundingClientRect();
-          const containerWidth = containerRect.width;
-          const containerHeight = containerRect.height;
-
-          // Decide whether to place tooltip above or below the icon.
-          // Add a small margin so it does not sit directly over the icon.
-          const margin = 8;
-          const placeAbove =
-            targetRect.bottom - containerRect.top + tooltipHeight + margin > containerHeight &&
-            targetRect.top - containerRect.top > tooltipHeight + margin;
-
-          let top = placeAbove
-            ? targetRect.top - containerRect.top - tooltipHeight - margin
-            : targetRect.bottom - containerRect.top + margin;
-
-          // Center horizontally relative to the icon
-          let left = targetRect.left - containerRect.left + targetRect.width / 2 - tooltipWidth / 2;
-
-          // Clamp horizontally so the tooltip stays within the mindmap container
-          if (left < 0) {
-            left = 0;
-          } else if (left + tooltipWidth > containerWidth) {
-            left = Math.max(0, containerWidth - tooltipWidth);
-          }
-
-          // Final safety clamp for top within the container
-          if (top < 0) {
-            top = 0;
-          } else if (top + tooltipHeight > containerHeight) {
-            top = Math.max(0, containerHeight - tooltipHeight);
-          }
-
-          tooltip.style.top = `${top}px`;
-          tooltip.style.left = `${left}px`;
-          tooltip.style.position = 'absolute';
-          tooltip.style.display = 'block';
-        }
-
+        show(targetElement, picture);
         this._showTimeout = undefined;
       }, TOOLTIP_SHOW_DELAY);
 
       evt.stopPropagation();
     });
+
+    if (showOnClick) {
+      mindmapElement.addEvent('click', (evt: Event) => {
+        window.clearTimeout(this._showTimeout);
+        this._showTimeout = undefined;
+        this._hideTooltip.cancel();
+        show(evt.target as Element, loadPicture());
+        this.hideOnPressOutside(tooltip);
+        evt.stopPropagation();
+      });
+    }
 
     mindmapElement.addEvent('mouseleave', (evt: Event) => {
       // Cancel pending show if mouse left before delay completed
@@ -226,13 +300,19 @@ abstract class WidgetBuilder {
     this._listener(event, topic);
   }
 
-  createTooltipForLink(topic: Topic, linkModel: LinkModel, linkIcon: LinkIcon) {
+  createTooltipForLink(
+    topic: Topic,
+    linkModel: LinkModel,
+    linkIcon: LinkIcon,
+    showOnClick = false,
+  ) {
     this.createTooltip(
       topic,
       linkIcon.getElement(),
       () => (linkModel.isMapLink() ? $msg('MAP_LINK') : $msg('LINK')),
       linkModel,
       undefined,
+      showOnClick,
     );
   }
 

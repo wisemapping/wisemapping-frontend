@@ -1135,5 +1135,8 @@
   },
   "touch.move-down": {
     "defaultMessage": "Di chuyển xuống"
+  },
+  "link.map-preview": {
+    "defaultMessage": "Xem trước sơ đồ tư duy được liên kết"
   }
 }

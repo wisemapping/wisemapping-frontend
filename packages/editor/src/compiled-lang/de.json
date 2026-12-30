@@ -1059,6 +1059,12 @@
       "value": "Linkziel"
     }
   ],
+  "link.map-preview": [
+    {
+      "type": 0,
+      "value": "Vorschau der verlinkten Mindmap"
+    }
+  ],
   "link.maps-failed": [
     {
       "type": 0,

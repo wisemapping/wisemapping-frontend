@@ -1135,5 +1135,8 @@
   },
   "touch.move-down": {
     "defaultMessage": "下移"
+  },
+  "link.map-preview": {
+    "defaultMessage": "链接的思维导图预览"
   }
 }

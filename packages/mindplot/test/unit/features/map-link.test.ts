@@ -17,7 +17,7 @@
  */
 import LinkIcon from '../../../src/components/LinkIcon';
 import LinkModel from '../../../src/components/model/LinkModel';
-import { mapIdOfUrl, mapUrlOf } from '../../../src/components/model/mapLink';
+import { mapIdOfUrl, mapIdOnThisServer, mapUrlOf } from '../../../src/components/model/mapLink';
 import { buildDesigner } from '../commands/designer-harness';
 
 jest.mock('../../../src/components/export/PDFExporter', () => ({
@@ -55,6 +55,14 @@ describe('mapIdOfUrl', () => {
     '',
   ])('%s is no map', (url) => {
     expect(mapIdOfUrl(url)).toBeUndefined();
+  });
+});
+
+describe('mapIdOnThisServer', () => {
+  it('reads the map of a url of this server only', () => {
+    expect(mapIdOnThisServer(mapUrlOf('42'))).toBe('42');
+    expect(mapIdOnThisServer('https://other.example.org/c/maps/42/edit')).toBeUndefined();
+    expect(mapIdOnThisServer('https://example.com')).toBeUndefined();
   });
 });
 
