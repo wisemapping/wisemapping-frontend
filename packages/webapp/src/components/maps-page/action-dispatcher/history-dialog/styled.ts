@@ -37,6 +37,11 @@ export const HistoryRow = styled('li')(({ theme }) => ({
   '& + &': {
     borderTop: `1px solid ${theme.palette.divider}`,
   },
+  // On a phone, the actions go below who and when.
+  [theme.breakpoints.down('sm')]: {
+    flexWrap: 'wrap',
+    rowGap: 0,
+  },
 }));
 
 export const HistoryText = styled(Box)({
@@ -62,6 +67,10 @@ export const HistoryActions = styled(Box)(({ theme }) => ({
   display: 'flex',
   gap: theme.spacing(0.5),
   flexShrink: 0,
+  [theme.breakpoints.down('sm')]: {
+    flexBasis: '100%',
+    justifyContent: 'flex-end',
+  },
   // Row actions: lighter than the dialog's own buttons.
   '& .MuiButton-root': {
     fontSize: '0.8125rem',
