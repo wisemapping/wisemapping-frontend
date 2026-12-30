@@ -3649,6 +3649,24 @@
       "value": "View"
     }
   ],
+  "maps.view-grid": [
+    {
+      "type": 0,
+      "value": "Thumbnails"
+    }
+  ],
+  "maps.view-list": [
+    {
+      "type": 0,
+      "value": "List"
+    }
+  ],
+  "maps.view-mode": [
+    {
+      "type": 0,
+      "value": "View"
+    }
+  ],
   "menu.account": [
     {
       "type": 0,

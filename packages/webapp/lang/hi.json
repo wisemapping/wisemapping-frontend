@@ -1972,5 +1972,14 @@
   },
   "app-login.done": {
     "defaultMessage": "आप यह पेज बंद करके ऐप पर वापस जा सकते हैं।"
+  },
+  "maps.view-mode": {
+    "defaultMessage": "दृश्य"
+  },
+  "maps.view-list": {
+    "defaultMessage": "सूची"
+  },
+  "maps.view-grid": {
+    "defaultMessage": "थंबनेल"
   }
 }

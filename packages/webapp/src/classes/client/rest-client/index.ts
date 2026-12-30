@@ -33,6 +33,7 @@ import Client, {
   LoginErrorInfo,
 } from '..';
 import AppI18n, { Locale, LocaleCode, Locales, localeFromStr } from '../../app-i18n';
+import { clearPreviews } from '../../map-picture/preview-cache';
 import JwtTokenConfig from '../../jwt-token-config';
 import { setAnalyticsUserEmail, clearAnalyticsUserId } from '../../../utils/analytics';
 import { appLogger as log } from '../../../utils/logger';
@@ -143,6 +144,7 @@ export default class RestClient implements Client {
 
   async logout(): Promise<void> {
     JwtTokenConfig.removeToken();
+    clearPreviews();
     clearAnalyticsUserId();
 
     // Kill backend session ...
@@ -291,6 +293,7 @@ export default class RestClient implements Client {
           // The session of an account that is gone: it would be good again for a new account
           // with the same email.
           JwtTokenConfig.removeToken();
+          clearPreviews();
           clearAnalyticsUserId();
           success();
         })

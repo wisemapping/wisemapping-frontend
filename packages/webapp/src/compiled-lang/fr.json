@@ -3649,6 +3649,24 @@
       "value": "Voir"
     }
   ],
+  "maps.view-grid": [
+    {
+      "type": 0,
+      "value": "Miniatures"
+    }
+  ],
+  "maps.view-list": [
+    {
+      "type": 0,
+      "value": "Liste"
+    }
+  ],
+  "maps.view-mode": [
+    {
+      "type": 0,
+      "value": "Affichage"
+    }
+  ],
   "menu.account": [
     {
       "type": 0,

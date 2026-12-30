@@ -3657,6 +3657,24 @@
       "value": "Ansicht"
     }
   ],
+  "maps.view-grid": [
+    {
+      "type": 0,
+      "value": "Miniaturen"
+    }
+  ],
+  "maps.view-list": [
+    {
+      "type": 0,
+      "value": "Liste"
+    }
+  ],
+  "maps.view-mode": [
+    {
+      "type": 0,
+      "value": "Ansicht"
+    }
+  ],
   "menu.account": [
     {
       "type": 0,

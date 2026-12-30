@@ -3604,6 +3604,24 @@
       "value": "Xem"
     }
   ],
+  "maps.view-grid": [
+    {
+      "type": 0,
+      "value": "Hình thu nhỏ"
+    }
+  ],
+  "maps.view-list": [
+    {
+      "type": 0,
+      "value": "Danh sách"
+    }
+  ],
+  "maps.view-mode": [
+    {
+      "type": 0,
+      "value": "Chế độ xem"
+    }
+  ],
   "menu.account": [
     {
       "type": 0,

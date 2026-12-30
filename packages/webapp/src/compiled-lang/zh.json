@@ -3612,6 +3612,24 @@
       "value": "查看"
     }
   ],
+  "maps.view-grid": [
+    {
+      "type": 0,
+      "value": "缩略图"
+    }
+  ],
+  "maps.view-list": [
+    {
+      "type": 0,
+      "value": "列表"
+    }
+  ],
+  "maps.view-mode": [
+    {
+      "type": 0,
+      "value": "视图"
+    }
+  ],
   "menu.account": [
     {
       "type": 0,

@@ -1972,5 +1972,14 @@
   },
   "app-login.done": {
     "defaultMessage": "Можна закрити цю сторінку й повернутися до застосунку."
+  },
+  "maps.view-mode": {
+    "defaultMessage": "Вигляд"
+  },
+  "maps.view-list": {
+    "defaultMessage": "Список"
+  },
+  "maps.view-grid": {
+    "defaultMessage": "Мініатюри"
   }
 }
