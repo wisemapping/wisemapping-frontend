@@ -1037,6 +1037,12 @@
       "value": "链接到"
     }
   ],
+  "link.map-preview": [
+    {
+      "type": 0,
+      "value": "链接的思维导图预览"
+    }
+  ],
   "link.maps-failed": [
     {
       "type": 0,

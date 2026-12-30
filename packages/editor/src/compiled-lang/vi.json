@@ -1029,6 +1029,12 @@
       "value": "Liên kết đến"
     }
   ],
+  "link.map-preview": [
+    {
+      "type": 0,
+      "value": "Xem trước sơ đồ tư duy được liên kết"
+    }
+  ],
   "link.maps-failed": [
     {
       "type": 0,

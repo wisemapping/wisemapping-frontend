@@ -15,7 +15,7 @@
  *   See the License for the specific language governing permissions and
  *   limitations under the License.
  */
-import type { Page } from '@playwright/test';
+import type { Locator, Page } from '@playwright/test';
 import { expect, test } from '../fixtures';
 
 /** The url of the map, on the server of the page. */
@@ -88,4 +88,66 @@ test.describe('Topic link to a mind map', () => {
     await page.getByRole('tab', { name: 'Mind map' }).click();
     await expect(page.getByRole('button', { name: 'Delete' })).toBeInViewport({ ratio: 1 });
   });
+
+  test('previews the linked map in the panel, whole in the window, and over the icon', async ({
+    mapEditor,
+    page,
+  }) => {
+    await page.getByRole('button', { name: /Marketing plan/ }).click();
+    const icon = mapEditor.topicById(3).locator('[test-id="topic-link-icon"]').first();
+    await icon.hover();
+    const picture = mapEditor.host.locator('#mindplot-svg-tooltip-content-map');
+    await expect(picture).toBeInViewport({ ratio: 1 });
+    await expect(picture).toHaveAttribute('href', mapUrl(page));
+
+    await icon.click();
+    const preview = page.getByRole('link', { name: 'Preview of the linked mind map' });
+    await expect(preview).toBeInViewport({ ratio: 1 });
+    await expect(preview).toHaveAttribute('href', mapUrl(page));
+    await expect(page.getByRole('button', { name: 'Delete' })).toBeInViewport({ ratio: 1 });
+  });
 });
+
+const POINTERS = [
+  {
+    name: 'a mouse',
+    hasTouch: false,
+    press: (icon: Locator) => icon.click(),
+    pressAt: (page: Page, x: number, y: number) => page.mouse.click(x, y),
+  },
+  {
+    name: 'a finger',
+    hasTouch: true,
+    press: (icon: Locator) => icon.tap(),
+    pressAt: (page: Page, x: number, y: number) => page.touchscreen.tap(x, y),
+  },
+];
+
+for (const { name, hasTouch, press, pressAt } of POINTERS) {
+  test.describe(`Link to a mind map in a map only viewed, with ${name}`, () => {
+    test.use({ hasTouch });
+
+    test('a click on the icon shows the linked map, and one outside closes it', async ({
+      mapEditor,
+      page,
+    }) => {
+      await page.route('**/samples/welcome.wxml', async (route) => {
+        const response = await route.fetch();
+        const xml = await response.text();
+        await route.fulfill({
+          response,
+          body: xml.replace(/<link [^>]*>/, `<link url="${mapUrl(page)}" urlType="url"/>`),
+        });
+      });
+      await mapEditor.openViewer('welcome');
+      const icon = mapEditor.host.locator('[test-id="topic-link-icon"]').first();
+      const picture = mapEditor.host.locator('#mindplot-svg-tooltip-content-map');
+      await press(icon);
+      await expect(picture).toBeInViewport({ ratio: 1 });
+      await expect(picture).toHaveAttribute('href', mapUrl(page));
+
+      await pressAt(page, 5, 640);
+      await expect(picture).toBeHidden();
+    });
+  });
+}

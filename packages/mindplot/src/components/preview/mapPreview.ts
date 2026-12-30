@@ -35,7 +35,10 @@ import { element } from './svg';
  * A small, simplified picture of a map, from its XML and without a canvas: the first levels, with
  * the text of the top ones only.
  *
- * Import it by path, never through the barrel of mindplot, which brings the whole editor.
+ * Outside the editor, import it by path and not from the barrel of mindplot, which brings all of it.
+ *
+ * The API sends the maps to preview without what is not drawn here (MapPreviewDocument.java): what is
+ * drawn from now on, or deeper, has to be kept there too.
  */
 
 /** From here on a map is only a blur at the size of a preview. */

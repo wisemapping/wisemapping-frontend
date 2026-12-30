@@ -1041,6 +1041,12 @@
       "value": "リンク先の種類"
     }
   ],
+  "link.map-preview": [
+    {
+      "type": 0,
+      "value": "リンク先のマインドマップのプレビュー"
+    }
+  ],
   "link.maps-failed": [
     {
       "type": 0,

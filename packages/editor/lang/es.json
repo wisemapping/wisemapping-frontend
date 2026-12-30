@@ -1135,5 +1135,8 @@
   },
   "touch.move-down": {
     "defaultMessage": "Mover abajo"
+  },
+  "link.map-preview": {
+    "defaultMessage": "Vista previa del mapa mental enlazado"
   }
 }

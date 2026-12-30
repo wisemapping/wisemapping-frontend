@@ -1135,5 +1135,8 @@
   },
   "touch.move-down": {
     "defaultMessage": "Перемістити вниз"
+  },
+  "link.map-preview": {
+    "defaultMessage": "Попередній перегляд пов’язаної карти розуму"
   }
 }

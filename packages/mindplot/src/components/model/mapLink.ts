@@ -50,6 +50,12 @@ const appOrigin = (): string => {
 /** The url that opens a map of this server. */
 export const mapUrlOf = (id: string): string => `${appOrigin()}/c/maps/${id}/edit`;
 
+/** The id of the map a url opens when it is on this server: another one knows its maps by other ids. */
+export const mapIdOnThisServer = (url: string): string | undefined => {
+  const id = mapIdOfUrl(url);
+  return id !== undefined && new URL(url).origin === appOrigin() ? id : undefined;
+};
+
 /**
  * The number of the map of this server a url opens, when it says all of it: not the url of a map
  * on another server, whose ids are others, nor one that also names a topic or another page.

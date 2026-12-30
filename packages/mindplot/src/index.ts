@@ -46,7 +46,10 @@ import HTMLTopicSelected from './components/HTMLTopicSelected';
 
 import LinkModel from './components/model/LinkModel';
 import NoteModel from './components/model/NoteModel';
-import WidgetBuilder, { type WidgetEventType } from './components/WidgetBuilder';
+import WidgetBuilder, {
+  type MapPictureLoader,
+  type WidgetEventType,
+} from './components/WidgetBuilder';
 import { buildDesigner } from './components/DesignerBuilder';
 import { $notify } from './components/model/ToolbarNotifier';
 import XMLSerializerFactory from './components/persistence/XMLSerializerFactory';
@@ -61,6 +64,7 @@ if (typeof window !== 'undefined' && !customElements.get('mindplot-component')) 
 export type {
   EditorRenderMode,
   MindplotWebComponentInterface,
+  MapPictureLoader,
   WidgetEventType,
   CanvasStyleType,
   BackgroundPatternType,
@@ -115,7 +119,8 @@ export {
 };
 
 export type { TopicShapeType } from './components/model/INodeModel';
-export { mapIdOfUrl, mapUrlOf } from './components/model/mapLink';
+export { createMapPreview } from './components/preview/mapPreview';
+export { mapIdOfUrl, mapIdOnThisServer, mapUrlOf } from './components/model/mapLink';
 export { StrokeStyle } from './components/model/RelationshipModel';
 export { LineType } from './components/ConnectionLine';
 export { ContentType } from './components/ContentType';

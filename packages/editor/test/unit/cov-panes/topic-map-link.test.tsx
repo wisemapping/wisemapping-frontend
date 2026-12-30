@@ -18,9 +18,10 @@
 /**
  * @jest-environment jsdom
  */
-import { fireEvent, screen } from '@testing-library/react';
+import { cleanup, fireEvent, screen } from '@testing-library/react';
 import TopicLinkEditor from '../../../src/components/action-widget/pane/topic-link-editor';
 import { MapLinksContext } from '../../../src/contexts/MapLinksContext';
+import { MapPictureContext } from '../../../src/contexts/MapPictureContext';
 import type { LinkableMap } from '../../../src/types/MapLinks';
 import { property, renderPane } from './helpers';
 
@@ -36,12 +37,18 @@ const MAPS: LinkableMap[] = [
   { id: '2', title: 'Marketing plan' },
 ];
 
-const open = (link = '', fetchMaps: () => Promise<LinkableMap[]> = () => Promise.resolve(MAPS)) => {
+const open = (
+  link = '',
+  fetchMaps: () => Promise<LinkableMap[]> = () => Promise.resolve(MAPS),
+  loadPicture?: (url: string) => Promise<string | undefined>,
+) => {
   const urlModel = property<string | undefined>(link);
   const closeModal = jest.fn();
   renderPane(
     <MapLinksContext value={{ fetchMaps }}>
-      <TopicLinkEditor closeModal={closeModal} urlModel={urlModel} />
+      <MapPictureContext value={loadPicture}>
+        <TopicLinkEditor closeModal={closeModal} urlModel={urlModel} />
+      </MapPictureContext>
     </MapLinksContext>,
   );
   return { urlModel, closeModal };
@@ -124,6 +131,30 @@ describe('TopicLinkEditor with maps to link to', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Delete' }));
     expect(urlModel.setValue).toHaveBeenCalledWith(undefined);
+  });
+
+  it('shows a preview of the linked map, that opens it', async () => {
+    open(urlOf(1), undefined, () => Promise.resolve('data:image/svg+xml,picture'));
+    expect(screen.getByTestId('map-loading')).toBeTruthy();
+    const picture = await screen.findByRole('img', { name: 'Preview of the linked mind map' });
+    expect(picture.getAttribute('src')).toBe('data:image/svg+xml,picture');
+    expect(picture.closest('a')?.getAttribute('href')).toBe(urlOf(1));
+    expect(screen.queryByTestId('map-loading')).toBeNull();
+  });
+
+  it('has no preview when the linked map has none, nor before there is a link', async () => {
+    const loadPicture = jest.fn(() => Promise.resolve(undefined));
+    open(urlOf(1), undefined, loadPicture);
+    await screen.findByRole('button', { name: /Product roadmap/ });
+    expect(screen.queryByTestId('map-loading')).toBeNull();
+    expect(screen.queryByRole('img', { name: /Preview/ })).toBeNull();
+    cleanup();
+
+    loadPicture.mockClear();
+    open('', undefined, loadPicture);
+    showMaps();
+    await screen.findByText('Marketing plan');
+    expect(loadPicture).not.toHaveBeenCalled();
   });
 
   it('shows the url of a linked map that is not among the user’s', async () => {
