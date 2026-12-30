@@ -47,6 +47,26 @@ export const jobName = (intl: IntlShape, jobId: string): string => {
         id: 'admin.jobs.name.history-cleanup',
         defaultMessage: 'History cleanup',
       });
+    case 'map-content-sweep':
+      return intl.formatMessage({
+        id: 'admin.jobs.name.map-content-sweep',
+        defaultMessage: 'Cleanup of unused bucket files',
+      });
+    case 'map-content-reconcile':
+      return intl.formatMessage({
+        id: 'admin.jobs.name.map-content-reconcile',
+        defaultMessage: 'Check for orphan files in the bucket',
+      });
+    case 'map-content-migration':
+      return intl.formatMessage({
+        id: 'admin.jobs.name.map-content-migration',
+        defaultMessage: 'Move of unopened maps to the bucket',
+      });
+    case 'map-content-release-database':
+      return intl.formatMessage({
+        id: 'admin.jobs.name.map-content-release-database',
+        defaultMessage: 'Removal of the database copies',
+      });
     default:
       return jobId;
   }
@@ -79,6 +99,30 @@ export const jobDescription = (intl: IntlShape, jobId: string): string => {
       return intl.formatMessage({
         id: 'admin.jobs.description.history-cleanup',
         defaultMessage: 'Deletes old versions from the history of the maps.',
+      });
+    case 'map-content-sweep':
+      return intl.formatMessage({
+        id: 'admin.jobs.description.map-content-sweep',
+        defaultMessage:
+          'Keeps the bucket free of contents that nobody uses any more, such as those of deleted maps. When a save, a history cleanup or a deletion replaces a file, it deletes that file 15 minutes later. Runs by itself every 15 minutes.',
+      });
+    case 'map-content-reconcile':
+      return intl.formatMessage({
+        id: 'admin.jobs.description.map-content-reconcile',
+        defaultMessage:
+          'Finds the files that a failure left in the bucket, such as a server that stopped in the middle of a save: files that no map points to. By default it only reports them. Runs by itself on the first of each month.',
+      });
+    case 'map-content-migration':
+      return intl.formatMessage({
+        id: 'admin.jobs.description.map-content-migration',
+        defaultMessage:
+          'Brings into the bucket the maps that nobody opens, as the ones people open move by themselves. It copies them, the most recently edited first, and the database keeps its copy. Run it by hand after the history cleanup: each run lasts at most 3 hours and continues where the last one stopped.',
+      });
+    case 'map-content-release-database':
+      return intl.formatMessage({
+        id: 'admin.jobs.description.map-content-release-database',
+        defaultMessage:
+          'Frees the space the maps take in the database, once they are in the bucket. For each map whose bucket file holds exactly the same content, it empties the database copy. Run it by hand after the move, and only once the bucket is there to stay: afterwards those maps open only from the bucket.',
       });
     default:
       return '';
@@ -132,6 +176,38 @@ export const runResult = (intl: IntlShape, run: AdminJobRun): string => {
       return intl.formatMessage(
         { id: 'admin.jobs.result.history-cleanup', defaultMessage: 'Versions deleted: {changed}' },
         { changed },
+      );
+    case 'map-content-sweep':
+      return intl.formatMessage(
+        {
+          id: 'admin.jobs.result.map-content-sweep',
+          defaultMessage: 'Files deleted: {changed}. Files checked: {processed}.',
+        },
+        { changed, processed },
+      );
+    case 'map-content-reconcile':
+      return intl.formatMessage(
+        {
+          id: 'admin.jobs.result.map-content-reconcile',
+          defaultMessage: 'Sent for deletion: {changed}. Files in the bucket: {processed}.',
+        },
+        { changed, processed },
+      );
+    case 'map-content-migration':
+      return intl.formatMessage(
+        {
+          id: 'admin.jobs.result.map-content-migration',
+          defaultMessage: 'Contents moved: {changed}. Maps checked: {processed}.',
+        },
+        { changed, processed },
+      );
+    case 'map-content-release-database':
+      return intl.formatMessage(
+        {
+          id: 'admin.jobs.result.map-content-release-database',
+          defaultMessage: 'Copies released: {changed}. Contents checked: {processed}.',
+        },
+        { changed, processed },
       );
     default:
       return changed;

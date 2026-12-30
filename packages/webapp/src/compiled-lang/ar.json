@@ -1044,6 +1044,30 @@
       "value": "تعلّق الحسابات غير المستخدمة منذ سنوات."
     }
   ],
+  "admin.jobs.description.map-content-migration": [
+    {
+      "type": 0,
+      "value": "ينقل إلى الحاوية الخرائط التي لا يفتحها أحد، لأن الخرائط التي تُفتح تنتقل تلقائيًا. ينسخها بدءًا بالأحدث تعديلًا، وتحتفظ قاعدة البيانات بنسختها. شغّله يدويًا بعد تنظيف السجل: تستمر كل عملية 3 ساعات على الأكثر وتكمل من حيث توقفت السابقة."
+    }
+  ],
+  "admin.jobs.description.map-content-reconcile": [
+    {
+      "type": 0,
+      "value": "يعثر على الملفات التي تركها عطل في الحاوية، مثل خادم توقف في منتصف عملية حفظ: ملفات لا تشير إليها أي خريطة. افتراضيًا يكتفي بالإبلاغ عنها. يعمل تلقائيًا في اليوم الأول من كل شهر."
+    }
+  ],
+  "admin.jobs.description.map-content-release-database": [
+    {
+      "type": 0,
+      "value": "يحرّر المساحة التي تشغلها الخرائط في قاعدة البيانات بعد وصولها إلى الحاوية. لكل خريطة يحمل ملفها في الحاوية المحتوى نفسه تمامًا، يُفرغ نسختها في قاعدة البيانات. شغّله يدويًا بعد النقل، وفقط عندما يكون استخدام الحاوية نهائيًا: بعد ذلك تُفتح هذه الخرائط من الحاوية فقط."
+    }
+  ],
+  "admin.jobs.description.map-content-sweep": [
+    {
+      "type": 0,
+      "value": "يُبقي الحاوية خالية من المحتوى الذي لم يعد أحد يستخدمه، مثل محتوى الخرائط المحذوفة. عندما يستبدل حفظٌ أو تنظيفٌ للسجل أو حذفٌ ملفًا ما، يحذف ذلك الملف بعد 15 دقيقة. يعمل تلقائيًا كل 15 دقيقة."
+    }
+  ],
   "admin.jobs.description.spam-detection": [
     {
       "type": 0,
@@ -1090,6 +1114,30 @@
     {
       "type": 0,
       "value": "تعليق الحسابات غير النشطة"
+    }
+  ],
+  "admin.jobs.name.map-content-migration": [
+    {
+      "type": 0,
+      "value": "نقل الخرائط التي لا يفتحها أحد إلى الحاوية"
+    }
+  ],
+  "admin.jobs.name.map-content-reconcile": [
+    {
+      "type": 0,
+      "value": "البحث عن الملفات اليتيمة في الحاوية"
+    }
+  ],
+  "admin.jobs.name.map-content-release-database": [
+    {
+      "type": 0,
+      "value": "حذف نسخ قاعدة البيانات"
+    }
+  ],
+  "admin.jobs.name.map-content-sweep": [
+    {
+      "type": 0,
+      "value": "تنظيف الملفات غير المستخدمة في الحاوية"
     }
   ],
   "admin.jobs.name.spam-detection": [
@@ -1160,6 +1208,94 @@
     {
       "type": 0,
       "value": ". الحسابات المفحوصة: "
+    },
+    {
+      "type": 1,
+      "value": "processed"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "admin.jobs.result.map-content-migration": [
+    {
+      "type": 0,
+      "value": "المحتويات المنقولة: "
+    },
+    {
+      "type": 1,
+      "value": "changed"
+    },
+    {
+      "type": 0,
+      "value": ". الخرائط المفحوصة: "
+    },
+    {
+      "type": 1,
+      "value": "processed"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "admin.jobs.result.map-content-reconcile": [
+    {
+      "type": 0,
+      "value": "المرسلة للحذف: "
+    },
+    {
+      "type": 1,
+      "value": "changed"
+    },
+    {
+      "type": 0,
+      "value": ". الملفات في الحاوية: "
+    },
+    {
+      "type": 1,
+      "value": "processed"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "admin.jobs.result.map-content-release-database": [
+    {
+      "type": 0,
+      "value": "النسخ المحررة: "
+    },
+    {
+      "type": 1,
+      "value": "changed"
+    },
+    {
+      "type": 0,
+      "value": ". المحتويات المفحوصة: "
+    },
+    {
+      "type": 1,
+      "value": "processed"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "admin.jobs.result.map-content-sweep": [
+    {
+      "type": 0,
+      "value": "الملفات المحذوفة: "
+    },
+    {
+      "type": 1,
+      "value": "changed"
+    },
+    {
+      "type": 0,
+      "value": ". الملفات المفحوصة: "
     },
     {
       "type": 1,

@@ -1005,6 +1005,30 @@
       "value": "Suspend les comptes inutilisés depuis des années."
     }
   ],
+  "admin.jobs.description.map-content-migration": [
+    {
+      "type": 0,
+      "value": "Amène dans le bucket les cartes que personne n’ouvre, car celles qui sont ouvertes s’y déplacent toutes seules. Il les copie, les plus récemment modifiées d’abord, et la base de données garde sa copie. Lancez-le à la main après le nettoyage de l’historique : chaque exécution dure au plus 3 heures et reprend là où la précédente s’est arrêtée."
+    }
+  ],
+  "admin.jobs.description.map-content-reconcile": [
+    {
+      "type": 0,
+      "value": "Trouve les fichiers qu’une panne a laissés dans le bucket, par exemple un serveur arrêté au milieu d’un enregistrement : des fichiers vers lesquels aucune carte ne pointe. Par défaut, il se contente de les signaler. S’exécute tout seul le premier de chaque mois."
+    }
+  ],
+  "admin.jobs.description.map-content-release-database": [
+    {
+      "type": 0,
+      "value": "Libère la place que les cartes occupent dans la base de données, une fois qu’elles sont dans le bucket. Pour chaque carte dont le fichier du bucket a exactement le même contenu, il vide la copie de la base de données. Lancez-le à la main après le transfert, et seulement quand le bucket est là pour de bon : ensuite, ces cartes ne s’ouvrent plus que depuis le bucket."
+    }
+  ],
+  "admin.jobs.description.map-content-sweep": [
+    {
+      "type": 0,
+      "value": "Garde le bucket libre des contenus que plus personne n’utilise, comme ceux des cartes supprimées. Quand un enregistrement, un nettoyage de l’historique ou une suppression remplace un fichier, il supprime ce fichier 15 minutes plus tard. S’exécute tout seul toutes les 15 minutes."
+    }
+  ],
   "admin.jobs.description.spam-detection": [
     {
       "type": 0,
@@ -1051,6 +1075,30 @@
     {
       "type": 0,
       "value": "Suspension des comptes inactifs"
+    }
+  ],
+  "admin.jobs.name.map-content-migration": [
+    {
+      "type": 0,
+      "value": "Transfert vers le bucket des cartes que personne n’ouvre"
+    }
+  ],
+  "admin.jobs.name.map-content-reconcile": [
+    {
+      "type": 0,
+      "value": "Recherche de fichiers orphelins dans le bucket"
+    }
+  ],
+  "admin.jobs.name.map-content-release-database": [
+    {
+      "type": 0,
+      "value": "Suppression des copies de la base de données"
+    }
+  ],
+  "admin.jobs.name.map-content-sweep": [
+    {
+      "type": 0,
+      "value": "Nettoyage des fichiers inutilisés du bucket"
     }
   ],
   "admin.jobs.name.spam-detection": [
@@ -1121,6 +1169,94 @@
     {
       "type": 0,
       "value": ". Comptes vérifiés : "
+    },
+    {
+      "type": 1,
+      "value": "processed"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "admin.jobs.result.map-content-migration": [
+    {
+      "type": 0,
+      "value": "Contenus transférés : "
+    },
+    {
+      "type": 1,
+      "value": "changed"
+    },
+    {
+      "type": 0,
+      "value": ". Cartes vérifiées : "
+    },
+    {
+      "type": 1,
+      "value": "processed"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "admin.jobs.result.map-content-reconcile": [
+    {
+      "type": 0,
+      "value": "Envoyés à la suppression : "
+    },
+    {
+      "type": 1,
+      "value": "changed"
+    },
+    {
+      "type": 0,
+      "value": ". Fichiers dans le bucket : "
+    },
+    {
+      "type": 1,
+      "value": "processed"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "admin.jobs.result.map-content-release-database": [
+    {
+      "type": 0,
+      "value": "Copies libérées : "
+    },
+    {
+      "type": 1,
+      "value": "changed"
+    },
+    {
+      "type": 0,
+      "value": ". Contenus vérifiés : "
+    },
+    {
+      "type": 1,
+      "value": "processed"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "admin.jobs.result.map-content-sweep": [
+    {
+      "type": 0,
+      "value": "Fichiers supprimés : "
+    },
+    {
+      "type": 1,
+      "value": "changed"
+    },
+    {
+      "type": 0,
+      "value": ". Fichiers vérifiés : "
     },
     {
       "type": 1,
