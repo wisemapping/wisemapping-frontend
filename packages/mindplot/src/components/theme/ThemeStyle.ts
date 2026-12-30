@@ -16,7 +16,7 @@
  *   limitations under the License.
  */
 
-import { LineType } from '../ConnectionLine';
+import { LineType } from '../LineType';
 import type { FontStyleType } from '../FontStyleType';
 import type { FontWeightType } from '../FontWeightType';
 import type { TopicShapeType } from '../model/INodeModel';

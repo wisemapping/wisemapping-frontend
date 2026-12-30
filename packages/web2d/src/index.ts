@@ -43,8 +43,20 @@ import type {
 } from './components/peer/svg/ElementPeer';
 import type { ElementEventListener } from './components/WorkspaceElement';
 import type StyleAttributes from './components/StyleAttributes';
-import { STRAIGHT_TOLERANCE_PX, isWithinStraightTolerance } from './components/geometry/polyline';
-import { defaultControlPoints } from './components/geometry/curve';
+import {
+  CURVED_CHAMFER,
+  STRAIGHT_TOLERANCE_PX,
+  buildChamferedElbowPath,
+  buildElbowPath,
+  buildMiddleStraightPath,
+  isWithinStraightTolerance,
+} from './components/geometry/polyline';
+import { curvePathData, defaultControlPoints } from './components/geometry/curve';
+import { arcPathData } from './components/geometry/arc';
+import { arrowPathData } from './components/geometry/arrow';
+import { heartbeatPathData } from './components/geometry/heartbeat';
+import { neuronPathData, neuronSeed } from './components/geometry/neuron';
+import { FONT_PT_TO_PX } from './components/peer/svg/FontPeer';
 import {
   STROKE_STYLES,
   POLYLINE_STYLES,
@@ -88,6 +100,18 @@ export {
   ELEMENT_TYPES,
   isWithinStraightTolerance,
   defaultControlPoints,
+  // The geometry of the lines, for who writes the SVG without the elements (mindplot's preview).
+  CURVED_CHAMFER,
+  FONT_PT_TO_PX,
+  arcPathData,
+  arrowPathData,
+  buildChamferedElbowPath,
+  buildElbowPath,
+  buildMiddleStraightPath,
+  curvePathData,
+  heartbeatPathData,
+  neuronPathData,
+  neuronSeed,
 };
 
 export type {

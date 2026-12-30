@@ -69,6 +69,12 @@ A layout (`mindmap`, `tree`, `list`) is two strategies in `packages/mindplot/src
 
 Both registries are `Record`s keyed by the layout type or orientation, so a layout missing from one does not compile. Something new that differs by layout is a member of the strategy, not an `if` on the layout in `Topic`, `TopicConnection` or `DragTopic`. A new layout also needs its orientation in web2d (`types.ts`, the line geometry), its option in the editor's layout selector, and its value in the backend's `mindmap.xsd`.
 
+## The preview of a map (mindplot)
+
+`createMapPreview(xml, options)` (`packages/mindplot/src/components/preview/mapPreview.ts`) gives a small, simplified SVG of a map from its XML, without a canvas. Import it by path, not from the barrel, and show the SVG in an `<img>`. A map that is too big, or that can not be read, comes back as `skipped`.
+
+It only owns the size of the text and how the SVG is written. The loader, the themes, the layout and the geometry of the lines are those of the editor, so they take what they need of a topic as a narrow type (`StyledTopic`, `ConnectedTopic`) and not as `Topic`, and what both draw lives in modules without the canvas (`LineType`, `connectionWidth`, `topicBox`, `shape/shapeArc`, `layout/layoutInput`). `test/unit/preview/preview-matches-editor.test.ts` puts the same maps through both, and `preview-imports.test.ts` fails when the preview reaches the canvas.
+
 ## A change of the map has one path (mindplot)
 
 Every change, of this person or of somebody else, with one tab or with several, goes through the same steps; a command never touches the canvas:

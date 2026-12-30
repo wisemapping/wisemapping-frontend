@@ -19,7 +19,7 @@ import { $assert } from './assert';
 import TopicConfig from '../TopicConfig';
 import type PositionType from '../PositionType';
 import type SizeType from '../SizeType';
-import type Topic from '../Topic';
+import type ConnectedTopic from '../layout/strategy/ConnectedTopic';
 
 class Shape {
   static isAtRight(sourcePoint: PositionType, targetPoint: PositionType): boolean {
@@ -53,7 +53,7 @@ class Shape {
    * Where the line from its parent reaches the left side of `topic`, or its right one: at half
    * its height, or at the end of its underline when that is its shape.
    */
-  static sideConnectionPoint(topic: Topic, onLeft: boolean): PositionType {
+  static sideConnectionPoint(topic: ConnectedTopic, onLeft: boolean): PositionType {
     const pos = topic.getPosition();
     const size = topic.getSize();
     if (topic.getShapeType() !== 'line') {
@@ -79,7 +79,7 @@ class Shape {
   }
 
   static calculateRelationShipPointCoordinates(
-    topic: Topic,
+    topic: ConnectedTopic,
     controlPoint: PositionType,
   ): PositionType {
     const size = topic.getSize();
@@ -201,7 +201,7 @@ class Shape {
     return [controlOffset1, controlOffset2];
   }
 
-  static workoutIncomingConnectionPoint(targetNode: Topic, sourcePosition: PositionType) {
+  static workoutIncomingConnectionPoint(targetNode: ConnectedTopic, sourcePosition: PositionType) {
     $assert(sourcePosition, 'sourcePoint can not be null');
     const pos = targetNode.getPosition();
     const size = targetNode.getSize();

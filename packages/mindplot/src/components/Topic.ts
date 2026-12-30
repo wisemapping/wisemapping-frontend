@@ -16,12 +16,7 @@
  *   limitations under the License.
  */
 import { Text, Group, Rect } from '@wisemapping/web2d';
-import type {
-  StrokeStyle,
-  FontWeightType as TextWeight,
-  ElementClass,
-  ElementPeer,
-} from '@wisemapping/web2d';
+import type { FontWeightType as TextWeight, ElementClass, ElementPeer } from '@wisemapping/web2d';
 import { $assert } from './util/assert';
 import { hasShortcutModifier } from './util/platform';
 import { markGrabTouch } from './util/objectTouch';
@@ -36,6 +31,7 @@ import { shownTaskOf, taskProgressOf, type TaskProgressCache } from './model/tas
 import { longDueDate, shortDueDate } from './model/taskDueDate';
 import { $msg } from './Messages';
 import type { LineType } from './TopicConnection';
+import { borderStrokeStyle, textIconSpacing, topicBoxSize } from './topicBox';
 import TopicConnection from './TopicConnection';
 import IconGroup from './IconGroup';
 import ImageEmojiFeature from './ImageEmojiFeature';
@@ -1564,12 +1560,13 @@ abstract class Topic extends NodeGraph {
       iconGroup.seIconSize(iconHeight, iconHeight);
 
       // Calculate size and adjust ...
-      let topicHeight = textHeight + padding * 2;
-
-      // Default horizontal layout
-      const textIconSpacing = fontHeight / 50;
       const iconGroupWith = iconGroup.getSize().width;
-      let topicWith = iconGroupWith + 2 * textIconSpacing + textWidth + padding * 2;
+      let { width: topicWith, height: topicHeight } = topicBoxSize(
+        { width: textWidth, height: textHeight },
+        fontHeight,
+        padding,
+        iconGroupWith,
+      );
 
       // Handle emoji and SVG features - both appear on top of any shape
       const hasEmoji = this._imageEmojiFeature.hasEmoji();
@@ -1659,7 +1656,10 @@ abstract class Topic extends NodeGraph {
         this._imageEmojiFeature.setupDeleteWidget();
 
         // Position text and icons
-        textShape.setPosition(padding + iconGroupWith + textIconSpacing, positioning.textY);
+        textShape.setPosition(
+          padding + iconGroupWith + textIconSpacing(fontHeight),
+          positioning.textY,
+        );
         iconGroup.setPosition(padding, positioning.iconY);
 
         this._imageEmojiFeature.setVisibility(this.isVisible());
@@ -1669,7 +1669,10 @@ abstract class Topic extends NodeGraph {
         this._imageSVGFeature.buildRemoveTip();
 
         // Position text and icons
-        textShape.setPosition(padding + iconGroupWith + textIconSpacing, positioning.textY);
+        textShape.setPosition(
+          padding + iconGroupWith + textIconSpacing(fontHeight),
+          positioning.textY,
+        );
         iconGroup.setPosition(padding, positioning.iconY);
 
         textShape.setVisibility(this.showsText());
@@ -1677,7 +1680,10 @@ abstract class Topic extends NodeGraph {
         // Default positioning for shapes without emoji or SVG
         textShape.setVisibility(this.showsText());
         iconGroup.setPosition(padding, positioning.iconY);
-        textShape.setPosition(padding + iconGroupWith + textIconSpacing, positioning.textY);
+        textShape.setPosition(
+          padding + iconGroupWith + textIconSpacing(fontHeight),
+          positioning.textY,
+        );
       }
 
       // Update relationship lines
@@ -1686,8 +1692,7 @@ abstract class Topic extends NodeGraph {
       // Update topic color ...
       const innerShape = this.getInnerShape();
       const borderColor = this.getBorderColor(variant);
-      const borderStyle = this.getBorderStyle() || 'solid';
-      const strokeStyle = this.getStrokeStyle(borderStyle);
+      const strokeStyle = borderStrokeStyle(this.getBorderStyle());
       innerShape.setStroke(undefined, strokeStyle, borderColor);
 
       const bgColor = this.getBackgroundColor(variant);
@@ -1772,21 +1777,6 @@ abstract class Topic extends NodeGraph {
       this.getId() === childTopic.getId() ||
       this.getChildren().some((child) => child.isChildTopic(childTopic))
     );
-  }
-
-  private getStrokeStyle(borderStyle: string | undefined): StrokeStyle | undefined {
-    if (!borderStyle) return undefined;
-
-    switch (borderStyle) {
-      case 'solid':
-        return 'solid';
-      case 'dashed':
-        return 'dash';
-      case 'dotted':
-        return 'dot';
-      default:
-        return 'solid';
-    }
   }
 
   abstract workoutOutgoingConnectionPoint(position: PositionType): PositionType;

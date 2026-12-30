@@ -16,7 +16,7 @@
  *   limitations under the License.
  */
 import type PositionType from './PositionType';
-import type Topic from './Topic';
+import type ConnectedTopic from './layout/strategy/ConnectedTopic';
 
 /**
  * Where a relationship meets a topic. Its own module, so that the relationship and its control
@@ -29,7 +29,10 @@ const RelationshipSnap = {
    * @param targetPosition The position we're connecting toward (other topic or control point)
    * @returns The optimal connection point on the topic's border
    */
-  calculateSnapPoint(topic: Topic, targetPosition: PositionType): PositionType {
+  calculateSnapPoint(
+    topic: Pick<ConnectedTopic, 'getPosition' | 'getSize'>,
+    targetPosition: PositionType,
+  ): PositionType {
     const pos = topic.getPosition();
     const size = topic.getSize();
     const centerOffset = 7; // 7px offset from topic border for visual spacing

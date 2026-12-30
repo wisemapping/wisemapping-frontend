@@ -15,7 +15,7 @@
  *   See the License for the specific language governing permissions and
  *   limitations under the License.
  */
-import type Topic from '../Topic';
+import type StyledTopic from './StyledTopic';
 import DefaultTheme from './DefaultTheme';
 import type { ThemeVariant } from './Theme';
 import { ThemeStyle } from './ThemeStyle';
@@ -28,7 +28,7 @@ class PrismTheme extends DefaultTheme {
     super(themeStyle, variant);
   }
 
-  override getConnectionColor(topic: Topic): string {
+  override getConnectionColor(topic: StyledTopic): string {
     let result: string | undefined;
 
     // Color of the node is the connection is the color of the parent ...
@@ -55,7 +55,7 @@ class PrismTheme extends DefaultTheme {
     return result;
   }
 
-  override getBorderColor(topic: Topic): string {
+  override getBorderColor(topic: StyledTopic): string {
     const model = topic.getModel();
     // A color picked by the user (on the topic or an ancestor) is used as is ...
     let result = model.getBorderColor() || this.resolve('borderColor', topic, false);

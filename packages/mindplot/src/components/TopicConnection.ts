@@ -23,6 +23,7 @@ import type PositionType from './PositionType';
 import type Topic from './Topic';
 import ArcLine from './model/ArcLine';
 import BaseConnectionLine, { LineType } from './BaseConnectionLine';
+import { connectionStrokeWidth, curveStyleWidth } from './connectionWidth';
 import type Canvas from './Canvas';
 import layoutStrategyOf from './layout/strategy/layoutStrategyOf';
 
@@ -58,23 +59,16 @@ class TopicConnection extends BaseConnectionLine {
   }
 
   protected getLineWidth(): number {
-    return this._parentTopic.isCentralTopic() ? 15 : 3;
+    return curveStyleWidth(LineType.THICK_CURVED, this._parentTopic.isCentralTopic());
   }
 
   protected getLineWidthOrganic(): number {
-    return this._parentTopic.isCentralTopic() ? 20 : 5;
+    return curveStyleWidth(LineType.THICK_CURVED_ORGANIC, this._parentTopic.isCentralTopic());
   }
 
   /** The width of the curve of this line style, before the layout has its say. */
   private _getStyleWidth(): number {
-    switch (this.getLineType()) {
-      case LineType.THICK_CURVED:
-        return this.getLineWidth();
-      case LineType.THICK_CURVED_ORGANIC:
-        return this.getLineWidthOrganic();
-      default:
-        return BaseConnectionLine.THIN_CURVE_WIDTH;
-    }
+    return curveStyleWidth(this.getLineType(), this._parentTopic.isCentralTopic());
   }
 
   protected createArcLine(): Line {
@@ -113,37 +107,38 @@ class TopicConnection extends BaseConnectionLine {
     const color = this._childTopic.getConnectionColor(this._childTopic.getThemeVariant());
 
     this._color = color;
+    const width = connectionStrokeWidth(this.getLineType(), this._parentTopic.isCentralTopic());
     switch (this.getLineType()) {
       case LineType.POLYLINE_MIDDLE:
-        this._line.setStroke(2, 'solid', color, 1);
+        this._line.setStroke(width, 'solid', color, 1);
         break;
       case LineType.POLYLINE_CURVED:
-        this._line.setStroke(2, 'solid', color, 1);
+        this._line.setStroke(width, 'solid', color, 1);
         break;
       case LineType.POLYLINE_STRAIGHT:
-        this._line.setStroke(2, 'solid', color, 1);
+        this._line.setStroke(width, 'solid', color, 1);
         break;
       case LineType.THIN_CURVED:
-        this._line.setStroke(2, 'solid', color, 1);
+        this._line.setStroke(width, 'solid', color, 1);
         this._line.setFill(color, 1);
         break;
       case LineType.THICK_CURVED:
-        this._line.setStroke(2, 'solid', color, 1);
+        this._line.setStroke(width, 'solid', color, 1);
         this._line.setFill(color, 1);
         break;
       case LineType.THICK_CURVED_ORGANIC:
-        this._line.setStroke(2, 'solid', color, 1);
+        this._line.setStroke(width, 'solid', color, 1);
         this._line.setFill(color, 1);
         break;
       case LineType.ARC:
-        this._line.setStroke(2, 'solid', color, 1);
+        this._line.setStroke(width, 'solid', color, 1);
         break;
       case LineType.HEARTBEAT:
-        this._line.setStroke(this._parentTopic.isCentralTopic() ? 4.5 : 3, 'solid', color, 1);
+        this._line.setStroke(width, 'solid', color, 1);
         this._line.setFill('none', 1);
         break;
       case LineType.NEURON:
-        this._line.setStroke(this._parentTopic.isCentralTopic() ? 4 : 3, 'solid', color, 1);
+        this._line.setStroke(width, 'solid', color, 1);
         this._line.setFill('none', 1);
         break;
       default:

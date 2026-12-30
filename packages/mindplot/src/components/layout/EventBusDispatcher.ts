@@ -20,6 +20,7 @@ import type INodeModel from '../model/INodeModel';
 import type SizeType from '../SizeType';
 import type LayoutEventBus from './LayoutEventBus';
 import type LayoutManager from './LayoutManager';
+import { initialPosition, orderToConnect } from './layoutInput';
 import type { LayoutEventBusType, LayoutEvents } from '../LayoutEventBusType';
 
 class EventBusDispatcher {
@@ -138,19 +139,7 @@ class EventBusDispatcher {
   }
 
   private _topicConnected(args: { parentNode: INodeModel; childNode: INodeModel }) {
-    // Get the order, handling undefined for topics without order attribute
-    let order = args.childNode.getOrder();
-    if (order === undefined) {
-      // If order is not set, assign the next available order
-      // This can happen when loading maps where topics don't have order attributes
-      const parent = args.parentNode;
-      const siblings = parent.getChildren().filter((child) => child !== args.childNode);
-      order = siblings.length;
-
-      // Set the order on the child for future consistency
-      args.childNode.setOrder(order);
-    }
-
+    const order = orderToConnect(args.parentNode, args.childNode);
     this.getLayoutManager().connectNode(args.parentNode.getId(), args.childNode.getId(), order);
 
     // Recalculate layout after connection to update positions
@@ -175,26 +164,10 @@ class EventBusDispatcher {
       this.getLayoutManager().addNode(
         node.getId(),
         { width: 10, height: 10 },
-        EventBusDispatcher._initialPosition(node),
+        initialPosition(node),
       );
       this.getLayoutManager().updateShrinkState(node.getId(), node.areChildrenShrunken());
     }
-  }
-
-  /**
-   * A model may have no position (getPosition() is then undefined). As the Tango loader does,
-   * fall back to the closest ancestor position, or the origin, so the layout gets real numbers.
-   */
-  private static _initialPosition(node: INodeModel): PositionType {
-    let model: INodeModel | undefined = node;
-    while (model) {
-      const position = model.getPosition();
-      if (position) {
-        return position;
-      }
-      model = model.getParent();
-    }
-    return { x: 0, y: 0 };
   }
 
   private _topicRemoved(node: INodeModel) {
