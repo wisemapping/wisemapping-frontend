@@ -1133,6 +1133,18 @@
   "admin.jobs.name.inactive-user-suspension": {
     "defaultMessage": "Sospensione degli account inattivi"
   },
+  "admin.jobs.name.map-content-migration": {
+    "defaultMessage": "Spostamento delle mappe nel bucket"
+  },
+  "admin.jobs.name.map-content-reconcile": {
+    "defaultMessage": "Controllo del bucket"
+  },
+  "admin.jobs.name.map-content-release-database": {
+    "defaultMessage": "Rilascio delle copie del database"
+  },
+  "admin.jobs.name.map-content-sweep": {
+    "defaultMessage": "Pulizia del bucket"
+  },
   "admin.jobs.name.inactive-mindmap-migration": {
     "defaultMessage": "Archiviazione delle mappe inattive"
   },
@@ -1148,6 +1160,18 @@
   "admin.jobs.description.inactive-user-suspension": {
     "defaultMessage": "Sospende gli account non usati da anni."
   },
+  "admin.jobs.description.map-content-migration": {
+    "defaultMessage": "Copia nel bucket le mappe ancora nel database, prima quelle modificate più di recente, poi quelle archiviate. Il database conserva la sua copia."
+  },
+  "admin.jobs.description.map-content-reconcile": {
+    "defaultMessage": "Cerca nel bucket i file a cui nessuna mappa punta. Si limita a segnalarli, a meno che le impostazioni non gli permettano di eliminarli."
+  },
+  "admin.jobs.description.map-content-release-database": {
+    "defaultMessage": "Svuota la copia nel database di ogni mappa il cui file nel bucket ha lo stesso contenuto. Dopo, quelle mappe si aprono solo dal bucket."
+  },
+  "admin.jobs.description.map-content-sweep": {
+    "defaultMessage": "Elimina dal bucket i contenuti delle mappe che nessuna mappa o versione usa più, 15 minuti dopo."
+  },
   "admin.jobs.description.inactive-mindmap-migration": {
     "defaultMessage": "Sposta nell’archivio le mappe degli account sospesi per inattività."
   },
@@ -1162,6 +1186,18 @@
   },
   "admin.jobs.result.inactive-user-suspension": {
     "defaultMessage": "Account sospesi: {changed}. Account controllati: {processed}."
+  },
+  "admin.jobs.result.map-content-migration": {
+    "defaultMessage": "Contenuti spostati: {changed}. Mappe controllate: {processed}."
+  },
+  "admin.jobs.result.map-content-reconcile": {
+    "defaultMessage": "Inviati all’eliminazione: {changed}. File nel bucket: {processed}."
+  },
+  "admin.jobs.result.map-content-release-database": {
+    "defaultMessage": "Copie rilasciate: {changed}. Contenuti controllati: {processed}."
+  },
+  "admin.jobs.result.map-content-sweep": {
+    "defaultMessage": "File eliminati: {changed}. File controllati: {processed}."
   },
   "admin.jobs.result.inactive-mindmap-migration": {
     "defaultMessage": "Mappe archiviate: {changed}. Account controllati: {processed}."

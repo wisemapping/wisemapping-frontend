@@ -992,6 +992,18 @@
   "admin.jobs.name.inactive-user-suspension": {
     "defaultMessage": "تعليق الحسابات غير النشطة"
   },
+  "admin.jobs.name.map-content-migration": {
+    "defaultMessage": "نقل الخرائط إلى الحاوية"
+  },
+  "admin.jobs.name.map-content-reconcile": {
+    "defaultMessage": "فحص الحاوية"
+  },
+  "admin.jobs.name.map-content-release-database": {
+    "defaultMessage": "تحرير نسخ قاعدة البيانات"
+  },
+  "admin.jobs.name.map-content-sweep": {
+    "defaultMessage": "تنظيف الحاوية"
+  },
   "admin.jobs.name.inactive-mindmap-migration": {
     "defaultMessage": "أرشفة الخرائط غير النشطة"
   },
@@ -1007,6 +1019,18 @@
   "admin.jobs.description.inactive-user-suspension": {
     "defaultMessage": "تعلّق الحسابات غير المستخدمة منذ سنوات."
   },
+  "admin.jobs.description.map-content-migration": {
+    "defaultMessage": "ينسخ إلى الحاوية الخرائط التي لا تزال في قاعدة البيانات، بدءًا بالأحدث تعديلًا، ثم الخرائط المؤرشفة. تحتفظ قاعدة البيانات بنسختها."
+  },
+  "admin.jobs.description.map-content-reconcile": {
+    "defaultMessage": "يبحث في الحاوية عن الملفات التي لا تشير إليها أي خريطة. يكتفي بالإبلاغ عنها، ما لم تسمح له إعداداته بحذفها."
+  },
+  "admin.jobs.description.map-content-release-database": {
+    "defaultMessage": "يفرغ نسخة قاعدة البيانات لكل خريطة يحمل ملفها في الحاوية المحتوى نفسه. بعد ذلك، لا تُفتح هذه الخرائط إلا من الحاوية."
+  },
+  "admin.jobs.description.map-content-sweep": {
+    "defaultMessage": "يحذف من الحاوية محتويات الخرائط التي لم تعد أي خريطة أو نسخة تستخدمها، بعد 15 دقيقة."
+  },
   "admin.jobs.description.inactive-mindmap-migration": {
     "defaultMessage": "تنقل خرائط الحسابات المعلّقة لعدم النشاط إلى الأرشيف."
   },
@@ -1021,6 +1045,18 @@
   },
   "admin.jobs.result.inactive-user-suspension": {
     "defaultMessage": "الحسابات المعلّقة: {changed}. الحسابات المفحوصة: {processed}."
+  },
+  "admin.jobs.result.map-content-migration": {
+    "defaultMessage": "المحتويات المنقولة: {changed}. الخرائط المفحوصة: {processed}."
+  },
+  "admin.jobs.result.map-content-reconcile": {
+    "defaultMessage": "المرسلة للحذف: {changed}. الملفات في الحاوية: {processed}."
+  },
+  "admin.jobs.result.map-content-release-database": {
+    "defaultMessage": "النسخ المحررة: {changed}. المحتويات المفحوصة: {processed}."
+  },
+  "admin.jobs.result.map-content-sweep": {
+    "defaultMessage": "الملفات المحذوفة: {changed}. الملفات المفحوصة: {processed}."
   },
   "admin.jobs.result.inactive-mindmap-migration": {
     "defaultMessage": "الخرائط المؤرشفة: {changed}. الحسابات المفحوصة: {processed}."

@@ -437,6 +437,18 @@
   "admin.jobs.description.inactive-user-suspension": {
     "defaultMessage": "Suspends the accounts not used for years."
   },
+  "admin.jobs.description.map-content-migration": {
+    "defaultMessage": "Copies to the bucket the maps still in the database, the most recently edited first, then the archived ones. The database keeps its copy."
+  },
+  "admin.jobs.description.map-content-reconcile": {
+    "defaultMessage": "Looks for files in the bucket that no map points to. It only reports them, unless its settings let it delete them."
+  },
+  "admin.jobs.description.map-content-release-database": {
+    "defaultMessage": "Empties the database copy of each map whose file in the bucket has the same content. After it, those maps open only from the bucket."
+  },
+  "admin.jobs.description.map-content-sweep": {
+    "defaultMessage": "Deletes from the bucket the map contents that no map or version uses any more, 15 minutes after."
+  },
   "admin.jobs.description.spam-detection": {
     "defaultMessage": "Checks the public maps not checked yet and marks the ones that are spam."
   },
@@ -461,6 +473,18 @@
   "admin.jobs.name.inactive-user-suspension": {
     "defaultMessage": "Suspension of inactive accounts"
   },
+  "admin.jobs.name.map-content-migration": {
+    "defaultMessage": "Move of the maps to the bucket"
+  },
+  "admin.jobs.name.map-content-reconcile": {
+    "defaultMessage": "Bucket check"
+  },
+  "admin.jobs.name.map-content-release-database": {
+    "defaultMessage": "Release of the database copies"
+  },
+  "admin.jobs.name.map-content-sweep": {
+    "defaultMessage": "Bucket cleanup"
+  },
   "admin.jobs.name.spam-detection": {
     "defaultMessage": "Spam detection"
   },
@@ -481,6 +505,18 @@
   },
   "admin.jobs.result.inactive-user-suspension": {
     "defaultMessage": "Accounts suspended: {changed}. Accounts checked: {processed}."
+  },
+  "admin.jobs.result.map-content-migration": {
+    "defaultMessage": "Contents moved: {changed}. Maps checked: {processed}."
+  },
+  "admin.jobs.result.map-content-reconcile": {
+    "defaultMessage": "Sent for deletion: {changed}. Files in the bucket: {processed}."
+  },
+  "admin.jobs.result.map-content-release-database": {
+    "defaultMessage": "Copies released: {changed}. Contents checked: {processed}."
+  },
+  "admin.jobs.result.map-content-sweep": {
+    "defaultMessage": "Files deleted: {changed}. Files checked: {processed}."
   },
   "admin.jobs.result.spam-detection": {
     "defaultMessage": "Marked as spam: {changed}. Maps checked: {processed}."

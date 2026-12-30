@@ -1133,6 +1133,18 @@
   "admin.jobs.name.inactive-user-suspension": {
     "defaultMessage": "Suspensión de cuentas inactivas"
   },
+  "admin.jobs.name.map-content-migration": {
+    "defaultMessage": "Traslado de los mapas al bucket"
+  },
+  "admin.jobs.name.map-content-reconcile": {
+    "defaultMessage": "Revisión del bucket"
+  },
+  "admin.jobs.name.map-content-release-database": {
+    "defaultMessage": "Liberación de las copias de la base de datos"
+  },
+  "admin.jobs.name.map-content-sweep": {
+    "defaultMessage": "Limpieza del bucket"
+  },
   "admin.jobs.name.inactive-mindmap-migration": {
     "defaultMessage": "Archivo de mapas inactivos"
   },
@@ -1148,6 +1160,18 @@
   "admin.jobs.description.inactive-user-suspension": {
     "defaultMessage": "Suspende las cuentas que no se usan desde hace años."
   },
+  "admin.jobs.description.map-content-migration": {
+    "defaultMessage": "Copia al bucket los mapas que siguen en la base de datos, primero los editados más recientemente, y luego los archivados. La base de datos conserva su copia."
+  },
+  "admin.jobs.description.map-content-reconcile": {
+    "defaultMessage": "Busca archivos en el bucket a los que ningún mapa apunta. Solo los informa, salvo que su configuración le permita borrarlos."
+  },
+  "admin.jobs.description.map-content-release-database": {
+    "defaultMessage": "Vacía la copia en la base de datos de cada mapa cuyo archivo en el bucket tiene el mismo contenido. Después, esos mapas solo se abren desde el bucket."
+  },
+  "admin.jobs.description.map-content-sweep": {
+    "defaultMessage": "Borra del bucket los contenidos de mapas que ningún mapa ni versión usa ya, 15 minutos después."
+  },
   "admin.jobs.description.inactive-mindmap-migration": {
     "defaultMessage": "Mueve al archivo los mapas de las cuentas suspendidas por inactividad."
   },
@@ -1162,6 +1186,18 @@
   },
   "admin.jobs.result.inactive-user-suspension": {
     "defaultMessage": "Cuentas suspendidas: {changed}. Cuentas revisadas: {processed}."
+  },
+  "admin.jobs.result.map-content-migration": {
+    "defaultMessage": "Contenidos trasladados: {changed}. Mapas revisados: {processed}."
+  },
+  "admin.jobs.result.map-content-reconcile": {
+    "defaultMessage": "Enviados a borrar: {changed}. Archivos en el bucket: {processed}."
+  },
+  "admin.jobs.result.map-content-release-database": {
+    "defaultMessage": "Copias liberadas: {changed}. Contenidos revisados: {processed}."
+  },
+  "admin.jobs.result.map-content-sweep": {
+    "defaultMessage": "Archivos borrados: {changed}. Archivos revisados: {processed}."
   },
   "admin.jobs.result.inactive-mindmap-migration": {
     "defaultMessage": "Mapas archivados: {changed}. Cuentas revisadas: {processed}."

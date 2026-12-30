@@ -1133,6 +1133,18 @@
   "admin.jobs.name.inactive-user-suspension": {
     "defaultMessage": "Блокування неактивних акаунтів"
   },
+  "admin.jobs.name.map-content-migration": {
+    "defaultMessage": "Перенесення карт у бакет"
+  },
+  "admin.jobs.name.map-content-reconcile": {
+    "defaultMessage": "Перевірка бакета"
+  },
+  "admin.jobs.name.map-content-release-database": {
+    "defaultMessage": "Звільнення копій у базі даних"
+  },
+  "admin.jobs.name.map-content-sweep": {
+    "defaultMessage": "Очищення бакета"
+  },
   "admin.jobs.name.inactive-mindmap-migration": {
     "defaultMessage": "Архівація неактивних карт"
   },
@@ -1148,6 +1160,18 @@
   "admin.jobs.description.inactive-user-suspension": {
     "defaultMessage": "Блокує акаунти, якими не користуються роками."
   },
+  "admin.jobs.description.map-content-migration": {
+    "defaultMessage": "Копіює в бакет карти, які ще в базі даних, спочатку нещодавно змінені, потім архівні. База даних зберігає свою копію."
+  },
+  "admin.jobs.description.map-content-reconcile": {
+    "defaultMessage": "Шукає в бакеті файли, на які не вказує жодна карта. Лише повідомляє про них, якщо налаштування не дозволяють їх видаляти."
+  },
+  "admin.jobs.description.map-content-release-database": {
+    "defaultMessage": "Очищує копію в базі даних кожної карти, файл якої в бакеті має той самий вміст. Після цього такі карти відкриваються лише з бакета."
+  },
+  "admin.jobs.description.map-content-sweep": {
+    "defaultMessage": "Видаляє з бакета вміст карт, який більше не використовує жодна карта чи версія, через 15 хвилин після цього."
+  },
   "admin.jobs.description.inactive-mindmap-migration": {
     "defaultMessage": "Переносить до архіву карти акаунтів, заблокованих через неактивність."
   },
@@ -1162,6 +1186,18 @@
   },
   "admin.jobs.result.inactive-user-suspension": {
     "defaultMessage": "Заблоковано акаунтів: {changed}. Перевірено акаунтів: {processed}."
+  },
+  "admin.jobs.result.map-content-migration": {
+    "defaultMessage": "Перенесено вмісту: {changed}. Перевірено карт: {processed}."
+  },
+  "admin.jobs.result.map-content-reconcile": {
+    "defaultMessage": "Надіслано на видалення: {changed}. Файлів у бакеті: {processed}."
+  },
+  "admin.jobs.result.map-content-release-database": {
+    "defaultMessage": "Звільнено копій: {changed}. Перевірено вмісту: {processed}."
+  },
+  "admin.jobs.result.map-content-sweep": {
+    "defaultMessage": "Видалено файлів: {changed}. Перевірено файлів: {processed}."
   },
   "admin.jobs.result.inactive-mindmap-migration": {
     "defaultMessage": "Архівовано карт: {changed}. Перевірено акаунтів: {processed}."

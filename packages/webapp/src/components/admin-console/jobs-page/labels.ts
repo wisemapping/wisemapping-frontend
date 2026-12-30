@@ -47,6 +47,26 @@ export const jobName = (intl: IntlShape, jobId: string): string => {
         id: 'admin.jobs.name.history-cleanup',
         defaultMessage: 'History cleanup',
       });
+    case 'map-content-sweep':
+      return intl.formatMessage({
+        id: 'admin.jobs.name.map-content-sweep',
+        defaultMessage: 'Bucket cleanup',
+      });
+    case 'map-content-reconcile':
+      return intl.formatMessage({
+        id: 'admin.jobs.name.map-content-reconcile',
+        defaultMessage: 'Bucket check',
+      });
+    case 'map-content-migration':
+      return intl.formatMessage({
+        id: 'admin.jobs.name.map-content-migration',
+        defaultMessage: 'Move of the maps to the bucket',
+      });
+    case 'map-content-release-database':
+      return intl.formatMessage({
+        id: 'admin.jobs.name.map-content-release-database',
+        defaultMessage: 'Release of the database copies',
+      });
     default:
       return jobId;
   }
@@ -79,6 +99,30 @@ export const jobDescription = (intl: IntlShape, jobId: string): string => {
       return intl.formatMessage({
         id: 'admin.jobs.description.history-cleanup',
         defaultMessage: 'Deletes old versions from the history of the maps.',
+      });
+    case 'map-content-sweep':
+      return intl.formatMessage({
+        id: 'admin.jobs.description.map-content-sweep',
+        defaultMessage:
+          'Deletes from the bucket the map contents that no map or version uses any more, 15 minutes after.',
+      });
+    case 'map-content-reconcile':
+      return intl.formatMessage({
+        id: 'admin.jobs.description.map-content-reconcile',
+        defaultMessage:
+          'Looks for files in the bucket that no map points to. It only reports them, unless its settings let it delete them.',
+      });
+    case 'map-content-migration':
+      return intl.formatMessage({
+        id: 'admin.jobs.description.map-content-migration',
+        defaultMessage:
+          'Copies to the bucket the maps still in the database, the most recently edited first, then the archived ones. The database keeps its copy.',
+      });
+    case 'map-content-release-database':
+      return intl.formatMessage({
+        id: 'admin.jobs.description.map-content-release-database',
+        defaultMessage:
+          'Empties the database copy of each map whose file in the bucket has the same content. After it, those maps open only from the bucket.',
       });
     default:
       return '';
@@ -132,6 +176,38 @@ export const runResult = (intl: IntlShape, run: AdminJobRun): string => {
       return intl.formatMessage(
         { id: 'admin.jobs.result.history-cleanup', defaultMessage: 'Versions deleted: {changed}' },
         { changed },
+      );
+    case 'map-content-sweep':
+      return intl.formatMessage(
+        {
+          id: 'admin.jobs.result.map-content-sweep',
+          defaultMessage: 'Files deleted: {changed}. Files checked: {processed}.',
+        },
+        { changed, processed },
+      );
+    case 'map-content-reconcile':
+      return intl.formatMessage(
+        {
+          id: 'admin.jobs.result.map-content-reconcile',
+          defaultMessage: 'Sent for deletion: {changed}. Files in the bucket: {processed}.',
+        },
+        { changed, processed },
+      );
+    case 'map-content-migration':
+      return intl.formatMessage(
+        {
+          id: 'admin.jobs.result.map-content-migration',
+          defaultMessage: 'Contents moved: {changed}. Maps checked: {processed}.',
+        },
+        { changed, processed },
+      );
+    case 'map-content-release-database':
+      return intl.formatMessage(
+        {
+          id: 'admin.jobs.result.map-content-release-database',
+          defaultMessage: 'Copies released: {changed}. Contents checked: {processed}.',
+        },
+        { changed, processed },
       );
     default:
       return changed;

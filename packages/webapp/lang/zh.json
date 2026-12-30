@@ -1133,6 +1133,18 @@
   "admin.jobs.name.inactive-user-suspension": {
     "defaultMessage": "停用不活跃账户"
   },
+  "admin.jobs.name.map-content-migration": {
+    "defaultMessage": "將導圖移至存儲桶"
+  },
+  "admin.jobs.name.map-content-reconcile": {
+    "defaultMessage": "存儲桶檢查"
+  },
+  "admin.jobs.name.map-content-release-database": {
+    "defaultMessage": "釋放資料庫副本"
+  },
+  "admin.jobs.name.map-content-sweep": {
+    "defaultMessage": "存儲桶清理"
+  },
   "admin.jobs.name.inactive-mindmap-migration": {
     "defaultMessage": "归档不活跃的脑图"
   },
@@ -1148,6 +1160,18 @@
   "admin.jobs.description.inactive-user-suspension": {
     "defaultMessage": "停用多年未使用的账户。"
   },
+  "admin.jobs.description.map-content-migration": {
+    "defaultMessage": "將仍在資料庫中的導圖複製到存儲桶，先複製最近編輯的，再複製已封存的。資料庫保留其副本。"
+  },
+  "admin.jobs.description.map-content-reconcile": {
+    "defaultMessage": "查找存儲桶中沒有任何導圖指向的檔案。僅報告這些檔案，除非其設定允許刪除。"
+  },
+  "admin.jobs.description.map-content-release-database": {
+    "defaultMessage": "清空每個導圖在資料庫中的副本，前提是其在存儲桶中的檔案內容相同。之後，這些導圖只能從存儲桶開啟。"
+  },
+  "admin.jobs.description.map-content-sweep": {
+    "defaultMessage": "從存儲桶中刪除不再被任何導圖或版本使用的導圖內容，在其停用 15 分鐘後執行。"
+  },
   "admin.jobs.description.inactive-mindmap-migration": {
     "defaultMessage": "将因不活跃而停用的账户的脑图移至归档。"
   },
@@ -1162,6 +1186,18 @@
   },
   "admin.jobs.result.inactive-user-suspension": {
     "defaultMessage": "已停用账户：{changed}。已检查账户：{processed}。"
+  },
+  "admin.jobs.result.map-content-migration": {
+    "defaultMessage": "已移動內容：{changed}。已檢查導圖：{processed}。"
+  },
+  "admin.jobs.result.map-content-reconcile": {
+    "defaultMessage": "已送去刪除：{changed}。存儲桶中的檔案：{processed}。"
+  },
+  "admin.jobs.result.map-content-release-database": {
+    "defaultMessage": "已釋放副本：{changed}。已檢查內容：{processed}。"
+  },
+  "admin.jobs.result.map-content-sweep": {
+    "defaultMessage": "已刪除檔案：{changed}。已檢查檔案：{processed}。"
   },
   "admin.jobs.result.inactive-mindmap-migration": {
     "defaultMessage": "已归档脑图：{changed}。已检查账户：{processed}。"

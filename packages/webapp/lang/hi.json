@@ -1133,6 +1133,18 @@
   "admin.jobs.name.inactive-user-suspension": {
     "defaultMessage": "निष्क्रिय खातों का निलंबन"
   },
+  "admin.jobs.name.map-content-migration": {
+    "defaultMessage": "मैप्स को बकेट में ले जाना"
+  },
+  "admin.jobs.name.map-content-reconcile": {
+    "defaultMessage": "बकेट की जाँच"
+  },
+  "admin.jobs.name.map-content-release-database": {
+    "defaultMessage": "डेटाबेस की प्रतियाँ खाली करना"
+  },
+  "admin.jobs.name.map-content-sweep": {
+    "defaultMessage": "बकेट की सफ़ाई"
+  },
   "admin.jobs.name.inactive-mindmap-migration": {
     "defaultMessage": "निष्क्रिय मैप का संग्रह"
   },
@@ -1148,6 +1160,18 @@
   "admin.jobs.description.inactive-user-suspension": {
     "defaultMessage": "वर्षों से उपयोग न किए गए खातों को निलंबित करता है।"
   },
+  "admin.jobs.description.map-content-migration": {
+    "defaultMessage": "जो मैप अभी भी डेटाबेस में हैं उन्हें बकेट में कॉपी करता है, पहले हाल ही में संपादित, फिर संग्रहीत। डेटाबेस अपनी प्रति रखता है।"
+  },
+  "admin.jobs.description.map-content-reconcile": {
+    "defaultMessage": "बकेट में वे फ़ाइलें खोजता है जिनकी ओर कोई मैप इंगित नहीं करता। यह केवल उनकी रिपोर्ट करता है, जब तक कि उसकी सेटिंग्स उन्हें हटाने की अनुमति न दें।"
+  },
+  "admin.jobs.description.map-content-release-database": {
+    "defaultMessage": "हर उस मैप की डेटाबेस प्रति खाली करता है जिसकी बकेट में फ़ाइल में वही सामग्री है। इसके बाद, वे मैप केवल बकेट से खुलते हैं।"
+  },
+  "admin.jobs.description.map-content-sweep": {
+    "defaultMessage": "बकेट से वे मैप सामग्री हटाता है जिन्हें अब कोई मैप या संस्करण उपयोग नहीं करता, 15 मिनट बाद।"
+  },
   "admin.jobs.description.inactive-mindmap-migration": {
     "defaultMessage": "निष्क्रियता के कारण निलंबित खातों के मैप संग्रह में ले जाता है।"
   },
@@ -1162,6 +1186,18 @@
   },
   "admin.jobs.result.inactive-user-suspension": {
     "defaultMessage": "निलंबित खाते: {changed}. जाँचे गए खाते: {processed}."
+  },
+  "admin.jobs.result.map-content-migration": {
+    "defaultMessage": "ले जाई गई सामग्री: {changed}। जाँचे गए मैप: {processed}।"
+  },
+  "admin.jobs.result.map-content-reconcile": {
+    "defaultMessage": "हटाने के लिए भेजी गईं: {changed}। बकेट में फ़ाइलें: {processed}।"
+  },
+  "admin.jobs.result.map-content-release-database": {
+    "defaultMessage": "खाली की गई प्रतियाँ: {changed}। जाँची गई सामग्री: {processed}।"
+  },
+  "admin.jobs.result.map-content-sweep": {
+    "defaultMessage": "हटाई गई फ़ाइलें: {changed}। जाँची गई फ़ाइलें: {processed}।"
   },
   "admin.jobs.result.inactive-mindmap-migration": {
     "defaultMessage": "संग्रहीत मैप: {changed}. जाँचे गए खाते: {processed}."

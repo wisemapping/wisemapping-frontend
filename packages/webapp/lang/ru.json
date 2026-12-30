@@ -1133,6 +1133,18 @@
   "admin.jobs.name.inactive-user-suspension": {
     "defaultMessage": "Блокировка неактивных аккаунтов"
   },
+  "admin.jobs.name.map-content-migration": {
+    "defaultMessage": "Перенос карт в бакет"
+  },
+  "admin.jobs.name.map-content-reconcile": {
+    "defaultMessage": "Проверка бакета"
+  },
+  "admin.jobs.name.map-content-release-database": {
+    "defaultMessage": "Освобождение копий в базе данных"
+  },
+  "admin.jobs.name.map-content-sweep": {
+    "defaultMessage": "Очистка бакета"
+  },
   "admin.jobs.name.inactive-mindmap-migration": {
     "defaultMessage": "Архивация неактивных карт"
   },
@@ -1148,6 +1160,18 @@
   "admin.jobs.description.inactive-user-suspension": {
     "defaultMessage": "Блокирует аккаунты, которыми не пользуются годами."
   },
+  "admin.jobs.description.map-content-migration": {
+    "defaultMessage": "Копирует в бакет карты, которые ещё в базе данных, сначала недавно изменённые, затем архивные. База данных сохраняет свою копию."
+  },
+  "admin.jobs.description.map-content-reconcile": {
+    "defaultMessage": "Ищет в бакете файлы, на которые не указывает ни одна карта. Только сообщает о них, если настройки не разрешают их удалять."
+  },
+  "admin.jobs.description.map-content-release-database": {
+    "defaultMessage": "Очищает копию в базе данных у каждой карты, файл которой в бакете имеет то же содержимое. После этого такие карты открываются только из бакета."
+  },
+  "admin.jobs.description.map-content-sweep": {
+    "defaultMessage": "Удаляет из бакета содержимое карт, которое больше не использует ни одна карта или версия, через 15 минут после этого."
+  },
   "admin.jobs.description.inactive-mindmap-migration": {
     "defaultMessage": "Переносит в архив карты аккаунтов, заблокированных за неактивность."
   },
@@ -1162,6 +1186,18 @@
   },
   "admin.jobs.result.inactive-user-suspension": {
     "defaultMessage": "Заблокировано аккаунтов: {changed}. Проверено аккаунтов: {processed}."
+  },
+  "admin.jobs.result.map-content-migration": {
+    "defaultMessage": "Перенесено содержимого: {changed}. Проверено карт: {processed}."
+  },
+  "admin.jobs.result.map-content-reconcile": {
+    "defaultMessage": "Отправлено на удаление: {changed}. Файлов в бакете: {processed}."
+  },
+  "admin.jobs.result.map-content-release-database": {
+    "defaultMessage": "Освобождено копий: {changed}. Проверено содержимого: {processed}."
+  },
+  "admin.jobs.result.map-content-sweep": {
+    "defaultMessage": "Удалено файлов: {changed}. Проверено файлов: {processed}."
   },
   "admin.jobs.result.inactive-mindmap-migration": {
     "defaultMessage": "Архивировано карт: {changed}. Проверено аккаунтов: {processed}."

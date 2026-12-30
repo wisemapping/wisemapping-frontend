@@ -1133,6 +1133,18 @@
   "admin.jobs.name.inactive-user-suspension": {
     "defaultMessage": "Suspension des comptes inactifs"
   },
+  "admin.jobs.name.map-content-migration": {
+    "defaultMessage": "Transfert des cartes vers le bucket"
+  },
+  "admin.jobs.name.map-content-reconcile": {
+    "defaultMessage": "Vérification du bucket"
+  },
+  "admin.jobs.name.map-content-release-database": {
+    "defaultMessage": "Libération des copies de la base de données"
+  },
+  "admin.jobs.name.map-content-sweep": {
+    "defaultMessage": "Nettoyage du bucket"
+  },
   "admin.jobs.name.inactive-mindmap-migration": {
     "defaultMessage": "Archivage des cartes inactives"
   },
@@ -1148,6 +1160,18 @@
   "admin.jobs.description.inactive-user-suspension": {
     "defaultMessage": "Suspend les comptes inutilisés depuis des années."
   },
+  "admin.jobs.description.map-content-migration": {
+    "defaultMessage": "Copie vers le bucket les cartes encore dans la base de données, les plus récemment modifiées d’abord, puis les cartes archivées. La base de données garde sa copie."
+  },
+  "admin.jobs.description.map-content-reconcile": {
+    "defaultMessage": "Cherche dans le bucket les fichiers vers lesquels aucune carte ne pointe. Il les signale seulement, sauf si ses paramètres lui permettent de les supprimer."
+  },
+  "admin.jobs.description.map-content-release-database": {
+    "defaultMessage": "Vide la copie dans la base de données de chaque carte dont le fichier dans le bucket a le même contenu. Ensuite, ces cartes ne s’ouvrent que depuis le bucket."
+  },
+  "admin.jobs.description.map-content-sweep": {
+    "defaultMessage": "Supprime du bucket les contenus de cartes qu’aucune carte ni version n’utilise plus, 15 minutes après."
+  },
   "admin.jobs.description.inactive-mindmap-migration": {
     "defaultMessage": "Déplace vers l’archive les cartes des comptes suspendus pour inactivité."
   },
@@ -1162,6 +1186,18 @@
   },
   "admin.jobs.result.inactive-user-suspension": {
     "defaultMessage": "Comptes suspendus : {changed}. Comptes vérifiés : {processed}."
+  },
+  "admin.jobs.result.map-content-migration": {
+    "defaultMessage": "Contenus transférés : {changed}. Cartes vérifiées : {processed}."
+  },
+  "admin.jobs.result.map-content-reconcile": {
+    "defaultMessage": "Envoyés à la suppression : {changed}. Fichiers dans le bucket : {processed}."
+  },
+  "admin.jobs.result.map-content-release-database": {
+    "defaultMessage": "Copies libérées : {changed}. Contenus vérifiés : {processed}."
+  },
+  "admin.jobs.result.map-content-sweep": {
+    "defaultMessage": "Fichiers supprimés : {changed}. Fichiers vérifiés : {processed}."
   },
   "admin.jobs.result.inactive-mindmap-migration": {
     "defaultMessage": "Cartes archivées : {changed}. Comptes vérifiés : {processed}."
