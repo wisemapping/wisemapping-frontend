@@ -1954,5 +1954,23 @@
   },
   "welcome-map.view": {
     "defaultMessage": "Xem theo cách của bạn"
+  },
+  "app-login.page-title": {
+    "defaultMessage": "Đăng nhập vào ứng dụng | WiseMapping"
+  },
+  "app-login.title": {
+    "defaultMessage": "Đăng nhập vào ứng dụng"
+  },
+  "app-login.invalid": {
+    "defaultMessage": "Lần đăng nhập này không hợp lệ. Vui lòng bắt đầu lại từ ứng dụng WiseMapping."
+  },
+  "app-login.description": {
+    "defaultMessage": "Ứng dụng WiseMapping trên thiết bị này sẽ đăng nhập với {email}. Chỉ tiếp tục nếu bạn đã bắt đầu từ ứng dụng."
+  },
+  "app-login.continue": {
+    "defaultMessage": "Tiếp tục trong ứng dụng"
+  },
+  "app-login.done": {
+    "defaultMessage": "Bạn có thể đóng trang này và quay lại ứng dụng."
   }
 }

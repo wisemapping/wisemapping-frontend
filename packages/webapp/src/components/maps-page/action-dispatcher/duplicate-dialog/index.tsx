@@ -43,6 +43,8 @@ const defaultModel: DuplicateModel = { title: '', description: '', id: '' };
 const DuplicateDialog = ({ mapId, onClose }: SimpleDialogProps): React.ReactElement => {
   const client = use(ClientContext);
   const [model, setModel] = React.useState<DuplicateModel>(defaultModel);
+  // Kept apart from the model: the map may be fetched, or fetched again, after the user types.
+  const [typed, setTyped] = React.useState<{ title?: string; description?: string }>({});
   const [error, setError] = React.useState<ErrorInfo>();
 
   const intl = useIntl();
@@ -121,8 +123,10 @@ const DuplicateDialog = ({ mapId, onClose }: SimpleDialogProps): React.ReactElem
     // Only update title and description, preserve id from mapId prop
     if (name === 'title') {
       setModel((current) => ({ ...current, title: value }));
+      setTyped((current) => ({ ...current, title: value }));
     } else if (name === 'description') {
       setModel((current) => ({ ...current, description: value }));
+      setTyped((current) => ({ ...current, description: value }));
     }
   }, []);
 
@@ -175,8 +179,8 @@ const DuplicateDialog = ({ mapId, onClose }: SimpleDialogProps): React.ReactElem
         );
 
         setModel({
-          title: copyTitle,
-          description: map.description ?? '',
+          title: typed.title ?? copyTitle,
+          description: typed.description ?? map.description ?? '',
           id: mapId,
         });
       }

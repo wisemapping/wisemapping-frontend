@@ -2356,6 +2356,50 @@
       "value": "عرض XML"
     }
   ],
+  "app-login.continue": [
+    {
+      "type": 0,
+      "value": "المتابعة في التطبيق"
+    }
+  ],
+  "app-login.description": [
+    {
+      "type": 0,
+      "value": "سيتم تسجيل الدخول إلى تطبيق WiseMapping على هذا الجهاز باسم "
+    },
+    {
+      "type": 1,
+      "value": "email"
+    },
+    {
+      "type": 0,
+      "value": ". تابع فقط إذا بدأت ذلك من التطبيق."
+    }
+  ],
+  "app-login.done": [
+    {
+      "type": 0,
+      "value": "يمكنك إغلاق هذه الصفحة والعودة إلى التطبيق."
+    }
+  ],
+  "app-login.invalid": [
+    {
+      "type": 0,
+      "value": "تسجيل الدخول هذا غير صالح. يُرجى البدء من جديد من تطبيق WiseMapping."
+    }
+  ],
+  "app-login.page-title": [
+    {
+      "type": 0,
+      "value": "تسجيل الدخول إلى التطبيق | WiseMapping"
+    }
+  ],
+  "app-login.title": [
+    {
+      "type": 0,
+      "value": "تسجيل الدخول إلى التطبيق"
+    }
+  ],
   "changepwd.confirm-password": [
     {
       "type": 0,

@@ -1954,5 +1954,23 @@
   },
   "welcome-map.history": {
     "defaultMessage": "恢复到早期版本"
+  },
+  "app-login.page-title": {
+    "defaultMessage": "登录应用 | WiseMapping"
+  },
+  "app-login.title": {
+    "defaultMessage": "登录应用"
+  },
+  "app-login.invalid": {
+    "defaultMessage": "此登录无效。请从 WiseMapping 应用重新开始。"
+  },
+  "app-login.description": {
+    "defaultMessage": "此设备上的 WiseMapping 应用将以 {email} 登录。仅当您从应用中发起时才继续。"
+  },
+  "app-login.continue": {
+    "defaultMessage": "在应用中继续"
+  },
+  "app-login.done": {
+    "defaultMessage": "您可以关闭此页面并返回应用。"
   }
 }

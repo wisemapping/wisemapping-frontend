@@ -2331,6 +2331,50 @@
       "value": "Переглянути XML"
     }
   ],
+  "app-login.continue": [
+    {
+      "type": 0,
+      "value": "Продовжити в застосунку"
+    }
+  ],
+  "app-login.description": [
+    {
+      "type": 0,
+      "value": "У застосунку WiseMapping на цьому пристрої буде виконано вхід як "
+    },
+    {
+      "type": 1,
+      "value": "email"
+    },
+    {
+      "type": 0,
+      "value": ". Продовжуйте, лише якщо ви почали вхід у застосунку."
+    }
+  ],
+  "app-login.done": [
+    {
+      "type": 0,
+      "value": "Можна закрити цю сторінку й повернутися до застосунку."
+    }
+  ],
+  "app-login.invalid": [
+    {
+      "type": 0,
+      "value": "Цей вхід недійсний. Почніть його знову в застосунку WiseMapping."
+    }
+  ],
+  "app-login.page-title": [
+    {
+      "type": 0,
+      "value": "Вхід у застосунок | WiseMapping"
+    }
+  ],
+  "app-login.title": [
+    {
+      "type": 0,
+      "value": "Вхід у застосунок"
+    }
+  ],
   "changepwd.confirm-password": [
     {
       "type": 0,

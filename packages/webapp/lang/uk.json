@@ -1954,5 +1954,23 @@
   },
   "welcome-map.history": {
     "defaultMessage": "Повертайтеся до попередньої версії"
+  },
+  "app-login.page-title": {
+    "defaultMessage": "Вхід у застосунок | WiseMapping"
+  },
+  "app-login.title": {
+    "defaultMessage": "Вхід у застосунок"
+  },
+  "app-login.invalid": {
+    "defaultMessage": "Цей вхід недійсний. Почніть його знову в застосунку WiseMapping."
+  },
+  "app-login.description": {
+    "defaultMessage": "У застосунку WiseMapping на цьому пристрої буде виконано вхід як {email}. Продовжуйте, лише якщо ви почали вхід у застосунку."
+  },
+  "app-login.continue": {
+    "defaultMessage": "Продовжити в застосунку"
+  },
+  "app-login.done": {
+    "defaultMessage": "Можна закрити цю сторінку й повернутися до застосунку."
   }
 }

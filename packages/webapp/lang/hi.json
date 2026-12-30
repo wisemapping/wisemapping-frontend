@@ -1954,5 +1954,23 @@
   },
   "welcome-map.history": {
     "defaultMessage": "पिछले संस्करण पर वापस जाएँ"
+  },
+  "app-login.page-title": {
+    "defaultMessage": "ऐप में साइन इन करें | WiseMapping"
+  },
+  "app-login.title": {
+    "defaultMessage": "ऐप में साइन इन करें"
+  },
+  "app-login.invalid": {
+    "defaultMessage": "यह साइन इन मान्य नहीं है। कृपया इसे WiseMapping ऐप से फिर शुरू करें।"
+  },
+  "app-login.description": {
+    "defaultMessage": "इस डिवाइस पर WiseMapping ऐप {email} के रूप में साइन इन होगा। केवल तभी जारी रखें जब आपने इसे ऐप से शुरू किया हो।"
+  },
+  "app-login.continue": {
+    "defaultMessage": "ऐप में जारी रखें"
+  },
+  "app-login.done": {
+    "defaultMessage": "आप यह पेज बंद करके ऐप पर वापस जा सकते हैं।"
   }
 }

@@ -250,7 +250,7 @@ describe('Capability.isHidden', () => {
         'edition-viewer',
         'edition-editor',
       ],
-      layout: ['showcase', 'viewonly-public', 'viewonly-private', 'edition-viewer', 'desktop'],
+      layout: ['showcase', 'viewonly-public', 'viewonly-private', 'edition-viewer'],
     };
 
     // The fingers do all that the mouse does; there are no keys to list.

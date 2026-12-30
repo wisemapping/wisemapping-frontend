@@ -2271,6 +2271,50 @@
       "value": "Ver XML"
     }
   ],
+  "app-login.continue": [
+    {
+      "type": 0,
+      "value": "Continuar no aplicativo"
+    }
+  ],
+  "app-login.description": [
+    {
+      "type": 0,
+      "value": "O aplicativo WiseMapping neste dispositivo entrará como "
+    },
+    {
+      "type": 1,
+      "value": "email"
+    },
+    {
+      "type": 0,
+      "value": ". Continue apenas se você começou pelo aplicativo."
+    }
+  ],
+  "app-login.done": [
+    {
+      "type": 0,
+      "value": "Você pode fechar esta página e voltar ao aplicativo."
+    }
+  ],
+  "app-login.invalid": [
+    {
+      "type": 0,
+      "value": "Este acesso não é válido. Comece novamente pelo aplicativo WiseMapping."
+    }
+  ],
+  "app-login.page-title": [
+    {
+      "type": 0,
+      "value": "Entrar no aplicativo | WiseMapping"
+    }
+  ],
+  "app-login.title": [
+    {
+      "type": 0,
+      "value": "Entrar no aplicativo"
+    }
+  ],
   "changepwd.confirm-password": [
     {
       "type": 0,
