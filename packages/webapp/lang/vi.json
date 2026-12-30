@@ -438,16 +438,16 @@
     "defaultMessage": "Tạm ngưng các tài khoản không được sử dụng trong nhiều năm."
   },
   "admin.jobs.description.map-content-migration": {
-    "defaultMessage": "Sao chép sang bucket các bản đồ vẫn còn trong cơ sở dữ liệu, các bản được sửa gần đây nhất trước, sau đó là các bản đã lưu trữ. Cơ sở dữ liệu giữ bản sao của mình."
+    "defaultMessage": "Đưa vào bucket các bản đồ không ai mở, vì các bản đồ được mở sẽ tự chuyển. Tác vụ sao chép chúng, bản đồ sửa gần đây nhất trước, và cơ sở dữ liệu vẫn giữ bản sao của nó. Hãy chạy thủ công sau khi dọn lịch sử: mỗi lần chạy tối đa 3 giờ và tiếp tục từ chỗ lần trước dừng lại."
   },
   "admin.jobs.description.map-content-reconcile": {
-    "defaultMessage": "Tìm các tệp trong bucket mà không bản đồ nào trỏ tới. Chỉ báo cáo chúng, trừ khi cài đặt cho phép xóa."
+    "defaultMessage": "Tìm các tệp mà một sự cố để lại trong bucket, chẳng hạn máy chủ dừng giữa chừng khi đang lưu: những tệp không bản đồ nào trỏ tới. Mặc định chỉ báo cáo chúng. Tự chạy vào ngày đầu tiên của mỗi tháng."
   },
   "admin.jobs.description.map-content-release-database": {
-    "defaultMessage": "Làm trống bản sao trong cơ sở dữ liệu của mỗi bản đồ có tệp trong bucket với cùng nội dung. Sau đó, các bản đồ này chỉ mở từ bucket."
+    "defaultMessage": "Giải phóng dung lượng mà các bản đồ chiếm trong cơ sở dữ liệu, sau khi chúng đã ở trong bucket. Với mỗi bản đồ có tệp trong bucket chứa đúng cùng nội dung, tác vụ làm trống bản sao trong cơ sở dữ liệu. Hãy chạy thủ công sau khi chuyển, và chỉ khi bucket được dùng lâu dài: sau đó các bản đồ này chỉ mở từ bucket."
   },
   "admin.jobs.description.map-content-sweep": {
-    "defaultMessage": "Xóa khỏi bucket những nội dung bản đồ mà không bản đồ hay phiên bản nào còn dùng, sau 15 phút."
+    "defaultMessage": "Giữ cho bucket không chứa nội dung mà không ai còn dùng, chẳng hạn nội dung của các bản đồ đã xóa. Khi một lần lưu, một lần dọn lịch sử hoặc một lần xóa thay thế một tệp, tác vụ xóa tệp đó sau 15 phút. Tự chạy mỗi 15 phút."
   },
   "admin.jobs.description.spam-detection": {
     "defaultMessage": "Kiểm tra các sơ đồ công khai chưa được kiểm tra và đánh dấu những sơ đồ là spam."
@@ -474,16 +474,16 @@
     "defaultMessage": "Tạm ngưng tài khoản không hoạt động"
   },
   "admin.jobs.name.map-content-migration": {
-    "defaultMessage": "Chuyển bản đồ sang bucket"
+    "defaultMessage": "Chuyển sang bucket các bản đồ không ai mở"
   },
   "admin.jobs.name.map-content-reconcile": {
-    "defaultMessage": "Kiểm tra bucket"
+    "defaultMessage": "Tìm tệp mồ côi trong bucket"
   },
   "admin.jobs.name.map-content-release-database": {
-    "defaultMessage": "Giải phóng bản sao trong cơ sở dữ liệu"
+    "defaultMessage": "Xóa bản sao trong cơ sở dữ liệu"
   },
   "admin.jobs.name.map-content-sweep": {
-    "defaultMessage": "Dọn dẹp bucket"
+    "defaultMessage": "Dọn tệp không dùng trong bucket"
   },
   "admin.jobs.name.spam-detection": {
     "defaultMessage": "Phát hiện spam"

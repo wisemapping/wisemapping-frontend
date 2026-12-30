@@ -1134,16 +1134,16 @@
     "defaultMessage": "Suspensão de contas inativas"
   },
   "admin.jobs.name.map-content-migration": {
-    "defaultMessage": "Transferência dos mapas para o bucket"
+    "defaultMessage": "Transferência para o bucket dos mapas que ninguém abre"
   },
   "admin.jobs.name.map-content-reconcile": {
-    "defaultMessage": "Verificação do bucket"
+    "defaultMessage": "Busca de arquivos órfãos no bucket"
   },
   "admin.jobs.name.map-content-release-database": {
-    "defaultMessage": "Liberação das cópias do banco de dados"
+    "defaultMessage": "Remoção das cópias do banco de dados"
   },
   "admin.jobs.name.map-content-sweep": {
-    "defaultMessage": "Limpeza do bucket"
+    "defaultMessage": "Limpeza dos arquivos sem uso do bucket"
   },
   "admin.jobs.name.inactive-mindmap-migration": {
     "defaultMessage": "Arquivamento de mapas inativos"
@@ -1161,16 +1161,16 @@
     "defaultMessage": "Suspende as contas não usadas há anos."
   },
   "admin.jobs.description.map-content-migration": {
-    "defaultMessage": "Copia para o bucket os mapas que ainda estão no banco de dados, primeiro os editados mais recentemente, depois os arquivados. O banco de dados mantém sua cópia."
+    "defaultMessage": "Leva para o bucket os mapas que ninguém abre, já que os que são abertos se movem sozinhos. Ele os copia, primeiro os editados mais recentemente, e o banco de dados mantém sua cópia. Execute-o manualmente depois da limpeza do histórico: cada execução dura no máximo 3 horas e continua de onde a anterior parou."
   },
   "admin.jobs.description.map-content-reconcile": {
-    "defaultMessage": "Procura no bucket arquivos para os quais nenhum mapa aponta. Apenas os relata, a menos que as configurações permitam apagá-los."
+    "defaultMessage": "Encontra os arquivos que uma falha deixou no bucket, como um servidor que parou no meio de um salvamento: arquivos para os quais nenhum mapa aponta. Por padrão, apenas os relata. É executado sozinho no primeiro dia de cada mês."
   },
   "admin.jobs.description.map-content-release-database": {
-    "defaultMessage": "Esvazia a cópia no banco de dados de cada mapa cujo arquivo no bucket tem o mesmo conteúdo. Depois disso, esses mapas só abrem a partir do bucket."
+    "defaultMessage": "Libera o espaço que os mapas ocupam no banco de dados, depois que estão no bucket. Para cada mapa cujo arquivo no bucket tem exatamente o mesmo conteúdo, esvazia a cópia do banco de dados. Execute-o manualmente depois da transferência, e só quando o bucket veio para ficar: depois disso, esses mapas abrem apenas a partir do bucket."
   },
   "admin.jobs.description.map-content-sweep": {
-    "defaultMessage": "Apaga do bucket os conteúdos de mapas que nenhum mapa ou versão usa mais, 15 minutos depois."
+    "defaultMessage": "Mantém o bucket livre de conteúdos que ninguém mais usa, como os de mapas excluídos. Quando um salvamento, uma limpeza do histórico ou uma exclusão substitui um arquivo, ele exclui esse arquivo 15 minutos depois. É executado sozinho a cada 15 minutos."
   },
   "admin.jobs.description.inactive-mindmap-migration": {
     "defaultMessage": "Move para o arquivo os mapas das contas suspensas por inatividade."

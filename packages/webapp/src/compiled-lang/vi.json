@@ -990,6 +990,30 @@
       "value": "Tạm ngưng các tài khoản không được sử dụng trong nhiều năm."
     }
   ],
+  "admin.jobs.description.map-content-migration": [
+    {
+      "type": 0,
+      "value": "Đưa vào bucket các bản đồ không ai mở, vì các bản đồ được mở sẽ tự chuyển. Tác vụ sao chép chúng, bản đồ sửa gần đây nhất trước, và cơ sở dữ liệu vẫn giữ bản sao của nó. Hãy chạy thủ công sau khi dọn lịch sử: mỗi lần chạy tối đa 3 giờ và tiếp tục từ chỗ lần trước dừng lại."
+    }
+  ],
+  "admin.jobs.description.map-content-reconcile": [
+    {
+      "type": 0,
+      "value": "Tìm các tệp mà một sự cố để lại trong bucket, chẳng hạn máy chủ dừng giữa chừng khi đang lưu: những tệp không bản đồ nào trỏ tới. Mặc định chỉ báo cáo chúng. Tự chạy vào ngày đầu tiên của mỗi tháng."
+    }
+  ],
+  "admin.jobs.description.map-content-release-database": [
+    {
+      "type": 0,
+      "value": "Giải phóng dung lượng mà các bản đồ chiếm trong cơ sở dữ liệu, sau khi chúng đã ở trong bucket. Với mỗi bản đồ có tệp trong bucket chứa đúng cùng nội dung, tác vụ làm trống bản sao trong cơ sở dữ liệu. Hãy chạy thủ công sau khi chuyển, và chỉ khi bucket được dùng lâu dài: sau đó các bản đồ này chỉ mở từ bucket."
+    }
+  ],
+  "admin.jobs.description.map-content-sweep": [
+    {
+      "type": 0,
+      "value": "Giữ cho bucket không chứa nội dung mà không ai còn dùng, chẳng hạn nội dung của các bản đồ đã xóa. Khi một lần lưu, một lần dọn lịch sử hoặc một lần xóa thay thế một tệp, tác vụ xóa tệp đó sau 15 phút. Tự chạy mỗi 15 phút."
+    }
+  ],
   "admin.jobs.description.spam-detection": [
     {
       "type": 0,
@@ -1036,6 +1060,30 @@
     {
       "type": 0,
       "value": "Tạm ngưng tài khoản không hoạt động"
+    }
+  ],
+  "admin.jobs.name.map-content-migration": [
+    {
+      "type": 0,
+      "value": "Chuyển sang bucket các bản đồ không ai mở"
+    }
+  ],
+  "admin.jobs.name.map-content-reconcile": [
+    {
+      "type": 0,
+      "value": "Tìm tệp mồ côi trong bucket"
+    }
+  ],
+  "admin.jobs.name.map-content-release-database": [
+    {
+      "type": 0,
+      "value": "Xóa bản sao trong cơ sở dữ liệu"
+    }
+  ],
+  "admin.jobs.name.map-content-sweep": [
+    {
+      "type": 0,
+      "value": "Dọn tệp không dùng trong bucket"
     }
   ],
   "admin.jobs.name.spam-detection": [
@@ -1106,6 +1154,94 @@
     {
       "type": 0,
       "value": ". Số tài khoản đã kiểm tra: "
+    },
+    {
+      "type": 1,
+      "value": "processed"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "admin.jobs.result.map-content-migration": [
+    {
+      "type": 0,
+      "value": "Nội dung đã chuyển: "
+    },
+    {
+      "type": 1,
+      "value": "changed"
+    },
+    {
+      "type": 0,
+      "value": ". Bản đồ đã kiểm tra: "
+    },
+    {
+      "type": 1,
+      "value": "processed"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "admin.jobs.result.map-content-reconcile": [
+    {
+      "type": 0,
+      "value": "Đã gửi để xóa: "
+    },
+    {
+      "type": 1,
+      "value": "changed"
+    },
+    {
+      "type": 0,
+      "value": ". Tệp trong bucket: "
+    },
+    {
+      "type": 1,
+      "value": "processed"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "admin.jobs.result.map-content-release-database": [
+    {
+      "type": 0,
+      "value": "Bản sao đã giải phóng: "
+    },
+    {
+      "type": 1,
+      "value": "changed"
+    },
+    {
+      "type": 0,
+      "value": ". Nội dung đã kiểm tra: "
+    },
+    {
+      "type": 1,
+      "value": "processed"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "admin.jobs.result.map-content-sweep": [
+    {
+      "type": 0,
+      "value": "Tệp đã xóa: "
+    },
+    {
+      "type": 1,
+      "value": "changed"
+    },
+    {
+      "type": 0,
+      "value": ". Tệp đã kiểm tra: "
     },
     {
       "type": 1,

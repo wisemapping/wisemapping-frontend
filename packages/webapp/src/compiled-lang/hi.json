@@ -997,6 +997,30 @@
       "value": "वर्षों से उपयोग न किए गए खातों को निलंबित करता है।"
     }
   ],
+  "admin.jobs.description.map-content-migration": [
+    {
+      "type": 0,
+      "value": "जिन मैप्स को कोई नहीं खोलता उन्हें बकेट में लाता है, क्योंकि खोले गए मैप्स अपने आप चले जाते हैं। यह उन्हें कॉपी करता है, सबसे हाल में संपादित पहले, और डेटाबेस अपनी प्रति रखता है। इसे इतिहास की सफ़ाई के बाद हाथ से चलाएँ: हर रन अधिकतम 3 घंटे चलता है और वहीं से जारी रहता है जहाँ पिछला रुका था।"
+    }
+  ],
+  "admin.jobs.description.map-content-reconcile": [
+    {
+      "type": 0,
+      "value": "किसी गड़बड़ी से बकेट में छूटी फ़ाइलें ढूँढता है, जैसे सेव के बीच में सर्वर का रुक जाना: ऐसी फ़ाइलें जिनकी ओर कोई मैप इशारा नहीं करता। डिफ़ॉल्ट रूप से यह केवल उनकी रिपोर्ट करता है। यह हर महीने की पहली तारीख को अपने आप चलता है।"
+    }
+  ],
+  "admin.jobs.description.map-content-release-database": [
+    {
+      "type": 0,
+      "value": "मैप्स के बकेट में पहुँचने के बाद, डेटाबेस में उनके द्वारा घेरी गई जगह खाली करता है। हर उस मैप के लिए जिसकी बकेट फ़ाइल में बिल्कुल वही सामग्री है, यह डेटाबेस की प्रति खाली कर देता है। इसे स्थानांतरण के बाद हाथ से चलाएँ, और केवल तभी जब बकेट स्थायी रूप से रहना हो: इसके बाद वे मैप्स केवल बकेट से खुलते हैं।"
+    }
+  ],
+  "admin.jobs.description.map-content-sweep": [
+    {
+      "type": 0,
+      "value": "बकेट में ऐसी सामग्री नहीं रहने देता जिसे अब कोई इस्तेमाल नहीं करता, जैसे हटाए गए मैप्स की सामग्री। जब कोई सेव, इतिहास की सफ़ाई या हटाना किसी फ़ाइल को बदल देता है, तो यह उस फ़ाइल को 15 मिनट बाद हटा देता है। यह हर 15 मिनट में अपने आप चलता है।"
+    }
+  ],
   "admin.jobs.description.spam-detection": [
     {
       "type": 0,
@@ -1043,6 +1067,30 @@
     {
       "type": 0,
       "value": "निष्क्रिय खातों का निलंबन"
+    }
+  ],
+  "admin.jobs.name.map-content-migration": [
+    {
+      "type": 0,
+      "value": "जिन मैप्स को कोई नहीं खोलता उन्हें बकेट में ले जाना"
+    }
+  ],
+  "admin.jobs.name.map-content-reconcile": [
+    {
+      "type": 0,
+      "value": "बकेट में अनाथ फ़ाइलों की जाँच"
+    }
+  ],
+  "admin.jobs.name.map-content-release-database": [
+    {
+      "type": 0,
+      "value": "डेटाबेस की प्रतियाँ हटाना"
+    }
+  ],
+  "admin.jobs.name.map-content-sweep": [
+    {
+      "type": 0,
+      "value": "बकेट की अनुपयोगी फ़ाइलों की सफ़ाई"
     }
   ],
   "admin.jobs.name.spam-detection": [
@@ -1121,6 +1169,94 @@
     {
       "type": 0,
       "value": "."
+    }
+  ],
+  "admin.jobs.result.map-content-migration": [
+    {
+      "type": 0,
+      "value": "ले जाई गई सामग्री: "
+    },
+    {
+      "type": 1,
+      "value": "changed"
+    },
+    {
+      "type": 0,
+      "value": "। जाँचे गए मैप: "
+    },
+    {
+      "type": 1,
+      "value": "processed"
+    },
+    {
+      "type": 0,
+      "value": "।"
+    }
+  ],
+  "admin.jobs.result.map-content-reconcile": [
+    {
+      "type": 0,
+      "value": "हटाने के लिए भेजी गईं: "
+    },
+    {
+      "type": 1,
+      "value": "changed"
+    },
+    {
+      "type": 0,
+      "value": "। बकेट में फ़ाइलें: "
+    },
+    {
+      "type": 1,
+      "value": "processed"
+    },
+    {
+      "type": 0,
+      "value": "।"
+    }
+  ],
+  "admin.jobs.result.map-content-release-database": [
+    {
+      "type": 0,
+      "value": "खाली की गई प्रतियाँ: "
+    },
+    {
+      "type": 1,
+      "value": "changed"
+    },
+    {
+      "type": 0,
+      "value": "। जाँची गई सामग्री: "
+    },
+    {
+      "type": 1,
+      "value": "processed"
+    },
+    {
+      "type": 0,
+      "value": "।"
+    }
+  ],
+  "admin.jobs.result.map-content-sweep": [
+    {
+      "type": 0,
+      "value": "हटाई गई फ़ाइलें: "
+    },
+    {
+      "type": 1,
+      "value": "changed"
+    },
+    {
+      "type": 0,
+      "value": "। जाँची गई फ़ाइलें: "
+    },
+    {
+      "type": 1,
+      "value": "processed"
+    },
+    {
+      "type": 0,
+      "value": "।"
     }
   ],
   "admin.jobs.result.spam-detection": [

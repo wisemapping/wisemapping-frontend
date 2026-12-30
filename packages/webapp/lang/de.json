@@ -1134,16 +1134,16 @@
     "defaultMessage": "Sperrung inaktiver Konten"
   },
   "admin.jobs.name.map-content-migration": {
-    "defaultMessage": "Verschieben der Maps in den Bucket"
+    "defaultMessage": "Verschieben ungeöffneter Maps in den Bucket"
   },
   "admin.jobs.name.map-content-reconcile": {
-    "defaultMessage": "Bucket-Prüfung"
+    "defaultMessage": "Suche nach verwaisten Dateien im Bucket"
   },
   "admin.jobs.name.map-content-release-database": {
-    "defaultMessage": "Freigabe der Datenbankkopien"
+    "defaultMessage": "Entfernen der Datenbankkopien"
   },
   "admin.jobs.name.map-content-sweep": {
-    "defaultMessage": "Bucket-Bereinigung"
+    "defaultMessage": "Bereinigung ungenutzter Bucket-Dateien"
   },
   "admin.jobs.name.inactive-mindmap-migration": {
     "defaultMessage": "Archivierung inaktiver Maps"
@@ -1161,16 +1161,16 @@
     "defaultMessage": "Sperrt Konten, die seit Jahren nicht genutzt wurden."
   },
   "admin.jobs.description.map-content-migration": {
-    "defaultMessage": "Kopiert die Maps, die noch in der Datenbank sind, in den Bucket, die zuletzt bearbeiteten zuerst, danach die archivierten. Die Datenbank behält ihre Kopie."
+    "defaultMessage": "Bringt die Maps, die niemand öffnet, in den Bucket, denn geöffnete Maps wandern von selbst dorthin. Er kopiert sie, die zuletzt bearbeiteten zuerst, und die Datenbank behält ihre Kopie. Starten Sie ihn von Hand nach der Bereinigung des Verlaufs: Jeder Lauf dauert höchstens 3 Stunden und macht dort weiter, wo der letzte aufgehört hat."
   },
   "admin.jobs.description.map-content-reconcile": {
-    "defaultMessage": "Sucht im Bucket nach Dateien, auf die keine Map verweist. Meldet sie nur, es sei denn, die Einstellungen erlauben das Löschen."
+    "defaultMessage": "Findet Dateien, die ein Fehler im Bucket hinterlassen hat, etwa ein Server, der mitten im Speichern angehalten wurde: Dateien, auf die keine Map verweist. Standardmäßig meldet er sie nur. Läuft von selbst am Ersten jedes Monats."
   },
   "admin.jobs.description.map-content-release-database": {
-    "defaultMessage": "Leert die Datenbankkopie jeder Map, deren Datei im Bucket denselben Inhalt hat. Danach öffnen sich diese Maps nur noch aus dem Bucket."
+    "defaultMessage": "Gibt den Platz frei, den die Maps in der Datenbank belegen, sobald sie im Bucket sind. Für jede Map, deren Datei im Bucket genau denselben Inhalt hat, leert er die Kopie in der Datenbank. Starten Sie ihn von Hand nach dem Verschieben, und erst wenn der Bucket bleiben soll: Danach öffnen sich diese Maps nur noch aus dem Bucket."
   },
   "admin.jobs.description.map-content-sweep": {
-    "defaultMessage": "Löscht aus dem Bucket die Map-Inhalte, die keine Map und keine Version mehr verwendet, 15 Minuten danach."
+    "defaultMessage": "Hält den Bucket frei von Inhalten, die niemand mehr nutzt, etwa denen gelöschter Maps. Wenn ein Speichern, eine Bereinigung des Verlaufs oder ein Löschen eine Datei ersetzt, löscht er diese Datei 15 Minuten später. Läuft von selbst alle 15 Minuten."
   },
   "admin.jobs.description.inactive-mindmap-migration": {
     "defaultMessage": "Verschiebt die Maps der wegen Inaktivität gesperrten Konten ins Archiv."

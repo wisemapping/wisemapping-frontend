@@ -50,22 +50,22 @@ export const jobName = (intl: IntlShape, jobId: string): string => {
     case 'map-content-sweep':
       return intl.formatMessage({
         id: 'admin.jobs.name.map-content-sweep',
-        defaultMessage: 'Bucket cleanup',
+        defaultMessage: 'Cleanup of unused bucket files',
       });
     case 'map-content-reconcile':
       return intl.formatMessage({
         id: 'admin.jobs.name.map-content-reconcile',
-        defaultMessage: 'Bucket check',
+        defaultMessage: 'Check for orphan files in the bucket',
       });
     case 'map-content-migration':
       return intl.formatMessage({
         id: 'admin.jobs.name.map-content-migration',
-        defaultMessage: 'Move of the maps to the bucket',
+        defaultMessage: 'Move of unopened maps to the bucket',
       });
     case 'map-content-release-database':
       return intl.formatMessage({
         id: 'admin.jobs.name.map-content-release-database',
-        defaultMessage: 'Release of the database copies',
+        defaultMessage: 'Removal of the database copies',
       });
     default:
       return jobId;
@@ -104,25 +104,25 @@ export const jobDescription = (intl: IntlShape, jobId: string): string => {
       return intl.formatMessage({
         id: 'admin.jobs.description.map-content-sweep',
         defaultMessage:
-          'Deletes from the bucket the map contents that no map or version uses any more, 15 minutes after.',
+          'Keeps the bucket free of contents that nobody uses any more, such as those of deleted maps. When a save, a history cleanup or a deletion replaces a file, it deletes that file 15 minutes later. Runs by itself every 15 minutes.',
       });
     case 'map-content-reconcile':
       return intl.formatMessage({
         id: 'admin.jobs.description.map-content-reconcile',
         defaultMessage:
-          'Looks for files in the bucket that no map points to. It only reports them, unless its settings let it delete them.',
+          'Finds the files that a failure left in the bucket, such as a server that stopped in the middle of a save: files that no map points to. By default it only reports them. Runs by itself on the first of each month.',
       });
     case 'map-content-migration':
       return intl.formatMessage({
         id: 'admin.jobs.description.map-content-migration',
         defaultMessage:
-          'Copies to the bucket the maps still in the database, the most recently edited first, then the archived ones. The database keeps its copy.',
+          'Brings into the bucket the maps that nobody opens, as the ones people open move by themselves. It copies them, the most recently edited first, and the database keeps its copy. Run it by hand after the history cleanup: each run lasts at most 3 hours and continues where the last one stopped.',
       });
     case 'map-content-release-database':
       return intl.formatMessage({
         id: 'admin.jobs.description.map-content-release-database',
         defaultMessage:
-          'Empties the database copy of each map whose file in the bucket has the same content. After it, those maps open only from the bucket.',
+          'Frees the space the maps take in the database, once they are in the bucket. For each map whose bucket file holds exactly the same content, it empties the database copy. Run it by hand after the move, and only once the bucket is there to stay: afterwards those maps open only from the bucket.',
       });
     default:
       return '';

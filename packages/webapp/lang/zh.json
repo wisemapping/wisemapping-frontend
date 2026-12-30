@@ -1134,16 +1134,16 @@
     "defaultMessage": "停用不活跃账户"
   },
   "admin.jobs.name.map-content-migration": {
-    "defaultMessage": "將導圖移至存儲桶"
+    "defaultMessage": "將無人開啟的導圖移至存儲桶"
   },
   "admin.jobs.name.map-content-reconcile": {
-    "defaultMessage": "存儲桶檢查"
+    "defaultMessage": "檢查存儲桶中的孤立檔案"
   },
   "admin.jobs.name.map-content-release-database": {
-    "defaultMessage": "釋放資料庫副本"
+    "defaultMessage": "刪除資料庫中的副本"
   },
   "admin.jobs.name.map-content-sweep": {
-    "defaultMessage": "存儲桶清理"
+    "defaultMessage": "清理存儲桶中未使用的檔案"
   },
   "admin.jobs.name.inactive-mindmap-migration": {
     "defaultMessage": "归档不活跃的脑图"
@@ -1161,16 +1161,16 @@
     "defaultMessage": "停用多年未使用的账户。"
   },
   "admin.jobs.description.map-content-migration": {
-    "defaultMessage": "將仍在資料庫中的導圖複製到存儲桶，先複製最近編輯的，再複製已封存的。資料庫保留其副本。"
+    "defaultMessage": "把無人開啟的導圖移入存儲桶，因為被開啟的導圖會自動遷移。它會複製這些導圖，最近編輯的優先，資料庫保留其副本。請在歷史清理之後手動執行：每次執行最長 3 小時，並從上次停止的地方繼續。"
   },
   "admin.jobs.description.map-content-reconcile": {
-    "defaultMessage": "查找存儲桶中沒有任何導圖指向的檔案。僅報告這些檔案，除非其設定允許刪除。"
+    "defaultMessage": "尋找因故障而留在存儲桶中的檔案，例如伺服器在儲存過程中停止：沒有任何導圖指向的檔案。預設只回報，不刪除。每月 1 日自動執行。"
   },
   "admin.jobs.description.map-content-release-database": {
-    "defaultMessage": "清空每個導圖在資料庫中的副本，前提是其在存儲桶中的檔案內容相同。之後，這些導圖只能從存儲桶開啟。"
+    "defaultMessage": "導圖進入存儲桶後，釋放它們在資料庫中佔用的空間。對於存儲桶中檔案內容完全相同的每個導圖，它會清空資料庫中的副本。請在遷移之後手動執行，並且僅在確定長期使用存儲桶時執行：之後這些導圖只能從存儲桶開啟。"
   },
   "admin.jobs.description.map-content-sweep": {
-    "defaultMessage": "從存儲桶中刪除不再被任何導圖或版本使用的導圖內容，在其停用 15 分鐘後執行。"
+    "defaultMessage": "讓存儲桶中不保留無人再使用的內容，例如已刪除導圖的內容。當儲存、歷史清理或刪除取代了某個檔案時，它會在 15 分鐘後刪除該檔案。每 15 分鐘自動執行一次。"
   },
   "admin.jobs.description.inactive-mindmap-migration": {
     "defaultMessage": "将因不活跃而停用的账户的脑图移至归档。"

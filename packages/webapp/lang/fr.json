@@ -1134,16 +1134,16 @@
     "defaultMessage": "Suspension des comptes inactifs"
   },
   "admin.jobs.name.map-content-migration": {
-    "defaultMessage": "Transfert des cartes vers le bucket"
+    "defaultMessage": "Transfert vers le bucket des cartes que personne n’ouvre"
   },
   "admin.jobs.name.map-content-reconcile": {
-    "defaultMessage": "Vérification du bucket"
+    "defaultMessage": "Recherche de fichiers orphelins dans le bucket"
   },
   "admin.jobs.name.map-content-release-database": {
-    "defaultMessage": "Libération des copies de la base de données"
+    "defaultMessage": "Suppression des copies de la base de données"
   },
   "admin.jobs.name.map-content-sweep": {
-    "defaultMessage": "Nettoyage du bucket"
+    "defaultMessage": "Nettoyage des fichiers inutilisés du bucket"
   },
   "admin.jobs.name.inactive-mindmap-migration": {
     "defaultMessage": "Archivage des cartes inactives"
@@ -1161,16 +1161,16 @@
     "defaultMessage": "Suspend les comptes inutilisés depuis des années."
   },
   "admin.jobs.description.map-content-migration": {
-    "defaultMessage": "Copie vers le bucket les cartes encore dans la base de données, les plus récemment modifiées d’abord, puis les cartes archivées. La base de données garde sa copie."
+    "defaultMessage": "Amène dans le bucket les cartes que personne n’ouvre, car celles qui sont ouvertes s’y déplacent toutes seules. Il les copie, les plus récemment modifiées d’abord, et la base de données garde sa copie. Lancez-le à la main après le nettoyage de l’historique : chaque exécution dure au plus 3 heures et reprend là où la précédente s’est arrêtée."
   },
   "admin.jobs.description.map-content-reconcile": {
-    "defaultMessage": "Cherche dans le bucket les fichiers vers lesquels aucune carte ne pointe. Il les signale seulement, sauf si ses paramètres lui permettent de les supprimer."
+    "defaultMessage": "Trouve les fichiers qu’une panne a laissés dans le bucket, par exemple un serveur arrêté au milieu d’un enregistrement : des fichiers vers lesquels aucune carte ne pointe. Par défaut, il se contente de les signaler. S’exécute tout seul le premier de chaque mois."
   },
   "admin.jobs.description.map-content-release-database": {
-    "defaultMessage": "Vide la copie dans la base de données de chaque carte dont le fichier dans le bucket a le même contenu. Ensuite, ces cartes ne s’ouvrent que depuis le bucket."
+    "defaultMessage": "Libère la place que les cartes occupent dans la base de données, une fois qu’elles sont dans le bucket. Pour chaque carte dont le fichier du bucket a exactement le même contenu, il vide la copie de la base de données. Lancez-le à la main après le transfert, et seulement quand le bucket est là pour de bon : ensuite, ces cartes ne s’ouvrent plus que depuis le bucket."
   },
   "admin.jobs.description.map-content-sweep": {
-    "defaultMessage": "Supprime du bucket les contenus de cartes qu’aucune carte ni version n’utilise plus, 15 minutes après."
+    "defaultMessage": "Garde le bucket libre des contenus que plus personne n’utilise, comme ceux des cartes supprimées. Quand un enregistrement, un nettoyage de l’historique ou une suppression remplace un fichier, il supprime ce fichier 15 minutes plus tard. S’exécute tout seul toutes les 15 minutes."
   },
   "admin.jobs.description.inactive-mindmap-migration": {
     "defaultMessage": "Déplace vers l’archive les cartes des comptes suspendus pour inactivité."

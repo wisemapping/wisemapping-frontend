@@ -986,6 +986,30 @@
       "value": "停用多年未使用的账户。"
     }
   ],
+  "admin.jobs.description.map-content-migration": [
+    {
+      "type": 0,
+      "value": "把无人打开的导图移入存储桶，因为被打开的导图会自动迁移。它会复制这些导图，最近编辑的优先，数据库保留其副本。请在历史清理之后手动运行：每次运行最长 3 小时，并从上次停止的地方继续。"
+    }
+  ],
+  "admin.jobs.description.map-content-reconcile": [
+    {
+      "type": 0,
+      "value": "查找因故障而留在存储桶中的文件，例如服务器在保存过程中停止：没有任何导图指向的文件。默认只报告，不删除。每月 1 日自动运行。"
+    }
+  ],
+  "admin.jobs.description.map-content-release-database": [
+    {
+      "type": 0,
+      "value": "导图进入存储桶后，释放它们在数据库中占用的空间。对于存储桶中文件内容完全相同的每个导图，它会清空数据库中的副本。请在迁移之后手动运行，并且仅在确定长期使用存储桶时运行：之后这些导图只能从存储桶打开。"
+    }
+  ],
+  "admin.jobs.description.map-content-sweep": [
+    {
+      "type": 0,
+      "value": "让存储桶中不保留无人再使用的内容，例如已删除导图的内容。当保存、历史清理或删除替换了某个文件时，它会在 15 分钟后删除该文件。每 15 分钟自动运行一次。"
+    }
+  ],
   "admin.jobs.description.spam-detection": [
     {
       "type": 0,
@@ -1032,6 +1056,30 @@
     {
       "type": 0,
       "value": "停用不活跃账户"
+    }
+  ],
+  "admin.jobs.name.map-content-migration": [
+    {
+      "type": 0,
+      "value": "将无人打开的导图移至存储桶"
+    }
+  ],
+  "admin.jobs.name.map-content-reconcile": [
+    {
+      "type": 0,
+      "value": "检查存储桶中的孤立文件"
+    }
+  ],
+  "admin.jobs.name.map-content-release-database": [
+    {
+      "type": 0,
+      "value": "删除数据库中的副本"
+    }
+  ],
+  "admin.jobs.name.map-content-sweep": [
+    {
+      "type": 0,
+      "value": "清理存储桶中未使用的文件"
     }
   ],
   "admin.jobs.name.spam-detection": [
@@ -1102,6 +1150,94 @@
     {
       "type": 0,
       "value": "。已检查账户："
+    },
+    {
+      "type": 1,
+      "value": "processed"
+    },
+    {
+      "type": 0,
+      "value": "。"
+    }
+  ],
+  "admin.jobs.result.map-content-migration": [
+    {
+      "type": 0,
+      "value": "已移动内容："
+    },
+    {
+      "type": 1,
+      "value": "changed"
+    },
+    {
+      "type": 0,
+      "value": "。已检查导图："
+    },
+    {
+      "type": 1,
+      "value": "processed"
+    },
+    {
+      "type": 0,
+      "value": "。"
+    }
+  ],
+  "admin.jobs.result.map-content-reconcile": [
+    {
+      "type": 0,
+      "value": "已送去删除："
+    },
+    {
+      "type": 1,
+      "value": "changed"
+    },
+    {
+      "type": 0,
+      "value": "。存储桶中的文件："
+    },
+    {
+      "type": 1,
+      "value": "processed"
+    },
+    {
+      "type": 0,
+      "value": "。"
+    }
+  ],
+  "admin.jobs.result.map-content-release-database": [
+    {
+      "type": 0,
+      "value": "已释放副本："
+    },
+    {
+      "type": 1,
+      "value": "changed"
+    },
+    {
+      "type": 0,
+      "value": "。已检查内容："
+    },
+    {
+      "type": 1,
+      "value": "processed"
+    },
+    {
+      "type": 0,
+      "value": "。"
+    }
+  ],
+  "admin.jobs.result.map-content-sweep": [
+    {
+      "type": 0,
+      "value": "已删除文件："
+    },
+    {
+      "type": 1,
+      "value": "changed"
+    },
+    {
+      "type": 0,
+      "value": "。已检查文件："
     },
     {
       "type": 1,

@@ -438,16 +438,16 @@
     "defaultMessage": "Suspends the accounts not used for years."
   },
   "admin.jobs.description.map-content-migration": {
-    "defaultMessage": "Copies to the bucket the maps still in the database, the most recently edited first, then the archived ones. The database keeps its copy."
+    "defaultMessage": "Brings into the bucket the maps that nobody opens, as the ones people open move by themselves. It copies them, the most recently edited first, and the database keeps its copy. Run it by hand after the history cleanup: each run lasts at most 3 hours and continues where the last one stopped."
   },
   "admin.jobs.description.map-content-reconcile": {
-    "defaultMessage": "Looks for files in the bucket that no map points to. It only reports them, unless its settings let it delete them."
+    "defaultMessage": "Finds the files that a failure left in the bucket, such as a server that stopped in the middle of a save: files that no map points to. By default it only reports them. Runs by itself on the first of each month."
   },
   "admin.jobs.description.map-content-release-database": {
-    "defaultMessage": "Empties the database copy of each map whose file in the bucket has the same content. After it, those maps open only from the bucket."
+    "defaultMessage": "Frees the space the maps take in the database, once they are in the bucket. For each map whose bucket file holds exactly the same content, it empties the database copy. Run it by hand after the move, and only once the bucket is there to stay: afterwards those maps open only from the bucket."
   },
   "admin.jobs.description.map-content-sweep": {
-    "defaultMessage": "Deletes from the bucket the map contents that no map or version uses any more, 15 minutes after."
+    "defaultMessage": "Keeps the bucket free of contents that nobody uses any more, such as those of deleted maps. When a save, a history cleanup or a deletion replaces a file, it deletes that file 15 minutes later. Runs by itself every 15 minutes."
   },
   "admin.jobs.description.spam-detection": {
     "defaultMessage": "Checks the public maps not checked yet and marks the ones that are spam."
@@ -474,16 +474,16 @@
     "defaultMessage": "Suspension of inactive accounts"
   },
   "admin.jobs.name.map-content-migration": {
-    "defaultMessage": "Move of the maps to the bucket"
+    "defaultMessage": "Move of unopened maps to the bucket"
   },
   "admin.jobs.name.map-content-reconcile": {
-    "defaultMessage": "Bucket check"
+    "defaultMessage": "Check for orphan files in the bucket"
   },
   "admin.jobs.name.map-content-release-database": {
-    "defaultMessage": "Release of the database copies"
+    "defaultMessage": "Removal of the database copies"
   },
   "admin.jobs.name.map-content-sweep": {
-    "defaultMessage": "Bucket cleanup"
+    "defaultMessage": "Cleanup of unused bucket files"
   },
   "admin.jobs.name.spam-detection": {
     "defaultMessage": "Spam detection"
