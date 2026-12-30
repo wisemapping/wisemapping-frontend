@@ -44,7 +44,6 @@ import {
   LoadingMainContent,
   LoadingSearchToolbar,
   LoadingTableContainer,
-  LoadingToolbarCenter,
   LoadingToolbarLeft,
   LoadingToolbarRight,
   SkeletonBlock,
@@ -257,18 +256,22 @@ export const MapsPageLoading = (): React.ReactElement => (
             <LoadingToolbarLeft>
               <SkeletonText animation="wave" variant="text" width={160} height={36} />
             </LoadingToolbarLeft>
-            <LoadingToolbarCenter>
-              {/* Search Input Skeleton - centered; a string: sx multiplies a number radius */}
+            <LoadingToolbarRight>
+              {/* The search and the view switch; strings: sx multiplies a number radius */}
               <SkeletonButton
                 animation="wave"
                 variant="rectangular"
-                width={340}
+                width={260}
                 height={40}
                 sx={{ borderRadius: '10px' }}
               />
-            </LoadingToolbarCenter>
-            <LoadingToolbarRight>
-              {/* Pagination removed - hidden when not needed */}
+              <SkeletonButton
+                animation="wave"
+                variant="rectangular"
+                width={88}
+                height={38}
+                sx={{ borderRadius: '10px' }}
+              />
             </LoadingToolbarRight>
           </LoadingSearchToolbar>
 

@@ -87,22 +87,16 @@ export const LoadingSearchToolbar = styled(Toolbar)(({ theme }) => ({
   boxShadow: 'none',
   backgroundColor: theme.palette.background.default,
 }));
-export const LoadingToolbarCenter = styled('div')({
-  flex: '1 1 0',
-  display: 'flex',
-  justifyContent: 'center',
-  minWidth: 0,
-});
 export const LoadingToolbarLeft = styled('div')({
   flex: '1 1 0',
   minWidth: 0,
 });
-export const LoadingToolbarRight = styled('div')({
-  flex: '1 1 0',
+export const LoadingToolbarRight = styled('div')(({ theme }) => ({
   display: 'flex',
-  justifyContent: 'flex-end',
+  alignItems: 'center',
+  gap: theme.spacing(1.5),
   minWidth: 0,
-});
+}));
 export const SkeletonBlock = styled(Skeleton)(({ theme }) => ({
   backgroundColor: alpha(theme.palette.common.black, 0.11),
   ...theme.applyStyles('dark', {

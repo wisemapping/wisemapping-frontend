@@ -32,7 +32,6 @@ import {
   SearchInput,
   SelectCheckbox,
   ToolbarActions,
-  ToolbarEnd,
 } from './styled';
 
 interface MapsListToolbarProps {
@@ -46,11 +45,13 @@ interface MapsListToolbarProps {
   onDeleteSelected: () => void;
   onLabelSelected: () => void;
   onSearchChange: (value: string) => void;
-  /** Shown at the end of the toolbar: the pagination, on wide screens. */
+  /** The order of the maps, before the search: the search does not move when there is none. */
+  sort?: React.ReactNode;
+  /** Shown at the end of the toolbar: how the maps are shown. */
   end?: React.ReactNode;
 }
 
-/** Above the list: its title, or the actions on the selected maps, the search box and the pagination. */
+/** Above the list: its title, or the actions on the selected maps, and what changes what is listed. */
 export const MapsListToolbar = ({
   title,
   count,
@@ -59,6 +60,7 @@ export const MapsListToolbar = ({
   onDeleteSelected,
   onLabelSelected,
   onSearchChange,
+  sort,
   end,
 }: MapsListToolbarProps): React.ReactElement => {
   const intl = useIntl();
@@ -142,6 +144,7 @@ export const MapsListToolbar = ({
         )}
       </ToolbarActions>
 
+      {sort}
       <SearchContainer>
         <SearchInput
           startAdornment={<SearchIcon fontSize="small" />}
@@ -161,7 +164,7 @@ export const MapsListToolbar = ({
         />
       </SearchContainer>
 
-      <ToolbarEnd>{end}</ToolbarEnd>
+      {end}
     </ListToolbar>
   );
 };

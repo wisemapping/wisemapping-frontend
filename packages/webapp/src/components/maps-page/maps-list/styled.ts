@@ -52,13 +52,12 @@ export const ListPaper = styled(Paper)(({ theme }) => ({
   backgroundColor: 'transparent',
 }));
 
-/** The title and the actions, the search, and how the maps are shown. On a phone the search has its own row. */
+/** The title or the actions; at the right, the order, the search and how the maps are shown. On a phone the search has its own row. */
 export const ListToolbar = styled(Toolbar)(({ theme }) => ({
   display: 'flex',
   flexWrap: 'wrap',
   alignItems: 'center',
-  justifyContent: 'space-between',
-  gap: theme.spacing(1.5, 2),
+  gap: theme.spacing(1.5),
   '&&': { padding: theme.spacing(3, 0, 2) },
   boxShadow: 'none',
   backgroundColor: theme.palette.background.default,
@@ -126,8 +125,8 @@ export const ToolbarActions = styled('div')(({ theme }) => ({
 }));
 
 export const SearchContainer = styled('div')(({ theme }) => ({
-  flex: '4 1 180px',
-  maxWidth: 340,
+  flex: '0 1 260px',
+  minWidth: 160,
   [theme.breakpoints.down('sm')]: {
     order: 1,
     flex: '1 0 100%',
@@ -155,14 +154,6 @@ export const SearchInput = styled(InputBase)(({ theme }) => ({
     boxShadow: `0 0 0 3px ${alpha(theme.palette.primary.main, 0.2)}`,
   },
 }));
-
-export const ToolbarEnd = styled('div')({
-  flex: '1 0 auto',
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'flex-end',
-  gap: '12px',
-});
 
 /** On a tablet and on a phone only its icon fits. */
 export const SortButton = styled(Button)(({ theme }) => ({
@@ -196,19 +187,11 @@ export const SwitchGroup = styled(ToggleButtonGroup)(({ theme }) => ({
   },
 })) as typeof ToggleButtonGroup;
 
-export const PaginationDesktop = styled('div')({
-  display: 'block',
-  backgroundColor: 'transparent',
-});
-
-/** Below the cards, where the toolbar has no room for it. */
-export const PaginationMobile = styled('div')(({ theme }) => ({
+/** Below the maps, where the reading ends. Centred: the help button is at the right corner. */
+export const PaginationBar = styled('div')(({ theme }) => ({
   display: 'flex',
   justifyContent: 'center',
-  marginTop: theme.spacing(2),
-  marginLeft: theme.spacing(2),
-  marginRight: theme.spacing(2),
-  backgroundColor: 'transparent',
+  padding: theme.spacing(2),
 }));
 
 /** Typed as TablePagination: styled() would drop its `component` prop (rendered as a div here). */

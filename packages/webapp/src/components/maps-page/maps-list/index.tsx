@@ -45,8 +45,7 @@ import {
   ListRoot,
   ListTable,
   ListTableContainer,
-  PaginationDesktop,
-  PaginationMobile,
+  PaginationBar,
 } from './styled';
 import { MapsGrid } from './grid.styled';
 import { SortMenu } from './SortMenu';
@@ -269,15 +268,12 @@ export const MapsList = ({ filter, title }: MapsListProps): React.ReactElement =
           onDeleteSelected={() => openBulkDialog('delete', 'delete_selected')}
           onLabelSelected={() => openBulkDialog('label', 'add_label_selected')}
           onSearchChange={changeSearch}
-          end={
-            <>
-              {!isMobile && pagination && <PaginationDesktop>{pagination}</PaginationDesktop>}
-              {(view === 'grid' || isMobile) && (
-                <SortMenu order={order} orderBy={orderBy} onSort={sortBy} />
-              )}
-              <ViewSwitch view={view} onChange={handleViewChange} />
-            </>
+          sort={
+            (view === 'grid' || isMobile) && (
+              <SortMenu order={order} orderBy={orderBy} onSort={sortBy} />
+            )
           }
+          end={<ViewSwitch view={view} onChange={handleViewChange} />}
         />
 
         {/* Only the view that is shown: the others would be rendered for nothing. */}
@@ -289,7 +285,7 @@ export const MapsList = ({ filter, title }: MapsListProps): React.ReactElement =
           </ListTableContainer>
         )}
 
-        {isMobile && pagination && <PaginationMobile>{pagination}</PaginationMobile>}
+        {pagination && <PaginationBar>{pagination}</PaginationBar>}
       </ListPaper>
       <ActionDispatcher
         action={activeDialog?.actionType}
