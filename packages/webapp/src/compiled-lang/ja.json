@@ -3514,6 +3514,12 @@
       "value": " を選択"
     }
   ],
+  "maps.sort-by": [
+    {
+      "type": 0,
+      "value": "並べ替え"
+    }
+  ],
   "maps.sorted-ascending": [
     {
       "type": 0,

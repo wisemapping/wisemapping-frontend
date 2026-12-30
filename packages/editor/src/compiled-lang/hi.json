@@ -65,6 +65,12 @@
       "value": "निर्यात"
     }
   ],
+  "appbar.tooltip-help": [
+    {
+      "type": 0,
+      "value": "सहायता"
+    }
+  ],
   "appbar.tooltip-history": [
     {
       "type": 0,

@@ -209,8 +209,17 @@ describe('maps list loading skeletons', () => {
     expect(container.querySelectorAll('.MuiSkeleton-root').length).toBeGreaterThan(5);
   });
 
-  test('the page loading placeholder lays out the app bar, drawer and list', () => {
+  test('the page loading placeholder shows the outline of the thumbnails', () => {
     const { container } = renderWithWrapper(<MapsPageLoading />);
+
+    expect(container.querySelector('table')).toBeNull();
+    expect(screen.getAllByTestId('map-picture-loading')).toHaveLength(6);
+  });
+
+  test('the page loading placeholder lays out the app bar, drawer and the list, for who chose it', () => {
+    localStorage.setItem('mapsView', 'list');
+    const { container } = renderWithWrapper(<MapsPageLoading />);
+    localStorage.removeItem('mapsView');
 
     expect(container.querySelector('header')).toBeTruthy();
     // The list placeholder caps itself at five rows.

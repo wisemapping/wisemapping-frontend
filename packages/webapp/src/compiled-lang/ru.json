@@ -3669,6 +3669,12 @@
       "value": "title"
     }
   ],
+  "maps.sort-by": [
+    {
+      "type": 0,
+      "value": "Сортировать по"
+    }
+  ],
   "maps.sorted-ascending": [
     {
       "type": 0,

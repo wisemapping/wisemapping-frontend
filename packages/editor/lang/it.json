@@ -1138,5 +1138,8 @@
   },
   "link.map-preview": {
     "defaultMessage": "Anteprima della mappa mentale collegata"
+  },
+  "appbar.tooltip-help": {
+    "defaultMessage": "Aiuto"
   }
 }

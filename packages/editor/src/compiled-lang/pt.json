@@ -65,6 +65,12 @@
       "value": "Exportar"
     }
   ],
+  "appbar.tooltip-help": [
+    {
+      "type": 0,
+      "value": "Ajuda"
+    }
+  ],
   "appbar.tooltip-history": [
     {
       "type": 0,

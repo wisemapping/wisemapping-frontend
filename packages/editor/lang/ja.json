@@ -1138,5 +1138,8 @@
   },
   "link.map-preview": {
     "defaultMessage": "リンク先のマインドマップのプレビュー"
+  },
+  "appbar.tooltip-help": {
+    "defaultMessage": "ヘルプ"
   }
 }

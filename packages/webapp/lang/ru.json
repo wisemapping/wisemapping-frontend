@@ -1963,5 +1963,8 @@
   },
   "maps.view-grid": {
     "defaultMessage": "Миниатюры"
+  },
+  "maps.sort-by": {
+    "defaultMessage": "Сортировать по"
   }
 }

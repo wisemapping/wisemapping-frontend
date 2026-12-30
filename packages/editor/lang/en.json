@@ -32,6 +32,9 @@
   "appbar.tooltip-export": {
     "defaultMessage": "Export"
   },
+  "appbar.tooltip-help": {
+    "defaultMessage": "Help"
+  },
   "appbar.tooltip-history": {
     "defaultMessage": "Changes History"
   },

@@ -65,6 +65,12 @@
       "value": "导出"
     }
   ],
+  "appbar.tooltip-help": [
+    {
+      "type": 0,
+      "value": "帮助"
+    }
+  ],
   "appbar.tooltip-history": [
     {
       "type": 0,

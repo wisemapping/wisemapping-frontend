@@ -19,20 +19,18 @@
 import React, { memo } from 'react';
 import { useIntl } from 'react-intl';
 import IconButton from '@mui/material/IconButton';
-import Skeleton from '@mui/material/Skeleton';
 import Tooltip from '@mui/material/Tooltip';
 import Typography from '@mui/material/Typography';
 import MoreVertIcon from '@mui/icons-material/MoreVert';
-import PeopleOutlinedIcon from '@mui/icons-material/PeopleOutlined';
-import PublicOutlinedIcon from '@mui/icons-material/PublicOutlined';
 import type { MapInfo } from '../../../classes/client';
 import { useDate } from '../../../classes/app-i18n/dates';
 import { LabelsCell } from './labels-cell';
+import { MapFlags } from './MapFlags';
 import { MapPicture } from './MapPicture';
 import type { MapItemHandlers } from './MapRow';
 import {
-  PictureFrame,
   PictureLink,
+  QuietAction,
   Thumbnail,
   ThumbnailDetails,
   ThumbnailFacts,
@@ -41,7 +39,8 @@ import {
   ThumbnailText,
   ThumbnailTitle,
 } from './grid.styled';
-import { SelectCheckbox, StarIcon } from './styled';
+import { SelectCheckbox } from './styled';
+import { StarIcon } from './StarIcon';
 
 interface MapThumbnailProps extends MapItemHandlers {
   map: MapInfo;
@@ -72,7 +71,7 @@ const MapThumbnailComponent = ({
     <li>
       <Thumbnail selected={selected}>
         {/* The same link as the title, which is the one for the keyboard and the screen readers. */}
-        <PictureLink href={href} tabIndex={-1} aria-hidden>
+        <PictureLink underline="none" href={href} tabIndex={-1} aria-hidden>
           <MapPicture map={map} />
         </PictureLink>
         <ThumbnailSelect shown={selected}>
@@ -96,25 +95,7 @@ const MapThumbnailComponent = ({
               {map.title}
             </ThumbnailTitle>
             <ThumbnailFacts>
-              {map.role !== 'owner' && (
-                <Tooltip
-                  arrow={true}
-                  title={intl.formatMessage({
-                    id: 'maps.nav-shared',
-                    defaultMessage: 'Shared with me',
-                  })}
-                >
-                  <PeopleOutlinedIcon />
-                </Tooltip>
-              )}
-              {map.public && (
-                <Tooltip
-                  arrow={true}
-                  title={intl.formatMessage({ id: 'maps.nav-public', defaultMessage: 'Public' })}
-                >
-                  <PublicOutlinedIcon />
-                </Tooltip>
-              )}
+              <MapFlags map={map} />
               <Tooltip
                 arrow={true}
                 title={intl.formatMessage(
@@ -129,16 +110,18 @@ const MapThumbnailComponent = ({
               </Tooltip>
             </ThumbnailFacts>
           </ThumbnailText>
-          <Tooltip arrow={true} title={starred}>
-            <IconButton
-              size="small"
-              aria-label={starred}
-              aria-pressed={map.starred}
-              onClick={() => onStar(map.id, !map.starred)}
-            >
-              <StarIcon starred={map.starred} />
-            </IconButton>
-          </Tooltip>
+          <QuietAction shown={map.starred}>
+            <Tooltip arrow={true} title={starred}>
+              <IconButton
+                size="small"
+                aria-label={starred}
+                aria-pressed={map.starred}
+                onClick={() => onStar(map.id, !map.starred)}
+              >
+                <StarIcon starred={map.starred} />
+              </IconButton>
+            </Tooltip>
+          </QuietAction>
           <Tooltip arrow={true} title={moreActions}>
             <IconButton
               size="small"
@@ -160,17 +143,3 @@ const MapThumbnailComponent = ({
 };
 
 export const MapThumbnail = memo(MapThumbnailComponent);
-
-export const ThumbnailSkeleton = (): React.ReactElement => (
-  <li>
-    <Thumbnail>
-      <PictureFrame />
-      <ThumbnailDetails>
-        <ThumbnailText>
-          <Skeleton width="70%" />
-          <Skeleton width="40%" />
-        </ThumbnailText>
-      </ThumbnailDetails>
-    </Thumbnail>
-  </li>
-);

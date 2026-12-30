@@ -3571,6 +3571,12 @@
       "value": "title"
     }
   ],
+  "maps.sort-by": [
+    {
+      "type": 0,
+      "value": "Ordenar por"
+    }
+  ],
   "maps.sorted-ascending": [
     {
       "type": 0,

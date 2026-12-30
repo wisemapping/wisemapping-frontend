@@ -3583,6 +3583,12 @@
       "value": " auswählen"
     }
   ],
+  "maps.sort-by": [
+    {
+      "type": 0,
+      "value": "Sortieren nach"
+    }
+  ],
   "maps.sorted-ascending": [
     {
       "type": 0,

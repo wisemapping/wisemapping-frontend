@@ -22,11 +22,12 @@ import Skeleton from '@mui/material/Skeleton';
 import TableContainer from '@mui/material/TableContainer';
 import Toolbar from '@mui/material/Toolbar';
 import { alpha, styled } from '@mui/material/styles';
+import { listWidth } from './shared.styled';
 
 // The loading placeholder of the map page (see MapsListSkeleton).
 
 export const DrawerSkeleton = styled(Skeleton)(({ theme }) => ({
-  backgroundColor: alpha(theme.palette.common.white, 0.2),
+  backgroundColor: alpha(theme.palette.common.black, 0.08),
   ...theme.applyStyles('dark', {
     backgroundColor: alpha(theme.palette.common.white, 0.11),
   }),
@@ -45,14 +46,11 @@ export const LoadingContainer = styled('div')(({ theme }) => ({
 export const LoadingDrawer = styled('div')(({ theme }) => ({
   width: 240,
   flexShrink: 0,
-  background: theme.palette.primary.main,
+  background: theme.palette.background.paper,
   borderRight: `1px solid ${theme.palette.divider}`,
   display: 'flex',
   flexDirection: 'column',
   padding: theme.spacing(2),
-  ...theme.applyStyles('dark', {
-    background: theme.palette.grey[900],
-  }),
 }));
 export const LoadingDrawerFooter = styled('div')(({ theme }) => ({
   marginTop: 'auto',
@@ -84,9 +82,7 @@ export const LoadingSearchToolbar = styled(Toolbar)(({ theme }) => ({
   display: 'flex',
   alignItems: 'center',
   justifyContent: 'space-between',
-  padding: 0,
-  paddingTop: '30px',
-  paddingBottom: '30px',
+  '&&': { padding: theme.spacing(3, 0) },
   margin: 0,
   boxShadow: 'none',
   backgroundColor: theme.palette.background.default,
@@ -99,7 +95,6 @@ export const LoadingToolbarCenter = styled('div')({
 });
 export const LoadingToolbarLeft = styled('div')({
   flex: '1 1 0',
-  paddingLeft: '23px',
   minWidth: 0,
 });
 export const LoadingToolbarRight = styled('div')({
@@ -125,16 +120,13 @@ export const SkeletonText = styled(SkeletonBlock)({
 
 /** The table's card, as wide as the maps list it stands for. */
 export const LoadingListPaper = styled(Paper)(({ theme }) => ({
+  ...listWidth(theme),
   backgroundColor: 'transparent',
-  marginTop: '30px',
-  marginLeft: '96px',
-  marginRight: '96px',
-  marginBottom: theme.spacing(2),
 }));
 
 export const LoadingTableContainer = styled(TableContainer)(({ theme }) => ({
-  backgroundColor: theme.palette.background.default,
-  border: '1px solid rgba(128, 128, 128, 0.2)',
-  borderRadius: '12px',
+  backgroundColor: theme.palette.background.paper,
+  border: `1px solid ${theme.palette.divider}`,
+  borderRadius: 14,
   overflow: 'hidden',
 }));

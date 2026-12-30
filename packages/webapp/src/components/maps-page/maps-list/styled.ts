@@ -16,6 +16,8 @@
  *   limitations under the License.
  */
 
+import Avatar from '@mui/material/Avatar';
+import Button from '@mui/material/Button';
 import Checkbox from '@mui/material/Checkbox';
 import InputBase from '@mui/material/InputBase';
 import Link from '@mui/material/Link';
@@ -24,11 +26,12 @@ import Table from '@mui/material/Table';
 import TableCell from '@mui/material/TableCell';
 import TableContainer from '@mui/material/TableContainer';
 import TablePagination from '@mui/material/TablePagination';
+import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
 import Toolbar from '@mui/material/Toolbar';
 import Typography from '@mui/material/Typography';
-import StarRateRoundedIcon from '@mui/icons-material/StarRateRounded';
 import { alpha, styled } from '@mui/material/styles';
-import { BodyCell, CompactCardHeader, MapCardRoot } from './shared.styled';
+import { BodyCell, CompactCardHeader, listWidth, MapCardRoot } from './shared.styled';
+import { tintOf } from './tintOf';
 
 export { BodyCell, CompactCardHeader, MapCardRoot };
 
@@ -38,10 +41,6 @@ export { BodyCell, CompactCardHeader, MapCardRoot };
  * query (see `narrowScreen` in index.tsx).
  */
 
-/** The border of the list's frame and of the pagination: a grey that reads on both modes. */
-const FRAME_BORDER = 'rgba(128, 128, 128, 0.2)';
-const PAGINATION_BORDER = 'rgba(128, 128, 128, 0.15)';
-
 // ---------------------------------------------------------------- The list and its toolbar
 
 export const ListRoot = styled('div')({
@@ -49,39 +48,67 @@ export const ListRoot = styled('div')({
 });
 
 export const ListPaper = styled(Paper)(({ theme }) => ({
-  marginTop: '30px',
-  marginBottom: theme.spacing(2),
+  ...listWidth(theme),
   backgroundColor: 'transparent',
-  marginLeft: theme.spacing(12),
-  marginRight: theme.spacing(12),
+}));
+
+/** The title and the actions, the search, and how the maps are shown. On a phone the search has its own row. */
+export const ListToolbar = styled(Toolbar)(({ theme }) => ({
+  display: 'flex',
+  flexWrap: 'wrap',
+  alignItems: 'center',
+  justifyContent: 'space-between',
+  gap: theme.spacing(1.5, 2),
+  '&&': { padding: theme.spacing(3, 0, 2) },
+  boxShadow: 'none',
+  backgroundColor: theme.palette.background.default,
+  // At hand while the maps scroll, below the app bar. A phone has no height for it.
+  [theme.breakpoints.up('sm')]: {
+    position: 'sticky',
+    top: 64,
+    zIndex: theme.zIndex.appBar - 1,
+  },
   [theme.breakpoints.down('sm')]: {
-    marginTop: 0,
-    marginLeft: 0,
-    marginRight: 0,
+    '&&': { padding: theme.spacing(2) },
   },
 }));
 
-export const ListToolbar = styled(Toolbar)(({ theme }) => ({
+/** What the maps below are. */
+export const ListTitle = styled('h1')(({ theme }) => ({
   display: 'flex',
   alignItems: 'center',
-  justifyContent: 'space-between',
-  padding: 0,
-  paddingTop: '30px',
-  paddingBottom: '30px',
-  boxShadow: 'none',
-  backgroundColor: 'transparent',
-  [theme.breakpoints.down('sm')]: {
-    paddingTop: theme.spacing(2),
-    paddingBottom: theme.spacing(2),
-    paddingLeft: theme.spacing(1),
-    paddingRight: theme.spacing(1),
-  },
+  gap: theme.spacing(1.25),
+  margin: 0,
+  fontFamily: theme.typography.fontFamily,
+  fontSize: '1.5rem',
+  fontWeight: 700,
+  letterSpacing: '-0.01em',
+  color: theme.palette.text.primary,
+}));
+
+export const ListTitleText = styled('span')({
+  maxWidth: 260,
+  overflow: 'hidden',
+  textOverflow: 'ellipsis',
+  whiteSpace: 'nowrap',
+});
+
+export const ListCount = styled('span')(({ theme }) => ({
+  padding: theme.spacing(0.25, 1.25),
+  borderRadius: 999,
+  backgroundColor: theme.palette.action.selected,
+  color: theme.palette.text.secondary,
+  fontSize: '0.8rem',
+  fontWeight: 600,
+  letterSpacing: 0,
 }));
 
 /** The bulk actions: on narrow screens the buttons show their icon only. */
 export const ToolbarActions = styled('div')(({ theme }) => ({
-  flex: '1 1 0',
-  minWidth: 0,
+  display: 'flex',
+  alignItems: 'center',
+  gap: theme.spacing(1),
+  flex: '1 0 auto',
   '& .MuiButton-root': {
     [theme.breakpoints.down('sm')]: {
       minWidth: 'auto',
@@ -99,59 +126,75 @@ export const ToolbarActions = styled('div')(({ theme }) => ({
 }));
 
 export const SearchContainer = styled('div')(({ theme }) => ({
-  flex: '1 1 0',
-  display: 'flex',
-  justifyContent: 'center',
-  minWidth: 0,
+  flex: '4 1 180px',
+  maxWidth: 340,
   [theme.breakpoints.down('sm')]: {
-    display: 'none',
+    order: 1,
+    flex: '1 0 100%',
+    maxWidth: 'none',
   },
 }));
-
-export const SearchBox = styled('div')(({ theme }) => ({
-  borderRadius: 9,
-  backgroundColor: alpha(theme.palette.common.white, 0.15),
-  '&:hover': {
-    backgroundColor: alpha(theme.palette.common.white, 0.25),
-  },
-  margin: '10px 0px',
-  width: 'auto',
-}));
-
-export const SearchIconWrapper = styled('div')({
-  padding: '6px 0 0 5px',
-  height: '100%',
-  position: 'absolute',
-  pointerEvents: 'none',
-  alignItems: 'center',
-  justifyContent: 'center',
-});
 
 export const SearchInput = styled(InputBase)(({ theme }) => ({
-  color: 'inherit',
-  '& .MuiInputBase-input': {
-    border: `1px solid ${theme.palette.primary.main}`,
-    borderRadius: theme.shape.borderRadius,
-    paddingLeft: `calc(1em + ${theme.spacing(4)})`,
-    transition: theme.transitions.create('width'),
-    width: '100%',
-    [theme.breakpoints.up('sm')]: {
-      width: '24ch',
-      '&:focus': {
-        width: '39ch',
-      },
-    },
+  width: '100%',
+  height: 40,
+  padding: theme.spacing(0, 1.5),
+  gap: theme.spacing(1),
+  color: theme.palette.text.primary,
+  backgroundColor: theme.palette.background.paper,
+  border: `1px solid ${theme.palette.divider}`,
+  borderRadius: 10,
+  transition: theme.transitions.create(['border-color', 'box-shadow'], {
+    duration: theme.transitions.duration.shorter,
+  }),
+  '& .MuiSvgIcon-root': {
+    color: theme.palette.text.secondary,
+  },
+  '&.Mui-focused': {
+    borderColor: theme.palette.primary.main,
+    boxShadow: `0 0 0 3px ${alpha(theme.palette.primary.main, 0.2)}`,
   },
 }));
 
 export const ToolbarEnd = styled('div')({
-  flex: '1 1 0',
-  minWidth: 0,
+  flex: '1 0 auto',
   display: 'flex',
   alignItems: 'center',
   justifyContent: 'flex-end',
   gap: '12px',
 });
+
+/** On a tablet and on a phone only its icon fits. */
+export const SortButton = styled(Button)(({ theme }) => ({
+  minWidth: 'auto',
+  padding: theme.spacing(0.75, 1.25),
+  color: theme.palette.text.secondary,
+  fontSize: '0.875rem',
+  [theme.breakpoints.down('lg')]: {
+    '& .button-text': { display: 'none' },
+    '& .MuiButton-startIcon': { margin: 0 },
+  },
+}));
+
+/** Typed as ToggleButtonGroup: styled() would drop the type of what it chooses. */
+export const SwitchGroup = styled(ToggleButtonGroup)(({ theme }) => ({
+  padding: 3,
+  gap: 2,
+  borderRadius: 10,
+  backgroundColor: theme.palette.action.hover,
+  '& .MuiToggleButton-root': {
+    border: 0,
+    margin: 0,
+    padding: theme.spacing(0.75, 1.25),
+    borderRadius: 8,
+    color: theme.palette.text.secondary,
+    '&.Mui-selected, &.Mui-selected:hover': {
+      color: theme.palette.primary.main,
+      backgroundColor: theme.palette.background.paper,
+      boxShadow: theme.shadows[1],
+    },
+  },
+})) as typeof ToggleButtonGroup;
 
 export const PaginationDesktop = styled('div')({
   display: 'block',
@@ -173,14 +216,12 @@ export const ListPagination = styled(TablePagination)(({ theme }) => ({
   width: 'auto',
   display: 'inline-flex',
   backgroundColor: 'transparent',
-  border: `1px solid ${PAGINATION_BORDER}`,
-  borderRadius: '8px',
+  color: theme.palette.text.secondary,
   padding: 0,
   margin: 0,
   '& .MuiTablePagination-toolbar': {
     minHeight: '40px',
-    paddingLeft: '22px',
-    paddingRight: theme.spacing(1.5),
+    padding: 0,
     minWidth: 'auto',
     backgroundColor: 'transparent',
   },
@@ -193,21 +234,17 @@ export const ListPagination = styled(TablePagination)(({ theme }) => ({
   '& .MuiTablePagination-displayedRows': {
     margin: 0,
   },
-  [theme.breakpoints.down('sm')]: {
-    width: '50%',
-    overflow: 'hidden',
-    marginRight: 0,
-  },
 })) as typeof TablePagination;
 
 export const ListTableContainer = styled(TableContainer)(({ theme }) => ({
-  backgroundColor: theme.palette.background.default,
-  border: `1px solid ${FRAME_BORDER}`,
-  borderRadius: '12px',
+  backgroundColor: theme.palette.background.paper,
+  border: `1px solid ${theme.palette.divider}`,
+  borderRadius: 14,
   overflow: 'hidden',
   [theme.breakpoints.down('sm')]: {
     border: 'none',
     borderRadius: 0,
+    backgroundColor: 'transparent',
   },
 }));
 
@@ -215,30 +252,61 @@ export const ListTableContainer = styled(TableContainer)(({ theme }) => ({
 
 export const ListTable = styled(Table)(({ theme }) => ({
   minWidth: 750,
-  backgroundColor: theme.palette.background.default,
+  backgroundColor: theme.palette.background.paper,
   '& tbody tr': {
     background: 'transparent',
     borderBottom: `1px solid ${theme.palette.divider}`,
+    '&:last-of-type td': {
+      borderBottom: 0,
+    },
     '&:hover': {
-      backgroundColor: alpha(theme.palette.action.hover, 0.04),
-      ...theme.applyStyles('dark', {
-        backgroundColor: alpha(theme.palette.action.hover, 0.08),
-      }),
+      backgroundColor: theme.palette.action.hover,
+    },
+    '&.Mui-selected, &.Mui-selected:hover': {
+      backgroundColor: alpha(theme.palette.primary.main, 0.12),
     },
   },
 }));
 
 export const HeaderCell = styled(TableCell)(({ theme }) => ({
-  background: theme.palette.background.default,
-  fontWeight: 'bold',
+  background: theme.palette.background.paper,
+  fontWeight: 600,
   color: theme.palette.text.secondary,
   borderBottom: `1px solid ${theme.palette.divider}`,
   borderTop: 0,
   borderLeft: 0,
   borderRight: 0,
-  fontSize: '0.96rem',
+  fontSize: '0.85rem',
   fontFamily: theme.typography.fontFamily,
-  padding: theme.spacing(1, 1.5),
+  padding: theme.spacing(1.25, 1.5),
+}));
+
+export const NameCell = styled('div')(({ theme }) => ({
+  display: 'flex',
+  alignItems: 'center',
+  gap: theme.spacing(1.5),
+  '& > .MuiSvgIcon-root': {
+    fontSize: '1.1rem',
+    color: theme.palette.text.secondary,
+  },
+}));
+
+export const CreatorCell = styled('div')(({ theme }) => ({
+  display: 'flex',
+  alignItems: 'center',
+  gap: theme.spacing(1),
+  maxWidth: 180,
+}));
+
+export const CreatorAvatar = styled(Avatar, {
+  shouldForwardProp: (prop) => prop !== 'seed',
+})<{ seed: string }>(({ theme, seed }) => ({
+  width: 26,
+  height: 26,
+  fontSize: '0.8rem',
+  fontWeight: 600,
+  color: theme.palette.avatar.text,
+  backgroundColor: tintOf(theme, seed),
 }));
 
 export const LabelsBodyCell = styled(BodyCell)({
@@ -262,19 +330,17 @@ export const VisuallyHidden = styled('span')({
   width: 1,
 });
 
-/** The row and "select all" checkboxes: greyed, not in the brand colour. */
+/** The row and "select all" checkboxes: greyed until they are checked. */
 export const SelectCheckbox = styled(Checkbox)(({ theme }) => ({
   color: theme.palette.action.disabled,
   '&.Mui-checked, &.MuiCheckbox-indeterminate': {
-    color: theme.palette.action.active,
-    ...theme.applyStyles('dark', {
-      color: alpha(theme.palette.common.white, 0.7),
-    }),
+    color: theme.palette.primary.main,
   },
 }));
 
 export const TitleLink = styled(Link)(({ theme }) => ({
   fontSize: '0.96rem',
+  fontWeight: 600,
   fontFamily: theme.typography.fontFamily,
 }));
 
@@ -283,25 +349,13 @@ export const CellText = styled(Typography)(({ theme }) => ({
   fontFamily: theme.typography.fontFamily,
 }));
 
-/**
- * The star of a map. `&&`: the theme's IconButton gives its icons `color: inherit` through a
- * descendant selector, which a single class would lose to.
- */
-export const StarIcon = styled(StarRateRoundedIcon, {
-  shouldForwardProp: (prop) => prop !== 'starred',
-})<{ starred: boolean }>(({ starred }) => ({
-  '&&': {
-    color: starred ? 'yellow' : 'gray',
-  },
-}));
-
 // ---------------------------------------------------------------- The cards (narrow screens)
 
 export const CardTitle = styled(Typography)(({ theme }) => ({
-  maxWidth: '70vw',
   fontSize: '0.875rem',
   fontFamily: theme.typography.fontFamily,
-  color: theme.palette.text.secondary,
+  fontWeight: 600,
+  color: theme.palette.text.primary,
 }));
 
 // ---------------------------------------------------------------- Loading placeholders

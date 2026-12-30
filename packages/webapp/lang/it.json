@@ -1963,5 +1963,8 @@
   },
   "maps.view-grid": {
     "defaultMessage": "Miniature"
+  },
+  "maps.sort-by": {
+    "defaultMessage": "Ordina per"
   }
 }

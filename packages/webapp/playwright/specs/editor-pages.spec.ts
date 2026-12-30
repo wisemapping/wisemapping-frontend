@@ -178,3 +178,12 @@ test.describe('Copy link to node', () => {
     expect(new URL(link).pathname + new URL(link).search).toBe(`${MAP}/edit?node=1`);
   });
 });
+
+test('the help is in the app bar, and starts the tour again', async ({ app, page }) => {
+  await page.goto('/c/maps/1/edit');
+  await app.waitForEditor();
+  await page.getByTestId('app-bar-help-button').click();
+  await expect(page.getByRole('menuitem', { name: 'Video tutorial' })).toBeVisible();
+  await page.getByRole('menuitem', { name: 'Take the tour' }).click();
+  await expect(page.locator('.driver-popover')).toBeVisible();
+});

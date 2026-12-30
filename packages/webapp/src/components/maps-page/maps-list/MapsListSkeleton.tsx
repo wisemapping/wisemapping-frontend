@@ -22,6 +22,14 @@ import Table from '@mui/material/Table';
 import TableBody from '@mui/material/TableBody';
 import TableRow from '@mui/material/TableRow';
 import Toolbar from '@mui/material/Toolbar';
+import {
+  MapsGrid,
+  PictureFrame,
+  SmallPicture,
+  Thumbnail,
+  ThumbnailDetails,
+  ThumbnailText,
+} from './grid.styled';
 import { BodyCell, CompactCardHeader, MapCardRoot } from './shared.styled';
 import {
   DrawerSkeleton,
@@ -43,6 +51,8 @@ import {
   SkeletonButton,
   SkeletonText,
 } from './skeleton.styled';
+import { PicturePlaceholder } from './PicturePlaceholder';
+import { useMapsView } from './useMapsView';
 
 export const TableRowSkeleton: React.FC = () => {
   return (
@@ -51,7 +61,14 @@ export const TableRowSkeleton: React.FC = () => {
         <SkeletonBlock animation="wave" variant="rounded" width={18} height={18} />
       </BodyCell>
       <BodyCell>
-        <SkeletonText animation="wave" variant="text" width="60%" />
+        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
+          <SmallPicture>
+            <PictureFrame>
+              <PicturePlaceholder />
+            </PictureFrame>
+          </SmallPicture>
+          <SkeletonText animation="wave" variant="text" width="50%" />
+        </Box>
       </BodyCell>
       <BodyCell>
         <SkeletonText animation="wave" variant="text" width="40%" />
@@ -76,7 +93,13 @@ export const CardSkeleton: React.FC = () => {
   return (
     <MapCardRoot>
       <CompactCardHeader
-        avatar={<SkeletonBlock animation="wave" variant="circular" width={24} height={24} />}
+        avatar={
+          <SmallPicture>
+            <PictureFrame>
+              <PicturePlaceholder />
+            </PictureFrame>
+          </SmallPicture>
+        }
         action={<SkeletonBlock animation="wave" variant="circular" width={24} height={24} />}
         title={<SkeletonText animation="wave" variant="text" width="70%" />}
         subheader={<SkeletonText animation="wave" variant="text" width="50%" />}
@@ -97,6 +120,43 @@ export const MapsListSkeleton: React.FC<{ rowsPerPage: number }> = ({ rowsPerPag
         />
       ))}
     </>
+  );
+};
+
+export const MapsGridSkeleton = (props: { 'data-testid'?: string }): React.ReactElement => (
+  <MapsGrid {...props} aria-busy="true">
+    {Array.from({ length: 6 }).map((_, index) => (
+      // eslint-disable-next-line @eslint-react/no-array-index-key -- identical placeholders in a fixed-length list that never reorders
+      <li key={index}>
+        <Thumbnail>
+          <PictureFrame>
+            <PicturePlaceholder />
+          </PictureFrame>
+          <ThumbnailDetails>
+            <ThumbnailText>
+              <SkeletonText animation="wave" variant="text" width="70%" />
+              <SkeletonText animation="wave" variant="text" width="40%" />
+            </ThumbnailText>
+          </ThumbnailDetails>
+        </Thumbnail>
+      </li>
+    ))}
+  </MapsGrid>
+);
+
+/** The maps, as they are going to be shown. */
+const LoadingMaps = (): React.ReactElement => {
+  const [view] = useMapsView();
+  return view === 'grid' ? (
+    <MapsGridSkeleton />
+  ) : (
+    <LoadingTableContainer>
+      <Table sx={{ backgroundColor: 'background.paper' }}>
+        <TableBody>
+          <MapsListSkeleton rowsPerPage={10} />
+        </TableBody>
+      </Table>
+    </LoadingTableContainer>
   );
 };
 
@@ -189,22 +249,22 @@ export const MapsPageLoading = (): React.ReactElement => (
         </Toolbar>
       </LoadingAppBar>
 
-      {/* Main content area with skeleton table */}
+      {/* Main content area with the skeleton of the maps */}
       <Box sx={{ width: '100%', marginTop: '80px' }}>
         <LoadingListPaper elevation={0}>
           {/* Search Toolbar Skeleton */}
           <LoadingSearchToolbar variant="dense">
             <LoadingToolbarLeft>
-              {/* Placeholder for action buttons - empty when no selection */}
+              <SkeletonText animation="wave" variant="text" width={160} height={36} />
             </LoadingToolbarLeft>
             <LoadingToolbarCenter>
               {/* Search Input Skeleton - centered; a string: sx multiplies a number radius */}
               <SkeletonButton
                 animation="wave"
                 variant="rectangular"
-                width={240}
-                height={32}
-                sx={{ borderRadius: '9px' }}
+                width={340}
+                height={40}
+                sx={{ borderRadius: '10px' }}
               />
             </LoadingToolbarCenter>
             <LoadingToolbarRight>
@@ -212,13 +272,7 @@ export const MapsPageLoading = (): React.ReactElement => (
             </LoadingToolbarRight>
           </LoadingSearchToolbar>
 
-          <LoadingTableContainer>
-            <Table sx={{ backgroundColor: 'background.default' }}>
-              <TableBody>
-                <MapsListSkeleton rowsPerPage={10} />
-              </TableBody>
-            </Table>
-          </LoadingTableContainer>
+          <LoadingMaps />
         </LoadingListPaper>
       </Box>
     </LoadingMainContent>

@@ -71,7 +71,7 @@ import DrawerNav, { ToolbarButtonInfo } from './drawer-nav';
 import { trackMindmapListAction, trackPageView } from '../../utils/analytics';
 import { ClientContext } from '../../classes/provider/client-context';
 import { SEOHead } from '../seo';
-import { readStorage, writeStorage, removeStorage } from '../../utils/storage';
+import { readStorage, writeStorage } from '../../utils/storage';
 import { isTourPending, markTourDone, requestTours } from '../../classes/guided-tour';
 import MapsTour from './maps-tour';
 
@@ -104,7 +104,10 @@ const MapsPage = (): ReactElement => {
   const [labelToDelete, setLabelToDelete] = React.useState<number>();
   const [mobileDrawerOpen, setMobileDrawerOpen] = React.useState(false);
   const [desktopDrawerOpen, setDesktopDrawerOpen] = React.useState(
-    () => readStorage('desktopDrawerOpen') === 'true',
+    // Until it is chosen, open where there is room for it.
+    () =>
+      (readStorage('desktopDrawerOpen') ??
+        String(window.matchMedia?.('(min-width: 1200px)').matches)) === 'true',
   );
 
   // Get theme-appropriate icon color - match text color
@@ -117,8 +120,7 @@ const MapsPage = (): ReactElement => {
   };
 
   const handleDesktopDrawerToggle = () => {
-    if (!desktopDrawerOpen) writeStorage('desktopDrawerOpen', 'true');
-    else removeStorage('desktopDrawerOpen');
+    writeStorage('desktopDrawerOpen', String(!desktopDrawerOpen));
     setDesktopDrawerOpen(!desktopDrawerOpen);
   };
 
@@ -260,6 +262,17 @@ const MapsPage = (): ReactElement => {
     }),
   );
 
+  const listTitle =
+    filter.type === 'all'
+      ? intl.formatMessage({ id: 'maps-tour.list.title', defaultMessage: 'Your maps' })
+      : (filterButtons.find(
+          (entry) =>
+            entry.filter.type === filter.type &&
+            (!('label' in entry.filter) ||
+              !('label' in filter) ||
+              entry.filter.label.id === filter.label.id),
+        )?.label ?? '');
+
   const drawerItemsList = (
     <DrawerNav
       account={account}
@@ -358,6 +371,29 @@ const MapsPage = (): ReactElement => {
 
             <Tooltip
               arrow={true}
+              title={intl.formatMessage({
+                id: 'maps.import-desc',
+                defaultMessage: 'Import from other tools',
+              })}
+            >
+              <ToolbarButton
+                color="primary"
+                size="medium"
+                variant="outlined"
+                type="button"
+                disableElevation={true}
+                startIcon={<CloudUploadTwoTone />}
+                data-testid="import"
+                onClick={() => setActiveDialog('import')}
+              >
+                <span className="message">
+                  <FormattedMessage id="action.import" defaultMessage="Import" />
+                </span>
+              </ToolbarButton>
+            </Tooltip>
+
+            <Tooltip
+              arrow={true}
               title={
                 COPILOT_AVAILABLE
                   ? intl.formatMessage({
@@ -388,29 +424,6 @@ const MapsPage = (): ReactElement => {
                   </span>
                 </ToolbarButton>
               </CopilotButtonWrapper>
-            </Tooltip>
-
-            <Tooltip
-              arrow={true}
-              title={intl.formatMessage({
-                id: 'maps.import-desc',
-                defaultMessage: 'Import from other tools',
-              })}
-            >
-              <ToolbarButton
-                color="primary"
-                size="medium"
-                variant="outlined"
-                type="button"
-                disableElevation={true}
-                startIcon={<CloudUploadTwoTone />}
-                data-testid="import"
-                onClick={() => setActiveDialog('import')}
-              >
-                <span className="message">
-                  <FormattedMessage id="action.import" defaultMessage="Import" />
-                </span>
-              </ToolbarButton>
             </Tooltip>
             <ActionDispatcher
               action={activeDialog}
@@ -480,7 +493,7 @@ const MapsPage = (): ReactElement => {
             aria-label={intl.formatMessage({ id: 'common.maps-list', defaultMessage: 'Maps list' })}
             data-testid="maps-list-section"
           >
-            <MapsList filter={filter} />
+            <MapsList filter={filter} title={listTitle} />
           </section>
         </PageContent>
 

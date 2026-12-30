@@ -1138,5 +1138,8 @@
   },
   "link.map-preview": {
     "defaultMessage": "लिंक किए गए माइंड मैप का पूर्वावलोकन"
+  },
+  "appbar.tooltip-help": {
+    "defaultMessage": "सहायता"
   }
 }

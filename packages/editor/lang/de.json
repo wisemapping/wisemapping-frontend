@@ -1138,5 +1138,8 @@
   },
   "link.map-preview": {
     "defaultMessage": "Vorschau der verlinkten Mindmap"
+  },
+  "appbar.tooltip-help": {
+    "defaultMessage": "Hilfe"
   }
 }

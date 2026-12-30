@@ -1963,5 +1963,8 @@
   },
   "maps.view-grid": {
     "defaultMessage": "Мініатюри"
+  },
+  "maps.sort-by": {
+    "defaultMessage": "Сортувати за"
   }
 }

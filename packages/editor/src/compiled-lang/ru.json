@@ -65,6 +65,12 @@
       "value": "Экспорт"
     }
   ],
+  "appbar.tooltip-help": [
+    {
+      "type": 0,
+      "value": "Справка"
+    }
+  ],
   "appbar.tooltip-history": [
     {
       "type": 0,

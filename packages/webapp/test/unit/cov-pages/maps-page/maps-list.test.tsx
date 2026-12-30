@@ -163,6 +163,10 @@ const setNarrowScreen = (narrow: boolean): void => {
 afterEach(() => setNarrowScreen(false));
 
 describe('MapsList', () => {
+  // The thumbnails are what is shown until the list is chosen.
+  beforeEach(() => localStorage.setItem('mapsView', 'list'));
+  afterEach(() => localStorage.removeItem('mapsView'));
+
   test('lists the maps from the client, latest modification first', async () => {
     const { client } = renderList();
 
@@ -453,7 +457,7 @@ describe('MapsList', () => {
     await screen.findAllByText('Alpha plan');
 
     const star = within(rowFor('Gamma ideas'))
-      .getByTestId('StarRateRoundedIcon')
+      .getByTestId('StarBorderRoundedIcon')
       .closest('button') as HTMLElement;
     fireEvent.click(star);
 
@@ -479,7 +483,7 @@ describe('MapsList', () => {
     await screen.findAllByText('Alpha plan');
 
     // The first card is the latest map.
-    const cardStar = defined(screen.getAllByTestId('StarRateRoundedIcon')[0]).closest(
+    const cardStar = defined(screen.getAllByTestId('StarBorderRoundedIcon')[0]).closest(
       'button',
     ) as HTMLElement;
     fireEvent.click(cardStar);

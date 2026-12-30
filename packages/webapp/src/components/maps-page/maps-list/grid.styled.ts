@@ -18,18 +18,20 @@
 
 import Card from '@mui/material/Card';
 import Link from '@mui/material/Link';
-import { styled } from '@mui/material/styles';
-import { MAP_PICTURE_SIZE } from '../../../classes/map-picture';
+import { alpha, keyframes, styled } from '@mui/material/styles';
+import { tintOf } from './tintOf';
 
 /** The maps as thumbnails: as many in a row as fit, one on a phone. */
 export const MapsGrid = styled('ul')(({ theme }) => ({
   display: 'grid',
-  gridTemplateColumns: 'repeat(auto-fill, minmax(min(240px, 100%), 1fr))',
-  gap: theme.spacing(2),
+  gridTemplateColumns: 'repeat(auto-fill, minmax(min(250px, 100%), 1fr))',
+  gap: theme.spacing(3),
   margin: 0,
-  padding: 0,
+  // Room for a card that rises, below the toolbar that stays.
+  padding: theme.spacing(1, 0, 0),
   listStyle: 'none',
   [theme.breakpoints.down('sm')]: {
+    gap: theme.spacing(2),
     padding: theme.spacing(0, 2),
   },
 }));
@@ -39,10 +41,24 @@ export const Thumbnail = styled(Card, {
 })<{ selected?: boolean }>(({ theme, selected }) => ({
   position: 'relative',
   height: '100%',
-  boxShadow: 'none',
+  display: 'flex',
+  flexDirection: 'column',
+  borderRadius: 14,
+  backgroundImage: 'none',
   border: `1px solid ${selected ? theme.palette.primary.main : theme.palette.divider}`,
-  '&:hover': {
-    borderColor: theme.palette.primary.main,
+  boxShadow: selected ? `0 0 0 2px ${theme.palette.primary.main}` : theme.shadows[0],
+  transition: theme.transitions.create(['box-shadow', 'transform'], {
+    duration: theme.transitions.duration.shorter,
+  }),
+  '@media (hover: hover)': {
+    '&:hover': {
+      transform: 'translateY(-3px)',
+      ...(!selected && { boxShadow: theme.shadows[6] }),
+    },
+  },
+  '@media (prefers-reduced-motion: reduce)': {
+    transition: 'none',
+    '&:hover': { transform: 'none' },
   },
 }));
 
@@ -51,10 +67,12 @@ export const ThumbnailSelect = styled('div', {
   shouldForwardProp: (prop) => prop !== 'shown',
 })<{ shown: boolean }>(({ theme, shown }) => ({
   position: 'absolute',
+  zIndex: 1,
   top: theme.spacing(1),
   left: theme.spacing(1),
-  borderRadius: theme.shape.borderRadius,
+  borderRadius: 8,
   backgroundColor: theme.palette.background.paper,
+  boxShadow: theme.shadows[1],
   opacity: shown ? 1 : 0,
   'li:hover &, &:focus-within': {
     opacity: 1,
@@ -70,16 +88,41 @@ export const PictureLink = styled(Link)({
 });
 
 export const PictureFrame = styled('div')(({ theme }) => ({
-  aspectRatio: `${MAP_PICTURE_SIZE.width} / ${MAP_PICTURE_SIZE.height}`,
+  // The one of MAP_PICTURE_SIZE.
+  aspectRatio: '2 / 1',
   display: 'grid',
   placeItems: 'center',
   overflow: 'hidden',
+  fontSize: '3rem',
   borderBottom: `1px solid ${theme.palette.divider}`,
   backgroundColor: theme.palette.action.hover,
-  color: theme.palette.text.secondary,
-  fontSize: '2.75rem',
+}));
+
+/** In place of the picture of a map that has none: always the same colour for the same map. */
+export const PictureCover = styled('div', {
+  shouldForwardProp: (prop) => prop !== 'seed',
+})<{ seed: string }>(({ theme, seed }) => ({
+  display: 'grid',
+  placeItems: 'center',
+  width: '100%',
+  height: '100%',
+  background: `linear-gradient(135deg, ${alpha(tintOf(theme, seed), 0.65)}, ${tintOf(theme, seed)})`,
+  color: theme.palette.avatar.text,
   fontWeight: 700,
   userSelect: 'none',
+}));
+
+/** The picture beside the name of the map, in the list. */
+export const SmallPicture = styled('div')(({ theme }) => ({
+  flexShrink: 0,
+  width: 88,
+  overflow: 'hidden',
+  borderRadius: 8,
+  border: `1px solid ${theme.palette.divider}`,
+  '&& > *': {
+    borderBottom: 0,
+    fontSize: '1.25rem',
+  },
 }));
 
 export const PictureImage = styled('img')({
@@ -91,7 +134,10 @@ export const PictureImage = styled('img')({
 export const ThumbnailDetails = styled('div')(({ theme }) => ({
   display: 'flex',
   alignItems: 'flex-start',
-  padding: theme.spacing(1, 0.5, 1, 1.5),
+  padding: theme.spacing(1.5, 0.75, 1.25, 2),
+  '& button': {
+    zIndex: 1,
+  },
 }));
 
 export const ThumbnailText = styled('div')({
@@ -104,7 +150,14 @@ export const ThumbnailTitle = styled(Link)(({ theme }) => ({
   overflow: 'hidden',
   textOverflow: 'ellipsis',
   whiteSpace: 'nowrap',
-  fontSize: '0.96rem',
+  fontSize: '1rem',
+  fontWeight: 600,
+  // The whole card opens the map; what does something else is above it.
+  '&::after': {
+    content: '""',
+    position: 'absolute',
+    inset: 0,
+  },
   fontFamily: theme.typography.fontFamily,
 }));
 
@@ -112,13 +165,65 @@ export const ThumbnailFacts = styled('div')(({ theme }) => ({
   display: 'flex',
   alignItems: 'center',
   gap: theme.spacing(0.5),
+  marginTop: theme.spacing(0.25),
   color: theme.palette.text.secondary,
+  // Their tooltips need the pointer.
+  '& > *': {
+    position: 'relative',
+    zIndex: 1,
+  },
   '& .MuiSvgIcon-root': {
     fontSize: '0.9rem',
   },
 }));
 
 export const ThumbnailLabels = styled('div')(({ theme }) => ({
+  display: 'flex',
   overflow: 'hidden',
-  padding: theme.spacing(0, 1.5, 1),
+  gap: theme.spacing(0.75),
+  marginTop: 'auto',
+  padding: theme.spacing(0, 2, 1.75),
+  '& > *': {
+    position: 'relative',
+    zIndex: 1,
+  },
+}));
+
+const pulse = keyframes`
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+`;
+
+export const PlaceholderDrawing = styled('svg')(({ theme }) => ({
+  display: 'block',
+  width: '100%',
+  height: '100%',
+  animation: `${pulse} 1.6s ease-in-out infinite`,
+  '& path': {
+    fill: 'none',
+    stroke: theme.palette.grey[300],
+    ...theme.applyStyles('dark', { stroke: theme.palette.grey[700] }),
+    strokeWidth: 3,
+  },
+  // Opaque under its colour: the lines end behind the topics.
+  '& rect': {
+    fill: theme.palette.grey[400],
+    ...theme.applyStyles('dark', { fill: theme.palette.grey[600] }),
+  },
+  '@media (prefers-reduced-motion: reduce)': {
+    animation: 'none',
+  },
+}));
+
+/** Shown with the pointer or the focus on the card; always when it says something, or for a finger. */
+export const QuietAction = styled('span', {
+  shouldForwardProp: (prop) => prop !== 'shown',
+})<{ shown?: boolean }>(({ shown }) => ({
+  opacity: shown ? 1 : 0,
+  'li:hover &, &:focus-within': {
+    opacity: 1,
+  },
+  '@media (hover: none)': {
+    opacity: 1,
+  },
 }));

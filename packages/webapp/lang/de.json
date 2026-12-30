@@ -1963,5 +1963,8 @@
   },
   "maps.view-grid": {
     "defaultMessage": "Miniaturen"
+  },
+  "maps.sort-by": {
+    "defaultMessage": "Sortieren nach"
   }
 }

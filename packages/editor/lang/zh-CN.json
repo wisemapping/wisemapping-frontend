@@ -1138,5 +1138,8 @@
   },
   "link.map-preview": {
     "defaultMessage": "链接的思维导图预览"
+  },
+  "appbar.tooltip-help": {
+    "defaultMessage": "帮助"
   }
 }

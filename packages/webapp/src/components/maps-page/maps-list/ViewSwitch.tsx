@@ -19,10 +19,10 @@
 import React from 'react';
 import { useIntl } from 'react-intl';
 import ToggleButton from '@mui/material/ToggleButton';
-import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
 import Tooltip from '@mui/material/Tooltip';
 import GridViewIcon from '@mui/icons-material/GridView';
 import ViewListIcon from '@mui/icons-material/ViewList';
+import { SwitchGroup } from './styled';
 import type { MapsView } from './useMapsView';
 
 interface ViewSwitchProps {
@@ -37,7 +37,7 @@ export const ViewSwitch = ({ view, onChange }: ViewSwitchProps): React.ReactElem
   const grid = intl.formatMessage({ id: 'maps.view-grid', defaultMessage: 'Thumbnails' });
 
   return (
-    <ToggleButtonGroup
+    <SwitchGroup
       exclusive
       size="small"
       value={view}
@@ -55,6 +55,6 @@ export const ViewSwitch = ({ view, onChange }: ViewSwitchProps): React.ReactElem
           <GridViewIcon fontSize="small" />
         </Tooltip>
       </ToggleButton>
-    </ToggleButtonGroup>
+    </SwitchGroup>
   );
 };
