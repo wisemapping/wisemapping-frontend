@@ -15,6 +15,7 @@
  *   See the License for the specific language governing permissions and
  *   limitations under the License.
  */
+import { isTextWidth } from '../textWidth';
 import { Point } from '@wisemapping/web2d';
 import { $assert } from '../util/assert';
 import { createDocument } from './XmlDocument';
@@ -290,6 +291,11 @@ class XMLSerializerTango implements XMLMindmapSerializer {
     const connectionColor = topic.getConnectionColor();
     if (connectionColor) {
       parentTopic.setAttribute('connColor', connectionColor);
+    }
+
+    const textWidth = topic.getTextWidth();
+    if (textWidth !== undefined) {
+      parentTopic.setAttribute('textWidth', String(textWidth));
     }
 
     const metadata = topic.getMetadata();
@@ -677,6 +683,12 @@ class XMLSerializerTango implements XMLMindmapSerializer {
     const connColor = domElem.getAttribute('connColor');
     if (connColor) {
       topic.setConnectionColor(connColor);
+    }
+
+    // One that no topic can have is ignored: the topic is as wide as its text.
+    const textWidth = Number.parseInt(domElem.getAttribute('textWidth') ?? '', 10);
+    if (isTextWidth(textWidth)) {
+      topic.setTextWidth(textWidth);
     }
 
     const borderColor = domElem.getAttribute('brColor');

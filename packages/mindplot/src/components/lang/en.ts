@@ -45,6 +45,7 @@ const EN = {
   ENTER_TO_CREATE_SIBLING: 'to create sibling',
   PLUS_TOOLTIP_CREATE_CHILD: 'Create child topic',
   PLUS_TOOLTIP_CREATE_SIBLING: 'Create sibling topic',
+  TOPIC_WIDTH_TOOLTIP: 'Drag to change the width. Double click for automatic width.',
   LINK: 'Link',
   MAP_LINK: 'Mind map',
   NOTE: 'Note',

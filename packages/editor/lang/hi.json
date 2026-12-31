@@ -1150,5 +1150,11 @@
   },
   "touch.sticky-note-tools": {
     "defaultMessage": "स्टिकी नोट"
+  },
+  "unified-styling.automatic-width": {
+    "defaultMessage": "स्वचालित चौड़ाई"
+  },
+  "unified-styling.width": {
+    "defaultMessage": "चौड़ाई"
   }
 }

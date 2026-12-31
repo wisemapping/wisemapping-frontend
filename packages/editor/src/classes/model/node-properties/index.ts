@@ -72,6 +72,8 @@ export type NodeProperties = {
   borderColor: NodeProperty<string | undefined>;
   borderStyle: NodeProperty<StrokeStyle | undefined>;
   shape: NodeProperty<TopicShapeType | undefined>;
+  /** Undefined when all of them are as wide as their text. */
+  textWidth: NodeProperty<number | undefined>;
   connectionStyle: NodeProperty<LineType | undefined>;
   connectionColor: NodeProperty<string | undefined>;
   link: NodeProperty<string | undefined>;
@@ -170,6 +172,15 @@ export const buildNodeProperties = (designer: Designer): NodeProperties => {
         return shape === 'none' ? undefined : shape;
       },
       setValue: (value) => designer.changeShapeType(value),
+    },
+    textWidth: {
+      getValue: () =>
+        designer
+          .getModel()
+          .filterSelectedTopics()
+          .map((topic) => topic.getModel().getTextWidth())
+          .find((width) => width !== undefined),
+      setValue: (value) => designer.changeTextWidth(value),
     },
     connectionStyle: {
       getValue: () => selectedTopic()?.getModel().getConnectionStyle(),

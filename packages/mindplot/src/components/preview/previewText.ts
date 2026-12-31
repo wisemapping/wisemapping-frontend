@@ -93,9 +93,13 @@ const shorten = (line: string): string => {
   return `${kept.trimEnd()}${ELLIPSIS}`;
 };
 
-/** The lines a preview shows of a text. */
-export const previewLines = (text: string): string[] => {
-  const lines = text.split(/\r\n|\r|\n/);
+/**
+ * The lines a preview shows of a text.
+ * @param wrap splits a line in those it takes, when the text has a width
+ */
+export const previewLines = (text: string, wrap?: (line: string) => string[]): string[] => {
+  const written = text.split(/\r\n|\r|\n/);
+  const lines = wrap ? written.flatMap(wrap) : written;
   const shown = lines.slice(0, MAX_LINES).map(shorten);
   const last = shown[MAX_LINES - 1];
   if (lines.length > MAX_LINES && last !== undefined && !last.endsWith(ELLIPSIS)) {

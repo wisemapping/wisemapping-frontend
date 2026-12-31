@@ -46,6 +46,7 @@ export const CONTENT_KEYS = [
   'backgroundColor',
   'connectionStyle',
   'connectionColor',
+  'textWidth',
 ] as const satisfies readonly NodePropKey[];
 
 export type ContentKey = (typeof CONTENT_KEYS)[number];

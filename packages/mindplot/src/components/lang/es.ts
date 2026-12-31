@@ -49,6 +49,7 @@ const ES: LocaleMessages = {
   ENTER_TO_CREATE_SIBLING: 'para crear hermano',
   PLUS_TOOLTIP_CREATE_CHILD: 'Crear tópico hijo',
   PLUS_TOOLTIP_CREATE_SIBLING: 'Crear tópico hermano',
+  TOPIC_WIDTH_TOOLTIP: 'Arrastra para cambiar el ancho. Doble clic para ancho automático.',
   LINK: 'Enlace',
   MAP_LINK: 'Mapa mental',
   NOTE: 'Nota',

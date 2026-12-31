@@ -2305,6 +2305,12 @@
       "value": "トピック"
     }
   ],
+  "unified-styling.automatic-width": [
+    {
+      "type": 0,
+      "value": "自動幅"
+    }
+  ],
   "unified-styling.background-color": [
     {
       "type": 0,
@@ -2357,6 +2363,12 @@
     {
       "type": 0,
       "value": "形状"
+    }
+  ],
+  "unified-styling.width": [
+    {
+      "type": 0,
+      "value": "幅"
     }
   ],
   "view-switch.label": [

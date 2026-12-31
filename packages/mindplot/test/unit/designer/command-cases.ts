@@ -180,6 +180,11 @@ export const CASES: CommandCases = {
   changeBorderStyleToTopic: {
     'to one': (map) => actions(map).changeBorderStyleToTopic(WITH_CENTRAL, 'dashed'),
   },
+  changeTextWidthToTopic: {
+    'to one': (map) => actions(map).changeTextWidthToTopic(WITH_CENTRAL, 120),
+    'to one too narrow': (map) => actions(map).changeTextWidthToTopic(SEVERAL, 3),
+    'to that of its text': (map) => actions(map).changeTextWidthToTopic(SEVERAL, undefined),
+  },
   changeShapeTypeToTopic: {
     'to one': (map) => actions(map).changeShapeTypeToTopic(WITH_CENTRAL, 'elipse'),
     'to that of the theme': (map) => actions(map).changeShapeTypeToTopic(SEVERAL, undefined),

@@ -125,6 +125,11 @@ class TreeStrategy implements LayoutStrategy {
     return [childrenByOrder(parent)];
   }
 
+  /** Every topic is centred under its parent. */
+  widthPerStep(): 1 | 2 {
+    return 2;
+  }
+
   moveSelection(navigator: TopicNavigator, node: Topic, direction: ArrowDirection): boolean {
     switch (direction) {
       case 'UP':

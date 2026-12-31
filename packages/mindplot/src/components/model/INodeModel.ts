@@ -63,6 +63,7 @@ export interface NodeProps {
   backgroundColor?: string;
   connectionStyle?: LineType;
   connectionColor?: string;
+  textWidth?: number;
 }
 
 export type NodePropKey = keyof NodeProps;
@@ -293,6 +294,15 @@ abstract class INodeModel {
 
   getFontSize(): number | undefined {
     return this.getProperty('fontSize');
+  }
+
+  /** The width the text wraps at (see textWidth.ts), or undefined: as wide as its longest line. */
+  setTextWidth(width: number | undefined): void {
+    this.putProperty('textWidth', width);
+  }
+
+  getTextWidth(): number | undefined {
+    return this.getProperty('textWidth');
   }
 
   getBorderColor(): string | undefined {

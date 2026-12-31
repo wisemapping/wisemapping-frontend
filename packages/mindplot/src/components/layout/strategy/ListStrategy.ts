@@ -117,6 +117,11 @@ class ListStrategy implements LayoutStrategy {
     return [childrenByOrder(parent)];
   }
 
+  /** The topics start next to their parent. The central one and the floating ones have none. */
+  widthPerStep(topic: Topic): 1 | 2 {
+    return topic.getParent() ? 1 : 2;
+  }
+
   moveSelection(navigator: TopicNavigator, node: Topic, direction: ArrowDirection): boolean {
     switch (direction) {
       case 'LEFT':

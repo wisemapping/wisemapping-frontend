@@ -71,6 +71,12 @@ const TopicStyleEditorWithActions = (props: {
     [fillColor, onFillColorChange],
   );
 
+  const [textWidth, setTextWidth] = React.useState<number | undefined>(120);
+  const textWidthModel: NodeProperty<number | undefined> = React.useMemo(
+    () => ({ getValue: () => textWidth, setValue: setTextWidth }),
+    [textWidth],
+  );
+
   const borderColorModel: NodeProperty<string | undefined> = React.useMemo(
     () => ({
       getValue: () => borderColor,
@@ -119,6 +125,7 @@ const TopicStyleEditorWithActions = (props: {
     <TopicStyleEditor
       closeModal={props.closeModal}
       shapeModel={shapeModel}
+      textWidthModel={textWidthModel}
       fillColorModel={fillColorModel}
       borderColorModel={borderColorModel}
       borderStyleModel={borderStyleModel}

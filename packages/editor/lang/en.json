@@ -1061,6 +1061,9 @@
   "touch.topic-tools": {
     "defaultMessage": "Topic"
   },
+  "unified-styling.automatic-width": {
+    "defaultMessage": "Automatic width"
+  },
   "unified-styling.background-color": {
     "defaultMessage": "Background Color"
   },
@@ -1087,6 +1090,9 @@
   },
   "unified-styling.tab.shape": {
     "defaultMessage": "Shape"
+  },
+  "unified-styling.width": {
+    "defaultMessage": "Width"
   },
   "view-switch.label": {
     "defaultMessage": "View"

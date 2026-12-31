@@ -1150,5 +1150,11 @@
   },
   "touch.sticky-note-tools": {
     "defaultMessage": "便利贴"
+  },
+  "unified-styling.automatic-width": {
+    "defaultMessage": "自动宽度"
+  },
+  "unified-styling.width": {
+    "defaultMessage": "宽度"
   }
 }
