@@ -390,7 +390,7 @@
     "defaultMessage": "Verbinde Claude, ChatGPT oder jeden Assistenten, der MCP unterstützt, einen offenen Standard, mit dem Assistenten mit anderen Apps arbeiten."
   },
   "maps.ai-dialog.create": {
-    "defaultMessage": "Bitte in eigenen Worten um eine Mindmap, ausgehend von einer Idee, einem Dokument oder einem Gespräch. Sie wird in deinem Konto erstellt, und du machst im Editor weiter."
+    "defaultMessage": "Bitte in eigenen Worten um eine Mindmap, ausgehend von einer Idee, einem Dokument oder einem Gespräch. Die Mindmap wird in deinem Konto erstellt, und du machst im Editor weiter."
   },
   "maps.ai-dialog.update": {
     "defaultMessage": "Dein Assistent kann auch deine vorhandenen Mindmaps finden, Fragen dazu beantworten und sie ändern."
