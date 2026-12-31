@@ -785,6 +785,9 @@
   "task-editor.progress": {
     "defaultMessage": "التقدم"
   },
+  "task-editor.tasks-to-central": {
+    "defaultMessage": "تجميع كل مهام الخريطة حتى الموضوع المركزي"
+  },
   "visualization-toolbar.tooltip-find-in-map": {
     "defaultMessage": "البحث في الخريطة"
   },

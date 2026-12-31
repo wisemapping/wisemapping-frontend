@@ -306,7 +306,7 @@ class RemoteChanges {
     return result;
   }
 
-  /** What applies to the whole map: its layout, theme and background. */
+  /** What applies to the whole map: its layout, theme, background and where its tasks are summed up. */
   private applyMapStyle(live: Mindmap, next: Mindmap): void {
     const designer = this._designer;
     if (live.getLayout() !== next.getLayout()) {
@@ -324,6 +324,8 @@ class RemoteChanges {
     if (live.getTheme() !== next.getTheme()) {
       designer.applyTheme(next.getTheme());
     }
+    // The progress the topics show is brought up to date at the end, as after any other change.
+    live.setTasksToCentral(next.isTasksToCentral());
   }
 
   /** Which topics are to be collapsed: as saved where the editor changed it, else as they are. */

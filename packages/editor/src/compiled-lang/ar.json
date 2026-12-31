@@ -2111,6 +2111,12 @@
       "value": "التقدم"
     }
   ],
+  "task-editor.tasks-to-central": [
+    {
+      "type": 0,
+      "value": "تجميع كل مهام الخريطة حتى الموضوع المركزي"
+    }
+  ],
   "theme-editor.accept": [
     {
       "type": 0,

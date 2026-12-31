@@ -785,6 +785,9 @@
   "task-editor.progress": {
     "defaultMessage": "Прогресс"
   },
+  "task-editor.tasks-to-central": {
+    "defaultMessage": "Суммировать все задачи карты до центральной темы"
+  },
   "visualization-toolbar.tooltip-find-in-map": {
     "defaultMessage": "Поиск на карте"
   },

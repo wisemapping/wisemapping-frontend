@@ -149,6 +149,8 @@ const RARE: Record<string, string> = {
       <link url="javascript:alert(1)"/><note contentType="html"><![CDATA[<b>x</b>]]></note></topic>
     </topic><topic id="7" text="Free" order="3"><link url="C0FFEE00C0FFEE00C0FFEE00C0FFEE00"
       urlType="map"/></topic></map>`,
+  'rare-tasks-to-central': `<map version="tango" tasksToCentral="1"><topic central="true" text="C" id="1">
+    <topic id="2" text="A" order="0"><task progress="50"/></topic></topic></map>`,
   'rare-text-widths': `<map version="tango"><topic central="true" text="C" id="1" textWidth="40">
     <topic id="2" text="Px" order="0" textWidth="120px"/><topic id="3" text="Low" order="1" textWidth="39"/>
     <topic id="4" text="High" order="2" textWidth="1001"/><topic id="5" text="Max" order="3" textWidth="1000"/>

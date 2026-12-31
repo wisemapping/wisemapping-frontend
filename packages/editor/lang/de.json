@@ -785,6 +785,9 @@
   "task-editor.progress": {
     "defaultMessage": "Fortschritt"
   },
+  "task-editor.tasks-to-central": {
+    "defaultMessage": "Alle Aufgaben der Karte bis zum zentralen Thema zusammenfassen"
+  },
   "visualization-toolbar.tooltip-find-in-map": {
     "defaultMessage": "In der Mindmap suchen"
   },

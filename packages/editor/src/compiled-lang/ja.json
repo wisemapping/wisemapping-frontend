@@ -2007,6 +2007,12 @@
       "value": "進捗"
     }
   ],
+  "task-editor.tasks-to-central": [
+    {
+      "type": 0,
+      "value": "マップのすべてのタスクを中心トピックまで集計する"
+    }
+  ],
   "theme-editor.accept": [
     {
       "type": 0,

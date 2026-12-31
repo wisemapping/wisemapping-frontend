@@ -785,6 +785,9 @@
   "task-editor.progress": {
     "defaultMessage": "進捗"
   },
+  "task-editor.tasks-to-central": {
+    "defaultMessage": "マップのすべてのタスクを中心トピックまで集計する"
+  },
   "visualization-toolbar.tooltip-find-in-map": {
     "defaultMessage": "マップ内を検索"
   },

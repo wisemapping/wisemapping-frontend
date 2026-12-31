@@ -914,6 +914,9 @@
   "task-editor.progress": {
     "defaultMessage": "Progress"
   },
+  "task-editor.tasks-to-central": {
+    "defaultMessage": "Sum up all the tasks of the map up to the central topic"
+  },
   "theme-editor.accept": {
     "defaultMessage": "Apply Theme"
   },

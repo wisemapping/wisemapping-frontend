@@ -185,6 +185,10 @@ const EDITS: Record<string, (editor: Harness) => void> = {
     e.designer.changeLayout('list');
     e.designer.addChildTopic(e.topic(0), 'New');
   },
+  'the tasks summed up as far as the central topic': (e) => {
+    actions(e).changeTaskToTopic([2], { progress: 50 });
+    e.designer.setTasksToCentral(true);
+  },
   'another background': (e) =>
     e.designer.setCanvasStyle({
       backgroundColor: '#eeeeee',

@@ -57,6 +57,15 @@ const addTask = async (mapEditor: MapEditor, page: Page, topicId: number) => {
   await expect(percentageOf(mapEditor, topicId)).toHaveText('0%');
 };
 
+/** Has every topic with tasks under it sum them up, as far as the central one. */
+const sumToCentral = async (mapEditor: MapEditor, page: Page) => {
+  await openTaskPanel(mapEditor, CENTRAL);
+  const checkbox = page.getByRole('checkbox', { name: /up to the central topic/ });
+  await checkbox.click();
+  await expect(checkbox).toBeChecked();
+  await closePanel(page);
+};
+
 /** Unselects all and drags the map until `target` is at its bottom edge, above the buttons. */
 const takeToBottomEdge = async (
   mapEditor: MapEditor,
@@ -118,7 +127,11 @@ test.describe('Topic task', () => {
     await expect(page.locator('#textContainer textarea')).toHaveValue('Brainstorming');
   });
 
-  test('gives its parents the average of their tasks', async ({ mapEditor, page }) => {
+  test('gives every parent the average of their tasks, to the central topic, when it is asked', async ({
+    mapEditor,
+    page,
+  }) => {
+    await sumToCentral(mapEditor, page);
     await addTask(mapEditor, page, SHARE);
     await addTask(mapEditor, page, BRAINSTORMING);
     await taskIcon(mapEditor, BRAINSTORMING).click();
@@ -133,7 +146,26 @@ test.describe('Topic task', () => {
     await expect(percentageOf(mapEditor, PRODUCTIVITY)).toHaveText('25%');
   });
 
+  test('is summed up in the parent once it is a task too', async ({ mapEditor, page }) => {
+    await addTask(mapEditor, page, SHARE);
+    await addTask(mapEditor, page, BRAINSTORMING);
+    await taskIcon(mapEditor, BRAINSTORMING).click();
+    await taskIcon(mapEditor, BRAINSTORMING).click();
+    await expect(percentageOf(mapEditor, BRAINSTORMING)).toHaveText('50%');
+    await expect(taskIcon(mapEditor, PRODUCTIVITY)).toHaveCount(0);
+
+    await openTaskPanel(mapEditor, PRODUCTIVITY);
+    const isTask = page.getByRole('switch', { name: 'Task' });
+    await isTask.click();
+    await expect(percentageOf(mapEditor, PRODUCTIVITY)).toHaveText('25%');
+    await expect(taskIcon(mapEditor, CENTRAL)).toHaveCount(0);
+
+    await isTask.click();
+    await expect(taskIcon(mapEditor, PRODUCTIVITY)).toHaveCount(0);
+  });
+
   test('is undone and redone, with its parents', async ({ mapEditor, page }) => {
+    await sumToCentral(mapEditor, page);
     await addTask(mapEditor, page, BRAINSTORMING);
     await taskIcon(mapEditor, BRAINSTORMING).click();
     await expect(percentageOf(mapEditor, PRODUCTIVITY)).toHaveText('25%');
@@ -158,6 +190,7 @@ test.describe('Topic task', () => {
   });
 
   test('explains why a parent can not be made a task', async ({ mapEditor, page }) => {
+    await sumToCentral(mapEditor, page);
     await addTask(mapEditor, page, BRAINSTORMING);
     await openTaskPanel(mapEditor, PRODUCTIVITY);
     await expect(page.getByRole('switch', { name: 'Task' })).toBeDisabled();
@@ -267,6 +300,7 @@ test.describe('Topic task details', () => {
   });
 
   test('is struck through when finished, and can be hidden', async ({ mapEditor, page }) => {
+    await sumToCentral(mapEditor, page);
     const hide = page.getByRole('button', { name: 'Hide Completed Topics' });
     const text = mapEditor.topicById(BRAINSTORMING).locator('text');
     await addTask(mapEditor, page, BRAINSTORMING);

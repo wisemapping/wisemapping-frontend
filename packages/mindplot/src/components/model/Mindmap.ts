@@ -46,6 +46,8 @@ class Mindmap extends IMindmap {
 
   private _layout: LayoutType;
 
+  private _tasksToCentral = false;
+
   /**
    * The nodes by id (see findNodeById). It follows what is added and removed, and is built again when
    * it can not: undefined until then.
@@ -89,6 +91,18 @@ class Mindmap extends IMindmap {
 
   setLayout(layout: LayoutType): void {
     this._layout = layout;
+  }
+
+  /**
+   * Whether every topic with tasks under it sums them up, as far as the central one. Otherwise only
+   * those that are tasks do. See taskProgressOf.
+   */
+  isTasksToCentral(): boolean {
+    return this._tasksToCentral;
+  }
+
+  setTasksToCentral(value: boolean): void {
+    this._tasksToCentral = value;
   }
 
   /** */

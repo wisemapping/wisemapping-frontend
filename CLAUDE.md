@@ -87,6 +87,13 @@ A topic is as wide as its longest line, unless somebody gave its text a width (`
 
 The handle is `TopicWidthHandle`, the drag `TopicWidthDrag` (one command, on release), and how much the topic grows as its edge moves is `widthPerStep` of the layout's strategy. A double click on the handle, or "Automatic width" in the style panel, takes the width away.
 
+## Where the tasks are summed up (mindplot)
+
+`taskProgressOf` (`model/taskProgress.ts`) works out the progress a topic shows; it is never stored. The map says which topics sum up the tasks under them, with the checkbox of the Task panel (`Mindmap.isTasksToCentral`, the `tasksToCentral` attribute of `<map>`):
+
+- **Off, the default**: only a topic that is a task itself. The others show nothing, and are gone through: the tasks under them count in the nearest task above.
+- **On**: every topic with tasks under it, as far as the central one. It can not be turned off for one topic, so the Task switch of those is disabled.
+
 ## A change of the map has one path (mindplot)
 
 Every change, of this person or of somebody else, with one tab or with several, goes through the same steps; a command never touches the canvas:

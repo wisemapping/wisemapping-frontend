@@ -523,12 +523,12 @@ abstract class Topic extends NodeGraph {
     return task?.getState();
   }
 
-  /** Whether the topic shows as finished: its task, or all the tasks under it, are done. */
+  /** Whether the topic shows as finished: its task, or all the tasks it sums up, are done. */
   isTaskCompleted(): boolean {
     return this._taskCompleted;
   }
 
-  /** The progress the topic shows, its own or worked out from its subtopics; undefined for none. */
+  /** The progress the topic shows, its own or worked out from the tasks under it; undefined for none. */
   getShownTaskProgress(): number | undefined {
     return taskProgressOf(this.getModel())?.progress;
   }
@@ -536,6 +536,11 @@ abstract class Topic extends NodeGraph {
   /** Whether the progress shown is worked out from the subtopics, so it can not be set. */
   isTaskProgressDerived(): boolean {
     return taskProgressOf(this.getModel())?.derived ?? false;
+  }
+
+  /** Whether it sums up the tasks under it because the map says so, and not for being a task. */
+  isTaskSumFixed(): boolean {
+    return this.getModel().getMindmap().isTasksToCentral() && this.isTaskProgressDerived();
   }
 
   findFeatureById(id: number) {

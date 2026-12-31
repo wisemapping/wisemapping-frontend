@@ -785,6 +785,9 @@
   "task-editor.progress": {
     "defaultMessage": "Progression"
   },
+  "task-editor.tasks-to-central": {
+    "defaultMessage": "Additionner toutes les tâches de la carte jusqu'au sujet central"
+  },
   "visualization-toolbar.tooltip-find-in-map": {
     "defaultMessage": "Rechercher dans la carte"
   },

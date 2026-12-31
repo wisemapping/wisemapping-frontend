@@ -57,41 +57,64 @@ describe('TaskModel', () => {
 
 describe('taskProgressOf', () => {
   let nextId = 1;
+  let mindmap: Mindmap;
   const topic = (progress?: number, children: NodeModel[] = []): NodeModel => {
-    const result = new Mindmap('tasks').createNode('MainTopic', nextId++);
+    const result = mindmap.createNode('MainTopic', nextId++);
     if (progress !== undefined) {
       addTask(result, progress);
     }
     children.forEach((child) => result.append(child));
     return result;
   };
-
-  it('is undefined for a topic that is not a task', () => {
-    expect(taskProgressOf(topic(undefined, [topic(), topic()]))).toBeUndefined();
+  beforeEach(() => {
+    mindmap = new Mindmap('tasks');
   });
 
-  it('is the progress of the task of a topic without task children', () => {
-    expect(taskProgressOf(topic(60, [topic()]))).toEqual({ progress: 60, derived: false });
-  });
+  describe.each([false, true])('with the tasks to the central topic: %p', (toCentral) => {
+    beforeEach(() => mindmap.setTasksToCentral(toCentral));
 
-  it('is the average of the task children, ignoring the others and its own progress', () => {
-    expect(taskProgressOf(topic(10, [topic(100), topic(50), topic()]))).toEqual({
-      progress: 75,
-      derived: true,
+    it('is undefined without tasks', () => {
+      expect(taskProgressOf(topic(undefined, [topic(), topic()]))).toBeUndefined();
+    });
+
+    it('is the progress of a task without others under it', () => {
+      expect(taskProgressOf(topic(60, [topic()]))).toEqual({ progress: 60, derived: false });
+    });
+
+    it('is the average of the tasks under a task, ignoring its own progress', () => {
+      expect(taskProgressOf(topic(10, [topic(100), topic(50), topic()]))).toEqual({
+        progress: 75,
+        derived: true,
+      });
+    });
+
+    it('counts a task with its own average, whatever the number of its subtopics', () => {
+      const half = topic(0, [topic(100), topic(0), topic(50), topic(50)]);
+      expect(taskProgressOf(topic(0, [half, topic(100)]))?.progress).toBe(75);
+    });
+
+    it('is exactly done when every one is', () => {
+      const done = topic(0, [topic(100), topic(100), topic(100)]);
+      expect(taskProgressOf(done)?.progress).toBe(100);
     });
   });
 
-  it('counts a child with its own average, whatever the number of its subtopics', () => {
+  it('is undefined for a topic that is not a task, whatever is under it', () => {
+    expect(taskProgressOf(topic(undefined, [topic(100)]))).toBeUndefined();
+  });
+
+  it('goes through the topics that are not tasks: each task under them counts', () => {
+    const group = topic(undefined, [topic(100), topic(undefined, [topic(100)]), topic(0)]);
+    expect(taskProgressOf(topic(0, [group, topic(0)]))?.progress).toBe(50);
+  });
+
+  it('is that of every topic with tasks under it, each counting once, to the central one', () => {
+    mindmap.setTasksToCentral(true);
     const half = topic(undefined, [topic(100), topic(0), topic(50), topic(50)]);
     expect(taskProgressOf(topic(undefined, [half, topic(100)]))).toEqual({
       progress: 75,
       derived: true,
     });
-  });
-
-  it('is exactly done when every child is', () => {
-    const done = topic(undefined, [topic(100), topic(100), topic(100)]);
-    expect(taskProgressOf(done)?.progress).toBe(100);
   });
 });
 

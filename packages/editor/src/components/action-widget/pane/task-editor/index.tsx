@@ -17,6 +17,7 @@
  */
 import { ReactElement, useState } from 'react';
 import { FormattedMessage, useIntl } from 'react-intl';
+import Checkbox from '@mui/material/Checkbox';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import IconButton from '@mui/material/IconButton';
 import Stack from '@mui/material/Stack';
@@ -42,7 +43,8 @@ type TaskEditorProps = {
  * it is due. */
 const TaskEditor = ({ designer, closeModal }: TaskEditorProps): ReactElement => {
   const intl = useIntl();
-  const { isTask, isDerived, progress, priority, dueDate } = useSelectedTasks(designer);
+  const { isTask, isDerived, isSumFixed, isTasksToCentral, progress, priority, dueDate } =
+    useSelectedTasks(designer);
   // The date being typed, until it is one or the field is left.
   const [typedDate, setTypedDate] = useState<string>();
 
@@ -81,8 +83,8 @@ const TaskEditor = ({ designer, closeModal }: TaskEditorProps): ReactElement => 
         <FormControlLabel
           control={
             <Switch
-              checked={isTask || isDerived}
-              disabled={isDerived}
+              checked={isTask || isSumFixed}
+              disabled={isSumFixed}
               onChange={() => designer.toggleTask()}
             />
           }
@@ -164,6 +166,20 @@ const TaskEditor = ({ designer, closeModal }: TaskEditorProps): ReactElement => 
         onChange={(event) => changeDueDate(event.target.value)}
         onBlur={() => setTypedDate(undefined)}
         slotProps={{ inputLabel: { shrink: true } }}
+      />
+      <FormControlLabel
+        control={
+          <Checkbox
+            size="small"
+            checked={isTasksToCentral}
+            onChange={(_event, checked) => designer.setTasksToCentral(checked)}
+          />
+        }
+        label={intl.formatMessage({
+          id: 'task-editor.tasks-to-central',
+          defaultMessage: 'Sum up all the tasks of the map up to the central topic',
+        })}
+        slotProps={{ typography: { variant: 'body2' } }}
       />
     </TaskPanel>
   );

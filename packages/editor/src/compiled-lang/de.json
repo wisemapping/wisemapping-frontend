@@ -2025,6 +2025,12 @@
       "value": "Fortschritt"
     }
   ],
+  "task-editor.tasks-to-central": [
+    {
+      "type": 0,
+      "value": "Alle Aufgaben der Karte bis zum zentralen Thema zusammenfassen"
+    }
+  ],
   "theme-editor.accept": [
     {
       "type": 0,

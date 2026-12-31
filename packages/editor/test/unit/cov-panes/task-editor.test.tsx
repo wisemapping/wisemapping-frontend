@@ -24,20 +24,34 @@ import type { Designer } from '@wisemapping/mindplot';
 import TaskEditor from '../../../src/components/action-widget/pane/task-editor';
 import { renderPane } from './helpers';
 
-type FakeTask = { progress?: number; priority?: number; dueDate?: string; derived?: boolean };
+type FakeTask = {
+  progress?: number;
+  priority?: number;
+  dueDate?: string;
+  derived?: boolean;
+  fixed?: boolean;
+};
 
 /** A designer with these topics selected: a task, or undefined for a topic that is not one. */
 const designerWith = (...initial: (FakeTask | undefined)[]) => {
   let tasks = initial;
   const listeners = new Set<() => void>();
-  const spies = { toggleTask: jest.fn(), setTaskProgress: jest.fn(), changeTask: jest.fn() };
+  const spies = {
+    toggleTask: jest.fn(),
+    setTaskProgress: jest.fn(),
+    changeTask: jest.fn(),
+    setTasksToCentral: jest.fn(),
+  };
+  let tasksToCentral = false;
   const designer = {
     ...spies,
+    isTasksToCentral: () => tasksToCentral,
     getModel: () => ({
       filterSelectedTopics: () =>
         tasks.map((task) => ({
           getTask: () => task,
           isTaskProgressDerived: () => task?.derived === true,
+          isTaskSumFixed: () => task?.fixed === true,
           getShownTaskProgress: () => task?.progress,
         })),
     }),
@@ -53,7 +67,12 @@ const designerWith = (...initial: (FakeTask | undefined)[]) => {
       tasks = next;
       listeners.forEach((listener) => listener());
     });
-  return { designer, update, listeners, ...spies };
+  const updateTasksToCentral = (value: boolean) =>
+    act(() => {
+      tasksToCentral = value;
+      listeners.forEach((listener) => listener());
+    });
+  return { designer, update, updateTasksToCentral, listeners, ...spies };
 };
 
 const show = (...tasks: (FakeTask | undefined)[]) => {
@@ -146,13 +165,34 @@ describe('TaskEditor', () => {
   });
 
   it('explains a progress worked out from the subtopics, and still takes a priority', () => {
-    const { changeTask } = show({ derived: true });
+    const { changeTask } = show({ derived: true, fixed: true });
 
     expect(taskSwitch().checked).toBe(true);
     expect(taskSwitch().disabled).toBe(true);
     expect(screen.getByText('Its progress is worked out from its subtopics.')).toBeTruthy();
     fireEvent.click(priority(4));
     expect(changeTask).toHaveBeenCalledWith({ priority: 4 });
+  });
+
+  it('can stop summing up the subtopics of a task', () => {
+    const { toggleTask } = show({ progress: 50, derived: true });
+    expect(taskSwitch().checked).toBe(true);
+    expect(slider().disabled).toBe(true);
+    fireEvent.click(taskSwitch());
+    expect(toggleTask).toHaveBeenCalledTimes(1);
+  });
+
+  it('sums up the tasks to the central topic, or not, as the map says', () => {
+    const { setTasksToCentral, updateTasksToCentral } = show({});
+    const checkbox = () =>
+      screen.getByRole<HTMLInputElement>('checkbox', { name: /central topic/ });
+    expect(checkbox().checked).toBe(false);
+    fireEvent.click(checkbox());
+    expect(setTasksToCentral).toHaveBeenLastCalledWith(true);
+    updateTasksToCentral(true);
+    expect(checkbox().checked).toBe(true);
+    fireEvent.click(checkbox());
+    expect(setTasksToCentral).toHaveBeenLastCalledWith(false);
   });
 
   it('shows only what the selected topics share', () => {
