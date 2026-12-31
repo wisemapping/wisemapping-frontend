@@ -31,7 +31,7 @@ import { createIntl, IntlProvider } from 'react-intl';
 import AppI18n, { Locales } from '../../classes/app-i18n';
 import { useLocaleMessages } from '../../classes/app-i18n/messages';
 import { useFetchAccount } from '../../classes/middleware';
-import { trackPageView } from '../../utils/analytics';
+import { trackMapEdited, trackPageView } from '../../utils/analytics';
 import { getMapNodeDeepLink } from '../../utils/map-urls';
 import { useTheme as useMuiTheme } from '@mui/material/styles';
 import { buildMapLinks, fetchLinkedMap } from '../../classes/map-links';
@@ -309,6 +309,21 @@ const LoadedEditorPage = ({
       session.setModel(undefined);
     };
   }, [session, model, viewToRestore]);
+
+  // Once for each time the map is opened, however many changes follow.
+  useEffect(() => {
+    if (!canEdit || !model) {
+      return undefined;
+    }
+    const designer = model.getDesigner();
+    const stop = () => designer.removeEvent('actionDone', onEdited);
+    const onEdited = () => {
+      stop();
+      trackMapEdited();
+    };
+    designer.addEvent('actionDone', onEdited);
+    return stop;
+  }, [canEdit, model]);
 
   const { isSlow, showProgress } = useLeavingProgress();
   /**

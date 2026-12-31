@@ -26,8 +26,9 @@ const mockPersistence = {
   options: undefined as PersistenceOptions | undefined,
   fail: undefined as ((error: Partial<PersistenceError>) => void) | undefined,
 };
+const mockDesigner = { addEvent: jest.fn(), removeEvent: jest.fn() };
 const mockModel = {
-  getDesigner: () => ({ addEvent: jest.fn(), removeEvent: jest.fn() }),
+  getDesigner: () => mockDesigner,
   isMapLoadded: () => false,
   flushPendingChangesOnce: jest.fn(() => Promise.resolve()),
   stopSaving: jest.fn(() => Promise.resolve(() => undefined)),
@@ -83,7 +84,10 @@ jest.mock('react-router', () => ({
 }));
 jest.mock('../../../src/components/seo', () => ({ SEOHead: () => null }));
 jest.mock('../../../src/components/seo/PublicMapSEO', () => () => null);
-jest.mock('../../../src/utils/analytics', () => ({ trackPageView: jest.fn() }));
+jest.mock('../../../src/utils/analytics', () => ({
+  trackMapEdited: jest.fn(),
+  trackPageView: jest.fn(),
+}));
 jest.mock('../../../src/classes/app-config', () => ({
   __esModule: true,
   default: { isRestClient: () => true, getApiBaseUrl: () => '' },
@@ -123,6 +127,7 @@ import EditorPage from '../../../src/components/editor-page';
 import { SLOW_LEAVING_MS } from '../../../src/components/editor-page/leaving-progress';
 import type Client from '../../../src/classes/client';
 import JwtTokenConfig from '../../../src/classes/jwt-token-config';
+import { trackMapEdited } from '../../../src/utils/analytics';
 import { renderWithProviders } from '../helpers/render';
 
 const SAVING = 'Saving your last changes…';
@@ -201,4 +206,16 @@ describe('leaving the editor', () => {
     act(() => mockPersistence.fail?.({ errorType: 'auth' }));
     expect(await screen.findByRole('button', { name: 'Sign in in a new tab' })).toBeTruthy();
   });
+});
+
+test('the first change of a map is told to analytics, and only the first', async () => {
+  jest.clearAllMocks();
+  await show();
+  const [, onEdited] = mockDesigner.addEvent.mock.calls.find(([type]) => type === 'actionDone')!;
+  expect(trackMapEdited).not.toHaveBeenCalled();
+
+  act(() => onEdited());
+
+  expect(trackMapEdited).toHaveBeenCalledTimes(1);
+  expect(mockDesigner.removeEvent).toHaveBeenCalledWith('actionDone', onEdited);
 });

@@ -20,10 +20,14 @@ import { waitFor } from '@testing-library/react';
 import ReactGA from 'react-ga4';
 import {
   clearAnalyticsUserId,
+  rememberLogin,
+  reportLogin,
   setAnalyticsUserEmail,
   trackExport,
+  trackMapEdited,
   trackMindmapListAction,
   trackPageView,
+  trackSignUp,
   trackToolbarAction,
 } from '../../../src/utils/analytics';
 import { analyticsLogger } from '../../../src/utils/logger';
@@ -108,6 +112,64 @@ describe('event tracking', () => {
     expect(warn).toHaveBeenCalledWith('Failed to track mindmap list action:', failure);
     expect(warn).toHaveBeenCalledWith('Failed to track export action:', failure);
     expect(warn).toHaveBeenCalledWith('Failed to track page view:', failure);
+  });
+});
+
+describe('sign-ups, logins and use', () => {
+  const minutesAgo = (minutes: number) => new Date(Date.now() - minutes * 60 * 1000);
+
+  beforeEach(() => sessionStorage.clear());
+
+  it('sends the sign-up with its method, and the edition of a map', () => {
+    const event = jest.spyOn(ReactGA, 'event').mockClear();
+
+    trackSignUp('password');
+    trackMapEdited();
+
+    expect(event.mock.calls).toEqual([
+      ['sign_up', { method: 'password' }],
+      ['map_edited', {}],
+    ]);
+  });
+
+  it('sends a login once, from the page where the person ends', () => {
+    const event = jest.spyOn(ReactGA, 'event').mockClear();
+
+    rememberLogin('google');
+    expect(event).not.toHaveBeenCalled();
+    reportLogin(minutesAgo(60 * 24 * 30));
+    reportLogin(minutesAgo(60 * 24 * 30));
+
+    expect(event.mock.calls).toEqual([['login', { method: 'google' }]]);
+  });
+
+  it('an account that a provider has just created is a sign-up too', () => {
+    const event = jest.spyOn(ReactGA, 'event').mockClear();
+
+    rememberLogin('facebook');
+    reportLogin(minutesAgo(1));
+
+    expect(event.mock.calls).toEqual([
+      ['sign_up', { method: 'facebook' }],
+      ['login', { method: 'facebook' }],
+    ]);
+  });
+
+  it('does not count again the sign-up of an account with a password', () => {
+    const event = jest.spyOn(ReactGA, 'event').mockClear();
+
+    rememberLogin('password');
+    reportLogin(minutesAgo(1));
+
+    expect(event.mock.calls).toEqual([['login', { method: 'password' }]]);
+  });
+
+  it('sends nothing on a page load without a login', () => {
+    const event = jest.spyOn(ReactGA, 'event').mockClear();
+
+    reportLogin(minutesAgo(1));
+
+    expect(event).not.toHaveBeenCalled();
   });
 });
 

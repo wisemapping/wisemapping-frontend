@@ -3532,6 +3532,54 @@
       "value": "total"
     }
   ],
+  "maps.ai-button": [
+    {
+      "type": 0,
+      "value": "AI và MCP"
+    }
+  ],
+  "maps.ai-dialog.access": [
+    {
+      "type": 0,
+      "value": "Bạn quyết định: bạn chọn trợ lý, và trợ lý chỉ có thể dùng sơ đồ của bạn sau khi bạn đăng nhập và cho phép."
+    }
+  ],
+  "maps.ai-dialog.continue": [
+    {
+      "type": 0,
+      "value": "Xem cách kết nối"
+    }
+  ],
+  "maps.ai-dialog.create": [
+    {
+      "type": 0,
+      "value": "Yêu cầu một sơ đồ bằng lời của bạn, từ một ý tưởng, tài liệu hoặc cuộc trò chuyện. Sơ đồ được tạo trong tài khoản của bạn, và bạn tiếp tục trong trình chỉnh sửa."
+    }
+  ],
+  "maps.ai-dialog.description": [
+    {
+      "type": 0,
+      "value": "Kết nối Claude, ChatGPT hoặc bất kỳ trợ lý nào hỗ trợ MCP, một tiêu chuẩn mở cho phép trợ lý làm việc với các ứng dụng khác."
+    }
+  ],
+  "maps.ai-dialog.title": [
+    {
+      "type": 0,
+      "value": "Làm việc với sơ đồ từ trợ lý AI của bạn"
+    }
+  ],
+  "maps.ai-dialog.update": [
+    {
+      "type": 0,
+      "value": "Trợ lý cũng có thể tìm các sơ đồ bạn đã có, trả lời câu hỏi về chúng và cập nhật chúng."
+    }
+  ],
+  "maps.ai-tooltip": [
+    {
+      "type": 0,
+      "value": "Tạo và chỉnh sửa sơ đồ từ trợ lý AI của bạn"
+    }
+  ],
   "maps.auth-required-default-message": [
     {
       "type": 0,
@@ -3560,42 +3608,6 @@
     {
       "type": 0,
       "value": "Chọn tệp"
-    }
-  ],
-  "maps.copilot-button": [
-    {
-      "type": 0,
-      "value": "Trợ lý AI Copilot"
-    }
-  ],
-  "maps.copilot-deprecated": [
-    {
-      "type": 0,
-      "value": "AI Copilot cho ChatGPT đã ngừng hoạt động. Chúng tôi đang phát triển công cụ thay thế: một tích hợp MCP để tạo sơ đồ từ trợ lý AI của bạn, sắp ra mắt."
-    }
-  ],
-  "maps.copilot-dialog.continue": [
-    {
-      "type": 0,
-      "value": "Mở Copilot"
-    }
-  ],
-  "maps.copilot-dialog.description": [
-    {
-      "type": 0,
-      "value": "AI Copilot dùng ChatGPT là trợ lý động não giúp biến yêu cầu của bạn thành sơ đồ tư duy có cấu trúc. Chúng tôi sẽ mở nó trong thẻ mới để bạn mở rộng ý tưởng, tạo chủ đề và đưa những ý hay nhất trở lại WiseMapping."
-    }
-  ],
-  "maps.copilot-dialog.title": [
-    {
-      "type": 0,
-      "value": "Copilot sơ đồ tư duy dùng ChatGPT"
-    }
-  ],
-  "maps.copilot-tooltip": [
-    {
-      "type": 0,
-      "value": "Bắt đầu một sơ đồ tư duy với AI Copilot dùng ChatGPT"
     }
   ],
   "maps.create-tooltip": [

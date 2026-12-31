@@ -31,6 +31,7 @@ jest.mock('../../../src/components/layout/header', () => () => null);
 jest.mock('../../../src/components/layout/footer', () => () => null);
 jest.mock('../../../src/utils/analytics', () => ({
   trackPageView: jest.fn(),
+  rememberLogin: jest.fn(),
   setAnalyticsUserEmail: jest.fn(),
 }));
 

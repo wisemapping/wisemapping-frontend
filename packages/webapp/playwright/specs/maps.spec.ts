@@ -84,12 +84,13 @@ test.describe('Maps list', () => {
     await expect(page.locator('#open-desktop-drawer')).toBeVisible();
   });
 
-  test('the AI Copilot is disabled, and its tooltip says it was deprecated', async ({ page }) => {
-    await expect(page.getByRole('button', { name: 'AI Copilot' })).toBeDisabled();
-    await page.getByTestId('copilot-button').hover();
-    await expect(page.getByRole('tooltip')).toContainText(
-      'AI Copilot for ChatGPT has been deprecated',
-    );
+  test('the AI button explains it, and can be left without going to its page', async ({ page }) => {
+    await page.getByTestId('ai-button').click();
+    const dialog = page.getByRole('dialog');
+    await expect(dialog).toContainText('Work on your maps from your AI assistant');
+    await expect(dialog.getByRole('button', { name: 'See how to connect it' })).toBeVisible();
+    await dialog.getByRole('button', { name: 'Cancel' }).click();
+    await expect(dialog).toBeHidden();
   });
 
   test.describe('search', () => {

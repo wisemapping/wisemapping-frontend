@@ -431,23 +431,29 @@
   "maps.choose-file": {
     "defaultMessage": "Виберіть файл"
   },
-  "maps.copilot-button": {
-    "defaultMessage": "ШІ Копілот"
+  "maps.ai-button": {
+    "defaultMessage": "ШІ та MCP"
   },
-  "maps.copilot-deprecated": {
-    "defaultMessage": "ШІ-копілот для ChatGPT більше не підтримується. Ми працюємо над його заміною — інтеграцією MCP для створення карт із вашого ШІ-асистента. Вона незабаром з’явиться."
+  "maps.ai-tooltip": {
+    "defaultMessage": "Створюйте й редагуйте карти через ШІ-асистента"
   },
-  "maps.copilot-tooltip": {
-    "defaultMessage": "Почніть карту розуму з ШІ Копілотом"
+  "maps.ai-dialog.title": {
+    "defaultMessage": "Працюйте з картами через ШІ-асистента"
   },
-  "maps.copilot-dialog.title": {
-    "defaultMessage": "Копілот карт розуму на базі ChatGPT"
+  "maps.ai-dialog.description": {
+    "defaultMessage": "Підключіть Claude, ChatGPT або будь-якого асистента з підтримкою MCP — відкритого стандарту, який дозволяє асистентам працювати з іншими застосунками."
   },
-  "maps.copilot-dialog.description": {
-    "defaultMessage": "ШІ Копілот на базі ChatGPT — це помічник для брейнштормінгу, який перетворює ваші підказки на структуровані карти розуму. Ми відкриємо його в новій вкладці, щоб ви могли розширювати ідеї, генерувати теми та повернути найкраще до WiseMapping."
+  "maps.ai-dialog.create": {
+    "defaultMessage": "Попросіть карту своїми словами: за ідеєю, документом чи розмовою. Вона з’явиться у вашому обліковому записі, і ви продовжите в редакторі."
   },
-  "maps.copilot-dialog.continue": {
-    "defaultMessage": "Відкрити Копілот"
+  "maps.ai-dialog.update": {
+    "defaultMessage": "Асистент також може знаходити ваші карти, відповідати на запитання про них і оновлювати їх."
+  },
+  "maps.ai-dialog.access": {
+    "defaultMessage": "Вирішуєте ви: ви обираєте асистента, і він отримає доступ до карт лише після того, як ви ввійдете й дозволите це."
+  },
+  "maps.ai-dialog.continue": {
+    "defaultMessage": "Як підключити"
   },
   "maps.create-tooltip": {
     "defaultMessage": "Створити нову карту розуму"

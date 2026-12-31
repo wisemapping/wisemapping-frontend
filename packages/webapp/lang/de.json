@@ -377,23 +377,29 @@
   "maps.choose-file": {
     "defaultMessage": "Wähle eine Datei"
   },
-  "maps.copilot-button": {
-    "defaultMessage": "KI-Copilot"
+  "maps.ai-button": {
+    "defaultMessage": "KI & MCP"
   },
-  "maps.copilot-deprecated": {
-    "defaultMessage": "Der KI-Copilot für ChatGPT wird nicht mehr unterstützt. Wir arbeiten an seinem Nachfolger, einer MCP-Integration, mit der du Maps aus deinem KI-Assistenten erstellen kannst. Bald verfügbar."
+  "maps.ai-tooltip": {
+    "defaultMessage": "Mindmaps mit deinem KI-Assistenten erstellen und bearbeiten"
   },
-  "maps.copilot-tooltip": {
-    "defaultMessage": "Starte eine Mindmap mit dem KI-Copiloten mit ChatGPT-Unterstützung"
+  "maps.ai-dialog.title": {
+    "defaultMessage": "Arbeite mit deinem KI-Assistenten an deinen Mindmaps"
   },
-  "maps.copilot-dialog.title": {
-    "defaultMessage": "ChatGPT-gestützter Mindmap-Copilot"
+  "maps.ai-dialog.description": {
+    "defaultMessage": "Verbinde Claude, ChatGPT oder jeden Assistenten, der MCP unterstützt, einen offenen Standard, mit dem Assistenten mit anderen Apps arbeiten."
   },
-  "maps.copilot-dialog.description": {
-    "defaultMessage": "Der KI-Copilot mit ChatGPT-Unterstützung ist ein Brainstorming-Assistent, der deine Eingaben in strukturierte Mindmaps verwandelt. Wir öffnen ihn in einem neuen Tab, damit du Ideen ausbauen, Themen entwickeln und das Beste nach WiseMapping zurückbringen kannst."
+  "maps.ai-dialog.create": {
+    "defaultMessage": "Bitte in eigenen Worten um eine Mindmap, ausgehend von einer Idee, einem Dokument oder einem Gespräch. Die Mindmap wird in deinem Konto erstellt, und du machst im Editor weiter."
   },
-  "maps.copilot-dialog.continue": {
-    "defaultMessage": "Copilot öffnen"
+  "maps.ai-dialog.update": {
+    "defaultMessage": "Dein Assistent kann auch deine vorhandenen Mindmaps finden, Fragen dazu beantworten und sie ändern."
+  },
+  "maps.ai-dialog.access": {
+    "defaultMessage": "Du entscheidest: Du wählst den Assistenten, und er kann deine Mindmaps erst nutzen, wenn du dich anmeldest und es erlaubst."
+  },
+  "maps.ai-dialog.continue": {
+    "defaultMessage": "So verbindest du ihn"
   },
   "maps.create-tooltip": {
     "defaultMessage": "Erstelle eine neue Mindmap"
