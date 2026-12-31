@@ -3585,6 +3585,54 @@
       "value": "total"
     }
   ],
+  "maps.ai-button": [
+    {
+      "type": 0,
+      "value": "KI & MCP"
+    }
+  ],
+  "maps.ai-dialog.access": [
+    {
+      "type": 0,
+      "value": "Du entscheidest: Du wählst den Assistenten, und er kann deine Mindmaps erst nutzen, wenn du dich anmeldest und es erlaubst."
+    }
+  ],
+  "maps.ai-dialog.continue": [
+    {
+      "type": 0,
+      "value": "So verbindest du ihn"
+    }
+  ],
+  "maps.ai-dialog.create": [
+    {
+      "type": 0,
+      "value": "Bitte in eigenen Worten um eine Mindmap, ausgehend von einer Idee, einem Dokument oder einem Gespräch. Sie wird in deinem Konto erstellt, und du machst im Editor weiter."
+    }
+  ],
+  "maps.ai-dialog.description": [
+    {
+      "type": 0,
+      "value": "Verbinde Claude, ChatGPT oder jeden Assistenten, der MCP unterstützt, einen offenen Standard, mit dem Assistenten mit anderen Apps arbeiten."
+    }
+  ],
+  "maps.ai-dialog.title": [
+    {
+      "type": 0,
+      "value": "Arbeite mit deinem KI-Assistenten an deinen Mindmaps"
+    }
+  ],
+  "maps.ai-dialog.update": [
+    {
+      "type": 0,
+      "value": "Dein Assistent kann auch deine vorhandenen Mindmaps finden, Fragen dazu beantworten und sie ändern."
+    }
+  ],
+  "maps.ai-tooltip": [
+    {
+      "type": 0,
+      "value": "Mindmaps mit deinem KI-Assistenten erstellen und bearbeiten"
+    }
+  ],
   "maps.auth-required-default-message": [
     {
       "type": 0,
@@ -3613,42 +3661,6 @@
     {
       "type": 0,
       "value": "Wähle eine Datei"
-    }
-  ],
-  "maps.copilot-button": [
-    {
-      "type": 0,
-      "value": "KI-Copilot"
-    }
-  ],
-  "maps.copilot-deprecated": [
-    {
-      "type": 0,
-      "value": "Der KI-Copilot für ChatGPT wird nicht mehr unterstützt. Wir arbeiten an seinem Nachfolger, einer MCP-Integration, mit der du Maps aus deinem KI-Assistenten erstellen kannst. Bald verfügbar."
-    }
-  ],
-  "maps.copilot-dialog.continue": [
-    {
-      "type": 0,
-      "value": "Copilot öffnen"
-    }
-  ],
-  "maps.copilot-dialog.description": [
-    {
-      "type": 0,
-      "value": "Der KI-Copilot mit ChatGPT-Unterstützung ist ein Brainstorming-Assistent, der deine Eingaben in strukturierte Mindmaps verwandelt. Wir öffnen ihn in einem neuen Tab, damit du Ideen ausbauen, Themen entwickeln und das Beste nach WiseMapping zurückbringen kannst."
-    }
-  ],
-  "maps.copilot-dialog.title": [
-    {
-      "type": 0,
-      "value": "ChatGPT-gestützter Mindmap-Copilot"
-    }
-  ],
-  "maps.copilot-tooltip": [
-    {
-      "type": 0,
-      "value": "Starte eine Mindmap mit dem KI-Copiloten mit ChatGPT-Unterstützung"
     }
   ],
   "maps.create-tooltip": [

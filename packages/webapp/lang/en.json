@@ -1553,6 +1553,30 @@
   "maps-tour.progress": {
     "defaultMessage": "{current} of {total}"
   },
+  "maps.ai-button": {
+    "defaultMessage": "AI & MCP"
+  },
+  "maps.ai-dialog.access": {
+    "defaultMessage": "It is up to you: you choose the assistant, and it can use your maps only after you sign in and allow it."
+  },
+  "maps.ai-dialog.continue": {
+    "defaultMessage": "See how to connect it"
+  },
+  "maps.ai-dialog.create": {
+    "defaultMessage": "Ask for a map in your own words, from an idea, a document or a conversation. It is created in your account, and you carry on in the editor."
+  },
+  "maps.ai-dialog.description": {
+    "defaultMessage": "Connect Claude, ChatGPT or any assistant that supports MCP, an open standard that lets assistants work with other apps."
+  },
+  "maps.ai-dialog.title": {
+    "defaultMessage": "Work on your maps from your AI assistant"
+  },
+  "maps.ai-dialog.update": {
+    "defaultMessage": "Your assistant can also find the maps you have, answer questions about them and update them."
+  },
+  "maps.ai-tooltip": {
+    "defaultMessage": "Create and edit maps from your AI assistant"
+  },
   "maps.auth-required-default-message": {
     "defaultMessage": "You need to sign in to view your maps."
   },
@@ -1567,24 +1591,6 @@
   },
   "maps.choose-file": {
     "defaultMessage": "Choose a file"
-  },
-  "maps.copilot-button": {
-    "defaultMessage": "AI Copilot"
-  },
-  "maps.copilot-deprecated": {
-    "defaultMessage": "AI Copilot for ChatGPT has been deprecated. We are working on its replacement, an MCP integration to create maps from your AI assistant, coming soon."
-  },
-  "maps.copilot-dialog.continue": {
-    "defaultMessage": "Open Copilot"
-  },
-  "maps.copilot-dialog.description": {
-    "defaultMessage": "ChatGPT-powered AI Copilot is a brainstorming assistant that turns your prompts into structured mind maps. We'll open it in a new tab so you can expand ideas, generate topics, and bring the best ones back to WiseMapping."
-  },
-  "maps.copilot-dialog.title": {
-    "defaultMessage": "ChatGPT-powered Mindmap Copilot"
-  },
-  "maps.copilot-tooltip": {
-    "defaultMessage": "Start a mindmap with ChatGPT-powered AI Copilot"
   },
   "maps.create-tooltip": {
     "defaultMessage": "Create a new mindmap"

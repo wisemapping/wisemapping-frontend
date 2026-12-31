@@ -3516,6 +3516,54 @@
       "value": "total"
     }
   ],
+  "maps.ai-button": [
+    {
+      "type": 0,
+      "value": "AI・MCP"
+    }
+  ],
+  "maps.ai-dialog.access": [
+    {
+      "type": 0,
+      "value": "決めるのはあなたです。アシスタントを自分で選び、サインインして許可した後にのみ、マップを利用できます。"
+    }
+  ],
+  "maps.ai-dialog.continue": [
+    {
+      "type": 0,
+      "value": "接続方法を見る"
+    }
+  ],
+  "maps.ai-dialog.create": [
+    {
+      "type": 0,
+      "value": "アイデア、文書、会話をもとに、普段の言葉でマップを頼めます。マップはあなたのアカウントに作成され、続きはエディターで編集できます。"
+    }
+  ],
+  "maps.ai-dialog.description": [
+    {
+      "type": 0,
+      "value": "Claude や ChatGPT など、MCP に対応したアシスタントを接続できます。MCP は、アシスタントがほかのアプリと連携するためのオープンな標準です。"
+    }
+  ],
+  "maps.ai-dialog.title": [
+    {
+      "type": 0,
+      "value": "AI アシスタントからマップを扱う"
+    }
+  ],
+  "maps.ai-dialog.update": [
+    {
+      "type": 0,
+      "value": "アシスタントは、既存のマップを探したり、マップについての質問に答えたり、更新したりすることもできます。"
+    }
+  ],
+  "maps.ai-tooltip": [
+    {
+      "type": 0,
+      "value": "AI アシスタントからマップを作成・編集"
+    }
+  ],
   "maps.auth-required-default-message": [
     {
       "type": 0,
@@ -3544,42 +3592,6 @@
     {
       "type": 0,
       "value": "ファイルを選択"
-    }
-  ],
-  "maps.copilot-button": [
-    {
-      "type": 0,
-      "value": "AIコパイロット"
-    }
-  ],
-  "maps.copilot-deprecated": [
-    {
-      "type": 0,
-      "value": "ChatGPT 向け AI コパイロットは廃止されました。後継となる、AI アシスタントからマップを作成できる MCP 連携を準備中です。近日公開予定です。"
-    }
-  ],
-  "maps.copilot-dialog.continue": [
-    {
-      "type": 0,
-      "value": "コパイロットを開く"
-    }
-  ],
-  "maps.copilot-dialog.description": [
-    {
-      "type": 0,
-      "value": "AIコパイロットは、あなたのプロンプトを構造化されたマインドマップに変換する ChatGPT 搭載のブレーンストーミング支援ツールです。新しいタブで開きますので、アイデアを膨らませ、トピックを生成し、ベストな内容を WiseMapping に持ち帰ってください。"
-    }
-  ],
-  "maps.copilot-dialog.title": [
-    {
-      "type": 0,
-      "value": "ChatGPT 搭載マインドマップコパイロット"
-    }
-  ],
-  "maps.copilot-tooltip": [
-    {
-      "type": 0,
-      "value": "AIコパイロットでマインドマップを始める"
     }
   ],
   "maps.create-tooltip": [
