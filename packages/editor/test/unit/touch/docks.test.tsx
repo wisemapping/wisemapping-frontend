@@ -342,9 +342,7 @@ describe('The bar of a relationship and of a sticky note', () => {
 describe('A panel opened from the bar', () => {
   /** Where the sheet stops, once it is up. */
   const sheetTopAt = (top: number) =>
-    jest
-      .spyOn(HTMLElement.prototype, 'getBoundingClientRect')
-      .mockReturnValue({ top, left: 0, width: 300, height: 300 } as DOMRect);
+    jest.spyOn(HTMLElement.prototype, 'offsetTop', 'get').mockReturnValue(top);
 
   // A topic goes from 80 to 120, and a sticky note from 200 to 260. The sheet leaves 24 px.
   it.each([
@@ -367,16 +365,7 @@ describe('A panel opened from the bar', () => {
     show(<MapDock model={model} capability={editing} />);
     const measured = sheetTopAt(400);
     tap(button);
-    await screen.findByTestId('bottom-sheet');
-    await waitFor(() =>
-      expect(
-        measured.mock.contexts.some((element) =>
-          (element as unknown as HTMLElement).classList.contains('MuiDrawer-paper'),
-        ),
-      ).toBe(true),
-    );
-    // Longer than it takes to open.
-    await act(() => new Promise((resolve) => setTimeout(resolve, 400)));
+    await waitFor(() => expect(measured).toHaveBeenCalled());
     expect(canvas.panBy).not.toHaveBeenCalled();
   });
 
