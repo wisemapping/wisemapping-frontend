@@ -16,6 +16,7 @@
  *   limitations under the License.
  */
 import type SizeType from '../SizeType';
+import { BOUNDARY_CLASS } from '../Boundaries';
 import Exporter from './Exporter';
 
 class SVGExporter extends Exporter {
@@ -99,6 +100,14 @@ class SVGExporter extends Exporter {
         }
       }
       return result;
+    });
+
+    // The boundaries are around the topics, so the outer ones set the limits.
+    this.svgElement.querySelectorAll(`.${BOUNDARY_CLASS}`).forEach((boundary) => {
+      const [x, y, width, height] = ['x', 'y', 'width', 'height'].map((name) =>
+        Number.parseFloat(boundary.getAttribute(name) ?? ''),
+      ) as [number, number, number, number];
+      translates.push({ width: x, height: y }, { width: x + width, height: y + height });
     });
 
     // Find max and mins ...

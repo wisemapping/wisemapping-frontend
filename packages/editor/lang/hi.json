@@ -1141,5 +1141,20 @@
   },
   "appbar.tooltip-help": {
     "defaultMessage": "सहायता"
+  },
+  "unified-styling.tab.boundary": {
+    "defaultMessage": "सीमा"
+  },
+  "unified-styling.boundary-style": {
+    "defaultMessage": "सीमा शैली"
+  },
+  "unified-styling.boundary-color": {
+    "defaultMessage": "सीमा रंग"
+  },
+  "icon-collection.boundary.none": {
+    "defaultMessage": "कोई नहीं"
+  },
+  "icon-collection.boundary.none-tooltip": {
+    "defaultMessage": "कोई नहीं - शाखा के चारों ओर कोई सीमा नहीं"
   }
 }

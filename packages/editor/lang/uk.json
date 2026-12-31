@@ -1141,5 +1141,20 @@
   },
   "appbar.tooltip-help": {
     "defaultMessage": "Довідка"
+  },
+  "unified-styling.tab.boundary": {
+    "defaultMessage": "Контур"
+  },
+  "unified-styling.boundary-style": {
+    "defaultMessage": "Стиль контуру"
+  },
+  "unified-styling.boundary-color": {
+    "defaultMessage": "Колір контуру"
+  },
+  "icon-collection.boundary.none": {
+    "defaultMessage": "Немає"
+  },
+  "icon-collection.boundary.none-tooltip": {
+    "defaultMessage": "Немає - Без контуру навколо гілки"
   }
 }

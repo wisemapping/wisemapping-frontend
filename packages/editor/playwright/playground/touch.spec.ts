@@ -314,6 +314,19 @@ for (const [name, device] of Object.entries({ phone: PHONE, tablet: TABLET })) {
       await expect.poll(async () => (await mapOf(mapEditor)).topics.length).toBe(topics.length + 1);
     });
 
+    test('puts a boundary around a branch', async ({ page, mapEditor }) => {
+      await mapEditor.topic('Mind Mapping').tap();
+      await page.getByRole('button', { name: 'Style Topic & Connections' }).tap();
+      const sheet = page.getByTestId('bottom-sheet');
+      await sheet.getByRole('tab', { name: 'Boundary' }).tap();
+      await sheet.getByRole('button', { name: 'Dashed', exact: true }).tap();
+      const boundary = mapEditor.host.locator('.mindplot-boundary');
+      await expect(boundary).toHaveCount(1);
+      await sheet.getByTitle('#cc0000').tap();
+      await expect(boundary).toHaveAttribute('stroke', '#cc0000');
+      await mapEditor.expectScreenshot(`touch-${name}-boundary-sheet`);
+    });
+
     test('styles a topic from a sheet that leaves it in sight', async ({ page, mapEditor }) => {
       await mapEditor.topic('Mind Mapping').tap();
       await page.getByRole('button', { name: 'Style Topic & Connections' }).tap();

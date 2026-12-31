@@ -50,8 +50,23 @@ class OriginalLayout extends AbstractLayout {
         heightById,
       );
 
-      this.layoutChildren(node, heightById, pass);
+      this.layoutChildren(node, heightById, pass, this.boundedBranches(node), false);
     });
+  }
+
+  /** The nodes with a boundary in their branch, their own included. */
+  private boundedBranches(root: Node): Set<Node> {
+    const result = new Set<Node>();
+    const visit = (node: Node): boolean => {
+      const inChildren = this._treeSet.getShownChildren(node).map(visit).includes(true);
+      const isBounded = inChildren || node.getBoundaryPadding() > 0;
+      if (isBounded) {
+        result.add(node);
+      }
+      return isBounded;
+    };
+    visit(root);
+    return result;
   }
 
   /**
@@ -118,7 +133,13 @@ class OriginalLayout extends AbstractLayout {
    * costs a walk of its children, and a child already in place is not moved, so a pass that
    * changes nothing moves nothing.
    */
-  private layoutChildren(node: Node, heightById: Map<number, number>, pass: LayoutPass): void {
+  private layoutChildren(
+    node: Node,
+    heightById: Map<number, number>,
+    pass: LayoutPass,
+    bounded: ReadonlySet<Node>,
+    isInside: boolean,
+  ): void {
     const children = this._treeSet.getShownChildren(node);
     if (children.length === 0) {
       return;
@@ -129,6 +150,8 @@ class OriginalLayout extends AbstractLayout {
     const parentPosition = node.getPosition();
     const hasSiblings = children.length > 1;
 
+    const isInsideHere = isInside || node.getBoundaryPadding() > 0;
+
     children.forEach((child) => {
       const offset = getOrThrow(offsetById, child.getId(), 'offset of the child');
 
@@ -137,15 +160,37 @@ class OriginalLayout extends AbstractLayout {
         y:
           parentPosition.y +
           offset.y +
-          this.calculateAlignOffset(node, child, heightById, hasSiblings),
+          (isInsideHere || bounded.has(child)
+            ? OriginalLayout.boundedAlignOffset(node, child, heightById, hasSiblings)
+            : this.calculateAlignOffset(node, child, heightById, hasSiblings)),
       };
       pass.moveBranch(child, newPos);
     });
 
     // Continue reordering the children nodes ...
     children.forEach((child) => {
-      this.layoutChildren(child, heightById, pass);
+      this.layoutChildren(child, heightById, pass, bounded, isInsideHere);
     });
+  }
+
+  /**
+   * As calculateAlignOffset, for a branch with a boundary in it or around it: an only child lines
+   * up with its parent only as far as its branch stays in the room it was given, for the boundary
+   * not to reach what is next to it.
+   */
+  private static boundedAlignOffset(
+    node: Node,
+    child: Node,
+    heightById: Map<number, number>,
+    hasSiblings: boolean,
+  ): number {
+    if (hasSiblings) {
+      return 0;
+    }
+    const room = (heightById.get(node.getId()) ?? 0) - node.getBoundaryPadding() * 2;
+    const spare = Math.max(0, (room - (heightById.get(child.getId()) ?? 0)) / 2);
+    const offset = (node.getSize().height - child.getSize().height) / 2;
+    return Math.max(-spare, Math.min(spare, offset));
   }
 
   /**

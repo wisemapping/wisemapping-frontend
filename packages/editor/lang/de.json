@@ -1141,5 +1141,20 @@
   },
   "appbar.tooltip-help": {
     "defaultMessage": "Hilfe"
+  },
+  "unified-styling.tab.boundary": {
+    "defaultMessage": "Umrandung"
+  },
+  "unified-styling.boundary-style": {
+    "defaultMessage": "Umrandungsstil"
+  },
+  "unified-styling.boundary-color": {
+    "defaultMessage": "Umrandungsfarbe"
+  },
+  "icon-collection.boundary.none": {
+    "defaultMessage": "Keine"
+  },
+  "icon-collection.boundary.none-tooltip": {
+    "defaultMessage": "Keine - Keine Umrandung um den Zweig"
   }
 }

@@ -74,6 +74,7 @@ abstract class AbstractBasicSorter extends ChildrenSorterStrategy {
         .reduce((accumulator, currentValue) => accumulator + currentValue, 0);
       result = Math.max(height, childrenHeight);
     }
+    result += node.getBoundaryPadding() * 2;
 
     if (heightCache) {
       heightCache.set(node.getId(), result);

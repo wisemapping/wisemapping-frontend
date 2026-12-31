@@ -75,6 +75,12 @@ const MAPS: [string, string][] = [
       ),
     ]),
   ),
+  ...LAYOUTS.map((layout): [string, string] => [
+    `boundaries in the layout ${layout}`,
+    withLayout(SAMPLE_MAP, layout)
+      .replace('id="1"', 'id="1" boundary="solid"')
+      .replace('id="2"', 'id="2" boundary="dashed" boundaryColor="#ff0000"'),
+  ]),
   ['i18n.wxml', input('i18n.wxml')],
   ['shape-none-test.wxml', input('shape-none-test.wxml')],
 ];

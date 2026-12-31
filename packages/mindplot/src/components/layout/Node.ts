@@ -56,6 +56,9 @@ class Node {
   // Its branch is not on the canvas: it keeps its order, and the layout gives it no room.
   private _hidden = false;
 
+  // Room at each side of its branch, for the boundary around it.
+  private _boundaryPadding = 0;
+
   constructor(id: number, size: SizeType, position: PositionType, sorter: ChildrenSorterStrategy) {
     $assert(typeof id === 'number' && Number.isFinite(id), 'id can not be null');
     this._id = id;
@@ -82,6 +85,14 @@ class Node {
 
   setHidden(value: boolean): void {
     this._hidden = value;
+  }
+
+  setBoundaryPadding(value: number): void {
+    this._boundaryPadding = value;
+  }
+
+  getBoundaryPadding(): number {
+    return this._boundaryPadding;
   }
 
   isHidden(): boolean {

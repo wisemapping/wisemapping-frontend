@@ -58,6 +58,14 @@ const buildMindmap = (): { mindmap: Mindmap; topics: NodeModel[] } => {
 const exportXml = async (mindmap: Mindmap): Promise<string> =>
   new FreeplaneExporter(mindmap).export();
 
+test('a boundary goes to Freeplane and comes back', async () => {
+  const { mindmap, topics } = buildMindmap();
+  topics[2]!.setBoundaryStyle('solid');
+  topics[2]!.setBoundaryColor('#ffcc00');
+  const xml = await new FreeplaneImporter(await exportXml(mindmap)).import('test');
+  expect(xml.match(/boundary="solid" boundaryColor="#ffcc00"/g)).toHaveLength(1);
+});
+
 const exportDoc = async (mindmap: Mindmap): Promise<Document> => {
   const doc = new DOMParser().parseFromString(await exportXml(mindmap), 'text/xml');
   expect(doc.getElementsByTagName('parsererror')).toHaveLength(0);

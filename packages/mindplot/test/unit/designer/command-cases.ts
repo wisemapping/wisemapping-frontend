@@ -176,6 +176,13 @@ export const CASES: CommandCases = {
   changeBorderStyleToTopic: {
     'to one': (map) => actions(map).changeBorderStyleToTopic(WITH_CENTRAL, 'dashed'),
   },
+  changeBoundaryToTopic: {
+    'a new one': (map) => actions(map).changeBoundaryToTopic(SEVERAL, { style: 'dashed' }),
+    'its colour': (map) => actions(map).changeBoundaryToTopic(SEVERAL, { color: '#99aabb' }),
+    'to that of the branch': (map) =>
+      actions(map).changeBoundaryToTopic(SEVERAL, { color: undefined }),
+    'to none': (map) => actions(map).changeBoundaryToTopic(SEVERAL, undefined),
+  },
   changeShapeTypeToTopic: {
     'to one': (map) => actions(map).changeShapeTypeToTopic(WITH_CENTRAL, 'elipse'),
     'to that of the theme': (map) => actions(map).changeShapeTypeToTopic(SEVERAL, undefined),

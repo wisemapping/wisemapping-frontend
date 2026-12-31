@@ -42,6 +42,8 @@ export const CONTENT_KEYS = [
   'fontStyle',
   'borderColor',
   'borderStyle',
+  'boundaryStyle',
+  'boundaryColor',
   'backgroundColor',
   'connectionStyle',
   'connectionColor',

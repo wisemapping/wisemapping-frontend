@@ -40,6 +40,7 @@ const FR: LocaleMessages = {
     "Impossible d'effacer un noeud ou une relation. Au moins un objet de la carte doit être sélectionné.",
   CLIPBOARD_IS_EMPTY: 'Rien à copier. Presse-papier vide.',
   CENTRAL_TOPIC_CAN_NOT_BE_DELETED: 'Le noeud racine ne peut pas être effacé.',
+  CENTRAL_TOPIC_CAN_NOT_HAVE_BOUNDARY: 'Le noeud racine ne peut pas avoir de contour.',
   RELATIONSHIP_COULD_NOT_BE_CREATED:
     'Impossible de créer relation. Un noeud parent doit être sélectionné au préalable.',
   SESSION_EXPIRED: 'Votre session a expiré, veuillez vous reconnecter.',

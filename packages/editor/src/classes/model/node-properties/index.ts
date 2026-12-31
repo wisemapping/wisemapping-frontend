@@ -71,6 +71,8 @@ export type NodeProperties = {
   fillColor: NodeProperty<string | undefined>;
   borderColor: NodeProperty<string | undefined>;
   borderStyle: NodeProperty<StrokeStyle | undefined>;
+  boundaryStyle: NodeProperty<StrokeStyle | undefined>;
+  boundaryColor: NodeProperty<string | undefined>;
   shape: NodeProperty<TopicShapeType | undefined>;
   connectionStyle: NodeProperty<LineType | undefined>;
   connectionColor: NodeProperty<string | undefined>;
@@ -161,6 +163,16 @@ export const buildNodeProperties = (designer: Designer): NodeProperties => {
         return strokeStyleOf(shared((topic) => topic.getBorderStyle()));
       },
       setValue: (style) => designer.changeBorderStyle(style),
+    },
+    // Without a style the boundary goes, with its colour. Without a colour it has that of the branch,
+    // and a colour given to a topic without a boundary adds one.
+    boundaryStyle: {
+      getValue: () => shared((topic) => topic.getModel().getBoundaryStyle()),
+      setValue: (style) => designer.changeBoundary(style && { style }),
+    },
+    boundaryColor: {
+      getValue: () => shared((topic) => topic.getModel().getBoundaryColor()),
+      setValue: (color) => designer.changeBoundary({ color }),
     },
     // The model's own shape and line, not the theme's: 'none' reads as no shape.
     shape: {

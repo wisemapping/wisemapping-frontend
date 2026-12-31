@@ -20,12 +20,12 @@ exports[`Every command addFeatureToTopic: a note 1`] = `
 {
   "mindmap, tree, list": [
     "- <topic central="true" text="Central" id="0"/>",
-    "- in 1: <topic order="0" text="A1" id="2"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
+    "- in 1: <topic order="0" text="A1" id="2" boundary="dotted" boundaryColor="#aabbcc"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
     "- in 3: <topic order="0" text="B1" shape="none" imageEmoji="🎉" id="4" fontStyle=";;;bold;italic;"/>",
     "- in 7: <topic order="0" text="C1" id="8"/>",
     "+ <topic central="true" text="Central" id="0"><note><![CDATA[<b>Two</b>
 lines ]]]]><![CDATA[>]]></note></topic>",
-    "+ in 1: <topic order="0" text="A1" id="2"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/><note><![CDATA[<b>Two</b>
+    "+ in 1: <topic order="0" text="A1" id="2" boundary="dotted" boundaryColor="#aabbcc"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/><note><![CDATA[<b>Two</b>
 lines ]]]]><![CDATA[>]]></note></topic>",
     "+ in 3: <topic order="0" text="B1" shape="none" imageEmoji="🎉" id="4" fontStyle=";;;bold;italic;"><note><![CDATA[<b>Two</b>
 lines ]]]]><![CDATA[>]]></note></topic>",
@@ -41,9 +41,9 @@ lines ]]]]><![CDATA[>]]></note></topic>",
 exports[`Every command addFeatureToTopic: a note with what is not saved 1`] = `
 {
   "mindmap, tree, list": [
-    "- in 1: <topic order="0" text="A1" id="2"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
+    "- in 1: <topic order="0" text="A1" id="2" boundary="dotted" boundaryColor="#aabbcc"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
     "- in 3: <topic order="0" text="B1" shape="none" imageEmoji="🎉" id="4" fontStyle=";;;bold;italic;"/>",
-    "+ in 1: <topic order="0" text="A1" id="2"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/><note><![CDATA[ab
+    "+ in 1: <topic order="0" text="A1" id="2" boundary="dotted" boundaryColor="#aabbcc"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/><note><![CDATA[ab
 c]]></note></topic>",
     "+ in 3: <topic order="0" text="B1" shape="none" imageEmoji="🎉" id="4" fontStyle=";;;bold;italic;"><note><![CDATA[ab
 c]]></note></topic>",
@@ -59,13 +59,13 @@ exports[`Every command addFeatureToTopic: an icon 1`] = `
   "mindmap, tree, list": [
     "- <topic central="true" text="Central" id="0"/>",
     "- in 0: <topic order="0" text="A" id="1" bgColor="#ff0000"><note><![CDATA[Of A]]></note></topic>",
-    "- in 1: <topic order="0" text="A1" id="2"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
+    "- in 1: <topic order="0" text="A1" id="2" boundary="dotted" boundaryColor="#aabbcc"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
     "- in 3: <topic order="0" text="B1" shape="none" imageEmoji="🎉" id="4" fontStyle=";;;bold;italic;"/>",
     "- in 7: <topic order="0" text="C1" id="8"/>",
     "- <topic position="400,400" text="Floating" id="5"/>",
     "+ <topic central="true" text="Central" id="0"><eicon id="⭐"/></topic>",
     "+ in 0: <topic order="0" text="A" id="1" bgColor="#ff0000"><note><![CDATA[Of A]]></note><eicon id="⭐"/></topic>",
-    "+ in 1: <topic order="0" text="A1" id="2"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/><eicon id="⭐"/></topic>",
+    "+ in 1: <topic order="0" text="A1" id="2" boundary="dotted" boundaryColor="#aabbcc"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/><eicon id="⭐"/></topic>",
     "+ in 3: <topic order="0" text="B1" shape="none" imageEmoji="🎉" id="4" fontStyle=";;;bold;italic;"><eicon id="⭐"/></topic>",
     "+ in 7: <topic order="0" text="C1" id="8"><eicon id="⭐"/></topic>",
     "+ <topic position="400,400" text="Floating" id="5"><eicon id="⭐"/></topic>",
@@ -153,10 +153,10 @@ exports[`Every command addTopics: connected to nothing 1`] = `
 exports[`Every command addTopics: several, under several 1`] = `
 {
   "mindmap, tree, list": [
-    "- in 1: <topic order="0" text="A1" id="2"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
+    "- in 1: <topic order="0" text="A1" id="2" boundary="dotted" boundaryColor="#aabbcc"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
     "- in 1: <topic order="1" text="A2" id="6"><task progress="50"/></topic>",
     "+ in 1: <topic order="0" text="In A" id="100"/>",
-    "+ in 1: <topic order="1" text="A1" id="2"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
+    "+ in 1: <topic order="1" text="A1" id="2" boundary="dotted" boundaryColor="#aabbcc"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
     "+ in 1: <topic order="2" text="A2" id="6"><task progress="50"/></topic>",
     "+ in 1: <topic order="3" text="In A too" id="103"/>",
     "+ in 10: <topic order="0" text="In D" id="101"/>",
@@ -197,12 +197,12 @@ exports[`Every command changeBackgroundColorToTopic: to the one that one has 1`]
 {
   "mindmap, tree, list": [
     "- <topic central="true" text="Central" id="0"/>",
-    "- in 1: <topic order="0" text="A1" id="2"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
+    "- in 1: <topic order="0" text="A1" id="2" boundary="dotted" boundaryColor="#aabbcc"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
     "- in 3: <topic order="0" text="B1" shape="none" imageEmoji="🎉" id="4" fontStyle=";;;bold;italic;"/>",
     "- in 7: <topic order="0" text="C1" id="8"/>",
     "- <topic position="400,400" text="Floating" id="5"/>",
     "+ <topic central="true" text="Central" id="0" bgColor="#ff0000"/>",
-    "+ in 1: <topic order="0" text="A1" id="2" bgColor="#ff0000"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
+    "+ in 1: <topic order="0" text="A1" id="2" bgColor="#ff0000" boundary="dotted" boundaryColor="#aabbcc"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
     "+ in 3: <topic order="0" text="B1" shape="none" imageEmoji="🎉" id="4" fontStyle=";;;bold;italic;" bgColor="#ff0000"/>",
     "+ in 7: <topic order="0" text="C1" id="8" bgColor="#ff0000"/>",
     "+ <topic position="400,400" text="Floating" id="5" bgColor="#ff0000"/>",
@@ -218,13 +218,13 @@ exports[`Every command changeBorderColorToTopic: to one 1`] = `
   "mindmap, tree, list": [
     "- <topic central="true" text="Central" id="0"/>",
     "- in 0: <topic order="0" text="A" id="1" bgColor="#ff0000"><note><![CDATA[Of A]]></note></topic>",
-    "- in 1: <topic order="0" text="A1" id="2"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
+    "- in 1: <topic order="0" text="A1" id="2" boundary="dotted" boundaryColor="#aabbcc"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
     "- in 3: <topic order="0" text="B1" shape="none" imageEmoji="🎉" id="4" fontStyle=";;;bold;italic;"/>",
     "- in 7: <topic order="0" text="C1" id="8"/>",
     "- <topic position="400,400" text="Floating" id="5"/>",
     "+ <topic central="true" text="Central" id="0" brColor="#445566"/>",
     "+ in 0: <topic order="0" text="A" id="1" bgColor="#ff0000" brColor="#445566"><note><![CDATA[Of A]]></note></topic>",
-    "+ in 1: <topic order="0" text="A1" id="2" brColor="#445566"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
+    "+ in 1: <topic order="0" text="A1" id="2" brColor="#445566" boundary="dotted" boundaryColor="#aabbcc"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
     "+ in 3: <topic order="0" text="B1" shape="none" imageEmoji="🎉" id="4" fontStyle=";;;bold;italic;" brColor="#445566"/>",
     "+ in 7: <topic order="0" text="C1" id="8" brColor="#445566"/>",
     "+ <topic position="400,400" text="Floating" id="5" brColor="#445566"/>",
@@ -240,16 +240,88 @@ exports[`Every command changeBorderStyleToTopic: to one 1`] = `
   "mindmap, tree, list": [
     "- <topic central="true" text="Central" id="0"/>",
     "- in 0: <topic order="0" text="A" id="1" bgColor="#ff0000"><note><![CDATA[Of A]]></note></topic>",
-    "- in 1: <topic order="0" text="A1" id="2"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
+    "- in 1: <topic order="0" text="A1" id="2" boundary="dotted" boundaryColor="#aabbcc"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
     "- in 3: <topic order="0" text="B1" shape="none" imageEmoji="🎉" id="4" fontStyle=";;;bold;italic;"/>",
     "- in 7: <topic order="0" text="C1" id="8"/>",
     "- <topic position="400,400" text="Floating" id="5"/>",
     "+ <topic central="true" text="Central" id="0" brStyle="dashed"/>",
     "+ in 0: <topic order="0" text="A" id="1" bgColor="#ff0000" brStyle="dashed"><note><![CDATA[Of A]]></note></topic>",
-    "+ in 1: <topic order="0" text="A1" id="2" brStyle="dashed"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
+    "+ in 1: <topic order="0" text="A1" id="2" brStyle="dashed" boundary="dotted" boundaryColor="#aabbcc"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
     "+ in 3: <topic order="0" text="B1" shape="none" imageEmoji="🎉" id="4" fontStyle=";;;bold;italic;" brStyle="dashed"/>",
     "+ in 7: <topic order="0" text="C1" id="8" brStyle="dashed"/>",
     "+ <topic position="400,400" text="Floating" id="5" brStyle="dashed"/>",
+    "selected: 0 1 2 4 5 3-5",
+    "selected once undone: 0 1 2 4 5 3-5",
+    "selected once redone: 0 1 2 4 5 3-5",
+  ],
+}
+`;
+
+exports[`Every command changeBoundaryToTopic: a new one 1`] = `
+{
+  "mindmap, tree, list": [
+    "- in 0: <topic order="0" text="A" id="1" bgColor="#ff0000"><note><![CDATA[Of A]]></note></topic>",
+    "- in 1: <topic order="0" text="A1" id="2" boundary="dotted" boundaryColor="#aabbcc"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
+    "- in 3: <topic order="0" text="B1" shape="none" imageEmoji="🎉" id="4" fontStyle=";;;bold;italic;"/>",
+    "- in 7: <topic order="0" text="C1" id="8"/>",
+    "- <topic position="400,400" text="Floating" id="5"/>",
+    "+ in 0: <topic order="0" text="A" id="1" bgColor="#ff0000" boundary="dashed"><note><![CDATA[Of A]]></note></topic>",
+    "+ in 1: <topic order="0" text="A1" id="2" boundary="dashed" boundaryColor="#aabbcc"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
+    "+ in 3: <topic order="0" text="B1" shape="none" imageEmoji="🎉" id="4" fontStyle=";;;bold;italic;" boundary="dashed"/>",
+    "+ in 7: <topic order="0" text="C1" id="8" boundary="dashed"/>",
+    "+ <topic position="400,400" text="Floating" id="5" boundary="dashed"/>",
+    "selected: 0 1 2 4 5 3-5",
+    "selected once undone: 0 1 2 4 5 3-5",
+    "selected once redone: 0 1 2 4 5 3-5",
+  ],
+}
+`;
+
+exports[`Every command changeBoundaryToTopic: its colour 1`] = `
+{
+  "mindmap, tree, list": [
+    "- in 0: <topic order="0" text="A" id="1" bgColor="#ff0000"><note><![CDATA[Of A]]></note></topic>",
+    "- in 1: <topic order="0" text="A1" id="2" boundary="dotted" boundaryColor="#aabbcc"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
+    "- in 3: <topic order="0" text="B1" shape="none" imageEmoji="🎉" id="4" fontStyle=";;;bold;italic;"/>",
+    "- in 7: <topic order="0" text="C1" id="8"/>",
+    "- <topic position="400,400" text="Floating" id="5"/>",
+    "+ in 0: <topic order="0" text="A" id="1" bgColor="#ff0000" boundary="solid" boundaryColor="#99aabb"><note><![CDATA[Of A]]></note></topic>",
+    "+ in 1: <topic order="0" text="A1" id="2" boundary="dotted" boundaryColor="#99aabb"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
+    "+ in 3: <topic order="0" text="B1" shape="none" imageEmoji="🎉" id="4" fontStyle=";;;bold;italic;" boundary="solid" boundaryColor="#99aabb"/>",
+    "+ in 7: <topic order="0" text="C1" id="8" boundary="solid" boundaryColor="#99aabb"/>",
+    "+ <topic position="400,400" text="Floating" id="5" boundary="solid" boundaryColor="#99aabb"/>",
+    "selected: 0 1 2 4 5 3-5",
+    "selected once undone: 0 1 2 4 5 3-5",
+    "selected once redone: 0 1 2 4 5 3-5",
+  ],
+}
+`;
+
+exports[`Every command changeBoundaryToTopic: to none 1`] = `
+{
+  "mindmap, tree, list": [
+    "- in 1: <topic order="0" text="A1" id="2" boundary="dotted" boundaryColor="#aabbcc"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
+    "+ in 1: <topic order="0" text="A1" id="2"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
+    "selected: 0 1 2 4 5 3-5",
+    "selected once undone: 0 1 2 4 5 3-5",
+    "selected once redone: 0 1 2 4 5 3-5",
+  ],
+}
+`;
+
+exports[`Every command changeBoundaryToTopic: to that of the branch 1`] = `
+{
+  "mindmap, tree, list": [
+    "- in 0: <topic order="0" text="A" id="1" bgColor="#ff0000"><note><![CDATA[Of A]]></note></topic>",
+    "- in 1: <topic order="0" text="A1" id="2" boundary="dotted" boundaryColor="#aabbcc"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
+    "- in 3: <topic order="0" text="B1" shape="none" imageEmoji="🎉" id="4" fontStyle=";;;bold;italic;"/>",
+    "- in 7: <topic order="0" text="C1" id="8"/>",
+    "- <topic position="400,400" text="Floating" id="5"/>",
+    "+ in 0: <topic order="0" text="A" id="1" bgColor="#ff0000" boundary="solid"><note><![CDATA[Of A]]></note></topic>",
+    "+ in 1: <topic order="0" text="A1" id="2" boundary="dotted"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
+    "+ in 3: <topic order="0" text="B1" shape="none" imageEmoji="🎉" id="4" fontStyle=";;;bold;italic;" boundary="solid"/>",
+    "+ in 7: <topic order="0" text="C1" id="8" boundary="solid"/>",
+    "+ <topic position="400,400" text="Floating" id="5" boundary="solid"/>",
     "selected: 0 1 2 4 5 3-5",
     "selected once undone: 0 1 2 4 5 3-5",
     "selected once redone: 0 1 2 4 5 3-5",
@@ -340,13 +412,13 @@ exports[`Every command changeConnectionColorToTopic: to one 1`] = `
   "mindmap, tree, list": [
     "- <topic central="true" text="Central" id="0"/>",
     "- in 0: <topic order="0" text="A" id="1" bgColor="#ff0000"><note><![CDATA[Of A]]></note></topic>",
-    "- in 1: <topic order="0" text="A1" id="2"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
+    "- in 1: <topic order="0" text="A1" id="2" boundary="dotted" boundaryColor="#aabbcc"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
     "- in 3: <topic order="0" text="B1" shape="none" imageEmoji="🎉" id="4" fontStyle=";;;bold;italic;"/>",
     "- in 7: <topic order="0" text="C1" id="8"/>",
     "- <topic position="400,400" text="Floating" id="5"/>",
     "+ <topic central="true" text="Central" id="0" connColor="#778899"/>",
     "+ in 0: <topic order="0" text="A" id="1" bgColor="#ff0000" connColor="#778899"><note><![CDATA[Of A]]></note></topic>",
-    "+ in 1: <topic order="0" text="A1" id="2" connColor="#778899"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
+    "+ in 1: <topic order="0" text="A1" id="2" boundary="dotted" boundaryColor="#aabbcc" connColor="#778899"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
     "+ in 3: <topic order="0" text="B1" shape="none" imageEmoji="🎉" id="4" fontStyle=";;;bold;italic;" connColor="#778899"/>",
     "+ in 7: <topic order="0" text="C1" id="8" connColor="#778899"/>",
     "+ <topic position="400,400" text="Floating" id="5" connColor="#778899"/>",
@@ -362,13 +434,13 @@ exports[`Every command changeConnectionStyleToTopic: to one 1`] = `
   "mindmap, tree, list": [
     "- <topic central="true" text="Central" id="0"/>",
     "- in 0: <topic order="0" text="A" id="1" bgColor="#ff0000"><note><![CDATA[Of A]]></note></topic>",
-    "- in 1: <topic order="0" text="A1" id="2"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
+    "- in 1: <topic order="0" text="A1" id="2" boundary="dotted" boundaryColor="#aabbcc"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
     "- in 3: <topic order="0" text="B1" shape="none" imageEmoji="🎉" id="4" fontStyle=";;;bold;italic;"/>",
     "- in 7: <topic order="0" text="C1" id="8"/>",
     "- <topic position="400,400" text="Floating" id="5"/>",
     "+ <topic central="true" text="Central" id="0" connStyle="1"/>",
     "+ in 0: <topic order="0" text="A" id="1" bgColor="#ff0000" connStyle="1"><note><![CDATA[Of A]]></note></topic>",
-    "+ in 1: <topic order="0" text="A1" id="2" connStyle="1"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
+    "+ in 1: <topic order="0" text="A1" id="2" boundary="dotted" boundaryColor="#aabbcc" connStyle="1"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
     "+ in 3: <topic order="0" text="B1" shape="none" imageEmoji="🎉" id="4" fontStyle=";;;bold;italic;" connStyle="1"/>",
     "+ in 7: <topic order="0" text="C1" id="8" connStyle="1"/>",
     "+ <topic position="400,400" text="Floating" id="5" connStyle="1"/>",
@@ -382,8 +454,8 @@ exports[`Every command changeConnectionStyleToTopic: to one 1`] = `
 exports[`Every command changeFeatureToTopic: the link 1`] = `
 {
   "mindmap, tree, list": [
-    "- in 1: <topic order="0" text="A1" id="2"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
-    "+ in 1: <topic order="0" text="A1" id="2"><link url="https://example.org/other" urlType="url"/><eicon id="⭐"/></topic>",
+    "- in 1: <topic order="0" text="A1" id="2" boundary="dotted" boundaryColor="#aabbcc"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
+    "+ in 1: <topic order="0" text="A1" id="2" boundary="dotted" boundaryColor="#aabbcc"><link url="https://example.org/other" urlType="url"/><eicon id="⭐"/></topic>",
     "selected: 0 1 2 4 5 3-5",
     "selected once undone: 0 1 2 4 5 3-5",
     "selected once redone: 0 1 2 4 5 3-5",
@@ -408,13 +480,13 @@ exports[`Every command changeFontColorToTopic: to one 1`] = `
   "mindmap, tree, list": [
     "- <topic central="true" text="Central" id="0"/>",
     "- in 0: <topic order="0" text="A" id="1" bgColor="#ff0000"><note><![CDATA[Of A]]></note></topic>",
-    "- in 1: <topic order="0" text="A1" id="2"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
+    "- in 1: <topic order="0" text="A1" id="2" boundary="dotted" boundaryColor="#aabbcc"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
     "- in 3: <topic order="0" text="B1" shape="none" imageEmoji="🎉" id="4" fontStyle=";;;bold;italic;"/>",
     "- in 7: <topic order="0" text="C1" id="8"/>",
     "- <topic position="400,400" text="Floating" id="5"/>",
     "+ <topic central="true" text="Central" id="0" fontStyle=";;#112233;;;"/>",
     "+ in 0: <topic order="0" text="A" id="1" fontStyle=";;#112233;;;" bgColor="#ff0000"><note><![CDATA[Of A]]></note></topic>",
-    "+ in 1: <topic order="0" text="A1" id="2" fontStyle=";;#112233;;;"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
+    "+ in 1: <topic order="0" text="A1" id="2" fontStyle=";;#112233;;;" boundary="dotted" boundaryColor="#aabbcc"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
     "+ in 3: <topic order="0" text="B1" shape="none" imageEmoji="🎉" id="4" fontStyle=";;#112233;bold;italic;"/>",
     "+ in 7: <topic order="0" text="C1" id="8" fontStyle=";;#112233;;;"/>",
     "+ <topic position="400,400" text="Floating" id="5" fontStyle=";;#112233;;;"/>",
@@ -430,13 +502,13 @@ exports[`Every command changeFontFamilyToTopic: to one 1`] = `
   "mindmap, tree, list": [
     "- <topic central="true" text="Central" id="0"/>",
     "- in 0: <topic order="0" text="A" id="1" bgColor="#ff0000"><note><![CDATA[Of A]]></note></topic>",
-    "- in 1: <topic order="0" text="A1" id="2"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
+    "- in 1: <topic order="0" text="A1" id="2" boundary="dotted" boundaryColor="#aabbcc"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
     "- in 3: <topic order="0" text="B1" shape="none" imageEmoji="🎉" id="4" fontStyle=";;;bold;italic;"/>",
     "- in 7: <topic order="0" text="C1" id="8"/>",
     "- <topic position="400,400" text="Floating" id="5"/>",
     "+ <topic central="true" text="Central" id="0" fontStyle="Arial;;;;;"/>",
     "+ in 0: <topic order="0" text="A" id="1" fontStyle="Arial;;;;;" bgColor="#ff0000"><note><![CDATA[Of A]]></note></topic>",
-    "+ in 1: <topic order="0" text="A1" id="2" fontStyle="Arial;;;;;"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
+    "+ in 1: <topic order="0" text="A1" id="2" fontStyle="Arial;;;;;" boundary="dotted" boundaryColor="#aabbcc"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
     "+ in 3: <topic order="0" text="B1" shape="none" imageEmoji="🎉" id="4" fontStyle="Arial;;;bold;italic;"/>",
     "+ in 7: <topic order="0" text="C1" id="8" fontStyle="Arial;;;;;"/>",
     "+ <topic position="400,400" text="Floating" id="5" fontStyle="Arial;;;;;"/>",
@@ -451,12 +523,12 @@ exports[`Every command changeFontSizeToTopic: to a decimal one 1`] = `
 {
   "mindmap, tree, list": [
     "- in 0: <topic order="0" text="A" id="1" bgColor="#ff0000"><note><![CDATA[Of A]]></note></topic>",
-    "- in 1: <topic order="0" text="A1" id="2"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
+    "- in 1: <topic order="0" text="A1" id="2" boundary="dotted" boundaryColor="#aabbcc"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
     "- in 3: <topic order="0" text="B1" shape="none" imageEmoji="🎉" id="4" fontStyle=";;;bold;italic;"/>",
     "- in 7: <topic order="0" text="C1" id="8"/>",
     "- <topic position="400,400" text="Floating" id="5"/>",
     "+ in 0: <topic order="0" text="A" id="1" fontStyle=";10;;;;" bgColor="#ff0000"><note><![CDATA[Of A]]></note></topic>",
-    "+ in 1: <topic order="0" text="A1" id="2" fontStyle=";10;;;;"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
+    "+ in 1: <topic order="0" text="A1" id="2" fontStyle=";10;;;;" boundary="dotted" boundaryColor="#aabbcc"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
     "+ in 3: <topic order="0" text="B1" shape="none" imageEmoji="🎉" id="4" fontStyle=";10;;bold;italic;"/>",
     "+ in 7: <topic order="0" text="C1" id="8" fontStyle=";10;;;;"/>",
     "+ <topic position="400,400" text="Floating" id="5" fontStyle=";10;;;;"/>",
@@ -472,13 +544,13 @@ exports[`Every command changeFontSizeToTopic: to one 1`] = `
   "mindmap, tree, list": [
     "- <topic central="true" text="Central" id="0"/>",
     "- in 0: <topic order="0" text="A" id="1" bgColor="#ff0000"><note><![CDATA[Of A]]></note></topic>",
-    "- in 1: <topic order="0" text="A1" id="2"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
+    "- in 1: <topic order="0" text="A1" id="2" boundary="dotted" boundaryColor="#aabbcc"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
     "- in 3: <topic order="0" text="B1" shape="none" imageEmoji="🎉" id="4" fontStyle=";;;bold;italic;"/>",
     "- in 7: <topic order="0" text="C1" id="8"/>",
     "- <topic position="400,400" text="Floating" id="5"/>",
     "+ <topic central="true" text="Central" id="0" fontStyle=";15;;;;"/>",
     "+ in 0: <topic order="0" text="A" id="1" fontStyle=";15;;;;" bgColor="#ff0000"><note><![CDATA[Of A]]></note></topic>",
-    "+ in 1: <topic order="0" text="A1" id="2" fontStyle=";15;;;;"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
+    "+ in 1: <topic order="0" text="A1" id="2" fontStyle=";15;;;;" boundary="dotted" boundaryColor="#aabbcc"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
     "+ in 3: <topic order="0" text="B1" shape="none" imageEmoji="🎉" id="4" fontStyle=";15;;bold;italic;"/>",
     "+ in 7: <topic order="0" text="C1" id="8" fontStyle=";15;;;;"/>",
     "+ <topic position="400,400" text="Floating" id="5" fontStyle=";15;;;;"/>",
@@ -494,13 +566,13 @@ exports[`Every command changeFontStyleToTopic: of some that have it 1`] = `
   "mindmap, tree, list": [
     "- <topic central="true" text="Central" id="0"/>",
     "- in 0: <topic order="0" text="A" id="1" bgColor="#ff0000"><note><![CDATA[Of A]]></note></topic>",
-    "- in 1: <topic order="0" text="A1" id="2"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
+    "- in 1: <topic order="0" text="A1" id="2" boundary="dotted" boundaryColor="#aabbcc"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
     "- in 3: <topic order="0" text="B1" shape="none" imageEmoji="🎉" id="4" fontStyle=";;;bold;italic;"/>",
     "- in 7: <topic order="0" text="C1" id="8"/>",
     "- <topic position="400,400" text="Floating" id="5"/>",
     "+ <topic central="true" text="Central" id="0" fontStyle=";;;;italic;"/>",
     "+ in 0: <topic order="0" text="A" id="1" fontStyle=";;;;italic;" bgColor="#ff0000"><note><![CDATA[Of A]]></note></topic>",
-    "+ in 1: <topic order="0" text="A1" id="2" fontStyle=";;;;italic;"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
+    "+ in 1: <topic order="0" text="A1" id="2" fontStyle=";;;;italic;" boundary="dotted" boundaryColor="#aabbcc"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
     "+ in 3: <topic order="0" text="B1" shape="none" imageEmoji="🎉" id="4" fontStyle=";;;bold;normal;"/>",
     "+ in 7: <topic order="0" text="C1" id="8" fontStyle=";;;;italic;"/>",
     "+ <topic position="400,400" text="Floating" id="5" fontStyle=";;;;italic;"/>",
@@ -516,13 +588,13 @@ exports[`Every command changeFontWeightToTopic: of some that have it 1`] = `
   "mindmap, tree, list": [
     "- <topic central="true" text="Central" id="0"/>",
     "- in 0: <topic order="0" text="A" id="1" bgColor="#ff0000"><note><![CDATA[Of A]]></note></topic>",
-    "- in 1: <topic order="0" text="A1" id="2"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
+    "- in 1: <topic order="0" text="A1" id="2" boundary="dotted" boundaryColor="#aabbcc"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
     "- in 3: <topic order="0" text="B1" shape="none" imageEmoji="🎉" id="4" fontStyle=";;;bold;italic;"/>",
     "- in 7: <topic order="0" text="C1" id="8"/>",
     "- <topic position="400,400" text="Floating" id="5"/>",
     "+ <topic central="true" text="Central" id="0" fontStyle=";;;normal;;"/>",
     "+ in 0: <topic order="0" text="A" id="1" fontStyle=";;;bold;;" bgColor="#ff0000"><note><![CDATA[Of A]]></note></topic>",
-    "+ in 1: <topic order="0" text="A1" id="2" fontStyle=";;;bold;;"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
+    "+ in 1: <topic order="0" text="A1" id="2" fontStyle=";;;bold;;" boundary="dotted" boundaryColor="#aabbcc"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
     "+ in 3: <topic order="0" text="B1" shape="none" imageEmoji="🎉" id="4" fontStyle=";;;normal;italic;"/>",
     "+ in 7: <topic order="0" text="C1" id="8" fontStyle=";;;bold;;"/>",
     "+ <topic position="400,400" text="Floating" id="5" fontStyle=";;;bold;;"/>",
@@ -550,13 +622,13 @@ exports[`Every command changeImageEmojiCharToTopic: to one 1`] = `
   "mindmap, tree, list": [
     "- <topic central="true" text="Central" id="0"/>",
     "- in 0: <topic order="0" text="A" id="1" bgColor="#ff0000"><note><![CDATA[Of A]]></note></topic>",
-    "- in 1: <topic order="0" text="A1" id="2"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
+    "- in 1: <topic order="0" text="A1" id="2" boundary="dotted" boundaryColor="#aabbcc"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
     "- in 3: <topic order="0" text="B1" shape="none" imageEmoji="🎉" id="4" fontStyle=";;;bold;italic;"/>",
     "- in 7: <topic order="0" text="C1" id="8"/>",
     "- <topic position="400,400" text="Floating" id="5"/>",
     "+ <topic central="true" text="Central" imageEmoji="🚀" id="0"/>",
     "+ in 0: <topic order="0" text="A" imageEmoji="🚀" id="1" bgColor="#ff0000"><note><![CDATA[Of A]]></note></topic>",
-    "+ in 1: <topic order="0" text="A1" imageEmoji="🚀" id="2"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
+    "+ in 1: <topic order="0" text="A1" imageEmoji="🚀" id="2" boundary="dotted" boundaryColor="#aabbcc"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
     "+ in 3: <topic order="0" text="B1" shape="none" imageEmoji="🚀" id="4" fontStyle=";;;bold;italic;"/>",
     "+ in 7: <topic order="0" text="C1" imageEmoji="🚀" id="8"/>",
     "+ <topic position="400,400" text="Floating" imageEmoji="🚀" id="5"/>",
@@ -572,13 +644,13 @@ exports[`Every command changeImageGalleryIconNameToTopic: to one 1`] = `
   "mindmap, tree, list": [
     "- <topic central="true" text="Central" id="0"/>",
     "- in 0: <topic order="0" text="A" id="1" bgColor="#ff0000"><note><![CDATA[Of A]]></note></topic>",
-    "- in 1: <topic order="0" text="A1" id="2"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
+    "- in 1: <topic order="0" text="A1" id="2" boundary="dotted" boundaryColor="#aabbcc"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
     "- in 3: <topic order="0" text="B1" shape="none" imageEmoji="🎉" id="4" fontStyle=";;;bold;italic;"/>",
     "- in 7: <topic order="0" text="C1" id="8"/>",
     "- <topic position="400,400" text="Floating" id="5"/>",
     "+ <topic central="true" text="Central" imageGallery="home" id="0"/>",
     "+ in 0: <topic order="0" text="A" imageGallery="home" id="1" bgColor="#ff0000"><note><![CDATA[Of A]]></note></topic>",
-    "+ in 1: <topic order="0" text="A1" imageGallery="home" id="2"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
+    "+ in 1: <topic order="0" text="A1" imageGallery="home" id="2" boundary="dotted" boundaryColor="#aabbcc"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
     "+ in 3: <topic order="0" text="B1" shape="none" imageGallery="home" id="4" fontStyle=";;;bold;italic;"/>",
     "+ in 7: <topic order="0" text="C1" imageGallery="home" id="8"/>",
     "+ <topic position="400,400" text="Floating" imageGallery="home" id="5"/>",
@@ -712,13 +784,13 @@ exports[`Every command changeShapeTypeToTopic: to one 1`] = `
   "mindmap, tree, list": [
     "- <topic central="true" text="Central" id="0"/>",
     "- in 0: <topic order="0" text="A" id="1" bgColor="#ff0000"><note><![CDATA[Of A]]></note></topic>",
-    "- in 1: <topic order="0" text="A1" id="2"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
+    "- in 1: <topic order="0" text="A1" id="2" boundary="dotted" boundaryColor="#aabbcc"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
     "- in 3: <topic order="0" text="B1" shape="none" imageEmoji="🎉" id="4" fontStyle=";;;bold;italic;"/>",
     "- in 7: <topic order="0" text="C1" id="8"/>",
     "- <topic position="400,400" text="Floating" id="5"/>",
     "+ <topic central="true" text="Central" shape="elipse" id="0"/>",
     "+ in 0: <topic order="0" text="A" shape="elipse" id="1" bgColor="#ff0000"><note><![CDATA[Of A]]></note></topic>",
-    "+ in 1: <topic order="0" text="A1" shape="elipse" id="2"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
+    "+ in 1: <topic order="0" text="A1" shape="elipse" id="2" boundary="dotted" boundaryColor="#aabbcc"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
     "+ in 3: <topic order="0" text="B1" shape="elipse" imageEmoji="🎉" id="4" fontStyle=";;;bold;italic;"/>",
     "+ in 7: <topic order="0" text="C1" shape="elipse" id="8"/>",
     "+ <topic position="400,400" text="Floating" shape="elipse" id="5"/>",
@@ -761,11 +833,11 @@ exports[`Every command changeTaskToTopic: the progress of several, parent and ch
 {
   "mindmap, tree, list": [
     "- in 0: <topic order="0" text="A" id="1" bgColor="#ff0000"><note><![CDATA[Of A]]></note></topic>",
-    "- in 1: <topic order="0" text="A1" id="2"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
+    "- in 1: <topic order="0" text="A1" id="2" boundary="dotted" boundaryColor="#aabbcc"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
     "- in 1: <topic order="1" text="A2" id="6"><task progress="50"/></topic>",
     "- in 3: <topic order="0" text="B1" shape="none" imageEmoji="🎉" id="4" fontStyle=";;;bold;italic;"/>",
     "+ in 0: <topic order="0" text="A" id="1" bgColor="#ff0000"><note><![CDATA[Of A]]></note><task progress="100"/></topic>",
-    "+ in 1: <topic order="0" text="A1" id="2"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/><task progress="100"/></topic>",
+    "+ in 1: <topic order="0" text="A1" id="2" boundary="dotted" boundaryColor="#aabbcc"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/><task progress="100"/></topic>",
     "+ in 1: <topic order="1" text="A2" id="6"><task progress="100"/></topic>",
     "+ in 3: <topic order="0" text="B1" shape="none" imageEmoji="🎉" id="4" fontStyle=";;;bold;italic;"><task progress="100"/></topic>",
     "selected: 0 1 2 4 5 3-5",
@@ -791,12 +863,12 @@ exports[`Every command changeTextToTopic: to nothing 1`] = `
 {
   "mindmap, tree, list": [
     "- in 0: <topic order="0" text="A" id="1" bgColor="#ff0000"><note><![CDATA[Of A]]></note></topic>",
-    "- in 1: <topic order="0" text="A1" id="2"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
+    "- in 1: <topic order="0" text="A1" id="2" boundary="dotted" boundaryColor="#aabbcc"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
     "- in 3: <topic order="0" text="B1" shape="none" imageEmoji="🎉" id="4" fontStyle=";;;bold;italic;"/>",
     "- in 7: <topic order="0" text="C1" id="8"/>",
     "- <topic position="400,400" text="Floating" id="5"/>",
     "+ in 0: <topic order="0" id="1" bgColor="#ff0000"><note><![CDATA[Of A]]></note></topic>",
-    "+ in 1: <topic order="0" id="2"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
+    "+ in 1: <topic order="0" id="2" boundary="dotted" boundaryColor="#aabbcc"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
     "+ in 3: <topic order="0" shape="none" imageEmoji="🎉" id="4" fontStyle=";;;bold;italic;"/>",
     "+ in 7: <topic order="0" id="8"/>",
     "+ <topic position="400,400" id="5"/>",
@@ -812,13 +884,13 @@ exports[`Every command changeTextToTopic: to one line 1`] = `
   "mindmap, tree, list": [
     "- <topic central="true" text="Central" id="0"/>",
     "- in 0: <topic order="0" text="A" id="1" bgColor="#ff0000"><note><![CDATA[Of A]]></note></topic>",
-    "- in 1: <topic order="0" text="A1" id="2"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
+    "- in 1: <topic order="0" text="A1" id="2" boundary="dotted" boundaryColor="#aabbcc"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
     "- in 3: <topic order="0" text="B1" shape="none" imageEmoji="🎉" id="4" fontStyle=";;;bold;italic;"/>",
     "- in 7: <topic order="0" text="C1" id="8"/>",
     "- <topic position="400,400" text="Floating" id="5"/>",
     "+ <topic central="true" text="Same &amp; &lt;b&gt;same&lt;/b&gt;" id="0"/>",
     "+ in 0: <topic order="0" text="Same &amp; &lt;b&gt;same&lt;/b&gt;" id="1" bgColor="#ff0000"><note><![CDATA[Of A]]></note></topic>",
-    "+ in 1: <topic order="0" text="Same &amp; &lt;b&gt;same&lt;/b&gt;" id="2"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
+    "+ in 1: <topic order="0" text="Same &amp; &lt;b&gt;same&lt;/b&gt;" id="2" boundary="dotted" boundaryColor="#aabbcc"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
     "+ in 3: <topic order="0" text="Same &amp; &lt;b&gt;same&lt;/b&gt;" shape="none" imageEmoji="🎉" id="4" fontStyle=";;;bold;italic;"/>",
     "+ in 7: <topic order="0" text="Same &amp; &lt;b&gt;same&lt;/b&gt;" id="8"/>",
     "+ <topic position="400,400" text="Same &amp; &lt;b&gt;same&lt;/b&gt;" id="5"/>",
@@ -833,14 +905,14 @@ exports[`Every command changeTextToTopic: to one with what is not saved 1`] = `
 {
   "mindmap, tree, list": [
     "- in 0: <topic order="0" text="A" id="1" bgColor="#ff0000"><note><![CDATA[Of A]]></note></topic>",
-    "- in 1: <topic order="0" text="A1" id="2"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
+    "- in 1: <topic order="0" text="A1" id="2" boundary="dotted" boundaryColor="#aabbcc"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
     "- in 3: <topic order="0" text="B1" shape="none" imageEmoji="🎉" id="4" fontStyle=";;;bold;italic;"/>",
     "- in 7: <topic order="0" text="C1" id="8"/>",
     "- <topic position="400,400" text="Floating" id="5"/>",
     "+ in 0: <topic order="0" id="1" bgColor="#ff0000"><text><![CDATA[ab
 c
 ]]></text><note><![CDATA[Of A]]></note></topic>",
-    "+ in 1: <topic order="0" id="2"><text><![CDATA[ab
+    "+ in 1: <topic order="0" id="2" boundary="dotted" boundaryColor="#aabbcc"><text><![CDATA[ab
 c
 ]]></text><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
     "+ in 3: <topic order="0" shape="none" imageEmoji="🎉" id="4" fontStyle=";;;bold;italic;"><text><![CDATA[ab
@@ -863,14 +935,14 @@ exports[`Every command changeTextToTopic: to several 1`] = `
 {
   "mindmap, tree, list": [
     "- in 0: <topic order="0" text="A" id="1" bgColor="#ff0000"><note><![CDATA[Of A]]></note></topic>",
-    "- in 1: <topic order="0" text="A1" id="2"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
+    "- in 1: <topic order="0" text="A1" id="2" boundary="dotted" boundaryColor="#aabbcc"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
     "- in 3: <topic order="0" text="B1" shape="none" imageEmoji="🎉" id="4" fontStyle=";;;bold;italic;"/>",
     "- in 7: <topic order="0" text="C1" id="8"/>",
     "- <topic position="400,400" text="Floating" id="5"/>",
     "+ in 0: <topic order="0" id="1" bgColor="#ff0000"><text><![CDATA[One
 two ]]]]><![CDATA[>
 "three"]]></text><note><![CDATA[Of A]]></note></topic>",
-    "+ in 1: <topic order="0" id="2"><text><![CDATA[One
+    "+ in 1: <topic order="0" id="2" boundary="dotted" boundaryColor="#aabbcc"><text><![CDATA[One
 two ]]]]><![CDATA[>
 "three"]]></text><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
     "+ in 3: <topic order="0" shape="none" imageEmoji="🎉" id="4" fontStyle=";;;bold;italic;"><text><![CDATA[One
@@ -956,7 +1028,7 @@ exports[`Every command deleteEntities: several branches, one inside another 1`] 
 {
   "mindmap": [
     "- in 0: <topic order="0" text="A" id="1" bgColor="#ff0000"><note><![CDATA[Of A]]></note></topic>",
-    "- in 1: <topic order="0" text="A1" id="2"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
+    "- in 1: <topic order="0" text="A1" id="2" boundary="dotted" boundaryColor="#aabbcc"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
     "- in 1: <topic order="1" text="A2" id="6"><task progress="50"/></topic>",
     "- in 3: <topic order="0" text="B1" shape="none" imageEmoji="🎉" id="4" fontStyle=";;;bold;italic;"/>",
     "- in 0: <topic order="2" text="C" shrink="true" id="7"/>",
@@ -971,7 +1043,7 @@ exports[`Every command deleteEntities: several branches, one inside another 1`] 
   ],
   "tree, list": [
     "- in 0: <topic order="0" text="A" id="1" bgColor="#ff0000"><note><![CDATA[Of A]]></note></topic>",
-    "- in 1: <topic order="0" text="A1" id="2"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
+    "- in 1: <topic order="0" text="A1" id="2" boundary="dotted" boundaryColor="#aabbcc"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
     "- in 1: <topic order="1" text="A2" id="6"><task progress="50"/></topic>",
     "- in 0: <topic order="1" text="B" id="3"/>",
     "- in 3: <topic order="0" text="B1" shape="none" imageEmoji="🎉" id="4" fontStyle=";;;bold;italic;"/>",
@@ -1047,10 +1119,10 @@ exports[`Every command dragTopic: to another parent 1`] = `
 exports[`Every command dragTopic: to another place of the same one 1`] = `
 {
   "mindmap, tree, list": [
-    "- in 1: <topic order="0" text="A1" id="2"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
+    "- in 1: <topic order="0" text="A1" id="2" boundary="dotted" boundaryColor="#aabbcc"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
     "- in 1: <topic order="1" text="A2" id="6"><task progress="50"/></topic>",
     "+ in 1: <topic order="0" text="A2" id="6"><task progress="50"/></topic>",
-    "+ in 1: <topic order="1" text="A1" id="2"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
+    "+ in 1: <topic order="1" text="A1" id="2" boundary="dotted" boundaryColor="#aabbcc"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
     "selected: 0 1 2 4 5 3-5",
     "selected once undone: 0 1 2 4 5 3-5",
     "selected once redone: 0 1 2 4 5 3-5",
@@ -1155,8 +1227,8 @@ exports[`Every command moveTopic: a floating one 1`] = `
 exports[`Every command removeFeatureFromTopic: one of two 1`] = `
 {
   "mindmap, tree, list": [
-    "- in 1: <topic order="0" text="A1" id="2"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
-    "+ in 1: <topic order="0" text="A1" id="2"><eicon id="⭐"/></topic>",
+    "- in 1: <topic order="0" text="A1" id="2" boundary="dotted" boundaryColor="#aabbcc"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
+    "+ in 1: <topic order="0" text="A1" id="2" boundary="dotted" boundaryColor="#aabbcc"><eicon id="⭐"/></topic>",
     "selected: 0 1 2 4 5 3-5",
     "selected once undone: 0 1 2 4 5 3-5",
     "selected once redone: 0 1 2 4 5 3-5",

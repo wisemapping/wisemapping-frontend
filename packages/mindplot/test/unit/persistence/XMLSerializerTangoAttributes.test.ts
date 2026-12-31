@@ -255,3 +255,26 @@ describe('XMLSerializerTango map attributes', () => {
     expect(mindmap.findNodeById(next)!.getText()).toBe('a');
   });
 });
+
+describe('XMLSerializerTango boundary', () => {
+  const topicOf = (mindmap: Mindmap) => mindmap.getCentralTopic()!.getChildren()[0]!;
+  const withBoundary = (attributes: string) => load(map(`<topic text="A" id="2" ${attributes}/>`));
+
+  it('saves and loads its style and its colour', () => {
+    const topic = topicOf(roundTrip(withBoundary('boundary="dotted" boundaryColor="#e67e22"')));
+    expect(topic.getBoundaryStyle()).toBe('dotted');
+    expect(topic.getBoundaryColor()).toBe('#e67e22');
+  });
+
+  it('ignores a style that it does not know, with a warning', () => {
+    const warn = jest.spyOn(console, 'warn').mockImplementation(() => undefined);
+    expect(topicOf(withBoundary('boundary="wavy"')).getBoundaryStyle()).toBeUndefined();
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining('wavy'));
+  });
+
+  it('keeps a colour without a style, which draws nothing', () => {
+    const topic = topicOf(roundTrip(withBoundary('boundaryColor="#e67e22"')));
+    expect(topic.getBoundaryStyle()).toBeUndefined();
+    expect(topic.getBoundaryColor()).toBe('#e67e22');
+  });
+});

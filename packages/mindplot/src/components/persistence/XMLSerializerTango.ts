@@ -274,6 +274,16 @@ class XMLSerializerTango implements XMLMindmapSerializer {
       parentTopic.setAttribute('brStyle', borderStyle);
     }
 
+    const boundaryStyle = topic.getBoundaryStyle();
+    if (boundaryStyle) {
+      parentTopic.setAttribute('boundary', boundaryStyle);
+    }
+
+    const boundaryColor = topic.getBoundaryColor();
+    if (boundaryColor) {
+      parentTopic.setAttribute('boundaryColor', boundaryColor);
+    }
+
     // Save the model's explicit connection style (undefined means use theme default)
     const connectionStyle = topic.getConnectionStyle();
     if (connectionStyle !== undefined) {
@@ -627,6 +637,23 @@ class XMLSerializerTango implements XMLMindmapSerializer {
           `Unknown border style '${borderStyle}' for topic ${topic.getId()}, ignoring it.`,
         );
       }
+    }
+
+    // Unknown values are ignored: the branch has no boundary.
+    const boundaryStyle = domElem.getAttribute('boundary');
+    if (boundaryStyle) {
+      if (isStrokeStyle(boundaryStyle)) {
+        topic.setBoundaryStyle(boundaryStyle);
+      } else {
+        console.warn(
+          `Unknown boundary '${boundaryStyle}' for topic ${topic.getId()}, ignoring it.`,
+        );
+      }
+    }
+
+    const boundaryColor = domElem.getAttribute('boundaryColor');
+    if (boundaryColor) {
+      topic.setBoundaryColor(boundaryColor);
     }
 
     const order = domElem.getAttribute('order');

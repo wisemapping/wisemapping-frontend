@@ -52,6 +52,23 @@ const exportMindmap = async (mindmap: Mindmap): Promise<Document> => {
 const exportedTopic = (doc: Document): Element => doc.querySelector('node[ID="ID_2"]')!;
 
 describe('FreemindExporter', () => {
+  test('a boundary is a cloud, with a colour only when it has its own', async () => {
+    const cloudOf = async (color: string | undefined) =>
+      exportedTopic(
+        await exportMindmap(
+          buildMindmap((topic) => {
+            topic.setBoundaryStyle('dashed');
+            topic.setBoundaryColor(color);
+          }),
+        ),
+      ).querySelector(':scope > cloud');
+    expect((await cloudOf('#ffcc00'))?.getAttribute('COLOR')).toBe('#ffcc00');
+    expect(await cloudOf(undefined)).not.toBeNull();
+    expect((await cloudOf(undefined))?.hasAttribute('COLOR')).toBe(false);
+    const without = exportedTopic(await exportMindmap(buildMindmap(() => undefined)));
+    expect(without.querySelector('cloud')).toBeNull();
+  });
+
   test('converts rgb() colors to hexadecimal', async () => {
     const doc = await exportMindmap(
       buildMindmap((topic) => {

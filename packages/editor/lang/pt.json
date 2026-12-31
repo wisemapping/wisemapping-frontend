@@ -1141,5 +1141,20 @@
   },
   "appbar.tooltip-help": {
     "defaultMessage": "Ajuda"
+  },
+  "unified-styling.tab.boundary": {
+    "defaultMessage": "Contorno"
+  },
+  "unified-styling.boundary-style": {
+    "defaultMessage": "Estilo do Contorno"
+  },
+  "unified-styling.boundary-color": {
+    "defaultMessage": "Cor do Contorno"
+  },
+  "icon-collection.boundary.none": {
+    "defaultMessage": "Nenhum"
+  },
+  "icon-collection.boundary.none-tooltip": {
+    "defaultMessage": "Nenhum - Sem contorno ao redor do ramo"
   }
 }

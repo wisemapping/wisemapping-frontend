@@ -75,7 +75,11 @@ class ListSorter extends ContiguousSorter {
     const height = previous
       ? this._computeChildrenHeight(treeSet, previous)
       : parent.getSize().height + LIST_ROW_PADDING * 2;
-    return { x: x + LIST_DROP_MARK_WIDTH / 2, y: rowTop + height };
+    // The branch before it starts higher with a boundary.
+    return {
+      x: x + LIST_DROP_MARK_WIDTH / 2,
+      y: rowTop - (previous?.getBoundaryPadding() ?? 0) + height,
+    };
   }
 
   computeOffsets(
@@ -92,7 +96,7 @@ class ListSorter extends ContiguousSorter {
       const size = child.getSize();
       result.set(child.getId(), {
         x: left + size.width / 2,
-        y: rowTop + LIST_ROW_PADDING + size.height / 2,
+        y: rowTop + child.getBoundaryPadding() + LIST_ROW_PADDING + size.height / 2,
       });
       rowTop += this._getBranchHeight(treeSet, child, extentById);
     });
@@ -105,7 +109,7 @@ class ListSorter extends ContiguousSorter {
     node: Node,
     heightCache?: Map<number, number>,
   ): number {
-    let result = node.getSize().height + LIST_ROW_PADDING * 2;
+    let result = node.getSize().height + (LIST_ROW_PADDING + node.getBoundaryPadding()) * 2;
     if (!node.areChildrenShrunken()) {
       treeSet.getShownChildren(node).forEach((child) => {
         result += this._computeChildrenHeight(treeSet, child, heightCache);

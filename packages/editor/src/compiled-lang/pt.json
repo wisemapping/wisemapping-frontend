@@ -801,6 +801,18 @@
       "value": "Sólido"
     }
   ],
+  "icon-collection.boundary.none": [
+    {
+      "type": 0,
+      "value": "Nenhum"
+    }
+  ],
+  "icon-collection.boundary.none-tooltip": [
+    {
+      "type": 0,
+      "value": "Nenhum - Sem contorno ao redor do ramo"
+    }
+  ],
   "icon-collection.connection.arc": [
     {
       "type": 0,
@@ -2327,6 +2339,18 @@
       "value": "Estilo de Borda"
     }
   ],
+  "unified-styling.boundary-color": [
+    {
+      "type": 0,
+      "value": "Cor do Contorno"
+    }
+  ],
+  "unified-styling.boundary-style": [
+    {
+      "type": 0,
+      "value": "Estilo do Contorno"
+    }
+  ],
   "unified-styling.connection-style": [
     {
       "type": 0,
@@ -2349,6 +2373,12 @@
     {
       "type": 0,
       "value": "Borda"
+    }
+  ],
+  "unified-styling.tab.boundary": [
+    {
+      "type": 0,
+      "value": "Contorno"
     }
   ],
   "unified-styling.tab.connector": [

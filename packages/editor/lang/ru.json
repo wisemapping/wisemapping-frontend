@@ -1141,5 +1141,20 @@
   },
   "appbar.tooltip-help": {
     "defaultMessage": "Справка"
+  },
+  "unified-styling.tab.boundary": {
+    "defaultMessage": "Контур"
+  },
+  "unified-styling.boundary-style": {
+    "defaultMessage": "Стиль контура"
+  },
+  "unified-styling.boundary-color": {
+    "defaultMessage": "Цвет контура"
+  },
+  "icon-collection.boundary.none": {
+    "defaultMessage": "Нет"
+  },
+  "icon-collection.boundary.none-tooltip": {
+    "defaultMessage": "Нет - Без контура вокруг ветви"
   }
 }

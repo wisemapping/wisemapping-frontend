@@ -793,6 +793,18 @@
       "value": "ठोस"
     }
   ],
+  "icon-collection.boundary.none": [
+    {
+      "type": 0,
+      "value": "कोई नहीं"
+    }
+  ],
+  "icon-collection.boundary.none-tooltip": [
+    {
+      "type": 0,
+      "value": "कोई नहीं - शाखा के चारों ओर कोई सीमा नहीं"
+    }
+  ],
   "icon-collection.connection.arc": [
     {
       "type": 0,
@@ -2315,6 +2327,18 @@
       "value": "बॉर्डर शैली"
     }
   ],
+  "unified-styling.boundary-color": [
+    {
+      "type": 0,
+      "value": "सीमा रंग"
+    }
+  ],
+  "unified-styling.boundary-style": [
+    {
+      "type": 0,
+      "value": "सीमा शैली"
+    }
+  ],
   "unified-styling.connection-style": [
     {
       "type": 0,
@@ -2337,6 +2361,12 @@
     {
       "type": 0,
       "value": "बॉर्डर"
+    }
+  ],
+  "unified-styling.tab.boundary": [
+    {
+      "type": 0,
+      "value": "सीमा"
     }
   ],
   "unified-styling.tab.connector": [

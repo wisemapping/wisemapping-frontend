@@ -771,6 +771,18 @@
       "value": "Nét liền"
     }
   ],
+  "icon-collection.boundary.none": [
+    {
+      "type": 0,
+      "value": "Không có"
+    }
+  ],
+  "icon-collection.boundary.none-tooltip": [
+    {
+      "type": 0,
+      "value": "Không có - Không có đường bao quanh nhánh"
+    }
+  ],
   "icon-collection.connection.arc": [
     {
       "type": 0,
@@ -2297,6 +2309,18 @@
       "value": "Kiểu viền"
     }
   ],
+  "unified-styling.boundary-color": [
+    {
+      "type": 0,
+      "value": "Màu đường bao"
+    }
+  ],
+  "unified-styling.boundary-style": [
+    {
+      "type": 0,
+      "value": "Kiểu đường bao"
+    }
+  ],
   "unified-styling.connection-style": [
     {
       "type": 0,
@@ -2319,6 +2343,12 @@
     {
       "type": 0,
       "value": "Viền"
+    }
+  ],
+  "unified-styling.tab.boundary": [
+    {
+      "type": 0,
+      "value": "Đường bao"
     }
   ],
   "unified-styling.tab.connector": [

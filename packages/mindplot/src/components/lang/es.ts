@@ -39,6 +39,7 @@ const ES: LocaleMessages = {
     'El tópico o la relación no pudo ser borrada. Debe selecionar al menos una.',
   CLIPBOARD_IS_EMPTY: 'Nada que copiar. Clipboard está vacio.',
   CENTRAL_TOPIC_CAN_NOT_BE_DELETED: 'El tópico central no puede ser borrado.',
+  CENTRAL_TOPIC_CAN_NOT_HAVE_BOUNDARY: 'El tópico central no puede tener un contorno.',
   RELATIONSHIP_COULD_NOT_BE_CREATED:
     'La relación no pudo ser creada. Una relación padre debe ser seleccionada primero.',
   SESSION_EXPIRED: 'Su session ha expirado. Por favor, ingrese nuevamente.',

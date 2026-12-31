@@ -117,6 +117,12 @@ export const randomEdit = (editor: Harness, random: (max: number) => number): vo
       actions.changeFontColorToTopic([id], random(3) ? '#112233' : undefined);
       actions.changeBorderColorToTopic([id], '#445566');
       actions.changeBorderStyleToTopic([id], 'dashed');
+      actions.changeBoundaryToTopic(
+        [id],
+        ([{ style: 'dotted' }, { color: '#99aabb' }, { color: undefined }, undefined] as const)[
+          random(4)
+        ],
+      );
       break;
     case 18:
       actions.changeShapeTypeToTopic(

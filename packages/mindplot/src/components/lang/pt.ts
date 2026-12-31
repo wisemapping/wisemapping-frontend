@@ -37,6 +37,7 @@ const PT: LocaleMessages = {
     'Não foi possível excluir o tópico ou relacionamento. Selecione pelo menos um elemento do mapa.',
   CLIPBOARD_IS_EMPTY: 'Nada para copiar. A área de transferência está vazia.',
   CENTRAL_TOPIC_CAN_NOT_BE_DELETED: 'O tópico central não pode ser excluído.',
+  CENTRAL_TOPIC_CAN_NOT_HAVE_BOUNDARY: 'O tópico central não pode ter um contorno.',
   RELATIONSHIP_COULD_NOT_BE_CREATED:
     'Não foi possível criar o relacionamento. Selecione primeiro o tópico de origem do relacionamento.',
   SESSION_EXPIRED: 'Sua sessão expirou. Faça login novamente.',

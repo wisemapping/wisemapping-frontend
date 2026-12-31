@@ -21,7 +21,8 @@ import type { LocaleMessages } from './en';
 const VI: LocaleMessages = {
   LOADING: 'Đang tải ..',
   TOPIC_IN_USE: '{name} đang làm việc trên chủ đề này. Hãy thử lại khi họ làm xong.',
-  UNDO_NOT_POSSIBLE: 'Không thể hoàn tác thay đổi đó: sau đó đã có người khác thay đổi cùng nội dung.',
+  UNDO_NOT_POSSIBLE:
+    'Không thể hoàn tác thay đổi đó: sau đó đã có người khác thay đổi cùng nội dung.',
   ZOOM_IN_ERROR: 'Mức phóng to quá cao.',
   ZOOM_ERROR: 'Không thể thu phóng thêm nữa.',
   ONLY_ONE_TOPIC_MUST_BE_SELECTED: 'Không thể tạo chủ đề. Chỉ được chọn một chủ đề.',
@@ -37,6 +38,7 @@ const VI: LocaleMessages = {
     'Không thể xóa chủ đề hoặc mối quan hệ. Cần chọn ít nhất một thành phần của sơ đồ.',
   CLIPBOARD_IS_EMPTY: 'Không có gì để sao chép. Bộ nhớ tạm đang trống.',
   CENTRAL_TOPIC_CAN_NOT_BE_DELETED: 'Không thể xóa chủ đề trung tâm.',
+  CENTRAL_TOPIC_CAN_NOT_HAVE_BOUNDARY: 'Chủ đề trung tâm không thể có đường bao.',
   RELATIONSHIP_COULD_NOT_BE_CREATED:
     'Không thể tạo mối quan hệ. Trước tiên cần chọn chủ đề bắt đầu của mối quan hệ.',
   SESSION_EXPIRED: 'Phiên làm việc của bạn đã hết hạn, vui lòng đăng nhập lại.',

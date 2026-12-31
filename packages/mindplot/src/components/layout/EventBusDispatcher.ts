@@ -20,6 +20,7 @@ import type INodeModel from '../model/INodeModel';
 import type SizeType from '../SizeType';
 import type LayoutEventBus from './LayoutEventBus';
 import type LayoutManager from './LayoutManager';
+import { boundaryPaddingOf } from '../boundaryBox';
 import { initialPosition, orderToConnect } from './layoutInput';
 import type { LayoutEventBusType, LayoutEvents } from '../LayoutEventBusType';
 
@@ -74,6 +75,7 @@ class EventBusDispatcher {
     if (this._layoutPending && this._layoutManager) {
       this._layoutPending = false;
       this._layoutManager.layout(true);
+      this._layoutEventBus.fireEvent('laidOut');
     }
   }
 
@@ -88,6 +90,9 @@ class EventBusDispatcher {
     this._on('childShrinked', this._childShrinked.bind(this));
     this._on('topicHidden', ({ node, hidden }) =>
       this.getLayoutManager().updateHiddenState(node.getId(), hidden),
+    );
+    this._on('topicBoundary', ({ node, padding }) =>
+      this.getLayoutManager().updateBoundaryPadding(node.getId(), padding),
     );
     this._on('forceLayout', this._forceLayout.bind(this));
   }
@@ -167,6 +172,7 @@ class EventBusDispatcher {
         initialPosition(node),
       );
       this.getLayoutManager().updateShrinkState(node.getId(), node.areChildrenShrunken());
+      this.getLayoutManager().updateBoundaryPadding(node.getId(), boundaryPaddingOf(node));
     }
   }
 
@@ -185,6 +191,7 @@ class EventBusDispatcher {
     if (layoutManager.needsLayout()) {
       layoutManager.layout(true);
     }
+    this._layoutEventBus.fireEvent('laidOut');
   }
 }
 

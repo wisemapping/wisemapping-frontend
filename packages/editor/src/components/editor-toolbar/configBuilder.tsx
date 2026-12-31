@@ -107,6 +107,8 @@ export const buildPanelConfigs = (
         fillColorModel={properties.fillColor}
         borderColorModel={properties.borderColor}
         borderStyleModel={properties.borderStyle}
+        boundaryStyleModel={properties.boundaryStyle}
+        boundaryColorModel={properties.boundaryColor}
         connectionStyleModel={properties.connectionStyle}
         connectionColorModel={properties.connectionColor}
       />

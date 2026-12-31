@@ -897,6 +897,18 @@
       "value": "Суцільний"
     }
   ],
+  "icon-collection.boundary.none": [
+    {
+      "type": 0,
+      "value": "Немає"
+    }
+  ],
+  "icon-collection.boundary.none-tooltip": [
+    {
+      "type": 0,
+      "value": "Немає - Без контуру навколо гілки"
+    }
+  ],
   "icon-collection.connection.arc": [
     {
       "type": 0,
@@ -2423,6 +2435,18 @@
       "value": "Стиль рамки"
     }
   ],
+  "unified-styling.boundary-color": [
+    {
+      "type": 0,
+      "value": "Колір контуру"
+    }
+  ],
+  "unified-styling.boundary-style": [
+    {
+      "type": 0,
+      "value": "Стиль контуру"
+    }
+  ],
   "unified-styling.connection-style": [
     {
       "type": 0,
@@ -2445,6 +2469,12 @@
     {
       "type": 0,
       "value": "Рамка"
+    }
+  ],
+  "unified-styling.tab.boundary": [
+    {
+      "type": 0,
+      "value": "Контур"
     }
   ],
   "unified-styling.tab.connector": [

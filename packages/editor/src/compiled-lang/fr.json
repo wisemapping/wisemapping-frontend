@@ -793,6 +793,18 @@
       "value": "Continu"
     }
   ],
+  "icon-collection.boundary.none": [
+    {
+      "type": 0,
+      "value": "Aucun"
+    }
+  ],
+  "icon-collection.boundary.none-tooltip": [
+    {
+      "type": 0,
+      "value": "Aucun - Pas de contour autour de la branche"
+    }
+  ],
   "icon-collection.connection.arc": [
     {
       "type": 0,
@@ -2315,6 +2327,18 @@
       "value": "Style de bordure"
     }
   ],
+  "unified-styling.boundary-color": [
+    {
+      "type": 0,
+      "value": "Couleur de contour"
+    }
+  ],
+  "unified-styling.boundary-style": [
+    {
+      "type": 0,
+      "value": "Style de contour"
+    }
+  ],
   "unified-styling.connection-style": [
     {
       "type": 0,
@@ -2337,6 +2361,12 @@
     {
       "type": 0,
       "value": "Bordure"
+    }
+  ],
+  "unified-styling.tab.boundary": [
+    {
+      "type": 0,
+      "value": "Contour"
     }
   ],
   "unified-styling.tab.connector": [

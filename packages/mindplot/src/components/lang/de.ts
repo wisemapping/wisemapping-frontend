@@ -41,6 +41,7 @@ const DE: LocaleMessages = {
     'Thema oder Beziehung konnte nicht gelöscht werden. Es muss mindestens ein Element der Mindmap ausgewählt werden.',
   CLIPBOARD_IS_EMPTY: 'Es gibt nichts zu kopieren. Die Zwischenablage ist leer.',
   CENTRAL_TOPIC_CAN_NOT_BE_DELETED: 'Das zentrale Thema kann nicht gelöscht werden.',
+  CENTRAL_TOPIC_CAN_NOT_HAVE_BOUNDARY: 'Das zentrale Thema kann keine Umrandung haben.',
   RELATIONSHIP_COULD_NOT_BE_CREATED:
     'Die Beziehung konnte nicht angelegt werden. Es muss erst ein Vater-Thema ausgewählt werden, um die Beziehung herzustellen.',
   SESSION_EXPIRED: 'Deine Sitzung ist abgelaufen, bitte melde dich erneut an.',

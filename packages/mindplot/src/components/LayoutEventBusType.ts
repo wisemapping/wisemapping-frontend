@@ -28,6 +28,10 @@ export type LayoutEvents = {
   childShrinked: NodeModel;
   /** A finished topic is hidden with its branch, or shown again: it takes no room when hidden. */
   topicHidden: { node: NodeModel; hidden: boolean };
+  /** The room a topic needs around its branch changed: see boundaryPaddingOf. */
+  topicBoundary: { node: NodeModel; padding: number };
+  /** Every topic is in its place, whether the layout moved any or not. */
+  laidOut: void;
   topicConnected: { parentNode: NodeModel; childNode: NodeModel };
   topicAdded: NodeModel;
   topicRemoved: NodeModel;

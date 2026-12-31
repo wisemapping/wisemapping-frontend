@@ -1141,5 +1141,20 @@
   },
   "appbar.tooltip-help": {
     "defaultMessage": "Aide"
+  },
+  "unified-styling.tab.boundary": {
+    "defaultMessage": "Contour"
+  },
+  "unified-styling.boundary-style": {
+    "defaultMessage": "Style de contour"
+  },
+  "unified-styling.boundary-color": {
+    "defaultMessage": "Couleur de contour"
+  },
+  "icon-collection.boundary.none": {
+    "defaultMessage": "Aucun"
+  },
+  "icon-collection.boundary.none-tooltip": {
+    "defaultMessage": "Aucun - Pas de contour autour de la branche"
   }
 }

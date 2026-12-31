@@ -783,6 +783,18 @@
       "value": "実線"
     }
   ],
+  "icon-collection.boundary.none": [
+    {
+      "type": 0,
+      "value": "なし"
+    }
+  ],
+  "icon-collection.boundary.none-tooltip": [
+    {
+      "type": 0,
+      "value": "なし - ブランチの周りに境界線を表示しません"
+    }
+  ],
   "icon-collection.connection.arc": [
     {
       "type": 0,
@@ -2305,6 +2317,18 @@
       "value": "ボーダースタイル"
     }
   ],
+  "unified-styling.boundary-color": [
+    {
+      "type": 0,
+      "value": "境界線の色"
+    }
+  ],
+  "unified-styling.boundary-style": [
+    {
+      "type": 0,
+      "value": "境界線のスタイル"
+    }
+  ],
   "unified-styling.connection-style": [
     {
       "type": 0,
@@ -2327,6 +2351,12 @@
     {
       "type": 0,
       "value": "ボーダー"
+    }
+  ],
+  "unified-styling.tab.boundary": [
+    {
+      "type": 0,
+      "value": "境界線"
     }
   ],
   "unified-styling.tab.connector": [

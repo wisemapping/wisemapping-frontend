@@ -793,6 +793,18 @@
       "value": "Solid"
     }
   ],
+  "icon-collection.boundary.none": [
+    {
+      "type": 0,
+      "value": "None"
+    }
+  ],
+  "icon-collection.boundary.none-tooltip": [
+    {
+      "type": 0,
+      "value": "None - No boundary around the branch"
+    }
+  ],
   "icon-collection.connection.arc": [
     {
       "type": 0,
@@ -2319,6 +2331,18 @@
       "value": "Border Style"
     }
   ],
+  "unified-styling.boundary-color": [
+    {
+      "type": 0,
+      "value": "Boundary Color"
+    }
+  ],
+  "unified-styling.boundary-style": [
+    {
+      "type": 0,
+      "value": "Boundary Style"
+    }
+  ],
   "unified-styling.connection-style": [
     {
       "type": 0,
@@ -2341,6 +2365,12 @@
     {
       "type": 0,
       "value": "Border"
+    }
+  ],
+  "unified-styling.tab.boundary": [
+    {
+      "type": 0,
+      "value": "Boundary"
     }
   ],
   "unified-styling.tab.connector": [

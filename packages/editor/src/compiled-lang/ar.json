@@ -883,6 +883,18 @@
       "value": "متصل"
     }
   ],
+  "icon-collection.boundary.none": [
+    {
+      "type": 0,
+      "value": "بدون"
+    }
+  ],
+  "icon-collection.boundary.none-tooltip": [
+    {
+      "type": 0,
+      "value": "بدون - لا يوجد إطار حول الفرع"
+    }
+  ],
   "icon-collection.connection.arc": [
     {
       "type": 0,
@@ -2409,6 +2421,18 @@
       "value": "نمط الحدود"
     }
   ],
+  "unified-styling.boundary-color": [
+    {
+      "type": 0,
+      "value": "لون الإطار"
+    }
+  ],
+  "unified-styling.boundary-style": [
+    {
+      "type": 0,
+      "value": "نمط الإطار"
+    }
+  ],
   "unified-styling.connection-style": [
     {
       "type": 0,
@@ -2431,6 +2455,12 @@
     {
       "type": 0,
       "value": "الحدود"
+    }
+  ],
+  "unified-styling.tab.boundary": [
+    {
+      "type": 0,
+      "value": "الإطار"
     }
   ],
   "unified-styling.tab.connector": [

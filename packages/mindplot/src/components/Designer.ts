@@ -26,6 +26,7 @@ import EventDispispatcher from './EventDispatcher';
 import StandaloneActionDispatcher from './StandaloneActionDispatcher';
 
 import CommandContext from './CommandContext';
+import type { BoundaryChange } from './ActionDispatcher';
 import ActionDispatcher from './ActionDispatcher';
 
 import DesignerModel from './DesignerModel';
@@ -37,6 +38,7 @@ import type { ViewportType } from './Canvas';
 import Presentation from './presentation/Presentation';
 import type { PresentationOptions } from './presentation/Presentation';
 
+import Boundaries from './Boundaries';
 import DragConnector from './DragConnector';
 import DragManager from './DragManager';
 import RelationshipPivot from './RelationshipPivot';
@@ -190,6 +192,12 @@ class Designer extends EventDispispatcher<DesignerEvents> {
 
   private _relPivot: RelationshipPivot;
 
+  private _boundaries: Boundaries;
+
+  private readonly _drawBoundaries = (): void => {
+    this._boundaries.refresh(this.getModel().getTopics());
+  };
+
   private _cleanScreen!: () => void;
 
   private _widgetManager: WidgetBuilder;
@@ -300,6 +308,10 @@ class Designer extends EventDispispatcher<DesignerEvents> {
 
     // Init layout manager ...
     this._eventBussDispatcher = new EventBusDispatcher(this._layoutEventBus);
+
+    // They go around the topics, wherever the layout left them. Every change ends with one.
+    this._boundaries = new Boundaries(this._canvas);
+    this._layoutEventBus.addEvent('laidOut', this._drawBoundaries);
 
     // Register events
     if (!this.isReadOnly()) {
@@ -889,6 +901,14 @@ class Designer extends EventDispispatcher<DesignerEvents> {
       maxX = Math.max(maxX, position.x + size.width / 2);
       minY = Math.min(minY, position.y - size.height / 2);
       maxY = Math.max(maxY, position.y + size.height / 2);
+
+      const boundary = this._boundaries.boxOf(topic);
+      if (boundary) {
+        minX = Math.min(minX, boundary.x);
+        maxX = Math.max(maxX, boundary.x + boundary.width);
+        minY = Math.min(minY, boundary.y);
+        maxY = Math.max(maxY, boundary.y + boundary.height);
+      }
     });
 
     let contentWidth = 0;
@@ -2042,7 +2062,10 @@ class Designer extends EventDispispatcher<DesignerEvents> {
     }
 
     mindmap.addRelationship(model);
-    return this._relationshipModelToRelationship(model);
+    const result = this._relationshipModelToRelationship(model);
+    // It was put behind everything.
+    this._boundaries.moveToBack();
+    return result;
   }
 
   /**
@@ -2227,6 +2250,17 @@ class Designer extends EventDispispatcher<DesignerEvents> {
     const topicsIds = this.getModel().filterTopicsIds(validateFunc, validateError);
     if (topicsIds.length > 0) {
       this._actionDispatcher.changeBorderStyleToTopic(topicsIds, style);
+    }
+  }
+
+  /** Changes the boundary around the branch of each selected topic; undefined takes it off. */
+  changeBoundary(change: BoundaryChange | undefined): void {
+    const topicsIds = this.getModel().filterTopicsIds(
+      (topic) => !topic.isCentralTopic(),
+      $msg('CENTRAL_TOPIC_CAN_NOT_HAVE_BOUNDARY'),
+    );
+    if (topicsIds.length > 0) {
+      this._actionDispatcher.changeBoundaryToTopic(topicsIds, change);
     }
   }
 
@@ -2791,6 +2825,7 @@ class Designer extends EventDispispatcher<DesignerEvents> {
     }
     this._cancelPanOnRelease?.();
     this._eventBussDispatcher.dispose();
+    this._layoutEventBus.removeEvent('laidOut', this._drawBoundaries);
 
     if (this._keyboard) {
       this._keyboard.dispose();

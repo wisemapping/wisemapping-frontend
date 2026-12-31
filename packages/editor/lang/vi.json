@@ -1141,5 +1141,20 @@
   },
   "appbar.tooltip-help": {
     "defaultMessage": "Trợ giúp"
+  },
+  "unified-styling.tab.boundary": {
+    "defaultMessage": "Đường bao"
+  },
+  "unified-styling.boundary-style": {
+    "defaultMessage": "Kiểu đường bao"
+  },
+  "unified-styling.boundary-color": {
+    "defaultMessage": "Màu đường bao"
+  },
+  "icon-collection.boundary.none": {
+    "defaultMessage": "Không có"
+  },
+  "icon-collection.boundary.none-tooltip": {
+    "defaultMessage": "Không có - Không có đường bao quanh nhánh"
   }
 }

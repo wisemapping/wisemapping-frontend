@@ -1141,5 +1141,20 @@
   },
   "appbar.tooltip-help": {
     "defaultMessage": "مساعدة"
+  },
+  "unified-styling.tab.boundary": {
+    "defaultMessage": "الإطار"
+  },
+  "unified-styling.boundary-style": {
+    "defaultMessage": "نمط الإطار"
+  },
+  "unified-styling.boundary-color": {
+    "defaultMessage": "لون الإطار"
+  },
+  "icon-collection.boundary.none": {
+    "defaultMessage": "بدون"
+  },
+  "icon-collection.boundary.none-tooltip": {
+    "defaultMessage": "بدون - لا يوجد إطار حول الفرع"
   }
 }

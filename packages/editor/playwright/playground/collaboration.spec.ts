@@ -17,7 +17,7 @@
  */
 
 import type { Page } from '@playwright/test';
-import { expect, MapEditor, test } from '../fixtures';
+import { expect, MapEditor, test, type DesignerHost } from '../fixtures';
 
 /** The room of the page (test/playground/map-render/js/collaboration.tsx). */
 type Room = {
@@ -127,6 +127,37 @@ test.describe('Several people on a map', () => {
     await workOn();
     await expect(topic).toHaveText(original ?? '');
     await expect(outline).toHaveText('');
+  });
+
+  test('draws the boundary that somebody else adds', async ({ mapEditor }) => {
+    // As the API tells it: the action of the one who edits, for "Mind Mapping".
+    await mapEditor.host.evaluate(
+      (host: DesignerHost<{ acceptActions(actions: unknown[]): Promise<void> }>) =>
+        host.getDesigner().acceptActions([
+          {
+            seq: 1,
+            action: {
+              type: 'changeBoundaryToTopic',
+              part:
+                '<map name="part" version="tango">' +
+                '<topic id="0" central="true"/><topic id="6" position="0,0" boundary="dashed" boundaryColor="#cc0000"/></map>',
+              style: [],
+              changed: [[6, ['boundaryStyle', 'boundaryColor']]],
+              features: [],
+              added: [],
+              removed: [],
+              children: [],
+              floating: [],
+              collapsed: [],
+              relationships: { removed: [], changed: [], added: 0 },
+            },
+          },
+        ]),
+    );
+    const boundary = mapEditor.host.locator('.mindplot-boundary');
+    await expect(boundary).toHaveCount(1);
+    await expect(boundary).toHaveAttribute('stroke', '#cc0000');
+    await expect(boundary).toHaveAttribute('stroke-dasharray');
   });
 
   test('tells who joins, and offers to edit once the map is free', async ({ page }) => {

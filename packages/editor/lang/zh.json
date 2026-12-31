@@ -1141,5 +1141,20 @@
   },
   "appbar.tooltip-help": {
     "defaultMessage": "帮助"
+  },
+  "unified-styling.tab.boundary": {
+    "defaultMessage": "边界"
+  },
+  "unified-styling.boundary-style": {
+    "defaultMessage": "边界样式"
+  },
+  "unified-styling.boundary-color": {
+    "defaultMessage": "边界颜色"
+  },
+  "icon-collection.boundary.none": {
+    "defaultMessage": "无"
+  },
+  "icon-collection.boundary.none-tooltip": {
+    "defaultMessage": "无 - 分支周围没有边界"
   }
 }

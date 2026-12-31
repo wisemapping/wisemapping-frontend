@@ -44,6 +44,7 @@ type NodeView = Omit<
   Node,
   | 'setShrunken'
   | 'setHidden'
+  | 'setBoundaryPadding'
   | 'setOrder'
   | 'resetPositionState'
   | 'resetOrderState'
@@ -133,6 +134,15 @@ class LayoutManager extends EventDispispatcher<LayoutManagerEvents> {
     const node = this._treeSet.find(id);
     if (node.isHidden() !== value) {
       node.setHidden(value);
+      this._changedSinceLayout = true;
+    }
+  }
+
+  /** Gives the branch of a node room for a boundary around it, or takes it back with 0. */
+  updateBoundaryPadding(id: number, value: number): void {
+    const node = this._treeSet.find(id);
+    if (node.getBoundaryPadding() !== value) {
+      node.setBoundaryPadding(value);
       this._changedSinceLayout = true;
     }
   }

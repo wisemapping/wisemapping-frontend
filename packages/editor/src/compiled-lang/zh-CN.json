@@ -779,6 +779,18 @@
       "value": "实线"
     }
   ],
+  "icon-collection.boundary.none": [
+    {
+      "type": 0,
+      "value": "无"
+    }
+  ],
+  "icon-collection.boundary.none-tooltip": [
+    {
+      "type": 0,
+      "value": "无 - 分支周围没有边界"
+    }
+  ],
   "icon-collection.connection.arc": [
     {
       "type": 0,
@@ -2309,6 +2321,18 @@
       "value": "边框样式"
     }
   ],
+  "unified-styling.boundary-color": [
+    {
+      "type": 0,
+      "value": "边界颜色"
+    }
+  ],
+  "unified-styling.boundary-style": [
+    {
+      "type": 0,
+      "value": "边界样式"
+    }
+  ],
   "unified-styling.connection-style": [
     {
       "type": 0,
@@ -2331,6 +2355,12 @@
     {
       "type": 0,
       "value": "边框"
+    }
+  ],
+  "unified-styling.tab.boundary": [
+    {
+      "type": 0,
+      "value": "边界"
     }
   ],
   "unified-styling.tab.connector": [

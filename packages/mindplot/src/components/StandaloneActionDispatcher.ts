@@ -18,7 +18,7 @@
 import TaskModel, { NOT_STARTED, type TaskChange } from './model/TaskModel';
 import { taskProgressOf } from './model/taskProgress';
 import { $assert } from './util/assert';
-import type { ActionDispatcherCommands } from './ActionDispatcher';
+import type { ActionDispatcherCommands, BoundaryChange } from './ActionDispatcher';
 import ActionDispatcher from './ActionDispatcher';
 import DesignerActionRunner from './DesignerActionRunner';
 import AddTopicCommand from './commands/AddTopicCommand';
@@ -191,6 +191,24 @@ class StandaloneActionDispatcher extends ActionDispatcher implements ActionDispa
     const command = new GenericFunctionCommand(commandFunc, topicsIds, style);
     command.setDiscardDuplicated('borderStyleCommandId');
     this.execute(command, { type: 'changeBorderStyleToTopic', content: topicsIds });
+  }
+
+  changeBoundaryToTopic(topicsIds: number[], change: BoundaryChange | undefined): void {
+    const commandFunc = (node: NodeModel, value: BoundaryChange | undefined) => {
+      if (value === undefined) {
+        node.setBoundaryStyle(undefined);
+        node.setBoundaryColor(undefined);
+        return;
+      }
+      // A colour chosen for a branch without a boundary gives it one.
+      node.setBoundaryStyle(value.style ?? node.getBoundaryStyle() ?? 'solid');
+      if ('color' in value) {
+        node.setBoundaryColor(value.color);
+      }
+    };
+
+    const command = new GenericFunctionCommand(commandFunc, topicsIds, change);
+    this.execute(command, { type: 'changeBoundaryToTopic', content: topicsIds });
   }
 
   /** */

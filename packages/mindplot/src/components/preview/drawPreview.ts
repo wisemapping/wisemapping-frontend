@@ -29,6 +29,12 @@ import {
   neuronPathData,
   neuronSeed,
 } from '@wisemapping/web2d';
+import {
+  BOUNDARY_FILL_OPACITY,
+  BOUNDARY_RADIUS,
+  BOUNDARY_STROKE_WIDTH,
+  type Box,
+} from '../boundaryBox';
 import { connectionStrokeWidth, curveStyleWidth } from '../connectionWidth';
 import { toTextWeight } from '../FontWeightType';
 import type { OrientationType } from '../layout/LayoutType';
@@ -136,6 +142,27 @@ const drawText = (topic: PreviewTopic, readable: boolean): string => {
 /** @param readable whether its text is written, or only a bar in its place */
 export const drawTopic = (topic: PreviewTopic, readable: boolean): string =>
   drawBox(topic) + drawText(topic, readable);
+
+/** The boundary around the branch of a topic, as Boundaries draws it. */
+export const drawBoundary = (topic: PreviewTopic, { x, y, width, height }: Box): string => {
+  const color = topic.getModel().getBoundaryColor() ?? topic.getConnectionColor();
+  return element('rect', {
+    x,
+    y,
+    width,
+    height,
+    rx: BOUNDARY_RADIUS,
+    fill: color,
+    'fill-opacity': String(BOUNDARY_FILL_OPACITY),
+    stroke: color,
+    'stroke-width': BOUNDARY_STROKE_WIDTH,
+    'stroke-dasharray':
+      ElementPeer.dashArray(
+        borderStrokeStyle(topic.getModel().getBoundaryStyle()),
+        BOUNDARY_STROKE_WIDTH,
+      ) || undefined,
+  });
+};
 
 /** The line from a topic to its parent, as TopicConnection draws it. */
 export const drawConnection = (

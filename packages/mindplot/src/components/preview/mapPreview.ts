@@ -15,6 +15,7 @@
  *   See the License for the specific language governing permissions and
  *   limitations under the License.
  */
+import { boundariesOf, boundaryPaddingOf } from '../boundaryBox';
 import LayoutManager from '../layout/LayoutManager';
 import { childrenToConnect, initialPosition, orderToConnect } from '../layout/layoutInput';
 import { LAYOUT_ORIENTATION } from '../layout/LayoutType';
@@ -26,7 +27,7 @@ import type SizeType from '../SizeType';
 import type { ThemeVariant } from '../theme/Theme';
 import ThemeFactory from '../theme/ThemeFactory';
 import ThemeResolutionCache from '../theme/ThemeResolutionCache';
-import { drawConnection, drawRelationship, drawTopic } from './drawPreview';
+import { drawBoundary, drawConnection, drawRelationship, drawTopic } from './drawPreview';
 import PreviewTopic from './PreviewTopic';
 import { estimateText, type MeasureText } from './previewText';
 import { element } from './svg';
@@ -159,6 +160,7 @@ const layOut = (mindmap: Mindmap, topics: PreviewTopic[]): void => {
       const position = initialPosition(model);
       topic.setPosition(position);
       manager.addNode(topic.getId(), topic.getSize(), position);
+      manager.updateBoundaryPadding(topic.getId(), boundaryPaddingOf(model));
     }
     if (parent) {
       manager.connectNode(parent.getId(), topic.getId(), orderToConnect(parent.getModel(), model));
@@ -177,15 +179,36 @@ export const previewTopics = (
   return topics;
 };
 
-const cornersOf = (topics: PreviewTopic[]): PositionType[] =>
-  topics.flatMap((topic) => {
+/** The boundaries around what is drawn, from the outermost to the innermost. */
+const boundariesToDraw = (topics: PreviewTopic[]) => {
+  const children = new Map<PreviewTopic | undefined, PreviewTopic[]>();
+  topics.forEach((topic) => {
+    const siblings = children.get(topic.getParent());
+    if (siblings) {
+      siblings.push(topic);
+    } else {
+      children.set(topic.getParent(), [topic]);
+    }
+  });
+  return (children.get(undefined) ?? [])
+    .flatMap((root) => boundariesOf(root, (topic) => children.get(topic) ?? []))
+    .reverse();
+};
+
+const cornersOf = (topics: PreviewTopic[]): PositionType[] => [
+  ...boundariesToDraw(topics).flatMap(({ box: { x, y, width, height } }) => [
+    { x, y },
+    { x: x + width, y: y + height },
+  ]),
+  ...topics.flatMap((topic) => {
     const { x, y } = topic.getCorner();
     const { width, height } = topic.getSize();
     return [
       { x, y },
       { x: x + width, y: y + height },
     ];
-  });
+  }),
+];
 
 /** The part of the map to show: all of it, centred, in the proportions of the picture. */
 const viewBoxOf = (
@@ -253,6 +276,7 @@ const draw = (
     },
     [
       element('rect', { x, y, width, height, fill: background }),
+      ...boundariesToDraw(topics).map(({ topic, box }) => drawBoundary(topic, box)),
       ...relationships.map(({ svg }) => svg),
       ...connections,
       ...topics.map((topic) => drawTopic(topic, topic.level <= textLevels)),

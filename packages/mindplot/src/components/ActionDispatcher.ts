@@ -75,6 +75,8 @@ export interface ActionDispatcherCommands {
   changeBackgroundColorToTopic: (topicsIds: number[], color: string | undefined) => void;
   changeBorderColorToTopic: (topicsIds: number[], color: string | undefined) => void;
   changeBorderStyleToTopic: (topicsIds: number[], style: string | undefined) => void;
+  /** Changes the boundary around the branches of the topics; undefined takes it off. */
+  changeBoundaryToTopic: (topicsIds: number[], change: BoundaryChange | undefined) => void;
   changeShapeTypeToTopic: (topicsIds: number[], shapeType: TopicShapeType | undefined) => void;
   changeConnectionStyleToTopic: (topicsIds: number[], lineType: LineType | undefined) => void;
   changeConnectionColorToTopic: (topicsIds: number[], value: string | undefined) => void;
@@ -96,6 +98,9 @@ export interface ActionDispatcherCommands {
   /** Changes the topics' tasks, making them tasks first; undefined makes them no longer tasks. */
   changeTaskToTopic: (topicsIds: number[], change: TaskChange | undefined) => void;
 }
+
+/** What changes of a boundary. The colour undefined is that of the branch. */
+export type BoundaryChange = { style?: StrokeStyle; color?: string | undefined };
 
 /** A dispatcher with its commands: what a designer builds, and what getInstance returns. */
 export type CommandDispatcher = ActionDispatcher & ActionDispatcherCommands;
