@@ -62,15 +62,19 @@ const TOP_TOOLS = ['touch-outline', 'zoom-to-fit-button', 'find-in-map-button', 
 /** The space left between the topic a panel is about and the panel, in pixels. */
 const SHEET_MARGIN = 24;
 
-/** Moves the map so that the topic selected is not under a sheet whose top is at `top`. */
+/** Moves the map so that the topic or the sticky note selected is not under a sheet whose top is at `top`. */
 const keepSelectionAbove = (designer: Designer, top: number): void => {
   const topic = designer.getModel().selectedTopic();
-  if (!topic) {
+  const note = designer.getModel().filterSelectedStickyNotes()[0]?.getBox();
+  // A topic is placed by its centre, and a sticky note by its corner.
+  const lowest = topic
+    ? { x: topic.getPosition().x, y: topic.getPosition().y + topic.getSize().height / 2 }
+    : note && { x: note.x, y: note.y + note.height };
+  if (!lowest) {
     return;
   }
-  const { x, y } = topic.getPosition();
   const canvas = designer.getWorkSpace();
-  const bottom = canvas.worldToClient(x, y + topic.getSize().height / 2).y;
+  const bottom = canvas.worldToClient(lowest.x, lowest.y).y;
   if (bottom > top - SHEET_MARGIN) {
     canvas.panBy(0, bottom - top + SHEET_MARGIN);
   }
@@ -118,7 +122,7 @@ const MapDock = ({
         ]
       : []),
     ...visualization,
-    ...(canEdit ? [panels.editCanvasStyleConfiguration] : []),
+    ...(canEdit ? [panels.addStickyNoteConfiguration, panels.editCanvasStyleConfiguration] : []),
   ];
 
   const isTopTool = (action: ActionConfig | undefined): boolean =>
@@ -167,6 +171,10 @@ const MapDock = ({
   );
 
   const topicLabel = intl.formatMessage({ id: 'touch.topic-tools', defaultMessage: 'Topic' });
+  const stickyNoteLabel = intl.formatMessage({
+    id: 'touch.sticky-note-tools',
+    defaultMessage: 'Sticky note',
+  });
   const mapLabel = intl.formatMessage({ id: 'touch.map-tools', defaultMessage: 'Map' });
   const done = intl.formatMessage({ id: 'touch.done', defaultMessage: 'Done' });
 
@@ -177,7 +185,7 @@ const MapDock = ({
     if (typing) {
       return bar(
         'typing',
-        topicLabel,
+        selection.stickyNoteCount > 0 ? stickyNoteLabel : topicLabel,
         <>
           <TouchBarButton
             startIcon={<KeyboardReturnIcon />}
@@ -216,7 +224,7 @@ const MapDock = ({
       );
     }
     if (multiSelecting) {
-      const count = selection.topicCount + selection.relationshipCount;
+      const count = selection.topicCount + selection.relationshipCount + selection.stickyNoteCount;
       return bar(
         'several',
         topicLabel,
@@ -272,6 +280,13 @@ const MapDock = ({
           defaultMessage: 'Relationship Style',
         }),
         strip([panels.relationshipStyleConfiguration, topicActions.delete]),
+      );
+    }
+    if (selection.stickyNoteCount > 0) {
+      return bar(
+        'sticky-note',
+        stickyNoteLabel,
+        strip([topicActions.edit, panels.stickyNoteStyleConfiguration, topicActions.delete]),
       );
     }
     return undefined;

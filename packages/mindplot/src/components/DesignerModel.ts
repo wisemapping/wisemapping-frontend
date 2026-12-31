@@ -19,6 +19,7 @@ import { $assert } from './util/assert';
 import type CentralTopic from './CentralTopic';
 import type { DesignerOptions } from './DesignerOptionsBuilder';
 import type Relationship from './Relationship';
+import type StickyNote from './StickyNote';
 import type Topic from './Topic';
 import type NodeModel from './model/NodeModel';
 import { $notify } from './model/ToolbarNotifier';
@@ -41,6 +42,11 @@ class DesignerModel {
 
   // The selected relationships, kept by Relationship.setOnFocus, like _selectedTopics.
   private _selectedRelationships = new Set<Relationship>();
+
+  private _stickyNotes: StickyNote[] = [];
+
+  // The selected sticky notes, kept by StickyNote.setOnFocus, like _selectedTopics.
+  private _selectedStickyNotes = new Set<StickyNote>();
 
   constructor(options: DesignerOptions) {
     this._zoom = options.zoom;
@@ -147,11 +153,45 @@ class DesignerModel {
     }
   }
 
-  getEntities(): (Relationship | Topic)[] {
-    let result: (Relationship | Topic)[] = [];
-    result = result.concat(this._topics);
-    result = result.concat(this._relationships);
-    return result;
+  getEntities(): (Relationship | Topic | StickyNote)[] {
+    return [...this._topics, ...this._relationships, ...this._stickyNotes];
+  }
+
+  getStickyNotes(): StickyNote[] {
+    return this._stickyNotes;
+  }
+
+  findStickyNoteById(id: number): StickyNote | undefined {
+    return this._stickyNotes.find((note) => note.getId() === id);
+  }
+
+  addStickyNote(note: StickyNote): void {
+    this._stickyNotes = [...this._stickyNotes, note].sort((a, b) => a.getId() - b.getId());
+  }
+
+  removeStickyNote(note: StickyNote): void {
+    this._stickyNotes = this._stickyNotes.filter((other) => other !== note);
+    this._selectedStickyNotes.delete(note);
+  }
+
+  filterSelectedStickyNotes(): StickyNote[] {
+    return this._stickyNotes.filter((note) => note.isOnFocus());
+  }
+
+  countSelectedStickyNotes(): number {
+    return this._selectedStickyNotes.size;
+  }
+
+  /**
+   * Records that a sticky note of this model was selected or unselected.
+   * @internal Called by StickyNote.setOnFocus.
+   */
+  setStickyNoteSelected(note: StickyNote, selected: boolean): void {
+    if (selected) {
+      this._selectedStickyNotes.add(note);
+    } else {
+      this._selectedStickyNotes.delete(note);
+    }
   }
 
   removeTopic(topic: Topic): void {

@@ -26,7 +26,7 @@ import type SizeType from '../SizeType';
 import type { ThemeVariant } from '../theme/Theme';
 import ThemeFactory from '../theme/ThemeFactory';
 import ThemeResolutionCache from '../theme/ThemeResolutionCache';
-import { drawConnection, drawRelationship, drawTopic } from './drawPreview';
+import { drawConnection, drawRelationship, drawStickyNote, drawTopic } from './drawPreview';
 import PreviewTopic from './PreviewTopic';
 import { estimateText, type MeasureText } from './previewText';
 import { element } from './svg';
@@ -57,7 +57,7 @@ export type MapPreviewOptions = {
   /** The size of the picture, in pixels: 320 x 200 if not given. */
   size?: SizeType;
   variant?: ThemeVariant;
-  /** A map with more topics than these is skipped. */
+  /** A map with more topics and sticky notes than these is skipped. */
   maxTopics?: number;
   /** The last level that may be drawn: the central topic is 0. 2 if not given. */
   levels?: number;
@@ -85,7 +85,7 @@ export const isTooBigToPreview = (xml: string, maxTopics = DEFAULT_MAX_TOPICS): 
   if (xml.length > MAX_XML_LENGTH) {
     return true;
   }
-  const topics = /<topic[\s/>]/g;
+  const topics = /<(?:topic|sticky)[\s/>]/g;
   let count = 0;
   while (topics.test(xml)) {
     count += 1;
@@ -237,6 +237,13 @@ const draw = (
     return parent ? drawConnection(topic, parent, orientation) : '';
   });
 
+  const notes = mindmap
+    .getStickyNotes()
+    .map((note) => drawStickyNote(note, options.measureText ?? estimateText));
+  notes.forEach(({ box }) =>
+    points.push({ x: box.x, y: box.y }, { x: box.x + box.width, y: box.y + box.height }),
+  );
+
   const { x, y, width, height } = viewBoxOf(points, size);
   const background =
     mindmap.getCanvasStyle()?.backgroundColor ||
@@ -256,6 +263,7 @@ const draw = (
       ...relationships.map(({ svg }) => svg),
       ...connections,
       ...topics.map((topic) => drawTopic(topic, topic.level <= textLevels)),
+      ...notes.map(({ svg }) => svg),
     ].join(''),
   );
 };

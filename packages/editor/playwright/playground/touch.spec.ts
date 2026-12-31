@@ -303,6 +303,35 @@ for (const [name, device] of Object.entries({ phone: PHONE, tablet: TABLET })) {
       await expect(page.getByTestId('touch-topic-bar')).toBeVisible();
     });
 
+    test('adds a sticky note, types it, carries it and deletes it', async ({ page, mapEditor }) => {
+      const note = mapEditor.host.locator('[test-id^="sticky-note-"]');
+      await page.getByRole('button', { name: 'Add Sticky Note' }).tap();
+      await expect(page.locator('#textContainer textarea')).toBeFocused();
+      await page.keyboard.type('Buy milk');
+      await page.getByRole('button', { name: 'Done' }).tap();
+      await expect(note).toContainText('Buy milk');
+      await expect(page.getByTestId('touch-sticky-note-bar')).toBeVisible();
+      await mapEditor.expectScreenshot(`touch-${name}-sticky-note`);
+
+      const fingers = await Fingers.on(page);
+      const from = await centre(note);
+      await fingers.carry(from, { x: from.x + 40, y: from.y + 60 });
+      await fingers.touch('touchEnd');
+      const after = await centre(note);
+      expect(after.x - from.x).toBeCloseTo(40, -1);
+      expect(after.y - from.y).toBeCloseTo(60, -1);
+
+      await fingers.doubleTap(after);
+      await expect(page.locator('#textContainer textarea')).toBeFocused();
+      await page.keyboard.type('Buy bread');
+      await page.getByRole('button', { name: 'Done' }).tap();
+      await expect(note).toContainText('Buy bread');
+
+      await page.getByTestId('touch-delete').tap();
+      await expect(note).toHaveCount(0);
+      await expect(page.getByTestId('touch-map-bar')).toBeVisible();
+    });
+
     test('copies a topic and pastes it', async ({ page, mapEditor }) => {
       const { topics } = await mapOf(mapEditor);
       const leaf = topics.find(

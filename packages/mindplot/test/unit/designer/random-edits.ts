@@ -1,6 +1,7 @@
 /* Changes of any kind on a map, chosen at random. */
 import type { CanvasStyleType } from '../../../src/components/model/CanvasStyleType';
 import { mapUrlOf } from '../../../src/components/model/mapLink';
+import StickyNoteModel from '../../../src/components/model/StickyNoteModel';
 import type { Harness } from '../commands/designer-harness';
 
 // The same numbers each time: a failure can be repeated.
@@ -177,4 +178,29 @@ export const randomEdit = (editor: Harness, random: (max: number) => number): vo
     default:
       actions.addFeatureToTopic([id], 'eicon', { id: '⭐' });
   }
+};
+
+/** The same on its sticky notes. Apart, for the changes of the topics to be the same with or without. */
+export const randomStickyNoteEdit = (
+  { designer }: Harness,
+  random: (max: number) => number,
+): void => {
+  const actions = designer.getActionDispatcher();
+  const notes = designer.getMindmap().getStickyNotes();
+  const noteId = notes[random(notes.length)]?.getId();
+  if (noteId === undefined || random(3) === 0) {
+    const model = new StickyNoteModel({ x: random(900) - 450, y: random(900) - 450 });
+    model.setText(random(4) ? `Sticky ${random(1000)}` : undefined);
+    model.setColor(random(2) ? '#a7f3d0' : undefined);
+    actions.addStickyNote(model);
+    return;
+  }
+  const changes = [
+    () => actions.moveStickyNote(noteId, { x: random(900) - 450, y: random(900) - 450.5 }),
+    () => actions.changeTextToStickyNote(noteId, `Two\nlines ]]> <${random(99)}> & "ñ"`),
+    () => actions.changeTextToStickyNote(noteId, random(3) ? `One ${random(99)}` : ' '),
+    () => actions.changeColorToStickyNote([noteId], random(3) ? '#fbcfe8' : undefined),
+    () => actions.deleteEntities([], [], [noteId]),
+  ];
+  changes[random(changes.length)]!();
 };

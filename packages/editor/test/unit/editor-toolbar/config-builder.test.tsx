@@ -38,9 +38,14 @@ const model = {
   }),
 } as unknown as Editor;
 
-const selection = (topicCount: number, relationshipCount: number): SelectionSnapshot => ({
+const selection = (
+  topicCount: number,
+  relationshipCount: number,
+  stickyNoteCount = 0,
+): SelectionSnapshot => ({
   topicCount,
   relationshipCount,
+  stickyNoteCount,
   isMapLoaded: true,
 });
 
@@ -91,6 +96,22 @@ describe('buildEditorPanelConfig disabled state', () => {
   it('gates relationship styling on the relationship selection, not the topic one', () => {
     expect(byTooltip(build(3, 0), 'Relationship Style')!()).toBe(true);
     expect(byTooltip(build(0, 1), 'Relationship Style')!()).toBe(false);
+  });
+
+  it('gates the sticky note colour on the sticky notes selected', () => {
+    const disabled = (stickyNotes: number) =>
+      byTooltip(
+        buildEditorPanelConfig(model, intl, selection(3, 1, stickyNotes)),
+        'Sticky Note Color',
+      )!();
+    expect(disabled(0)).toBe(true);
+    expect(disabled(1)).toBe(false);
+  });
+
+  it('leaves adding a sticky note always available', () => {
+    const entry = build(0).find((e) => e?.tooltip === 'Add Sticky Note');
+    expect(entry).toBeDefined();
+    expect(entry!.disabled).toBeUndefined();
   });
 
   it('leaves the canvas background always available', () => {

@@ -98,6 +98,29 @@ exports[`Every command addRelationship: from a floating topic, with a style 1`] 
 }
 `;
 
+exports[`Every command addStickyNote: an empty one 1`] = `
+{
+  "mindmap, tree, list": [
+    "+ <sticky id="100" position="10,-21"/>",
+    "selected: note-100",
+    "selected once undone: ",
+    "selected once redone: note-100",
+  ],
+}
+`;
+
+exports[`Every command addStickyNote: one with everything 1`] = `
+{
+  "mindmap, tree, list": [
+    "+ <sticky id="100" position="-300,200" bgColor="#a7f3d0"><text><![CDATA[One
+two ]]]]><![CDATA[>]]></text></sticky>",
+    "selected: note-100",
+    "selected once undone: ",
+    "selected once redone: note-100",
+  ],
+}
+`;
+
 exports[`Every command addTopics: a branch 1`] = `
 {
   "mindmap, tree, list": [
@@ -328,6 +351,36 @@ exports[`Every command changeCanvasStyle: to that of the theme 1`] = `
   "tree": [
     "- <map name="sample" layout="tree" backgroundColor="#fafafa" backgroundPattern="dots" backgroundGridSize="20" backgroundGridColor="#dddddd" version="tango"/>",
     "+ <map name="sample" layout="tree" version="tango"/>",
+    "selected: 0 1 2 4 5 3-5",
+    "selected once undone: 0 1 2 4 5 3-5",
+    "selected once redone: 0 1 2 4 5 3-5",
+  ],
+}
+`;
+
+exports[`Every command changeColorToStickyNote: of several 1`] = `
+{
+  "mindmap, tree, list": [
+    "- <sticky id="1" position="-420,-260" text="Yellow"/>",
+    "- <sticky id="2" position="260,-300" bgColor="#fbcfe8"><text><![CDATA[Two
+lines]]></text></sticky>",
+    "+ <sticky id="1" position="-420,-260" text="Yellow" bgColor="#bfdbfe"/>",
+    "+ <sticky id="2" position="260,-300" bgColor="#bfdbfe"><text><![CDATA[Two
+lines]]></text></sticky>",
+    "selected: 0 1 2 4 5 3-5",
+    "selected once undone: 0 1 2 4 5 3-5",
+    "selected once redone: 0 1 2 4 5 3-5",
+  ],
+}
+`;
+
+exports[`Every command changeColorToStickyNote: to the usual one 1`] = `
+{
+  "mindmap, tree, list": [
+    "- <sticky id="2" position="260,-300" bgColor="#fbcfe8"><text><![CDATA[Two
+lines]]></text></sticky>",
+    "+ <sticky id="2" position="260,-300"><text><![CDATA[Two
+lines]]></text></sticky>",
     "selected: 0 1 2 4 5 3-5",
     "selected once undone: 0 1 2 4 5 3-5",
     "selected once redone: 0 1 2 4 5 3-5",
@@ -787,6 +840,59 @@ exports[`Every command changeTaskToTopic: to none 1`] = `
 }
 `;
 
+exports[`Every command changeTextToStickyNote: to nothing 1`] = `
+{
+  "mindmap, tree, list": [
+    "- <sticky id="1" position="-420,-260" text="Yellow"/>",
+    "+ <sticky id="1" position="-420,-260"/>",
+    "selected: 0 1 2 4 5 3-5",
+    "selected once undone: 0 1 2 4 5 3-5",
+    "selected once redone: 0 1 2 4 5 3-5",
+  ],
+}
+`;
+
+exports[`Every command changeTextToStickyNote: to one line 1`] = `
+{
+  "mindmap, tree, list": [
+    "- <sticky id="2" position="260,-300" bgColor="#fbcfe8"><text><![CDATA[Two
+lines]]></text></sticky>",
+    "+ <sticky id="2" position="260,-300" text="Same &amp; &lt;b&gt;same&lt;/b&gt;" bgColor="#fbcfe8"/>",
+    "selected: 0 1 2 4 5 3-5",
+    "selected once undone: 0 1 2 4 5 3-5",
+    "selected once redone: 0 1 2 4 5 3-5",
+  ],
+}
+`;
+
+exports[`Every command changeTextToStickyNote: to one with what is not saved 1`] = `
+{
+  "mindmap, tree, list": [
+    "- <sticky id="1" position="-420,-260" text="Yellow"/>",
+    "+ <sticky id="1" position="-420,-260"><text><![CDATA[ab
+c
+]]></text></sticky>",
+    "selected: 0 1 2 4 5 3-5",
+    "selected once undone: 0 1 2 4 5 3-5",
+    "selected once redone: 0 1 2 4 5 3-5",
+  ],
+}
+`;
+
+exports[`Every command changeTextToStickyNote: to several 1`] = `
+{
+  "mindmap, tree, list": [
+    "- <sticky id="1" position="-420,-260" text="Yellow"/>",
+    "+ <sticky id="1" position="-420,-260"><text><![CDATA[One
+two ]]]]><![CDATA[>
+"three"]]></text></sticky>",
+    "selected: 0 1 2 4 5 3-5",
+    "selected once undone: 0 1 2 4 5 3-5",
+    "selected once redone: 0 1 2 4 5 3-5",
+  ],
+}
+`;
+
 exports[`Every command changeTextToTopic: to nothing 1`] = `
 {
   "mindmap, tree, list": [
@@ -940,6 +1046,20 @@ exports[`Every command deleteEntities: a collapsed one, with a relationship from
 }
 `;
 
+exports[`Every command deleteEntities: one of each, and a sticky note 1`] = `
+{
+  "mindmap, tree, list": [
+    "- in 3: <topic order="0" text="B1" shape="none" imageEmoji="🎉" id="4" fontStyle=";;;bold;italic;"/>",
+    "- <relationship srcTopicId="2" destTopicId="4" lineType="3" srcCtrlPoint="40,50" endArrow="false" startArrow="false" strokeStyle="dashed"/>",
+    "- <relationship srcTopicId="3" destTopicId="5" lineType="3" endArrow="true" startArrow="false" strokeStyle="dashed"/>",
+    "- <sticky id="1" position="-420,-260" text="Yellow"/>",
+    "selected: 3",
+    "selected once undone: 3 4 note-1",
+    "selected once redone: 3",
+  ],
+}
+`;
+
 exports[`Every command deleteEntities: only relationships 1`] = `
 {
   "mindmap, tree, list": [
@@ -948,6 +1068,19 @@ exports[`Every command deleteEntities: only relationships 1`] = `
     "selected: 0 1 2 4 5",
     "selected once undone: 0 1 2 4 5",
     "selected once redone: 0 1 2 4 5",
+  ],
+}
+`;
+
+exports[`Every command deleteEntities: only sticky notes 1`] = `
+{
+  "mindmap, tree, list": [
+    "- <sticky id="1" position="-420,-260" text="Yellow"/>",
+    "- <sticky id="2" position="260,-300" bgColor="#fbcfe8"><text><![CDATA[Two
+lines]]></text></sticky>",
+    "selected: 0 1 2 4 5 3-5",
+    "selected once undone: 0 1 2 4 5 3-5 note-1 note-2",
+    "selected once redone: 0 1 2 4 5 3-5",
   ],
 }
 `;
@@ -1133,6 +1266,18 @@ exports[`Every command moveControlPoint: of the start 1`] = `
   "mindmap, tree, list": [
     "- <relationship srcTopicId="3" destTopicId="5" lineType="3" endArrow="true" startArrow="false" strokeStyle="dashed"/>",
     "+ <relationship srcTopicId="3" destTopicId="5" lineType="3" srcCtrlPoint="30,45" endArrow="true" startArrow="false" strokeStyle="dashed"/>",
+    "selected: 0 1 2 4 5 3-5",
+    "selected once undone: 0 1 2 4 5 3-5",
+    "selected once redone: 0 1 2 4 5 3-5",
+  ],
+}
+`;
+
+exports[`Every command moveStickyNote: to another place 1`] = `
+{
+  "mindmap, tree, list": [
+    "- <sticky id="1" position="-420,-260" text="Yellow"/>",
+    "+ <sticky id="1" position="78,0" text="Yellow"/>",
     "selected: 0 1 2 4 5 3-5",
     "selected once undone: 0 1 2 4 5 3-5",
     "selected once redone: 0 1 2 4 5 3-5",

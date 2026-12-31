@@ -224,6 +224,9 @@
   "editor-panel.tooltip-add-relationship": {
     "defaultMessage": "Add Relationship"
   },
+  "editor-panel.tooltip-add-sticky-note": {
+    "defaultMessage": "Add Sticky Note"
+  },
   "editor-panel.tooltip-add-topic-image": {
     "defaultMessage": "Add Topic Image"
   },
@@ -232,6 +235,9 @@
   },
   "editor-panel.tooltip-relationship-style": {
     "defaultMessage": "Relationship Style"
+  },
+  "editor-panel.tooltip-sticky-note-color": {
+    "defaultMessage": "Sticky Note Color"
   },
   "editor-panel.tooltip-task": {
     "defaultMessage": "Task"
@@ -1045,6 +1051,9 @@
   },
   "touch.selected": {
     "defaultMessage": "{count} selected"
+  },
+  "touch.sticky-note-tools": {
+    "defaultMessage": "Sticky note"
   },
   "touch.tap-to-select": {
     "defaultMessage": "Tap the topics to select"

@@ -77,6 +77,8 @@ The box of a link to a map (the tooltip of its icon, in `WidgetBuilder`, and the
 
 The map list of the webapp shows it too, in both of its views (`classes/map-picture/`), the thumbnails, which it opens with, and the rows of the list: only for the maps on the screen, two requests at a time, and once for each version of a map, as its XML stays in `sessionStorage` until the tab closes or the user signs out.
 
+It draws the sticky notes too, sized and coloured by `stickyNoteLook`, as on the canvas.
+
 It only owns the size of the text and how the SVG is written. The loader, the themes, the layout and the geometry of the lines are those of the editor, so they take what they need of a topic as a narrow type (`StyledTopic`, `ConnectedTopic`) and not as `Topic`, and what both draw lives in modules without the canvas (`LineType`, `connectionWidth`, `topicBox`, `shape/shapeArc`, `layout/layoutInput`). `test/unit/preview/preview-matches-editor.test.ts` puts the same maps through both, and `preview-imports.test.ts` fails when the preview reaches the canvas.
 
 ## A change of the map has one path (mindplot)
@@ -104,6 +106,7 @@ While several tabs have a map open, the API (`wisemapping-open-source`) receives
 | `model/CanvasStyleType.ts`, `Mindmap.setCanvasStyle`                                                                                                                                                                            | `CanvasStyle`                                                 |
 | `model/{Feature,Note,Link,Task,SvgIcon,EmojiIcon}Model.ts`, `model/FeatureModelFactory.ts`, `isMapId` of `model/mapLink.ts`                                                                                                     | `LiveFeature`                                                 |
 | `model/RelationshipModel.ts`, `relationshipKey` of `model/MindmapDiff.ts`                                                                                                                                                       | `LiveRelationship`                                            |
+| `model/StickyNoteModel.ts` (`STICKY_NOTE_KEYS`: what of a note a change may say)                                                                                                                                                | `LiveStickyNote`, `StickyNoteKey`                             |
 | `persistence/XMLSerializerTango.ts` (`loadFromDom`), `Pela2TangoMigrator.ts`, `TopicAttributeTypes.ts` and the lists it uses (themes, layouts, shapes, fonts, `LineType`, strokes), `progressOfIcon` of `model/taskProgress.ts` | `MindmapReader`                                               |
 | `persistence/XMLSerializerTango.ts` (`toXML`)                                                                                                                                                                                   | `MindmapWriter`                                               |
 | `persistence/iconToEmoji.json`                                                                                                                                                                                                  | `src/main/resources/mindmap/iconToEmoji.json` (the same file) |
@@ -130,7 +133,7 @@ Known difference: only the browser turns the full url of a map of its own server
 >
 > 1. Take the diff of the files in the table above since the last sync. For each one, open the Java class of its row, and list what changes: a property, an attribute of the XML, a value of a list, a check of the loader, a step of `playInto`, a command.
 > 2. Make the same change in the Java class, following the rules of the copy. A new property of a topic goes in `ContentKey`, `MindmapReader`, `MindmapWriter` (in its place among the attributes) and the `ActionType` of the command that changes it. A new feature goes in `LiveFeature`. A new command goes in `ActionType`, with only what it changes.
-> 3. Make the shared cases cover it: add it to `randomEdit` in `packages/mindplot/test/unit/designer/random-edits.ts`, a new command also to `command-cases.ts` there, and, when it is about old or damaged maps, to `RARE` in `java-contract.test.ts`. A case that would pass without the change does not cover it.
+> 3. Make the shared cases cover it: add it to `randomEdit` (of a sticky note, `randomStickyNoteEdit`) in `packages/mindplot/test/unit/designer/random-edits.ts`, a new command also to `command-cases.ts` there, and, when it is about old or damaged maps, to `RARE` in `java-contract.test.ts`. A case that would pass without the change does not cover it.
 > 4. Write the cases again with `yarn workspace @wisemapping/mindplot contract:update`, and look at the diff of `packages/mindplot/test/contract/`: the results may only change in what the change is about.
 > 5. Copy those files, unchanged, to `wise-api/src/test/resources/mindmap-contract/`, and `iconToEmoji.json` to its place if it changed.
 > 6. In the API, run `cd wise-api && mvn test -Dtest=MindmapContractTest`, and fix the Java code until it passes. Never edit a case, nor an expected result, to make it pass.

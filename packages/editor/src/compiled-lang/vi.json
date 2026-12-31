@@ -507,6 +507,12 @@
       "value": "Thêm mối quan hệ"
     }
   ],
+  "editor-panel.tooltip-add-sticky-note": [
+    {
+      "type": 0,
+      "value": "Thêm giấy ghi chú"
+    }
+  ],
   "editor-panel.tooltip-add-topic-image": [
     {
       "type": 0,
@@ -523,6 +529,12 @@
     {
       "type": 0,
       "value": "Kiểu mối quan hệ"
+    }
+  ],
+  "editor-panel.tooltip-sticky-note-color": [
+    {
+      "type": 0,
+      "value": "Màu giấy ghi chú"
     }
   ],
   "editor-panel.tooltip-task": [
@@ -2265,6 +2277,12 @@
     {
       "type": 1,
       "value": "count"
+    }
+  ],
+  "touch.sticky-note-tools": [
+    {
+      "type": 0,
+      "value": "Giấy ghi chú"
     }
   ],
   "touch.tap-to-select": [

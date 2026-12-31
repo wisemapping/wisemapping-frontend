@@ -24,6 +24,8 @@ import DesignerActionRunner from './DesignerActionRunner';
 import AddTopicCommand from './commands/AddTopicCommand';
 import AddRelationshipCommand from './commands/AddRelationshipCommand';
 import AddFeatureToTopicCommand from './commands/AddFeatureToTopicCommand';
+import AddStickyNoteCommand from './commands/AddStickyNoteCommand';
+import ChangeStickyNoteCommand from './commands/ChangeStickyNoteCommand';
 import DeleteCommand from './commands/DeleteCommand';
 import RemoveFeatureFromTopicCommand from './commands/RemoveFeatureFromTopicCommand';
 import DragTopicCommand from './commands/DragTopicCommand';
@@ -42,6 +44,7 @@ import type { FeatureAttributes } from './model/FeatureModel';
 import type NodeModel from './model/NodeModel';
 import type { StrokeStyle } from './model/RelationshipModel';
 import type RelationshipModel from './model/RelationshipModel';
+import type StickyNoteModel from './model/StickyNoteModel';
 import type Topic from './Topic';
 import type Relationship from './Relationship';
 import type Command from './Command';
@@ -82,13 +85,37 @@ class StandaloneActionDispatcher extends ActionDispatcher implements ActionDispa
   }
 
   /** */
-  deleteEntities(topicsIds: number[], relIds: number[]) {
-    const command = new DeleteCommand(topicsIds, relIds);
+  deleteEntities(topicsIds: number[], relIds: number[], stickyNoteIds: number[] = []) {
+    const command = new DeleteCommand(topicsIds, relIds, stickyNoteIds);
     this.execute(command, {
       type: 'deleteEntities',
       tree: topicsIds,
       relationships: relIds.length > 0,
+      stickyNotes: stickyNoteIds,
     });
+  }
+
+  addStickyNote(model: StickyNoteModel): void {
+    const command = new AddStickyNoteCommand(model);
+    this.execute(command, { type: 'addStickyNote', stickyNotes: [model.getId()] });
+  }
+
+  moveStickyNote(noteId: number, position: PositionType): void {
+    const command = new ChangeStickyNoteCommand([noteId], (note) => note.setPosition(position));
+    this.execute(command, { type: 'moveStickyNote', stickyNotes: [noteId] });
+  }
+
+  changeTextToStickyNote(noteId: number, text: string): void {
+    const command = new ChangeStickyNoteCommand([noteId], (note) =>
+      note.setText(text.trim() === '' ? undefined : text),
+    );
+    this.execute(command, { type: 'changeTextToStickyNote', stickyNotes: [noteId] });
+  }
+
+  changeColorToStickyNote(noteIds: number[], color: string | undefined): void {
+    const command = new ChangeStickyNoteCommand(noteIds, (note) => note.setColor(color));
+    command.setDiscardDuplicated('stickyNoteColor');
+    this.execute(command, { type: 'changeColorToStickyNote', stickyNotes: noteIds });
   }
 
   /** */

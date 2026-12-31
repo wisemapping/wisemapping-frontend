@@ -152,6 +152,8 @@ class DesignerKeyboard extends Keyboard {
       const node = model.selectedTopic();
       if (node) {
         node.showTextEditor(node.getText());
+      } else {
+        designer.editSelectedStickyNote();
       }
     });
 
@@ -323,6 +325,9 @@ class DesignerKeyboard extends Keyboard {
         event.stopPropagation();
         event.preventDefault();
         topic.showTextEditor(keyboardEvent.key);
+      } else if (designer.editSelectedStickyNote(keyboardEvent.key)) {
+        event.stopPropagation();
+        event.preventDefault();
       }
     };
     EventManager.bind(document, 'keypress', this._keypressListener);

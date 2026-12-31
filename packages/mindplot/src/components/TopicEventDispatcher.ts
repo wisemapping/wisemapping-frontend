@@ -19,6 +19,7 @@ import EventDispispatcher from './EventDispatcher';
 import type Topic from './Topic';
 import MultitTextEditor from './MultilineTextEditor';
 import type NodeModel from './model/NodeModel';
+import type StickyNote from './StickyNote';
 import type Designer from './Designer';
 
 type TopicEventPayload = { model: NodeModel; readOnly: boolean };
@@ -52,17 +53,24 @@ class TopicEventDispatcher extends EventDispispatcher<TopicEvents> {
   }
 
   /**
-   * Closes the text editor without saving it, if it is open on a topic of `designer`.
+   * Closes the text editor without saving it, if it is open on the map of `designer`.
    */
   closeFor(designer: Designer): void {
     const editor = this._editor;
-    if (editor.getActiveTopic()?.getDesigner() === designer) {
+    if (editor.getActive()?.getDesigner() === designer) {
       editor.close(false);
     }
   }
 
   show(topic: Topic, textOverwrite?: string): void {
     this.process('editnode', topic, textOverwrite);
+  }
+
+  showOnStickyNote(note: StickyNote, textOverwrite?: string): void {
+    this.close(true);
+    if (!this._readOnly) {
+      this._editor.showOnStickyNote(note, textOverwrite);
+    }
   }
 
   process(eventType: TopicEventType, topic: Topic, textOverwrite?: string): void {

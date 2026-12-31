@@ -21,6 +21,7 @@ import type { NodePropKey } from './INodeModel';
 import type Mindmap from './Mindmap';
 import type NodeModel from './NodeModel';
 import type RelationshipModel from './RelationshipModel';
+import type StickyNoteModel from './StickyNoteModel';
 
 /**
  * The properties of a topic that show on the topic itself. Its position, order and collapse state
@@ -62,6 +63,11 @@ export type MindmapDiff = {
   moved: NodeModel[];
   removedRelationships: RelationshipModel[];
   addedRelationships: RelationshipModel[];
+  /** By id. */
+  removedStickyNotes: number[];
+  /** As the new version has them. */
+  changedStickyNotes: StickyNoteModel[];
+  addedStickyNotes: StickyNoteModel[];
 };
 
 /** A blank text or an empty value is no value: the topic shows what its theme gives it. */
@@ -168,6 +174,9 @@ export const diffMindmaps = (live: Mindmap, next: Mindmap): MindmapDiff => {
     moved: [],
     removedRelationships: [],
     addedRelationships: [],
+    removedStickyNotes: [],
+    changedStickyNotes: [],
+    addedStickyNotes: [],
   };
 
   // The topics that stay, found from the top: a topic only stays if the one it hangs from does.
@@ -219,6 +228,19 @@ export const diffMindmaps = (live: Mindmap, next: Mindmap): MindmapDiff => {
   const kept = live.getRelationships().filter(keepsTopics);
   result.removedRelationships = [...gone, ...missingFrom(kept, next.getRelationships())];
   result.addedRelationships = missingFrom(next.getRelationships(), kept);
+
+  result.removedStickyNotes = live
+    .getStickyNotes()
+    .map((note) => note.getId())
+    .filter((id) => !next.findStickyNoteById(id));
+  next.getStickyNotes().forEach((note) => {
+    const before = live.findStickyNoteById(note.getId());
+    if (!before) {
+      result.addedStickyNotes.push(note);
+    } else if (before.changedKeys(note).length > 0) {
+      result.changedStickyNotes.push(note);
+    }
+  });
 
   return result;
 };

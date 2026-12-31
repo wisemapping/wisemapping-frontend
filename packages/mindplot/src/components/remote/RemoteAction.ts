@@ -31,6 +31,7 @@ import {
 } from '../model/MindmapDiff';
 import type NodeModel from '../model/NodeModel';
 import type RelationshipModel from '../model/RelationshipModel';
+import { STICKY_NOTE_KEYS, type StickyNoteKey } from '../model/StickyNoteModel';
 import ModelCodeName from '../persistence/ModelCodeName';
 import PersistenceManager from '../PersistenceManager';
 import XMLSerializerFactory from '../persistence/XMLSerializerFactory';
@@ -57,6 +58,8 @@ export type ChangeScope = {
   /** Topics that are collapsed or expanded. */
   collapsed?: number[];
   relationships?: boolean;
+  /** Sticky notes that are added, changed or deleted. */
+  stickyNotes?: number[];
   /** Any topic may change. The rest says what of it; without it, everything. */
   everyTopic?: 'order' | 'all';
 };
@@ -100,6 +103,17 @@ export type RemoteAction = {
    * are new: the part has first the changed ones, in order.
    */
   relationships: { removed: RelationshipSign[]; changed: RelationshipSign[]; added: number };
+  /**
+   * The sticky notes that go, what to take from the part of each one that changes, and which ones
+   * of the part are new. Left out when none does.
+   */
+  stickyNotes?: StickyNoteChanges;
+};
+
+type StickyNoteChanges = {
+  removed: number[];
+  changed: [id: number, keys: StickyNoteKey[]][];
+  added: number[];
 };
 
 /** Features a topic has one of at most. */
@@ -160,6 +174,7 @@ export const copyMindmap = (mindmap: Mindmap): Mindmap => {
   mindmap
     .getRelationships()
     .forEach((relationship) => result.addRelationship(relationship.clone()));
+  mindmap.getStickyNotes().forEach((note) => result.addStickyNote(note.clone()));
   return result;
 };
 
@@ -261,6 +276,31 @@ const isSamePair = (sign: RelationshipSign, relationship: RelationshipModel): bo
   const [from, to] = pairOfSign(sign);
   return from === relationship.getFromNode() && to === relationship.getToNode();
 };
+
+/** @return undefined when no note of `ids` changed. */
+const describeStickyNotes = (
+  before: Mindmap,
+  after: Mindmap,
+  ids: readonly number[],
+): StickyNoteChanges | undefined => {
+  const result: StickyNoteChanges = { removed: [], changed: [], added: [] };
+  ids.forEach((id) => {
+    const previous = before.findStickyNoteById(id);
+    const note = after.findStickyNoteById(id);
+    const keys = previous && note ? previous.changedKeys(note) : [];
+    if (previous && !note) {
+      result.removed.push(id);
+    } else if (note && !previous) {
+      result.added.push(id);
+    } else if (keys.length > 0) {
+      result.changed.push([id, keys]);
+    }
+  });
+  return countStickyNotes(result) > 0 ? result : undefined;
+};
+
+const countStickyNotes = (notes: StickyNoteChanges | undefined): number =>
+  notes ? notes.removed.length + notes.changed.length + notes.added.length : 0;
 
 /**
  * What turns one map into the other, as far as the scope says that it may have changed.
@@ -382,6 +422,13 @@ export const describeChange = (
     part.addRelationship(relationship);
   });
 
+  const notesOf = (mindmap: Mindmap) => mindmap.getStickyNotes().map((note) => note.getId());
+  const noteIds = all ? [...notesOf(before), ...notesOf(after)] : (scope.stickyNotes ?? []);
+  const stickyNotes = describeStickyNotes(before, after, [...new Set(noteIds)]);
+  [...(stickyNotes?.changed.map(([id]) => id) ?? []), ...(stickyNotes?.added ?? [])]
+    .flatMap((id) => after.findStickyNoteById(id) ?? [])
+    .forEach((note) => part.addStickyNote(note));
+
   const style = STYLES.filter((key) => !isEqual(styleOf(before, key), styleOf(after, key)));
   const result: RemoteAction = {
     type: scope.type,
@@ -401,6 +448,7 @@ export const describeChange = (
       changed: relationships?.changed.map(({ sign }) => sign) ?? [],
       added: relationships?.added.length ?? 0,
     },
+    ...(stickyNotes && { stickyNotes }),
   };
   return isEmptyAction(result) ? undefined : result;
 };
@@ -416,13 +464,16 @@ export const isEmptyAction = (action: RemoteAction): boolean =>
     action.collapsed.length +
     action.relationships.removed.length +
     action.relationships.changed.length +
-    action.relationships.added ===
+    action.relationships.added +
+    countStickyNotes(action.stickyNotes) ===
   0;
 
 const readPart = (action: RemoteAction, mapId: string | undefined): Mindmap =>
   PersistenceManager.loadFromDom(mapId ?? 'part', AjaxUtils.parseXML(action.part));
 
 const touchOfPair = (from: number, to: number): string => `relationship:${from}/${to}`;
+
+const touchOfNote = (id: number, what: StickyNoteKey | 'place'): string => `sticky:${id}:${what}`;
 
 const pairsOf = (action: RemoteAction): [from: number, to: number][] => {
   const { removed, changed, added } = action.relationships;
@@ -459,8 +510,31 @@ export const touchedBy = (action: RemoteAction): Set<string> => {
     result.add(`${id}:place`),
   );
   pairsOf(action).forEach(([from, to]) => result.add(touchOfPair(from, to)));
+  const notes = action.stickyNotes;
+  notes?.changed.forEach(([id, keys]) => keys.forEach((key) => result.add(touchOfNote(id, key))));
+  [...(notes?.added ?? []), ...(notes?.removed ?? [])].forEach((id) =>
+    result.add(touchOfNote(id, 'place')),
+  );
   return result;
 };
+
+const notesWithoutTouched = (
+  notes: StickyNoteChanges,
+  touched: ReadonlySet<string>,
+): StickyNoteChanges => ({
+  // One that somebody else wrote in, or moved, stays.
+  removed: notes.removed.filter(
+    (id) =>
+      ![...STICKY_NOTE_KEYS, 'place' as const].some((key) => touched.has(touchOfNote(id, key))),
+  ),
+  changed: notes.changed
+    .map(([id, keys]): StickyNoteChanges['changed'][number] => [
+      id,
+      keys.filter((key) => !touched.has(touchOfNote(id, key))),
+    ])
+    .filter(([, keys]) => keys.length > 0),
+  added: notes.added.filter((id) => !touched.has(touchOfNote(id, 'place'))),
+});
 
 /**
  * What is left of an action that takes a change back, without what somebody else changed since:
@@ -528,6 +602,9 @@ export const withoutTouched = (
     relationships: [...removed, ...changed].every((sign) => relationships.includes(sign))
       ? action.relationships
       : { removed: [], changed: [], added: 0 },
+    ...(action.stickyNotes && {
+      stickyNotes: notesWithoutTouched(action.stickyNotes, touched),
+    }),
   };
   return isEmptyAction(result) ? undefined : result;
 };
@@ -760,6 +837,30 @@ const playInto = (result: Mindmap, action: RemoteAction): void => {
   action.collapsed.forEach(([id, collapsed]) => find(id)?.setChildrenShrunken(collapsed));
 
   playRelationships(result, action.relationships, part.getRelationships());
+  if (action.stickyNotes) {
+    playStickyNotes(result, action.stickyNotes, part);
+  }
+};
+
+const playStickyNotes = (
+  mindmap: Mindmap,
+  { removed, changed, added }: StickyNoteChanges,
+  part: Mindmap,
+): void => {
+  removed.forEach((id) => mindmap.deleteStickyNote(id));
+  changed.forEach(([id, keys]) => {
+    const next = part.findStickyNoteById(id);
+    if (next) {
+      mindmap.findStickyNoteById(id)?.take(next, keys);
+    }
+  });
+  added.forEach((id) => {
+    const note = part.findStickyNoteById(id);
+    // Received twice: it is there already.
+    if (note && !mindmap.findStickyNoteById(id)) {
+      mindmap.addStickyNote(note.clone());
+    }
+  });
 };
 
 const playRelationships = (

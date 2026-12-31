@@ -21,6 +21,7 @@ import type { NodeModelType } from './INodeModel';
 import type INodeModel from './INodeModel';
 import NodeModel from './NodeModel';
 import RelationshipModel from './RelationshipModel';
+import type StickyNoteModel from './StickyNoteModel';
 import ModelCodeName from '../persistence/ModelCodeName';
 import type ThemeType from './ThemeType';
 import type { CanvasStyleType } from './CanvasStyleType';
@@ -36,6 +37,8 @@ class Mindmap extends IMindmap {
   private _branches: Array<NodeModel>;
 
   private _relationships: Array<RelationshipModel>;
+
+  private _stickyNotes: StickyNoteModel[] = [];
 
   private _theme: ThemeType;
 
@@ -186,6 +189,24 @@ class Mindmap extends IMindmap {
    */
   deleteRelationship(relationship: RelationshipModel) {
     this._relationships = this._relationships.filter((r) => r !== relationship);
+  }
+
+  /** By id, which is how they are saved and stacked: the last one added is on top. */
+  getStickyNotes(): readonly StickyNoteModel[] {
+    return this._stickyNotes;
+  }
+
+  findStickyNoteById(id: number): StickyNoteModel | undefined {
+    return this._stickyNotes.find((note) => note.getId() === id);
+  }
+
+  addStickyNote(note: StickyNoteModel): void {
+    $assert(!this.findStickyNoteById(note.getId()), 'The sticky note is already on the map');
+    this._stickyNotes = [...this._stickyNotes, note].sort((a, b) => a.getId() - b.getId());
+  }
+
+  deleteStickyNote(id: number): void {
+    this._stickyNotes = this._stickyNotes.filter((note) => note.getId() !== id);
   }
 
   /**
