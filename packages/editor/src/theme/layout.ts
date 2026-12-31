@@ -32,6 +32,8 @@ const FORMATTING_TOOLBAR_WIDTH = 42;
 const EDGE_INSET = 16;
 /** The app bar, over the area where the map is edited. */
 const APP_BAR_HEIGHT = 64;
+/** The height of a window where all the tools of the map just fit over its bottom. */
+const SHORT_WINDOW = 660;
 
 /** The credits of a public map, which share the bottom with the zoom toolbar. */
 const CREATOR_PANE_HEIGHT = 40;
@@ -40,9 +42,12 @@ export const EDITOR_LAYOUT = {
   formattingToolbar: {
     width: `${FORMATTING_TOOLBAR_WIDTH}px`,
     right: `${EDGE_INSET}px`,
-    /** Centred in the area of the map, whatever tools it has. */
+    /**
+     * Centred between the app bar and the toolbar at the bottom, whatever tools it has. In a window
+     * too short for that it goes down to the bottom, as nothing is under it there.
+     */
     top: `${APP_BAR_HEIGHT}px`,
-    bottom: 0,
+    bottom: `clamp(0px, calc(100% - ${SHORT_WINDOW}px), ${FORMATTING_TOOLBAR_WIDTH + EDGE_INSET}px)`,
     marginBlock: 'auto',
     height: 'fit-content',
     /** In a window too short for them, its tools scroll. */
