@@ -284,6 +284,11 @@ class XMLSerializerTango implements XMLMindmapSerializer {
       parentTopic.setAttribute('boundaryColor', boundaryColor);
     }
 
+    const boundaryText = topic.getBoundaryText();
+    if (boundaryText) {
+      parentTopic.setAttribute('boundaryText', this._rmXmlInv(boundaryText));
+    }
+
     // Save the model's explicit connection style (undefined means use theme default)
     const connectionStyle = topic.getConnectionStyle();
     if (connectionStyle !== undefined) {
@@ -654,6 +659,11 @@ class XMLSerializerTango implements XMLMindmapSerializer {
     const boundaryColor = domElem.getAttribute('boundaryColor');
     if (boundaryColor) {
       topic.setBoundaryColor(boundaryColor);
+    }
+
+    const boundaryText = domElem.getAttribute('boundaryText');
+    if (boundaryText) {
+      topic.setBoundaryText(boundaryText);
     }
 
     const order = domElem.getAttribute('order');

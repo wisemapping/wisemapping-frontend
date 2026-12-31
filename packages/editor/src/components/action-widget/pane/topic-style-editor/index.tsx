@@ -35,13 +35,13 @@ import NodeProperty from '../../../../classes/model/node-property';
 import { TopicShapeType, LineType, StrokeStyle } from '@wisemapping/mindplot';
 import ColorPicker from '../color-picker';
 import IconCollection from './IconCollection';
+import { lineStyles } from './lineStyles';
 import { PaneCenteredRow, PaneSectionTitle } from '../shared/StyledPane';
 import {
   StyleCloseButton,
   StylePaneBody,
   StyleSubsectionTitle,
   StyleTabContent,
-  TabCaption,
   TabsBar,
 } from './styled';
 
@@ -144,9 +144,6 @@ interface TopicStyleEditorProps {
   fillColorModel: NodeProperty<string | undefined>;
   borderColorModel: NodeProperty<string | undefined>;
   borderStyleModel: NodeProperty<StrokeStyle | undefined>;
-  // The boundary around the branch
-  boundaryStyleModel: NodeProperty<StrokeStyle | undefined>;
-  boundaryColorModel: NodeProperty<string | undefined>;
   // Connection styling models
   connectionStyleModel: NodeProperty<LineType | undefined>;
   connectionColorModel: NodeProperty<string | undefined>;
@@ -174,24 +171,6 @@ function TabPanel(props: TabPanelProps) {
   );
 }
 
-const lineStyles = [
-  {
-    type: StrokeStyle.SOLID,
-    icon: <HorizontalRuleOutlinedIcon />,
-    label: <FormattedMessage id="icon-collection.border.solid" defaultMessage="Solid" />,
-  },
-  {
-    type: StrokeStyle.DASHED,
-    icon: <TabCaption>- -</TabCaption>,
-    label: <FormattedMessage id="icon-collection.border.dashed" defaultMessage="Dashed" />,
-  },
-  {
-    type: StrokeStyle.DOTTED,
-    icon: <TabCaption>· ·</TabCaption>,
-    label: <FormattedMessage id="icon-collection.border.dotted" defaultMessage="Dotted" />,
-  },
-];
-
 const borderStyles = [
   {
     type: undefined,
@@ -201,21 +180,6 @@ const borderStyles = [
       <FormattedMessage
         id="icon-collection.border.default-tooltip"
         defaultMessage="Default - Colors will be automatically taken based on the selected theme"
-      />
-    ),
-  },
-  ...lineStyles,
-];
-
-const boundaryStyles = [
-  {
-    type: undefined,
-    icon: <NotInterestedOutlined />,
-    label: <FormattedMessage id="icon-collection.boundary.none" defaultMessage="None" />,
-    tooltip: (
-      <FormattedMessage
-        id="icon-collection.boundary.none-tooltip"
-        defaultMessage="None - No boundary around the branch"
       />
     ),
   },
@@ -347,12 +311,6 @@ const TopicStyleEditor = (props: TopicStyleEditorProps): ReactElement => {
     props.borderStyleModel.setValue(style as StrokeStyle | undefined);
   };
 
-  const handleBoundaryStyleChange = (
-    style: TopicShapeType | StrokeStyle | LineType | undefined,
-  ) => {
-    props.boundaryStyleModel.setValue(style as StrokeStyle | undefined);
-  };
-
   const handleConnectionStyleChange = (
     lineType: TopicShapeType | StrokeStyle | LineType | undefined,
   ) => {
@@ -387,11 +345,6 @@ const TopicStyleEditor = (props: TopicStyleEditorProps): ReactElement => {
             }
             id="styling-tab-2"
             aria-controls="styling-tabpanel-2"
-          />
-          <Tab
-            label={<FormattedMessage id="unified-styling.tab.boundary" defaultMessage="Boundary" />}
-            id="styling-tab-3"
-            aria-controls="styling-tabpanel-3"
           />
         </StyledEditorsTabs>
       </TabsBar>
@@ -556,30 +509,6 @@ const TopicStyleEditor = (props: TopicStyleEditorProps): ReactElement => {
               </PaneCenteredRow>
             </>
           )}
-        </StyleTabContent>
-      </TabPanel>
-
-      <TabPanel value={activeTab} index={3}>
-        {/* Boundary Tab: the frame around the topic and its branch */}
-        <StyleTabContent>
-          <PaneSectionTitle variant="subtitle2" gutterBottom>
-            <FormattedMessage id="unified-styling.boundary-style" defaultMessage="Boundary Style" />
-          </PaneSectionTitle>
-          <PaneCenteredRow>
-            <IconCollection
-              styles={boundaryStyles}
-              selectedValue={props.boundaryStyleModel.getValue()}
-              onSelect={handleBoundaryStyleChange}
-            />
-          </PaneCenteredRow>
-
-          {/* Always shown: a colour also adds the boundary */}
-          <StyleSubsectionTitle variant="subtitle2" gutterBottom>
-            <FormattedMessage id="unified-styling.boundary-color" defaultMessage="Boundary Color" />
-          </StyleSubsectionTitle>
-          <PaneCenteredRow>
-            <ColorPicker closeModal={() => {}} colorModel={props.boundaryColorModel} />
-          </PaneCenteredRow>
         </StyleTabContent>
       </TabPanel>
     </StyledEditorContainer>

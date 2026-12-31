@@ -31,8 +31,14 @@ import {
 } from '@wisemapping/web2d';
 import {
   BOUNDARY_FILL_OPACITY,
+  BOUNDARY_FONT,
+  BOUNDARY_LABEL_PADDING,
+  BOUNDARY_LABEL_RADIUS,
   BOUNDARY_RADIUS,
   BOUNDARY_STROKE_WIDTH,
+  boundaryLabelBox,
+  boundaryTextColor,
+  fitBoundaryText,
   type Box,
 } from '../boundaryBox';
 import { connectionStrokeWidth, curveStyleWidth } from '../connectionWidth';
@@ -48,6 +54,7 @@ import SHAPE_ARC from '../shape/shapeArc';
 import { borderStrokeStyle, textIconSpacing } from '../topicBox';
 import Shape from '../util/Shape';
 import type PreviewTopic from './PreviewTopic';
+import { estimateText } from './previewText';
 import { element, escapeXml } from './svg';
 
 /*
@@ -143,10 +150,45 @@ const drawText = (topic: PreviewTopic, readable: boolean): string => {
 export const drawTopic = (topic: PreviewTopic, readable: boolean): string =>
   drawBox(topic) + drawText(topic, readable);
 
+/** What a boundary says: only its background when it is too small to read. */
+const drawBoundaryLabel = (
+  topic: PreviewTopic,
+  text: string,
+  color: string,
+  box: Box,
+  readable: boolean,
+): string => {
+  const measure = (part: string) => estimateText([part], BOUNDARY_FONT);
+  const fitted = fitBoundaryText(text, box, (part) => measure(part).width);
+  const { width, fontHeight } = measure(fitted);
+  const label = boundaryLabelBox(box, width);
+  const back = element('rect', { ...label, rx: BOUNDARY_LABEL_RADIUS, fill: color });
+  if (!readable) {
+    return back;
+  }
+  const fontSize = BOUNDARY_FONT.size * FONT_PT_TO_PX;
+  return (
+    back +
+    element(
+      'text',
+      {
+        x: label.x + BOUNDARY_LABEL_PADDING,
+        y: label.y + (label.height - fontHeight) / 2 + fontSize,
+        fill: boundaryTextColor(color),
+        'font-family': `${topic.theme.getFontFamily(topic)}, sans-serif`,
+        'font-size': fontSize,
+        'font-weight': 'bold',
+      },
+      escapeXml(fitted),
+    )
+  );
+};
+
 /** The boundary around the branch of a topic, as Boundaries draws it. */
-export const drawBoundary = (topic: PreviewTopic, { x, y, width, height }: Box): string => {
+export const drawBoundary = (topic: PreviewTopic, box: Box, readable: boolean): string => {
+  const { x, y, width, height } = box;
   const color = topic.getModel().getBoundaryColor() ?? topic.getConnectionColor();
-  return element('rect', {
+  const frame = element('rect', {
     x,
     y,
     width,
@@ -162,6 +204,8 @@ export const drawBoundary = (topic: PreviewTopic, { x, y, width, height }: Box):
         BOUNDARY_STROKE_WIDTH,
       ) || undefined,
   });
+  const text = topic.getModel().getBoundaryText();
+  return text ? frame + drawBoundaryLabel(topic, text, color, box, readable) : frame;
 };
 
 /** The line from a topic to its parent, as TopicConnection draws it. */

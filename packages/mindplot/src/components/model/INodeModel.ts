@@ -65,6 +65,8 @@ export interface NodeProps {
   boundaryStyle?: StrokeStyle;
   /** The colour of the boundary, if it is not that of the branch. */
   boundaryColor?: string;
+  /** What the boundary says, in one line. */
+  boundaryText?: string;
   backgroundColor?: string;
   connectionStyle?: LineType;
   connectionColor?: string;
@@ -330,6 +332,14 @@ abstract class INodeModel {
 
   setBoundaryColor(color: string | undefined): void {
     this.putProperty('boundaryColor', color);
+  }
+
+  getBoundaryText(): string | undefined {
+    return this.getProperty('boundaryText');
+  }
+
+  setBoundaryText(text: string | undefined): void {
+    this.putProperty('boundaryText', text);
   }
 
   getBackgroundColor(): string | undefined {

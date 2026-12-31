@@ -1142,13 +1142,13 @@
   "appbar.tooltip-help": {
     "defaultMessage": "Справка"
   },
-  "unified-styling.tab.boundary": {
+  "editor-panel.tooltip-boundary": {
     "defaultMessage": "Контур"
   },
-  "unified-styling.boundary-style": {
+  "boundary-editor.style": {
     "defaultMessage": "Стиль контура"
   },
-  "unified-styling.boundary-color": {
+  "boundary-editor.color": {
     "defaultMessage": "Цвет контура"
   },
   "icon-collection.boundary.none": {
@@ -1156,5 +1156,11 @@
   },
   "icon-collection.boundary.none-tooltip": {
     "defaultMessage": "Нет - Без контура вокруг ветви"
+  },
+  "boundary-editor.text": {
+    "defaultMessage": "Текст контура"
+  },
+  "boundary-editor.text-placeholder": {
+    "defaultMessage": "Назовите эту группу"
   }
 }

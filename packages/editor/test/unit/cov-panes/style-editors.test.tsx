@@ -84,8 +84,6 @@ type StyleModels = {
   fillColorModel: ReturnType<typeof property<string | undefined>>;
   borderColorModel: ReturnType<typeof property<string | undefined>>;
   borderStyleModel: ReturnType<typeof property<StrokeStyle | undefined>>;
-  boundaryStyleModel: ReturnType<typeof property<StrokeStyle | undefined>>;
-  boundaryColorModel: ReturnType<typeof property<string | undefined>>;
   connectionStyleModel: ReturnType<typeof property<LineType | undefined>>;
   connectionColorModel: ReturnType<typeof property<string | undefined>>;
 };
@@ -95,8 +93,6 @@ const styleModels = (overrides: Partial<StyleModels> = {}): StyleModels => ({
   fillColorModel: property<string | undefined>(undefined),
   borderColorModel: property<string | undefined>(undefined),
   borderStyleModel: property<StrokeStyle | undefined>(undefined),
-  boundaryStyleModel: property<StrokeStyle | undefined>(undefined),
-  boundaryColorModel: property<string | undefined>(undefined),
   connectionStyleModel: property<LineType | undefined>(undefined),
   connectionColorModel: property<string | undefined>(undefined),
   ...overrides,
@@ -198,26 +194,6 @@ describe('TopicStyleEditor', () => {
     expect(screen.getByText('Connection Style')).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: '#38761d' }));
     expect(thin.connectionColorModel.setValue).toHaveBeenCalledWith('#38761d');
-  });
-
-  it('sets the boundary, and offers its colour also when there is none', () => {
-    const m = styleModels();
-    renderPane(<TopicStyleEditor closeModal={jest.fn()} {...m} />);
-    fireEvent.click(screen.getByRole('tab', { name: 'Boundary' }));
-
-    for (const label of ['None', 'Solid', 'Dashed', 'Dotted']) {
-      fireEvent.click(screen.getByRole('button', { name: label }));
-    }
-    expect(m.boundaryStyleModel.setValue.mock.calls).toEqual([
-      [undefined],
-      [StrokeStyle.SOLID],
-      [StrokeStyle.DASHED],
-      [StrokeStyle.DOTTED],
-    ]);
-
-    fireEvent.click(screen.getByRole('button', { name: '#0000ff' }));
-    fireEvent.click(screen.getByRole('button', { name: 'Default color' }));
-    expect(m.boundaryColorModel.setValue.mock.calls).toEqual([['#0000ff'], [undefined]]);
   });
 
   it('shows only the active tab panel', () => {

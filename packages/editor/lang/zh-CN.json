@@ -1142,13 +1142,13 @@
   "appbar.tooltip-help": {
     "defaultMessage": "帮助"
   },
-  "unified-styling.tab.boundary": {
+  "editor-panel.tooltip-boundary": {
     "defaultMessage": "边界"
   },
-  "unified-styling.boundary-style": {
+  "boundary-editor.style": {
     "defaultMessage": "边界样式"
   },
-  "unified-styling.boundary-color": {
+  "boundary-editor.color": {
     "defaultMessage": "边界颜色"
   },
   "icon-collection.boundary.none": {
@@ -1156,5 +1156,11 @@
   },
   "icon-collection.boundary.none-tooltip": {
     "defaultMessage": "无 - 分支周围没有边界"
+  },
+  "boundary-editor.text": {
+    "defaultMessage": "边界文字"
+  },
+  "boundary-editor.text-placeholder": {
+    "defaultMessage": "为该分组命名"
   }
 }

@@ -19,7 +19,7 @@ import type { Locator, Page } from '@playwright/test';
 import { expect, MapEditor, test } from '../fixtures';
 
 /**
- * The boundary around a branch (style panel › Boundary): a frame that follows the branch, for which
+ * The boundary around a branch (toolbar › Boundary): a frame that follows the branch, for which
  * the layout makes room.
  */
 
@@ -31,10 +31,12 @@ type BoundaryStyle = 'None' | 'Solid' | 'Dashed' | 'Dotted';
 
 const boundaries = (mapEditor: MapEditor): Locator => mapEditor.host.locator('.mindplot-boundary');
 
-const openTab = async (mapEditor: MapEditor, page: Page, topicId: number) => {
+const textField = (page: Page) => page.getByRole('textbox', { name: 'Boundary Text' });
+
+const openPanel = async (mapEditor: MapEditor, page: Page, topicId: number) => {
   await mapEditor.topicById(topicId).click();
-  await mapEditor.toolbarButton('Style Topic & Connections').click();
-  await page.getByRole('tab', { name: 'Boundary' }).click();
+  await mapEditor.toolbarButton('Boundary').click();
+  await expect(textField(page)).toBeVisible();
 };
 
 const pick = (page: Page, style: BoundaryStyle) =>
@@ -47,11 +49,15 @@ const addBoundary = async (
   topicId: number,
   style: BoundaryStyle,
   color?: string,
+  text?: string,
 ) => {
-  await openTab(mapEditor, page, topicId);
+  await openPanel(mapEditor, page, topicId);
   await pick(page, style);
   if (color) {
     await page.getByTitle(color).click();
+  }
+  if (text) {
+    await textField(page).fill(text);
   }
   await page.keyboard.press('Escape');
   // Its backdrop covers the page until it is gone.
@@ -82,7 +88,7 @@ test.describe('Topic boundary', () => {
 
   test('is added, restyled, recoloured and removed from the panel', async ({ mapEditor, page }) => {
     const boundary = boundaries(mapEditor);
-    await openTab(mapEditor, page, MIND_MAPPING);
+    await openPanel(mapEditor, page, MIND_MAPPING);
     await mapEditor.expectScreenshot('boundary-panel');
 
     await pick(page, 'Solid');
@@ -103,10 +109,39 @@ test.describe('Topic boundary', () => {
   });
 
   test('a colour alone adds a solid one', async ({ mapEditor, page }) => {
-    await openTab(mapEditor, page, MIND_MAPPING);
+    await openPanel(mapEditor, page, MIND_MAPPING);
     await page.getByTitle('#cc0000').click();
     await expect(boundaries(mapEditor)).toHaveAttribute('stroke', '#cc0000');
     await expect(boundaries(mapEditor)).not.toHaveAttribute('stroke-dasharray');
+  });
+
+  test('says a text, that is edited, cut to its width and removed', async ({ mapEditor, page }) => {
+    const label = mapEditor.host.locator('.mindplot-boundary-label');
+    await openPanel(mapEditor, page, MIND_MAPPING);
+    await textField(page).fill('First phase');
+    await page.keyboard.press('Enter');
+    await expect(boundaries(mapEditor)).toHaveCount(1);
+    await expect(mapEditor.topic('First phase')).toBeVisible();
+    await mapEditor.expectScreenshot('boundary-text');
+
+    await textField(page).fill('A text that is much longer than the branch that it is about is');
+    // Closing the panel keeps what was typed.
+    await page.keyboard.press('Escape');
+    await expect(textField(page)).toHaveCount(0);
+    await expect(mapEditor.topic(/^A text that .*\u2026$/)).toBeVisible();
+    const [frame, back] = [
+      (await boundaries(mapEditor).boundingBox())!,
+      (await label.boundingBox())!,
+    ];
+    expect(back.x + back.width).toBeLessThan(frame.x + frame.width);
+
+    await mapEditor.undoButton.click();
+    await expect(mapEditor.topic('First phase')).toBeVisible();
+    await openPanel(mapEditor, page, MIND_MAPPING);
+    await textField(page).fill('');
+    await page.keyboard.press('Escape');
+    await expect(label).toHaveCount(0);
+    await expect(boundaries(mapEditor)).toHaveCount(1);
   });
 
   test('is undone and redone', async ({ mapEditor, page }) => {
@@ -118,8 +153,8 @@ test.describe('Topic boundary', () => {
   });
 
   test('one inside another, around what each one encloses', async ({ mapEditor, page }) => {
-    await addBoundary(mapEditor, page, STYLES, 'Dotted', '#cc0000');
-    await addBoundary(mapEditor, page, FEATURES, 'Solid');
+    await addBoundary(mapEditor, page, STYLES, 'Dotted', '#cc0000', 'New');
+    await addBoundary(mapEditor, page, FEATURES, 'Solid', undefined, 'What it has');
     const [outer, inner] = [boundaries(mapEditor).first(), boundaries(mapEditor).last()];
     await expectAround(outer, inner);
     await expectAround(inner, mapEditor.topic('Topic Shapes'));
@@ -148,9 +183,9 @@ test.describe('Topic boundary', () => {
 
   for (const layout of ['Tree', 'List'] as const) {
     test(`has room in the ${layout} layout`, async ({ mapEditor, page }) => {
-      await addBoundary(mapEditor, page, STYLES, 'Dashed');
+      await addBoundary(mapEditor, page, STYLES, 'Dashed', undefined, 'New');
       await addBoundary(mapEditor, page, FEATURES, 'Solid');
-      await addBoundary(mapEditor, page, MIND_MAPPING, 'Solid', '#cc0000');
+      await addBoundary(mapEditor, page, MIND_MAPPING, 'Solid', '#cc0000', 'Group');
       await page.getByRole('button', { name: 'Change Layout' }).click();
       const dialog = page.getByRole('dialog', { name: 'Choose Layout' });
       await dialog.getByRole('button', { name: new RegExp(`^${layout}`) }).click();
@@ -162,7 +197,7 @@ test.describe('Topic boundary', () => {
   }
 
   test('follows the dark mode', async ({ mapEditor, page }) => {
-    await addBoundary(mapEditor, page, FEATURES, 'Solid');
+    await addBoundary(mapEditor, page, FEATURES, 'Solid', undefined, 'Features');
     await page.getByRole('button', { name: 'Toggle Theme' }).click();
     await expect.poll(() => page.evaluate(() => localStorage.getItem('themeMode'))).toBe('dark');
     await mapEditor.expectScreenshot('boundary-dark');

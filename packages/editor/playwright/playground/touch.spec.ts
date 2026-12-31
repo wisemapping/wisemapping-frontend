@@ -316,14 +316,17 @@ for (const [name, device] of Object.entries({ phone: PHONE, tablet: TABLET })) {
 
     test('puts a boundary around a branch', async ({ page, mapEditor }) => {
       await mapEditor.topic('Mind Mapping').tap();
-      await page.getByRole('button', { name: 'Style Topic & Connections' }).tap();
+      await page.getByRole('button', { name: 'Boundary' }).tap();
       const sheet = page.getByTestId('bottom-sheet');
-      await sheet.getByRole('tab', { name: 'Boundary' }).tap();
       await sheet.getByRole('button', { name: 'Dashed', exact: true }).tap();
       const boundary = mapEditor.host.locator('.mindplot-boundary');
       await expect(boundary).toHaveCount(1);
       await sheet.getByTitle('#cc0000').tap();
       await expect(boundary).toHaveAttribute('stroke', '#cc0000');
+      await sheet.getByRole('textbox', { name: 'Boundary Text' }).tap();
+      await page.keyboard.type('Group');
+      await page.keyboard.press('Enter');
+      await expect(mapEditor.topic('Group')).toBeVisible();
       await mapEditor.expectScreenshot(`touch-${name}-boundary-sheet`);
     });
 

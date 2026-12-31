@@ -181,6 +181,9 @@ export const CASES: CommandCases = {
     'its colour': (map) => actions(map).changeBoundaryToTopic(SEVERAL, { color: '#99aabb' }),
     'to that of the branch': (map) =>
       actions(map).changeBoundaryToTopic(SEVERAL, { color: undefined }),
+    'its text': (map) =>
+      actions(map).changeBoundaryToTopic(SEVERAL, { text: ' Two\n lines \u0001 & "more" ' }),
+    'to no text': (map) => actions(map).changeBoundaryToTopic(SEVERAL, { text: undefined }),
     'to none': (map) => actions(map).changeBoundaryToTopic(SEVERAL, undefined),
   },
   changeShapeTypeToTopic: {

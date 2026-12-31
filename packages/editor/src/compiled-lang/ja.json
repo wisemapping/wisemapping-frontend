@@ -137,6 +137,30 @@
       "value": "元に戻す"
     }
   ],
+  "boundary-editor.color": [
+    {
+      "type": 0,
+      "value": "境界線の色"
+    }
+  ],
+  "boundary-editor.style": [
+    {
+      "type": 0,
+      "value": "境界線のスタイル"
+    }
+  ],
+  "boundary-editor.text": [
+    {
+      "type": 0,
+      "value": "境界線のテキスト"
+    }
+  ],
+  "boundary-editor.text-placeholder": [
+    {
+      "type": 0,
+      "value": "このグループに名前を付ける"
+    }
+  ],
   "canvas-style.background-color": [
     {
       "type": 0,
@@ -523,6 +547,12 @@
     {
       "type": 0,
       "value": "トピック画像を追加"
+    }
+  ],
+  "editor-panel.tooltip-boundary": [
+    {
+      "type": 0,
+      "value": "境界線"
     }
   ],
   "editor-panel.tooltip-canvas-style": [
@@ -2317,18 +2347,6 @@
       "value": "ボーダースタイル"
     }
   ],
-  "unified-styling.boundary-color": [
-    {
-      "type": 0,
-      "value": "境界線の色"
-    }
-  ],
-  "unified-styling.boundary-style": [
-    {
-      "type": 0,
-      "value": "境界線のスタイル"
-    }
-  ],
   "unified-styling.connection-style": [
     {
       "type": 0,
@@ -2351,12 +2369,6 @@
     {
       "type": 0,
       "value": "ボーダー"
-    }
-  ],
-  "unified-styling.tab.boundary": [
-    {
-      "type": 0,
-      "value": "境界線"
     }
   ],
   "unified-styling.tab.connector": [

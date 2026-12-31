@@ -15,12 +15,20 @@
  *   See the License for the specific language governing permissions and
  *   limitations under the License.
  */
-import { Rect } from '@wisemapping/web2d';
+import { Rect, Text } from '@wisemapping/web2d';
 import {
+  BOUNDARY_FONT,
   BOUNDARY_FILL_OPACITY,
+  BOUNDARY_LABEL_HEIGHT,
+  BOUNDARY_LABEL_PADDING,
+  BOUNDARY_LABEL_RADIUS,
   BOUNDARY_RADIUS,
   BOUNDARY_STROKE_WIDTH,
   boundariesOf,
+  boundaryExtent,
+  boundaryLabelBox,
+  boundaryTextColor,
+  fitBoundaryText,
   type Box,
 } from './boundaryBox';
 import type Canvas from './Canvas';
@@ -29,6 +37,9 @@ import { borderStrokeStyle } from './topicBox';
 
 /** Tells the boundaries from the other rectangles, as the export has to frame them too. */
 export const BOUNDARY_CLASS = 'mindplot-boundary';
+
+/** The label with its text. */
+export const BOUNDARY_LABEL_CLASS = 'mindplot-boundary-label';
 
 const buildShape = (): Rect => {
   const result = new Rect(0);
@@ -39,12 +50,68 @@ const buildShape = (): Rect => {
   return result;
 };
 
+/** What a boundary says, on a background of its colour. */
+class Label {
+  private readonly _back = new Rect(0);
+
+  private readonly _text = new Text();
+
+  // What the text was cut for: measuring it is slow, and it is drawn after every layout.
+  private _cutFor = '';
+
+  constructor(private readonly _canvas: Canvas) {
+    this._back.setCornerRadius(BOUNDARY_LABEL_RADIUS);
+    this._back.peer.addClass(BOUNDARY_LABEL_CLASS);
+    [this._back, this._text].forEach((part) => {
+      part.setPointerEvents(false);
+      this._canvas.append(part);
+    });
+  }
+
+  draw(text: string, font: string, color: string, box: Box): void {
+    const cutFor = JSON.stringify([text, font, box.width]);
+    if (cutFor !== this._cutFor) {
+      this._cutFor = cutFor;
+      this._text.setFont(font, BOUNDARY_FONT.size, 'normal', 'bold');
+      this._text.setText(
+        fitBoundaryText(text, box, (part) => {
+          this._text.setText(part);
+          return this._text.getShapeWidth();
+        }),
+      );
+    }
+    const { width, height } = this._text.measure();
+    const label = boundaryLabelBox(box, width);
+    this._back.setPosition(label.x, label.y);
+    this._back.setSize(label.width, label.height);
+    this._back.setFill(color);
+    this._back.setStroke(0);
+    this._text.setPosition(
+      label.x + BOUNDARY_LABEL_PADDING,
+      label.y + (BOUNDARY_LABEL_HEIGHT - height) / 2,
+    );
+    this._text.setColor(boundaryTextColor(color));
+  }
+
+  moveToBack(): void {
+    this._text.moveToBack();
+    this._back.moveToBack();
+  }
+
+  remove(): void {
+    this._canvas.removeChild(this._text);
+    this._canvas.removeChild(this._back);
+  }
+}
+
 /**
  * The boundaries on the canvas, behind everything else. They depend on where the whole branch is, so
  * they are worked out together, once the topics are in their places.
  */
 class Boundaries {
   private readonly _shapes = new Map<Topic, Rect>();
+
+  private readonly _labels = new Map<Topic, Label>();
 
   // From the innermost ones to the outermost.
   private _boxes = new Map<Topic, Box>();
@@ -67,6 +134,7 @@ class Boundaries {
       if (!this._boxes.has(topic)) {
         this._canvas.removeChild(shape);
         this._shapes.delete(topic);
+        this.removeLabel(topic);
       }
     });
     this._boxes.forEach((box, topic) => this.draw(topic, box));
@@ -86,16 +154,37 @@ class Boundaries {
     shape.setSize(box.width, box.height);
     shape.setFill(color, BOUNDARY_FILL_OPACITY);
     shape.setStroke(BOUNDARY_STROKE_WIDTH, borderStrokeStyle(model.getBoundaryStyle()), color);
+
+    const text = model.getBoundaryText();
+    if (!text) {
+      this.removeLabel(topic);
+      return;
+    }
+    let label = this._labels.get(topic);
+    if (!label) {
+      label = new Label(this._canvas);
+      this._labels.set(topic, label);
+    }
+    label.draw(text, topic.getFontFamily(), color, box);
+  }
+
+  private removeLabel(topic: Topic): void {
+    this._labels.get(topic)?.remove();
+    this._labels.delete(topic);
   }
 
   /** Behind what was put at the back since, as a new relationship, and each one behind those inside. */
   moveToBack(): void {
-    this._boxes.forEach((_box, topic) => this._shapes.get(topic)?.moveToBack());
+    this._boxes.forEach((_box, topic) => {
+      this._labels.get(topic)?.moveToBack();
+      this._shapes.get(topic)?.moveToBack();
+    });
   }
 
-  /** The boundary around the branch of a topic, if it is drawn. */
+  /** The room that the boundary around the branch of a topic takes, if it is drawn. */
   boxOf(topic: Topic): Box | undefined {
-    return this._boxes.get(topic);
+    const box = this._boxes.get(topic);
+    return box && boundaryExtent(topic.getModel(), box);
   }
 }
 

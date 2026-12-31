@@ -29,8 +29,6 @@ const TopicStyleEditorWithActions = (props: {
   onFillColorChange?: (color: string | undefined) => void;
   onBorderColorChange?: (color: string | undefined) => void;
   onBorderStyleChange?: (style: StrokeStyle | undefined) => void;
-  onBoundaryStyleChange?: (style: StrokeStyle | undefined) => void;
-  onBoundaryColorChange?: (color: string | undefined) => void;
   onConnectionStyleChange?: (style: LineType | undefined) => void;
   onConnectionColorChange?: (color: string | undefined) => void;
 }): React.ReactElement => {
@@ -39,8 +37,6 @@ const TopicStyleEditorWithActions = (props: {
     onFillColorChange,
     onBorderColorChange,
     onBorderStyleChange,
-    onBoundaryStyleChange,
-    onBoundaryColorChange,
     onConnectionStyleChange,
     onConnectionColorChange,
   } = props;
@@ -48,10 +44,6 @@ const TopicStyleEditorWithActions = (props: {
   const [fillColor, setFillColor] = React.useState<string | undefined>('#00ff00');
   const [borderColor, setBorderColor] = React.useState<string | undefined>('#0000ff');
   const [borderStyle, setBorderStyle] = React.useState<StrokeStyle | undefined>(StrokeStyle.SOLID);
-  const [boundaryStyle, setBoundaryStyle] = React.useState<StrokeStyle | undefined>(
-    StrokeStyle.DASHED,
-  );
-  const [boundaryColor, setBoundaryColor] = React.useState<string | undefined>(undefined);
   const [connectionStyle, setConnectionStyle] = React.useState<LineType | undefined>(
     LineType.THICK_CURVED,
   );
@@ -101,28 +93,6 @@ const TopicStyleEditorWithActions = (props: {
     [borderStyle, onBorderStyleChange],
   );
 
-  const boundaryStyleModel: NodeProperty<StrokeStyle | undefined> = React.useMemo(
-    () => ({
-      getValue: () => boundaryStyle,
-      setValue: (v: StrokeStyle | undefined) => {
-        setBoundaryStyle(v);
-        onBoundaryStyleChange?.(v);
-      },
-    }),
-    [boundaryStyle, onBoundaryStyleChange],
-  );
-
-  const boundaryColorModel: NodeProperty<string | undefined> = React.useMemo(
-    () => ({
-      getValue: () => boundaryColor,
-      setValue: (v: string | undefined) => {
-        setBoundaryColor(v);
-        onBoundaryColorChange?.(v);
-      },
-    }),
-    [boundaryColor, onBoundaryColorChange],
-  );
-
   const connectionStyleModel: NodeProperty<LineType | undefined> = React.useMemo(
     () => ({
       getValue: () => connectionStyle,
@@ -152,8 +122,6 @@ const TopicStyleEditorWithActions = (props: {
       fillColorModel={fillColorModel}
       borderColorModel={borderColorModel}
       borderStyleModel={borderStyleModel}
-      boundaryStyleModel={boundaryStyleModel}
-      boundaryColorModel={boundaryColorModel}
       connectionStyleModel={connectionStyleModel}
       connectionColorModel={connectionColorModel}
     />
@@ -172,8 +140,6 @@ const meta: Meta<typeof TopicStyleEditorWithActions> = {
     onFillColorChange: { action: 'onFillColorChange' },
     onBorderColorChange: { action: 'onBorderColorChange' },
     onBorderStyleChange: { action: 'onBorderStyleChange' },
-    onBoundaryStyleChange: { action: 'onBoundaryStyleChange' },
-    onBoundaryColorChange: { action: 'onBoundaryColorChange' },
     onConnectionStyleChange: { action: 'onConnectionStyleChange' },
     onConnectionColorChange: { action: 'onConnectionColorChange' },
   },

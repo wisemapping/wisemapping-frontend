@@ -137,6 +137,30 @@
       "value": "تراجع"
     }
   ],
+  "boundary-editor.color": [
+    {
+      "type": 0,
+      "value": "لون الإطار"
+    }
+  ],
+  "boundary-editor.style": [
+    {
+      "type": 0,
+      "value": "نمط الإطار"
+    }
+  ],
+  "boundary-editor.text": [
+    {
+      "type": 0,
+      "value": "نص الإطار"
+    }
+  ],
+  "boundary-editor.text-placeholder": [
+    {
+      "type": 0,
+      "value": "سمِّ هذه المجموعة"
+    }
+  ],
   "canvas-style.background-color": [
     {
       "type": 0,
@@ -623,6 +647,12 @@
     {
       "type": 0,
       "value": "إضافة صورة للموضوع"
+    }
+  ],
+  "editor-panel.tooltip-boundary": [
+    {
+      "type": 0,
+      "value": "الإطار"
     }
   ],
   "editor-panel.tooltip-canvas-style": [
@@ -2421,18 +2451,6 @@
       "value": "نمط الحدود"
     }
   ],
-  "unified-styling.boundary-color": [
-    {
-      "type": 0,
-      "value": "لون الإطار"
-    }
-  ],
-  "unified-styling.boundary-style": [
-    {
-      "type": 0,
-      "value": "نمط الإطار"
-    }
-  ],
   "unified-styling.connection-style": [
     {
       "type": 0,
@@ -2455,12 +2473,6 @@
     {
       "type": 0,
       "value": "الحدود"
-    }
-  ],
-  "unified-styling.tab.boundary": [
-    {
-      "type": 0,
-      "value": "الإطار"
     }
   ],
   "unified-styling.tab.connector": [

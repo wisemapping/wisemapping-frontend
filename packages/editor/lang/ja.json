@@ -1142,13 +1142,13 @@
   "appbar.tooltip-help": {
     "defaultMessage": "ヘルプ"
   },
-  "unified-styling.tab.boundary": {
+  "editor-panel.tooltip-boundary": {
     "defaultMessage": "境界線"
   },
-  "unified-styling.boundary-style": {
+  "boundary-editor.style": {
     "defaultMessage": "境界線のスタイル"
   },
-  "unified-styling.boundary-color": {
+  "boundary-editor.color": {
     "defaultMessage": "境界線の色"
   },
   "icon-collection.boundary.none": {
@@ -1156,5 +1156,11 @@
   },
   "icon-collection.boundary.none-tooltip": {
     "defaultMessage": "なし - ブランチの周りに境界線を表示しません"
+  },
+  "boundary-editor.text": {
+    "defaultMessage": "境界線のテキスト"
+  },
+  "boundary-editor.text-placeholder": {
+    "defaultMessage": "このグループに名前を付ける"
   }
 }

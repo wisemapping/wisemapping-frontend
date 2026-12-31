@@ -45,7 +45,7 @@ export const everythingMap = (layout: LayoutType): string =>
     ' backgroundGridColor="#dddddd">',
     '<topic id="0" central="true" text="Central">',
     '<topic id="1" text="A" position="200,-50" order="0" bgColor="#ff0000"><note>Of A</note>',
-    '<topic id="2" text="A1" position="350,-60" order="0" boundary="dotted" boundaryColor="#aabbcc">',
+    '<topic id="2" text="A1" position="350,-60" order="0" boundary="dotted" boundaryColor="#aabbcc" boundaryText="Group">',
     '<link url="https://example.org/"/>',
     '<eicon id="⭐"/></topic>',
     '<topic id="6" text="A2" position="350,-20" order="1"><task progress="50"/></topic></topic>',

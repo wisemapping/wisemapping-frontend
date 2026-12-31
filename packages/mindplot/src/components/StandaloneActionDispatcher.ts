@@ -198,12 +198,17 @@ class StandaloneActionDispatcher extends ActionDispatcher implements ActionDispa
       if (value === undefined) {
         node.setBoundaryStyle(undefined);
         node.setBoundaryColor(undefined);
+        node.setBoundaryText(undefined);
         return;
       }
-      // A colour chosen for a branch without a boundary gives it one.
+      // A colour or a text given to a branch without a boundary gives it one.
       node.setBoundaryStyle(value.style ?? node.getBoundaryStyle() ?? 'solid');
       if ('color' in value) {
         node.setBoundaryColor(value.color);
+      }
+      if ('text' in value) {
+        // In one line.
+        node.setBoundaryText(value.text?.replace(/\s+/g, ' ').trim() || undefined);
       }
     };
 

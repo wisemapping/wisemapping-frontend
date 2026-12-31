@@ -73,6 +73,7 @@ export type NodeProperties = {
   borderStyle: NodeProperty<StrokeStyle | undefined>;
   boundaryStyle: NodeProperty<StrokeStyle | undefined>;
   boundaryColor: NodeProperty<string | undefined>;
+  boundaryText: NodeProperty<string | undefined>;
   shape: NodeProperty<TopicShapeType | undefined>;
   connectionStyle: NodeProperty<LineType | undefined>;
   connectionColor: NodeProperty<string | undefined>;
@@ -164,8 +165,8 @@ export const buildNodeProperties = (designer: Designer): NodeProperties => {
       },
       setValue: (style) => designer.changeBorderStyle(style),
     },
-    // Without a style the boundary goes, with its colour. Without a colour it has that of the branch,
-    // and a colour given to a topic without a boundary adds one.
+    // Without a style the boundary goes, with its colour and its text. Without a colour it has that of
+    // the branch. A colour or a text given to a topic without a boundary adds one.
     boundaryStyle: {
       getValue: () => shared((topic) => topic.getModel().getBoundaryStyle()),
       setValue: (style) => designer.changeBoundary(style && { style }),
@@ -173,6 +174,10 @@ export const buildNodeProperties = (designer: Designer): NodeProperties => {
     boundaryColor: {
       getValue: () => shared((topic) => topic.getModel().getBoundaryColor()),
       setValue: (color) => designer.changeBoundary({ color }),
+    },
+    boundaryText: {
+      getValue: () => shared((topic) => topic.getModel().getBoundaryText()),
+      setValue: (text) => designer.changeBoundary({ text }),
     },
     // The model's own shape and line, not the theme's: 'none' reads as no shape.
     shape: {

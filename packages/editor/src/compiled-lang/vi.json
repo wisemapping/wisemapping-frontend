@@ -137,6 +137,30 @@
       "value": "Hoàn tác"
     }
   ],
+  "boundary-editor.color": [
+    {
+      "type": 0,
+      "value": "Màu đường bao"
+    }
+  ],
+  "boundary-editor.style": [
+    {
+      "type": 0,
+      "value": "Kiểu đường bao"
+    }
+  ],
+  "boundary-editor.text": [
+    {
+      "type": 0,
+      "value": "Văn bản đường bao"
+    }
+  ],
+  "boundary-editor.text-placeholder": [
+    {
+      "type": 0,
+      "value": "Đặt tên cho nhóm này"
+    }
+  ],
   "canvas-style.background-color": [
     {
       "type": 0,
@@ -511,6 +535,12 @@
     {
       "type": 0,
       "value": "Thêm hình ảnh cho chủ đề"
+    }
+  ],
+  "editor-panel.tooltip-boundary": [
+    {
+      "type": 0,
+      "value": "Đường bao"
     }
   ],
   "editor-panel.tooltip-canvas-style": [
@@ -2309,18 +2339,6 @@
       "value": "Kiểu viền"
     }
   ],
-  "unified-styling.boundary-color": [
-    {
-      "type": 0,
-      "value": "Màu đường bao"
-    }
-  ],
-  "unified-styling.boundary-style": [
-    {
-      "type": 0,
-      "value": "Kiểu đường bao"
-    }
-  ],
   "unified-styling.connection-style": [
     {
       "type": 0,
@@ -2343,12 +2361,6 @@
     {
       "type": 0,
       "value": "Viền"
-    }
-  ],
-  "unified-styling.tab.boundary": [
-    {
-      "type": 0,
-      "value": "Đường bao"
     }
   ],
   "unified-styling.tab.connector": [

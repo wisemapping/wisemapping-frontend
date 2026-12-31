@@ -260,9 +260,12 @@ describe('XMLSerializerTango boundary', () => {
   const topicOf = (mindmap: Mindmap) => mindmap.getCentralTopic()!.getChildren()[0]!;
   const withBoundary = (attributes: string) => load(map(`<topic text="A" id="2" ${attributes}/>`));
 
-  it('saves and loads its style and its colour', () => {
-    const topic = topicOf(roundTrip(withBoundary('boundary="dotted" boundaryColor="#e67e22"')));
+  it('saves and loads its style, its colour and its text', () => {
+    const topic = topicOf(
+      roundTrip(withBoundary('boundary="dotted" boundaryColor="#e67e22" boundaryText="A &amp; B"')),
+    );
     expect(topic.getBoundaryStyle()).toBe('dotted');
+    expect(topic.getBoundaryText()).toBe('A & B');
     expect(topic.getBoundaryColor()).toBe('#e67e22');
   });
 

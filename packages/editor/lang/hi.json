@@ -1142,13 +1142,13 @@
   "appbar.tooltip-help": {
     "defaultMessage": "सहायता"
   },
-  "unified-styling.tab.boundary": {
+  "editor-panel.tooltip-boundary": {
     "defaultMessage": "सीमा"
   },
-  "unified-styling.boundary-style": {
+  "boundary-editor.style": {
     "defaultMessage": "सीमा शैली"
   },
-  "unified-styling.boundary-color": {
+  "boundary-editor.color": {
     "defaultMessage": "सीमा रंग"
   },
   "icon-collection.boundary.none": {
@@ -1156,5 +1156,11 @@
   },
   "icon-collection.boundary.none-tooltip": {
     "defaultMessage": "कोई नहीं - शाखा के चारों ओर कोई सीमा नहीं"
+  },
+  "boundary-editor.text": {
+    "defaultMessage": "सीमा पाठ"
+  },
+  "boundary-editor.text-placeholder": {
+    "defaultMessage": "इस समूह को नाम दें"
   }
 }

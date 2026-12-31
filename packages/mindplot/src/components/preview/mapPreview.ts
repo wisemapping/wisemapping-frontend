@@ -15,7 +15,7 @@
  *   See the License for the specific language governing permissions and
  *   limitations under the License.
  */
-import { boundariesOf, boundaryPaddingOf } from '../boundaryBox';
+import { boundariesOf, boundaryExtent, boundaryPaddingOf } from '../boundaryBox';
 import LayoutManager from '../layout/LayoutManager';
 import { childrenToConnect, initialPosition, orderToConnect } from '../layout/layoutInput';
 import { LAYOUT_ORIENTATION } from '../layout/LayoutType';
@@ -196,10 +196,13 @@ const boundariesToDraw = (topics: PreviewTopic[]) => {
 };
 
 const cornersOf = (topics: PreviewTopic[]): PositionType[] => [
-  ...boundariesToDraw(topics).flatMap(({ box: { x, y, width, height } }) => [
-    { x, y },
-    { x: x + width, y: y + height },
-  ]),
+  ...boundariesToDraw(topics).flatMap(({ topic, box }) => {
+    const { x, y, width, height } = boundaryExtent(topic.getModel(), box);
+    return [
+      { x, y },
+      { x: x + width, y: y + height },
+    ];
+  }),
   ...topics.flatMap((topic) => {
     const { x, y } = topic.getCorner();
     const { width, height } = topic.getSize();
@@ -276,7 +279,9 @@ const draw = (
     },
     [
       element('rect', { x, y, width, height, fill: background }),
-      ...boundariesToDraw(topics).map(({ topic, box }) => drawBoundary(topic, box)),
+      ...boundariesToDraw(topics).map(({ topic, box }) =>
+        drawBoundary(topic, box, topic.level <= textLevels),
+      ),
       ...relationships.map(({ svg }) => svg),
       ...connections,
       ...topics.map((topic) => drawTopic(topic, topic.level <= textLevels)),

@@ -42,11 +42,6 @@ export const TabsBar = styled(Box)(({ theme }) => ({
   borderBottom: '1px solid',
   borderColor: theme.palette.divider,
   padding: 0,
-  // Four tabs, whose names are long in some languages, beside the close button.
-  paddingRight: theme.spacing(1.5),
-  '& .MuiTab-root': {
-    minWidth: 0,
-  },
 }));
 
 /** The "Aa"-style captions inside the tab icons. */

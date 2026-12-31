@@ -119,9 +119,16 @@ export const randomEdit = (editor: Harness, random: (max: number) => number): vo
       actions.changeBorderStyleToTopic([id], 'dashed');
       actions.changeBoundaryToTopic(
         [id],
-        ([{ style: 'dotted' }, { color: '#99aabb' }, { color: undefined }, undefined] as const)[
-          random(4)
-        ],
+        (
+          [
+            { style: 'dotted' },
+            { color: '#99aabb' },
+            { color: undefined },
+            { text: `Group <${random(9)}> & "more"` },
+            { text: undefined },
+            undefined,
+          ] as const
+        )[random(6)],
       );
       break;
     case 18:

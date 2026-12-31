@@ -137,6 +137,30 @@
       "value": "撤销"
     }
   ],
+  "boundary-editor.color": [
+    {
+      "type": 0,
+      "value": "边界颜色"
+    }
+  ],
+  "boundary-editor.style": [
+    {
+      "type": 0,
+      "value": "边界样式"
+    }
+  ],
+  "boundary-editor.text": [
+    {
+      "type": 0,
+      "value": "边界文字"
+    }
+  ],
+  "boundary-editor.text-placeholder": [
+    {
+      "type": 0,
+      "value": "为该分组命名"
+    }
+  ],
   "canvas-style.background-color": [
     {
       "type": 0,
@@ -511,6 +535,12 @@
     {
       "type": 0,
       "value": "添加主题图像"
+    }
+  ],
+  "editor-panel.tooltip-boundary": [
+    {
+      "type": 0,
+      "value": "边界"
     }
   ],
   "editor-panel.tooltip-canvas-style": [
@@ -2321,18 +2351,6 @@
       "value": "边框样式"
     }
   ],
-  "unified-styling.boundary-color": [
-    {
-      "type": 0,
-      "value": "边界颜色"
-    }
-  ],
-  "unified-styling.boundary-style": [
-    {
-      "type": 0,
-      "value": "边界样式"
-    }
-  ],
   "unified-styling.connection-style": [
     {
       "type": 0,
@@ -2355,12 +2373,6 @@
     {
       "type": 0,
       "value": "边框"
-    }
-  ],
-  "unified-styling.tab.boundary": [
-    {
-      "type": 0,
-      "value": "边界"
     }
   ],
   "unified-styling.tab.connector": [

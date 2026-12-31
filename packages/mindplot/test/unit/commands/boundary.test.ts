@@ -79,6 +79,26 @@ describe('The boundary of a branch', () => {
     expect(map.save()).not.toContain('boundary');
   });
 
+  it('says its text on a label, which adds the boundary and goes with it', async () => {
+    const map = await buildDesigner(SAMPLE_MAP);
+    const labels = () => map.designer.getContainer().querySelectorAll('.mindplot-boundary-label');
+    select(map, 1);
+    map.designer.changeBoundary({ text: '  First\n phase ' });
+    expect(map.topic(1).getModel().getBoundaryStyle()).toBe('solid');
+    expect(map.save()).toContain('boundary="solid" boundaryText="First phase"');
+    expect(labels()).toHaveLength(1);
+    expect(labels()[0]?.getAttribute('pointer-events')).toBe('none');
+
+    map.designer.changeBoundary({ text: ' ' });
+    expect(labels()).toHaveLength(0);
+    expect(shapes(map)).toHaveLength(1);
+    map.designer.undo();
+    expect(labels()).toHaveLength(1);
+    map.designer.changeBoundary(undefined);
+    expect(labels()).toHaveLength(0);
+    expect(map.save()).not.toContain('boundary');
+  });
+
   it('is not for the central topic', async () => {
     const map = await buildDesigner(SAMPLE_MAP);
     select(map, 0, 5);

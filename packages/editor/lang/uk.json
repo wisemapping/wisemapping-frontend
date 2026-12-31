@@ -1142,13 +1142,13 @@
   "appbar.tooltip-help": {
     "defaultMessage": "Довідка"
   },
-  "unified-styling.tab.boundary": {
+  "editor-panel.tooltip-boundary": {
     "defaultMessage": "Контур"
   },
-  "unified-styling.boundary-style": {
+  "boundary-editor.style": {
     "defaultMessage": "Стиль контуру"
   },
-  "unified-styling.boundary-color": {
+  "boundary-editor.color": {
     "defaultMessage": "Колір контуру"
   },
   "icon-collection.boundary.none": {
@@ -1156,5 +1156,11 @@
   },
   "icon-collection.boundary.none-tooltip": {
     "defaultMessage": "Немає - Без контуру навколо гілки"
+  },
+  "boundary-editor.text": {
+    "defaultMessage": "Текст контуру"
+  },
+  "boundary-editor.text-placeholder": {
+    "defaultMessage": "Назвіть цю групу"
   }
 }

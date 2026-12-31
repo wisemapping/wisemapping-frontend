@@ -19,7 +19,9 @@ import { describe, expect, it } from '@jest/globals';
 import {
   BOUNDARY_PADDING,
   boundariesOf,
+  boundaryExtent,
   boundaryPaddingOf,
+  fitBoundaryText,
   type Box,
 } from '../../src/components/boundaryBox';
 import LayoutManager from '../../src/components/layout/LayoutManager';
@@ -87,6 +89,7 @@ const buildMap = (seed: number, layout: LayoutType, bounded = true): Placed => {
     });
     if (random(3) === 0 && bounded) {
       topic.getModel().setBoundaryStyle('solid');
+      topic.getModel().setBoundaryText(id % 2 === 0 ? 'Group' : undefined);
     }
     manager.addNode(id, topic.getSize(), { x: 0, y: 0 });
     manager.updateBoundaryPadding(id, boundaryPaddingOf(topic.getModel()));
@@ -111,7 +114,10 @@ describe.each(LAYOUTS)('The boundaries in the layout %s', (layout) => {
   it('do not touch what they do not enclose', () => {
     for (let seed = 1; seed <= 300; seed++) {
       const root = buildMap(seed, layout);
-      const boundaries = boundariesOf(root, (topic) => topic.children);
+      const boundaries = boundariesOf(root, (topic) => topic.children).map(({ topic, box }) => ({
+        topic,
+        box: boundaryExtent(topic.getModel(), box),
+      }));
       expect(boundaries.length).toBeGreaterThan(0);
       boundaries.forEach(({ topic, box }, index) => {
         const enclosed = new Set(branchOf(topic));
@@ -160,6 +166,15 @@ describe('boundariesOf', () => {
     ]);
   });
 
+  it('leaves room for the text of the ones inside', () => {
+    const outer = topicAt(1, 0, 'dashed');
+    const inner = topicAt(2, 0, 'dashed');
+    inner.getModel().setBoundaryText('Inside');
+    outer.children.push(inner);
+    const [, around] = boundariesOf(outer, (topic) => topic.children);
+    expect(around?.box).toEqual({ x: -44, y: -44, width: 88, height: 78 });
+  });
+
   it('goes around the topic alone when its children are not shown', () => {
     const topic = topicAt(1, 0, 'dashed');
     topic.children.push(topicAt(2, 100, 'dashed'));
@@ -170,5 +185,21 @@ describe('boundariesOf', () => {
 
   it('does not go around the central topic', () => {
     expect(boundariesOf(topicAt(0, 0, 'dashed'), () => [])).toEqual([]);
+  });
+});
+
+describe('fitBoundaryText', () => {
+  const fit = (text: string, width: number) =>
+    fitBoundaryText(
+      text,
+      { x: 0, y: 0, width, height: 50 },
+      (part) => Array.from(part).length * 10,
+    );
+
+  it('keeps a text that fits, and cuts the others, an emoji never in two', () => {
+    expect(fit('Group', 90)).toBe('Group');
+    expect(fit('Group', 89)).toBe('Gro\u2026');
+    expect(fit('\u{1F600}\u{1F600}\u{1F600}', 60)).toBe('\u{1F600}\u2026');
+    expect(fit('Group', 30)).toBe('\u2026');
   });
 });

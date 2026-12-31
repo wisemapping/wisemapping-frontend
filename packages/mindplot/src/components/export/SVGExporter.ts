@@ -16,7 +16,7 @@
  *   limitations under the License.
  */
 import type SizeType from '../SizeType';
-import { BOUNDARY_CLASS } from '../Boundaries';
+import { BOUNDARY_CLASS, BOUNDARY_LABEL_CLASS } from '../Boundaries';
 import Exporter from './Exporter';
 
 class SVGExporter extends Exporter {
@@ -103,7 +103,8 @@ class SVGExporter extends Exporter {
     });
 
     // The boundaries are around the topics, so the outer ones set the limits.
-    this.svgElement.querySelectorAll(`.${BOUNDARY_CLASS}`).forEach((boundary) => {
+    const boundaries = `.${BOUNDARY_CLASS}, .${BOUNDARY_LABEL_CLASS}`;
+    this.svgElement.querySelectorAll(boundaries).forEach((boundary) => {
       const [x, y, width, height] = ['x', 'y', 'width', 'height'].map((name) =>
         Number.parseFloat(boundary.getAttribute(name) ?? ''),
       ) as [number, number, number, number];

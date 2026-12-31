@@ -99,8 +99,12 @@ export interface ActionDispatcherCommands {
   changeTaskToTopic: (topicsIds: number[], change: TaskChange | undefined) => void;
 }
 
-/** What changes of a boundary. The colour undefined is that of the branch. */
-export type BoundaryChange = { style?: StrokeStyle; color?: string | undefined };
+/** What changes of a boundary. The colour undefined is that of the branch, and the text, none. */
+export type BoundaryChange = {
+  style?: StrokeStyle;
+  color?: string | undefined;
+  text?: string | undefined;
+};
 
 /** A dispatcher with its commands: what a designer builds, and what getInstance returns. */
 export type CommandDispatcher = ActionDispatcher & ActionDispatcherCommands;
