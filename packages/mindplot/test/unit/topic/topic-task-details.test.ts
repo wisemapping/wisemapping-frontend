@@ -26,7 +26,7 @@ jest.mock('../../../src/components/export/PDFExporter', () => ({
 
 /** C (0) ── P (1) ── A (2), B (3). */
 const buildMap = (a = '', b = '', p = ''): string =>
-  `<map name="tasks" version="tango"><topic id="0" central="true" text="C">
+  `<map name="tasks" version="tango" tasksToCentral="true"><topic id="0" central="true" text="C">
   <topic id="1" text="P" position="200,0" order="0">${p}
     <topic id="2" text="A" position="300,-50" order="0">${a}</topic>
     <topic id="3" text="B" position="300,0" order="1">${b}</topic>

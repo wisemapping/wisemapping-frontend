@@ -2017,6 +2017,12 @@
       "value": "प्रगति"
     }
   ],
+  "task-editor.tasks-to-central": [
+    {
+      "type": 0,
+      "value": "मानचित्र के सभी कार्यों को केंद्रीय विषय तक जोड़ें"
+    }
+  ],
   "theme-editor.accept": [
     {
       "type": 0,

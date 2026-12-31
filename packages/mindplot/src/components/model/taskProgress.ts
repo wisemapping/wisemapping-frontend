@@ -24,7 +24,7 @@ import { mapIconNameToAsset } from '../IconMapping';
 /** The progress a topic shows, from 0 to 100. */
 export type TaskProgress = {
   progress: number;
-  /** Worked out from the task children, so it is not set by hand. */
+  /** Worked out from the tasks under it, so it is not set by hand. */
   derived: boolean;
 };
 
@@ -38,11 +38,14 @@ const STEPS: readonly number[] = [NOT_STARTED, 10, 20, 25, 30, 40, 50, 60, 70, 7
 const QUARTERS: readonly number[] = [NOT_STARTED, 25, 50, 75, DONE];
 
 /**
- * The progress a topic shows. With task children it is their average: the children that are not
- * tasks do not count, and those that have task children count with their own average. Otherwise it
- * is the progress of its task, undefined when it is not one.
+ * The progress a topic shows, undefined when it shows none. The map says which topics sum up the
+ * tasks under them (Mindmap.isTasksToCentral):
  *
- * It is never stored: a topic whose task children are gone shows its own progress again.
+ * - Only the tasks, so whoever edits the map decides where. The others show nothing.
+ * - Every topic with tasks under it, as far as the central one.
+ *
+ * What is summed up is never stored: a topic with no tasks left under it shows its own progress
+ * again, if it is a task.
  */
 export const taskProgressOf = (
   topic: INodeModel,
@@ -51,22 +54,31 @@ export const taskProgressOf = (
   if (cache.has(topic)) {
     return cache.get(topic);
   }
-  const children = topic
-    .getChildren()
-    .map((child) => taskProgressOf(child, cache)?.progress)
-    .filter((progress) => progress !== undefined);
+  const task = topic.getFeatures().find((feature) => feature.isOfType('task'));
 
   let result: TaskProgress | undefined;
-  if (children.length > 0) {
-    const total = children.reduce((sum, progress) => sum + progress, 0);
-    result = { progress: total / children.length, derived: true };
-  } else {
-    const task = topic.getFeatures().find((feature) => feature.isOfType('task'));
-    result = task && { progress: task.getProgress(), derived: false };
+  if (task || topic.getMindmap().isTasksToCentral()) {
+    const collected = progressUnder(topic, cache);
+    if (collected.length > 0) {
+      const total = collected.reduce((sum, progress) => sum + progress, 0);
+      result = { progress: total / collected.length, derived: true };
+    } else {
+      result = task && { progress: task.getProgress(), derived: false };
+    }
   }
   cache.set(topic, result);
   return result;
 };
+
+/**
+ * The progress of the nearest topics under one that show some: each counts once, with what it
+ * shows. One that shows none is gone through, as the tasks under it are summed up further up.
+ */
+const progressUnder = (topic: INodeModel, cache: TaskProgressCache): number[] =>
+  topic.getChildren().flatMap((child) => {
+    const shown = taskProgressOf(child, cache);
+    return shown ? [shown.progress] : progressUnder(child, cache);
+  });
 
 /**
  * The nearest of `steps` to a progress, the higher one when it is halfway: but only a task not
@@ -143,7 +155,7 @@ export const shownTaskOf = (
 
 /**
  * Gives a priority (1 to 9) to a topic being loaded, if it is a task without one. Returns whether it was: a
- * priority alone does not make a topic a task, which would count in the progress of its parents.
+ * priority alone does not make a topic a task, which would count where the tasks are summed up.
  */
 export const addPriority = (topic: NodeModel, priority: number): boolean => {
   const [task] = topic.findFeatureByType('task');

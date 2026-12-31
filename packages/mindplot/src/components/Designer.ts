@@ -2538,17 +2538,30 @@ class Designer extends EventDispispatcher<DesignerEvents> {
     }
   }
 
+  /** Whether the tasks are summed up as far as the central topic, or only where there is a task. */
+  isTasksToCentral(): boolean {
+    return this.getMindmap().isTasksToCentral();
+  }
+
+  setTasksToCentral(value: boolean): void {
+    if (value !== this.isTasksToCentral()) {
+      this._actionDispatcher.changeTasksToCentral(value);
+    }
+  }
+
   /**
-   * Makes the selected topics tasks, or no longer tasks when they all are. The topics whose
-   * progress is worked out from their subtopics are left alone.
+   * Makes the selected topics tasks, or no longer tasks when they all are. One with tasks under it
+   * sums them up for as long as it is a task; when every topic does (isTasksToCentral), it is left
+   * alone.
    */
   toggleTask(): void {
-    const isTask = (topic: Topic) => topic.getTask() !== undefined;
-    this._changeTaskProgress((topics) =>
-      topics.every(isTask)
-        ? { topics, progress: undefined }
-        : { topics: topics.filter((topic) => !isTask(topic)), progress: NOT_STARTED },
-    );
+    const topics = this._topicsForTask((topic) => !topic.isTaskSumFixed());
+    const others = topics.filter((topic) => topic.getTask() === undefined);
+    if (others.length > 0) {
+      this._changeTask(others, { progress: NOT_STARTED });
+    } else {
+      this._changeTask(topics, undefined);
+    }
   }
 
   /**
@@ -2556,43 +2569,42 @@ class Designer extends EventDispispatcher<DesignerEvents> {
    * topics whose progress is worked out from their subtopics are left alone.
    */
   setTaskProgress(progress: number): void {
-    this._changeTaskProgress((topics) => ({ topics, progress }));
+    this._changeTask(
+      this._topicsForTask((topic) => !topic.isTaskProgressDerived()),
+      { progress },
+    );
+  }
+
+  /** The selected topics that `canChange`. When none of them can, it says why. */
+  private _topicsForTask(canChange: (topic: Topic) => boolean): Topic[] {
+    const selected = this.getModel().filterSelectedTopics();
+    const result = selected.filter(canChange);
+    if (selected.length > 0 && result.length === 0) {
+      $notify($msg('TASK_PROGRESS_IS_DERIVED'));
+    }
+    return result;
+  }
+
+  private _changeTask(topics: Topic[], change: TaskChange | undefined): void {
+    if (topics.length > 0) {
+      this._actionDispatcher.changeTaskToTopic(
+        topics.map((topic) => topic.getId()),
+        change,
+      );
+    }
   }
 
   /**
    * Gives a priority or a due date to the selected topics, or clears it when it is undefined. The
-   * ones that are not tasks become one, not started. A topic whose progress is worked out from its
-   * subtopics can have them too: its own progress is not shown.
+   * ones that are not tasks become one, not started.
    */
   changeTask(change: Omit<TaskChange, 'progress'>): void {
     const clears = Object.values(change).every((value) => value === undefined);
-    const topicsIds = this.getModel()
+    const topics = this.getModel()
       .filterSelectedTopics()
       // Nothing to clear: clearing must not make a topic a task.
-      .filter((topic) => !clears || topic.getTask() !== undefined)
-      .map((topic) => topic.getId());
-    if (topicsIds.length > 0) {
-      this._actionDispatcher.changeTaskToTopic(topicsIds, change);
-    }
-  }
-
-  private _changeTaskProgress(
-    change: (topics: Topic[]) => { topics: Topic[]; progress: number | undefined },
-  ): void {
-    const selected = this.getModel().filterSelectedTopics();
-    if (selected.length === 0) {
-      return;
-    }
-    const editable = selected.filter((topic) => !topic.isTaskProgressDerived());
-    if (editable.length === 0) {
-      $notify($msg('TASK_PROGRESS_IS_DERIVED'));
-      return;
-    }
-    const { topics, progress } = change(editable);
-    this._actionDispatcher.changeTaskToTopic(
-      topics.map((topic) => topic.getId()),
-      progress === undefined ? undefined : { progress },
-    );
+      .filter((topic) => !clears || topic.getTask() !== undefined);
+    this._changeTask(topics, change);
   }
 
   /** Brings the progress shown by every topic up to date, after a change of the map. */

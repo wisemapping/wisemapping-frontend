@@ -881,6 +881,9 @@
   "task-editor.progress": {
     "defaultMessage": "Tiến độ"
   },
+  "task-editor.tasks-to-central": {
+    "defaultMessage": "Tổng hợp mọi công việc của sơ đồ lên đến chủ đề trung tâm"
+  },
   "theme-editor.accept": {
     "defaultMessage": "Áp dụng giao diện"
   },

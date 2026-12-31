@@ -29,10 +29,13 @@ const designerWith = (task: Task | undefined, derived = false): Designer =>
         {
           getTask: () => task,
           isTaskProgressDerived: () => derived,
+          isTaskSumFixed: () => false,
           getShownTaskProgress: () => task?.progress,
         },
       ],
     }),
+    isTasksToCentral: () => false,
+    setTasksToCentral: () => undefined,
     addEvent: () => undefined,
     removeEvent: () => undefined,
     toggleTask: () => undefined,

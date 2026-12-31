@@ -952,6 +952,32 @@ exports[`Every command changeTaskToTopic: to none 1`] = `
 }
 `;
 
+exports[`Every command changeTasksToCentral: to the central topic 1`] = `
+{
+  "list": [
+    "- <map name="sample" layout="list" backgroundColor="#fafafa" backgroundPattern="dots" backgroundGridSize="20" backgroundGridColor="#dddddd" version="tango"/>",
+    "+ <map name="sample" layout="list" backgroundColor="#fafafa" backgroundPattern="dots" backgroundGridSize="20" backgroundGridColor="#dddddd" tasksToCentral="true" version="tango"/>",
+    "selected: 0 1 2 4 5 3-5",
+    "selected once undone: 0 1 2 4 5 3-5",
+    "selected once redone: 0 1 2 4 5 3-5",
+  ],
+  "mindmap": [
+    "- <map name="sample" layout="mindmap" backgroundColor="#fafafa" backgroundPattern="dots" backgroundGridSize="20" backgroundGridColor="#dddddd" version="tango"/>",
+    "+ <map name="sample" layout="mindmap" backgroundColor="#fafafa" backgroundPattern="dots" backgroundGridSize="20" backgroundGridColor="#dddddd" tasksToCentral="true" version="tango"/>",
+    "selected: 0 1 2 4 5 3-5",
+    "selected once undone: 0 1 2 4 5 3-5",
+    "selected once redone: 0 1 2 4 5 3-5",
+  ],
+  "tree": [
+    "- <map name="sample" layout="tree" backgroundColor="#fafafa" backgroundPattern="dots" backgroundGridSize="20" backgroundGridColor="#dddddd" version="tango"/>",
+    "+ <map name="sample" layout="tree" backgroundColor="#fafafa" backgroundPattern="dots" backgroundGridSize="20" backgroundGridColor="#dddddd" tasksToCentral="true" version="tango"/>",
+    "selected: 0 1 2 4 5 3-5",
+    "selected once undone: 0 1 2 4 5 3-5",
+    "selected once redone: 0 1 2 4 5 3-5",
+  ],
+}
+`;
+
 exports[`Every command changeTextToStickyNote: to nothing 1`] = `
 {
   "mindmap, tree, list": [

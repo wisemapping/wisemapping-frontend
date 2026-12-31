@@ -785,6 +785,9 @@
   "task-editor.progress": {
     "defaultMessage": "प्रगति"
   },
+  "task-editor.tasks-to-central": {
+    "defaultMessage": "मानचित्र के सभी कार्यों को केंद्रीय विषय तक जोड़ें"
+  },
   "visualization-toolbar.tooltip-find-in-map": {
     "defaultMessage": "मैप में खोजें"
   },
