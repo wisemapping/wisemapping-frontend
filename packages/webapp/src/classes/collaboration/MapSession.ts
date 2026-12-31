@@ -267,7 +267,11 @@ export class MapSession {
     await sync?.allAccepted();
   }
 
-  private hasUnsentChanges(): boolean {
+  /**
+   * Whether leaving now would lose something without waiting: with other people, a change the server
+   * does not have yet; alone, one not saved.
+   */
+  hasUnsentChanges(): boolean {
     if (this.sync?.isLive()) {
       return (this.lastModel?.getPendingActions().length ?? 0) > 0;
     }
