@@ -57,7 +57,8 @@ const BottomSheet = ({ open, onClose, onShown, children }: BottomSheetProps): Re
         transition: {
           onEntered: () => {
             if (paperRef.current) {
-              onShown?.(paperRef.current.getBoundingClientRect().top);
+              // Where it stops: it may still be a pixel short of it, and its box on the page moves.
+              onShown?.(paperRef.current.offsetTop);
             }
           },
         },
