@@ -29,12 +29,14 @@ import type Model from '../../classes/model/editor';
 export type SelectionSnapshot = {
   topicCount: number;
   relationshipCount: number;
+  stickyNoteCount: number;
   isMapLoaded: boolean;
 };
 
 export const EMPTY_SELECTION: SelectionSnapshot = {
   topicCount: 0,
   relationshipCount: 0,
+  stickyNoteCount: 0,
   isMapLoaded: false,
 };
 
@@ -58,6 +60,7 @@ const read = (model: Model | undefined): SelectionSnapshot => {
       // Counted, not listed: the designer model keeps the selection, so counting needs no scan.
       topicCount: designerModel?.countSelectedTopics() ?? 0,
       relationshipCount: designerModel?.countSelectedRelationships() ?? 0,
+      stickyNoteCount: designerModel?.countSelectedStickyNotes() ?? 0,
       isMapLoaded,
     };
   } catch {
@@ -68,6 +71,7 @@ const read = (model: Model | undefined): SelectionSnapshot => {
 const isSame = (a: SelectionSnapshot, b: SelectionSnapshot): boolean =>
   a.topicCount === b.topicCount &&
   a.relationshipCount === b.relationshipCount &&
+  a.stickyNoteCount === b.stickyNoteCount &&
   a.isMapLoaded === b.isMapLoaded;
 
 const SELECTION_EVENTS = ['onfocus', 'onblur', 'modelUpdate', 'loadSuccess'] as const;

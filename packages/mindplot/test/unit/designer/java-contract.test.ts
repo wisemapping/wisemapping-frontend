@@ -18,7 +18,7 @@ import {
 } from '../../../src/components/remote/RemoteAction';
 import { EVERY_CASE, SEVERAL } from './command-cases';
 import { everythingMap, LAYOUTS } from './command-invariants';
-import { randomEdit, randomFrom } from './random-edits';
+import { randomEdit, randomFrom, randomStickyNoteEdit } from './random-edits';
 import { parse, Room, serialize } from './room';
 
 jest.mock('../../../src/components/export/PDFExporter', () => ({
@@ -52,12 +52,16 @@ const build = async (source: string, seed: number): Promise<Contract> => {
   const start = serialize(room.mindmap);
   const people = [await room.join(1), await room.join(2), await room.join(3)];
   const random = randomFrom(seed);
+  const randomOfNotes = randomFrom(seed);
   for (let round = 0; round < 6; round += 1) {
     for (let i = 0; i < 20; i += 1) {
       const person = people[random(people.length)]!;
       const what = random(12);
       if (what < 8) {
         person.act((map) => randomEdit(map, random));
+        if (randomOfNotes(3) === 0) {
+          person.act((map) => randomStickyNoteEdit(map, randomOfNotes));
+        }
       } else if (what === 8) {
         person.act((map) => map.designer.undo());
       } else if (what === 9) {
@@ -145,6 +149,13 @@ const RARE: Record<string, string> = {
       <link url="javascript:alert(1)"/><note contentType="html"><![CDATA[<b>x</b>]]></note></topic>
     </topic><topic id="7" text="Free" order="3"><link url="C0FFEE00C0FFEE00C0FFEE00C0FFEE00"
       urlType="map"/></topic></map>`,
+  'rare-sticky-notes': `<map version="tango"><topic central="true" text="C" id="1"/>
+    <sticky text="No id" position="1,2"/><sticky id="5" text="Repeated" position="NaN,3"/>
+    <sticky id="5" text="Repeated too" position="-7"/><sticky id="-3" position="4.9,-5.9px"/>
+    <sticky id="1" text="" bgColor="" position=" 8, 9 "><text>Plain text</text><other/></sticky>
+    <sticky id="2x" text="Both" bgColor="#abc"><text><![CDATA[Not this]]></text></sticky>
+    <sticky id="9"><text>  </text></sticky><sticky id="7"><text><![CDATA[a]]>b<![CDATA[
+c]]></text></sticky><unknown id="3"/></map>`,
   'rare-pela': `<map name="x" version="pela"><topic central="true" text="C"><topic text="A" order="0"
     position="-200,30"><topic text="A1" order="1"/><topic text="A2" order="0"/></topic>
     <topic text="B" order="1" position="200,-30"/><topic text="D" order="4"/>

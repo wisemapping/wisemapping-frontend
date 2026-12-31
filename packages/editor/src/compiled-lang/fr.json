@@ -529,6 +529,12 @@
       "value": "Ajouter une relation"
     }
   ],
+  "editor-panel.tooltip-add-sticky-note": [
+    {
+      "type": 0,
+      "value": "Ajouter un pense-bête"
+    }
+  ],
   "editor-panel.tooltip-add-topic-image": [
     {
       "type": 0,
@@ -545,6 +551,12 @@
     {
       "type": 0,
       "value": "Style de relation"
+    }
+  ],
+  "editor-panel.tooltip-sticky-note-color": [
+    {
+      "type": 0,
+      "value": "Couleur du pense-bête"
     }
   ],
   "editor-panel.tooltip-task": [
@@ -2283,6 +2295,12 @@
     {
       "type": 0,
       "value": " sélectionnés"
+    }
+  ],
+  "touch.sticky-note-tools": [
+    {
+      "type": 0,
+      "value": "Pense-bête"
     }
   ],
   "touch.tap-to-select": [

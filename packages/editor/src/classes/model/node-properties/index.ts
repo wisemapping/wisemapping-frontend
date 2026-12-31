@@ -83,13 +83,14 @@ export type NodeProperties = {
   relationshipStrokeStyle: NodeProperty<StrokeStyle>;
   relationshipStartArrow: NodeProperty<boolean>;
   relationshipEndArrow: NodeProperty<boolean>;
+  stickyNoteColor: NodeProperty<string | undefined>;
   theme: NodeProperty<ThemeType>;
   layout: NodeProperty<LayoutType>;
 };
 
 /**
  * The properties the toolbar's panels read and change: of the selected topics, of the selected
- * relationship and of the map. Each one reads the selection when it is asked, so they are built
+ * relationship, of the selected sticky notes and of the map. Each one reads the selection when it is asked, so they are built
  * once for the panels of a toolbar, and each keeps its identity while they are open.
  */
 export const buildNodeProperties = (designer: Designer): NodeProperties => {
@@ -219,6 +220,17 @@ export const buildNodeProperties = (designer: Designer): NodeProperties => {
     relationshipEndArrow: {
       getValue: () => selectedRelationship()?.getModel().getEndArrow() || false,
       setValue: (value) => designer.changeRelationshipEndArrow(value),
+    },
+
+    // --- The selected sticky notes ---
+
+    stickyNoteColor: {
+      getValue: () => {
+        const [first, ...others] = designer.getModel().filterSelectedStickyNotes();
+        const color = first?.getModel().getColor();
+        return others.every((note) => note.getModel().getColor() === color) ? color : undefined;
+      },
+      setValue: (value) => designer.changeStickyNoteColor(value),
     },
 
     // --- The map ---

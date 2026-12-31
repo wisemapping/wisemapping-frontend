@@ -1141,5 +1141,14 @@
   },
   "appbar.tooltip-help": {
     "defaultMessage": "Справка"
+  },
+  "editor-panel.tooltip-add-sticky-note": {
+    "defaultMessage": "Добавить стикер"
+  },
+  "editor-panel.tooltip-sticky-note-color": {
+    "defaultMessage": "Цвет стикера"
+  },
+  "touch.sticky-note-tools": {
+    "defaultMessage": "Стикер"
   }
 }

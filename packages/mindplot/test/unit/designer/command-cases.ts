@@ -2,6 +2,7 @@
  * Every command of the ActionDispatcher with what it is tried with, on `everythingMap`. One that is
  * missing does not compile.
  */
+import StickyNoteModel from '../../../src/components/model/StickyNoteModel';
 import type { CanvasStyleType } from '../../../src/components/model/CanvasStyleType';
 import type NodeModel from '../../../src/components/model/NodeModel';
 import { StrokeStyle } from '../../../src/components/model/RelationshipModel';
@@ -104,6 +105,9 @@ export const CASES: CommandCases = {
       actions(map).deleteEntities([7], []),
     'topics and relationships': (map) =>
       actions(map).deleteEntities([10, 11], [relationship(map, 2, 4).getId()]),
+    'one of each, and a sticky note': (map) =>
+      actions(map).deleteEntities([4], [relationship(map, 3, 5).getId()], [1]),
+    'only sticky notes': (map) => actions(map).deleteEntities([], [], [1, 2]),
     'only relationships': (map) =>
       actions(map).deleteEntities(
         [],
@@ -249,6 +253,30 @@ export const CASES: CommandCases = {
     'the priority and the day': (map) =>
       actions(map).changeTaskToTopic([1, 6, 5], { priority: 2, dueDate: '2030-01-31' }),
     'to none': (map) => actions(map).changeTaskToTopic([6, 1], undefined),
+  },
+  addStickyNote: {
+    'an empty one': (map) =>
+      actions(map).addStickyNote(new StickyNoteModel({ x: 10.4, y: -20.6 }, 100)),
+    'one with everything': (map) => {
+      const note = new StickyNoteModel({ x: -300, y: 200 }, 100);
+      note.setText('One\ntwo ]]>');
+      note.setColor('#a7f3d0');
+      actions(map).addStickyNote(note);
+    },
+  },
+  moveStickyNote: {
+    'to another place': (map) => actions(map).moveStickyNote(1, { x: 77.5, y: -0.2 }),
+  },
+  changeTextToStickyNote: {
+    'to one line': (map) => actions(map).changeTextToStickyNote(2, 'Same & <b>same</b>'),
+    'to several': (map) => actions(map).changeTextToStickyNote(1, 'One\ntwo ]]>\n"three"'),
+    'to nothing': (map) => actions(map).changeTextToStickyNote(1, '  '),
+    'to one with what is not saved': (map) =>
+      actions(map).changeTextToStickyNote(1, 'a\u0001b\r\nc\uFFFE\r'),
+  },
+  changeColorToStickyNote: {
+    'of several': (map) => actions(map).changeColorToStickyNote([1, 2], '#bfdbfe'),
+    'to the usual one': (map) => actions(map).changeColorToStickyNote([2], undefined),
   },
 };
 

@@ -529,6 +529,12 @@
       "value": "Add Relationship"
     }
   ],
+  "editor-panel.tooltip-add-sticky-note": [
+    {
+      "type": 0,
+      "value": "Add Sticky Note"
+    }
+  ],
   "editor-panel.tooltip-add-topic-image": [
     {
       "type": 0,
@@ -545,6 +551,12 @@
     {
       "type": 0,
       "value": "Relationship Style"
+    }
+  ],
+  "editor-panel.tooltip-sticky-note-color": [
+    {
+      "type": 0,
+      "value": "Sticky Note Color"
     }
   ],
   "editor-panel.tooltip-task": [
@@ -2287,6 +2299,12 @@
     {
       "type": 0,
       "value": " selected"
+    }
+  ],
+  "touch.sticky-note-tools": [
+    {
+      "type": 0,
+      "value": "Sticky note"
     }
   ],
   "touch.tap-to-select": [

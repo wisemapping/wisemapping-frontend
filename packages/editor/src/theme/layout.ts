@@ -30,6 +30,8 @@
 /** Width of the vertical formatting toolbar, and its inset from the edge. */
 const FORMATTING_TOOLBAR_WIDTH = 42;
 const EDGE_INSET = 16;
+/** With all the tools of the map, to fit it in a short window. */
+const FORMATTING_TOOLBAR_HEIGHT = 508;
 
 /** The credits of a public map, which share the bottom with the zoom toolbar. */
 const CREATOR_PANE_HEIGHT = 40;
@@ -38,7 +40,8 @@ export const EDITOR_LAYOUT = {
   formattingToolbar: {
     width: `${FORMATTING_TOOLBAR_WIDTH}px`,
     right: `${EDGE_INSET}px`,
-    top: '150px',
+    /** Higher in a short window, down to the app bar, so that its last tools are not cut. */
+    top: `clamp(80px, calc(100% - ${FORMATTING_TOOLBAR_HEIGHT + EDGE_INSET}px), 150px)`,
   },
   zoomToolbar: {
     /** Clears the formatting toolbar sitting to its right. */

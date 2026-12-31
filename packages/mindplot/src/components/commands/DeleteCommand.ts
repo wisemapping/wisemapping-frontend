@@ -28,15 +28,18 @@ class DeleteCommand extends Command {
 
   private _topicIds: number[];
 
+  private _stickyNoteIds: number[];
+
   // The topic that the last one deleted hung from.
   private _parentId: number | undefined;
 
-  constructor(topicIds: number[], relIds: number[]) {
+  constructor(topicIds: number[], relIds: number[], stickyNoteIds: number[] = []) {
     $assert(relIds, 'topicIds can not be null');
 
     super();
     this._relIds = relIds;
     this._topicIds = topicIds;
+    this._stickyNoteIds = stickyNoteIds;
   }
 
   change(mindmap: Mindmap, canvas: CommandContext): void {
@@ -67,6 +70,7 @@ class DeleteCommand extends Command {
           deleted.has(relationship.getToNode()),
       )
       .forEach((relationship) => mindmap.deleteRelationship(relationship));
+    this._stickyNoteIds.forEach((id) => mindmap.deleteStickyNote(id));
   }
 
   override finish({ designer }: CommandContext): void {

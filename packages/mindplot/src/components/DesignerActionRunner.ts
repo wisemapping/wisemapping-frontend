@@ -172,6 +172,9 @@ class DesignerActionRunner {
     action.added
       .slice(0, 1)
       .forEach((id) => designer.getModel().findTopicById(id)?.setOnFocus(true));
+    action.stickyNotes?.added.forEach((id) =>
+      designer.getModel().findStickyNoteById(id)?.setOnFocus(true),
+    );
     this.pushOpposite(type, { reversal: { action: back, scope, moment: map.getMoment() } });
     this.layOut();
     this.fireChangeEvent();

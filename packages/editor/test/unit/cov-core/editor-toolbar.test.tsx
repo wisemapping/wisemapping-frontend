@@ -84,13 +84,20 @@ jest.mock('../../../src/utils/analytics', () => ({
 const intl = createIntl({ locale: 'en', messages: {} }, createIntlCache());
 
 const createModel = (
-  options: { loaded?: boolean; topics?: number; relationships?: number } = {},
+  options: {
+    loaded?: boolean;
+    topics?: number;
+    relationships?: number;
+    stickyNotes?: string[];
+  } = {},
 ) => {
   const listeners: Record<string, (() => void)[]> = {};
   const state = {
     loaded: options.loaded ?? true,
     topics: options.topics ?? 0,
     relationships: options.relationships ?? 0,
+    /** The colours of the selected sticky notes. */
+    stickyNotes: options.stickyNotes ?? [],
   };
   const topic = {
     getId: () => 5,
@@ -122,6 +129,9 @@ const createModel = (
     filterSelectedRelationships: () => Array.from({ length: state.relationships }, () => ({})),
     countSelectedTopics: () => state.topics,
     countSelectedRelationships: () => state.relationships,
+    filterSelectedStickyNotes: () =>
+      state.stickyNotes.map((color) => ({ getModel: () => ({ getColor: () => color }) })),
+    countSelectedStickyNotes: () => state.stickyNotes.length,
   };
   const designer = {
     getModel: () => designerModel,
@@ -130,6 +140,8 @@ const createModel = (
     findMindmap: () => ({ getCanvasStyle: () => ({ backgroundColor: '#fafafa' }) }),
     setCanvasStyle: jest.fn(),
     showRelPivot: jest.fn(),
+    addStickyNote: jest.fn(),
+    changeStickyNoteColor: jest.fn(),
     addEvent: (type: string, l: () => void) => {
       listeners[type] = [...(listeners[type] ?? []), l];
     },
@@ -197,7 +209,7 @@ describe('panel analytics', () => {
 });
 
 describe('buildEditorPanelConfig panels', () => {
-  const selection = { topicCount: 1, relationshipCount: 1, isMapLoaded: true };
+  const selection = { topicCount: 1, relationshipCount: 1, stickyNoteCount: 1, isMapLoaded: true };
 
   it('wires the style panel to the selected topic', () => {
     const { model } = createModel({ topics: 1 });
@@ -265,6 +277,38 @@ describe('buildEditorPanelConfig panels', () => {
     props.onStyleChange({ backgroundColor: '#000000' });
 
     expect(designer.setCanvasStyle).toHaveBeenCalledWith({ backgroundColor: '#000000' });
+  });
+
+  it('wires the colour panel to the selected sticky notes', () => {
+    const colorOf = (stickyNotes: string[]) => {
+      const { model, designer } = createModel({ stickyNotes });
+      const config = buildEditorPanelConfig(model, intl, selection);
+      const color = pane(config, 'Sticky Note Color', jest.fn()).props[
+        'colorModel'
+      ] as NodeProperty<string | undefined>;
+      return { color, designer };
+    };
+    expect(colorOf(['#ff0000', '#ff0000']).color.getValue()).toBe('#ff0000');
+    expect(colorOf(['#ff0000', '#00ff00']).color.getValue()).toBeUndefined();
+    expect(colorOf([]).color.getValue()).toBeUndefined();
+
+    const { color, designer } = colorOf(['#ff0000']);
+    color.setValue('#0000ff');
+    expect(designer.changeStickyNoteColor).toHaveBeenCalledWith('#0000ff');
+  });
+
+  it('adds a sticky note with nothing selected', () => {
+    const { model, designer } = createModel();
+    render(
+      <Providers>
+        <EditorToolbar model={model} capability={new Capability('edition-owner')} />
+      </Providers>,
+    );
+    expect(screen.getByRole('button', { name: 'Sticky Note Color' })).toBeDisabled();
+    fireEvent.click(screen.getByRole('button', { name: 'Add Sticky Note' }));
+
+    expect(designer.addStickyNote).toHaveBeenCalledTimes(1);
+    expect(trackEditorPanelAction).toHaveBeenCalledWith('add_sticky_note');
   });
 
   it('starts a relationship from the pointer event', () => {
