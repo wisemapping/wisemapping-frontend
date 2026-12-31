@@ -37,6 +37,7 @@ const mockSession = {
   mapLoaded: jest.fn(),
   saveRefused: jest.fn(),
   close: jest.fn(() => Promise.resolve()),
+  hasUnsentChanges: jest.fn(() => true),
 };
 
 jest.mock('@wisemapping/editor', () => ({
@@ -152,6 +153,25 @@ describe('leaving the editor', () => {
       expect(screen.queryByText('action back')).toBeNull();
 
       await act(async () => closed());
+      expect(screen.queryByText(SAVING)).toBeNull();
+      jest.useRealTimers();
+      if (name === 'back') {
+        expect(await screen.findByText('action back')).toBeTruthy();
+      }
+    },
+  );
+
+  test.each(['back', 'sign out'])(
+    '%s with nothing to save leaves at once, without saying it saves',
+    async (name) => {
+      await show();
+      mockSession.hasUnsentChanges.mockReturnValueOnce(false);
+      // Closing the connection takes long.
+      mockSession.close.mockReturnValueOnce(new Promise(() => undefined));
+      jest.useFakeTimers();
+      fireEvent.click(screen.getByRole('button', { name }));
+      expect(mockSession.close).toHaveBeenCalledTimes(1);
+      act(() => jest.advanceTimersByTime(SLOW_LEAVING_MS * 4));
       expect(screen.queryByText(SAVING)).toBeNull();
       jest.useRealTimers();
       if (name === 'back') {
