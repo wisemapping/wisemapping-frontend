@@ -20,7 +20,7 @@ import AppConfig from './classes/app-config';
 import ReactGA from 'react-ga4';
 import { createJsonResponse } from './utils/response';
 import JwtTokenConfig from './classes/jwt-token-config';
-import { setAnalyticsUserEmail } from './utils/analytics';
+import { reportLogin, setAnalyticsUserEmail } from './utils/analytics';
 import { appLogger as log } from './utils/logger';
 import queryClient from './queryClient';
 import AppI18n from './classes/app-i18n';
@@ -50,8 +50,12 @@ export const loader = async (): Promise<Response> => {
       const client = AppConfig.getClient();
       queryClient
         .fetchQuery({ queryKey: ['account'], queryFn: () => client.fetchAccountInfo() })
-        .then((accountInfo) => {
-          setAnalyticsUserEmail(accountInfo.email);
+        .then(async (accountInfo) => {
+          await setAnalyticsUserEmail(accountInfo.email);
+          // The login page only sends whoever is signed in on to another one.
+          if (!/\/c\/login\/?$/.test(window.location.pathname)) {
+            reportLogin(accountInfo.creationDate);
+          }
         })
         .catch((error) => {
           // Don't block app load if analytics fails

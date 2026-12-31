@@ -35,7 +35,7 @@ import SubmitButton from '../form/submit-button';
 import Typography from '@mui/material/Typography';
 import FormControl from '@mui/material/FormControl';
 import AppConfig from '../../classes/app-config';
-import { trackPageView } from '../../utils/analytics';
+import { trackPageView, trackSignUp } from '../../utils/analytics';
 import Separator from '../common/separator';
 import GoogleButton from '../common/google-button';
 import OidcButton from '../common/oidc-button';
@@ -106,6 +106,7 @@ const RegistrationForm = ({ onCaptchaReset }: { onCaptchaReset?: () => void }) =
     mutationFn: (model: Model) => client.registerNewUser({ ...model }),
     onSuccess: () => {
       rememberAfterSignUp(redirect);
+      trackSignUp('password');
       navigate('/c/registration-success');
     },
     onError: (error) => {

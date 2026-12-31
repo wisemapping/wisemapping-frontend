@@ -86,6 +86,62 @@ export const trackPageView = (page: string, title: string): void => {
   }
 };
 
+const trackEvent = (name: string, params: Record<string, string>): void => {
+  try {
+    ReactGA.event(name, params);
+  } catch (error) {
+    log.warn(`Failed to track ${name}:`, error);
+  }
+};
+
+export type LoginMethod = 'password' | 'google' | 'facebook' | 'oidc';
+
+/** An account was created. `sign_up` and `login` are the names GA4 recommends for these events. */
+export const trackSignUp = (method: LoginMethod): void => trackEvent('sign_up', { method });
+
+/**
+ * The first change of a map since it was opened, by who may edit it: what counts as using
+ * WiseMapping when the retention is measured. Opening a map does not, as the home page embeds one.
+ */
+export const trackMapEdited = (): void => trackEvent('map_edited', {});
+
+const LOGIN_KEY = 'wisemapping.analytics-login';
+/** Google and Facebook create the account as the person signs in: one this recent is new. */
+const NEW_ACCOUNT_MS = 15 * 60 * 1000;
+
+/**
+ * Called when a person signs in. The page is left at once, with OAuth through the login page too,
+ * so the event could be lost: the page where they end sends it (see reportLogin).
+ */
+export const rememberLogin = (method: LoginMethod): void => {
+  try {
+    sessionStorage.setItem(LOGIN_KEY, method);
+  } catch {
+    // No storage (private mode): this login is not counted.
+  }
+};
+
+/** Sends the login that was remembered in this tab, if any, once. */
+export const reportLogin = (accountCreated: Date | undefined): void => {
+  let method: LoginMethod | undefined;
+  try {
+    method = (sessionStorage.getItem(LOGIN_KEY) as LoginMethod | null) ?? undefined;
+    sessionStorage.removeItem(LOGIN_KEY);
+  } catch {
+    return;
+  }
+  if (!method) {
+    return;
+  }
+  // The registration page already told the accounts with a password.
+  const isNew =
+    accountCreated !== undefined && Date.now() - accountCreated.getTime() < NEW_ACCOUNT_MS;
+  if (method !== 'password' && isNew) {
+    trackSignUp(method);
+  }
+  trackEvent('login', { method });
+};
+
 const hashEmail = async (email: string): Promise<string> => {
   const data = new TextEncoder().encode(email.toLowerCase().trim());
   const hashBuffer = await crypto.subtle.digest('SHA-256', data);
@@ -106,13 +162,14 @@ const setAnalyticsUserId = (userId: string | undefined): void => {
  * Hashes the user's email with SHA-256 and sets it as the GA4 user ID.
  * Sends a pseudonymous identifier — the original email is not recoverable.
  * Pass undefined to clear the user ID (e.g. on logout).
+ * Resolves once it is set, so that an event sent after it is of that user.
  */
-export const setAnalyticsUserEmail = (email: string | undefined): void => {
+export const setAnalyticsUserEmail = (email: string | undefined): Promise<void> => {
   if (!email) {
     setAnalyticsUserId(undefined);
-    return;
+    return Promise.resolve();
   }
-  hashEmail(email)
+  return hashEmail(email)
     .then((hash) => setAnalyticsUserId(hash))
     .catch((error) => console.warn('Failed to set analytics user ID:', error));
 };

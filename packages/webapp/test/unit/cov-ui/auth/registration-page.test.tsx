@@ -20,7 +20,10 @@ import { cleanup, fireEvent, screen, waitFor } from '@testing-library/react';
 
 jest.mock('react-router', () => jest.requireActual('../router-mock'));
 jest.mock('../../../../src/components/seo', () => ({ SEOHead: () => null }));
-jest.mock('../../../../src/utils/analytics', () => ({ trackPageView: jest.fn() }));
+jest.mock('../../../../src/utils/analytics', () => ({
+  trackPageView: jest.fn(),
+  trackSignUp: jest.fn(),
+}));
 jest.mock('../../../../src/utils', () => ({
   ...jest.requireActual('../../../../src/utils'),
   logCriticalError: jest.fn(),
@@ -70,7 +73,7 @@ jest.mock('@google-recaptcha/react', () => ({
 import RegistrationPage from '../../../../src/components/registration-page';
 import Client from '../../../../src/classes/client';
 import { logCriticalError } from '../../../../src/utils';
-import { trackPageView } from '../../../../src/utils/analytics';
+import { trackPageView, trackSignUp } from '../../../../src/utils/analytics';
 import { initAppConfig, installMatchMedia, renderPage, stubConfig } from '../helpers';
 import { resetRouter, routerState, setLocation } from '../router-mock';
 import { BURST_TEXT, typeInBurst } from '../../burst-typing';
@@ -119,6 +122,7 @@ describe('RegistrationPage', () => {
     expect(document.title).toBe('Registration | WiseMapping');
     expect(trackPageView).toHaveBeenCalledWith('/c/registration', 'Registration:Init');
     expect(screen.queryByText('solve captcha')).toBeNull();
+    expect(trackSignUp).not.toHaveBeenCalled();
 
     fill();
     submit();
@@ -136,6 +140,7 @@ describe('RegistrationPage', () => {
     await waitFor(() =>
       expect(routerState.navigate).toHaveBeenCalledWith('/c/registration-success'),
     );
+    expect(trackSignUp).toHaveBeenCalledWith('password');
   });
 
   test('takes 200 characters typed in one burst', async () => {

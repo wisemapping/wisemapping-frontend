@@ -20,7 +20,10 @@ import { fireEvent, screen, waitFor } from '@testing-library/react';
 
 jest.mock('react-router', () => jest.requireActual('../router-mock'));
 jest.mock('../../../../src/components/seo', () => ({ SEOHead: () => null }));
-jest.mock('../../../../src/utils/analytics', () => ({ trackPageView: jest.fn() }));
+jest.mock('../../../../src/utils/analytics', () => ({
+  rememberLogin: jest.fn(),
+  trackPageView: jest.fn(),
+}));
 jest.mock('../../../../src/utils/redirect', () => ({
   ...jest.requireActual('../../../../src/utils/redirect'),
   leaveTo: jest.fn(),
@@ -28,7 +31,7 @@ jest.mock('../../../../src/utils/redirect', () => ({
 
 import LoginPage from '../../../../src/components/login-page';
 import Client from '../../../../src/classes/client';
-import { trackPageView } from '../../../../src/utils/analytics';
+import { rememberLogin, trackPageView } from '../../../../src/utils/analytics';
 import { leaveTo } from '../../../../src/utils/redirect';
 import { startOAuthFlow, takeOAuthFlow } from '../../../../src/utils/oauth-flow';
 import { appLogger } from '../../../../src/utils/logger';
@@ -67,6 +70,7 @@ describe('LoginPage', () => {
     installMatchMedia(false);
     localStorage.clear();
     sessionStorage.clear();
+    jest.mocked(rememberLogin).mockClear();
     jest.mocked(trackPageView).mockClear();
     jest.mocked(leaveTo).mockClear();
   });
@@ -107,6 +111,7 @@ describe('LoginPage', () => {
     await fillAndSubmit('ana@wisemapping.com', 'secret');
 
     await waitFor(() => expect(leaveTo).toHaveBeenCalledWith('/c/maps/9/edit'));
+    expect(rememberLogin).toHaveBeenCalledWith('password');
   });
 
   test('a signed-in user is redirected instead of seeing the form', async () => {
@@ -118,6 +123,8 @@ describe('LoginPage', () => {
     );
     await waitFor(() => expect(client.fetchAccountInfo).toHaveBeenCalled());
     await new Promise((resolve) => setTimeout(resolve, 0));
+    // They had signed in before: it is not another login.
+    expect(rememberLogin).not.toHaveBeenCalled();
     expect(screen.queryByRole('form', { name: 'Login form' })).toBeNull();
   });
 
