@@ -20,6 +20,8 @@ import getCollapsedAncestorIds from './util/topicVisibility';
 import type { TopicMove } from './util/topicReorder';
 import resolveTopicMove from './util/topicReorder';
 import isSelectionEmpty from './util/selectionState';
+import { stickyNoteSize } from './stickyNoteLook';
+import { placeForStickyNote } from './stickyNotePlace';
 import Messages, { $msg } from './Messages';
 
 import EventDispispatcher from './EventDispatcher';
@@ -42,6 +44,10 @@ import DragManager from './DragManager';
 import RelationshipPivot from './RelationshipPivot';
 import RemoteChanges from './RemoteChanges';
 import Relationship from './Relationship';
+import StickyNote from './StickyNote';
+import StickyNoteDrag from './StickyNoteDrag';
+import { boxOf, type Box } from './EditedText';
+import StickyNoteModel from './model/StickyNoteModel';
 
 import TopicEventDispatcher from './TopicEventDispatcher';
 import type MultitTextEditor from './MultilineTextEditor';
@@ -121,7 +127,7 @@ export type DesignerView = {
 
 /** A fit: what it framed, how, and the viewport it went to, to re-fit on a container resize. */
 type LastFit = {
-  topics: () => Topic[];
+  boxes: () => Box[];
   options: FitTopicsOptions;
   zoom: number;
   origin: PositionType;
@@ -133,7 +139,14 @@ export type FeatureEditEvent = { event: 'link' | 'note'; topic: Topic } | { even
 /** The topic whose text is being typed, and the text so far. */
 export type Typing = { topicId: number; text: string };
 
-export type TypingEvent = { typing: Typing | undefined };
+export type TypingEvent = {
+  typing: Typing | undefined;
+  /** The sticky note whose text is being typed instead. */
+  stickyNoteId?: number;
+};
+
+/** What can be selected on the map. */
+type Entity = Topic | Relationship | StickyNote;
 
 /** The events a designer fires to its host (the editor) and their payloads. */
 export type DesignerEvents = {
@@ -187,6 +200,8 @@ class Designer extends EventDispispatcher<DesignerEvents> {
   _eventBussDispatcher: EventBusDispatcher;
 
   private _dragManager!: DragManager;
+
+  private _stickyNoteDrag: StickyNoteDrag;
 
   private _relPivot: RelationshipPivot;
 
@@ -316,6 +331,11 @@ class Designer extends EventDispispatcher<DesignerEvents> {
     this._registerFontLoadRelayout();
 
     this._relPivot = new RelationshipPivot(this._canvas, this);
+    this._stickyNoteDrag = new StickyNoteDrag(
+      this._canvas,
+      () => this._cancelPanOnRelease?.(),
+      (note, position) => this._actionDispatcher.moveStickyNote(note.getId(), position),
+    );
 
     this._topicEventDispatcher = new TopicEventDispatcher(this.isReadOnly());
 
@@ -377,6 +397,9 @@ class Designer extends EventDispispatcher<DesignerEvents> {
         this._fontLoadFrame = undefined;
         if (this._mindmap && !this._disposed) {
           this.redrawAllTopics();
+          this.getModel()
+            .getStickyNotes()
+            .forEach((note) => note.redraw());
           this._layoutEventBus.fireEvent('forceLayout');
         }
       });
@@ -430,20 +453,19 @@ class Designer extends EventDispispatcher<DesignerEvents> {
   }
 
   /**
-   * Moves the map so that the topic being typed is in what the keyboard of a touch screen leaves
+   * Moves the map so that the topic or note being typed is in what the keyboard of a touch screen leaves
    * to see. The page keeps its size when the keyboard opens: the topic can be under it.
    */
   private _keepTextEditorInView(): void {
-    const topic = this.getTextEditor().getActiveTopic();
+    const edited = this.getTextEditor().getActive();
     const viewport = window.visualViewport;
-    if (!topic || !viewport) {
+    if (!edited || !viewport) {
       return;
     }
-    const position = topic.getPosition();
-    const size = topic.getSize();
+    const { x, y, width, height } = edited.getBox();
     const canvas = this._canvas;
-    const start = canvas.worldToClient(position.x - size.width / 2, position.y - size.height / 2);
-    const end = canvas.worldToClient(position.x + size.width / 2, position.y + size.height / 2);
+    const start = canvas.worldToClient(x, y);
+    const end = canvas.worldToClient(x + width, y + height);
     // How far to go along one axis: the end in view, and then the start, if both do not fit.
     const shift = (from: number, to: number, low: number, high: number): number => {
       const past = Math.max(to - high, 0);
@@ -606,7 +628,7 @@ class Designer extends EventDispispatcher<DesignerEvents> {
    * view once the button is released: a map that moves under a pressed button takes what was
    * pressed (an icon) from under the pointer, and its click is lost.
    */
-  selectOnClick(entity: Topic | Relationship, focus: boolean, event: MouseEvent): void {
+  selectOnClick(entity: Entity, focus: boolean, event: MouseEvent): void {
     this._batchSelection(
       () => {
         entity.setOnFocus(focus);
@@ -616,7 +638,7 @@ class Designer extends EventDispispatcher<DesignerEvents> {
     );
   }
 
-  onObjectFocusEvent(currentObject?: Topic | Relationship, event?: MouseEvent): void {
+  onObjectFocusEvent(currentObject?: Entity, event?: MouseEvent): void {
     // Close node editors ..
     this.closeNodeEditors();
 
@@ -642,12 +664,117 @@ class Designer extends EventDispispatcher<DesignerEvents> {
     return this._multiSelecting;
   }
 
-  /** Opens the text editor on the topic selected, if it is only one, as a double click does. */
+  /** Selects it, and nothing else, as one change. */
+  selectOnly(entity: Entity): void {
+    this._batchSelection(() => {
+      entity.setOnFocus(true);
+      this._setFocusOfAll(false, entity);
+    });
+  }
+
+  /**
+   * Adds a sticky note near the middle of what is seen of the map, off the topics, and opens its text to be written.
+   */
+  addStickyNote(): void {
+    if (this.isReadOnly()) {
+      return;
+    }
+    this.commitTextEdit();
+    const model = new StickyNoteModel(this._placeForStickyNote());
+    this._actionDispatcher.addStickyNote(model);
+    const note = this.getModel().findStickyNoteById(model.getId());
+    if (note) {
+      this.editStickyNote(note);
+    }
+  }
+
+  private _placeForStickyNote(): PositionType {
+    const { left, top, right, bottom } = this.getContainer().getBoundingClientRect();
+    const insets = this.getViewportInsets();
+    const start = this._canvas.clientToWorld(left + (insets.left ?? 0), top + (insets.top ?? 0));
+    const end = this._canvas.clientToWorld(
+      right - (insets.right ?? 0),
+      bottom - (insets.bottom ?? 0),
+    );
+    return placeForStickyNote(
+      stickyNoteSize({ width: 0, height: 0 }),
+      { x: start.x, y: start.y, width: end.x - start.x, height: end.y - start.y },
+      this._visibleTopics().map(boxOf),
+      this._stickyNoteBoxes(),
+    );
+  }
+
+  /** Opens the text editor on a sticky note. */
+  editStickyNote(note: StickyNote, textOverwrite?: string): void {
+    if (!this.isReadOnly()) {
+      this._topicEventDispatcher.showOnStickyNote(note, textOverwrite);
+      this._keepTextEditorInView();
+    }
+  }
+
+  /** The same on the one selected, if it is only one. @return whether it was. */
+  editSelectedStickyNote(textOverwrite?: string): boolean {
+    const [note, another] = this.getModel().filterSelectedStickyNotes();
+    if (!note || another) {
+      return false;
+    }
+    this.editStickyNote(note, textOverwrite);
+    return true;
+  }
+
+  /** @internal A sticky note was pressed: it goes with the pointer. */
+  dragStickyNote(note: StickyNote, press: MouseEvent): void {
+    this._stickyNoteDrag.start(note, press);
+  }
+
+  /** Gives a colour to the sticky notes selected, or the usual one when it is undefined. */
+  changeStickyNoteColor(color: string | undefined): void {
+    const ids = this.getModel()
+      .filterSelectedStickyNotes()
+      .map((note) => note.getId());
+    if (ids.length > 0) {
+      this._actionDispatcher.changeColorToStickyNote(ids, color);
+    }
+  }
+
+  /** @internal Puts a sticky note on the canvas and on its map. */
+  showStickyNote(model: StickyNoteModel): void {
+    this.getMindmap().addStickyNote(model);
+    this._drawStickyNote(model);
+  }
+
+  private _drawStickyNote(model: StickyNoteModel): void {
+    const note = new StickyNote(model, this);
+    note.addEvent('ontblur', () => this._onSelectionChange());
+    note.addEvent('ontfocus', () => this._onSelectionChange());
+    this.getModel().addStickyNote(note);
+    this._canvas.append(note);
+  }
+
+  /** @internal Takes a sticky note off the canvas and off its map. */
+  removeStickyNote(note: StickyNote): void {
+    this._stickyNoteDrag.cancel(note);
+    note.setOnFocus(false);
+    this.getModel().removeStickyNote(note);
+    // Once it is not there: what was typed in it changes nothing.
+    if (this.getTextEditor().getActiveStickyNote() === note) {
+      this.getTextEditor().close(false);
+    }
+    this._canvas.removeChild(note);
+    this.getMindmap().deleteStickyNote(note.getId());
+  }
+
+  /**
+   * Opens the text editor on the topic or sticky note selected, if it is only one, as a double click
+   * does.
+   */
   editSelectedTopic(): void {
     const [topic, another] = this.getModel().filterSelectedTopics();
     if (topic && !another && !this.isReadOnly()) {
       this._topicEventDispatcher.show(topic);
       this._keepTextEditorInView();
+    } else if (!topic) {
+      this.editSelectedStickyNote();
     }
   }
 
@@ -671,7 +798,7 @@ class Designer extends EventDispispatcher<DesignerEvents> {
    * Each entity still fires its own events, and each topic its 'topicSelected' or
    * 'topicUnselected' on the LayoutEventBus.
    */
-  private _setFocusOfAll(focus: boolean, except?: Topic | Relationship): void {
+  private _setFocusOfAll(focus: boolean, except?: Entity): void {
     this._batchSelection(() => {
       this.getModel()
         .getEntities()
@@ -789,7 +916,11 @@ class Designer extends EventDispispatcher<DesignerEvents> {
    */
   private _fireSelectionEvent(): void {
     const model = this.getModel();
-    const empty = isSelectionEmpty(model.countSelectedTopics(), model.countSelectedRelationships());
+    const empty = isSelectionEmpty(
+      model.countSelectedTopics(),
+      model.countSelectedRelationships(),
+      model.countSelectedStickyNotes(),
+    );
     this.fireEvent(empty ? 'onblur' : 'onfocus');
   }
 
@@ -842,7 +973,9 @@ class Designer extends EventDispispatcher<DesignerEvents> {
    * with setViewportInsets(), or none.
    */
   zoomToFit(options?: ZoomToFitOptions): void {
-    this._fit(() => this._visibleTopics(), { ...options });
+    this._fit(() => [...this._visibleTopics().map(boxOf), ...this._stickyNoteBoxes()], {
+      ...options,
+    });
   }
 
   /**
@@ -853,7 +986,13 @@ class Designer extends EventDispispatcher<DesignerEvents> {
    */
   fitTopics(topics: Topic[], options: FitTopicsOptions = {}): void {
     const framed = [...topics];
-    this._fit(() => framed, options);
+    this._fit(() => framed.map(boxOf), options);
+  }
+
+  private _stickyNoteBoxes(): Box[] {
+    return this.getModel()
+      .getStickyNotes()
+      .map((note) => note.getBox());
   }
 
   private _visibleTopics(): Topic[] {
@@ -862,7 +1001,7 @@ class Designer extends EventDispispatcher<DesignerEvents> {
       .filter((topic) => topic.isVisible());
   }
 
-  private _fit(topics: () => Topic[], options: FitTopicsOptions): void {
+  private _fit(boxes: () => Box[], options: FitTopicsOptions): void {
     const insets = options.insets ?? this.getViewportInsets();
     const inset = (value: number | undefined): number =>
       Number.isFinite(value) ? Math.max(value as number, 0) : 0;
@@ -877,18 +1016,16 @@ class Designer extends EventDispispatcher<DesignerEvents> {
     const visibleWidth = Math.max(containerWidth - left - right, 1);
     const visibleHeight = Math.max(containerHeight - top - bottom, 1);
 
-    // Bounding box of the topics, with a 10% padding on each side. No topic centres the origin.
+    // Bounding box of what is framed, with a 10% padding on each side. Nothing centres the origin.
     let minX = Infinity;
     let maxX = -Infinity;
     let minY = Infinity;
     let maxY = -Infinity;
-    topics().forEach((topic) => {
-      const position = topic.getPosition();
-      const size = topic.getSize();
-      minX = Math.min(minX, position.x - size.width / 2);
-      maxX = Math.max(maxX, position.x + size.width / 2);
-      minY = Math.min(minY, position.y - size.height / 2);
-      maxY = Math.max(maxY, position.y + size.height / 2);
+    boxes().forEach(({ x, y, width, height }) => {
+      minX = Math.min(minX, x);
+      maxX = Math.max(maxX, x + width);
+      minY = Math.min(minY, y);
+      maxY = Math.max(maxY, y + height);
     });
 
     let contentWidth = 0;
@@ -917,7 +1054,7 @@ class Designer extends EventDispispatcher<DesignerEvents> {
     } else {
       this._canvas.setViewport(viewport);
     }
-    this._lastFit = { topics, options, zoom, origin: viewport.origin };
+    this._lastFit = { boxes, options, zoom, origin: viewport.origin };
   }
 
   /**
@@ -938,7 +1075,7 @@ class Designer extends EventDispispatcher<DesignerEvents> {
       fit.origin.y === viewport.origin.y
     ) {
       // The new size frames the same topics, without a glide: the page is already moving.
-      this._fit(fit.topics, { ...fit.options, animate: false });
+      this._fit(fit.boxes, { ...fit.options, animate: false });
     } else {
       this._lastFit = undefined;
       this._canvas.adjustToContainer();
@@ -1490,6 +1627,9 @@ class Designer extends EventDispispatcher<DesignerEvents> {
         }
       });
 
+      // Over the topics, which are already there ...
+      mindmap.getStickyNotes().forEach((note) => this._drawStickyNote(note));
+
       // Render nodes ...
       nodesGraph.forEach((topic) => topic.setVisibility(true));
 
@@ -1653,6 +1793,7 @@ class Designer extends EventDispispatcher<DesignerEvents> {
   cancelEdition(): void {
     this.getTextEditor().close(false);
     this._dragManager?.cancel();
+    this._stickyNoteDrag.cancel();
   }
 
   /**
@@ -2157,12 +2298,15 @@ class Designer extends EventDispispatcher<DesignerEvents> {
 
     const topics = this.getModel().filterSelectedTopics();
     const relation = this.getModel().filterSelectedRelationships();
-    if (topics.length <= 0 && relation.length <= 0) {
+    const stickyNoteIds = this.getModel()
+      .filterSelectedStickyNotes()
+      .map((note) => note.getId());
+    if (topics.length <= 0 && relation.length <= 0 && stickyNoteIds.length <= 0) {
       // If there are more than one node selected,
       $notify($msg('ENTITIES_COULD_NOT_BE_DELETED'));
       return;
     }
-    if (topics.length === 1 && topics[0]?.isCentralTopic()) {
+    if (topics.length === 1 && topics[0]?.isCentralTopic() && stickyNoteIds.length === 0) {
       $notify($msg('CENTRAL_TOPIC_CAN_NOT_BE_DELETED'));
       return;
     }
@@ -2175,8 +2319,8 @@ class Designer extends EventDispispatcher<DesignerEvents> {
     const relIds = relation.map((rel) => rel.getId());
 
     // Finally delete the topics ...
-    if (topicIds.length > 0 || relIds.length > 0) {
-      this._actionDispatcher.deleteEntities(topicIds, relIds);
+    if (topicIds.length > 0 || relIds.length > 0 || stickyNoteIds.length > 0) {
+      this._actionDispatcher.deleteEntities(topicIds, relIds, stickyNoteIds);
     }
   }
 
@@ -2821,6 +2965,7 @@ class Designer extends EventDispispatcher<DesignerEvents> {
 
     // Read-only designers have no drag manager ...
     this._dragManager?.cancel();
+    this._stickyNoteDrag.cancel();
     this._canvas.dispose();
 
     ActionDispatcher.clearInstance(this._actionDispatcher);

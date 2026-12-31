@@ -1141,5 +1141,14 @@
   },
   "appbar.tooltip-help": {
     "defaultMessage": "Aide"
+  },
+  "editor-panel.tooltip-add-sticky-note": {
+    "defaultMessage": "Ajouter un pense-bête"
+  },
+  "editor-panel.tooltip-sticky-note-color": {
+    "defaultMessage": "Couleur du pense-bête"
+  },
+  "touch.sticky-note-tools": {
+    "defaultMessage": "Pense-bête"
   }
 }

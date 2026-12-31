@@ -1141,5 +1141,14 @@
   },
   "appbar.tooltip-help": {
     "defaultMessage": "Trợ giúp"
+  },
+  "editor-panel.tooltip-add-sticky-note": {
+    "defaultMessage": "Thêm giấy ghi chú"
+  },
+  "editor-panel.tooltip-sticky-note-color": {
+    "defaultMessage": "Màu giấy ghi chú"
+  },
+  "touch.sticky-note-tools": {
+    "defaultMessage": "Giấy ghi chú"
   }
 }

@@ -429,3 +429,23 @@ describe('real maps', () => {
     }
   });
 });
+
+describe('The sticky notes of a preview', () => {
+  const sticky = (id: number, x: number) =>
+    `<sticky id="${id}" position="${x},400" text="Buy milk" bgColor="#ff0000"/>`;
+  const withNotes = (notes: string) => THREE_LEVELS.replace('</map>', `${notes}</map>`);
+
+  it('are drawn, with their colour, and within the picture', () => {
+    const svg = render(withNotes(sticky(20, 900)));
+    expect(texts(svg).join(' ')).toContain('Buy milk');
+    expect(svg.outerHTML).toContain('#ff0000');
+    const { x, width } = viewBox(svg);
+    expect(x + width).toBeGreaterThanOrEqual(900);
+  });
+
+  it('count for a map that is too big', () => {
+    const many = Array.from({ length: DEFAULT_MAX_TOPICS + 1 }, (_, i) => sticky(100 + i, i));
+    expect(isTooBigToPreview(withNotes(many.join('')))).toBe(true);
+    expect(isTooBigToPreview(withNotes(sticky(20, 0)))).toBe(false);
+  });
+});

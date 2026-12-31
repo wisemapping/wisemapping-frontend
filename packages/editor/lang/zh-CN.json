@@ -1141,5 +1141,14 @@
   },
   "appbar.tooltip-help": {
     "defaultMessage": "帮助"
+  },
+  "editor-panel.tooltip-add-sticky-note": {
+    "defaultMessage": "添加便利贴"
+  },
+  "editor-panel.tooltip-sticky-note-color": {
+    "defaultMessage": "便利贴颜色"
+  },
+  "touch.sticky-note-tools": {
+    "defaultMessage": "便利贴"
   }
 }

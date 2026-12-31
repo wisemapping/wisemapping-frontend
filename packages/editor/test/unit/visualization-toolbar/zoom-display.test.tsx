@@ -77,6 +77,7 @@ const createHarness = (options: { loaded?: boolean; zoom?: number } = {}): Harne
     getDesignerModel: () => ({
       countSelectedTopics: () => 0,
       countSelectedRelationships: () => 0,
+      countSelectedStickyNotes: () => 0,
     }),
     getDesigner: () => ({
       addEvent: (event: string, callback: () => void) => {

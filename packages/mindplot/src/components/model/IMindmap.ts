@@ -20,6 +20,7 @@ import type { NodeModelType as NodeType } from './INodeModel';
 import type INodeModel from './INodeModel';
 import type NodeModel from './NodeModel';
 import type RelationshipModel from './RelationshipModel';
+import type StickyNoteModel from './StickyNoteModel';
 
 abstract class IMindmap {
   /** The first branch, undefined while the map has none (an empty map, before it is loaded). */
@@ -82,6 +83,10 @@ abstract class IMindmap {
 
   abstract deleteRelationship(relationship: RelationshipModel): void;
 
+  abstract getStickyNotes(): readonly StickyNoteModel[];
+
+  abstract addStickyNote(note: StickyNoteModel): void;
+
   inspect(): string {
     let result = '';
     result = '{ ';
@@ -116,6 +121,8 @@ abstract class IMindmap {
       snode.copyTo(tnode);
       target.addBranch(tnode);
     });
+
+    this.getStickyNotes().forEach((note) => target.addStickyNote(note.clone()));
   }
 }
 

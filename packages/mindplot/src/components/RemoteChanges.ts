@@ -104,6 +104,11 @@ class RemoteChanges {
     );
     const editing = isFinished ? undefined : active;
     const typed = editing?.getModel().getText();
+    const note = designer.getTextEditor().getActiveStickyNote();
+    const isNoteFinished = own?.stickyNotes?.changed.some(
+      ([id, keys]) => id === note?.getId() && keys.includes('text'),
+    );
+    const typedNote = isNoteFinished ? undefined : note?.getModel().getText();
     this.applyMapStyle(live, next);
     this.moveBranches(live, next);
 
@@ -169,6 +174,7 @@ class RemoteChanges {
         }
       });
     added.forEach((relationship) => designer.addRelationship(relationship.clone()));
+    this.applyStickyNotes(diff);
 
     this.setShown(next);
     this._typings.forEach((text, id) => this.showText(id, text));
@@ -176,11 +182,32 @@ class RemoteChanges {
       this.showText(editing.getId(), typed);
       designer.getTextEditor().followTopic();
     }
+    if (note && !isNoteFinished && designer.getTextEditor().getActiveStickyNote() === note) {
+      note.setText(typedNote);
+      designer.getTextEditor().followTopic();
+    }
     // One that was replaced is another one on the canvas.
     selected
       .flatMap((id) => designer.getModel().findTopicById(id) ?? [])
       .filter((topic) => !topic.isOnFocus() && !topic.isCollapsed() && !topic.isInHiddenBranch())
       .forEach((topic) => topic.setOnFocus(true));
+  }
+
+  private applyStickyNotes(diff: MindmapDiff): void {
+    const designer = this._designer;
+    const find = (id: number) => designer.getModel().findStickyNoteById(id);
+    diff.removedStickyNotes
+      .flatMap((id) => find(id) ?? [])
+      .forEach((note) => designer.removeStickyNote(note));
+    diff.changedStickyNotes.forEach((next) => find(next.getId())?.update(next));
+    diff.addedStickyNotes.forEach((next) => designer.showStickyNote(next.clone()));
+    if (diff.addedStickyNotes.length + diff.addedBranches.length + diff.reordered.length > 0) {
+      // The topics that came are over them now.
+      designer
+        .getModel()
+        .getStickyNotes()
+        .forEach((note) => note.moveToFront());
+    }
   }
 
   /**

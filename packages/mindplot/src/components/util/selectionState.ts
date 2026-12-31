@@ -17,7 +17,7 @@
  */
 
 /**
- * True when nothing -- no topic and no relationship -- is currently selected.
+ * True when nothing -- no topic, no relationship and no sticky note -- is currently selected.
  *
  * Designer fires 'onblur' when this holds and 'onfocus' when it does not, so
  * the two events stay exact complements. Keeping the predicate in one pure
@@ -28,6 +28,10 @@
  * 'onfocus' only when exactly one item was selected (so extending a selection
  * to two or more topics never fired it at all).
  */
-export default function isSelectionEmpty(topicCount: number, relationshipCount: number): boolean {
-  return topicCount === 0 && relationshipCount === 0;
+export default function isSelectionEmpty(
+  topicCount: number,
+  relationshipCount: number,
+  stickyNoteCount = 0,
+): boolean {
+  return topicCount === 0 && relationshipCount === 0 && stickyNoteCount === 0;
 }

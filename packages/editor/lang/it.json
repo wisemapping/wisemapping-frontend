@@ -1141,5 +1141,14 @@
   },
   "appbar.tooltip-help": {
     "defaultMessage": "Aiuto"
+  },
+  "editor-panel.tooltip-add-sticky-note": {
+    "defaultMessage": "Aggiungi post-it"
+  },
+  "editor-panel.tooltip-sticky-note-color": {
+    "defaultMessage": "Colore del post-it"
+  },
+  "touch.sticky-note-tools": {
+    "defaultMessage": "Post-it"
   }
 }

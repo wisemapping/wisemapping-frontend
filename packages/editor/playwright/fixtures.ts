@@ -32,6 +32,8 @@ export type DesignerHost<T> = HTMLElement & { getDesigner(): T };
 /** The aria-label (or its start) of a toolbar button. */
 export type ToolbarButton =
   | 'Add Relationship'
+  | 'Add Sticky Note'
+  | 'Sticky Note Color'
   | 'Add Icon'
   | 'Add Link'
   | 'Add Note'

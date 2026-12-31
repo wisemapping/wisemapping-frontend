@@ -17,11 +17,11 @@
  */
 
 import { useEffect, useState } from 'react';
-import type { Designer } from '@wisemapping/mindplot';
+import type { Designer, TypingEvent } from '@wisemapping/mindplot';
 
 /** What is being done on the map with the fingers, besides having something selected. */
 export type TouchState = {
-  /** The text of a topic is being typed. */
+  /** The text of a topic, or of a sticky note, is being typed. */
   typing: boolean;
   /** The next topic pressed gets a relationship. */
   relating: boolean;
@@ -41,7 +41,8 @@ export const useTouchState = (designer: Designer): TouchState => {
           ? current
           : { ...current, ...next },
       );
-    const onTyping = ({ typing }: { typing: unknown }) => change({ typing: typing !== undefined });
+    const onTyping = ({ typing, stickyNoteId }: TypingEvent) =>
+      change({ typing: typing !== undefined || stickyNoteId !== undefined });
     const onRelating = ({ active }: { active: boolean }) => change({ relating: active });
     const onMultiSelect = ({ active }: { active: boolean }) => change({ multiSelecting: active });
     designer.addEvent('textEdit', onTyping);
