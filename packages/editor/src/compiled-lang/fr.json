@@ -137,6 +137,30 @@
       "value": "Annuler"
     }
   ],
+  "boundary-editor.color": [
+    {
+      "type": 0,
+      "value": "Couleur de contour"
+    }
+  ],
+  "boundary-editor.style": [
+    {
+      "type": 0,
+      "value": "Style de contour"
+    }
+  ],
+  "boundary-editor.text": [
+    {
+      "type": 0,
+      "value": "Texte du contour"
+    }
+  ],
+  "boundary-editor.text-placeholder": [
+    {
+      "type": 0,
+      "value": "Nommez ce groupe"
+    }
+  ],
   "canvas-style.background-color": [
     {
       "type": 0,
@@ -541,6 +565,12 @@
       "value": "Ajouter une image au nœud"
     }
   ],
+  "editor-panel.tooltip-boundary": [
+    {
+      "type": 0,
+      "value": "Contour"
+    }
+  ],
   "editor-panel.tooltip-canvas-style": [
     {
       "type": 0,
@@ -803,6 +833,18 @@
     {
       "type": 0,
       "value": "Continu"
+    }
+  ],
+  "icon-collection.boundary.none": [
+    {
+      "type": 0,
+      "value": "Aucun"
+    }
+  ],
+  "icon-collection.boundary.none-tooltip": [
+    {
+      "type": 0,
+      "value": "Aucun - Pas de contour autour de la branche"
     }
   ],
   "icon-collection.connection.arc": [

@@ -127,6 +127,16 @@ const undo = (page: Page): Locator => page.getByRole('button', { name: 'Undo', e
 
 const centre = (locator: Locator): Promise<Point> => MapEditor.centerOf(locator);
 
+/** Waits for the sheet to be up, and for the map to have moved so that the topic is over it. */
+const sheetOpened = async (page: Page, topic: Locator): Promise<void> => {
+  const sheet = page.getByTestId('bottom-sheet');
+  await expect(sheet).toBeVisible();
+  await expect(page.locator('.MuiDrawer-paper')).toHaveCSS('transform', 'none');
+  await expect
+    .poll(async () => (await centre(topic)).y < (await sheet.boundingBox())!.y)
+    .toBe(true);
+};
+
 /** Opens the map with all of it on the screen. */
 const openFitted = async (page: Page, mapEditor: MapEditor): Promise<void> => {
   await page.goto('/map-render/html/editor.html');
@@ -343,17 +353,28 @@ for (const [name, device] of Object.entries({ phone: PHONE, tablet: TABLET })) {
       await expect.poll(async () => (await mapOf(mapEditor)).topics.length).toBe(topics.length + 1);
     });
 
+    test('puts a boundary around a branch', async ({ page, mapEditor }) => {
+      await mapEditor.topic('Mind Mapping').tap();
+      await page.getByRole('button', { name: 'Boundary' }).tap();
+      const sheet = page.getByTestId('bottom-sheet');
+      // Once it is open the map moves, by where the topic is then: before anything changes.
+      await sheetOpened(page, mapEditor.topic('Mind Mapping'));
+      await sheet.getByRole('button', { name: 'Dashed', exact: true }).tap();
+      const boundary = mapEditor.host.locator('.mindplot-boundary');
+      await expect(boundary).toHaveCount(1);
+      await sheet.getByTitle('#cc0000').tap();
+      await expect(boundary).toHaveAttribute('stroke', '#cc0000');
+      await sheet.getByRole('textbox', { name: 'Boundary Text' }).tap();
+      await page.keyboard.type('Group');
+      await page.keyboard.press('Enter');
+      await expect(mapEditor.topic('Group')).toBeVisible();
+      await mapEditor.expectScreenshot(`touch-${name}-boundary-sheet`);
+    });
+
     test('styles a topic from a sheet that leaves it in sight', async ({ page, mapEditor }) => {
       await mapEditor.topic('Mind Mapping').tap();
       await page.getByRole('button', { name: 'Style Topic & Connections' }).tap();
-      const sheet = page.getByTestId('bottom-sheet');
-      await expect(sheet).toBeVisible();
-      await expect
-        .poll(async () => {
-          const top = (await sheet.boundingBox())!.y;
-          return (await centre(mapEditor.topic('Mind Mapping'))).y < top;
-        })
-        .toBe(true);
+      await sheetOpened(page, mapEditor.topic('Mind Mapping'));
       await mapEditor.expectScreenshot(`touch-${name}-style-sheet`);
     });
 

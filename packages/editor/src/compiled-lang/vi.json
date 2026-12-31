@@ -137,6 +137,30 @@
       "value": "Hoàn tác"
     }
   ],
+  "boundary-editor.color": [
+    {
+      "type": 0,
+      "value": "Màu đường bao"
+    }
+  ],
+  "boundary-editor.style": [
+    {
+      "type": 0,
+      "value": "Kiểu đường bao"
+    }
+  ],
+  "boundary-editor.text": [
+    {
+      "type": 0,
+      "value": "Văn bản đường bao"
+    }
+  ],
+  "boundary-editor.text-placeholder": [
+    {
+      "type": 0,
+      "value": "Đặt tên cho nhóm này"
+    }
+  ],
   "canvas-style.background-color": [
     {
       "type": 0,
@@ -519,6 +543,12 @@
       "value": "Thêm hình ảnh cho chủ đề"
     }
   ],
+  "editor-panel.tooltip-boundary": [
+    {
+      "type": 0,
+      "value": "Đường bao"
+    }
+  ],
   "editor-panel.tooltip-canvas-style": [
     {
       "type": 0,
@@ -781,6 +811,18 @@
     {
       "type": 0,
       "value": "Nét liền"
+    }
+  ],
+  "icon-collection.boundary.none": [
+    {
+      "type": 0,
+      "value": "Không có"
+    }
+  ],
+  "icon-collection.boundary.none-tooltip": [
+    {
+      "type": 0,
+      "value": "Không có - Không có đường bao quanh nhánh"
     }
   ],
   "icon-collection.connection.arc": [

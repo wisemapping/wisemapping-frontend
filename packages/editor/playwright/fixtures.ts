@@ -43,6 +43,7 @@ export type ToolbarButton =
   | 'Connection Style'
   | 'Relationship Style'
   | 'Font Style'
+  | 'Boundary'
   | 'Style Topic & Connections';
 
 type SelectionDesigner = {
@@ -176,7 +177,7 @@ export class MapEditor {
   }
 
   /** The topic whose text contains `text`, on the canvas. */
-  topic(text: string): Locator {
+  topic(text: string | RegExp): Locator {
     return this.host.getByText(text);
   }
 

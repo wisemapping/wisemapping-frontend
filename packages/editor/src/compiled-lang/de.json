@@ -137,6 +137,30 @@
       "value": "Rückgängig"
     }
   ],
+  "boundary-editor.color": [
+    {
+      "type": 0,
+      "value": "Umrandungsfarbe"
+    }
+  ],
+  "boundary-editor.style": [
+    {
+      "type": 0,
+      "value": "Umrandungsstil"
+    }
+  ],
+  "boundary-editor.text": [
+    {
+      "type": 0,
+      "value": "Umrandungstext"
+    }
+  ],
+  "boundary-editor.text-placeholder": [
+    {
+      "type": 0,
+      "value": "Gruppe benennen"
+    }
+  ],
   "canvas-style.background-color": [
     {
       "type": 0,
@@ -549,6 +573,12 @@
       "value": "Themenbild hinzufügen"
     }
   ],
+  "editor-panel.tooltip-boundary": [
+    {
+      "type": 0,
+      "value": "Umrandung"
+    }
+  ],
   "editor-panel.tooltip-canvas-style": [
     {
       "type": 0,
@@ -811,6 +841,18 @@
     {
       "type": 0,
       "value": "Durchgezogen"
+    }
+  ],
+  "icon-collection.boundary.none": [
+    {
+      "type": 0,
+      "value": "Keine"
+    }
+  ],
+  "icon-collection.boundary.none-tooltip": [
+    {
+      "type": 0,
+      "value": "Keine - Keine Umrandung um den Zweig"
     }
   ],
   "icon-collection.connection.arc": [

@@ -37,6 +37,7 @@ const RU: LocaleMessages = {
     'Could not delete topic or relation. At least one map entity must be selected.',
   CLIPBOARD_IS_EMPTY: 'Nothing to copy. Clipboard is empty.',
   CENTRAL_TOPIC_CAN_NOT_BE_DELETED: 'Central topic can not be deleted.',
+  CENTRAL_TOPIC_CAN_NOT_HAVE_BOUNDARY: 'У центральной темы не может быть контура.',
   RELATIONSHIP_COULD_NOT_BE_CREATED:
     'Relationship could not be created. A parent relationship topic must be selected first.',
   SESSION_EXPIRED: 'Your session has expired, please log-in again.',

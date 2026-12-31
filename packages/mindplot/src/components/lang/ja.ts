@@ -37,6 +37,7 @@ const JA: LocaleMessages = {
     'トピックまたは関係を削除できません。マップの要素を少なくとも1つ選択してください。',
   CLIPBOARD_IS_EMPTY: 'コピーするものがありません。クリップボードは空です。',
   CENTRAL_TOPIC_CAN_NOT_BE_DELETED: '中心トピックは削除できません。',
+  CENTRAL_TOPIC_CAN_NOT_HAVE_BOUNDARY: '中心トピックに境界線は付けられません。',
   RELATIONSHIP_COULD_NOT_BE_CREATED:
     '関係を作成できません。先に関係の起点となるトピックを選択してください。',
   SESSION_EXPIRED: 'セッションの有効期限が切れました。もう一度ログインしてください。',

@@ -50,6 +50,10 @@ jest.mock('../../../src/components/action-widget/pane/relationship-style-editor'
   __esModule: true,
   default: () => null,
 }));
+jest.mock('../../../src/components/action-widget/pane/boundary-editor', () => ({
+  __esModule: true,
+  default: () => null,
+}));
 jest.mock('../../../src/components/action-widget/pane/topic-font-editor', () => ({
   __esModule: true,
   default: () => null,
@@ -179,6 +183,7 @@ describe('panel analytics', () => {
     ['Style Topic', 'open_topic_style_editor'],
     ['Relationship Style', 'open_relationship_style_editor'],
     ['Font Style', 'open_font_style_editor'],
+    ['Boundary', 'open_boundary_editor'],
     ['Add Link', 'open_link_editor'],
     ['Add Note', 'open_note_editor'],
     ['Add Icon', 'open_icon_editor'],

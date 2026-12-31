@@ -1156,5 +1156,26 @@
   },
   "unified-styling.width": {
     "defaultMessage": "Ancho"
+  },
+  "editor-panel.tooltip-boundary": {
+    "defaultMessage": "Contorno"
+  },
+  "boundary-editor.style": {
+    "defaultMessage": "Estilo de Contorno"
+  },
+  "boundary-editor.color": {
+    "defaultMessage": "Color de Contorno"
+  },
+  "icon-collection.boundary.none": {
+    "defaultMessage": "Ninguno"
+  },
+  "icon-collection.boundary.none-tooltip": {
+    "defaultMessage": "Ninguno - Sin contorno alrededor de la rama"
+  },
+  "boundary-editor.text": {
+    "defaultMessage": "Texto del Contorno"
+  },
+  "boundary-editor.text-placeholder": {
+    "defaultMessage": "Nombra este grupo"
   }
 }

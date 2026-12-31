@@ -1156,5 +1156,26 @@
   },
   "unified-styling.width": {
     "defaultMessage": "Ширина"
+  },
+  "editor-panel.tooltip-boundary": {
+    "defaultMessage": "Контур"
+  },
+  "boundary-editor.style": {
+    "defaultMessage": "Стиль контуру"
+  },
+  "boundary-editor.color": {
+    "defaultMessage": "Колір контуру"
+  },
+  "icon-collection.boundary.none": {
+    "defaultMessage": "Немає"
+  },
+  "icon-collection.boundary.none-tooltip": {
+    "defaultMessage": "Немає - Без контуру навколо гілки"
+  },
+  "boundary-editor.text": {
+    "defaultMessage": "Текст контуру"
+  },
+  "boundary-editor.text-placeholder": {
+    "defaultMessage": "Назвіть цю групу"
   }
 }

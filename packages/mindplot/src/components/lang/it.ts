@@ -40,6 +40,7 @@ const IT: LocaleMessages = {
     "Impossibile eliminare argomento o relazione. Almeno un'entità della mappa deve essere selezionata.",
   CLIPBOARD_IS_EMPTY: 'Niente da copiare. Gli appunti sono vuoti.',
   CENTRAL_TOPIC_CAN_NOT_BE_DELETED: "L'argomento centrale non può essere eliminato.",
+  CENTRAL_TOPIC_CAN_NOT_HAVE_BOUNDARY: "L'argomento centrale non può avere un contorno.",
   RELATIONSHIP_COULD_NOT_BE_CREATED:
     'La relazione non può essere creata. Deve essere selezionato prima un argomento padre.',
   SESSION_EXPIRED: 'La tua sessione è scaduta, per favore accedi di nuovo.',

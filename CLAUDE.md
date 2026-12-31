@@ -79,7 +79,7 @@ The map list of the webapp shows it too, in both of its views (`classes/map-pict
 
 It draws the sticky notes too, sized and coloured by `stickyNoteLook`, as on the canvas.
 
-It only owns the size of the text and how the SVG is written. The loader, the themes, the layout and the geometry of the lines are those of the editor, so they take what they need of a topic as a narrow type (`StyledTopic`, `ConnectedTopic`) and not as `Topic`, and what both draw lives in modules without the canvas (`LineType`, `connectionWidth`, `topicBox`, `shape/shapeArc`, `layout/layoutInput`). `test/unit/preview/preview-matches-editor.test.ts` puts the same maps through both, and `preview-imports.test.ts` fails when the preview reaches the canvas.
+It only owns the size of the text and how the SVG is written. The loader, the themes, the layout and the geometry of the lines are those of the editor, so they take what they need of a topic as a narrow type (`StyledTopic`, `ConnectedTopic`) and not as `Topic`, and what both draw lives in modules without the canvas (`LineType`, `connectionWidth`, `topicBox`, `boundaryBox`, `shape/shapeArc`, `layout/layoutInput`). `test/unit/preview/preview-matches-editor.test.ts` puts the same maps through both, and `preview-imports.test.ts` fails when the preview reaches the canvas.
 
 ## The width of a topic (mindplot)
 

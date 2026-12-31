@@ -140,6 +140,7 @@ const MapDock = ({
   const stylePanels = [
     panels.styleConfiguration,
     panels.fontFormatToolbarConfiguration,
+    panels.boundaryConfiguration,
     panels.editIconConfiguration,
     panels.editTopicImageConfiguration,
     panels.editTaskConfiguration,

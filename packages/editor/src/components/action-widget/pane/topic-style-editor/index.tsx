@@ -36,13 +36,13 @@ import NodeProperty from '../../../../classes/model/node-property';
 import { TopicShapeType, LineType, StrokeStyle } from '@wisemapping/mindplot';
 import ColorPicker from '../color-picker';
 import IconCollection from './IconCollection';
+import { lineStyles } from './lineStyles';
 import { PaneCenteredRow, PaneSectionTitle } from '../shared/StyledPane';
 import {
   StyleCloseButton,
   StylePaneBody,
   StyleSubsectionTitle,
   StyleTabContent,
-  TabCaption,
   TabsBar,
 } from './styled';
 
@@ -185,21 +185,7 @@ const borderStyles = [
       />
     ),
   },
-  {
-    type: StrokeStyle.SOLID,
-    icon: <HorizontalRuleOutlinedIcon />,
-    label: <FormattedMessage id="icon-collection.border.solid" defaultMessage="Solid" />,
-  },
-  {
-    type: StrokeStyle.DASHED,
-    icon: <TabCaption>- -</TabCaption>,
-    label: <FormattedMessage id="icon-collection.border.dashed" defaultMessage="Dashed" />,
-  },
-  {
-    type: StrokeStyle.DOTTED,
-    icon: <TabCaption>· ·</TabCaption>,
-    label: <FormattedMessage id="icon-collection.border.dotted" defaultMessage="Dotted" />,
-  },
+  ...lineStyles,
 ];
 
 const connectionStyles = [

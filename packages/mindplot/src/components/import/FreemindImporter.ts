@@ -43,6 +43,7 @@ import ContentType from '../ContentType';
 import HtmlSanitizer from '../security/HtmlSanitizer';
 import SecureXmlParser from '../security/SecureXmlParser';
 import { htmlToPlainText } from './support/HtmlText';
+import { addCloud } from './support/FreemindCloud';
 import { applyFreemindFont } from './support/FreemindFont';
 
 export default class FreemindImporter extends Importer {
@@ -338,8 +339,9 @@ export default class FreemindImporter extends Importer {
           this.arrowlinks.push({ source: wiseParent, arrowlink: child });
           break;
 
-        // Clouds are not imported.
+        // A cloud is around the node and what is under it.
         case 'cloud':
+          addCloud(wiseParent, child.COLOR);
           break;
 
         default:

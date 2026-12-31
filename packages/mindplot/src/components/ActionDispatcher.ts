@@ -79,6 +79,8 @@ export interface ActionDispatcherCommands {
 
   /** The width the text wraps at, or undefined for the topic to be as wide as its text. */
   changeTextWidthToTopic: (topicsIds: number[], width: number | undefined) => void;
+  /** Changes the boundary around the branches of the topics; undefined takes it off. */
+  changeBoundaryToTopic: (topicsIds: number[], change: BoundaryChange | undefined) => void;
   changeShapeTypeToTopic: (topicsIds: number[], shapeType: TopicShapeType | undefined) => void;
   changeConnectionStyleToTopic: (topicsIds: number[], lineType: LineType | undefined) => void;
   changeConnectionColorToTopic: (topicsIds: number[], value: string | undefined) => void;
@@ -106,6 +108,13 @@ export interface ActionDispatcherCommands {
   /** @param color undefined for the usual one */
   changeColorToStickyNote: (noteIds: number[], color: string | undefined) => void;
 }
+
+/** What changes of a boundary. The colour undefined is that of the branch, and the text, none. */
+export type BoundaryChange = {
+  style?: StrokeStyle;
+  color?: string | undefined;
+  text?: string | undefined;
+};
 
 /** A dispatcher with its commands: what a designer builds, and what getInstance returns. */
 export type CommandDispatcher = ActionDispatcher & ActionDispatcherCommands;

@@ -137,6 +137,30 @@
       "value": "Отменить"
     }
   ],
+  "boundary-editor.color": [
+    {
+      "type": 0,
+      "value": "Цвет контура"
+    }
+  ],
+  "boundary-editor.style": [
+    {
+      "type": 0,
+      "value": "Стиль контура"
+    }
+  ],
+  "boundary-editor.text": [
+    {
+      "type": 0,
+      "value": "Текст контура"
+    }
+  ],
+  "boundary-editor.text-placeholder": [
+    {
+      "type": 0,
+      "value": "Назовите эту группу"
+    }
+  ],
   "canvas-style.background-color": [
     {
       "type": 0,
@@ -645,6 +669,12 @@
       "value": "Добавить изображение темы"
     }
   ],
+  "editor-panel.tooltip-boundary": [
+    {
+      "type": 0,
+      "value": "Контур"
+    }
+  ],
   "editor-panel.tooltip-canvas-style": [
     {
       "type": 0,
@@ -907,6 +937,18 @@
     {
       "type": 0,
       "value": "Сплошной"
+    }
+  ],
+  "icon-collection.boundary.none": [
+    {
+      "type": 0,
+      "value": "Нет"
+    }
+  ],
+  "icon-collection.boundary.none-tooltip": [
+    {
+      "type": 0,
+      "value": "Нет - Без контура вокруг ветви"
     }
   ],
   "icon-collection.connection.arc": [

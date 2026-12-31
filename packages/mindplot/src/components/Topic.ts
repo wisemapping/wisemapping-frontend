@@ -31,6 +31,7 @@ import { shownTaskOf, taskProgressOf, type TaskProgressCache } from './model/tas
 import { longDueDate, shortDueDate } from './model/taskDueDate';
 import { $msg } from './Messages';
 import type { LineType } from './TopicConnection';
+import { boundaryPaddingOf } from './boundaryBox';
 import { borderStrokeStyle, textIconSpacing, topicBoxSize } from './topicBox';
 import TopicConnection from './TopicConnection';
 import IconGroup from './IconGroup';
@@ -91,6 +92,9 @@ abstract class Topic extends NodeGraph {
   private _relationships: Relationship[];
 
   private _isInWorkspace: boolean;
+
+  // The room around its branch that the layout knows of.
+  private _boundaryPadding = 0;
 
   /** The canvas the topic was added to. Each Designer has its own. */
   private _workspace: Canvas | undefined;
@@ -1462,6 +1466,7 @@ abstract class Topic extends NodeGraph {
     }
     this._isInWorkspace = true;
     this._workspace = workspace;
+    this._boundaryPadding = boundaryPaddingOf(this.getModel());
     this.redraw(this.getThemeVariant(), false);
   }
 
@@ -1524,6 +1529,7 @@ abstract class Topic extends NodeGraph {
 
   private redrawInPass(variant: ThemeVariant, redrawChildren: boolean): void {
     if (this._isInWorkspace) {
+      this.updateBoundaryPadding();
       this._measuredFontHeight = undefined;
       const theme = ThemeFactory.create(this.getModel(), variant);
       const textShape = this.getOrBuildTextShape();
@@ -1715,6 +1721,15 @@ abstract class Topic extends NodeGraph {
       if ((redrawChildren || shapeChanged || connectionChanged) && !this.areChildrenShrunken()) {
         this.getChildren().forEach((t) => t.redraw(variant, true));
       }
+    }
+  }
+
+  /** Tells the layout when the branch gets a boundary or loses it. The designer draws them. */
+  private updateBoundaryPadding(): void {
+    const padding = boundaryPaddingOf(this.getModel());
+    if (padding !== this._boundaryPadding) {
+      this._boundaryPadding = padding;
+      this.getLayoutEventBus().fireEvent('topicBoundary', { node: this.getModel(), padding });
     }
   }
 

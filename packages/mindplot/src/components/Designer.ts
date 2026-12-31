@@ -28,6 +28,7 @@ import EventDispispatcher from './EventDispatcher';
 import StandaloneActionDispatcher from './StandaloneActionDispatcher';
 
 import CommandContext from './CommandContext';
+import type { BoundaryChange } from './ActionDispatcher';
 import ActionDispatcher from './ActionDispatcher';
 
 import DesignerModel from './DesignerModel';
@@ -39,6 +40,7 @@ import type { ViewportType } from './Canvas';
 import Presentation from './presentation/Presentation';
 import type { PresentationOptions } from './presentation/Presentation';
 
+import Boundaries from './Boundaries';
 import DragConnector from './DragConnector';
 import DragManager from './DragManager';
 import RelationshipPivot from './RelationshipPivot';
@@ -208,6 +210,12 @@ class Designer extends EventDispispatcher<DesignerEvents> {
 
   private _relPivot: RelationshipPivot;
 
+  private _boundaries: Boundaries;
+
+  private readonly _drawBoundaries = (): void => {
+    this._boundaries.refresh(this.getModel().getTopics());
+  };
+
   private _cleanScreen!: () => void;
 
   private _widgetManager: WidgetBuilder;
@@ -318,6 +326,10 @@ class Designer extends EventDispispatcher<DesignerEvents> {
 
     // Init layout manager ...
     this._eventBussDispatcher = new EventBusDispatcher(this._layoutEventBus);
+
+    // They go around the topics, wherever the layout left them. Every change ends with one.
+    this._boundaries = new Boundaries(this._canvas);
+    this._layoutEventBus.addEvent('laidOut', this._drawBoundaries);
 
     // Register events
     if (!this.isReadOnly()) {
@@ -996,9 +1008,13 @@ class Designer extends EventDispispatcher<DesignerEvents> {
    * with setViewportInsets(), or none.
    */
   zoomToFit(options?: ZoomToFitOptions): void {
-    this._fit(() => [...this._visibleTopics().map(boxOf), ...this._stickyNoteBoxes()], {
-      ...options,
-    });
+    this._fit(
+      () => [
+        ...this._visibleTopics().flatMap((topic) => this._boxesOf(topic)),
+        ...this._stickyNoteBoxes(),
+      ],
+      { ...options },
+    );
   }
 
   /**
@@ -1009,7 +1025,13 @@ class Designer extends EventDispispatcher<DesignerEvents> {
    */
   fitTopics(topics: Topic[], options: FitTopicsOptions = {}): void {
     const framed = [...topics];
-    this._fit(() => framed.map(boxOf), options);
+    this._fit(() => framed.flatMap((topic) => this._boxesOf(topic)), options);
+  }
+
+  /** The topic, and the boundary around its branch if it has one. */
+  private _boxesOf(topic: Topic): Box[] {
+    const boundary = this._boundaries.boxOf(topic);
+    return boundary ? [boxOf(topic), boundary] : [boxOf(topic)];
   }
 
   private _stickyNoteBoxes(): Box[] {
@@ -2207,7 +2229,10 @@ class Designer extends EventDispispatcher<DesignerEvents> {
     }
 
     mindmap.addRelationship(model);
-    return this._relationshipModelToRelationship(model);
+    const result = this._relationshipModelToRelationship(model);
+    // It was put behind everything.
+    this._boundaries.moveToBack();
+    return result;
   }
 
   /**
@@ -2396,6 +2421,17 @@ class Designer extends EventDispispatcher<DesignerEvents> {
     const topicsIds = this.getModel().filterTopicsIds(validateFunc, validateError);
     if (topicsIds.length > 0) {
       this._actionDispatcher.changeBorderStyleToTopic(topicsIds, style);
+    }
+  }
+
+  /** Changes the boundary around the branch of each selected topic; undefined takes it off. */
+  changeBoundary(change: BoundaryChange | undefined): void {
+    const topicsIds = this.getModel().filterTopicsIds(
+      (topic) => !topic.isCentralTopic(),
+      $msg('CENTRAL_TOPIC_CAN_NOT_HAVE_BOUNDARY'),
+    );
+    if (topicsIds.length > 0) {
+      this._actionDispatcher.changeBoundaryToTopic(topicsIds, change);
     }
   }
 
@@ -2960,6 +2996,7 @@ class Designer extends EventDispispatcher<DesignerEvents> {
     }
     this._cancelPanOnRelease?.();
     this._eventBussDispatcher.dispose();
+    this._layoutEventBus.removeEvent('laidOut', this._drawBoundaries);
 
     if (this._keyboard) {
       this._keyboard.dispose();

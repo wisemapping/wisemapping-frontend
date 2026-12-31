@@ -137,6 +137,30 @@
       "value": "पूर्ववत"
     }
   ],
+  "boundary-editor.color": [
+    {
+      "type": 0,
+      "value": "सीमा रंग"
+    }
+  ],
+  "boundary-editor.style": [
+    {
+      "type": 0,
+      "value": "सीमा शैली"
+    }
+  ],
+  "boundary-editor.text": [
+    {
+      "type": 0,
+      "value": "सीमा पाठ"
+    }
+  ],
+  "boundary-editor.text-placeholder": [
+    {
+      "type": 0,
+      "value": "इस समूह को नाम दें"
+    }
+  ],
   "canvas-style.background-color": [
     {
       "type": 0,
@@ -541,6 +565,12 @@
       "value": "विषय छवि जोड़ें"
     }
   ],
+  "editor-panel.tooltip-boundary": [
+    {
+      "type": 0,
+      "value": "सीमा"
+    }
+  ],
   "editor-panel.tooltip-canvas-style": [
     {
       "type": 0,
@@ -803,6 +833,18 @@
     {
       "type": 0,
       "value": "ठोस"
+    }
+  ],
+  "icon-collection.boundary.none": [
+    {
+      "type": 0,
+      "value": "कोई नहीं"
+    }
+  ],
+  "icon-collection.boundary.none-tooltip": [
+    {
+      "type": 0,
+      "value": "कोई नहीं - शाखा के चारों ओर कोई सीमा नहीं"
     }
   ],
   "icon-collection.connection.arc": [

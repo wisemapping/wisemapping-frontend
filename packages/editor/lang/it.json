@@ -1156,5 +1156,26 @@
   },
   "unified-styling.width": {
     "defaultMessage": "Larghezza"
+  },
+  "editor-panel.tooltip-boundary": {
+    "defaultMessage": "Contorno"
+  },
+  "boundary-editor.style": {
+    "defaultMessage": "Stile contorno"
+  },
+  "boundary-editor.color": {
+    "defaultMessage": "Colore contorno"
+  },
+  "icon-collection.boundary.none": {
+    "defaultMessage": "Nessuno"
+  },
+  "icon-collection.boundary.none-tooltip": {
+    "defaultMessage": "Nessuno - Nessun contorno attorno al ramo"
+  },
+  "boundary-editor.text": {
+    "defaultMessage": "Testo contorno"
+  },
+  "boundary-editor.text-placeholder": {
+    "defaultMessage": "Dai un nome a questo gruppo"
   }
 }

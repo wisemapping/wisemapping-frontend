@@ -38,6 +38,8 @@ import TopicImagePicker from '../action-widget/pane/topic-image-picker';
 import TopicStyleEditor from '../action-widget/pane/topic-style-editor';
 import TopicFontEditor from '../action-widget/pane/topic-font-editor';
 import RelationshipStyleEditor from '../action-widget/pane/relationship-style-editor';
+import BoundaryEditor from '../action-widget/pane/boundary-editor';
+import BoundaryIcon from '../icons/BoundaryIcon';
 import StickyNoteStyleEditor from '../action-widget/pane/sticky-note-style-editor';
 import RelationshipStyleIcon from '../icons/RelationshipStyleIcon';
 import TopicIconEditor from '../action-widget/pane/topic-icon-editor';
@@ -68,6 +70,7 @@ const panel = (
 type PanelConfigs = Record<
   | 'styleConfiguration'
   | 'fontFormatToolbarConfiguration'
+  | 'boundaryConfiguration'
   | 'editIconConfiguration'
   | 'editTopicImageConfiguration'
   | 'editTaskConfiguration'
@@ -161,6 +164,26 @@ export const buildPanelConfigs = (
         fontColorModel={properties.fontColor}
         // @todo: This does not seem correct.
         model={model}
+      />
+    ),
+  );
+
+  const boundaryConfiguration = panel(
+    {
+      icon: <BoundaryIcon />,
+      tooltip: intl.formatMessage({
+        id: 'editor-panel.tooltip-boundary',
+        defaultMessage: 'Boundary',
+      }),
+      disabled: noTopicSelected,
+    },
+    'open_boundary_editor',
+    (closeModal) => (
+      <BoundaryEditor
+        closeModal={closeModal}
+        styleModel={properties.boundaryStyle}
+        colorModel={properties.boundaryColor}
+        textModel={properties.boundaryText}
       />
     ),
   );
@@ -301,6 +324,7 @@ export const buildPanelConfigs = (
   return {
     styleConfiguration,
     fontFormatToolbarConfiguration,
+    boundaryConfiguration,
     editIconConfiguration,
     editTopicImageConfiguration,
     editTaskConfiguration,
@@ -325,6 +349,7 @@ export function buildEditorPanelConfig(
   return [
     configs.styleConfiguration,
     configs.fontFormatToolbarConfiguration,
+    configs.boundaryConfiguration,
     undefined,
     configs.editIconConfiguration,
     configs.editTopicImageConfiguration,
@@ -343,7 +368,7 @@ export function buildEditorPanelConfig(
 
 /**
  * The outline's toolbar: the tools for the topic of the row being typed (its style, font, icons,
- * image, task, note and link). Relationships, sticky notes and the background are left out: a list
+ * image, task, note and link). Boundaries, relationships, sticky notes and the background are left out: a list
  * does not show them, and a relationship is drawn between topics on the canvas.
  */
 export function buildOutlinePanelConfig(

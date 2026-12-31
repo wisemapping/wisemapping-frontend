@@ -48,6 +48,19 @@ const positionOf = (topic: Element): { x: number; y: number } => {
 };
 
 describe('FreemindImporter', () => {
+  test('a cloud is a boundary, with its colour if it has one, but not on the central topic', async () => {
+    const doc = await importMap(
+      '<map version="1.0.1"><node ID="ID_1" TEXT="Root"><cloud/>' +
+        '<node ID="ID_2" TEXT="A" POSITION="right"><cloud COLOR="#ffcc00"/></node>' +
+        '<node ID="ID_3" TEXT="B" POSITION="left"><cloud/></node></node></map>',
+    );
+    const boundaryOf = (id: string) =>
+      ['boundary', 'boundaryColor'].map((name) => topicById(doc, id).getAttribute(name));
+    expect(boundaryOf('1')).toEqual([null, null]);
+    expect(boundaryOf('2')).toEqual(['solid', '#ffcc00']);
+    expect(boundaryOf('3')).toEqual(['solid', null]);
+  });
+
   test('imports maps written by FreeMind versions older than 1.0.1', async () => {
     const mm =
       '<map version="0.9.0"><node ID="ID_1" TEXT="Root"><node ID="ID_2" TEXT="Child" POSITION="right"/></node></map>';

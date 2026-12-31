@@ -1156,5 +1156,26 @@
   },
   "unified-styling.width": {
     "defaultMessage": "Largeur"
+  },
+  "editor-panel.tooltip-boundary": {
+    "defaultMessage": "Contour"
+  },
+  "boundary-editor.style": {
+    "defaultMessage": "Style de contour"
+  },
+  "boundary-editor.color": {
+    "defaultMessage": "Couleur de contour"
+  },
+  "icon-collection.boundary.none": {
+    "defaultMessage": "Aucun"
+  },
+  "icon-collection.boundary.none-tooltip": {
+    "defaultMessage": "Aucun - Pas de contour autour de la branche"
+  },
+  "boundary-editor.text": {
+    "defaultMessage": "Texte du contour"
+  },
+  "boundary-editor.text-placeholder": {
+    "defaultMessage": "Nommez ce groupe"
   }
 }

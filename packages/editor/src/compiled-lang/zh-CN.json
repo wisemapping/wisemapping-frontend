@@ -137,6 +137,30 @@
       "value": "撤销"
     }
   ],
+  "boundary-editor.color": [
+    {
+      "type": 0,
+      "value": "边界颜色"
+    }
+  ],
+  "boundary-editor.style": [
+    {
+      "type": 0,
+      "value": "边界样式"
+    }
+  ],
+  "boundary-editor.text": [
+    {
+      "type": 0,
+      "value": "边界文字"
+    }
+  ],
+  "boundary-editor.text-placeholder": [
+    {
+      "type": 0,
+      "value": "为该分组命名"
+    }
+  ],
   "canvas-style.background-color": [
     {
       "type": 0,
@@ -519,6 +543,12 @@
       "value": "添加主题图像"
     }
   ],
+  "editor-panel.tooltip-boundary": [
+    {
+      "type": 0,
+      "value": "边界"
+    }
+  ],
   "editor-panel.tooltip-canvas-style": [
     {
       "type": 0,
@@ -789,6 +819,18 @@
     {
       "type": 0,
       "value": "实线"
+    }
+  ],
+  "icon-collection.boundary.none": [
+    {
+      "type": 0,
+      "value": "无"
+    }
+  ],
+  "icon-collection.boundary.none-tooltip": [
+    {
+      "type": 0,
+      "value": "无 - 分支周围没有边界"
     }
   ],
   "icon-collection.connection.arc": [

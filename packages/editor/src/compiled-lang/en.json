@@ -137,6 +137,30 @@
       "value": "Undo"
     }
   ],
+  "boundary-editor.color": [
+    {
+      "type": 0,
+      "value": "Boundary Color"
+    }
+  ],
+  "boundary-editor.style": [
+    {
+      "type": 0,
+      "value": "Boundary Style"
+    }
+  ],
+  "boundary-editor.text": [
+    {
+      "type": 0,
+      "value": "Boundary Text"
+    }
+  ],
+  "boundary-editor.text-placeholder": [
+    {
+      "type": 0,
+      "value": "Name this group"
+    }
+  ],
   "canvas-style.background-color": [
     {
       "type": 0,
@@ -541,6 +565,12 @@
       "value": "Add Topic Image"
     }
   ],
+  "editor-panel.tooltip-boundary": [
+    {
+      "type": 0,
+      "value": "Boundary"
+    }
+  ],
   "editor-panel.tooltip-canvas-style": [
     {
       "type": 0,
@@ -803,6 +833,18 @@
     {
       "type": 0,
       "value": "Solid"
+    }
+  ],
+  "icon-collection.boundary.none": [
+    {
+      "type": 0,
+      "value": "None"
+    }
+  ],
+  "icon-collection.boundary.none-tooltip": [
+    {
+      "type": 0,
+      "value": "None - No boundary around the branch"
     }
   ],
   "icon-collection.connection.arc": [

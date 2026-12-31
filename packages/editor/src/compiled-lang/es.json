@@ -137,6 +137,30 @@
       "value": "Deshacer"
     }
   ],
+  "boundary-editor.color": [
+    {
+      "type": 0,
+      "value": "Color de Contorno"
+    }
+  ],
+  "boundary-editor.style": [
+    {
+      "type": 0,
+      "value": "Estilo de Contorno"
+    }
+  ],
+  "boundary-editor.text": [
+    {
+      "type": 0,
+      "value": "Texto del Contorno"
+    }
+  ],
+  "boundary-editor.text-placeholder": [
+    {
+      "type": 0,
+      "value": "Nombra este grupo"
+    }
+  ],
   "canvas-style.background-color": [
     {
       "type": 0,
@@ -541,6 +565,12 @@
       "value": "Agregar imagen al tópico"
     }
   ],
+  "editor-panel.tooltip-boundary": [
+    {
+      "type": 0,
+      "value": "Contorno"
+    }
+  ],
   "editor-panel.tooltip-canvas-style": [
     {
       "type": 0,
@@ -803,6 +833,18 @@
     {
       "type": 0,
       "value": "Sólido"
+    }
+  ],
+  "icon-collection.boundary.none": [
+    {
+      "type": 0,
+      "value": "Ninguno"
+    }
+  ],
+  "icon-collection.boundary.none-tooltip": [
+    {
+      "type": 0,
+      "value": "Ninguno - Sin contorno alrededor de la rama"
     }
   ],
   "icon-collection.connection.arc": [

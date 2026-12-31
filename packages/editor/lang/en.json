@@ -68,6 +68,18 @@
   "appbar.tooltip-undo": {
     "defaultMessage": "Undo"
   },
+  "boundary-editor.color": {
+    "defaultMessage": "Boundary Color"
+  },
+  "boundary-editor.style": {
+    "defaultMessage": "Boundary Style"
+  },
+  "boundary-editor.text": {
+    "defaultMessage": "Boundary Text"
+  },
+  "boundary-editor.text-placeholder": {
+    "defaultMessage": "Name this group"
+  },
   "canvas-style.background-color": {
     "defaultMessage": "Background Color"
   },
@@ -230,6 +242,9 @@
   "editor-panel.tooltip-add-topic-image": {
     "defaultMessage": "Add Topic Image"
   },
+  "editor-panel.tooltip-boundary": {
+    "defaultMessage": "Boundary"
+  },
   "editor-panel.tooltip-canvas-style": {
     "defaultMessage": "Background"
   },
@@ -349,6 +364,12 @@
   },
   "icon-collection.border.solid": {
     "defaultMessage": "Solid"
+  },
+  "icon-collection.boundary.none": {
+    "defaultMessage": "None"
+  },
+  "icon-collection.boundary.none-tooltip": {
+    "defaultMessage": "None - No boundary around the branch"
   },
   "icon-collection.connection.arc": {
     "defaultMessage": "Arc"
