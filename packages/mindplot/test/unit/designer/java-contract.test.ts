@@ -140,8 +140,8 @@ const RARE: Record<string, string> = {
     backgroundPattern="none" backgroundColor="#fff" backgroundGridSize="12px">
     <topic central="true" text="C" id="1" shrink="true" shape="rounded rectagle" position="4,5">
     <topic id="2" order="0" position="NaN,NaN" fontStyle="Arial;x;#fff;heavy;italic;" shape="star"
-      connStyle="42" brStyle="wavy" metadata="{&quot;a&quot;:1}" imageGallery="Cloud">
-      <topic id="3" order="4" position="10,20"><link url="example.org"/></topic><topic id="5" order="2" shrink="true"><link url="0042" urlType="map"/></topic>
+      connStyle="42" brStyle="wavy" boundary="cloud" boundaryColor="#0a0b0c" boundaryText=" a&#10;b " metadata="{&quot;a&quot;:1}" imageGallery="Cloud">
+      <topic id="3" order="4" position="10,20"><link url="example.org"/></topic><topic id="5" order="2" shrink="true" boundary="dotted"><link url="0042" urlType="map"/></topic>
       <icon id="task_50"/><icon id="flag_red"/><task progress="20"/><icon id="unknown_icon"/>
       <link url="c0ffee00c0ffee00c0ffee00c0ffee00" urlType="map"/><note text="Old%20note%u00f1"/></topic>
     <topic id="6" order="2" shape="image" image="30,40:https://example.org/a:b.png">

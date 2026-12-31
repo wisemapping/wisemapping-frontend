@@ -1156,5 +1156,26 @@
   },
   "unified-styling.width": {
     "defaultMessage": "العرض"
+  },
+  "editor-panel.tooltip-boundary": {
+    "defaultMessage": "الإطار"
+  },
+  "boundary-editor.style": {
+    "defaultMessage": "نمط الإطار"
+  },
+  "boundary-editor.color": {
+    "defaultMessage": "لون الإطار"
+  },
+  "icon-collection.boundary.none": {
+    "defaultMessage": "بدون"
+  },
+  "icon-collection.boundary.none-tooltip": {
+    "defaultMessage": "بدون - لا يوجد إطار حول الفرع"
+  },
+  "boundary-editor.text": {
+    "defaultMessage": "نص الإطار"
+  },
+  "boundary-editor.text-placeholder": {
+    "defaultMessage": "سمِّ هذه المجموعة"
   }
 }

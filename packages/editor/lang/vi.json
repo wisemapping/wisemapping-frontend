@@ -1156,5 +1156,26 @@
   },
   "unified-styling.width": {
     "defaultMessage": "Chiều rộng"
+  },
+  "editor-panel.tooltip-boundary": {
+    "defaultMessage": "Đường bao"
+  },
+  "boundary-editor.style": {
+    "defaultMessage": "Kiểu đường bao"
+  },
+  "boundary-editor.color": {
+    "defaultMessage": "Màu đường bao"
+  },
+  "icon-collection.boundary.none": {
+    "defaultMessage": "Không có"
+  },
+  "icon-collection.boundary.none-tooltip": {
+    "defaultMessage": "Không có - Không có đường bao quanh nhánh"
+  },
+  "boundary-editor.text": {
+    "defaultMessage": "Văn bản đường bao"
+  },
+  "boundary-editor.text-placeholder": {
+    "defaultMessage": "Đặt tên cho nhóm này"
   }
 }

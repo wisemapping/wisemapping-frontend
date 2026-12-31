@@ -174,6 +174,14 @@ class FreemindExporter extends Exporter {
     this.addFeautreNode(freemindNode, mindmapTopic);
     this.addFontNode(freemindNode, mindmapTopic);
     this.addEdgeNode(freemindNode, mindmapTopic);
+    this.addCloudNode(freemindNode, mindmapTopic);
+  }
+
+  private addCloudNode(freemindNode: FreemindNode, mindmapTopic: INodeModel): void {
+    if (mindmapTopic.getBoundaryStyle()) {
+      const color = mindmapTopic.getBoundaryColor();
+      freemindNode.children.push({ kind: 'cloud', COLOR: color && this.rgbToHex(color) });
+    }
   }
 
   protected addTextNode(freemindNode: FreemindNode, mindmapTopic: INodeModel): void {

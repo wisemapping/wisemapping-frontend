@@ -1156,5 +1156,26 @@
   },
   "unified-styling.width": {
     "defaultMessage": "Breite"
+  },
+  "editor-panel.tooltip-boundary": {
+    "defaultMessage": "Umrandung"
+  },
+  "boundary-editor.style": {
+    "defaultMessage": "Umrandungsstil"
+  },
+  "boundary-editor.color": {
+    "defaultMessage": "Umrandungsfarbe"
+  },
+  "icon-collection.boundary.none": {
+    "defaultMessage": "Keine"
+  },
+  "icon-collection.boundary.none-tooltip": {
+    "defaultMessage": "Keine - Keine Umrandung um den Zweig"
+  },
+  "boundary-editor.text": {
+    "defaultMessage": "Umrandungstext"
+  },
+  "boundary-editor.text-placeholder": {
+    "defaultMessage": "Gruppe benennen"
   }
 }

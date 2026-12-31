@@ -51,6 +51,13 @@ class RectPeer extends ElementPeer<SVGRectElement> {
     return true;
   }
 
+  /** A radius that stays the same whatever the size is, instead of the arc. */
+  setCornerRadius(radius: number): void {
+    this._arc = undefined;
+    this.attr('rx', formatLength(radius));
+    this.attr('ry', formatLength(radius));
+  }
+
   override setSize(width?: number, height?: number): void {
     super.setSize(width, height);
     // The kept size: a missing width or height keeps the current one.

@@ -193,6 +193,7 @@ class TreeSorter extends ContiguousSorter {
       // Use the larger of node width or children width
       result = Math.max(nodeWidth, childrenWidth);
     }
+    result += node.getBoundaryPadding() * 2;
 
     if (widthCache) {
       widthCache.set(node.getId(), result);

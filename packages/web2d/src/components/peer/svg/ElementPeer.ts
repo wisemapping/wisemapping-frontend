@@ -401,6 +401,15 @@ class ElementPeer<N extends SVGGraphicsElement = SVGGraphicsElement> {
     this.writeStyle('cursor', type);
   }
 
+  /** Without them, the element is only seen: what is under the pointer is what it covers. */
+  setPointerEvents(enabled: boolean): void {
+    if (enabled) {
+      this.removeAttr('pointer-events');
+    } else {
+      this.attr('pointer-events', 'none');
+    }
+  }
+
   addClass(...names: string[]): void {
     this._native.classList.add(...names);
   }

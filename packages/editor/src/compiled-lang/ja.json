@@ -137,6 +137,30 @@
       "value": "元に戻す"
     }
   ],
+  "boundary-editor.color": [
+    {
+      "type": 0,
+      "value": "境界線の色"
+    }
+  ],
+  "boundary-editor.style": [
+    {
+      "type": 0,
+      "value": "境界線のスタイル"
+    }
+  ],
+  "boundary-editor.text": [
+    {
+      "type": 0,
+      "value": "境界線のテキスト"
+    }
+  ],
+  "boundary-editor.text-placeholder": [
+    {
+      "type": 0,
+      "value": "このグループに名前を付ける"
+    }
+  ],
   "canvas-style.background-color": [
     {
       "type": 0,
@@ -531,6 +555,12 @@
       "value": "トピック画像を追加"
     }
   ],
+  "editor-panel.tooltip-boundary": [
+    {
+      "type": 0,
+      "value": "境界線"
+    }
+  ],
   "editor-panel.tooltip-canvas-style": [
     {
       "type": 0,
@@ -793,6 +823,18 @@
     {
       "type": 0,
       "value": "実線"
+    }
+  ],
+  "icon-collection.boundary.none": [
+    {
+      "type": 0,
+      "value": "なし"
+    }
+  ],
+  "icon-collection.boundary.none-tooltip": [
+    {
+      "type": 0,
+      "value": "なし - ブランチの周りに境界線を表示しません"
     }
   ],
   "icon-collection.connection.arc": [

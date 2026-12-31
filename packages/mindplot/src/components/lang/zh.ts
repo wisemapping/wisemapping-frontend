@@ -35,6 +35,7 @@ const ZH: LocaleMessages = {
   ENTITIES_COULD_NOT_BE_DELETED: '无法删除主题或关系。至少选择一个脑图实体。',
   CLIPBOARD_IS_EMPTY: '没有东西可以复制。剪贴板是空的。',
   CENTRAL_TOPIC_CAN_NOT_BE_DELETED: '无法删除中心主题。',
+  CENTRAL_TOPIC_CAN_NOT_HAVE_BOUNDARY: '中心主题不能有边界。',
   RELATIONSHIP_COULD_NOT_BE_CREATED: '无法创建关系。必须先选择要建立关系的主题。',
   SESSION_EXPIRED: '您的会话已过期，请重新登录。',
   CENTRAL_TOPIC_CONNECTION_STYLE_CAN_NOT_BE_CHANGED: '无法更改中心主题的连接样式。',

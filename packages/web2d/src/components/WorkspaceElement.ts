@@ -153,6 +153,11 @@ abstract class WorkspaceElement<T extends ElementPeer, M extends CustomEventMap 
    */
   abstract getType(): ElementType;
 
+  /** Whether the element takes the pointer. Without it, what it covers does. */
+  setPointerEvents(enabled: boolean): void {
+    this.peer.setPointerEvents(enabled);
+  }
+
   /**
    * Todo: Doc
    */

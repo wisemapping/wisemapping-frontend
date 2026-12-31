@@ -137,6 +137,30 @@
       "value": "Скасувати"
     }
   ],
+  "boundary-editor.color": [
+    {
+      "type": 0,
+      "value": "Колір контуру"
+    }
+  ],
+  "boundary-editor.style": [
+    {
+      "type": 0,
+      "value": "Стиль контуру"
+    }
+  ],
+  "boundary-editor.text": [
+    {
+      "type": 0,
+      "value": "Текст контуру"
+    }
+  ],
+  "boundary-editor.text-placeholder": [
+    {
+      "type": 0,
+      "value": "Назвіть цю групу"
+    }
+  ],
   "canvas-style.background-color": [
     {
       "type": 0,
@@ -645,6 +669,12 @@
       "value": "Додати зображення теми"
     }
   ],
+  "editor-panel.tooltip-boundary": [
+    {
+      "type": 0,
+      "value": "Контур"
+    }
+  ],
   "editor-panel.tooltip-canvas-style": [
     {
       "type": 0,
@@ -907,6 +937,18 @@
     {
       "type": 0,
       "value": "Суцільний"
+    }
+  ],
+  "icon-collection.boundary.none": [
+    {
+      "type": 0,
+      "value": "Немає"
+    }
+  ],
+  "icon-collection.boundary.none-tooltip": [
+    {
+      "type": 0,
+      "value": "Немає - Без контуру навколо гілки"
     }
   ],
   "icon-collection.connection.arc": [

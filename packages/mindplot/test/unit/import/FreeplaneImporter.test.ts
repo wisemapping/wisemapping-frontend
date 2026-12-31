@@ -34,6 +34,18 @@ const centralOf = (mindmap: Mindmap): NodeModel => mindmap.getCentralTopic() as 
 
 const noteOf = (node: NodeModel): NoteModel | undefined => node.findFeatureByType('note')[0];
 
+describe('FreeplaneImporter clouds', () => {
+  test('a cloud is a boundary, whatever its shape is', async () => {
+    const freeplane = `<map version="freeplane 1.9.13"><node TEXT="Root" ID="ID_1">
+  <node TEXT="A" ID="ID_2"><cloud COLOR="#f0f0f0" SHAPE="ROUND_RECT"/></node>
+</node></map>`;
+    const mindmap = loadMindmap(await new FreeplaneImporter(freeplane).import('test'));
+    const [topic] = centralOf(mindmap).getChildren();
+    expect(topic?.getBoundaryStyle()).toBe('solid');
+    expect(topic?.getBoundaryColor()).toBe('#f0f0f0');
+  });
+});
+
 describe('FreeplaneImporter big notes', () => {
   test('a note over 100 KB is truncated, it does not fail the import', async () => {
     const big = 'x'.repeat(150_000);

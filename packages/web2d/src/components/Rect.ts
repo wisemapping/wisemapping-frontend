@@ -67,6 +67,11 @@ class Rect extends WorkspaceElement<RectPeer> {
     return 'Rect';
   }
 
+  /** A radius of its corners that does not follow its size, as the arc does. */
+  setCornerRadius(radius: number): void {
+    this.peer.setCornerRadius(radius);
+  }
+
   getSize(): SizeType {
     return this.peer.getSize();
   }

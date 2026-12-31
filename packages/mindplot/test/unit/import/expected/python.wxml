@@ -21,7 +21,7 @@
         <topic position="200,-700" order="5" text="Packages" shape="rounded rectangle" id="373733403" fontStyle="SansSerif;8;#000000;bold;;" bgColor="#ffff66">
             <link url="http://freemind.sourceforge.net/wiki/extensions/freemind/flashwindow.php?startCollapsedToLevel=2&amp;initLoadFile=/wiki/images/e/e9/Python_Packages2.mm&amp;mm_title=Python%20Packages" urlType="url"/>
         </topic>
-        <topic position="200,-600" order="6" text="Classes" shape="rounded rectangle" id="42563653" fontStyle="SansSerif;8;#000000;bold;;" bgColor="#ffff66">
+        <topic position="200,-600" order="6" text="Classes" shape="rounded rectangle" id="42563653" fontStyle="SansSerif;8;#000000;bold;;" bgColor="#ffff66" boundary="solid">
             <link url="http://freemind.sourceforge.net/wiki/extensions/freemind/flashwindow.php?startCollapsedToLevel=2&amp;initLoadFile=/wiki/images/6/67/Python_Classes_WebLinks.mm&amp;mm_title=Python%20Classes" urlType="url"/>
             <topic position="290,-650" order="0" text="Methods" shape="rounded rectangle" id="248209168" fontStyle="SansSerif;;#000000;bold;;" bgColor="#99ff99">
                 <link url="http://freemind.sourceforge.net/wiki/extensions/freemind/flashwindow.php?startCollapsedToLevel=3&amp;initLoadFile=/wiki/images/8/89/Python_Classes_Methods.mm&amp;mm_title=Python%20Methods" urlType="url"/>
@@ -71,7 +71,7 @@
                 <link url="http://freemind.sourceforge.net/wiki/extensions/freemind/flashwindow.php?startCollapsedToLevel=4&amp;initLoadFile=/wiki/images/f/f3/Python_COMClientSide.mm&amp;mm_title=Python%20Client-side%20COM%20%28Windows%20Only%29" urlType="url"/>
             </topic>
         </topic>
-        <topic position="200,-100" order="17" text="Miscellaneous" shape="rounded rectangle" id="410804486" fontStyle="SansSerif;8;#000000;bold;;" bgColor="#ffff66">
+        <topic position="200,-100" order="17" text="Miscellaneous" shape="rounded rectangle" id="410804486" fontStyle="SansSerif;8;#000000;bold;;" bgColor="#ffff66" boundary="solid">
             <topic position="290,-150" order="0" text="Empty Placeholder" shape="rounded rectangle" shrink="true" id="216222883" fontStyle="SansSerif;;#000000;bold;;" bgColor="#99ff99">
                 <topic position="380,-162" order="0" text="pass" shape="rectangle" shrink="true" id="960362756" fontStyle="SansSerif;;#000000;;;" bgColor="#bbffff">
                     <topic position="470,-187" order="0" text="EG" shape="rectangle" shrink="true" id="1413300827" fontStyle=";;#000000;;;" bgColor="#ddddff">
@@ -110,7 +110,7 @@
         <topic position="200,0" order="18" text="Tools" shape="rounded rectangle" id="339808348" fontStyle="SansSerif;8;#000000;bold;;" bgColor="#ffff66">
             <link url="http://freemind.sourceforge.net/wiki/extensions/freemind/flashwindow.php?startCollapsedToLevel=2&amp;initLoadFile=/wiki/images/5/58/Python_Tools.mm&amp;mm_title=Useful%20Tools%20for%20Python%20Developers" urlType="url"/>
         </topic>
-        <topic position="-200,350" order="19" text="Sources" shape="rounded rectangle" id="1418013461" fontStyle="SansSerif;8;#000000;bold;;" bgColor="#ffff66">
+        <topic position="-200,350" order="19" text="Sources" shape="rounded rectangle" id="1418013461" fontStyle="SansSerif;8;#000000;bold;;" bgColor="#ffff66" boundary="solid">
             <topic position="-290,313" order="0" text="The Quick Python Book" shape="rectangle" shrink="true" id="826312042" fontStyle="SansSerif;;#000000;bold;;" bgColor="#99ff99">
                 <topic position="-380,238" order="0" text="Harms, Daryl D." shape="rounded rectangle" id="1996207289" fontStyle=";;#000000;;;" bgColor="#bbffff"/>
                 <topic position="-380,263" order="1" text="McDonald, Kenneth" shape="rounded rectangle" id="383517101" fontStyle=";;#000000;;;" bgColor="#bbffff"/>
@@ -150,7 +150,7 @@
                 </topic>
             </topic>
         </topic>
-        <topic position="-200,450" order="21" text="Good For" shape="rounded rectangle" id="1119763140" fontStyle="SansSerif;8;#000000;bold;;" bgColor="#ffff66">
+        <topic position="-200,450" order="21" text="Good For" shape="rounded rectangle" id="1119763140" fontStyle="SansSerif;8;#000000;bold;;" bgColor="#ffff66" boundary="solid">
             <topic position="-290,375" order="0" text="Internal Logic" shape="rounded rectangle" id="1033376248" fontStyle="SansSerif;;#000000;bold;;" bgColor="#99ff99"/>
             <topic position="-290,400" order="1" text="Serialization" shape="rounded rectangle" shrink="true" id="690803073" fontStyle="SansSerif;;#000000;bold;;" bgColor="#99ff99">
                 <topic position="-380,375" order="0" text="Via" shape="rectangle" shrink="true" id="1922775420" fontStyle=";;#000000;;;" bgColor="#bbffff">
@@ -241,7 +241,7 @@
             <link url="http://freemind.sourceforge.net/wiki/extensions/freemind/flashwindow.php?startCollapsedToLevel=3&amp;initLoadFile=/wiki/images/9/95/Python_TypeSystem.mm&amp;mm_title=The%20CPython%20Type%20System" urlType="url"/>
             <topic position="-290,838" order="0" text="CPython" shape="rectangle" id="190569951" fontStyle="SansSerif;;#000000;bold;;" bgColor="#99ff99"/>
         </topic>
-        <topic position="-200,850" order="29" text="Built-in Data Types" shape="rounded rectangle" id="559844936" fontStyle="SansSerif;8;#000000;bold;;" bgColor="#ffff66">
+        <topic position="-200,850" order="29" text="Built-in Data Types" shape="rounded rectangle" id="559844936" fontStyle="SansSerif;8;#000000;bold;;" bgColor="#ffff66" boundary="solid">
             <link url="http://freemind.sourceforge.net/wiki/extensions/freemind/flashwindow.php?startCollapsedToLevel=3&amp;initLoadFile=/wiki/images/b/b0/Python_DataTypes_WebLinks.mm&amp;mm_title=Python%20Data%20Types" urlType="url"/>
             <topic position="-290,775" order="0" text="Numeric Types" shape="rounded rectangle" id="154102391" fontStyle="SansSerif;;#000000;bold;;" bgColor="#99ff99">
                 <link url="http://freemind.sourceforge.net/wiki/extensions/freemind/flashwindow.php?startCollapsedToLevel=2&amp;initLoadFile=/wiki/images/f/fd/Python_DataTypes_Numeric2.mm&amp;mm_title=Python%20Numeric%20Data%20Types" urlType="url"/>

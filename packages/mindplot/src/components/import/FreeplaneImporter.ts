@@ -29,6 +29,7 @@ import HtmlSanitizer from '../security/HtmlSanitizer';
 import toWiseMappingXml from './support/MindmapXml';
 import { legacyIconEmoji } from './support/LegacyIconMap';
 import { htmlToPlainText } from './support/HtmlText';
+import { addCloud } from './support/FreemindCloud';
 import { applyFreemindFont } from './support/FreemindFont';
 import TopicIdSequence from './support/TopicIdSequence';
 import { ownEntry } from './support/IconEmoji';
@@ -235,6 +236,11 @@ class FreeplaneImporter extends Importer {
     const edgeColor = freeplaneNode.querySelector(':scope > edge')?.getAttribute('COLOR');
     if (edgeColor) {
       topic.setConnectionColor(edgeColor);
+    }
+
+    const cloud = freeplaneNode.querySelector(':scope > cloud');
+    if (cloud) {
+      addCloud(topic, cloud.getAttribute('COLOR') ?? undefined);
     }
 
     const font = freeplaneNode.querySelector(':scope > font');

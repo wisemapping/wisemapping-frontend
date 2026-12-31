@@ -23,6 +23,7 @@ import type { FontStyleType } from '../FontStyleType';
 import type FeatureModel from './FeatureModel';
 import type Mindmap from './Mindmap';
 import type SizeType from '../SizeType';
+import type { StrokeStyle } from './RelationshipModel';
 import ContentType from '../ContentType';
 
 export type NodeModelType = 'CentralTopic' | 'MainTopic';
@@ -60,6 +61,12 @@ export interface NodeProps {
   fontStyle?: FontStyleType;
   borderColor?: string;
   borderStyle?: string;
+  /** The line of the boundary around the branch. Without one there is no boundary. */
+  boundaryStyle?: StrokeStyle;
+  /** The colour of the boundary, if it is not that of the branch. */
+  boundaryColor?: string;
+  /** What the boundary says, in one line. */
+  boundaryText?: string;
   backgroundColor?: string;
   connectionStyle?: LineType;
   connectionColor?: string;
@@ -319,6 +326,30 @@ abstract class INodeModel {
 
   setBorderStyle(style: string | undefined): void {
     this.putProperty('borderStyle', style);
+  }
+
+  getBoundaryStyle(): StrokeStyle | undefined {
+    return this.getProperty('boundaryStyle');
+  }
+
+  setBoundaryStyle(style: StrokeStyle | undefined): void {
+    this.putProperty('boundaryStyle', style);
+  }
+
+  getBoundaryColor(): string | undefined {
+    return this.getProperty('boundaryColor');
+  }
+
+  setBoundaryColor(color: string | undefined): void {
+    this.putProperty('boundaryColor', color);
+  }
+
+  getBoundaryText(): string | undefined {
+    return this.getProperty('boundaryText');
+  }
+
+  setBoundaryText(text: string | undefined): void {
+    this.putProperty('boundaryText', text);
   }
 
   getBackgroundColor(): string | undefined {

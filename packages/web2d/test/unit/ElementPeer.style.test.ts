@@ -38,6 +38,26 @@ import type { StrokeStyle } from '../../src/components/types';
 const peer = () => new ElementPeer(document.createElementNS('http://www.w3.org/2000/svg', 'rect'));
 const attr = (p: ElementPeer, name: string) => p._native.getAttribute(name);
 
+describe('ElementPeer pointer events', () => {
+  it('are given up and taken back', () => {
+    const p = peer();
+    p.setPointerEvents(false);
+    expect(attr(p, 'pointer-events')).toBe('none');
+    p.setPointerEvents(true);
+    expect(attr(p, 'pointer-events')).toBeNull();
+  });
+});
+
+describe('RectPeer corner radius', () => {
+  it('stays the same when the size changes, instead of the arc', () => {
+    const p = new RectPeer(0.5);
+    p.setSize(100, 40);
+    p.setCornerRadius(12);
+    p.setSize(300, 200);
+    expect([attr(p, 'rx'), attr(p, 'ry')]).toEqual(['12', '12']);
+  });
+});
+
 describe('ElementPeer stroke', () => {
   it('writes width, colour and opacity', () => {
     const p = peer();

@@ -137,6 +137,30 @@
       "value": "تراجع"
     }
   ],
+  "boundary-editor.color": [
+    {
+      "type": 0,
+      "value": "لون الإطار"
+    }
+  ],
+  "boundary-editor.style": [
+    {
+      "type": 0,
+      "value": "نمط الإطار"
+    }
+  ],
+  "boundary-editor.text": [
+    {
+      "type": 0,
+      "value": "نص الإطار"
+    }
+  ],
+  "boundary-editor.text-placeholder": [
+    {
+      "type": 0,
+      "value": "سمِّ هذه المجموعة"
+    }
+  ],
   "canvas-style.background-color": [
     {
       "type": 0,
@@ -631,6 +655,12 @@
       "value": "إضافة صورة للموضوع"
     }
   ],
+  "editor-panel.tooltip-boundary": [
+    {
+      "type": 0,
+      "value": "الإطار"
+    }
+  ],
   "editor-panel.tooltip-canvas-style": [
     {
       "type": 0,
@@ -893,6 +923,18 @@
     {
       "type": 0,
       "value": "متصل"
+    }
+  ],
+  "icon-collection.boundary.none": [
+    {
+      "type": 0,
+      "value": "بدون"
+    }
+  ],
+  "icon-collection.boundary.none-tooltip": [
+    {
+      "type": 0,
+      "value": "بدون - لا يوجد إطار حول الفرع"
     }
   ],
   "icon-collection.connection.arc": [

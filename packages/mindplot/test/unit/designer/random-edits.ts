@@ -120,6 +120,19 @@ export const randomEdit = (editor: Harness, random: (max: number) => number): vo
       actions.changeBorderStyleToTopic([id], 'dashed');
       // By its id, not at random: the other changes stay the ones they were.
       actions.changeTextWidthToTopic([id], id % 3 === 0 ? undefined : 60.4 + id * 10);
+      actions.changeBoundaryToTopic(
+        [id],
+        (
+          [
+            { style: 'dotted' },
+            { color: '#99aabb' },
+            { color: undefined },
+            { text: `Group <${random(9)}> & "more"` },
+            { text: undefined },
+            undefined,
+          ] as const
+        )[random(6)],
+      );
       break;
     case 18:
       actions.changeShapeTypeToTopic(

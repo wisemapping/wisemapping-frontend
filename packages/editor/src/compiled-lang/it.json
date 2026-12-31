@@ -137,6 +137,30 @@
       "value": "Annulla"
     }
   ],
+  "boundary-editor.color": [
+    {
+      "type": 0,
+      "value": "Colore contorno"
+    }
+  ],
+  "boundary-editor.style": [
+    {
+      "type": 0,
+      "value": "Stile contorno"
+    }
+  ],
+  "boundary-editor.text": [
+    {
+      "type": 0,
+      "value": "Testo contorno"
+    }
+  ],
+  "boundary-editor.text-placeholder": [
+    {
+      "type": 0,
+      "value": "Dai un nome a questo gruppo"
+    }
+  ],
   "canvas-style.background-color": [
     {
       "type": 0,
@@ -549,6 +573,12 @@
       "value": "Aggiungi immagine argomento"
     }
   ],
+  "editor-panel.tooltip-boundary": [
+    {
+      "type": 0,
+      "value": "Contorno"
+    }
+  ],
   "editor-panel.tooltip-canvas-style": [
     {
       "type": 0,
@@ -811,6 +841,18 @@
     {
       "type": 0,
       "value": "Continuo"
+    }
+  ],
+  "icon-collection.boundary.none": [
+    {
+      "type": 0,
+      "value": "Nessuno"
+    }
+  ],
+  "icon-collection.boundary.none-tooltip": [
+    {
+      "type": 0,
+      "value": "Nessuno - Nessun contorno attorno al ramo"
     }
   ],
   "icon-collection.connection.arc": [
