@@ -1922,6 +1922,9 @@
   "welcome-map.colors": {
     "defaultMessage": "Теми оформлення, кольори й форми"
   },
+  "welcome-map.background": {
+    "defaultMessage": "Змінюйте тло карти"
+  },
   "welcome-map.icons": {
     "defaultMessage": "Значки та емодзі"
   },
@@ -1939,6 +1942,18 @@
   },
   "welcome-map.link": {
     "defaultMessage": "Посилання на вебсторінки та інші карти"
+  },
+  "welcome-map.image": {
+    "defaultMessage": "Додавайте зображення до тем"
+  },
+  "welcome-map.boundary": {
+    "defaultMessage": "Обведіть гілку контуром"
+  },
+  "welcome-map.sticky": {
+    "defaultMessage": "Стікери"
+  },
+  "welcome-map.sticky-text": {
+    "defaultMessage": "Розміщуйте їх будь-де на карті"
   },
   "welcome-map.plan": {
     "defaultMessage": "Плануйте роботу"

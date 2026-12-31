@@ -1922,6 +1922,9 @@
   "welcome-map.colors": {
     "defaultMessage": "Thèmes, couleurs et formes"
   },
+  "welcome-map.background": {
+    "defaultMessage": "Changez le fond de la carte"
+  },
   "welcome-map.icons": {
     "defaultMessage": "Icônes et emojis"
   },
@@ -1939,6 +1942,18 @@
   },
   "welcome-map.link": {
     "defaultMessage": "Liez des pages web et d’autres cartes"
+  },
+  "welcome-map.image": {
+    "defaultMessage": "Ajoutez des images aux sujets"
+  },
+  "welcome-map.boundary": {
+    "defaultMessage": "Entourez une branche d’un contour"
+  },
+  "welcome-map.sticky": {
+    "defaultMessage": "Pense-bêtes"
+  },
+  "welcome-map.sticky-text": {
+    "defaultMessage": "Placez-les où vous voulez sur la carte"
   },
   "welcome-map.plan": {
     "defaultMessage": "Planifiez votre travail"

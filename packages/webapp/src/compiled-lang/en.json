@@ -4427,6 +4427,18 @@
       "value": "Let anyone with the link view it"
     }
   ],
+  "welcome-map.background": [
+    {
+      "type": 0,
+      "value": "Change the background of the map"
+    }
+  ],
+  "welcome-map.boundary": [
+    {
+      "type": 0,
+      "value": "Put a boundary around a branch"
+    }
+  ],
   "welcome-map.center": [
     {
       "type": 0,
@@ -4491,6 +4503,12 @@
     {
       "type": 0,
       "value": "Icons and emojis"
+    }
+  ],
+  "welcome-map.image": [
+    {
+      "type": 0,
+      "value": "Add images to topics"
     }
   ],
   "welcome-map.import": [
@@ -4593,6 +4611,18 @@
     {
       "type": 0,
       "value": "Start here"
+    }
+  ],
+  "welcome-map.sticky": [
+    {
+      "type": 0,
+      "value": "Sticky notes"
+    }
+  ],
+  "welcome-map.sticky-text": [
+    {
+      "type": 0,
+      "value": "Put them anywhere on the map"
     }
   ],
   "welcome-map.style": [

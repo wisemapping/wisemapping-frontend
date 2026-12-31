@@ -4423,6 +4423,18 @@
       "value": "Deixe que qualquer pessoa com o link o veja"
     }
   ],
+  "welcome-map.background": [
+    {
+      "type": 0,
+      "value": "Mude o fundo do mapa"
+    }
+  ],
+  "welcome-map.boundary": [
+    {
+      "type": 0,
+      "value": "Coloque um contorno em um ramo"
+    }
+  ],
   "welcome-map.center": [
     {
       "type": 0,
@@ -4487,6 +4499,12 @@
     {
       "type": 0,
       "value": "Ícones e emojis"
+    }
+  ],
+  "welcome-map.image": [
+    {
+      "type": 0,
+      "value": "Adicione imagens aos tópicos"
     }
   ],
   "welcome-map.import": [
@@ -4589,6 +4607,18 @@
     {
       "type": 0,
       "value": "Comece aqui"
+    }
+  ],
+  "welcome-map.sticky": [
+    {
+      "type": 0,
+      "value": "Notas adesivas"
+    }
+  ],
+  "welcome-map.sticky-text": [
+    {
+      "type": 0,
+      "value": "Coloque-as em qualquer lugar do mapa"
     }
   ],
   "welcome-map.style": [

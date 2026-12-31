@@ -1922,6 +1922,9 @@
   "welcome-map.colors": {
     "defaultMessage": "थीम, रंग और आकार"
   },
+  "welcome-map.background": {
+    "defaultMessage": "मैप की पृष्ठभूमि बदलें"
+  },
   "welcome-map.icons": {
     "defaultMessage": "आइकन और इमोजी"
   },
@@ -1939,6 +1942,18 @@
   },
   "welcome-map.link": {
     "defaultMessage": "वेब पेज और दूसरे मैप लिंक करें"
+  },
+  "welcome-map.image": {
+    "defaultMessage": "विषयों में छवियां जोड़ें"
+  },
+  "welcome-map.boundary": {
+    "defaultMessage": "किसी शाखा के चारों ओर सीमा बनाएँ"
+  },
+  "welcome-map.sticky": {
+    "defaultMessage": "स्टिकी नोट"
+  },
+  "welcome-map.sticky-text": {
+    "defaultMessage": "इन्हें मैप पर कहीं भी लगाएँ"
   },
   "welcome-map.plan": {
     "defaultMessage": "अपने काम की योजना बनाएँ"

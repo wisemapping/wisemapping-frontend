@@ -16,6 +16,7 @@
  *   limitations under the License.
  */
 
+import dayjs from 'dayjs';
 import { defineMessages, type IntlShape } from 'react-intl';
 
 const messages = defineMessages({
@@ -28,6 +29,7 @@ const messages = defineMessages({
   drag: { id: 'welcome-map.drag', defaultMessage: 'Drag a topic to move it' },
   style: { id: 'welcome-map.style', defaultMessage: 'Make it yours' },
   colors: { id: 'welcome-map.colors', defaultMessage: 'Themes, colors and shapes' },
+  background: { id: 'welcome-map.background', defaultMessage: 'Change the background of the map' },
   icons: { id: 'welcome-map.icons', defaultMessage: 'Icons and emojis' },
   note: { id: 'welcome-map.note', defaultMessage: 'Add notes' },
   noteText: {
@@ -37,6 +39,10 @@ const messages = defineMessages({
   noteFormat: { id: 'welcome-map.note-format', defaultMessage: 'Bold, italic and lists' },
   noteLinks: { id: 'welcome-map.note-links', defaultMessage: 'Links to web pages' },
   link: { id: 'welcome-map.link', defaultMessage: 'Link web pages and other maps' },
+  image: { id: 'welcome-map.image', defaultMessage: 'Add images to topics' },
+  boundary: { id: 'welcome-map.boundary', defaultMessage: 'Put a boundary around a branch' },
+  sticky: { id: 'welcome-map.sticky', defaultMessage: 'Sticky notes' },
+  stickyText: { id: 'welcome-map.sticky-text', defaultMessage: 'Put them anywhere on the map' },
   plan: { id: 'welcome-map.plan', defaultMessage: 'Plan your work' },
   tasks: { id: 'welcome-map.tasks', defaultMessage: 'Turn topics into tasks' },
   priority: { id: 'welcome-map.priority', defaultMessage: 'Set a priority and a due date' },
@@ -67,10 +73,12 @@ const escapeXml = (text: string): string =>
  * when this changes, change `samples/tutorial.vm` of the API too.
  */
 export const buildWelcomeMap = (intl: IntlShape): string => {
+  // In a week, so that it is not overdue.
+  const dueDate = dayjs().add(7, 'day').format('YYYY-MM-DD');
   const text = (message: keyof typeof messages): string =>
     escapeXml(intl.formatMessage(messages[message]));
 
-  return `<map name="welcome" version="tango" theme="prism">
+  return `<map name="welcome" version="tango" theme="prism" backgroundPattern="dots" backgroundGridColor="#9e9e9e">
     <topic central="true" text="${text('center')}" id="1">
         <eicon id="👋"/>
         <topic position="220,-120" order="0" text="${text('start')}" id="2">
@@ -105,46 +113,50 @@ export const buildWelcomeMap = (intl: IntlShape): string => {
         <topic position="220,0" order="2" text="${text('style')}" id="13">
             <eicon id="🎨"/>
             <topic position="400,-40" order="0" text="${text('colors')}" shape="rounded rectangle" bgColor="#ffe0b2" brColor="#fb8c00" fontStyle=";;#5d4037;bold;" id="14"/>
-            <topic position="400,-15" order="1" text="${text('icons')}" id="15">
-                <eicon id="😀"/><eicon id="💡"/>
+            <topic position="400,-15" order="1" text="${text('background')}" id="15"/>
+            <topic position="400,10" order="2" text="${text('icons')}" id="16">
+                <icon id="flag_blue"/><icon id="chart_pie"/><eicon id="😀"/><eicon id="💡"/>
             </topic>
-            <topic position="400,10" order="2" text="${text('note')}" id="16">
+            <topic position="400,35" order="3" text="${text('note')}" id="17">
                 <note contentType="html"><![CDATA[<p>${text('noteText')}</p><ul><li><b>${text('noteFormat')}</b></li><li>${text('noteLinks')}</li></ul>]]></note>
             </topic>
-            <topic position="400,35" order="3" text="${text('link')}" id="17">
+            <topic position="400,60" order="4" text="${text('link')}" id="18">
                 <link url="https://www.wisemapping.com" urlType="url"/>
             </topic>
+            <topic position="400,85" order="5" text="${text('image')}" imageEmoji="🌈" id="31"/>
         </topic>
-        <topic position="-220,0" order="3" text="${text('share')}" id="18">
+        <topic position="-220,0" order="3" text="${text('share')}" id="19">
             <eicon id="🤝"/>
-            <topic position="-400,-40" order="0" text="${text('invite')}" id="19">
+            <topic position="-400,-40" order="0" text="${text('invite')}" id="20">
                 <eicon id="👥"/>
             </topic>
-            <topic position="-400,-15" order="1" text="${text('anyone')}" id="20">
+            <topic position="-400,-15" order="1" text="${text('anyone')}" id="21">
                 <eicon id="🔗"/>
             </topic>
-            <topic position="-400,10" order="2" text="${text('embed')}" id="21"/>
+            <topic position="-400,10" order="2" text="${text('embed')}" id="22"/>
         </topic>
-        <topic position="220,120" order="4" text="${text('plan')}" id="22">
+        <topic position="220,120" order="4" text="${text('plan')}" boundary="dashed" boundaryText="${text('boundary')}" id="23">
             <eicon id="📋"/>
-            <topic position="400,80" order="0" text="${text('tasks')}" id="23">
+            <topic position="400,80" order="0" text="${text('tasks')}" id="24">
                 <task progress="100"/>
             </topic>
-            <topic position="400,105" order="1" text="${text('priority')}" id="24">
-                <task progress="50" priority="1"/>
+            <topic position="400,105" order="1" text="${text('priority')}" id="25">
+                <task progress="50" priority="1" due="${dueDate}"/>
             </topic>
-            <topic position="400,130" order="2" text="${text('progress')}" id="25">
+            <topic position="400,130" order="2" text="${text('progress')}" id="26">
                 <task progress="30" priority="2"/>
             </topic>
         </topic>
-        <topic position="-220,120" order="5" text="${text('files')}" id="26">
+        <topic position="-220,120" order="5" text="${text('files')}" id="27">
             <eicon id="📦"/>
-            <topic position="-400,80" order="0" text="${text('import')}" id="27"/>
-            <topic position="-400,105" order="1" text="${text('export')}" id="28"/>
-            <topic position="-400,130" order="2" text="${text('history')}" id="29">
+            <topic position="-400,80" order="0" text="${text('import')}" id="28"/>
+            <topic position="-400,105" order="1" text="${text('export')}" id="29"/>
+            <topic position="-400,130" order="2" text="${text('history')}" id="30">
                 <eicon id="🕑"/>
             </topic>
         </topic>
     </topic>
+    <relationship srcTopicId="19" destTopicId="23" lineType="3" srcCtrlPoint="60,110" destCtrlPoint="-130,20" endArrow="true" startArrow="false"/>
+    <sticky id="32" position="-270,-325" text="${text('sticky')}&#10;${text('stickyText')}"/>
 </map>`;
 };

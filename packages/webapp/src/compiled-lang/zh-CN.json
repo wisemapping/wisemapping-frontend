@@ -4394,6 +4394,18 @@
       "value": "让任何拥有链接的人查看"
     }
   ],
+  "welcome-map.background": [
+    {
+      "type": 0,
+      "value": "更改导图的背景"
+    }
+  ],
+  "welcome-map.boundary": [
+    {
+      "type": 0,
+      "value": "用边界框住一个分支"
+    }
+  ],
   "welcome-map.center": [
     {
       "type": 0,
@@ -4458,6 +4470,12 @@
     {
       "type": 0,
       "value": "图标和表情符号"
+    }
+  ],
+  "welcome-map.image": [
+    {
+      "type": 0,
+      "value": "为主题添加图像"
     }
   ],
   "welcome-map.import": [
@@ -4560,6 +4578,18 @@
     {
       "type": 0,
       "value": "从这里开始"
+    }
+  ],
+  "welcome-map.sticky": [
+    {
+      "type": 0,
+      "value": "便利贴"
+    }
+  ],
+  "welcome-map.sticky-text": [
+    {
+      "type": 0,
+      "value": "可贴在导图的任何位置"
     }
   ],
   "welcome-map.style": [
