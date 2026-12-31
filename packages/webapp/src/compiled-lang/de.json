@@ -1008,7 +1008,7 @@
   "admin.jobs.description.map-content-migration": [
     {
       "type": 0,
-      "value": "Bringt die Maps, die niemand öffnet, in den Bucket, denn geöffnete Maps wandern von selbst dorthin. Er kopiert sie, die zuletzt bearbeiteten zuerst, und die Datenbank behält ihre Kopie. Starten Sie ihn von Hand nach der Bereinigung des Verlaufs: Jeder Lauf dauert höchstens 3 Stunden und macht dort weiter, wo der letzte aufgehört hat."
+      "value": "Bringt die Maps, die niemand öffnet, in den Bucket, denn geöffnete Maps wandern von selbst dorthin. Er kopiert sie, die zuletzt bearbeiteten zuerst, und die Datenbank behält ihre Kopie. Starte ihn von Hand nach der Bereinigung des Verlaufs: Jeder Lauf dauert höchstens 3 Stunden und macht dort weiter, wo der letzte aufgehört hat."
     }
   ],
   "admin.jobs.description.map-content-reconcile": [
@@ -1020,7 +1020,7 @@
   "admin.jobs.description.map-content-release-database": [
     {
       "type": 0,
-      "value": "Gibt den Platz frei, den die Maps in der Datenbank belegen, sobald sie im Bucket sind. Für jede Map, deren Datei im Bucket genau denselben Inhalt hat, leert er die Kopie in der Datenbank. Starten Sie ihn von Hand nach dem Verschieben, und erst wenn der Bucket bleiben soll: Danach öffnen sich diese Maps nur noch aus dem Bucket."
+      "value": "Gibt den Platz frei, den die Maps in der Datenbank belegen, sobald sie im Bucket sind. Für jede Map, deren Datei im Bucket genau denselben Inhalt hat, leert er die Kopie in der Datenbank. Starte ihn von Hand nach dem Verschieben, und erst wenn der Bucket bleiben soll: Danach öffnen sich diese Maps nur noch aus dem Bucket."
     }
   ],
   "admin.jobs.description.map-content-sweep": [

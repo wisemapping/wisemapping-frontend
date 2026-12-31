@@ -311,9 +311,16 @@ const LoadedEditorPage = ({
   }, [session, model, viewToRestore]);
 
   const { isSlow, showProgress } = useLeavingProgress();
-  /** Saves the map, and frees it for the rest. It does not keep the user long. */
-  const closeMap = (): Promise<void> =>
-    showProgress(session?.close() ?? model?.flushPendingChangesOnce() ?? Promise.resolve());
+  /**
+   * Saves the map, and frees it for the rest. It does not keep the user long, and not at all when
+   * there is nothing to save: closing the connection alone can take longer than the progress waits
+   * for, which then said it was saving with nothing to save.
+   */
+  const closeMap = (): Promise<void> => {
+    const pending = session ? session.hasUnsentChanges() : (model?.hasUnsavedChanges() ?? false);
+    const leaving = session?.close() ?? model?.flushPendingChangesOnce() ?? Promise.resolve();
+    return pending ? showProgress(leaving) : Promise.resolve();
+  };
 
   // An opened again map keeps the view of the address (the outline, a slide), which the editor
   // updates on its own.
