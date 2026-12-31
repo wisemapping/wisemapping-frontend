@@ -1134,16 +1134,16 @@
     "defaultMessage": "停用不活跃账户"
   },
   "admin.jobs.name.map-content-migration": {
-    "defaultMessage": "將無人開啟的導圖移至存儲桶"
+    "defaultMessage": "将无人打开的导图移至存储桶"
   },
   "admin.jobs.name.map-content-reconcile": {
-    "defaultMessage": "檢查存儲桶中的孤立檔案"
+    "defaultMessage": "检查存储桶中的孤立文件"
   },
   "admin.jobs.name.map-content-release-database": {
-    "defaultMessage": "刪除資料庫中的副本"
+    "defaultMessage": "删除数据库中的副本"
   },
   "admin.jobs.name.map-content-sweep": {
-    "defaultMessage": "清理存儲桶中未使用的檔案"
+    "defaultMessage": "清理存储桶中未使用的文件"
   },
   "admin.jobs.name.inactive-mindmap-migration": {
     "defaultMessage": "归档不活跃的脑图"
@@ -1161,16 +1161,16 @@
     "defaultMessage": "停用多年未使用的账户。"
   },
   "admin.jobs.description.map-content-migration": {
-    "defaultMessage": "把無人開啟的導圖移入存儲桶，因為被開啟的導圖會自動遷移。它會複製這些導圖，最近編輯的優先，資料庫保留其副本。請在歷史清理之後手動執行：每次執行最長 3 小時，並從上次停止的地方繼續。"
+    "defaultMessage": "把无人打开的导图移入存储桶，因为被打开的导图会自动迁移。它会复制这些导图，最近编辑的优先，数据库保留其副本。请在历史清理之后手动运行：每次运行最长 3 小时，并从上次停止的地方继续。"
   },
   "admin.jobs.description.map-content-reconcile": {
-    "defaultMessage": "尋找因故障而留在存儲桶中的檔案，例如伺服器在儲存過程中停止：沒有任何導圖指向的檔案。預設只回報，不刪除。每月 1 日自動執行。"
+    "defaultMessage": "查找因故障而留在存储桶中的文件，例如服务器在保存过程中停止：没有任何导图指向的文件。默认只报告，不删除。每月 1 日自动运行。"
   },
   "admin.jobs.description.map-content-release-database": {
-    "defaultMessage": "導圖進入存儲桶後，釋放它們在資料庫中佔用的空間。對於存儲桶中檔案內容完全相同的每個導圖，它會清空資料庫中的副本。請在遷移之後手動執行，並且僅在確定長期使用存儲桶時執行：之後這些導圖只能從存儲桶開啟。"
+    "defaultMessage": "导图进入存储桶后，释放它们在数据库中占用的空间。对于存储桶中文件内容完全相同的每个导图，它会清空数据库中的副本。请在迁移之后手动运行，并且仅在确定长期使用存储桶时运行：之后这些导图只能从存储桶打开。"
   },
   "admin.jobs.description.map-content-sweep": {
-    "defaultMessage": "讓存儲桶中不保留無人再使用的內容，例如已刪除導圖的內容。當儲存、歷史清理或刪除取代了某個檔案時，它會在 15 分鐘後刪除該檔案。每 15 分鐘自動執行一次。"
+    "defaultMessage": "让存储桶中不保留无人再使用的内容，例如已删除导图的内容。当保存、历史清理或删除替换了某个文件时，它会在 15 分钟后删除该文件。每 15 分钟自动运行一次。"
   },
   "admin.jobs.description.inactive-mindmap-migration": {
     "defaultMessage": "将因不活跃而停用的账户的脑图移至归档。"
@@ -1188,16 +1188,16 @@
     "defaultMessage": "已停用账户：{changed}。已检查账户：{processed}。"
   },
   "admin.jobs.result.map-content-migration": {
-    "defaultMessage": "已移動內容：{changed}。已檢查導圖：{processed}。"
+    "defaultMessage": "已移动内容：{changed}。已检查导图：{processed}。"
   },
   "admin.jobs.result.map-content-reconcile": {
-    "defaultMessage": "已送去刪除：{changed}。存儲桶中的檔案：{processed}。"
+    "defaultMessage": "已送去删除：{changed}。存储桶中的文件：{processed}。"
   },
   "admin.jobs.result.map-content-release-database": {
-    "defaultMessage": "已釋放副本：{changed}。已檢查內容：{processed}。"
+    "defaultMessage": "已释放副本：{changed}。已检查内容：{processed}。"
   },
   "admin.jobs.result.map-content-sweep": {
-    "defaultMessage": "已刪除檔案：佇列中 {processed} 個中的 {changed} 個。"
+    "defaultMessage": "已删除文件：队列中 {processed} 个中的 {changed} 个。"
   },
   "admin.jobs.result.inactive-mindmap-migration": {
     "defaultMessage": "已归档脑图：{changed}。已检查账户：{processed}。"
