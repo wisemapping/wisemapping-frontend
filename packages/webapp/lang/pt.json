@@ -1197,7 +1197,7 @@
     "defaultMessage": "Cópias liberadas: {changed}. Conteúdos verificados: {processed}."
   },
   "admin.jobs.result.map-content-sweep": {
-    "defaultMessage": "Arquivos apagados: {changed}. Arquivos verificados: {processed}."
+    "defaultMessage": "Arquivos apagados: {changed} de {processed} na fila."
   },
   "admin.jobs.result.inactive-mindmap-migration": {
     "defaultMessage": "Mapas arquivados: {changed}. Contas verificadas: {processed}."

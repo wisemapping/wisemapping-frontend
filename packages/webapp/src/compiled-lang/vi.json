@@ -1241,7 +1241,7 @@
     },
     {
       "type": 0,
-      "value": ". Tệp đã kiểm tra: "
+      "value": " trên "
     },
     {
       "type": 1,
@@ -1249,7 +1249,7 @@
     },
     {
       "type": 0,
-      "value": "."
+      "value": " trong hàng đợi."
     }
   ],
   "admin.jobs.result.spam-detection": [

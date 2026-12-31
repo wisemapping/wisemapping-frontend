@@ -516,7 +516,7 @@
     "defaultMessage": "Bản sao đã giải phóng: {changed}. Nội dung đã kiểm tra: {processed}."
   },
   "admin.jobs.result.map-content-sweep": {
-    "defaultMessage": "Tệp đã xóa: {changed}. Tệp đã kiểm tra: {processed}."
+    "defaultMessage": "Tệp đã xóa: {changed} trên {processed} trong hàng đợi."
   },
   "admin.jobs.result.spam-detection": {
     "defaultMessage": "Đã đánh dấu là spam: {changed}. Số sơ đồ đã kiểm tra: {processed}."

@@ -1197,7 +1197,7 @@
     "defaultMessage": "Звільнено копій: {changed}. Перевірено вмісту: {processed}."
   },
   "admin.jobs.result.map-content-sweep": {
-    "defaultMessage": "Видалено файлів: {changed}. Перевірено файлів: {processed}."
+    "defaultMessage": "Видалено файлів: {changed} з {processed} у черзі."
   },
   "admin.jobs.result.inactive-mindmap-migration": {
     "defaultMessage": "Архівовано карт: {changed}. Перевірено акаунтів: {processed}."

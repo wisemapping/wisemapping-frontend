@@ -1197,7 +1197,7 @@
     "defaultMessage": "Copies libérées : {changed}. Contenus vérifiés : {processed}."
   },
   "admin.jobs.result.map-content-sweep": {
-    "defaultMessage": "Fichiers supprimés : {changed}. Fichiers vérifiés : {processed}."
+    "defaultMessage": "Fichiers supprimés : {changed} sur {processed} en file d’attente."
   },
   "admin.jobs.result.inactive-mindmap-migration": {
     "defaultMessage": "Cartes archivées : {changed}. Comptes vérifiés : {processed}."

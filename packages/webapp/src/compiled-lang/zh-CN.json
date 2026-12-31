@@ -1229,15 +1229,7 @@
   "admin.jobs.result.map-content-sweep": [
     {
       "type": 0,
-      "value": "已删除文件："
-    },
-    {
-      "type": 1,
-      "value": "changed"
-    },
-    {
-      "type": 0,
-      "value": "。已检查文件："
+      "value": "已删除文件：队列中 "
     },
     {
       "type": 1,
@@ -1245,7 +1237,15 @@
     },
     {
       "type": 0,
-      "value": "。"
+      "value": " 个中的 "
+    },
+    {
+      "type": 1,
+      "value": "changed"
+    },
+    {
+      "type": 0,
+      "value": " 个。"
     }
   ],
   "admin.jobs.result.spam-detection": [

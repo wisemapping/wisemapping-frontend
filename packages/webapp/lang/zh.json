@@ -1197,7 +1197,7 @@
     "defaultMessage": "已釋放副本：{changed}。已檢查內容：{processed}。"
   },
   "admin.jobs.result.map-content-sweep": {
-    "defaultMessage": "已刪除檔案：{changed}。已檢查檔案：{processed}。"
+    "defaultMessage": "已刪除檔案：佇列中 {processed} 個中的 {changed} 個。"
   },
   "admin.jobs.result.inactive-mindmap-migration": {
     "defaultMessage": "已归档脑图：{changed}。已检查账户：{processed}。"

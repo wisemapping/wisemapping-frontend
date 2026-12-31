@@ -1197,7 +1197,7 @@
     "defaultMessage": "Copias liberadas: {changed}. Contenidos revisados: {processed}."
   },
   "admin.jobs.result.map-content-sweep": {
-    "defaultMessage": "Archivos borrados: {changed}. Archivos revisados: {processed}."
+    "defaultMessage": "Archivos borrados: {changed} de {processed} en la cola."
   },
   "admin.jobs.result.inactive-mindmap-migration": {
     "defaultMessage": "Mapas archivados: {changed}. Cuentas revisadas: {processed}."

@@ -1056,7 +1056,7 @@
     "defaultMessage": "النسخ المحررة: {changed}. المحتويات المفحوصة: {processed}."
   },
   "admin.jobs.result.map-content-sweep": {
-    "defaultMessage": "الملفات المحذوفة: {changed}. الملفات المفحوصة: {processed}."
+    "defaultMessage": "الملفات المحذوفة: {changed} من {processed} في قائمة الانتظار."
   },
   "admin.jobs.result.inactive-mindmap-migration": {
     "defaultMessage": "الخرائط المؤرشفة: {changed}. الحسابات المفحوصة: {processed}."

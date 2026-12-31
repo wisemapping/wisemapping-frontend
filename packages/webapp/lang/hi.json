@@ -1197,7 +1197,7 @@
     "defaultMessage": "खाली की गई प्रतियाँ: {changed}। जाँची गई सामग्री: {processed}।"
   },
   "admin.jobs.result.map-content-sweep": {
-    "defaultMessage": "हटाई गई फ़ाइलें: {changed}। जाँची गई फ़ाइलें: {processed}।"
+    "defaultMessage": "हटाई गई फ़ाइलें: कतार की {processed} में से {changed}।"
   },
   "admin.jobs.result.inactive-mindmap-migration": {
     "defaultMessage": "संग्रहीत मैप: {changed}. जाँचे गए खाते: {processed}."
