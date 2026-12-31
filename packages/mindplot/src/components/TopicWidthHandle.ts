@@ -21,12 +21,18 @@ import type { TopicEdge } from './TopicWidthDrag';
 import { markGrabTouch } from './util/objectTouch';
 import isTouchDevice from './util/touchDevice';
 
-/** How far the handle goes into the topic, in screen pixels: a finger needs more than a mouse. */
-const INSIDE = 6;
-const INSIDE_TOUCH = 14;
+/**
+ * How wide the handle is, in screen pixels: a finger needs more than a mouse. It ends before the
+ * button that adds a topic, which starts 16 px from the topic.
+ */
+const WIDTH = 9;
+const WIDTH_TOUCH = 14;
 
-/** And out of it, short of the button that collapses the branch. */
-const OUTSIDE = 2;
+/** What is left between the handle and the topic, whose edge has the button that collapses it. */
+const GAP = 1;
+
+/** With less room than this past the edge, the handle does not go there. */
+const MIN_WIDTH = 5;
 
 const GRIP_WIDTH = 4;
 const GRIP_HEIGHT = 18;
@@ -35,7 +41,40 @@ const GRIP_HEIGHT = 18;
 const MIN_TOPIC_WIDTH = 30;
 
 /** The outer edge of a topic, in the pixels of the container. */
-export type EdgeBox = { edge: TopicEdge; x: number; top: number; width: number; height: number };
+export type EdgeBox = {
+  edge: TopicEdge;
+  x: number;
+  top: number;
+  width: number;
+  height: number;
+  /** How far the next topic is past the edge, if there is one. */
+  room: number;
+  /** Whether the button that collapses the branch is on that edge: the handle never covers it. */
+  hasButton: boolean;
+};
+
+/**
+ * Where the handle goes from left to right: past the edge, as wide as there is room for, or else on
+ * the topic. Undefined where it does not fit.
+ */
+const handleSpan = ({
+  edge,
+  x,
+  room,
+  hasButton,
+}: EdgeBox): { left: number; right: number } | undefined => {
+  const full = isTouchDevice() ? WIDTH_TOUCH : WIDTH;
+  const past = Math.min(full, room - GAP);
+  const outwards = edge === 'right' ? 1 : -1;
+  const span = (from: number, to: number) => ({
+    left: Math.min(from, to),
+    right: Math.max(from, to),
+  });
+  if (past >= MIN_WIDTH) {
+    return span(x + outwards * GAP, x + outwards * (GAP + past));
+  }
+  return hasButton ? undefined : span(x, x - outwards * full);
+};
 
 /**
  * The handle on the outer edge of the selected topic: dragging it changes the width of its text, and
@@ -119,18 +158,19 @@ class TopicWidthHandle {
   /** Places it on that edge, or hides it. */
   update(box: EdgeBox | undefined, color: string): void {
     const { style } = this._element;
-    if (!box || box.width < MIN_TOPIC_WIDTH) {
+    const span = box && box.width >= MIN_TOPIC_WIDTH ? handleSpan(box) : undefined;
+    if (!box || !span) {
       style.display = 'none';
       return;
     }
-    const inside = isTouchDevice() ? INSIDE_TOUCH : INSIDE;
-    const isRight = box.edge === 'right';
+    const { left, right } = span;
     this._edge = box.edge;
     style.display = 'flex';
-    style.justifyContent = isRight ? 'flex-end' : 'flex-start';
-    style.left = `${box.x - (isRight ? inside : OUTSIDE)}px`;
+    // The grip is at the edge, on whichever side of it the handle is.
+    style.justifyContent = left < box.x ? 'flex-end' : 'flex-start';
+    style.left = `${left}px`;
     style.top = `${box.top}px`;
-    style.width = `${inside + OUTSIDE}px`;
+    style.width = `${right - left}px`;
     style.height = `${box.height}px`;
     this._grip.style.height = `${Math.min(GRIP_HEIGHT, box.height * 0.6)}px`;
     this._grip.style.backgroundColor = color;
