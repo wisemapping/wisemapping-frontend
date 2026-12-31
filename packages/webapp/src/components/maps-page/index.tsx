@@ -18,7 +18,6 @@
 import React, { ErrorInfo, ReactElement, use, useEffect, useMemo } from 'react';
 import Toolbar from '@mui/material/Toolbar';
 import {
-  CopilotButtonWrapper,
   DesktopDrawer,
   DesktopDrawerToggle,
   HelpButtonBox,
@@ -59,12 +58,6 @@ import ShareTwoTone from '@mui/icons-material/ShareTwoTone';
 import StarTwoTone from '@mui/icons-material/StarTwoTone';
 import SmartToyTwoTone from '@mui/icons-material/SmartToyTwoTone';
 import Tooltip from '@mui/material/Tooltip';
-import Button from '@mui/material/Button';
-import Dialog from '@mui/material/Dialog';
-import DialogActions from '@mui/material/DialogActions';
-import DialogContent from '@mui/material/DialogContent';
-import DialogContentText from '@mui/material/DialogContentText';
-import DialogTitle from '@mui/material/DialogTitle';
 
 import LabelDeleteConfirm from './maps-list/label-delete-confirm';
 import DrawerNav, { ToolbarButtonInfo } from './drawer-nav';
@@ -74,15 +67,7 @@ import { SEOHead } from '../seo';
 import { readStorage, writeStorage } from '../../utils/storage';
 import { isTourPending, markTourDone, requestTours } from '../../classes/guided-tour';
 import MapsTour from './maps-tour';
-
-const CHATGPT_COPILOT_URL =
-  'https://chatgpt.com/g/g-6908d77ed7988191bb7a62f29fcf0177-mind-map-copilot';
-
-/**
- * The ChatGPT copilot is deprecated, until its replacement (an MCP integration) is out: its
- * button stays, disabled, and says why. Set to true to offer it again.
- */
-const COPILOT_AVAILABLE = false;
+import AiDialog from './ai-dialog';
 
 export type Filter = GenericFilter | LabelFilter;
 
@@ -100,7 +85,7 @@ const MapsPage = (): ReactElement => {
   const client = use(ClientContext);
   const queryClient = useQueryClient();
   const [activeDialog, setActiveDialog] = React.useState<ActionType | undefined>(undefined);
-  const [mindMapCopilotDialogOpen, setMindMapCopilotDialogOpen] = React.useState(false);
+  const [aiDialogOpen, setAiDialogOpen] = React.useState(false);
   const [labelToDelete, setLabelToDelete] = React.useState<number>();
   const [mobileDrawerOpen, setMobileDrawerOpen] = React.useState(false);
   const [desktopDrawerOpen, setDesktopDrawerOpen] = React.useState(
@@ -124,19 +109,9 @@ const MapsPage = (): ReactElement => {
     setDesktopDrawerOpen(!desktopDrawerOpen);
   };
 
-  const handleMindMapCopilotDialogOpen = () => {
-    trackMindmapListAction('ai_copilot_dialog_open', 'mindmap_list_ai');
-    setMindMapCopilotDialogOpen(true);
-  };
-
-  const handleMindMapCopilotDialogClose = () => {
-    setMindMapCopilotDialogOpen(false);
-  };
-
-  const handleMindMapCopilotDialogContinue = () => {
-    trackMindmapListAction('ai_copilot_open', 'mindmap_list_ai');
-    setMindMapCopilotDialogOpen(false);
-    window.open(CHATGPT_COPILOT_URL, '_blank', 'noopener,noreferrer');
+  const handleAiDialogOpen = () => {
+    trackMindmapListAction('ai_mcp_dialog_open', 'mindmap_list_ai');
+    setAiDialogOpen(true);
   };
   const account = useFetchAccount();
   // Undefined until the user finishes or closes the tour, or asks for it again (the help menu).
@@ -394,36 +369,25 @@ const MapsPage = (): ReactElement => {
 
             <Tooltip
               arrow={true}
-              title={
-                COPILOT_AVAILABLE
-                  ? intl.formatMessage({
-                      id: 'maps.copilot-tooltip',
-                      defaultMessage: 'Start a mindmap with ChatGPT-powered AI Copilot',
-                    })
-                  : intl.formatMessage({
-                      id: 'maps.copilot-deprecated',
-                      defaultMessage:
-                        'AI Copilot for ChatGPT has been deprecated. We are working on its replacement, an MCP integration to create maps from your AI assistant, coming soon.',
-                    })
-              }
+              title={intl.formatMessage({
+                id: 'maps.ai-tooltip',
+                defaultMessage: 'Create and edit maps from your AI assistant',
+              })}
             >
-              {/* A disabled button gets no pointer events: the tooltip listens on its wrapper. */}
-              <CopilotButtonWrapper data-testid="copilot-button">
-                <ToolbarButton
-                  color="primary"
-                  size="medium"
-                  variant="outlined"
-                  type="button"
-                  disableElevation={true}
-                  disabled={!COPILOT_AVAILABLE}
-                  startIcon={<SmartToyTwoTone />}
-                  onClick={handleMindMapCopilotDialogOpen}
-                >
-                  <span className="message">
-                    <FormattedMessage id="maps.copilot-button" defaultMessage="AI Copilot" />
-                  </span>
-                </ToolbarButton>
-              </CopilotButtonWrapper>
+              <ToolbarButton
+                color="primary"
+                size="medium"
+                variant="outlined"
+                type="button"
+                disableElevation={true}
+                startIcon={<SmartToyTwoTone />}
+                data-testid="ai-button"
+                onClick={handleAiDialogOpen}
+              >
+                <span className="message">
+                  <FormattedMessage id="maps.ai-button" defaultMessage="AI & MCP" />
+                </span>
+              </ToolbarButton>
             </Tooltip>
             <ActionDispatcher
               action={activeDialog}
@@ -431,39 +395,7 @@ const MapsPage = (): ReactElement => {
               mapsId={[]}
               fromEditor
             />
-            <Dialog
-              open={mindMapCopilotDialogOpen}
-              onClose={handleMindMapCopilotDialogClose}
-              aria-labelledby="mindmap-copilot-dialog-title"
-              aria-describedby="mindmap-copilot-dialog-description"
-            >
-              <DialogTitle id="mindmap-copilot-dialog-title">
-                <FormattedMessage
-                  id="maps.copilot-dialog.title"
-                  defaultMessage="ChatGPT-powered Mindmap Copilot"
-                />
-              </DialogTitle>
-              <DialogContent>
-                <DialogContentText id="mindmap-copilot-dialog-description">
-                  <FormattedMessage
-                    id="maps.copilot-dialog.description"
-                    defaultMessage="ChatGPT-powered AI Copilot is a brainstorming assistant that turns your prompts into structured mind maps. We'll open it in a new tab so you can expand ideas, generate topics, and bring the best ones back to WiseMapping."
-                  />
-                </DialogContentText>
-              </DialogContent>
-              <DialogActions sx={{ justifyContent: 'center', pb: 3 }}>
-                <Button
-                  onClick={handleMindMapCopilotDialogContinue}
-                  variant="contained"
-                  color="primary"
-                >
-                  <FormattedMessage
-                    id="maps.copilot-dialog.continue"
-                    defaultMessage="Open Copilot"
-                  />
-                </Button>
-              </DialogActions>
-            </Dialog>
+            {aiDialogOpen && <AiDialog onClose={() => setAiDialogOpen(false)} />}
 
             <RightButtonGroup>
               <ThemeToggleButton />

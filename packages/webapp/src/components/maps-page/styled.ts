@@ -179,17 +179,12 @@ export const DesktopDrawerToggle = styled(IconButton)(({ theme }) => ({
   position: 'relative',
 }));
 
-/** New map, Import and AI Copilot: icon-only on phones. */
+/** New map, Import and AI & MCP: icon-only on phones. */
 export const ToolbarButton = styled(Button)(({ theme }) => ({
   marginRight: 10,
   minWidth: '130px',
   [theme.breakpoints.down('sm')]: mobileAppbarButton,
 }));
-
-/** Wraps the AI Copilot button, so that its tooltip still shows while it is disabled. */
-export const CopilotButtonWrapper = styled('span')({
-  display: 'inline-flex',
-});
 
 /** The theme, language and account menus, at the right of the toolbar. */
 export const RightButtonGroup = styled('div')(({ theme }) => ({

@@ -75,6 +75,7 @@ jest.mock('../../../../src/contexts/ThemeContext', () => ({
 }));
 
 import MapsPage from '../../../../src/components/maps-page';
+import { aiPageUrl } from '../../../../src/components/maps-page/ai-dialog';
 import { Label } from '../../../../src/classes/client';
 import { renderWithWrapper } from '../providers';
 import { defined } from '../../defined';
@@ -162,20 +163,27 @@ describe('MapsPage', () => {
     expect(screen.getByTestId('dispatcher').textContent).toContain('import');
   });
 
-  test('the AI Copilot is disabled, and says it was deprecated', async () => {
+  test('the AI button explains it first, and then opens the page of the site', () => {
     const openSpy = jest.spyOn(window, 'open').mockImplementation(() => null);
     renderPage();
 
-    const button = screen.getByRole('button', { name: 'AI Copilot' });
-    expect(button).toHaveProperty('disabled', true);
-    fireEvent.click(button);
-    expect(screen.queryByRole('dialog')).toBeNull();
+    fireEvent.click(screen.getByTestId('ai-button'));
+    const dialog = screen.getByRole('dialog');
+    expect(dialog.textContent).toContain('Work on your maps from your AI assistant');
     expect(openSpy).not.toHaveBeenCalled();
 
-    // The reason shows on hover, though the button is disabled.
-    fireEvent.mouseOver(screen.getByTestId('copilot-button'));
-    expect(await screen.findByText(/AI Copilot for ChatGPT has been deprecated/)).toBeTruthy();
-    expect(screen.getByRole('tooltip').textContent).toContain('MCP integration');
+    fireEvent.click(within(dialog).getByRole('button', { name: 'See how to connect it' }));
+    expect(openSpy).toHaveBeenCalledWith(
+      'https://www.wisemapping.com/mcp',
+      '_blank',
+      'noopener,noreferrer',
+    );
+  });
+
+  test('the page of the site opens in the language of the user, when it has it', () => {
+    expect(aiPageUrl('es')).toBe('https://www.wisemapping.com/es/mcp');
+    expect(aiPageUrl('zh-CN')).toBe('https://www.wisemapping.com/zh/mcp');
+    expect(aiPageUrl('ru')).toBe('https://www.wisemapping.com/mcp');
   });
 
   test('the desktop drawer toggle remembers its state', () => {

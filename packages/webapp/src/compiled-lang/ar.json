@@ -3709,6 +3709,54 @@
       "value": "total"
     }
   ],
+  "maps.ai-button": [
+    {
+      "type": 0,
+      "value": "الذكاء الاصطناعي وMCP"
+    }
+  ],
+  "maps.ai-dialog.access": [
+    {
+      "type": 0,
+      "value": "القرار لك: أنت تختار المساعد، ولا يمكنه استخدام خرائطك إلا بعد أن تسجّل الدخول وتسمح له بذلك."
+    }
+  ],
+  "maps.ai-dialog.continue": [
+    {
+      "type": 0,
+      "value": "اعرف كيفية ربطه"
+    }
+  ],
+  "maps.ai-dialog.create": [
+    {
+      "type": 0,
+      "value": "اطلب خريطة بكلماتك، انطلاقًا من فكرة أو مستند أو محادثة. تُنشأ الخريطة في حسابك، ثم تتابع العمل عليها في المحرر."
+    }
+  ],
+  "maps.ai-dialog.description": [
+    {
+      "type": 0,
+      "value": "اربط Claude أو ChatGPT أو أي مساعد يدعم MCP، وهو معيار مفتوح يتيح للمساعدين العمل مع التطبيقات الأخرى."
+    }
+  ],
+  "maps.ai-dialog.title": [
+    {
+      "type": 0,
+      "value": "اعمل على خرائطك من مساعد الذكاء الاصطناعي"
+    }
+  ],
+  "maps.ai-dialog.update": [
+    {
+      "type": 0,
+      "value": "يمكن لمساعدك أيضًا العثور على خرائطك الحالية والإجابة عن الأسئلة حولها وتحديثها."
+    }
+  ],
+  "maps.ai-tooltip": [
+    {
+      "type": 0,
+      "value": "أنشئ الخرائط وعدّلها من مساعد الذكاء الاصطناعي"
+    }
+  ],
   "maps.auth-required-default-message": [
     {
       "type": 0,
@@ -3737,42 +3785,6 @@
     {
       "type": 0,
       "value": "اختر ملفًا"
-    }
-  ],
-  "maps.copilot-button": [
-    {
-      "type": 0,
-      "value": "مساعد الذكاء الاصطناعي"
-    }
-  ],
-  "maps.copilot-deprecated": [
-    {
-      "type": 0,
-      "value": "تم إيقاف المساعد الذكي (AI Copilot) لـ ChatGPT. نعمل على بديل له، وهو تكامل MCP لإنشاء الخرائط من مساعدك الذكي، وسيتوفر قريبًا."
-    }
-  ],
-  "maps.copilot-dialog.continue": [
-    {
-      "type": 0,
-      "value": "فتح المساعد"
-    }
-  ],
-  "maps.copilot-dialog.description": [
-    {
-      "type": 0,
-      "value": "مساعد الذكاء الاصطناعي المدعوم بـ ChatGPT هو مساعد للعصف الذهني يحوّل أفكارك إلى خرائط ذهنية منظمة. سنفتحه في علامة تبويب جديدة لتتمكن من توسيع الأفكار وإنشاء المواضيع وإعادة أفضلها إلى WiseMapping."
-    }
-  ],
-  "maps.copilot-dialog.title": [
-    {
-      "type": 0,
-      "value": "مساعد الخرائط الذهنية المدعوم بـ ChatGPT"
-    }
-  ],
-  "maps.copilot-tooltip": [
-    {
-      "type": 0,
-      "value": "ابدأ خريطة ذهنية بمساعد الذكاء الاصطناعي المدعوم بـ ChatGPT"
     }
   ],
   "maps.create-tooltip": [

@@ -377,23 +377,29 @@
   "maps.choose-file": {
     "defaultMessage": "Выберите файл"
   },
-  "maps.copilot-button": {
-    "defaultMessage": "ИИ Копилот"
+  "maps.ai-button": {
+    "defaultMessage": "ИИ и MCP"
   },
-  "maps.copilot-deprecated": {
-    "defaultMessage": "ИИ-копилот для ChatGPT больше не поддерживается. Мы работаем над его заменой — интеграцией MCP для создания карт из вашего ИИ-ассистента. Она скоро появится."
+  "maps.ai-tooltip": {
+    "defaultMessage": "Создавайте и редактируйте карты через ИИ-ассистента"
   },
-  "maps.copilot-tooltip": {
-    "defaultMessage": "Запустить майнд-карту с ИИ Копилотом"
+  "maps.ai-dialog.title": {
+    "defaultMessage": "Работайте с картами через ИИ-ассистента"
   },
-  "maps.copilot-dialog.title": {
-    "defaultMessage": "Копилот майнд-карт на базе ChatGPT"
+  "maps.ai-dialog.description": {
+    "defaultMessage": "Подключите Claude, ChatGPT или любой ассистент с поддержкой MCP — открытого стандарта, который позволяет ассистентам работать с другими приложениями."
   },
-  "maps.copilot-dialog.description": {
-    "defaultMessage": "ИИ Копилот — это помощник для мозгового штурма на базе ChatGPT, который превращает ваши запросы в структурированные майнд-карты. Мы откроем его в новой вкладке, чтобы вы могли развивать идеи, генерировать темы и вернуть лучшее в WiseMapping."
+  "maps.ai-dialog.create": {
+    "defaultMessage": "Попросите карту своими словами: по идее, документу или беседе. Она появится в вашем аккаунте, и вы продолжите в редакторе."
   },
-  "maps.copilot-dialog.continue": {
-    "defaultMessage": "Открыть Копилот"
+  "maps.ai-dialog.update": {
+    "defaultMessage": "Ассистент также может находить ваши карты, отвечать на вопросы о них и обновлять их."
+  },
+  "maps.ai-dialog.access": {
+    "defaultMessage": "Решаете вы: вы выбираете ассистента, и он получит доступ к картам только после того, как вы войдёте и разрешите это."
+  },
+  "maps.ai-dialog.continue": {
+    "defaultMessage": "Как подключить"
   },
   "maps.create-tooltip": {
     "defaultMessage": "Создать новую майнд-карту"

@@ -3577,6 +3577,54 @@
       "value": "total"
     }
   ],
+  "maps.ai-button": [
+    {
+      "type": 0,
+      "value": "AI & MCP"
+    }
+  ],
+  "maps.ai-dialog.access": [
+    {
+      "type": 0,
+      "value": "It is up to you: you choose the assistant, and it can use your maps only after you sign in and allow it."
+    }
+  ],
+  "maps.ai-dialog.continue": [
+    {
+      "type": 0,
+      "value": "See how to connect it"
+    }
+  ],
+  "maps.ai-dialog.create": [
+    {
+      "type": 0,
+      "value": "Ask for a map in your own words, from an idea, a document or a conversation. It is created in your account, and you carry on in the editor."
+    }
+  ],
+  "maps.ai-dialog.description": [
+    {
+      "type": 0,
+      "value": "Connect Claude, ChatGPT or any assistant that supports MCP, an open standard that lets assistants work with other apps."
+    }
+  ],
+  "maps.ai-dialog.title": [
+    {
+      "type": 0,
+      "value": "Work on your maps from your AI assistant"
+    }
+  ],
+  "maps.ai-dialog.update": [
+    {
+      "type": 0,
+      "value": "Your assistant can also find the maps you have, answer questions about them and update them."
+    }
+  ],
+  "maps.ai-tooltip": [
+    {
+      "type": 0,
+      "value": "Create and edit maps from your AI assistant"
+    }
+  ],
   "maps.auth-required-default-message": [
     {
       "type": 0,
@@ -3605,42 +3653,6 @@
     {
       "type": 0,
       "value": "Choose a file"
-    }
-  ],
-  "maps.copilot-button": [
-    {
-      "type": 0,
-      "value": "AI Copilot"
-    }
-  ],
-  "maps.copilot-deprecated": [
-    {
-      "type": 0,
-      "value": "AI Copilot for ChatGPT has been deprecated. We are working on its replacement, an MCP integration to create maps from your AI assistant, coming soon."
-    }
-  ],
-  "maps.copilot-dialog.continue": [
-    {
-      "type": 0,
-      "value": "Open Copilot"
-    }
-  ],
-  "maps.copilot-dialog.description": [
-    {
-      "type": 0,
-      "value": "ChatGPT-powered AI Copilot is a brainstorming assistant that turns your prompts into structured mind maps. We'll open it in a new tab so you can expand ideas, generate topics, and bring the best ones back to WiseMapping."
-    }
-  ],
-  "maps.copilot-dialog.title": [
-    {
-      "type": 0,
-      "value": "ChatGPT-powered Mindmap Copilot"
-    }
-  ],
-  "maps.copilot-tooltip": [
-    {
-      "type": 0,
-      "value": "Start a mindmap with ChatGPT-powered AI Copilot"
     }
   ],
   "maps.create-tooltip": [

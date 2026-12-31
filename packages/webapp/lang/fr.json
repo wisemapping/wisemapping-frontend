@@ -380,23 +380,29 @@
   "maps.choose-file": {
     "defaultMessage": "Choisissez un fichier"
   },
-  "maps.copilot-button": {
-    "defaultMessage": "Copilote IA"
+  "maps.ai-button": {
+    "defaultMessage": "IA et MCP"
   },
-  "maps.copilot-deprecated": {
-    "defaultMessage": "Le Copilote IA pour ChatGPT est obsolète. Nous travaillons à son remplacement, une intégration MCP pour créer des cartes depuis votre assistant IA, bientôt disponible."
+  "maps.ai-tooltip": {
+    "defaultMessage": "Créez et modifiez des cartes depuis votre assistant IA"
   },
-  "maps.copilot-tooltip": {
-    "defaultMessage": "Lancer une carte mentale avec le Copilote IA"
+  "maps.ai-dialog.title": {
+    "defaultMessage": "Travaillez sur vos cartes depuis votre assistant IA"
   },
-  "maps.copilot-dialog.title": {
-    "defaultMessage": "Copilote de cartes mentales propulsé par ChatGPT"
+  "maps.ai-dialog.description": {
+    "defaultMessage": "Connectez Claude, ChatGPT ou tout assistant compatible avec MCP, un standard ouvert qui permet aux assistants de travailler avec d’autres applications."
   },
-  "maps.copilot-dialog.description": {
-    "defaultMessage": "Le Copilote IA propulsé par ChatGPT est un assistant de brainstorming qui transforme vos requêtes en cartes mentales structurées. Nous l'ouvrirons dans un nouvel onglet pour que vous puissiez développer vos idées, générer des sujets et rapporter le meilleur dans WiseMapping."
+  "maps.ai-dialog.create": {
+    "defaultMessage": "Demandez une carte avec vos mots, à partir d’une idée, d’un document ou d’une conversation. Elle est créée dans votre compte, et vous continuez dans l’éditeur."
   },
-  "maps.copilot-dialog.continue": {
-    "defaultMessage": "Ouvrir le Copilote"
+  "maps.ai-dialog.update": {
+    "defaultMessage": "Votre assistant peut aussi trouver vos cartes existantes, répondre à des questions à leur sujet et les mettre à jour."
+  },
+  "maps.ai-dialog.access": {
+    "defaultMessage": "C’est vous qui décidez : vous choisissez l’assistant, et il ne peut utiliser vos cartes qu’après votre connexion et votre autorisation."
+  },
+  "maps.ai-dialog.continue": {
+    "defaultMessage": "Voir comment le connecter"
   },
   "maps.create-tooltip": {
     "defaultMessage": "Créer une nouvelle carte mentale"

@@ -428,23 +428,29 @@
   "maps.choose-file": {
     "defaultMessage": "Scegli un file"
   },
-  "maps.copilot-button": {
-    "defaultMessage": "Copilot IA"
+  "maps.ai-button": {
+    "defaultMessage": "IA e MCP"
   },
-  "maps.copilot-deprecated": {
-    "defaultMessage": "Il Copilota IA per ChatGPT è stato dismesso. Stiamo lavorando al suo sostituto, un'integrazione MCP per creare mappe dal tuo assistente IA, in arrivo a breve."
+  "maps.ai-tooltip": {
+    "defaultMessage": "Crea e modifica mappe dal tuo assistente IA"
   },
-  "maps.copilot-tooltip": {
-    "defaultMessage": "Avvia una mappa mentale con Copilot IA"
+  "maps.ai-dialog.title": {
+    "defaultMessage": "Lavora sulle tue mappe dal tuo assistente IA"
   },
-  "maps.copilot-dialog.title": {
-    "defaultMessage": "Copilot per mappe mentali con tecnologia ChatGPT"
+  "maps.ai-dialog.description": {
+    "defaultMessage": "Collega Claude, ChatGPT o qualsiasi assistente compatibile con MCP, uno standard aperto che permette agli assistenti di lavorare con altre app."
   },
-  "maps.copilot-dialog.description": {
-    "defaultMessage": "Il Copilot IA è un assistente di brainstorming basato su ChatGPT che trasforma i tuoi prompt in mappe mentali strutturate. Lo apriremo in una nuova scheda così potrai ampliare le idee, generare argomenti e riportare il meglio in WiseMapping."
+  "maps.ai-dialog.create": {
+    "defaultMessage": "Chiedi una mappa con parole tue, partendo da un’idea, un documento o una conversazione. Viene creata nel tuo account, e tu continui nell’editor."
   },
-  "maps.copilot-dialog.continue": {
-    "defaultMessage": "Apri Copilot"
+  "maps.ai-dialog.update": {
+    "defaultMessage": "Il tuo assistente può anche trovare le mappe che hai già, rispondere a domande su di esse e aggiornarle."
+  },
+  "maps.ai-dialog.access": {
+    "defaultMessage": "Decidi tu: scegli l’assistente, che può usare le tue mappe solo dopo che hai effettuato l’accesso e lo hai autorizzato."
+  },
+  "maps.ai-dialog.continue": {
+    "defaultMessage": "Scopri come collegarlo"
   },
   "maps.create-tooltip": {
     "defaultMessage": "Crea una nuova mappa mentale"

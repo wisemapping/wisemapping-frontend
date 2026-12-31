@@ -1550,23 +1550,29 @@
   "maps.choose-file": {
     "defaultMessage": "Chọn tệp"
   },
-  "maps.copilot-button": {
-    "defaultMessage": "Trợ lý AI Copilot"
+  "maps.ai-button": {
+    "defaultMessage": "AI và MCP"
   },
-  "maps.copilot-deprecated": {
-    "defaultMessage": "AI Copilot cho ChatGPT đã ngừng hoạt động. Chúng tôi đang phát triển công cụ thay thế: một tích hợp MCP để tạo sơ đồ từ trợ lý AI của bạn, sắp ra mắt."
+  "maps.ai-tooltip": {
+    "defaultMessage": "Tạo và chỉnh sửa sơ đồ từ trợ lý AI của bạn"
   },
-  "maps.copilot-dialog.continue": {
-    "defaultMessage": "Mở Copilot"
+  "maps.ai-dialog.title": {
+    "defaultMessage": "Làm việc với sơ đồ từ trợ lý AI của bạn"
   },
-  "maps.copilot-dialog.description": {
-    "defaultMessage": "AI Copilot dùng ChatGPT là trợ lý động não giúp biến yêu cầu của bạn thành sơ đồ tư duy có cấu trúc. Chúng tôi sẽ mở nó trong thẻ mới để bạn mở rộng ý tưởng, tạo chủ đề và đưa những ý hay nhất trở lại WiseMapping."
+  "maps.ai-dialog.description": {
+    "defaultMessage": "Kết nối Claude, ChatGPT hoặc bất kỳ trợ lý nào hỗ trợ MCP, một tiêu chuẩn mở cho phép trợ lý làm việc với các ứng dụng khác."
   },
-  "maps.copilot-dialog.title": {
-    "defaultMessage": "Copilot sơ đồ tư duy dùng ChatGPT"
+  "maps.ai-dialog.create": {
+    "defaultMessage": "Yêu cầu một sơ đồ bằng lời của bạn, từ một ý tưởng, tài liệu hoặc cuộc trò chuyện. Sơ đồ được tạo trong tài khoản của bạn, và bạn tiếp tục trong trình chỉnh sửa."
   },
-  "maps.copilot-tooltip": {
-    "defaultMessage": "Bắt đầu một sơ đồ tư duy với AI Copilot dùng ChatGPT"
+  "maps.ai-dialog.update": {
+    "defaultMessage": "Trợ lý cũng có thể tìm các sơ đồ bạn đã có, trả lời câu hỏi về chúng và cập nhật chúng."
+  },
+  "maps.ai-dialog.access": {
+    "defaultMessage": "Bạn quyết định: bạn chọn trợ lý, và trợ lý chỉ có thể dùng sơ đồ của bạn sau khi bạn đăng nhập và cho phép."
+  },
+  "maps.ai-dialog.continue": {
+    "defaultMessage": "Xem cách kết nối"
   },
   "maps.create-tooltip": {
     "defaultMessage": "Tạo sơ đồ tư duy mới"

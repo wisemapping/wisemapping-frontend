@@ -410,23 +410,29 @@
   "maps.choose-file": {
     "defaultMessage": "Escoge un archivo"
   },
-  "maps.copilot-button": {
-    "defaultMessage": "Copiloto IA"
+  "maps.ai-button": {
+    "defaultMessage": "IA y MCP"
   },
-  "maps.copilot-deprecated": {
-    "defaultMessage": "El Copiloto IA para ChatGPT ha sido discontinuado. Estamos trabajando en su reemplazo, una integración MCP para crear mapas desde tu asistente de IA, que llegará pronto."
+  "maps.ai-tooltip": {
+    "defaultMessage": "Crea y edita mapas desde tu asistente de IA"
   },
-  "maps.copilot-tooltip": {
-    "defaultMessage": "Inicia un mapa mental con el Copiloto IA"
+  "maps.ai-dialog.title": {
+    "defaultMessage": "Trabaja en tus mapas desde tu asistente de IA"
   },
-  "maps.copilot-dialog.title": {
-    "defaultMessage": "Copiloto de mapas mentales impulsado por ChatGPT"
+  "maps.ai-dialog.description": {
+    "defaultMessage": "Conecta Claude, ChatGPT o cualquier asistente compatible con MCP, un estándar abierto que permite a los asistentes trabajar con otras aplicaciones."
   },
-  "maps.copilot-dialog.description": {
-    "defaultMessage": "El Copiloto IA es un asistente de lluvia de ideas impulsado por ChatGPT que convierte tus indicaciones en mapas mentales estructurados. Lo abriremos en una nueva pestaña para que amplíes ideas, generes temas y traigas lo mejor de regreso a WiseMapping."
+  "maps.ai-dialog.create": {
+    "defaultMessage": "Pide un mapa con tus palabras, a partir de una idea, un documento o una conversación. Se crea en tu cuenta, y tú sigues en el editor."
   },
-  "maps.copilot-dialog.continue": {
-    "defaultMessage": "Abrir Copiloto"
+  "maps.ai-dialog.update": {
+    "defaultMessage": "Tu asistente también puede encontrar los mapas que ya tienes, responder preguntas sobre ellos y actualizarlos."
+  },
+  "maps.ai-dialog.access": {
+    "defaultMessage": "Tú decides: eliges el asistente, y solo puede usar tus mapas después de que inicies sesión y lo permitas."
+  },
+  "maps.ai-dialog.continue": {
+    "defaultMessage": "Ver cómo conectarlo"
   },
   "maps.create-tooltip": {
     "defaultMessage": "Crear un nuevo mapa mental"

@@ -3581,6 +3581,54 @@
       "value": "total"
     }
   ],
+  "maps.ai-button": [
+    {
+      "type": 0,
+      "value": "IA e MCP"
+    }
+  ],
+  "maps.ai-dialog.access": [
+    {
+      "type": 0,
+      "value": "Decidi tu: scegli l’assistente, che può usare le tue mappe solo dopo che hai effettuato l’accesso e lo hai autorizzato."
+    }
+  ],
+  "maps.ai-dialog.continue": [
+    {
+      "type": 0,
+      "value": "Scopri come collegarlo"
+    }
+  ],
+  "maps.ai-dialog.create": [
+    {
+      "type": 0,
+      "value": "Chiedi una mappa con parole tue, partendo da un’idea, un documento o una conversazione. Viene creata nel tuo account, e tu continui nell’editor."
+    }
+  ],
+  "maps.ai-dialog.description": [
+    {
+      "type": 0,
+      "value": "Collega Claude, ChatGPT o qualsiasi assistente compatibile con MCP, uno standard aperto che permette agli assistenti di lavorare con altre app."
+    }
+  ],
+  "maps.ai-dialog.title": [
+    {
+      "type": 0,
+      "value": "Lavora sulle tue mappe dal tuo assistente IA"
+    }
+  ],
+  "maps.ai-dialog.update": [
+    {
+      "type": 0,
+      "value": "Il tuo assistente può anche trovare le mappe che hai già, rispondere a domande su di esse e aggiornarle."
+    }
+  ],
+  "maps.ai-tooltip": [
+    {
+      "type": 0,
+      "value": "Crea e modifica mappe dal tuo assistente IA"
+    }
+  ],
   "maps.auth-required-default-message": [
     {
       "type": 0,
@@ -3609,42 +3657,6 @@
     {
       "type": 0,
       "value": "Scegli un file"
-    }
-  ],
-  "maps.copilot-button": [
-    {
-      "type": 0,
-      "value": "Copilot IA"
-    }
-  ],
-  "maps.copilot-deprecated": [
-    {
-      "type": 0,
-      "value": "Il Copilota IA per ChatGPT è stato dismesso. Stiamo lavorando al suo sostituto, un'integrazione MCP per creare mappe dal tuo assistente IA, in arrivo a breve."
-    }
-  ],
-  "maps.copilot-dialog.continue": [
-    {
-      "type": 0,
-      "value": "Apri Copilot"
-    }
-  ],
-  "maps.copilot-dialog.description": [
-    {
-      "type": 0,
-      "value": "Il Copilot IA è un assistente di brainstorming basato su ChatGPT che trasforma i tuoi prompt in mappe mentali strutturate. Lo apriremo in una nuova scheda così potrai ampliare le idee, generare argomenti e riportare il meglio in WiseMapping."
-    }
-  ],
-  "maps.copilot-dialog.title": [
-    {
-      "type": 0,
-      "value": "Copilot per mappe mentali con tecnologia ChatGPT"
-    }
-  ],
-  "maps.copilot-tooltip": [
-    {
-      "type": 0,
-      "value": "Avvia una mappa mentale con Copilot IA"
     }
   ],
   "maps.create-tooltip": [

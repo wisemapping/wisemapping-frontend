@@ -428,23 +428,29 @@
   "maps.choose-file": {
     "defaultMessage": "选择文件"
   },
-  "maps.copilot-button": {
-    "defaultMessage": "AI 副驾驶"
+  "maps.ai-button": {
+    "defaultMessage": "AI 与 MCP"
   },
-  "maps.copilot-deprecated": {
-    "defaultMessage": "ChatGPT 的 AI 助手已停用。我们正在开发它的替代方案：一个 MCP 集成，让你从 AI 助手创建思维导图，即将推出。"
+  "maps.ai-tooltip": {
+    "defaultMessage": "通过 AI 助手创建和编辑导图"
   },
-  "maps.copilot-tooltip": {
-    "defaultMessage": "用 AI 副驾驶开启新的思维导图"
+  "maps.ai-dialog.title": {
+    "defaultMessage": "通过 AI 助手处理你的导图"
   },
-  "maps.copilot-dialog.title": {
-    "defaultMessage": "ChatGPT 驱动的思维导图副驾驶"
+  "maps.ai-dialog.description": {
+    "defaultMessage": "连接 Claude、ChatGPT 或任何支持 MCP 的助手。MCP 是一项开放标准，让助手能够与其他应用协作。"
   },
-  "maps.copilot-dialog.description": {
-    "defaultMessage": "AI 副驾驶是由 ChatGPT 驱动的头脑风暴助手，可将您的提示转换成结构化的思维导图。我们会在新标签页中打开它，方便您扩展想法、生成主题，并把最好的成果带回 WiseMapping。"
+  "maps.ai-dialog.create": {
+    "defaultMessage": "用自己的话，根据一个想法、一份文档或一段对话提出需求。导图会创建在你的账户中，你再到编辑器里继续完善。"
   },
-  "maps.copilot-dialog.continue": {
-    "defaultMessage": "打开副驾驶"
+  "maps.ai-dialog.update": {
+    "defaultMessage": "助手还可以查找你已有的导图、回答相关问题并进行更新。"
+  },
+  "maps.ai-dialog.access": {
+    "defaultMessage": "由你决定：助手由你选择，并且只有在你登录并授权后，它才能使用你的导图。"
+  },
+  "maps.ai-dialog.continue": {
+    "defaultMessage": "查看连接方法"
   },
   "maps.create-tooltip": {
     "defaultMessage": "创建新的思维导图"
