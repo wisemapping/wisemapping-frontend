@@ -4358,6 +4358,18 @@
       "value": "リンクを知っている全員に閲覧を許可"
     }
   ],
+  "welcome-map.background": [
+    {
+      "type": 0,
+      "value": "マップの背景を変える"
+    }
+  ],
+  "welcome-map.boundary": [
+    {
+      "type": 0,
+      "value": "ブランチを境界線で囲む"
+    }
+  ],
   "welcome-map.center": [
     {
       "type": 0,
@@ -4422,6 +4434,12 @@
     {
       "type": 0,
       "value": "アイコンと絵文字"
+    }
+  ],
+  "welcome-map.image": [
+    {
+      "type": 0,
+      "value": "トピックに画像を追加"
     }
   ],
   "welcome-map.import": [
@@ -4524,6 +4542,18 @@
     {
       "type": 0,
       "value": "ここから始めましょう"
+    }
+  ],
+  "welcome-map.sticky": [
+    {
+      "type": 0,
+      "value": "付箋"
+    }
+  ],
+  "welcome-map.sticky-text": [
+    {
+      "type": 0,
+      "value": "マップのどこにでも貼れます"
     }
   ],
   "welcome-map.style": [

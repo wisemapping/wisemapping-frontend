@@ -4521,6 +4521,18 @@
       "value": "Откройте просмотр всем, у кого есть ссылка"
     }
   ],
+  "welcome-map.background": [
+    {
+      "type": 0,
+      "value": "Меняйте фон карты"
+    }
+  ],
+  "welcome-map.boundary": [
+    {
+      "type": 0,
+      "value": "Обведите ветвь контуром"
+    }
+  ],
   "welcome-map.center": [
     {
       "type": 0,
@@ -4585,6 +4597,12 @@
     {
       "type": 0,
       "value": "Значки и эмодзи"
+    }
+  ],
+  "welcome-map.image": [
+    {
+      "type": 0,
+      "value": "Добавляйте изображения к темам"
     }
   ],
   "welcome-map.import": [
@@ -4687,6 +4705,18 @@
     {
       "type": 0,
       "value": "Начните здесь"
+    }
+  ],
+  "welcome-map.sticky": [
+    {
+      "type": 0,
+      "value": "Стикеры"
+    }
+  ],
+  "welcome-map.sticky-text": [
+    {
+      "type": 0,
+      "value": "Размещайте их в любом месте карты"
     }
   ],
   "welcome-map.style": [

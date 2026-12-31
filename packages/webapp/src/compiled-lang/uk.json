@@ -4521,6 +4521,18 @@
       "value": "Відкрийте перегляд усім, хто має посилання"
     }
   ],
+  "welcome-map.background": [
+    {
+      "type": 0,
+      "value": "Змінюйте тло карти"
+    }
+  ],
+  "welcome-map.boundary": [
+    {
+      "type": 0,
+      "value": "Обведіть гілку контуром"
+    }
+  ],
   "welcome-map.center": [
     {
       "type": 0,
@@ -4585,6 +4597,12 @@
     {
       "type": 0,
       "value": "Значки та емодзі"
+    }
+  ],
+  "welcome-map.image": [
+    {
+      "type": 0,
+      "value": "Додавайте зображення до тем"
     }
   ],
   "welcome-map.import": [
@@ -4687,6 +4705,18 @@
     {
       "type": 0,
       "value": "Почніть тут"
+    }
+  ],
+  "welcome-map.sticky": [
+    {
+      "type": 0,
+      "value": "Стікери"
+    }
+  ],
+  "welcome-map.sticky-text": [
+    {
+      "type": 0,
+      "value": "Розміщуйте їх будь-де на карті"
     }
   ],
   "welcome-map.style": [

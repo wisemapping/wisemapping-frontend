@@ -1922,6 +1922,9 @@
   "welcome-map.colors": {
     "defaultMessage": "السمات والألوان والأشكال"
   },
+  "welcome-map.background": {
+    "defaultMessage": "غيّر خلفية الخريطة"
+  },
   "welcome-map.icons": {
     "defaultMessage": "الأيقونات والرموز التعبيرية"
   },
@@ -1939,6 +1942,18 @@
   },
   "welcome-map.link": {
     "defaultMessage": "اربط صفحات الويب والخرائط الأخرى"
+  },
+  "welcome-map.image": {
+    "defaultMessage": "أضف صورًا إلى المواضيع"
+  },
+  "welcome-map.boundary": {
+    "defaultMessage": "ضع إطارًا حول فرع"
+  },
+  "welcome-map.sticky": {
+    "defaultMessage": "ملاحظات لاصقة"
+  },
+  "welcome-map.sticky-text": {
+    "defaultMessage": "ضعها في أي مكان على الخريطة"
   },
   "welcome-map.plan": {
     "defaultMessage": "خطط لعملك"
