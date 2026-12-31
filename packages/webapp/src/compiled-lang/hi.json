@@ -4415,6 +4415,12 @@
       "value": "लिंक वाले किसी भी व्यक्ति को इसे देखने दें"
     }
   ],
+  "welcome-map.boundary": [
+    {
+      "type": 0,
+      "value": "किसी शाखा के चारों ओर सीमा बनाएँ"
+    }
+  ],
   "welcome-map.center": [
     {
       "type": 0,
@@ -4479,6 +4485,12 @@
     {
       "type": 0,
       "value": "आइकन और इमोजी"
+    }
+  ],
+  "welcome-map.image": [
+    {
+      "type": 0,
+      "value": "विषयों में छवियां जोड़ें"
     }
   ],
   "welcome-map.import": [
@@ -4581,6 +4593,18 @@
     {
       "type": 0,
       "value": "यहाँ से शुरू करें"
+    }
+  ],
+  "welcome-map.sticky": [
+    {
+      "type": 0,
+      "value": "स्टिकी नोट"
+    }
+  ],
+  "welcome-map.sticky-text": [
+    {
+      "type": 0,
+      "value": "इन्हें मैप पर कहीं भी लगाएँ"
     }
   ],
   "welcome-map.style": [

@@ -1940,6 +1940,18 @@
   "welcome-map.link": {
     "defaultMessage": "Liez des pages web et d’autres cartes"
   },
+  "welcome-map.image": {
+    "defaultMessage": "Ajoutez des images aux sujets"
+  },
+  "welcome-map.boundary": {
+    "defaultMessage": "Entourez une branche d’un contour"
+  },
+  "welcome-map.sticky": {
+    "defaultMessage": "Pense-bêtes"
+  },
+  "welcome-map.sticky-text": {
+    "defaultMessage": "Placez-les où vous voulez sur la carte"
+  },
   "welcome-map.plan": {
     "defaultMessage": "Planifiez votre travail"
   },

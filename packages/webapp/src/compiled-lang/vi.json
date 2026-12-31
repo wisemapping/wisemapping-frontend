@@ -4382,6 +4382,12 @@
       "value": "Cho phép bất kỳ ai có liên kết xem"
     }
   ],
+  "welcome-map.boundary": [
+    {
+      "type": 0,
+      "value": "Đặt đường bao quanh một nhánh"
+    }
+  ],
   "welcome-map.center": [
     {
       "type": 0,
@@ -4446,6 +4452,12 @@
     {
       "type": 0,
       "value": "Biểu tượng và biểu tượng cảm xúc"
+    }
+  ],
+  "welcome-map.image": [
+    {
+      "type": 0,
+      "value": "Thêm hình ảnh cho chủ đề"
     }
   ],
   "welcome-map.import": [
@@ -4548,6 +4560,18 @@
     {
       "type": 0,
       "value": "Bắt đầu tại đây"
+    }
+  ],
+  "welcome-map.sticky": [
+    {
+      "type": 0,
+      "value": "Giấy ghi chú"
+    }
+  ],
+  "welcome-map.sticky-text": [
+    {
+      "type": 0,
+      "value": "Đặt ở bất kỳ đâu trên sơ đồ"
     }
   ],
   "welcome-map.style": [

@@ -41,7 +41,18 @@ const parse = (xml: string): Document => new DOMParser().parseFromString(xml, 't
 const topicTexts = (xml: string): string[] =>
   [...parse(xml).querySelectorAll('topic')].map((topic) => topic.getAttribute('text') ?? '');
 
-const english = topicTexts(buildWelcomeMap(intlOf(readTexts('en'))));
+/** The texts of the topics, those of the boundaries, and each line of the sticky notes. */
+const allTexts = (xml: string): string[] => [
+  ...topicTexts(xml),
+  ...[...parse(xml).querySelectorAll('[boundaryText]')].map(
+    (topic) => topic.getAttribute('boundaryText') ?? '',
+  ),
+  ...[...parse(xml).querySelectorAll('sticky')].flatMap((note) =>
+    (note.getAttribute('text') ?? '').split('\n'),
+  ),
+];
+
+const english = allTexts(buildWelcomeMap(intlOf(readTexts('en'))));
 
 describe('buildWelcomeMap', () => {
   test.each(Object.values(Locales).map(({ code }) => code))(
@@ -50,7 +61,7 @@ describe('buildWelcomeMap', () => {
       const xml = buildWelcomeMap(intlOf(readTexts(code)));
 
       expect(parse(xml).querySelector('parsererror')).toBeNull();
-      const texts = topicTexts(xml);
+      const texts = allTexts(xml);
       expect(texts).toHaveLength(english.length);
       expect(texts).not.toContain('');
       // Translated, all of it.
@@ -60,9 +71,23 @@ describe('buildWelcomeMap', () => {
 
   test('gives every topic an id of its own', () => {
     const xml = buildWelcomeMap(intlOf(readTexts('en')));
-    const ids = [...parse(xml).querySelectorAll('topic')].map(({ id }) => id);
+    const ids = [...parse(xml).querySelectorAll('topic, sticky')].map(({ id }) => id);
 
     expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  test('has an example of an image, of a boundary and of a sticky note', () => {
+    const map = parse(buildWelcomeMap(intlOf(readTexts('en'))));
+
+    expect(map.querySelector('topic[imageEmoji]')?.getAttribute('text')).toBe(
+      'Add images to topics',
+    );
+    expect(map.querySelector('topic[boundary]')?.getAttribute('boundaryText')).toBe(
+      'Put a boundary around a branch',
+    );
+    expect(map.querySelector('sticky')?.getAttribute('text')).toBe(
+      'Sticky notes\nPut them anywhere on the map',
+    );
   });
 
   test('keeps a text with characters of XML as text', () => {

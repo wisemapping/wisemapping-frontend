@@ -4439,6 +4439,12 @@
       "value": "Lass jeden mit dem Link sie ansehen"
     }
   ],
+  "welcome-map.boundary": [
+    {
+      "type": 0,
+      "value": "Umrande einen ganzen Zweig"
+    }
+  ],
   "welcome-map.center": [
     {
       "type": 0,
@@ -4503,6 +4509,12 @@
     {
       "type": 0,
       "value": "Symbole und Emojis"
+    }
+  ],
+  "welcome-map.image": [
+    {
+      "type": 0,
+      "value": "Füge Themen Bilder hinzu"
     }
   ],
   "welcome-map.import": [
@@ -4605,6 +4617,18 @@
     {
       "type": 0,
       "value": "Hier beginnen"
+    }
+  ],
+  "welcome-map.sticky": [
+    {
+      "type": 0,
+      "value": "Haftnotizen"
+    }
+  ],
+  "welcome-map.sticky-text": [
+    {
+      "type": 0,
+      "value": "Platziere sie überall auf der Mindmap"
     }
   ],
   "welcome-map.style": [

@@ -1940,6 +1940,18 @@
   "welcome-map.link": {
     "defaultMessage": "Web ページや他のマップへのリンク"
   },
+  "welcome-map.image": {
+    "defaultMessage": "トピックに画像を追加"
+  },
+  "welcome-map.boundary": {
+    "defaultMessage": "ブランチを境界線で囲む"
+  },
+  "welcome-map.sticky": {
+    "defaultMessage": "付箋"
+  },
+  "welcome-map.sticky-text": {
+    "defaultMessage": "マップのどこにでも貼れます"
+  },
   "welcome-map.plan": {
     "defaultMessage": "仕事を計画する"
   },

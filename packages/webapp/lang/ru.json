@@ -1940,6 +1940,18 @@
   "welcome-map.link": {
     "defaultMessage": "Ссылки на веб-страницы и другие карты"
   },
+  "welcome-map.image": {
+    "defaultMessage": "Добавляйте изображения к темам"
+  },
+  "welcome-map.boundary": {
+    "defaultMessage": "Обведите ветвь контуром"
+  },
+  "welcome-map.sticky": {
+    "defaultMessage": "Стикеры"
+  },
+  "welcome-map.sticky-text": {
+    "defaultMessage": "Размещайте их в любом месте карты"
+  },
   "welcome-map.plan": {
     "defaultMessage": "Планируйте работу"
   },

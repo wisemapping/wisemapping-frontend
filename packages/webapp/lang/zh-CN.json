@@ -1940,6 +1940,18 @@
   "welcome-map.link": {
     "defaultMessage": "链接网页和其他导图"
   },
+  "welcome-map.image": {
+    "defaultMessage": "为主题添加图像"
+  },
+  "welcome-map.boundary": {
+    "defaultMessage": "用边界框住一个分支"
+  },
+  "welcome-map.sticky": {
+    "defaultMessage": "便利贴"
+  },
+  "welcome-map.sticky-text": {
+    "defaultMessage": "可贴在导图的任何位置"
+  },
   "welcome-map.plan": {
     "defaultMessage": "规划您的工作"
   },

@@ -1928,6 +1928,9 @@
   "welcome-map.anyone": {
     "defaultMessage": "Let anyone with the link view it"
   },
+  "welcome-map.boundary": {
+    "defaultMessage": "Put a boundary around a branch"
+  },
   "welcome-map.center": {
     "defaultMessage": "Welcome to WiseMapping"
   },
@@ -1960,6 +1963,9 @@
   },
   "welcome-map.icons": {
     "defaultMessage": "Icons and emojis"
+  },
+  "welcome-map.image": {
+    "defaultMessage": "Add images to topics"
   },
   "welcome-map.import": {
     "defaultMessage": "Import from XMind, FreeMind or MindManager"
@@ -2011,6 +2017,12 @@
   },
   "welcome-map.start": {
     "defaultMessage": "Start here"
+  },
+  "welcome-map.sticky": {
+    "defaultMessage": "Sticky notes"
+  },
+  "welcome-map.sticky-text": {
+    "defaultMessage": "Put them anywhere on the map"
   },
   "welcome-map.style": {
     "defaultMessage": "Make it yours"

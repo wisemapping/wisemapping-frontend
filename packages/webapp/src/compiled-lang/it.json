@@ -4431,6 +4431,12 @@
       "value": "Consenti a chiunque abbia il link di vederla"
     }
   ],
+  "welcome-map.boundary": [
+    {
+      "type": 0,
+      "value": "Racchiudi un ramo in un contorno"
+    }
+  ],
   "welcome-map.center": [
     {
       "type": 0,
@@ -4495,6 +4501,12 @@
     {
       "type": 0,
       "value": "Icone ed emoji"
+    }
+  ],
+  "welcome-map.image": [
+    {
+      "type": 0,
+      "value": "Aggiungi immagini agli argomenti"
     }
   ],
   "welcome-map.import": [
@@ -4597,6 +4609,18 @@
     {
       "type": 0,
       "value": "Inizia da qui"
+    }
+  ],
+  "welcome-map.sticky": [
+    {
+      "type": 0,
+      "value": "Post-it"
+    }
+  ],
+  "welcome-map.sticky-text": [
+    {
+      "type": 0,
+      "value": "Mettili ovunque sulla mappa"
     }
   ],
   "welcome-map.style": [

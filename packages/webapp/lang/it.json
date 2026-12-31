@@ -1940,6 +1940,18 @@
   "welcome-map.link": {
     "defaultMessage": "Collega pagine web e altre mappe"
   },
+  "welcome-map.image": {
+    "defaultMessage": "Aggiungi immagini agli argomenti"
+  },
+  "welcome-map.boundary": {
+    "defaultMessage": "Racchiudi un ramo in un contorno"
+  },
+  "welcome-map.sticky": {
+    "defaultMessage": "Post-it"
+  },
+  "welcome-map.sticky-text": {
+    "defaultMessage": "Mettili ovunque sulla mappa"
+  },
   "welcome-map.plan": {
     "defaultMessage": "Pianifica il tuo lavoro"
   },

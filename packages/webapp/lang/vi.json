@@ -1943,6 +1943,18 @@
   "welcome-map.link": {
     "defaultMessage": "Liên kết trang web và sơ đồ khác"
   },
+  "welcome-map.image": {
+    "defaultMessage": "Thêm hình ảnh cho chủ đề"
+  },
+  "welcome-map.boundary": {
+    "defaultMessage": "Đặt đường bao quanh một nhánh"
+  },
+  "welcome-map.sticky": {
+    "defaultMessage": "Giấy ghi chú"
+  },
+  "welcome-map.sticky-text": {
+    "defaultMessage": "Đặt ở bất kỳ đâu trên sơ đồ"
+  },
   "welcome-map.note": {
     "defaultMessage": "Thêm ghi chú"
   },

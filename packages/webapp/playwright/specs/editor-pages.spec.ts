@@ -85,6 +85,9 @@ test('Try mode: the welcome map is shown, with nothing asked of the API', async 
   await app.waitForEditor();
   await expect(app.mindplot.getByText('Welcome to WiseMapping')).toBeVisible();
   await expect(app.mindplot.getByText('Press Tab to add a topic under it')).toBeVisible();
+  await expect(app.mindplot.getByText('Add images to topics')).toBeVisible();
+  await expect(app.mindplot.getByText('Put a boundary around a branch')).toBeVisible();
+  await expect(app.mindplot.getByText('Put them anywhere on the map')).toBeVisible();
 });
 
 test('Try mode: the outline opens with a guide on how to use it', async ({ app, page }) => {

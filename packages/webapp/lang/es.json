@@ -1940,6 +1940,18 @@
   "welcome-map.link": {
     "defaultMessage": "Enlaza páginas web y otros mapas"
   },
+  "welcome-map.image": {
+    "defaultMessage": "Añade imágenes a los temas"
+  },
+  "welcome-map.boundary": {
+    "defaultMessage": "Rodea una rama con un contorno"
+  },
+  "welcome-map.sticky": {
+    "defaultMessage": "Notas adhesivas"
+  },
+  "welcome-map.sticky-text": {
+    "defaultMessage": "Ponlas en cualquier parte del mapa"
+  },
   "welcome-map.plan": {
     "defaultMessage": "Planifica tu trabajo"
   },

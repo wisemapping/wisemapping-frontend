@@ -1940,6 +1940,18 @@
   "welcome-map.link": {
     "defaultMessage": "Verlinke Webseiten und andere Mindmaps"
   },
+  "welcome-map.image": {
+    "defaultMessage": "Füge Themen Bilder hinzu"
+  },
+  "welcome-map.boundary": {
+    "defaultMessage": "Umrande einen ganzen Zweig"
+  },
+  "welcome-map.sticky": {
+    "defaultMessage": "Haftnotizen"
+  },
+  "welcome-map.sticky-text": {
+    "defaultMessage": "Platziere sie überall auf der Mindmap"
+  },
   "welcome-map.plan": {
     "defaultMessage": "Plane deine Arbeit"
   },

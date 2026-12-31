@@ -37,6 +37,10 @@ const messages = defineMessages({
   noteFormat: { id: 'welcome-map.note-format', defaultMessage: 'Bold, italic and lists' },
   noteLinks: { id: 'welcome-map.note-links', defaultMessage: 'Links to web pages' },
   link: { id: 'welcome-map.link', defaultMessage: 'Link web pages and other maps' },
+  image: { id: 'welcome-map.image', defaultMessage: 'Add images to topics' },
+  boundary: { id: 'welcome-map.boundary', defaultMessage: 'Put a boundary around a branch' },
+  sticky: { id: 'welcome-map.sticky', defaultMessage: 'Sticky notes' },
+  stickyText: { id: 'welcome-map.sticky-text', defaultMessage: 'Put them anywhere on the map' },
   plan: { id: 'welcome-map.plan', defaultMessage: 'Plan your work' },
   tasks: { id: 'welcome-map.tasks', defaultMessage: 'Turn topics into tasks' },
   priority: { id: 'welcome-map.priority', defaultMessage: 'Set a priority and a due date' },
@@ -114,6 +118,7 @@ export const buildWelcomeMap = (intl: IntlShape): string => {
             <topic position="400,35" order="3" text="${text('link')}" id="17">
                 <link url="https://www.wisemapping.com" urlType="url"/>
             </topic>
+            <topic position="400,60" order="4" text="${text('image')}" imageEmoji="🌈" id="30"/>
         </topic>
         <topic position="-220,0" order="3" text="${text('share')}" id="18">
             <eicon id="🤝"/>
@@ -125,7 +130,7 @@ export const buildWelcomeMap = (intl: IntlShape): string => {
             </topic>
             <topic position="-400,10" order="2" text="${text('embed')}" id="21"/>
         </topic>
-        <topic position="220,120" order="4" text="${text('plan')}" id="22">
+        <topic position="220,120" order="4" text="${text('plan')}" boundary="dashed" boundaryText="${text('boundary')}" id="22">
             <eicon id="📋"/>
             <topic position="400,80" order="0" text="${text('tasks')}" id="23">
                 <task progress="100"/>
@@ -146,5 +151,6 @@ export const buildWelcomeMap = (intl: IntlShape): string => {
             </topic>
         </topic>
     </topic>
+    <sticky id="31" position="-270,-325" text="${text('sticky')}&#10;${text('stickyText')}"/>
 </map>`;
 };

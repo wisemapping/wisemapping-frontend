@@ -4559,6 +4559,12 @@
       "value": "اسمح لأي شخص لديه الرابط بمشاهدتها"
     }
   ],
+  "welcome-map.boundary": [
+    {
+      "type": 0,
+      "value": "ضع إطارًا حول فرع"
+    }
+  ],
   "welcome-map.center": [
     {
       "type": 0,
@@ -4623,6 +4629,12 @@
     {
       "type": 0,
       "value": "الأيقونات والرموز التعبيرية"
+    }
+  ],
+  "welcome-map.image": [
+    {
+      "type": 0,
+      "value": "أضف صورًا إلى المواضيع"
     }
   ],
   "welcome-map.import": [
@@ -4725,6 +4737,18 @@
     {
       "type": 0,
       "value": "ابدأ من هنا"
+    }
+  ],
+  "welcome-map.sticky": [
+    {
+      "type": 0,
+      "value": "ملاحظات لاصقة"
+    }
+  ],
+  "welcome-map.sticky-text": [
+    {
+      "type": 0,
+      "value": "ضعها في أي مكان على الخريطة"
     }
   ],
   "welcome-map.style": [
