@@ -2319,6 +2319,12 @@
       "value": "Tema"
     }
   ],
+  "unified-styling.automatic-width": [
+    {
+      "type": 0,
+      "value": "Ancho automático"
+    }
+  ],
   "unified-styling.background-color": [
     {
       "type": 0,
@@ -2371,6 +2377,12 @@
     {
       "type": 0,
       "value": "Forma"
+    }
+  ],
+  "unified-styling.width": [
+    {
+      "type": 0,
+      "value": "Ancho"
     }
   ],
   "view-switch.label": [

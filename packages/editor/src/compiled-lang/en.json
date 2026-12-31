@@ -2319,6 +2319,12 @@
       "value": "Topic"
     }
   ],
+  "unified-styling.automatic-width": [
+    {
+      "type": 0,
+      "value": "Automatic width"
+    }
+  ],
   "unified-styling.background-color": [
     {
       "type": 0,
@@ -2371,6 +2377,12 @@
     {
       "type": 0,
       "value": "Shape"
+    }
+  ],
+  "unified-styling.width": [
+    {
+      "type": 0,
+      "value": "Width"
     }
   ],
   "view-switch.label": [

@@ -53,6 +53,7 @@ class MainTopic extends Topic {
 
     const textShape = this.buildTextShape(true);
     const text = this.getText();
+    textShape.setWrapWidth(this.getModel().getTextWidth());
     textShape.setText(text);
     textShape.setOpacity(0.5);
 

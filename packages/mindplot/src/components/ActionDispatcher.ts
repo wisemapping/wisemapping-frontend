@@ -76,6 +76,9 @@ export interface ActionDispatcherCommands {
   changeBackgroundColorToTopic: (topicsIds: number[], color: string | undefined) => void;
   changeBorderColorToTopic: (topicsIds: number[], color: string | undefined) => void;
   changeBorderStyleToTopic: (topicsIds: number[], style: string | undefined) => void;
+
+  /** The width the text wraps at, or undefined for the topic to be as wide as its text. */
+  changeTextWidthToTopic: (topicsIds: number[], width: number | undefined) => void;
   changeShapeTypeToTopic: (topicsIds: number[], shapeType: TopicShapeType | undefined) => void;
   changeConnectionStyleToTopic: (topicsIds: number[], lineType: LineType | undefined) => void;
   changeConnectionColorToTopic: (topicsIds: number[], value: string | undefined) => void;

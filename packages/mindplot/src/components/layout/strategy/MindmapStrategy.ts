@@ -148,6 +148,11 @@ class MindmapStrategy implements LayoutStrategy {
     return parent.isCentralTopic() ? splitBySide(children) : [children];
   }
 
+  /** The topics start next to their parent. The central one and the floating ones have none. */
+  widthPerStep(topic: Topic): 1 | 2 {
+    return topic.getParent() ? 1 : 2;
+  }
+
   moveSelection(navigator: TopicNavigator, node: Topic, direction: ArrowDirection): boolean {
     if (direction === 'UP' || direction === 'DOWN') {
       return (

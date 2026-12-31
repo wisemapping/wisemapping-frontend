@@ -56,6 +56,7 @@ import { arcPathData } from './components/geometry/arc';
 import { arrowPathData } from './components/geometry/arrow';
 import { heartbeatPathData } from './components/geometry/heartbeat';
 import { neuronPathData, neuronSeed } from './components/geometry/neuron';
+import { wrapLine } from './components/geometry/wrapText';
 import { FONT_PT_TO_PX } from './components/peer/svg/FontPeer';
 import {
   STROKE_STYLES,
@@ -103,6 +104,7 @@ export {
   // The geometry of the lines, for who writes the SVG without the elements (mindplot's preview).
   CURVED_CHAMFER,
   FONT_PT_TO_PX,
+  wrapLine,
   arcPathData,
   arrowPathData,
   buildChamferedElbowPath,

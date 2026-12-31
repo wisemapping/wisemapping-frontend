@@ -2409,6 +2409,12 @@
       "value": "الموضوع"
     }
   ],
+  "unified-styling.automatic-width": [
+    {
+      "type": 0,
+      "value": "عرض تلقائي"
+    }
+  ],
   "unified-styling.background-color": [
     {
       "type": 0,
@@ -2461,6 +2467,12 @@
     {
       "type": 0,
       "value": "الشكل"
+    }
+  ],
+  "unified-styling.width": [
+    {
+      "type": 0,
+      "value": "العرض"
     }
   ],
   "view-switch.label": [

@@ -56,6 +56,17 @@ class Text extends WorkspaceElement<TextPeer> {
     return this.peer.getText();
   }
 
+  /** Wraps the lines wider than that, or no longer. The text stays the same: only its lines change. */
+  setWrapWidth(width: number | undefined): void {
+    this.peer.setWrapWidth(width);
+  }
+
+  /** The wrap width in the pixels of the page, for an HTML editor over the text. */
+  getHtmlWrapWidth(): number | undefined {
+    const width = this.peer.getWrapWidth();
+    return width === undefined ? undefined : width * TransformUtil.workoutScale(this.peer).width;
+  }
+
   /** Sets the font. An empty name, or a missing size, style or weight, keeps the current one. */
   setFont(font: string, size?: number, style?: FontStyleType, weight?: FontWeightType): void {
     this.peer.setFont(font, size, style, weight);
@@ -115,7 +126,7 @@ class Text extends WorkspaceElement<TextPeer> {
     return this.peer.getShapeHeight();
   }
 
-  /** The number of lines (an empty text has none). */
+  /** The number of lines drawn (an empty text has none). */
   getLineCount(): number {
     return this.peer.getTextLines().length;
   }

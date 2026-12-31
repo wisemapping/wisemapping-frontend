@@ -51,7 +51,7 @@ export const everythingMap = (layout: LayoutType): string =>
     '<topic id="6" text="A2" position="350,-20" order="1"><task progress="50"/></topic></topic>',
     '<topic id="3" text="B" position="-200,50" order="1">',
     '<topic id="4" text="B1" position="-350,50" order="0" fontStyle=";;;bold;italic;"',
-    ' shape="none" imageEmoji="🎉"/></topic>',
+    ' shape="none" imageEmoji="🎉" textWidth="90"/></topic>',
     '<topic id="7" text="C" position="200,60" order="2" shrink="true">',
     '<topic id="8" text="C1" position="350,60" order="0">',
     '<topic id="9" text="C11" position="450,60" order="0"/></topic></topic>',
@@ -163,6 +163,7 @@ const drawnTopic = (topic: Topic) => {
     ],
     connection: [topic.getConnectionStyle(), topic.getConnectionColor(variant)],
     orientation: topic.getOrientation(),
+    textWidth: topic.getModel().getTextWidth(),
     image: [topic.getImageEmojiChar(), topic.getImageGalleryIconName()],
     features: topic
       .getModel()

@@ -2315,6 +2315,12 @@
       "value": "विषय"
     }
   ],
+  "unified-styling.automatic-width": [
+    {
+      "type": 0,
+      "value": "स्वचालित चौड़ाई"
+    }
+  ],
   "unified-styling.background-color": [
     {
       "type": 0,
@@ -2367,6 +2373,12 @@
     {
       "type": 0,
       "value": "आकार"
+    }
+  ],
+  "unified-styling.width": [
+    {
+      "type": 0,
+      "value": "चौड़ाई"
     }
   ],
   "view-switch.label": [

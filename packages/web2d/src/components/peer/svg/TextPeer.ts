@@ -22,6 +22,8 @@ import ElementPeer from './ElementPeer';
 import type SizeType from '../../SizeType';
 import type PositionType from '../../PositionType';
 import type { FontStyleType, FontWeightType } from '../../types';
+import { wrapLine } from '../../geometry/wrapText';
+import { measureTextWidth } from '../utils/measureTextWidth';
 
 // A no-break space: unlike a plain space it is never collapsed, so an empty line keeps its height.
 const EMPTY_LINE = '\u00A0';
@@ -61,6 +63,12 @@ class TextPeer extends ElementPeer<SVGTextElement> {
   // measurement could not tell when they change.
   private _fontApplied: boolean;
 
+  // The lines wider than this go on in the next one. Undefined: as wide as the text needs.
+  private _wrapWidth: number | undefined;
+
+  // The wrapped lines, and what they were worked out for.
+  private _wrapped: { key: string; lines: string[] } | undefined;
+
   private _measureKey: string | undefined;
 
   private _measured: SizeType;
@@ -72,6 +80,8 @@ class TextPeer extends ElementPeer<SVGTextElement> {
     this._text = '';
     this._tspans = [];
     this._fontApplied = false;
+    this._wrapWidth = undefined;
+    this._wrapped = undefined;
     this._measureKey = undefined;
     this._measured = { width: 0, height: 0 };
   }
@@ -82,6 +92,22 @@ class TextPeer extends ElementPeer<SVGTextElement> {
    */
   setText(text: string): void {
     this._text = text;
+    this.drawLines();
+  }
+
+  /** Wraps the lines at that width, or no longer. The text itself stays the same. */
+  setWrapWidth(width: number | undefined): void {
+    if (width !== this._wrapWidth) {
+      this._wrapWidth = width;
+      this.drawLines();
+    }
+  }
+
+  getWrapWidth(): number | undefined {
+    return this._wrapWidth;
+  }
+
+  private drawLines(): void {
     if (!this.ownsAllChildren()) {
       // Something else was added to the node: setText owns its content, so start again.
       while (this._native.firstChild) {
@@ -91,7 +117,8 @@ class TextPeer extends ElementPeer<SVGTextElement> {
     }
 
     const x = TextPeer.formatCoordinate(this._position.x);
-    this.getTextLines().forEach((line, i) => {
+    const lines = this.getTextLines();
+    lines.forEach((line, i) => {
       let tspan = this._tspans[i];
       if (!tspan) {
         tspan = ElementPeer.createNode('tspan');
@@ -109,8 +136,7 @@ class TextPeer extends ElementPeer<SVGTextElement> {
       }
     });
 
-    const lineCount = this.getTextLines().length;
-    this._tspans.splice(lineCount).forEach((tspan) => this._native.removeChild(tspan));
+    this._tspans.splice(lines.length).forEach((tspan) => this._native.removeChild(tspan));
   }
 
   /** Whether the node holds exactly the line tspans, in order. */
@@ -127,9 +153,35 @@ class TextPeer extends ElementPeer<SVGTextElement> {
     return value.toFixed(2);
   }
 
-  /** The text split on LF, CRLF or CR. A trailing line break adds an empty last line. */
+  /**
+   * The lines drawn: the text split on LF, CRLF or CR, and at the wrap width if there is one. A
+   * trailing line break adds an empty last line.
+   */
   getTextLines(): string[] {
-    return this._text ? this._text.split(/\r\n|\r|\n/) : [];
+    const lines = this._text ? this._text.split(/\r\n|\r|\n/) : [];
+    const width = this._wrapWidth;
+    if (width === undefined) {
+      return lines;
+    }
+    const key = this.contentKey();
+    if (this._wrapped?.key !== key) {
+      const measure = (text: string): number => measureTextWidth(text, this._font);
+      this._wrapped = { key, lines: lines.flatMap((line) => wrapLine(line, width, measure)) };
+    }
+    return this._wrapped.lines;
+  }
+
+  /** What the size of the text depends on. */
+  private contentKey(): string {
+    return [
+      currentMeasurementGeneration(),
+      this._font.getFontName(),
+      this._font.getGraphSize(),
+      this._font.getStyle(),
+      this._font.getWeight(),
+      this._wrapWidth ?? '',
+      this._text,
+    ].join('\u0000');
   }
 
   getText(): string {
@@ -189,6 +241,9 @@ class TextPeer extends ElementPeer<SVGTextElement> {
     this.attr('font-size', this._font.getGraphSize());
     this.attr('font-style', this._font.getStyle());
     this.attr('font-weight', this._font.getWeight());
+    if (this._wrapWidth !== undefined) {
+      this.drawLines();
+    }
   }
 
   setColor(color: string): void {
@@ -254,24 +309,25 @@ class TextPeer extends ElementPeer<SVGTextElement> {
    *
    * Measuring a detached or undisplayed node throws in some browsers (older Firefox) and gives
    * zeros in others, so a failure counts as an empty box, and neither is cached.
+   *
+   * A wrapped text is as wide as it is wrapped at, however long its lines are.
    */
   measure(): SizeType {
-    const key = [
-      currentMeasurementGeneration(),
-      this._font.getFontName(),
-      this._font.getGraphSize(),
-      this._font.getStyle(),
-      this._font.getWeight(),
-      this._text,
-    ].join('\u0000');
+    const key = this.contentKey();
     if (key === this._measureKey) {
       return { ...this._measured };
+    }
+
+    const wrapWidth = this._wrapWidth;
+    if (wrapWidth !== undefined) {
+      // A font that finished loading wraps it at other places.
+      this.drawLines();
     }
 
     let box: SizeType;
     try {
       const { width, height } = this._native.getBBox();
-      box = { width, height };
+      box = { width: height > 0 ? (wrapWidth ?? width) : width, height };
     } catch {
       return { width: 0, height: 0 };
     }

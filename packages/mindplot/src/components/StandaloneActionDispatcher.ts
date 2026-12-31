@@ -57,6 +57,7 @@ import type ThemeType from './model/ThemeType';
 import type { LayoutType } from './layout/LayoutType';
 import type { ChangeScope } from './remote/RemoteAction';
 import { lockOfChange } from './remote/TopicLock';
+import { toTextWidth } from './textWidth';
 
 class StandaloneActionDispatcher extends ActionDispatcher implements ActionDispatcherCommands {
   private _actionRunner: DesignerActionRunner;
@@ -218,6 +219,19 @@ class StandaloneActionDispatcher extends ActionDispatcher implements ActionDispa
     const command = new GenericFunctionCommand(commandFunc, topicsIds, style);
     command.setDiscardDuplicated('borderStyleCommandId');
     this.execute(command, { type: 'changeBorderStyleToTopic', content: topicsIds });
+  }
+
+  changeTextWidthToTopic(topicsIds: number[], width: number | undefined): void {
+    const commandFunc = (node: NodeModel, value: number | undefined) => {
+      node.setTextWidth(value);
+    };
+
+    const command = new GenericFunctionCommand(
+      commandFunc,
+      topicsIds,
+      width === undefined ? undefined : toTextWidth(width),
+    );
+    this.execute(command, { type: 'changeTextWidthToTopic', content: topicsIds });
   }
 
   /** */

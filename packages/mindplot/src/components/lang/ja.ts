@@ -46,6 +46,7 @@ const JA: LocaleMessages = {
   ENTER_TO_CREATE_SIBLING: '兄弟トピックを作成',
   PLUS_TOOLTIP_CREATE_CHILD: '子トピックを作成',
   PLUS_TOOLTIP_CREATE_SIBLING: '兄弟トピックを作成',
+  TOPIC_WIDTH_TOOLTIP: 'ドラッグして幅を変更します。ダブルクリックで自動幅に戻ります。',
   LINK: 'リンク',
   MAP_LINK: 'マインドマップ',
   NOTE: 'ノート',

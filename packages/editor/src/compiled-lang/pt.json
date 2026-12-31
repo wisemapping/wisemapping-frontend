@@ -2327,6 +2327,12 @@
       "value": "Tópico"
     }
   ],
+  "unified-styling.automatic-width": [
+    {
+      "type": 0,
+      "value": "Largura automática"
+    }
+  ],
   "unified-styling.background-color": [
     {
       "type": 0,
@@ -2379,6 +2385,12 @@
     {
       "type": 0,
       "value": "Forma"
+    }
+  ],
+  "unified-styling.width": [
+    {
+      "type": 0,
+      "value": "Largura"
     }
   ],
   "view-switch.label": [

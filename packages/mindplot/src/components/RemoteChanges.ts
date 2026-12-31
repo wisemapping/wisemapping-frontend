@@ -420,8 +420,10 @@ class RemoteChanges {
     changes.forEach(({ next, keys }) => {
       const topic = this.topic(next.getId());
       if (keys.length === 1 && keys[0] === 'text') {
-        // It does not change how the topics under it look.
+        // Neither this nor its width changes how the topics under it look.
         topic.setText(next.getText());
+      } else if (keys.length === 1 && keys[0] === 'textWidth') {
+        topic.setTextWidth(next.getTextWidth());
       } else if (keys.length > 0) {
         this.applyContent(topic, next, keys);
         redrawn.add(topic);

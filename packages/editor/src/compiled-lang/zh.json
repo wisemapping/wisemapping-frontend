@@ -2309,6 +2309,12 @@
       "value": "主题"
     }
   ],
+  "unified-styling.automatic-width": [
+    {
+      "type": 0,
+      "value": "自动宽度"
+    }
+  ],
   "unified-styling.background-color": [
     {
       "type": 0,
@@ -2361,6 +2367,12 @@
     {
       "type": 0,
       "value": "形状"
+    }
+  ],
+  "unified-styling.width": [
+    {
+      "type": 0,
+      "value": "宽度"
     }
   ],
   "view-switch.label": [

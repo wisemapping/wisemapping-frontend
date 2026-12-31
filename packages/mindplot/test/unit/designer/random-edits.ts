@@ -118,6 +118,8 @@ export const randomEdit = (editor: Harness, random: (max: number) => number): vo
       actions.changeFontColorToTopic([id], random(3) ? '#112233' : undefined);
       actions.changeBorderColorToTopic([id], '#445566');
       actions.changeBorderStyleToTopic([id], 'dashed');
+      // By its id, not at random: the other changes stay the ones they were.
+      actions.changeTextWidthToTopic([id], id % 3 === 0 ? undefined : 60.4 + id * 10);
       break;
     case 18:
       actions.changeShapeTypeToTopic(

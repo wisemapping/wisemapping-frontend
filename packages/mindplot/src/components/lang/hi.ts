@@ -46,6 +46,7 @@ const HI: LocaleMessages = {
   ENTER_TO_CREATE_SIBLING: 'सहोदर बनाने के लिए',
   PLUS_TOOLTIP_CREATE_CHILD: 'बच्चा विषय बनाएं',
   PLUS_TOOLTIP_CREATE_SIBLING: 'सहोदर विषय बनाएं',
+  TOPIC_WIDTH_TOOLTIP: 'चौड़ाई बदलने के लिए खींचें। स्वचालित चौड़ाई के लिए डबल क्लिक करें।',
   LINK: 'लिंक',
   MAP_LINK: 'माइंड मैप',
   NOTE: 'नोट',

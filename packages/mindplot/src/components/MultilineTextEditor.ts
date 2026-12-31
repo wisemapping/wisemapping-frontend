@@ -278,11 +278,24 @@ class EditorComponent extends EventDispatcher<EditorEvents> {
 
     const mindmapCompData = EditorComponent.anchorOf(this._edited)?.getBoundingClientRect();
     const maxWidth = mindmapCompData ? mindmapCompData.width - left : 0;
-    this._containerElem.style.maxWidth = `${maxWidth}px`;
+    // A wrapped text has the lines of the topic, also past the edge of the map.
+    this._containerElem.style.maxWidth =
+      textShape.getHtmlWrapWidth() === undefined ? `${maxWidth}px` : 'none';
   }
 
   private sizeToText(textValue: string): void {
     const textElem = this.getTextareaElem();
+
+    const textShape = this._edited.getTextShape();
+    const wrapWidth = textShape.getHtmlWrapWidth();
+    textElem.setAttribute('wrap', wrapWidth === undefined ? 'off' : 'soft');
+    this._containerElem.style.height = '0';
+    if (wrapWidth !== undefined) {
+      textElem.setAttribute('rows', String(Math.max(1, textShape.getLineCount())));
+      // Rounded up: a line that just fits on the topic fits here too.
+      this._containerElem.style.width = `${Math.ceil(wrapWidth) + 1}px`;
+      return;
+    }
 
     const rows = [...textValue].filter((x) => x === '\n').length + 1;
     const maxLineLength = Math.max(...textValue.split('\n').map((l) => l.length));
@@ -291,7 +304,6 @@ class EditorComponent extends EventDispatcher<EditorEvents> {
     textElem.setAttribute('rows', rows.toString());
 
     this._containerElem.style.width = `${maxLineLength + 2}em`;
-    this._containerElem.style.height = '0';
   }
 
   private updateModel(text: string) {

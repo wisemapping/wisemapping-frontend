@@ -15,6 +15,7 @@
  *   See the License for the specific language governing permissions and
  *   limitations under the License.
  */
+import { wrapLine } from '@wisemapping/web2d';
 import { toTextWeight } from '../FontWeightType';
 import type ConnectedTopic from '../layout/strategy/ConnectedTopic';
 import type { TopicShapeType } from '../model/INodeModel';
@@ -53,11 +54,20 @@ class PreviewTopic implements StyledTopic, ConnectedTopic {
     readonly variant: ThemeVariant,
     measure: MeasureText,
   ) {
-    this.lines = previewLines(_model.getText() || theme.getText(this));
-    this.text = measure(this.lines, {
+    const font = {
       size: theme.getFontSize(this),
       bold: toTextWeight(theme.getFontWeight(this)) === 'bold',
-    });
+    };
+    const text = _model.getText() || theme.getText(this);
+    const textWidth = _model.getTextWidth();
+    this.lines = previewLines(
+      text,
+      textWidth === undefined
+        ? undefined
+        : (line) => wrapLine(line, textWidth, (part) => measure([part], font).width),
+    );
+    const measured = measure(this.lines, font);
+    this.text = textWidth === undefined ? measured : { ...measured, width: textWidth };
     this.padding = theme.getInnerPadding(this);
     const { width, height } = topicBoxSize(this.text, this.text.fontHeight, this.padding);
     this._size = { width: Math.ceil(width), height: Math.ceil(height) };

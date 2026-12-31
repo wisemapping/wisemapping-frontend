@@ -47,6 +47,7 @@ const RU: LocaleMessages = {
   ENTER_TO_CREATE_SIBLING: 'для создания родственного элемента',
   PLUS_TOOLTIP_CREATE_CHILD: 'Создать дочерний элемент',
   PLUS_TOOLTIP_CREATE_SIBLING: 'Создать родственный элемент',
+  TOPIC_WIDTH_TOOLTIP: 'Перетащите, чтобы изменить ширину. Двойной щелчок — автоматическая ширина.',
   LINK: 'Ссылка',
   MAP_LINK: 'Интеллект-карта',
   NOTE: 'Заметка',
