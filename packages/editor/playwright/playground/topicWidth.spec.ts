@@ -99,4 +99,25 @@ test.describe('Topic width', () => {
     await page.getByRole('button', { name: 'Automatic width' }).click();
     await expect(topic.locator('tspan')).toHaveCount(1);
   });
+
+  for (const [side, name, childName] of [
+    ['left', 'Mind Mapping', 'Anyplace, Anytime'],
+    ['right', 'Features', 'Styles'],
+  ] as const) {
+    test(`leaves the collapse button free on the ${side}`, async ({ page, mapEditor }) => {
+      const topic = mapEditor.host.locator('g[test-id]').filter({ hasText: name });
+      await mapEditor.topic(name).click();
+      await expect(handle(mapEditor)).toBeVisible();
+      const button = (await topic.locator('ellipse').boundingBox())!;
+      const grip = (await handle(mapEditor).boundingBox())!;
+      const between =
+        Math.max(grip.x, button.x) - Math.min(grip.x + grip.width, button.x + button.width);
+      expect(between).toBeGreaterThanOrEqual(0);
+
+      const child = mapEditor.topic(childName);
+      await expect(child).toBeVisible();
+      await page.mouse.click(button.x + button.width / 2, button.y + button.height / 2);
+      await expect(child).toBeHidden();
+    });
+  }
 });

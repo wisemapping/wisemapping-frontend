@@ -447,18 +447,31 @@ class HTMLTopicSelected {
     this.updateHelperBox(geometry, hasChildren);
     this.ensurePlusButtons();
     this.updatePlusButtons(geometry, hasChildren, otherTopics);
-    this.updateWidthHandle(geometry);
+    this.updateWidthHandle(geometry, otherTopics);
   }
 
-  /** On the edge the topic grows by: the one away from its parent. */
-  private updateWidthHandle(geometry: OverlayGeometry): void {
+  /**
+   * On the edge the topic grows by: the one away from its parent. It goes past the edge, clear of
+   * the button that collapses the branch.
+   */
+  private updateWidthHandle(geometry: OverlayGeometry, otherTopics: Box[]): void {
     this.withTopic((topic) => {
       this._widthHandle ??= this.buildWidthHandle(topic);
       const { isOnLeft, topicLeft, topicRight, topicBottom, topicCenterY } = geometry;
+      const edge = isOnLeft ? 'left' : 'right';
+      const x = isOnLeft ? topicLeft : topicRight;
+      const top = 2 * topicCenterY - topicBottom;
+      const beside = otherTopics
+        .filter((other) => other.top < topicBottom && other.bottom > top)
+        .map((other) => (isOnLeft ? topicLeft - other.right : other.left - topicRight))
+        // The ones on its other side, such as its parent, are not in the way.
+        .filter((distance) => distance > -(topicRight - topicLeft));
       const box: EdgeBox = {
-        edge: isOnLeft ? 'left' : 'right',
-        x: isOnLeft ? topicLeft : topicRight,
-        top: 2 * topicCenterY - topicBottom,
+        edge,
+        x,
+        room: Math.min(...beside),
+        hasButton: this.hasCollapseButtonOnEdge(topic),
+        top,
         width: topicRight - topicLeft,
         height: 2 * (topicBottom - topicCenterY),
       };
@@ -469,6 +482,15 @@ class HTMLTopicSelected {
         topic.getConnectionColor(topic.getThemeVariant()),
       );
     });
+  }
+
+  /** Whether the button that collapses the branch is where the handle would be on the topic. */
+  private hasCollapseButtonOnEdge(topic: Topic): boolean {
+    if (topic.isCentralTopic() || topic.getChildren().length === 0) {
+      return false;
+    }
+    const { x } = layoutStrategyOf(topic.getOrientation()).collapseConnectorPosition(topic);
+    return x < 0 || x >= topic.getSize().width;
   }
 
   private buildWidthHandle(topic: Topic): TopicWidthHandle {
