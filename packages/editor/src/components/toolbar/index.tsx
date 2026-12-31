@@ -368,6 +368,9 @@ const Toolbar = ({
           zIndex: pos.zIndex ?? EDITOR_Z_INDEX.formattingToolbar,
         },
         Boolean(pos.vertical) && {
+          bottom: EDITOR_LAYOUT.formattingToolbar.bottom,
+          marginBlock: EDITOR_LAYOUT.formattingToolbar.marginBlock,
+          height: EDITOR_LAYOUT.formattingToolbar.height,
           maxHeight: EDITOR_LAYOUT.formattingToolbar.maxHeight,
           overflowY: 'auto',
           scrollbarWidth: 'none',
