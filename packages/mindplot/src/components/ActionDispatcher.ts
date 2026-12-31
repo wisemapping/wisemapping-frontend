@@ -23,6 +23,7 @@ import type { PivotType } from './RelationshipControlPoints';
 import EventDispispatcher from './EventDispatcher';
 import type NodeModel from './model/NodeModel';
 import type RelationshipModel from './model/RelationshipModel';
+import type StickyNoteModel from './model/StickyNoteModel';
 import type { StrokeStyle } from './model/RelationshipModel';
 import type Relationship from './Relationship';
 import type Topic from './Topic';
@@ -51,7 +52,7 @@ export interface ActionDispatcherCommands {
   addRelationship: (model: RelationshipModel) => void;
   /** @param parentTopicsId the parent of each model, by index; undefined adds them all unconnected */
   addTopics: (models: NodeModel[], parentTopicsId?: number[]) => void;
-  deleteEntities: (topicsIds: number[], relIds: number[]) => void;
+  deleteEntities: (topicsIds: number[], relIds: number[], stickyNoteIds?: number[]) => void;
   /** @param parentTopic undefined disconnects the topic, at the given position */
   dragTopic: (
     topicId: number,
@@ -97,6 +98,12 @@ export interface ActionDispatcherCommands {
   removeFeatureFromTopic: (topicId: number, featureId: number) => void;
   /** Changes the topics' tasks, making them tasks first; undefined makes them no longer tasks. */
   changeTaskToTopic: (topicsIds: number[], change: TaskChange | undefined) => void;
+  addStickyNote: (model: StickyNoteModel) => void;
+  /** @param position of its top left corner */
+  moveStickyNote: (noteId: number, position: PositionType) => void;
+  changeTextToStickyNote: (noteId: number, text: string) => void;
+  /** @param color undefined for the usual one */
+  changeColorToStickyNote: (noteIds: number[], color: string | undefined) => void;
 }
 
 /** What changes of a boundary. The colour undefined is that of the branch, and the text, none. */

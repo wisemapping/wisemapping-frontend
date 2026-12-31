@@ -543,6 +543,12 @@
       "value": "関係を追加"
     }
   ],
+  "editor-panel.tooltip-add-sticky-note": [
+    {
+      "type": 0,
+      "value": "付箋を追加"
+    }
+  ],
   "editor-panel.tooltip-add-topic-image": [
     {
       "type": 0,
@@ -565,6 +571,12 @@
     {
       "type": 0,
       "value": "関係スタイル"
+    }
+  ],
+  "editor-panel.tooltip-sticky-note-color": [
+    {
+      "type": 0,
+      "value": "付箋の色"
     }
   ],
   "editor-panel.tooltip-task": [
@@ -2315,6 +2327,12 @@
     {
       "type": 0,
       "value": " 件選択中"
+    }
+  ],
+  "touch.sticky-note-tools": [
+    {
+      "type": 0,
+      "value": "付箋"
     }
   ],
   "touch.tap-to-select": [

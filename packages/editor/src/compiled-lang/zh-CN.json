@@ -531,6 +531,12 @@
       "value": "添加关系"
     }
   ],
+  "editor-panel.tooltip-add-sticky-note": [
+    {
+      "type": 0,
+      "value": "添加便利贴"
+    }
+  ],
   "editor-panel.tooltip-add-topic-image": [
     {
       "type": 0,
@@ -553,6 +559,12 @@
     {
       "type": 0,
       "value": "关系样式"
+    }
+  ],
+  "editor-panel.tooltip-sticky-note-color": [
+    {
+      "type": 0,
+      "value": "便利贴颜色"
     }
   ],
   "editor-panel.tooltip-task": [
@@ -2319,6 +2331,12 @@
     {
       "type": 0,
       "value": " 个"
+    }
+  ],
+  "touch.sticky-note-tools": [
+    {
+      "type": 0,
+      "value": "便利贴"
     }
   ],
   "touch.tap-to-select": [

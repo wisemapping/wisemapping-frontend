@@ -561,6 +561,12 @@
       "value": "Beziehung hinzufügen"
     }
   ],
+  "editor-panel.tooltip-add-sticky-note": [
+    {
+      "type": 0,
+      "value": "Haftnotiz hinzufügen"
+    }
+  ],
   "editor-panel.tooltip-add-topic-image": [
     {
       "type": 0,
@@ -583,6 +589,12 @@
     {
       "type": 0,
       "value": "Beziehungsstil"
+    }
+  ],
+  "editor-panel.tooltip-sticky-note-color": [
+    {
+      "type": 0,
+      "value": "Farbe der Haftnotiz"
     }
   ],
   "editor-panel.tooltip-task": [
@@ -2333,6 +2345,12 @@
     {
       "type": 0,
       "value": " ausgewählt"
+    }
+  ],
+  "touch.sticky-note-tools": [
+    {
+      "type": 0,
+      "value": "Haftnotiz"
     }
   ],
   "touch.tap-to-select": [

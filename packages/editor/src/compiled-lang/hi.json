@@ -553,6 +553,12 @@
       "value": "संबंध जोड़ें"
     }
   ],
+  "editor-panel.tooltip-add-sticky-note": [
+    {
+      "type": 0,
+      "value": "स्टिकी नोट जोड़ें"
+    }
+  ],
   "editor-panel.tooltip-add-topic-image": [
     {
       "type": 0,
@@ -575,6 +581,12 @@
     {
       "type": 0,
       "value": "संबंध शैली"
+    }
+  ],
+  "editor-panel.tooltip-sticky-note-color": [
+    {
+      "type": 0,
+      "value": "स्टिकी नोट का रंग"
     }
   ],
   "editor-panel.tooltip-task": [
@@ -2325,6 +2337,12 @@
     {
       "type": 0,
       "value": " चयनित"
+    }
+  ],
+  "touch.sticky-note-tools": [
+    {
+      "type": 0,
+      "value": "स्टिकी नोट"
     }
   ],
   "touch.tap-to-select": [

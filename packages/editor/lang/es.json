@@ -1142,6 +1142,15 @@
   "appbar.tooltip-help": {
     "defaultMessage": "Ayuda"
   },
+  "editor-panel.tooltip-add-sticky-note": {
+    "defaultMessage": "Agregar nota adhesiva"
+  },
+  "editor-panel.tooltip-sticky-note-color": {
+    "defaultMessage": "Color de la nota adhesiva"
+  },
+  "touch.sticky-note-tools": {
+    "defaultMessage": "Nota adhesiva"
+  },
   "editor-panel.tooltip-boundary": {
     "defaultMessage": "Contorno"
   },

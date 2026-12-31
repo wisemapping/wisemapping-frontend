@@ -54,7 +54,16 @@ import SHAPE_ARC from '../shape/shapeArc';
 import { borderStrokeStyle, textIconSpacing } from '../topicBox';
 import Shape from '../util/Shape';
 import type PreviewTopic from './PreviewTopic';
-import { estimateText } from './previewText';
+import type StickyNoteModel from '../model/StickyNoteModel';
+import type SizeType from '../SizeType';
+import {
+  STICKY_NOTE_ARC,
+  STICKY_NOTE_FONT,
+  STICKY_NOTE_PADDING,
+  stickyNoteColors,
+  stickyNoteSize,
+} from '../stickyNoteLook';
+import { estimateText, previewLines, type MeasureText } from './previewText';
 import { element, escapeXml } from './svg';
 
 /*
@@ -254,6 +263,49 @@ export const drawConnection = (
       throw new Error(`Unhandled line type: ${exhaustiveCheck}`);
     }
   }
+};
+
+/** A sticky note, and where it is. */
+export const drawStickyNote = (
+  model: StickyNoteModel,
+  measure: MeasureText,
+): { svg: string; box: PositionType & SizeType } => {
+  const text = model.getText();
+  const lines = text === undefined ? [] : previewLines(text);
+  const measured = measure(lines, { size: STICKY_NOTE_FONT.size, bold: false });
+  const { x, y } = model.getPosition();
+  const { width, height } = stickyNoteSize(measured);
+  const colors = stickyNoteColors(model.getColor());
+  const fontSize = STICKY_NOTE_FONT.size * FONT_PT_TO_PX;
+  const left = x + STICKY_NOTE_PADDING;
+  const top = y + STICKY_NOTE_PADDING + fontSize;
+  return {
+    box: { x, y, width, height },
+    svg:
+      element('rect', {
+        x,
+        y,
+        width,
+        height,
+        rx: (Math.min(width, height) / 2) * STICKY_NOTE_ARC,
+        fill: colors.fill,
+        stroke: colors.border,
+        'stroke-width': 1,
+      }) +
+      element(
+        'text',
+        {
+          fill: colors.text,
+          'font-family': `${STICKY_NOTE_FONT.family}, sans-serif`,
+          'font-size': fontSize,
+        },
+        lines
+          .map((line, i) =>
+            element('tspan', { x: left, y: top + i * measured.fontHeight }, escapeXml(line)),
+          )
+          .join(''),
+      ),
+  };
 };
 
 export type DrawnRelationship = {

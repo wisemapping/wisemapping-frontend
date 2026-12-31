@@ -1142,6 +1142,15 @@
   "appbar.tooltip-help": {
     "defaultMessage": "सहायता"
   },
+  "editor-panel.tooltip-add-sticky-note": {
+    "defaultMessage": "स्टिकी नोट जोड़ें"
+  },
+  "editor-panel.tooltip-sticky-note-color": {
+    "defaultMessage": "स्टिकी नोट का रंग"
+  },
+  "touch.sticky-note-tools": {
+    "defaultMessage": "स्टिकी नोट"
+  },
   "editor-panel.tooltip-boundary": {
     "defaultMessage": "सीमा"
   },

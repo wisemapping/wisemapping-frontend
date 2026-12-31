@@ -24,6 +24,8 @@ import SentimentSatisfiedAltIcon from '@mui/icons-material/SentimentSatisfiedAlt
 import ImageOutlinedIcon from '@mui/icons-material/ImageOutlined';
 import TaskAltIcon from '@mui/icons-material/TaskAlt';
 import TextureIcon from '@mui/icons-material/Texture';
+import StickyNote2OutlinedIcon from '@mui/icons-material/StickyNote2Outlined';
+import FormatColorFillIcon from '@mui/icons-material/FormatColorFill';
 
 import type { ReactElement } from 'react';
 import type ActionConfig from '../../classes/action/action-config';
@@ -38,6 +40,7 @@ import TopicFontEditor from '../action-widget/pane/topic-font-editor';
 import RelationshipStyleEditor from '../action-widget/pane/relationship-style-editor';
 import BoundaryEditor from '../action-widget/pane/boundary-editor';
 import BoundaryIcon from '../icons/BoundaryIcon';
+import StickyNoteStyleEditor from '../action-widget/pane/sticky-note-style-editor';
 import RelationshipStyleIcon from '../icons/RelationshipStyleIcon';
 import TopicIconEditor from '../action-widget/pane/topic-icon-editor';
 import Editor from '../../classes/model/editor';
@@ -74,9 +77,11 @@ type PanelConfigs = Record<
   | 'editNoteConfiguration'
   | 'editLinkUrlConfiguration'
   | 'relationshipStyleConfiguration'
+  | 'stickyNoteStyleConfiguration'
   | 'editCanvasStyleConfiguration',
   MenuAction
-> & { addRelationConfiguration: ButtonAction };
+> &
+  Record<'addRelationConfiguration' | 'addStickyNoteConfiguration', ButtonAction>;
 
 /**
  * `selection` is a snapshot from useSelection rather than something read off
@@ -92,6 +97,7 @@ export const buildPanelConfigs = (
   const properties = buildNodeProperties(model.getDesigner());
   const noTopicSelected = () => selection.topicCount === 0;
   const noRelationshipSelected = () => selection.relationshipCount === 0;
+  const noStickyNoteSelected = () => selection.stickyNoteCount === 0;
 
   const styleConfiguration = panel(
     {
@@ -193,6 +199,35 @@ export const buildPanelConfigs = (
     },
     disabled: noTopicSelected,
   };
+
+  // Free on the map, so it needs nothing selected.
+  const addStickyNoteConfiguration: ButtonAction = {
+    icon: <StickyNote2OutlinedIcon />,
+    tooltip: intl.formatMessage({
+      id: 'editor-panel.tooltip-add-sticky-note',
+      defaultMessage: 'Add Sticky Note',
+    }),
+    'data-testid': 'add-sticky-note',
+    onClick: () => {
+      trackEditorPanelAction('add_sticky_note');
+      model.getDesigner().addStickyNote();
+    },
+  };
+
+  const stickyNoteStyleConfiguration = panel(
+    {
+      icon: <FormatColorFillIcon />,
+      tooltip: intl.formatMessage({
+        id: 'editor-panel.tooltip-sticky-note-color',
+        defaultMessage: 'Sticky Note Color',
+      }),
+      disabled: noStickyNoteSelected,
+    },
+    'open_sticky_note_style_editor',
+    (closeModal) => (
+      <StickyNoteStyleEditor closeModal={closeModal} colorModel={properties.stickyNoteColor} />
+    ),
+  );
 
   const editLinkUrlConfiguration = panel(
     {
@@ -296,6 +331,8 @@ export const buildPanelConfigs = (
     editLinkUrlConfiguration,
     addRelationConfiguration,
     relationshipStyleConfiguration,
+    addStickyNoteConfiguration,
+    stickyNoteStyleConfiguration,
     editCanvasStyleConfiguration,
   };
 };
@@ -306,7 +343,8 @@ export function buildEditorPanelConfig(
   selection: SelectionSnapshot,
 ): (ActionConfig | undefined)[] {
   const configs = buildPanelConfigs(model, intl, selection);
-  // In groups: how a topic looks, what it holds, the relationships, and the map.
+  // In groups: how a topic looks, what it holds, what is free on the canvas (the
+  // relationships and the sticky notes), and the map.
   return [
     configs.styleConfiguration,
     configs.fontFormatToolbarConfiguration,
@@ -320,6 +358,8 @@ export function buildEditorPanelConfig(
     undefined,
     configs.addRelationConfiguration,
     configs.relationshipStyleConfiguration,
+    configs.addStickyNoteConfiguration,
+    configs.stickyNoteStyleConfiguration,
     undefined,
     configs.editCanvasStyleConfiguration,
   ];
@@ -327,7 +367,7 @@ export function buildEditorPanelConfig(
 
 /**
  * The outline's toolbar: the tools for the topic of the row being typed (its style, font, icons,
- * image, task, note and link). Boundaries, relationships and the background are left out: a list
+ * image, task, note and link). Boundaries, relationships, sticky notes and the background are left out: a list
  * does not show them, and a relationship is drawn between topics on the canvas.
  */
 export function buildOutlinePanelConfig(

@@ -367,6 +367,13 @@ const Toolbar = ({
           justifyContent: 'center',
           zIndex: pos.zIndex ?? EDITOR_Z_INDEX.formattingToolbar,
         },
+        Boolean(pos.vertical) && {
+          maxHeight: EDITOR_LAYOUT.formattingToolbar.maxHeight,
+          overflowY: 'auto',
+          scrollbarWidth: 'none',
+          // Not cut at the top when it scrolls.
+          justifyContent: 'safe center',
+        },
       ]}
       role="menu"
       data-testid={testId}

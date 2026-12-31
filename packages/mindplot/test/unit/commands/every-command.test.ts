@@ -16,7 +16,7 @@ import {
   LAYOUTS,
   type Outcome,
 } from '../designer/command-invariants';
-import { randomEdit, randomFrom } from '../designer/random-edits';
+import { randomEdit, randomFrom, randomStickyNoteEdit } from '../designer/random-edits';
 import { buildDesigner } from './designer-harness';
 
 jest.mock('../../../src/components/export/PDFExporter', () => ({
@@ -72,6 +72,7 @@ describe('Every command', () => {
     async ({ layout, seed }) => {
       const map = await buildDesigner(everythingMap(layout));
       const random = randomFrom(seed);
+      const randomOfNotes = randomFrom(seed);
       const start = editedXml(map);
       let checked = 0;
       const check = async () => {
@@ -87,6 +88,9 @@ describe('Every command', () => {
       });
       for (let i = 0; i < 40; i += 1) {
         randomEdit(map, random);
+        if (i % 3 === 0) {
+          randomStickyNoteEdit(map, randomOfNotes);
+        }
         await check();
       }
       const end = editedXml(map);

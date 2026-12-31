@@ -37,6 +37,7 @@ export const LAYOUTS = ['mindmap', 'tree', 'list'] as const satisfies readonly L
  * Floating (5)
  * └── F1 (11)
  * Relationships: B to Floating, A1 to B1, and C11, which does not show, to D.
+ * Sticky notes: 1, and 2 with a colour and two lines.
  */
 export const everythingMap = (layout: LayoutType): string =>
   [
@@ -62,6 +63,8 @@ export const everythingMap = (layout: LayoutType): string =>
     '<relationship srcTopicId="2" destTopicId="4" lineType="3" srcCtrlPoint="40,50"',
     ' endArrow="false" startArrow="false"/>',
     '<relationship srcTopicId="9" destTopicId="10" lineType="3" endArrow="true" startArrow="false"/>',
+    '<sticky id="1" position="-420,-260" text="Yellow"/>',
+    '<sticky id="2" position="260,-300" bgColor="#fbcfe8"><text><![CDATA[Two\nlines]]></text></sticky>',
     '</map>',
   ].join('');
 
@@ -101,8 +104,9 @@ export const savedAs = (xml: string): string[] => {
     return `${parent ? `in ${parent}: ` : ''}${write(own)}`;
   });
   const relationships = Array.from(root.getElementsByTagName('relationship')).map(write).sort();
+  const notes = Array.from(root.getElementsByTagName('sticky')).map(write);
   const map = root.cloneNode(false) as Element;
-  return [write(map), ...topics, ...relationships];
+  return [write(map), ...topics, ...relationships, ...notes];
 };
 
 const shownMap = ({ designer }: Harness) => {
@@ -123,7 +127,8 @@ export const selectionOf = ({ designer }: Harness): string => {
     .filterSelectedTopics()
     .map((topic) => topic.getId())
     .sort((a, b) => a - b);
-  return [...topics, ...model.filterSelectedRelationships().map(pairOf).sort()].join(' ');
+  const notes = model.filterSelectedStickyNotes().map((note) => `note-${note.getId()}`);
+  return [...topics, ...model.filterSelectedRelationships().map(pairOf).sort(), ...notes].join(' ');
 };
 
 const hasShrinkButton = (topic: Topic): boolean => {
@@ -168,6 +173,18 @@ const drawnTopic = (topic: Topic) => {
   };
 };
 
+/** The notes go over the topics, whatever was drawn last. */
+const isStickyNoteUnderATopic = (designer: Harness['designer']): boolean => {
+  const { DOCUMENT_POSITION_FOLLOWING } = Node;
+  const model = designer.getModel();
+  return model.getStickyNotes().some((note) =>
+    model.getTopics().some((topic) => {
+      const order = note.getNode().compareDocumentPosition(topic.get2DElement().getNode());
+      return (order & DOCUMENT_POSITION_FOLLOWING) !== 0;
+    }),
+  );
+};
+
 export const drawnOn = ({ designer }: Harness) => ({
   topics: Object.fromEntries(
     designer
@@ -185,6 +202,12 @@ export const drawnOn = ({ designer }: Harness) => ({
       relationship.isVisible(),
     ])
     .sort(),
+  // In the order they are stacked.
+  stickyNotes: designer
+    .getModel()
+    .getStickyNotes()
+    .map((note) => [note.getId(), note.getTextShape().getText(), note.getColor(), note.getBox()]),
+  isStickyNoteUnderATopic: isStickyNoteUnderATopic(designer),
   layout: designer.getMindmap().getLayout(),
   theme: designer.getMindmap().getTheme(),
   canvasStyle: designer.getMindmap().getCanvasStyle(),

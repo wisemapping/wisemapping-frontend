@@ -561,6 +561,12 @@
       "value": "Adicionar relacionamento"
     }
   ],
+  "editor-panel.tooltip-add-sticky-note": [
+    {
+      "type": 0,
+      "value": "Adicionar nota adesiva"
+    }
+  ],
   "editor-panel.tooltip-add-topic-image": [
     {
       "type": 0,
@@ -583,6 +589,12 @@
     {
       "type": 0,
       "value": "Estilo de relacionamento"
+    }
+  ],
+  "editor-panel.tooltip-sticky-note-color": [
+    {
+      "type": 0,
+      "value": "Cor da nota adesiva"
     }
   ],
   "editor-panel.tooltip-task": [
@@ -2337,6 +2349,12 @@
     {
       "type": 0,
       "value": " selecionados"
+    }
+  ],
+  "touch.sticky-note-tools": [
+    {
+      "type": 0,
+      "value": "Nota adesiva"
     }
   ],
   "touch.tap-to-select": [

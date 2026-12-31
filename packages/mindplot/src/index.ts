@@ -76,7 +76,13 @@ export type { RemoteAction } from './components/remote/RemoteAction';
 export type { AcceptedAction, OwnAction } from './components/remote/EditedMap';
 export type { LockKind, TopicLock } from './components/remote/TopicLock';
 export type { default as PositionType } from './components/PositionType';
-export type { DesignerEvents, FeatureEditEvent, TopicBranch, Typing } from './components/Designer';
+export type {
+  DesignerEvents,
+  FeatureEditEvent,
+  TopicBranch,
+  Typing,
+  TypingEvent,
+} from './components/Designer';
 export type { ModelUpdateEvent } from './components/DesignerUndoManager';
 export type { LayoutType, OrientationType } from './components/layout/LayoutType';
 export type { FontStyleType } from './components/FontStyleType';
@@ -133,6 +139,8 @@ export { longDueDate, shortDueDate } from './components/model/taskDueDate';
 export type { ShownTask, TaskProgressCache } from './components/model/taskProgress';
 export { GALLERY_ICON_NAMES } from './components/GalleryIconData';
 export { default as Relationship } from './components/Relationship';
+export { default as StickyNote } from './components/StickyNote';
+export { STICKY_NOTE_COLOR } from './components/stickyNoteLook';
 export type { default as ThemeType } from './components/model/ThemeType';
 export type { ThemeVariant } from './components/theme/Theme';
 export type {

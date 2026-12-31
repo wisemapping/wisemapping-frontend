@@ -643,6 +643,12 @@
       "value": "إضافة علاقة"
     }
   ],
+  "editor-panel.tooltip-add-sticky-note": [
+    {
+      "type": 0,
+      "value": "إضافة ملاحظة لاصقة"
+    }
+  ],
   "editor-panel.tooltip-add-topic-image": [
     {
       "type": 0,
@@ -665,6 +671,12 @@
     {
       "type": 0,
       "value": "نمط العلاقة"
+    }
+  ],
+  "editor-panel.tooltip-sticky-note-color": [
+    {
+      "type": 0,
+      "value": "لون الملاحظة اللاصقة"
     }
   ],
   "editor-panel.tooltip-task": [
@@ -2419,6 +2431,12 @@
     {
       "type": 1,
       "value": "count"
+    }
+  ],
+  "touch.sticky-note-tools": [
+    {
+      "type": 0,
+      "value": "ملاحظة لاصقة"
     }
   ],
   "touch.tap-to-select": [

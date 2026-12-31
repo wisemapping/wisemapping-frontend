@@ -561,6 +561,12 @@
       "value": "Aggiungi relazione"
     }
   ],
+  "editor-panel.tooltip-add-sticky-note": [
+    {
+      "type": 0,
+      "value": "Aggiungi post-it"
+    }
+  ],
   "editor-panel.tooltip-add-topic-image": [
     {
       "type": 0,
@@ -583,6 +589,12 @@
     {
       "type": 0,
       "value": "Stile relazione"
+    }
+  ],
+  "editor-panel.tooltip-sticky-note-color": [
+    {
+      "type": 0,
+      "value": "Colore del post-it"
     }
   ],
   "editor-panel.tooltip-task": [
@@ -2337,6 +2349,12 @@
     {
       "type": 0,
       "value": " selezionati"
+    }
+  ],
+  "touch.sticky-note-tools": [
+    {
+      "type": 0,
+      "value": "Post-it"
     }
   ],
   "touch.tap-to-select": [

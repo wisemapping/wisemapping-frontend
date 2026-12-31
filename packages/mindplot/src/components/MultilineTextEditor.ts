@@ -19,6 +19,8 @@ import type { FontStyle } from '@wisemapping/web2d';
 
 import EventManager from './util/EventManager';
 import EventDispatcher from './EventDispatcher';
+import { textOfStickyNote, textOfTopic, type EditedText } from './EditedText';
+import type StickyNote from './StickyNote';
 import type Topic from './Topic';
 import isTouchDevice from './util/touchDevice';
 
@@ -26,7 +28,7 @@ import isTouchDevice from './util/touchDevice';
 type EditorEvents = { input: [Event, string] };
 
 class EditorComponent extends EventDispatcher<EditorEvents> {
-  private _topic: Topic;
+  private _edited: EditedText;
 
   // The text on the map now, and the one when the editor opened: see keepText.
   private _oldText: string | undefined;
@@ -42,22 +44,21 @@ class EditorComponent extends EventDispatcher<EditorEvents> {
   // Animation frame of the pending layout of the live preview, if any.
   private _pendingRelayout: number | undefined;
 
-  constructor(topic: Topic, onClose: () => void) {
+  constructor(edited: EditedText, onClose: () => void) {
     super();
-    this._topic = topic;
+    this._edited = edited;
 
     // Create editor ui, next to the map of the topic's designer ...
     this._containerElem = EditorComponent.buildEditor();
-    EditorComponent.anchorOf(topic)?.parentElement?.appendChild(this._containerElem);
+    EditorComponent.anchorOf(edited)?.parentElement?.appendChild(this._containerElem);
     this.registerEvents(this._containerElem);
-    // Use the model text: getText() falls back to the theme placeholder for empty topics ...
-    this._oldText = topic.getModel().getText();
+    this._oldText = edited.getText();
     this._openedText = this._oldText;
     this._onClose = onClose;
   }
 
-  getTopic(): Topic {
-    return this._topic;
+  getEdited(): EditedText {
+    return this._edited;
   }
 
   /**
@@ -65,8 +66,8 @@ class EditorComponent extends EventDispatcher<EditorEvents> {
    * designer, or its canvas container when that is not in a web component. The editor stays out
    * of the shadow DOM, where the page could not tell it has the focus.
    */
-  private static anchorOf(topic: Topic): HTMLElement | undefined {
-    const container = topic.getDesigner()?.getContainer();
+  private static anchorOf(edited: EditedText): HTMLElement | undefined {
+    const container = edited.getDesigner()?.getContainer();
     if (!container) {
       return undefined;
     }
@@ -172,7 +173,7 @@ class EditorComponent extends EventDispatcher<EditorEvents> {
         return;
       }
       const text = this.getTextAreaText();
-      this._topic.setText(text);
+      this._edited.setText(text);
 
       // Size the editor now, but lay the map out once per frame: several input events
       // can arrive within a frame (fast typing on a large map, key repeat, IME).
@@ -224,8 +225,7 @@ class EditorComponent extends EventDispatcher<EditorEvents> {
 
   /** For whoever shows the text to others while it is typed. */
   private tellTyping(text: string | undefined): void {
-    const typing = text === undefined ? undefined : { topicId: this._topic.getId(), text };
-    this._topic.getDesigner()?.fireEvent('textEdit', { typing });
+    this._edited.getDesigner()?.fireEvent('textEdit', this._edited.typing(text));
   }
 
   private resize(text?: string): void {
@@ -261,14 +261,14 @@ class EditorComponent extends EventDispatcher<EditorEvents> {
     this.cancelRelayout();
 
     // Force relayout ...
-    this._topic.getLayoutEventBus().fireEvent('forceLayout');
-    this.followTopic();
+    this._edited.layOut();
+    this.follow();
   }
 
-  /** Places it over its topic, where it is now. */
-  followTopic(): void {
+  /** Places it over its topic or note, where it is now. */
+  follow(): void {
     // Adjust position: the editor is absolute, so place it relative to its offset parent ...
-    const textShape = this._topic.getOrBuildTextShape();
+    const textShape = this._edited.getTextShape();
     this._containerElem.style.position = 'absolute';
     const { top, left } = textShape.getNativePosition(
       this._containerElem.offsetParent ?? undefined,
@@ -276,7 +276,7 @@ class EditorComponent extends EventDispatcher<EditorEvents> {
     this._containerElem.style.top = `${top}px`;
     this._containerElem.style.left = `${left}px`;
 
-    const mindmapCompData = EditorComponent.anchorOf(this._topic)?.getBoundingClientRect();
+    const mindmapCompData = EditorComponent.anchorOf(this._edited)?.getBoundingClientRect();
     const maxWidth = mindmapCompData ? mindmapCompData.width - left : 0;
     this._containerElem.style.maxWidth = `${maxWidth}px`;
   }
@@ -295,29 +295,13 @@ class EditorComponent extends EventDispatcher<EditorEvents> {
   }
 
   private updateModel(text: string) {
-    const topicId = this._topic.getId();
-
     // The text as it was: no step to undo, and the redo steps stay.
     if (text === (this._oldText ?? '')) {
       return;
     }
 
-    const actionDispatcher = this._topic.getActionDispatcher();
-    const commandContext = actionDispatcher.getCommandContext();
-
-    // Safety check: Verify the topic still exists in the designer before updating
-    // This prevents errors when the editor is connected to a topic that's being modified/removed
-    const designerTopics = commandContext.designer.getModel().getTopics();
-    const topicExists = designerTopics.some((topic) => topic.getId() === topicId);
-
-    if (!topicExists) {
-      // Topic no longer exists in the model - skip update silently
-      // This can happen during rapid UI updates or topic lifecycle transitions
-      return;
-    }
-
     try {
-      actionDispatcher.changeTextToTopic([topicId], text);
+      this._edited.commit(text);
     } catch (e) {
       // Fallback: If update still fails despite our check, log for debugging
       // but don't use console.error to avoid failing tests
@@ -326,13 +310,13 @@ class EditorComponent extends EventDispatcher<EditorEvents> {
   }
 
   show(textOverwrite?: string): void {
-    const topic = this._topic;
+    const edited = this._edited;
 
-    // Hide topic text ...
-    topic.getOrBuildTextShape().setVisibility(false);
+    // Hide its text ...
+    const nodeText = edited.getTextShape();
+    nodeText.setVisibility(false);
 
     // Set Editor Style
-    const nodeText = topic.getOrBuildTextShape();
     const fontStyle = nodeText.getFontStyle();
     fontStyle.size = nodeText.getHtmlFontSize();
     fontStyle.color = nodeText.getColor();
@@ -344,7 +328,7 @@ class EditorComponent extends EventDispatcher<EditorEvents> {
     this._containerElem.style.display = 'block';
 
     // Set editor's initial text. If the text has not been specifed, it will be empty
-    const modelText = topic.getModel().getText();
+    const modelText = edited.getText();
     const text = textOverwrite || modelText || '';
     this.setText(text);
 
@@ -390,7 +374,7 @@ class EditorComponent extends EventDispatcher<EditorEvents> {
     const textareaElem = this.getTextareaElem();
     textareaElem.value = text;
 
-    this._topic.setText(text);
+    this._edited.setText(text);
 
     this.resize(text);
   }
@@ -427,11 +411,11 @@ class EditorComponent extends EventDispatcher<EditorEvents> {
       return;
     }
     const text = this.getTextAreaText();
-    this._topic.setText(this._oldText);
+    this._edited.setText(this._oldText);
     this.updateModel(text);
     this._oldText = text;
     // The change may have drawn the text of the topic again.
-    this._topic.getOrBuildTextShape().setVisibility(false);
+    this._edited.getTextShape().setVisibility(false);
     this.resize(text);
   }
 
@@ -440,14 +424,14 @@ class EditorComponent extends EventDispatcher<EditorEvents> {
     this._closed = true;
 
     // Revert to all text ...
-    this._topic.setText(this._oldText);
+    this._edited.setText(this._oldText);
 
     this.updateModel(update ? this.getTextAreaText() : (this._openedText ?? ''));
     // Remove it form the screen ...
     this._containerElem.remove();
 
     // Restore topoc share visibility ...
-    this._topic.getOrBuildTextShape().setVisibility(true);
+    this._edited.getTextShape().setVisibility(true);
 
     this.resize();
 
@@ -472,7 +456,16 @@ class MultitTextEditor {
   }
 
   getActiveTopic(): Topic | undefined {
-    return this._component?.getTopic();
+    return this._component?.getEdited().topic;
+  }
+
+  getActiveStickyNote(): StickyNote | undefined {
+    return this._component?.getEdited().note;
+  }
+
+  /** What it is open on. */
+  getActive(): EditedText | undefined {
+    return this._component?.getEdited();
   }
 
   hasChanges(): boolean {
@@ -489,19 +482,27 @@ class MultitTextEditor {
     this._component?.insertNewLine();
   }
 
-  /** The map changed around the topic being edited: the editor goes with it. */
+  /** The map changed around what is being edited: the editor goes with it. */
   followTopic(): void {
-    this._component?.followTopic();
+    this._component?.follow();
   }
 
   show(topic: Topic, textOverwrite?: string): void {
+    this.open(textOfTopic(topic), textOverwrite);
+  }
+
+  showOnStickyNote(note: StickyNote, textOverwrite?: string): void {
+    this.open(textOfStickyNote(note), textOverwrite);
+  }
+
+  private open(edited: EditedText, textOverwrite: string | undefined): void {
     // Is it active ?
     if (this._component) {
       console.warn('Editor was already displayed. Closing previous editor.');
       this._component.close(false);
     }
     // Create a new instance
-    this._component = new EditorComponent(topic, () => {
+    this._component = new EditorComponent(edited, () => {
       this._component = undefined;
     });
     this._component.show(textOverwrite);

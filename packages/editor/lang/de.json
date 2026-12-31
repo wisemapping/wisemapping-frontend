@@ -1142,6 +1142,15 @@
   "appbar.tooltip-help": {
     "defaultMessage": "Hilfe"
   },
+  "editor-panel.tooltip-add-sticky-note": {
+    "defaultMessage": "Haftnotiz hinzufügen"
+  },
+  "editor-panel.tooltip-sticky-note-color": {
+    "defaultMessage": "Farbe der Haftnotiz"
+  },
+  "touch.sticky-note-tools": {
+    "defaultMessage": "Haftnotiz"
+  },
   "editor-panel.tooltip-boundary": {
     "defaultMessage": "Umrandung"
   },

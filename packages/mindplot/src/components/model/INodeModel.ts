@@ -509,6 +509,11 @@ abstract class INodeModel {
     return INodeModel._nextUuid;
   }
 
+  /** An id that is taken: the next ones given are higher. */
+  static reserveId(id: number): void {
+    INodeModel._nextUuid = Math.max(INodeModel._nextUuid, id);
+  }
+
   /**
    * Which ids this page gives to new topics, while others give theirs to the same map: those whose
    * remainder by `slots` is `slot`. Without it, any.

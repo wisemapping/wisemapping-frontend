@@ -657,6 +657,12 @@
       "value": "Добавить связь"
     }
   ],
+  "editor-panel.tooltip-add-sticky-note": [
+    {
+      "type": 0,
+      "value": "Добавить стикер"
+    }
+  ],
   "editor-panel.tooltip-add-topic-image": [
     {
       "type": 0,
@@ -679,6 +685,12 @@
     {
       "type": 0,
       "value": "Стиль связи"
+    }
+  ],
+  "editor-panel.tooltip-sticky-note-color": [
+    {
+      "type": 0,
+      "value": "Цвет стикера"
     }
   ],
   "editor-panel.tooltip-task": [
@@ -2433,6 +2445,12 @@
     {
       "type": 1,
       "value": "count"
+    }
+  ],
+  "touch.sticky-note-tools": [
+    {
+      "type": 0,
+      "value": "Стикер"
     }
   ],
   "touch.tap-to-select": [

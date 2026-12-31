@@ -23,6 +23,7 @@ import FeatureModelFactory from '../model/FeatureModelFactory';
 import type NodeModel from '../model/NodeModel';
 import type RelationshipModel from '../model/RelationshipModel';
 import { StrokeStyle } from '../model/RelationshipModel';
+import StickyNoteModel from '../model/StickyNoteModel';
 import type XMLMindmapSerializer from './XMLMindmapSerializer';
 import ModelCodeName from './ModelCodeName';
 import type FeatureModel from '../model/FeatureModel';
@@ -42,6 +43,8 @@ import type { CanvasStyleType } from '../model/CanvasStyleType';
 
 class XMLSerializerTango implements XMLMindmapSerializer {
   private static MAP_ROOT_NODE = 'map';
+
+  private static STICKY_NOTE = 'sticky';
 
   private _idsMap: Record<number, Element>;
 
@@ -105,6 +108,10 @@ class XMLSerializerTango implements XMLMindmapSerializer {
         mapElem.appendChild(relationDom);
       }
     });
+
+    mindmap
+      .getStickyNotes()
+      .forEach((note) => mapElem.appendChild(this._stickyNoteToXML(document, note)));
 
     return document;
   }
@@ -332,6 +339,58 @@ class XMLSerializerTango implements XMLMindmapSerializer {
     return parentTopic;
   }
 
+  private _stickyNoteToXML(document: Document, note: StickyNoteModel): Element {
+    const result = document.createElement(XMLSerializerTango.STICKY_NOTE);
+    result.setAttribute('id', String(note.getId()));
+    const { x, y } = note.getPosition();
+    result.setAttribute('position', `${x},${y}`);
+    const text = note.getText();
+    if (text) {
+      this._noteTextToXML(document, result, text);
+    }
+    const color = note.getColor();
+    if (color) {
+      result.setAttribute('bgColor', this._rmXmlInv(color));
+    }
+    return result;
+  }
+
+  /** What can not be read of a note is left out: its text is never lost for it. */
+  private static _loadStickyNotes(elements: Element[], mindmap: Mindmap): void {
+    const idOf = (element: Element) => Number.parseInt(element.getAttribute('id') ?? '', 10);
+    const written = new Set(elements.map(idOf).filter((id) => Number.isFinite(id)));
+    // As with topics: a missing or repeated id gets one that only depends on the document.
+    let lastId = 0;
+    elements.forEach((element) => {
+      let id = idOf(element);
+      if (!Number.isFinite(id) || mindmap.findStickyNoteById(id)) {
+        do {
+          lastId += 1;
+          id = lastId;
+        } while (written.has(id) || mindmap.findStickyNoteById(id));
+      } else {
+        lastId = Math.max(lastId, id);
+      }
+
+      const [x = Number.NaN, y = Number.NaN] = (element.getAttribute('position') ?? '')
+        .split(',')
+        .map((value) => Number.parseInt(value, 10));
+      const isPlaced = Number.isFinite(x) && Number.isFinite(y);
+      const note = new StickyNoteModel(isPlaced ? { x, y } : { x: 0, y: 0 }, id);
+
+      const textElement = Array.from(element.childNodes).find(
+        (child) => child.nodeType === 1 && (child as Element).tagName === 'text',
+      );
+      note.setText(
+        element.getAttribute('text') ||
+          (textElement && XMLSerializerTango._readCDATA(textElement)) ||
+          undefined,
+      );
+      note.setColor(element.getAttribute('bgColor') ?? undefined);
+      mindmap.addStickyNote(note);
+    });
+  }
+
   protected _noteTextToXML(document: Document, elem: Element, text: string) {
     if (text.indexOf('\n') === -1) {
       elem.setAttribute('text', this._rmXmlInv(text));
@@ -469,6 +528,14 @@ class XMLSerializerTango implements XMLMindmapSerializer {
         console.error(e);
       }
     });
+
+    XMLSerializerTango._loadStickyNotes(
+      childNodes
+        .filter((child) => child.nodeType === 1)
+        .map((child) => child as Element)
+        .filter((child) => child.tagName === XMLSerializerTango.STICKY_NOTE),
+      mindmap,
+    );
 
     // Older versions synthesize missing positions in their migrator. Tango requires one, so a
     // missing or corrupted position (e.g. "NaN,NaN") falls back to the parent position.

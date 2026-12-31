@@ -1142,6 +1142,15 @@
   "appbar.tooltip-help": {
     "defaultMessage": "مساعدة"
   },
+  "editor-panel.tooltip-add-sticky-note": {
+    "defaultMessage": "إضافة ملاحظة لاصقة"
+  },
+  "editor-panel.tooltip-sticky-note-color": {
+    "defaultMessage": "لون الملاحظة اللاصقة"
+  },
+  "touch.sticky-note-tools": {
+    "defaultMessage": "ملاحظة لاصقة"
+  },
   "editor-panel.tooltip-boundary": {
     "defaultMessage": "الإطار"
   },

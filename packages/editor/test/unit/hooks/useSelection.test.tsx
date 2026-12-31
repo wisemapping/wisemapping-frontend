@@ -25,13 +25,14 @@ type Listeners = Record<string, (() => void)[]>;
 /** A Model stand-in whose selection and load state the test drives directly. */
 const createModel = () => {
   const listeners: Listeners = {};
-  const state = { topics: 0, relationships: 0, loaded: true };
+  const state = { topics: 0, relationships: 0, stickyNotes: 0, loaded: true };
 
   const model = {
     isMapLoadded: () => state.loaded,
     getDesignerModel: () => ({
       countSelectedTopics: () => state.topics,
       countSelectedRelationships: () => state.relationships,
+      countSelectedStickyNotes: () => state.stickyNotes,
       // The hook runs on every selection event: listing the selection there reads every topic
       // or relationship of the map, only to count them.
       filterSelectedTopics: () => {
@@ -69,7 +70,8 @@ const Probe = ({ model }: { model: Model | undefined }) => {
   renderCount += 1;
   return (
     <span data-testid="snapshot">
-      {selection.topicCount}/{selection.relationshipCount}/{String(selection.isMapLoaded)}
+      {selection.topicCount}/{selection.relationshipCount}/{selection.stickyNoteCount}/
+      {String(selection.isMapLoaded)}
     </span>
   );
 };
@@ -83,7 +85,7 @@ describe('useSelection', () => {
 
   it('reports an empty selection with no model', () => {
     render(<Probe model={undefined} />);
-    expect(snapshot()).toBe('0/0/false');
+    expect(snapshot()).toBe('0/0/0/false');
   });
 
   it('reads the selection on mount', () => {
@@ -93,7 +95,7 @@ describe('useSelection', () => {
 
     render(<Probe model={model} />);
 
-    expect(snapshot()).toBe('2/1/true');
+    expect(snapshot()).toBe('2/1/0/true');
   });
 
   it.each(['onfocus', 'onblur', 'modelUpdate', 'loadSuccess'])(
@@ -105,7 +107,7 @@ describe('useSelection', () => {
       state.topics = 3;
       fire(event);
 
-      expect(snapshot()).toBe('3/0/true');
+      expect(snapshot()).toBe('3/0/0/true');
     },
   );
 
@@ -116,7 +118,17 @@ describe('useSelection', () => {
     state.topics = 5;
     fire('onfocus');
 
-    expect(snapshot()).toBe('5/0/true');
+    expect(snapshot()).toBe('5/0/0/true');
+  });
+
+  it('reports the sticky notes selected', () => {
+    const { model, state, fire } = createModel();
+    render(<Probe model={model} />);
+
+    state.stickyNotes = 2;
+    fire('onfocus');
+
+    expect(snapshot()).toBe('0/0/2/true');
   });
 
   it('reports an empty selection while the map has not loaded', () => {
@@ -126,20 +138,20 @@ describe('useSelection', () => {
 
     render(<Probe model={model} />);
 
-    expect(snapshot()).toBe('0/0/false');
+    expect(snapshot()).toBe('0/0/0/false');
   });
 
   it('picks the selection up once the map finishes loading', () => {
     const { model, state, fire } = createModel();
     state.loaded = false;
     render(<Probe model={model} />);
-    expect(snapshot()).toBe('0/0/false');
+    expect(snapshot()).toBe('0/0/0/false');
 
     state.loaded = true;
     state.topics = 1;
     fire('loadSuccess');
 
-    expect(snapshot()).toBe('1/0/true');
+    expect(snapshot()).toBe('1/0/0/true');
   });
 
   it('does not re-render when an event leaves the selection unchanged', () => {
@@ -190,13 +202,13 @@ describe('useSelection', () => {
 
     rerender(<Probe model={second.model} />);
 
-    expect(snapshot()).toBe('2/0/true');
+    expect(snapshot()).toBe('2/0/0/true');
     expect(first.listeners['onfocus']).toHaveLength(0);
     expect(second.listeners['onfocus']).toHaveLength(1);
 
     second.state.topics = 4;
     second.fire('onfocus');
-    expect(snapshot()).toBe('4/0/true');
+    expect(snapshot()).toBe('4/0/0/true');
   });
 
   it('survives a model whose getDesigner throws', () => {
@@ -209,6 +221,6 @@ describe('useSelection', () => {
     } as unknown as Model;
 
     expect(() => render(<Probe model={model} />)).not.toThrow();
-    expect(snapshot()).toBe('0/0/false');
+    expect(snapshot()).toBe('0/0/0/false');
   });
 });

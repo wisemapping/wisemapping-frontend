@@ -1142,6 +1142,15 @@
   "appbar.tooltip-help": {
     "defaultMessage": "ヘルプ"
   },
+  "editor-panel.tooltip-add-sticky-note": {
+    "defaultMessage": "付箋を追加"
+  },
+  "editor-panel.tooltip-sticky-note-color": {
+    "defaultMessage": "付箋の色"
+  },
+  "touch.sticky-note-tools": {
+    "defaultMessage": "付箋"
+  },
   "editor-panel.tooltip-boundary": {
     "defaultMessage": "境界線"
   },
