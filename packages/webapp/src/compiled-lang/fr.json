@@ -4427,6 +4427,12 @@
       "value": "Laissez toute personne ayant le lien la voir"
     }
   ],
+  "welcome-map.background": [
+    {
+      "type": 0,
+      "value": "Changez le fond de la carte"
+    }
+  ],
   "welcome-map.boundary": [
     {
       "type": 0,

@@ -4521,6 +4521,12 @@
       "value": "Откройте просмотр всем, у кого есть ссылка"
     }
   ],
+  "welcome-map.background": [
+    {
+      "type": 0,
+      "value": "Меняйте фон карты"
+    }
+  ],
   "welcome-map.boundary": [
     {
       "type": 0,

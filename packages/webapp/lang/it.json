@@ -1922,6 +1922,9 @@
   "welcome-map.colors": {
     "defaultMessage": "Temi, colori e forme"
   },
+  "welcome-map.background": {
+    "defaultMessage": "Cambia lo sfondo della mappa"
+  },
   "welcome-map.icons": {
     "defaultMessage": "Icone ed emoji"
   },

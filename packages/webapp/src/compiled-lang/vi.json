@@ -4382,6 +4382,12 @@
       "value": "Cho phép bất kỳ ai có liên kết xem"
     }
   ],
+  "welcome-map.background": [
+    {
+      "type": 0,
+      "value": "Thay đổi nền của sơ đồ"
+    }
+  ],
   "welcome-map.boundary": [
     {
       "type": 0,

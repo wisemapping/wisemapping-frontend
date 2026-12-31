@@ -4559,6 +4559,12 @@
       "value": "اسمح لأي شخص لديه الرابط بمشاهدتها"
     }
   ],
+  "welcome-map.background": [
+    {
+      "type": 0,
+      "value": "غيّر خلفية الخريطة"
+    }
+  ],
   "welcome-map.boundary": [
     {
       "type": 0,

@@ -1928,6 +1928,9 @@
   "welcome-map.anyone": {
     "defaultMessage": "Let anyone with the link view it"
   },
+  "welcome-map.background": {
+    "defaultMessage": "Change the background of the map"
+  },
   "welcome-map.boundary": {
     "defaultMessage": "Put a boundary around a branch"
   },

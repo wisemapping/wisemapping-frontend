@@ -4435,6 +4435,12 @@
       "value": "Deja que cualquiera con el enlace lo vea"
     }
   ],
+  "welcome-map.background": [
+    {
+      "type": 0,
+      "value": "Cambia el fondo del mapa"
+    }
+  ],
   "welcome-map.boundary": [
     {
       "type": 0,

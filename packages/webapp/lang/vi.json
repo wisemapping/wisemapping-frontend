@@ -1907,6 +1907,9 @@
   "welcome-map.colors": {
     "defaultMessage": "Giao diện, màu sắc và hình dạng"
   },
+  "welcome-map.background": {
+    "defaultMessage": "Thay đổi nền của sơ đồ"
+  },
   "welcome-map.drag": {
     "defaultMessage": "Kéo một chủ đề để di chuyển"
   },

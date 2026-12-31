@@ -1922,6 +1922,9 @@
   "welcome-map.colors": {
     "defaultMessage": "Designs, Farben und Formen"
   },
+  "welcome-map.background": {
+    "defaultMessage": "Ändere den Hintergrund der Mindmap"
+  },
   "welcome-map.icons": {
     "defaultMessage": "Symbole und Emojis"
   },

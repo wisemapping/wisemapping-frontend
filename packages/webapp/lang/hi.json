@@ -1922,6 +1922,9 @@
   "welcome-map.colors": {
     "defaultMessage": "थीम, रंग और आकार"
   },
+  "welcome-map.background": {
+    "defaultMessage": "मैप की पृष्ठभूमि बदलें"
+  },
   "welcome-map.icons": {
     "defaultMessage": "आइकन और इमोजी"
   },
