@@ -1197,7 +1197,7 @@
     "defaultMessage": "Freigegebene Kopien: {changed}. Geprüfte Inhalte: {processed}."
   },
   "admin.jobs.result.map-content-sweep": {
-    "defaultMessage": "Gelöschte Dateien: {changed}. Geprüfte Dateien: {processed}."
+    "defaultMessage": "Gelöschte Dateien: {changed} von {processed} in der Warteschlange."
   },
   "admin.jobs.result.inactive-mindmap-migration": {
     "defaultMessage": "Archivierte Maps: {changed}. Geprüfte Konten: {processed}."

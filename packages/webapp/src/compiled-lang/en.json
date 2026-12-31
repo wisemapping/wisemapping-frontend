@@ -1256,7 +1256,7 @@
     },
     {
       "type": 0,
-      "value": ". Files checked: "
+      "value": " of "
     },
     {
       "type": 1,
@@ -1264,7 +1264,7 @@
     },
     {
       "type": 0,
-      "value": "."
+      "value": " in the queue."
     }
   ],
   "admin.jobs.result.spam-detection": [

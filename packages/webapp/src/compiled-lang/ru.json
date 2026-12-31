@@ -1286,7 +1286,7 @@
     },
     {
       "type": 0,
-      "value": ". Проверено файлов: "
+      "value": " из "
     },
     {
       "type": 1,
@@ -1294,7 +1294,7 @@
     },
     {
       "type": 0,
-      "value": "."
+      "value": " в очереди."
     }
   ],
   "admin.jobs.result.spam-detection": [

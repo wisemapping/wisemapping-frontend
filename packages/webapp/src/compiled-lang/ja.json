@@ -1221,15 +1221,7 @@
   "admin.jobs.result.map-content-sweep": [
     {
       "type": 0,
-      "value": "削除したファイル: "
-    },
-    {
-      "type": 1,
-      "value": "changed"
-    },
-    {
-      "type": 0,
-      "value": "。確認したファイル: "
+      "value": "削除したファイル: キュー内の "
     },
     {
       "type": 1,
@@ -1237,7 +1229,15 @@
     },
     {
       "type": 0,
-      "value": "。"
+      "value": " 件中 "
+    },
+    {
+      "type": 1,
+      "value": "changed"
+    },
+    {
+      "type": 0,
+      "value": " 件。"
     }
   ],
   "admin.jobs.result.spam-detection": [

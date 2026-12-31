@@ -1240,19 +1240,19 @@
   "admin.jobs.result.map-content-sweep": [
     {
       "type": 0,
-      "value": "हटाई गई फ़ाइलें: "
-    },
-    {
-      "type": 1,
-      "value": "changed"
-    },
-    {
-      "type": 0,
-      "value": "। जाँची गई फ़ाइलें: "
+      "value": "हटाई गई फ़ाइलें: कतार की "
     },
     {
       "type": 1,
       "value": "processed"
+    },
+    {
+      "type": 0,
+      "value": " में से "
+    },
+    {
+      "type": 1,
+      "value": "changed"
     },
     {
       "type": 0,

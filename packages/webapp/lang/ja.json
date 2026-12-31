@@ -1197,7 +1197,7 @@
     "defaultMessage": "解放したコピー: {changed}。確認した内容: {processed}。"
   },
   "admin.jobs.result.map-content-sweep": {
-    "defaultMessage": "削除したファイル: {changed}。確認したファイル: {processed}。"
+    "defaultMessage": "削除したファイル: キュー内の {processed} 件中 {changed} 件。"
   },
   "admin.jobs.result.inactive-mindmap-migration": {
     "defaultMessage": "アーカイブしたマップ: {changed}、確認したアカウント: {processed}"

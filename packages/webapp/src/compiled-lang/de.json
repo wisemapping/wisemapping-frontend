@@ -1256,7 +1256,7 @@
     },
     {
       "type": 0,
-      "value": ". Geprüfte Dateien: "
+      "value": " von "
     },
     {
       "type": 1,
@@ -1264,7 +1264,7 @@
     },
     {
       "type": 0,
-      "value": "."
+      "value": " in der Warteschlange."
     }
   ],
   "admin.jobs.result.spam-detection": [

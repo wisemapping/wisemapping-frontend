@@ -1256,7 +1256,7 @@
     },
     {
       "type": 0,
-      "value": ". File controllati: "
+      "value": " su "
     },
     {
       "type": 1,
@@ -1264,7 +1264,7 @@
     },
     {
       "type": 0,
-      "value": "."
+      "value": " in coda."
     }
   ],
   "admin.jobs.result.spam-detection": [
