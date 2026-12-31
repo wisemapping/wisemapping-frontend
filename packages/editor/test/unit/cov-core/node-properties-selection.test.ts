@@ -36,6 +36,7 @@ type TopicProps = {
   connectionColor?: string;
   connectionStyle?: number;
   shapeType?: string;
+  textWidth?: number;
   link?: string;
   note?: string;
   emoji?: string;
@@ -62,6 +63,7 @@ const fakeTopic = (props: TopicProps = {}) => {
     getModel: () => ({
       getConnectionStyle: () => props.connectionStyle,
       getShapeType: () => props.shapeType,
+      getTextWidth: () => props.textWidth,
       // The topic's own values, as the map sets them (undefined when the theme decides).
       getFontFamily: () => props.fontFamily,
       getFontColor: () => props.fontColor,
@@ -108,6 +110,7 @@ const DESIGNER_METHODS = [
   'changeRelationshipEndArrow',
   'changeRelationshipStartArrow',
   'changeShapeType',
+  'changeTextWidth',
   'changeLayout',
 ] as const;
 
@@ -305,6 +308,14 @@ describe('buildNodeProperties topic colour and border models', () => {
     const { properties, spies } = setup({ topics: [fakeTopic()] });
     properties.shape.setValue('elipse' as never);
     expect(spies.changeShapeType).toHaveBeenCalledWith('elipse');
+  });
+
+  it('reports a width when any of the selected topics has one, and takes it away', () => {
+    const { properties, spies } = setup({ topics: [fakeTopic(), fakeTopic({ textWidth: 120 })] });
+    expect(properties.textWidth.getValue()).toBe(120);
+    properties.textWidth.setValue(undefined);
+    expect(spies.changeTextWidth).toHaveBeenCalledWith(undefined);
+    expect(setup({ topics: [fakeTopic()] }).properties.textWidth.getValue()).toBeUndefined();
   });
 });
 

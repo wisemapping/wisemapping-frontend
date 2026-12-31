@@ -21,7 +21,8 @@ import type { LocaleMessages } from './en';
 const VI: LocaleMessages = {
   LOADING: 'Đang tải ..',
   TOPIC_IN_USE: '{name} đang làm việc trên chủ đề này. Hãy thử lại khi họ làm xong.',
-  UNDO_NOT_POSSIBLE: 'Không thể hoàn tác thay đổi đó: sau đó đã có người khác thay đổi cùng nội dung.',
+  UNDO_NOT_POSSIBLE:
+    'Không thể hoàn tác thay đổi đó: sau đó đã có người khác thay đổi cùng nội dung.',
   ZOOM_IN_ERROR: 'Mức phóng to quá cao.',
   ZOOM_ERROR: 'Không thể thu phóng thêm nữa.',
   ONLY_ONE_TOPIC_MUST_BE_SELECTED: 'Không thể tạo chủ đề. Chỉ được chọn một chủ đề.',
@@ -47,6 +48,7 @@ const VI: LocaleMessages = {
   ENTER_TO_CREATE_SIBLING: 'để tạo chủ đề cùng cấp',
   PLUS_TOOLTIP_CREATE_CHILD: 'Tạo chủ đề con',
   PLUS_TOOLTIP_CREATE_SIBLING: 'Tạo chủ đề cùng cấp',
+  TOPIC_WIDTH_TOOLTIP: 'Kéo để thay đổi chiều rộng. Nhấp đúp để dùng chiều rộng tự động.',
   LINK: 'Liên kết',
   MAP_LINK: 'Sơ đồ tư duy',
   NOTE: 'Ghi chú',

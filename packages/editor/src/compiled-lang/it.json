@@ -2327,6 +2327,12 @@
       "value": "Argomento"
     }
   ],
+  "unified-styling.automatic-width": [
+    {
+      "type": 0,
+      "value": "Larghezza automatica"
+    }
+  ],
   "unified-styling.background-color": [
     {
       "type": 0,
@@ -2379,6 +2385,12 @@
     {
       "type": 0,
       "value": "Forma"
+    }
+  ],
+  "unified-styling.width": [
+    {
+      "type": 0,
+      "value": "Larghezza"
     }
   ],
   "view-switch.label": [

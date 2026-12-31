@@ -19,6 +19,7 @@
 import type ScreenManager from './ScreenManager';
 import type Topic from './Topic';
 import type Designer from './Designer';
+import TopicWidthHandle, { type EdgeBox } from './TopicWidthHandle';
 import ColorUtil from './theme/ColorUtil';
 import type { ThemeVariant } from './theme/Theme';
 import type { AddButtons } from './layout/strategy/LayoutStrategy';
@@ -93,6 +94,8 @@ class HTMLTopicSelected {
   private _rightPlus: HTMLDivElement | undefined;
 
   private _bottomPlus: HTMLDivElement | undefined;
+
+  private _widthHandle: TopicWidthHandle | undefined;
 
   private _screenManager: ScreenManager;
 
@@ -444,6 +447,42 @@ class HTMLTopicSelected {
     this.updateHelperBox(geometry, hasChildren);
     this.ensurePlusButtons();
     this.updatePlusButtons(geometry, hasChildren, otherTopics);
+    this.updateWidthHandle(geometry);
+  }
+
+  /** On the edge the topic grows by: the one away from its parent. */
+  private updateWidthHandle(geometry: OverlayGeometry): void {
+    this.withTopic((topic) => {
+      this._widthHandle ??= this.buildWidthHandle(topic);
+      const { isOnLeft, topicLeft, topicRight, topicBottom, topicCenterY } = geometry;
+      const box: EdgeBox = {
+        edge: isOnLeft ? 'left' : 'right',
+        x: isOnLeft ? topicLeft : topicRight,
+        top: 2 * topicCenterY - topicBottom,
+        width: topicRight - topicLeft,
+        height: 2 * (topicBottom - topicCenterY),
+      };
+      // A picture has no text to wrap.
+      const hasText = topic.getShapeType() !== 'image';
+      this._widthHandle.update(
+        hasText ? box : undefined,
+        topic.getConnectionColor(topic.getThemeVariant()),
+      );
+    });
+  }
+
+  private buildWidthHandle(topic: Topic): TopicWidthHandle {
+    return new TopicWidthHandle(
+      this._containerElement,
+      topic.get2DElement().getNode(),
+      CANVAS_AFFORDANCE_Z_INDEX,
+      (edge, press) => topic.getDesigner()?.dragTopicWidth(topic, edge, press),
+      () => {
+        if (topic.getModel().getTextWidth() !== undefined) {
+          topic.getActionDispatcher().changeTextWidthToTopic([topic.getId()], undefined);
+        }
+      },
+    );
   }
 
   /**
@@ -1032,6 +1071,8 @@ class HTMLTopicSelected {
         this._helperContainer.style.display = 'none';
       }
 
+      this._widthHandle?.hide();
+
       if (this._rightPlus) {
         this._rightPlus.style.display = 'none';
         this._rightPlus.style.pointerEvents = 'none';
@@ -1181,6 +1222,9 @@ class HTMLTopicSelected {
     // Clear references
     this._overlayContainer = undefined;
     this._overlay = undefined;
+
+    this._widthHandle?.dispose();
+    this._widthHandle = undefined;
 
     // Remove plus buttons from main container
     if (this._rightPlus && this._rightPlus.parentElement) {

@@ -46,6 +46,7 @@ import RemoteChanges from './RemoteChanges';
 import Relationship from './Relationship';
 import StickyNote from './StickyNote';
 import StickyNoteDrag from './StickyNoteDrag';
+import TopicWidthDrag, { type TopicEdge } from './TopicWidthDrag';
 import { boxOf, type Box } from './EditedText';
 import StickyNoteModel from './model/StickyNoteModel';
 
@@ -203,6 +204,8 @@ class Designer extends EventDispispatcher<DesignerEvents> {
 
   private _stickyNoteDrag: StickyNoteDrag;
 
+  private _topicWidthDrag: TopicWidthDrag;
+
   private _relPivot: RelationshipPivot;
 
   private _cleanScreen!: () => void;
@@ -335,6 +338,9 @@ class Designer extends EventDispispatcher<DesignerEvents> {
       this._canvas,
       () => this._cancelPanOnRelease?.(),
       (note, position) => this._actionDispatcher.moveStickyNote(note.getId(), position),
+    );
+    this._topicWidthDrag = new TopicWidthDrag(this._canvas, (topic, width) =>
+      this._actionDispatcher.changeTextWidthToTopic([topic.getId()], width),
     );
 
     this._topicEventDispatcher = new TopicEventDispatcher(this.isReadOnly());
@@ -725,6 +731,23 @@ class Designer extends EventDispispatcher<DesignerEvents> {
   /** @internal A sticky note was pressed: it goes with the pointer. */
   dragStickyNote(note: StickyNote, press: MouseEvent): void {
     this._stickyNoteDrag.start(note, press);
+  }
+
+  /** @internal An edge of a topic was pressed: it goes with the pointer. */
+  dragTopicWidth(topic: Topic, edge: TopicEdge, press: MouseEvent): void {
+    // The text being typed is kept, and wrapped with the rest.
+    this.getTextEditor().close(true);
+    if (!this.isReadOnly() && !this.isContentLocked(topic.getId())) {
+      this._topicWidthDrag.start(topic, edge, press);
+    }
+  }
+
+  /** The width the selected topics wrap their text at, or undefined to be as wide as it is. */
+  changeTextWidth(width: number | undefined): void {
+    const topicsIds = this.getModel().filterTopicsIds();
+    if (topicsIds.length > 0) {
+      this._actionDispatcher.changeTextWidthToTopic(topicsIds, width);
+    }
   }
 
   /** Gives a colour to the sticky notes selected, or the usual one when it is undefined. */
@@ -1794,6 +1817,7 @@ class Designer extends EventDispispatcher<DesignerEvents> {
     this.getTextEditor().close(false);
     this._dragManager?.cancel();
     this._stickyNoteDrag.cancel();
+    this._topicWidthDrag.cancel();
   }
 
   /**
@@ -2268,6 +2292,7 @@ class Designer extends EventDispispatcher<DesignerEvents> {
     this._clearFocusRecursively(node);
     // Ensure any inline editors bound to this topic or its descendants are closed before removal
     node.closeEditors();
+    this._topicWidthDrag.cancel(node);
     node.disconnect(this._canvas);
 
     // remove children
@@ -2966,6 +2991,7 @@ class Designer extends EventDispispatcher<DesignerEvents> {
     // Read-only designers have no drag manager ...
     this._dragManager?.cancel();
     this._stickyNoteDrag.cancel();
+    this._topicWidthDrag.cancel();
     this._canvas.dispose();
 
     ActionDispatcher.clearInstance(this._actionDispatcher);

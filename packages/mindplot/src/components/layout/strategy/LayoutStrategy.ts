@@ -109,6 +109,12 @@ export interface LayoutStrategy {
   moveSelection(navigator: TopicNavigator, node: Topic, direction: ArrowDirection): boolean;
 
   readonly addButtons: AddButtons;
+
+  /**
+   * How much wider a topic gets for each step its outer edge moves: twice as much when it is placed
+   * by its centre, as the other edge moves too.
+   */
+  widthPerStep(topic: Topic): 1 | 2;
 }
 
 export default LayoutStrategy;

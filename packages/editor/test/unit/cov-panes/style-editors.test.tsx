@@ -81,6 +81,7 @@ describe('RelationshipStyleEditor', () => {
 
 type StyleModels = {
   shapeModel: ReturnType<typeof property<TopicShapeType | undefined>>;
+  textWidthModel: ReturnType<typeof property<number | undefined>>;
   fillColorModel: ReturnType<typeof property<string | undefined>>;
   borderColorModel: ReturnType<typeof property<string | undefined>>;
   borderStyleModel: ReturnType<typeof property<StrokeStyle | undefined>>;
@@ -90,6 +91,7 @@ type StyleModels = {
 
 const styleModels = (overrides: Partial<StyleModels> = {}): StyleModels => ({
   shapeModel: property<TopicShapeType | undefined>(undefined),
+  textWidthModel: property<number | undefined>(undefined),
   fillColorModel: property<string | undefined>(undefined),
   borderColorModel: property<string | undefined>(undefined),
   borderStyleModel: property<StrokeStyle | undefined>(undefined),
@@ -131,6 +133,17 @@ describe('TopicStyleEditor', () => {
       fireEvent.click(screen.getByRole('button', { name: '#ffff00' }));
       expect(m.fillColorModel.setValue).toHaveBeenCalledWith('#ffff00');
     }
+  });
+
+  it('offers the automatic width only to topics with a width', () => {
+    const { unmount } = renderPane(<TopicStyleEditor closeModal={jest.fn()} {...styleModels()} />);
+    expect(screen.queryByRole('button', { name: 'Automatic width' })).toBeNull();
+    unmount();
+
+    const m = styleModels({ textWidthModel: property<number | undefined>(120) });
+    renderPane(<TopicStyleEditor closeModal={jest.fn()} {...m} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Automatic width' }));
+    expect(m.textWidthModel.setValue).toHaveBeenCalledWith(undefined);
   });
 
   it('sets the border style and, once one is set, its colour', () => {

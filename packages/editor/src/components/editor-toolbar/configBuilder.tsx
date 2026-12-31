@@ -110,6 +110,7 @@ export const buildPanelConfigs = (
       <TopicStyleEditor
         closeModal={closeModal}
         shapeModel={properties.shape}
+        textWidthModel={properties.textWidth}
         fillColorModel={properties.fillColor}
         borderColorModel={properties.borderColor}
         borderStyleModel={properties.borderStyle}

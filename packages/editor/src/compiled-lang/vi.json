@@ -2297,6 +2297,12 @@
       "value": "Chủ đề"
     }
   ],
+  "unified-styling.automatic-width": [
+    {
+      "type": 0,
+      "value": "Chiều rộng tự động"
+    }
+  ],
   "unified-styling.background-color": [
     {
       "type": 0,
@@ -2349,6 +2355,12 @@
     {
       "type": 0,
       "value": "Hình dạng"
+    }
+  ],
+  "unified-styling.width": [
+    {
+      "type": 0,
+      "value": "Chiều rộng"
     }
   ],
   "view-switch.label": [

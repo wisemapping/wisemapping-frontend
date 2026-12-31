@@ -17,6 +17,7 @@
  */
 
 import React, { ReactElement, useState } from 'react';
+import Button from '@mui/material/Button';
 import Tab from '@mui/material/Tab';
 import CloseIcon from '@mui/icons-material/Close';
 import { FormattedMessage } from 'react-intl';
@@ -141,6 +142,7 @@ interface TopicStyleEditorProps {
   closeModal: () => void;
   // Topic styling models
   shapeModel: NodeProperty<TopicShapeType | undefined>;
+  textWidthModel: NodeProperty<number | undefined>;
   fillColorModel: NodeProperty<string | undefined>;
   borderColorModel: NodeProperty<string | undefined>;
   borderStyleModel: NodeProperty<StrokeStyle | undefined>;
@@ -452,6 +454,23 @@ const TopicStyleEditor = (props: TopicStyleEditorProps): ReactElement => {
                 </PaneCenteredRow>
               </>
             )}
+
+          {/* Width - Only shown when somebody changed it */}
+          {props.textWidthModel.getValue() !== undefined && (
+            <>
+              <StyleSubsectionTitle variant="subtitle2" gutterBottom>
+                <FormattedMessage id="unified-styling.width" defaultMessage="Width" />
+              </StyleSubsectionTitle>
+              <PaneCenteredRow>
+                <Button size="small" onClick={() => props.textWidthModel.setValue(undefined)}>
+                  <FormattedMessage
+                    id="unified-styling.automatic-width"
+                    defaultMessage="Automatic width"
+                  />
+                </Button>
+              </PaneCenteredRow>
+            </>
+          )}
         </StyleTabContent>
       </TabPanel>
 

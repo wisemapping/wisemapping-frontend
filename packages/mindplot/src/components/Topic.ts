@@ -75,6 +75,7 @@ type AppliedTextValues = {
   family?: string;
   text?: string;
   strikethrough?: boolean;
+  wrapWidth?: number | undefined;
 };
 
 type TopicCornerCoordinates = {
@@ -688,7 +689,16 @@ abstract class Topic extends NodeGraph {
 
     const model = this.getModel();
     model.setText(modelText);
+    this.redrawResized();
+  }
 
+  /** Shows the text wrapped at another width, while it is dragged: it is not a change of the map yet. */
+  setTextWidth(width: number | undefined): void {
+    this.getModel().setTextWidth(width);
+    this.redrawResized();
+  }
+
+  private redrawResized(): void {
     // The text does not change how the descendants render, only where the lines that
     // meet this topic are drawn: redraw this topic and the descendants' connection
     // lines, as a redraw of the whole subtree did, but not the topics. Their
@@ -1537,6 +1547,7 @@ abstract class Topic extends NodeGraph {
         family: fontFamily,
         text,
         strikethrough: this._taskCompleted,
+        wrapWidth: this.getModel().getTextWidth(),
       });
 
       // Update outer shape style ...
@@ -1736,6 +1747,9 @@ abstract class Topic extends NodeGraph {
     }
     if (applied.family !== values.family) {
       textShape.setFontName(values.family);
+    }
+    if (applied.wrapWidth !== values.wrapWidth) {
+      textShape.setWrapWidth(values.wrapWidth);
     }
     if (applied.text !== values.text) {
       textShape.setText(values.text);

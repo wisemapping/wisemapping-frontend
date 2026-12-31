@@ -2315,6 +2315,12 @@
       "value": "Sujet"
     }
   ],
+  "unified-styling.automatic-width": [
+    {
+      "type": 0,
+      "value": "Largeur automatique"
+    }
+  ],
   "unified-styling.background-color": [
     {
       "type": 0,
@@ -2367,6 +2373,12 @@
     {
       "type": 0,
       "value": "Forme"
+    }
+  ],
+  "unified-styling.width": [
+    {
+      "type": 0,
+      "value": "Largeur"
     }
   ],
   "view-switch.label": [

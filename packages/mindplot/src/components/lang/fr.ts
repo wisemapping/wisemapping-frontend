@@ -51,6 +51,8 @@ const FR: LocaleMessages = {
   ENTER_TO_CREATE_SIBLING: 'pour créer un frère',
   PLUS_TOOLTIP_CREATE_CHILD: 'Créer un noeud enfant',
   PLUS_TOOLTIP_CREATE_SIBLING: 'Créer un noeud frère',
+  TOPIC_WIDTH_TOOLTIP:
+    'Faites glisser pour changer la largeur. Double-cliquez pour une largeur automatique.',
   LINK: 'Lien',
   MAP_LINK: 'Carte mentale',
   NOTE: 'Note',

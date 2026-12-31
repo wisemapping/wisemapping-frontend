@@ -1150,5 +1150,11 @@
   },
   "touch.sticky-note-tools": {
     "defaultMessage": "Pense-bête"
+  },
+  "unified-styling.automatic-width": {
+    "defaultMessage": "Largeur automatique"
+  },
+  "unified-styling.width": {
+    "defaultMessage": "Largeur"
   }
 }

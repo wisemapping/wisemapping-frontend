@@ -51,6 +51,8 @@ const IT: LocaleMessages = {
   ENTER_TO_CREATE_SIBLING: 'per creare un fratello',
   PLUS_TOOLTIP_CREATE_CHILD: 'Crea argomento figlio',
   PLUS_TOOLTIP_CREATE_SIBLING: 'Crea argomento fratello',
+  TOPIC_WIDTH_TOOLTIP:
+    'Trascina per cambiare la larghezza. Doppio clic per la larghezza automatica.',
   LINK: 'Collegamento',
   MAP_LINK: 'Mappa mentale',
   NOTE: 'Nota',

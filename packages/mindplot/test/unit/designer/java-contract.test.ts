@@ -149,6 +149,11 @@ const RARE: Record<string, string> = {
       <link url="javascript:alert(1)"/><note contentType="html"><![CDATA[<b>x</b>]]></note></topic>
     </topic><topic id="7" text="Free" order="3"><link url="C0FFEE00C0FFEE00C0FFEE00C0FFEE00"
       urlType="map"/></topic></map>`,
+  'rare-text-widths': `<map version="tango"><topic central="true" text="C" id="1" textWidth="40">
+    <topic id="2" text="Px" order="0" textWidth="120px"/><topic id="3" text="Low" order="1" textWidth="39"/>
+    <topic id="4" text="High" order="2" textWidth="1001"/><topic id="5" text="Max" order="3" textWidth="1000"/>
+    <topic id="6" text="Not a number" order="4" textWidth="auto"/><topic id="7" text="Empty" order="5" textWidth=""/>
+    <topic id="8" text="Decimal" order="6" textWidth="99.9" connColor="#abc" metadata="{}"/></topic></map>`,
   'rare-sticky-notes': `<map version="tango"><topic central="true" text="C" id="1"/>
     <sticky text="No id" position="1,2"/><sticky id="5" text="Repeated" position="NaN,3"/>
     <sticky id="5" text="Repeated too" position="-7"/><sticky id="-3" position="4.9,-5.9px"/>

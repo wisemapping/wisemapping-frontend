@@ -52,6 +52,7 @@ const DE: LocaleMessages = {
   ENTER_TO_CREATE_SIBLING: 'um Geschwister zu erstellen',
   PLUS_TOOLTIP_CREATE_CHILD: 'Kind-Thema erstellen',
   PLUS_TOOLTIP_CREATE_SIBLING: 'Geschwister-Thema erstellen',
+  TOPIC_WIDTH_TOOLTIP: 'Ziehen, um die Breite zu ändern. Doppelklick für automatische Breite.',
   LINK: 'Verknüpfung',
   MAP_LINK: 'Mindmap',
   NOTE: 'Notiz',

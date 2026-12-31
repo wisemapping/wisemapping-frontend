@@ -2423,6 +2423,12 @@
       "value": "Тема"
     }
   ],
+  "unified-styling.automatic-width": [
+    {
+      "type": 0,
+      "value": "Автоматична ширина"
+    }
+  ],
   "unified-styling.background-color": [
     {
       "type": 0,
@@ -2475,6 +2481,12 @@
     {
       "type": 0,
       "value": "Форма"
+    }
+  ],
+  "unified-styling.width": [
+    {
+      "type": 0,
+      "value": "Ширина"
     }
   ],
   "view-switch.label": [
