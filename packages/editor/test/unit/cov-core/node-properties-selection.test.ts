@@ -40,6 +40,9 @@ type TopicProps = {
   note?: string;
   emoji?: string;
   galleryIcon?: string;
+  boundaryStyle?: string;
+  boundaryColor?: string;
+  boundaryText?: string;
 };
 
 const fakeTopic = (props: TopicProps = {}) => {
@@ -65,6 +68,9 @@ const fakeTopic = (props: TopicProps = {}) => {
       // The topic's own values, as the map sets them (undefined when the theme decides).
       getFontFamily: () => props.fontFamily,
       getFontColor: () => props.fontColor,
+      getBoundaryStyle: () => props.boundaryStyle,
+      getBoundaryColor: () => props.boundaryColor,
+      getBoundaryText: () => props.boundaryText,
     }),
   };
   return topic;
@@ -109,6 +115,8 @@ const DESIGNER_METHODS = [
   'changeRelationshipStartArrow',
   'changeShapeType',
   'changeLayout',
+  'changeBoundary',
+  'changeStickyNoteColor',
 ] as const;
 
 type DesignerMethod = (typeof DESIGNER_METHODS)[number];
@@ -117,6 +125,8 @@ const setup = (
   options: {
     topics?: FakeTopic[];
     relationship?: ReturnType<typeof fakeRelationship>;
+    /** The colours of the selected sticky notes. */
+    stickyNotes?: string[];
     variant?: string;
     theme?: string;
     layout?: string;
@@ -133,6 +143,10 @@ const setup = (
       selectedTopic: () => topics[0],
       selectedRelationship: () => options.relationship,
       filterSelectedTopics: () => topics,
+      filterSelectedStickyNotes: () =>
+        (options.stickyNotes ?? []).map((color) => ({
+          getModel: () => ({ getColor: () => color }),
+        })),
     }),
     getThemeVariant: () => options.variant ?? 'light',
     getMindmap: () => ({ getTheme: () => options.theme ?? 'prism' }),
@@ -479,6 +493,48 @@ describe('buildNodeProperties relationship models', () => {
     properties.relationshipStartArrow.setValue(false);
     expect(spies.changeRelationshipEndArrow).toHaveBeenCalledWith(true);
     expect(spies.changeRelationshipStartArrow).toHaveBeenCalledWith(false);
+  });
+});
+
+describe('buildNodeProperties boundary models', () => {
+  const release = { boundaryStyle: 'dashed', boundaryColor: '#cc0000', boundaryText: 'Release' };
+
+  it('reads the boundary of the selected topics where they agree', () => {
+    const { properties } = setup({
+      topics: [fakeTopic(release), fakeTopic({ ...release, boundaryText: 'Later' })],
+    });
+    expect(properties.boundaryStyle.getValue()).toBe('dashed');
+    expect(properties.boundaryColor.getValue()).toBe('#cc0000');
+    expect(properties.boundaryText.getValue()).toBeUndefined();
+  });
+
+  it('changes one thing of the boundary at a time, and takes it off without a style', () => {
+    const { properties, spies } = setup({ topics: [fakeTopic(release)] });
+    properties.boundaryStyle.setValue('dotted' as never);
+    expect(spies.changeBoundary).toHaveBeenLastCalledWith({ style: 'dotted' });
+    properties.boundaryColor.setValue(undefined);
+    expect(spies.changeBoundary).toHaveBeenLastCalledWith({ color: undefined });
+    properties.boundaryText.setValue('Next');
+    expect(spies.changeBoundary).toHaveBeenLastCalledWith({ text: 'Next' });
+    properties.boundaryStyle.setValue(undefined);
+    expect(spies.changeBoundary).toHaveBeenLastCalledWith(undefined);
+  });
+});
+
+describe('buildNodeProperties sticky note model', () => {
+  it.each([
+    ['none', [], undefined],
+    ['one', ['yellow'], 'yellow'],
+    ['several of a colour', ['pink', 'pink'], 'pink'],
+    ['several colours', ['pink', 'yellow'], undefined],
+  ])('reads the colour of %s', (_name, stickyNotes, color) => {
+    expect(setup({ stickyNotes }).properties.stickyNoteColor.getValue()).toBe(color);
+  });
+
+  it('changes the colour through the designer', () => {
+    const { properties, spies } = setup({ stickyNotes: ['pink'] });
+    properties.stickyNoteColor.setValue('green');
+    expect(spies.changeStickyNoteColor).toHaveBeenCalledWith('green');
   });
 });
 
