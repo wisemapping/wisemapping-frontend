@@ -20,7 +20,7 @@ export const randomEdit = (editor: Harness, random: (max: number) => number): vo
   const any = () => topics[random(topics.length)]!;
   const topic = any();
   const id = topic.getId();
-  switch (random(27)) {
+  switch (random(28)) {
     case 0:
       actions.changeTextToTopic([id], `Text ${random(1000)}`);
       break;
@@ -189,6 +189,9 @@ export const randomEdit = (editor: Harness, random: (max: number) => number): vo
       break;
     case 25:
       actions.changeTextToTopic([id], '');
+      break;
+    case 26:
+      designer.setTasksToCentral(!designer.isTasksToCentral());
       break;
     default:
       actions.addFeatureToTopic([id], 'eicon', { id: '⭐' });

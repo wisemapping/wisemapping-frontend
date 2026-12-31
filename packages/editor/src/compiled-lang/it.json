@@ -2029,6 +2029,12 @@
       "value": "Progresso"
     }
   ],
+  "task-editor.tasks-to-central": [
+    {
+      "type": 0,
+      "value": "Sommare tutte le attività della mappa fino all'argomento centrale"
+    }
+  ],
   "theme-editor.accept": [
     {
       "type": 0,

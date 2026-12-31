@@ -91,6 +91,8 @@ export interface ActionDispatcherCommands {
   changeCanvasStyle: (style: CanvasStyleType | undefined) => void;
   changeTheme: (themeType: ThemeType) => void;
   changeLayout: (layoutType: LayoutType) => void;
+  /** Whether the tasks are summed up as far as the central topic, or only where there is a task. */
+  changeTasksToCentral: (value: boolean) => void;
   shrinkBranch: (topicsIds: number[], collapse: boolean) => void;
   addFeatureToTopic: (
     topicIds: number[],

@@ -1999,6 +1999,12 @@
       "value": "Tiến độ"
     }
   ],
+  "task-editor.tasks-to-central": [
+    {
+      "type": 0,
+      "value": "Tổng hợp mọi công việc của sơ đồ lên đến chủ đề trung tâm"
+    }
+  ],
   "theme-editor.accept": [
     {
       "type": 0,

@@ -2125,6 +2125,12 @@
       "value": "Прогрес"
     }
   ],
+  "task-editor.tasks-to-central": [
+    {
+      "type": 0,
+      "value": "Підсумовувати всі завдання карти до центральної теми"
+    }
+  ],
   "theme-editor.accept": [
     {
       "type": 0,

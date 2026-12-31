@@ -2021,6 +2021,12 @@
       "value": "Progreso"
     }
   ],
+  "task-editor.tasks-to-central": [
+    {
+      "type": 0,
+      "value": "Sumar todas las tareas del mapa hasta el tópico central"
+    }
+  ],
   "theme-editor.accept": [
     {
       "type": 0,

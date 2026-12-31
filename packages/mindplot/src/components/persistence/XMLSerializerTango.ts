@@ -85,6 +85,10 @@ class XMLSerializerTango implements XMLMindmapSerializer {
     // Add canvas style attributes
     this._persistCanvasStyle(mapElem, mindmap);
 
+    if (mindmap.isTasksToCentral()) {
+      mapElem.setAttribute('tasksToCentral', 'true');
+    }
+
     const version = mindmap.getVersion();
     if (version !== undefined) {
       mapElem.setAttribute('version', version);
@@ -501,6 +505,8 @@ class XMLSerializerTango implements XMLMindmapSerializer {
 
     // Load canvas style attributes
     this._loadCanvasStyle(rootElem, mindmap);
+
+    mindmap.setTasksToCentral(rootElem.getAttribute('tasksToCentral') === 'true');
 
     this._lastId = 0;
     this._documentIds = new Set(

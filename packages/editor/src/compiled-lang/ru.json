@@ -2125,6 +2125,12 @@
       "value": "Прогресс"
     }
   ],
+  "task-editor.tasks-to-central": [
+    {
+      "type": 0,
+      "value": "Суммировать все задачи карты до центральной темы"
+    }
+  ],
   "theme-editor.accept": [
     {
       "type": 0,

@@ -36,6 +36,7 @@ import MoveTopicCommand from './commands/MoveTopicCommand';
 import ShrinkBranchCommand from './commands/ShrinkBranchCommand';
 import ChangeFeatureToTopicCommand from './commands/ChangeFeatureToTopicCommand';
 import ChangeCanvasStyleCommand from './commands/ChangeCanvasStyleCommand';
+import ChangeTasksToCentralCommand from './commands/ChangeTasksToCentralCommand';
 import ChangeThemeCommand from './commands/ChangeThemeCommand';
 import ChangeLayoutCommand from './commands/ChangeLayoutCommand';
 import type { CanvasStyleType } from './model/CanvasStyleType';
@@ -416,8 +417,10 @@ class StandaloneActionDispatcher extends ActionDispatcher implements ActionDispa
         priority: 'priority' in value ? value.priority : current?.priority,
         dueDate: 'dueDate' in value ? value.dueDate : current?.dueDate,
       };
-      // Clearing the last thing a topic with task subtopics was given leaves nothing of its own.
+      // A topic that sums up without being a task goes back to be none once nothing is left of what
+      // it was given.
       const isEmpty =
+        node.getMindmap().isTasksToCentral() &&
         task?.progress === NOT_STARTED &&
         task.priority === undefined &&
         task.dueDate === undefined &&
@@ -438,6 +441,10 @@ class StandaloneActionDispatcher extends ActionDispatcher implements ActionDispa
 
     const command = new GenericFunctionCommand(commandFunc, topicsIds, change);
     this.execute(command, { type: 'changeTaskToTopic', content: topicsIds });
+  }
+
+  changeTasksToCentral(value: boolean): void {
+    this.execute(new ChangeTasksToCentralCommand(value), { type: 'changeTasksToCentral' });
   }
 
   changeCanvasStyle(style: CanvasStyleType | undefined): void {

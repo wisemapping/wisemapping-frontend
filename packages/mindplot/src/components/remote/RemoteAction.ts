@@ -70,7 +70,7 @@ export type FeatureSign = { type: string; attributes: FeatureAttributes };
 /** What tells a relationship: it is saved without an id. See relationshipKey. */
 export type RelationshipSign = string;
 
-const STYLES = ['theme', 'layout', 'canvasStyle'] as const;
+const STYLES = ['theme', 'layout', 'canvasStyle', 'tasksToCentral'] as const;
 
 /**
  * A change done to a map. It has the topics as they are after it, and only what changed of each, so
@@ -148,6 +148,7 @@ const styleOf = (mindmap: Mindmap, style: (typeof STYLES)[number]): unknown =>
     theme: mindmap.getTheme(),
     layout: mindmap.getLayout(),
     canvasStyle: mindmap.getCanvasStyle(),
+    tasksToCentral: mindmap.isTasksToCentral(),
   })[style];
 
 const copyStyle = (
@@ -163,6 +164,9 @@ const copyStyle = (
   }
   if (styles.includes('canvasStyle')) {
     to.setCanvasStyle(from.getCanvasStyle());
+  }
+  if (styles.includes('tasksToCentral')) {
+    to.setTasksToCentral(from.isTasksToCentral());
   }
 };
 

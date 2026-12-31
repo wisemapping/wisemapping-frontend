@@ -2007,6 +2007,12 @@
       "value": "进度"
     }
   ],
+  "task-editor.tasks-to-central": [
+    {
+      "type": 0,
+      "value": "将导图中的所有任务汇总到中心主题"
+    }
+  ],
   "theme-editor.accept": [
     {
       "type": 0,

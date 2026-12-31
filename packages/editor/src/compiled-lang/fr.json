@@ -2017,6 +2017,12 @@
       "value": "Progression"
     }
   ],
+  "task-editor.tasks-to-central": [
+    {
+      "type": 0,
+      "value": "Additionner toutes les tâches de la carte jusqu'au sujet central"
+    }
+  ],
   "theme-editor.accept": [
     {
       "type": 0,

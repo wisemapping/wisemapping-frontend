@@ -785,6 +785,9 @@
   "task-editor.progress": {
     "defaultMessage": "Progresso"
   },
+  "task-editor.tasks-to-central": {
+    "defaultMessage": "Somar todas as tarefas do mapa até o tópico central"
+  },
   "visualization-toolbar.tooltip-find-in-map": {
     "defaultMessage": "Procurar no mapa"
   },

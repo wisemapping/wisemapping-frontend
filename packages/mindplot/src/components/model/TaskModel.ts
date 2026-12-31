@@ -43,8 +43,8 @@ export type TaskChange = Partial<TaskState>;
 
 /**
  * Marks a topic as a task, with its progress as a whole percentage (0 to 100) and, if set, its
- * priority and the day it is due. A topic has one at most. The progress of a topic with task
- * children is worked out from them: see taskProgressOf.
+ * priority and the day it is due. A topic has one at most. One with other tasks under it shows
+ * their average: see taskProgressOf.
  */
 class TaskModel extends FeatureModel {
   constructor(attributes: FeatureAttributes = {}) {

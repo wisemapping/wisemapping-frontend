@@ -224,6 +224,9 @@ export const CASES: CommandCases = {
     'to one without a pattern': (map) =>
       actions(map).changeCanvasStyle({ ...GRID, backgroundPattern: undefined }),
   },
+  changeTasksToCentral: {
+    'to the central topic': (map) => actions(map).changeTasksToCentral(true),
+  },
   changeTheme: {
     'to another': (map) => actions(map).changeTheme('ocean'),
   },

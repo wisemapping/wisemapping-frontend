@@ -2021,6 +2021,12 @@
       "value": "Progress"
     }
   ],
+  "task-editor.tasks-to-central": [
+    {
+      "type": 0,
+      "value": "Sum up all the tasks of the map up to the central topic"
+    }
+  ],
   "theme-editor.accept": [
     {
       "type": 0,
