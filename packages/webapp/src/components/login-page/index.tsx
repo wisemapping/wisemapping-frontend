@@ -38,7 +38,7 @@ import { LoginErrorInfo } from '../../classes/client';
 import { ClientContext } from '../../classes/provider/client-context';
 import { SEOHead } from '../seo';
 import { useTheme } from '../../contexts/ThemeContext';
-import { trackPageView } from '../../utils/analytics';
+import { rememberLogin, trackPageView } from '../../utils/analytics';
 import { appLogger as log } from '../../utils/logger';
 import { getCanonicalUrl, getAlternateLanguageUrls } from '../../utils/seo-locale';
 import AuthProgress from '../layout/auth-progress';
@@ -140,6 +140,7 @@ const LoginPage = (): React.ReactElement => {
     mutationFn: (model: Model) => client.login({ ...model }),
     onSuccess: () => {
       initializeThemeFromSystem();
+      rememberLogin('password');
 
       leaveTo(safeRedirectPath(new URLSearchParams(location.search).get('redirect') ?? undefined));
     },

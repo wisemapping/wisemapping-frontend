@@ -23,7 +23,7 @@ import AccountAccessLayout from '../layout/AccountAccessLayout';
 import AuthProgress from '../layout/auth-progress';
 import { Link as RouterLink, useLocation } from 'react-router';
 import Typography from '@mui/material/Typography';
-import { trackPageView, setAnalyticsUserEmail } from '../../utils/analytics';
+import { rememberLogin, trackPageView, setAnalyticsUserEmail } from '../../utils/analytics';
 import { Oauth2CallbackResult, ErrorInfo } from '../../classes/client';
 import { useNavigate } from 'react-router';
 import GlobalError from '../form/global-error';
@@ -195,6 +195,7 @@ const OAuthCallbackPage = (): React.ReactElement => {
 
   // Route through login page so Google Ads vignette fires from a page with ads already loaded.
   const navigateAfterOAuth = (): void => {
+    rememberLogin(provider);
     leaveTo(`/c/login?redirect=${encodeURIComponent(redirectTarget)}`);
   };
 

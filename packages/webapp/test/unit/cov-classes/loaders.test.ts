@@ -25,6 +25,7 @@ import JwtTokenConfig from '../../../src/classes/jwt-token-config';
 import queryClient from '../../../src/queryClient';
 import { loader as rootLoader } from '../../../src/loader';
 import { loader as editorLoader, PageModeType } from '../../../src/components/editor-page/loader';
+import { rememberLogin } from '../../../src/utils/analytics';
 import { analyticsLogger, appLogger } from '../../../src/utils/logger';
 import { getLoadedMessages } from '../../../src/classes/app-i18n/messages';
 import I18nMsg from '@wisemapping/editor/classes/i18n-msg';
@@ -131,6 +132,31 @@ describe('root loader', () => {
       expect(set).toHaveBeenCalledWith({ userId: expect.stringMatching(/^[0-9a-f]{64}$/) }),
     );
     expect(fetchAccountInfo).toHaveBeenCalled();
+  });
+
+  it('sends the login from the page after the login page, and as that user', async () => {
+    await initAppConfig({ analyticsAccount: 'G-XYZ' });
+    JwtTokenConfig.storeToken('tok');
+    const fetchAccountInfo = jest.fn().mockResolvedValue({ email: 'me@x.y' });
+    jest.spyOn(AppConfig, 'getClient').mockReturnValue(fakeClient(jest.fn(), fetchAccountInfo));
+    const set = jest.spyOn(ReactGA, 'set').mockClear();
+    const event = jest.spyOn(ReactGA, 'event').mockClear();
+    const path = window.location.pathname;
+    rememberLogin('google');
+    try {
+      window.history.replaceState(null, '', '/c/login');
+      await rootLoader();
+      await waitFor(() => expect(set).toHaveBeenCalledTimes(1));
+      await flushPromises();
+      expect(event).not.toHaveBeenCalled();
+
+      window.history.replaceState(null, '', '/c/maps/');
+      await rootLoader();
+      await waitFor(() => expect(event).toHaveBeenCalledWith('login', { method: 'google' }));
+      expect(set).toHaveBeenCalledTimes(2);
+    } finally {
+      window.history.replaceState(null, '', path);
+    }
   });
 
   it('shares the account it fetched with the account query', async () => {

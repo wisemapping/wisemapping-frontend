@@ -21,6 +21,7 @@ import { fireEvent, screen, waitFor } from '@testing-library/react';
 jest.mock('react-router', () => jest.requireActual('../router-mock'));
 jest.mock('../../../../src/utils/analytics', () => ({
   trackPageView: jest.fn(),
+  rememberLogin: jest.fn(),
   setAnalyticsUserEmail: jest.fn(),
 }));
 jest.mock('../../../../src/utils/redirect', () => ({
@@ -36,7 +37,7 @@ import OAuthCallbackPage from '../../../../src/components/oauth-callback';
 import Client, { Oauth2CallbackResult } from '../../../../src/classes/client';
 import JwtTokenConfig from '../../../../src/classes/jwt-token-config';
 import { logCriticalError } from '../../../../src/utils';
-import { setAnalyticsUserEmail } from '../../../../src/utils/analytics';
+import { rememberLogin, setAnalyticsUserEmail } from '../../../../src/utils/analytics';
 import { leaveTo } from '../../../../src/utils/redirect';
 import { startOAuthFlow } from '../../../../src/utils/oauth-flow';
 import { installMatchMedia, renderPage, stubConfig } from '../helpers';
@@ -100,6 +101,7 @@ describe('OAuthCallbackPage flows', () => {
     sessionStorage.clear();
     jest.mocked(leaveTo).mockClear();
     jest.mocked(logCriticalError).mockClear();
+    jest.mocked(rememberLogin).mockClear();
     jest.mocked(setAnalyticsUserEmail).mockClear();
   });
 
@@ -138,6 +140,7 @@ describe('OAuthCallbackPage flows', () => {
 
     expect(store).toHaveBeenCalledWith(ANA);
     expect(setAnalyticsUserEmail).toHaveBeenCalledWith('ana@wisemapping.com');
+    expect(rememberLogin).toHaveBeenCalledWith('google');
     expect(localStorage.getItem('themeMode')).toBe('dark');
     // The waiting screen the login page shows next (AuthProgress).
     expect(screen.getByRole('status').textContent).toBe(
