@@ -1295,7 +1295,7 @@
     },
     {
       "type": 0,
-      "value": ". الملفات المفحوصة: "
+      "value": " من "
     },
     {
       "type": 1,
@@ -1303,7 +1303,7 @@
     },
     {
       "type": 0,
-      "value": "."
+      "value": " في قائمة الانتظار."
     }
   ],
   "admin.jobs.result.spam-detection": [

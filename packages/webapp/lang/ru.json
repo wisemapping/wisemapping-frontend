@@ -1197,7 +1197,7 @@
     "defaultMessage": "Освобождено копий: {changed}. Проверено содержимого: {processed}."
   },
   "admin.jobs.result.map-content-sweep": {
-    "defaultMessage": "Удалено файлов: {changed}. Проверено файлов: {processed}."
+    "defaultMessage": "Удалено файлов: {changed} из {processed} в очереди."
   },
   "admin.jobs.result.inactive-mindmap-migration": {
     "defaultMessage": "Архивировано карт: {changed}. Проверено аккаунтов: {processed}."

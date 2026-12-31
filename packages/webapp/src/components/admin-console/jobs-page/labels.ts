@@ -181,7 +181,7 @@ export const runResult = (intl: IntlShape, run: AdminJobRun): string => {
       return intl.formatMessage(
         {
           id: 'admin.jobs.result.map-content-sweep',
-          defaultMessage: 'Files deleted: {changed}. Files checked: {processed}.',
+          defaultMessage: 'Files deleted: {changed} of {processed} in the queue.',
         },
         { changed, processed },
       );

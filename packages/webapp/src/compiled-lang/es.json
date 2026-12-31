@@ -1256,7 +1256,7 @@
     },
     {
       "type": 0,
-      "value": ". Archivos revisados: "
+      "value": " de "
     },
     {
       "type": 1,
@@ -1264,7 +1264,7 @@
     },
     {
       "type": 0,
-      "value": "."
+      "value": " en la cola."
     }
   ],
   "admin.jobs.result.spam-detection": [

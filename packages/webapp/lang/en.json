@@ -516,7 +516,7 @@
     "defaultMessage": "Copies released: {changed}. Contents checked: {processed}."
   },
   "admin.jobs.result.map-content-sweep": {
-    "defaultMessage": "Files deleted: {changed}. Files checked: {processed}."
+    "defaultMessage": "Files deleted: {changed} of {processed} in the queue."
   },
   "admin.jobs.result.spam-detection": {
     "defaultMessage": "Marked as spam: {changed}. Maps checked: {processed}."

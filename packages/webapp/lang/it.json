@@ -1197,7 +1197,7 @@
     "defaultMessage": "Copie rilasciate: {changed}. Contenuti controllati: {processed}."
   },
   "admin.jobs.result.map-content-sweep": {
-    "defaultMessage": "File eliminati: {changed}. File controllati: {processed}."
+    "defaultMessage": "File eliminati: {changed} su {processed} in coda."
   },
   "admin.jobs.result.inactive-mindmap-migration": {
     "defaultMessage": "Mappe archiviate: {changed}. Account controllati: {processed}."
