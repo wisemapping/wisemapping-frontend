@@ -119,4 +119,18 @@ test.describe('Topic icon', () => {
     await emojis(page).nth(1).click();
     await mapEditor.expectScreenshot('emoji-replaced-with-different-emoji');
   });
+
+  test('removes an icon with the button on its corner', async ({ mapEditor, page }) => {
+    await openIconPicker(mapEditor, page, 3);
+    await openGallery(page);
+    await firstIcon(page).click();
+    await page.keyboard.press('Escape');
+    const button = mapEditor.topicById(3).locator('.mindplot-control');
+    await expect(button).toHaveCount(0);
+    await topicIcons(mapEditor, 3).hover();
+    await expect(button).toBeVisible();
+    await button.click();
+    await expect(topicIcons(mapEditor, 3)).toHaveCount(0);
+    await expect(button).toHaveCount(0);
+  });
 });

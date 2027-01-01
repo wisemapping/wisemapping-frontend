@@ -20,9 +20,8 @@ import type Canvas from './Canvas';
 import type CanvasElement from './CanvasElement';
 import type Designer from './Designer';
 import type { Box } from './EditedText';
-import buildDeleteButton from './deleteButton';
+import buildDeleteButton, { placeOnCorner } from './deleteButton';
 import EventDispatcher from './EventDispatcher';
-import { CANVAS_CONTROL_CLASS } from './export/canvasControls';
 import { $msg } from './Messages';
 import type StickyNoteModel from './model/StickyNoteModel';
 import type PositionType from './PositionType';
@@ -43,7 +42,7 @@ export type StickyNoteEventMap = { ontfocus: StickyNote; ontblur: StickyNote };
 const FOCUS_COLOR = '#3f96ff';
 
 /** Larger than on an icon: it is always in sight while the note is selected. */
-const DELETE_BUTTON_SIZE = 28;
+const DELETE_BUTTON_SIZE = 20;
 
 /** What an empty text is drawn as: it has a place and a height, for the text editor. */
 const NO_TEXT = '\u00a0';
@@ -131,9 +130,7 @@ class StickyNote extends EventDispatcher<StickyNoteEventMap> implements CanvasEl
   private buildDeleteButton(): Group {
     const button = buildDeleteButton(DELETE_BUTTON_SIZE);
     button.setTestId('delete-sticky-note');
-    button.setCursor('pointer');
     const node = button.getNode();
-    node.classList.add(CANVAS_CONTROL_CLASS);
     const label = $msg('DELETE_STICKY_NOTE');
     node.setAttribute('role', 'button');
     node.setAttribute('aria-label', label);
@@ -152,10 +149,9 @@ class StickyNote extends EventDispatcher<StickyNoteEventMap> implements CanvasEl
   }
 
   private placeDeleteButton(): void {
-    this._deleteButton?.setPosition(
-      this._box.getSize().width - DELETE_BUTTON_SIZE,
-      -DELETE_BUTTON_SIZE,
-    );
+    if (this._deleteButton) {
+      placeOnCorner(this._deleteButton, this._box.getSize().width, 0);
+    }
   }
 
   getId(): number {

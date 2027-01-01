@@ -15,88 +15,62 @@
  *   See the License for the specific language governing permissions and
  *   limitations under the License.
  */
-import { Group, Rect, StraightLine } from '@wisemapping/web2d';
+import { Ellipse, Group, StraightLine } from '@wisemapping/web2d';
+import { CANVAS_CONTROL_CLASS } from './export/canvasControls';
 
-/** Its size on an icon of a topic. */
-const ICON_BUTTON_SIZE = 21;
+const COLOR = '#555555';
+const HOVER_COLOR = '#d32f2f';
 
-/** The trash can that removes something of the canvas: an icon of a topic, or a sticky note. */
-const buildDeleteButton = (size = ICON_BUTTON_SIZE): Group => {
-  const result = new Group({
+/** The units it is drawn in, whatever its size. */
+const UNITS = 20;
+const MIDDLE = UNITS / 2;
+
+/** How far each arm of the cross goes from the middle. */
+const ARM = 3.5;
+
+/**
+ * The round button with a cross that removes something of the canvas: an icon of a topic, or a
+ * sticky note. It goes over the top right corner of what it removes (see placeOnCorner).
+ */
+const buildDeleteButton = (size: number): Group => {
+  const button = new Group({
     width: size,
     height: size,
     x: 0,
     y: 0,
-    // Use topic group coordinate system (100x100) for consistent scaling
-    coordSizeWidth: 100,
-    coordSizeHeight: 100,
+    coordSizeWidth: UNITS,
+    coordSizeHeight: UNITS,
+  });
+  button.getNode().classList.add(CANVAS_CONTROL_CLASS);
+  button.setCursor('pointer');
+
+  // The white border keeps it apart from whatever is under it.
+  const circle = new Ellipse({
+    x: MIDDLE,
+    y: MIDDLE,
+    width: UNITS - 2,
+    height: UNITS - 2,
+    stroke: '1.5 solid white',
+    fillColor: COLOR,
+  });
+  button.append(circle);
+
+  [ARM, -ARM].forEach((rise) => {
+    const line = new StraightLine({ stroke: '2 solid white' });
+    line.setFrom(MIDDLE - ARM, MIDDLE - rise);
+    line.setTo(MIDDLE + ARM, MIDDLE + rise);
+    button.append(line);
   });
 
-  // Fixed trash can design
-  const strokeWidth = 4;
+  button.addEvent('mouseover', () => circle.setFill(HOVER_COLOR));
+  button.addEvent('mouseout', () => circle.setFill(COLOR));
+  return button;
+};
 
-  // Trash can body (main rectangle)
-  const trashBody = new Rect(0, {
-    x: 25,
-    y: 35,
-    width: 50,
-    height: 44,
-    stroke: `${strokeWidth} solid white`,
-    fillColor: '#666666', // Gray color for delete widget
-  });
-  result.append(trashBody);
-
-  // Trash can lid (top rectangle)
-  const trashLid = new Rect(0, {
-    x: 20,
-    y: 30,
-    width: 60,
-    height: 9,
-    stroke: `${strokeWidth} solid white`,
-    fillColor: '#666666', // Gray color for delete widget
-  });
-  result.append(trashLid);
-
-  // Trash can handle (small rectangle on top)
-  const trashHandle = new Rect(0, {
-    x: 35,
-    y: 22,
-    width: 30,
-    height: 8,
-    stroke: `${strokeWidth} solid white`,
-    fillColor: '#666666', // Gray color for delete widget
-  });
-  result.append(trashHandle);
-
-  // Vertical lines inside trash can (to show it's a trash can)
-  const line1 = new StraightLine({ stroke: `${strokeWidth} solid white` });
-  line1.setFrom(38, 40);
-  line1.setTo(38, 72);
-  result.append(line1);
-
-  const line2 = new StraightLine({ stroke: `${strokeWidth} solid white` });
-  line2.setFrom(50, 40);
-  line2.setTo(50, 72);
-  result.append(line2);
-
-  const line3 = new StraightLine({ stroke: `${strokeWidth} solid white` });
-  line3.setFrom(62, 40);
-  line3.setTo(62, 72);
-  result.append(line3);
-
-  // Hover effects
-  result.addEvent('mouseover', () => {
-    trashBody.setFill('#FF4444'); // Red on hover
-    trashLid.setFill('#FF4444');
-    trashHandle.setFill('#FF4444');
-  });
-  result.addEvent('mouseout', () => {
-    trashBody.setFill('#666666'); // Back to gray
-    trashLid.setFill('#666666');
-    trashHandle.setFill('#666666');
-  });
-
-  return result;
+/** Centres the button on a corner. */
+export const placeOnCorner = (button: Group, x: number, y: number): void => {
+  const { width, height } = button.getSize();
+  button.setPosition(x - width / 2, y - height / 2);
 };
 
 export default buildDeleteButton;

@@ -18,11 +18,14 @@
 
 import type { Group } from '@wisemapping/web2d';
 import debounce from 'lodash/debounce';
-import buildDeleteButton from './deleteButton';
+import buildDeleteButton, { placeOnCorner } from './deleteButton';
 import { $assert } from './util/assert';
 import type { Removable } from './Icon';
 import type PositionType from './PositionType';
 import type Designer from './Designer';
+
+/** An icon is small: a larger button would cover it. */
+const BUTTON_SIZE = 14;
 
 class ElementDeleteWidget {
   // Shared by the nodes built without a designer (e.g. in tests).
@@ -117,7 +120,7 @@ class ElementDeleteWidget {
       }
 
       // Register events ...
-      const widget = buildDeleteButton();
+      const widget = buildDeleteButton(BUTTON_SIZE);
       widget.addEvent('click', () => {
         icon.remove();
       });
@@ -132,16 +135,7 @@ class ElementDeleteWidget {
         me.hide();
       });
 
-      // Position widget at top-right of the icon
-      const horizontalOffset = -4; // Move closer to the right edge
-      const verticalOffset = 13; // Position above the icon
-
-      const finalPosition = {
-        x: iconPosition.x + actualIconWidth + horizontalOffset,
-        y: iconPosition.y - verticalOffset,
-      };
-
-      widget.setPosition(finalPosition.x, finalPosition.y);
+      placeOnCorner(widget, iconPosition.x + actualIconWidth, iconPosition.y);
 
       // Always use the provided group but ignore coordinate system differences
       // The issue is IconGroup passes its internal group, but we'll work around it
