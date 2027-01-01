@@ -1286,6 +1286,18 @@
   "admin.system.stats.mindmaps": {
     "defaultMessage": "Усього карт розуму"
   },
+  "admin.system.stats.mindmaps.both": {
+    "defaultMessage": "Карти частково в S3"
+  },
+  "admin.system.stats.mindmaps.database": {
+    "defaultMessage": "Карти в базі даних"
+  },
+  "admin.system.stats.mindmaps.removed": {
+    "defaultMessage": "В S3, видалені з бази даних"
+  },
+  "admin.system.stats.mindmaps.s3": {
+    "defaultMessage": "Карти в S3"
+  },
   "admin.system.stats.users": {
     "defaultMessage": "Усього користувачів"
   },

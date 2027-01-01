@@ -1286,6 +1286,18 @@
   "admin.system.stats.mindmaps": {
     "defaultMessage": "Mappe mentali totali"
   },
+  "admin.system.stats.mindmaps.both": {
+    "defaultMessage": "Mappe parzialmente in S3"
+  },
+  "admin.system.stats.mindmaps.database": {
+    "defaultMessage": "Mappe nel database"
+  },
+  "admin.system.stats.mindmaps.removed": {
+    "defaultMessage": "In S3, rimosse dal database"
+  },
+  "admin.system.stats.mindmaps.s3": {
+    "defaultMessage": "Mappe in S3"
+  },
   "admin.system.stats.users": {
     "defaultMessage": "Utenti totali"
   },

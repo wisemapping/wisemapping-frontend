@@ -2333,6 +2333,30 @@
       "value": "Усього карт розуму"
     }
   ],
+  "admin.system.stats.mindmaps.both": [
+    {
+      "type": 0,
+      "value": "Карти частково в S3"
+    }
+  ],
+  "admin.system.stats.mindmaps.database": [
+    {
+      "type": 0,
+      "value": "Карти в базі даних"
+    }
+  ],
+  "admin.system.stats.mindmaps.removed": [
+    {
+      "type": 0,
+      "value": "В S3, видалені з бази даних"
+    }
+  ],
+  "admin.system.stats.mindmaps.s3": [
+    {
+      "type": 0,
+      "value": "Карти в S3"
+    }
+  ],
   "admin.system.stats.users": [
     {
       "type": 0,

@@ -968,6 +968,18 @@
   "admin.system.stats.mindmaps": {
     "defaultMessage": "Tổng số sơ đồ tư duy"
   },
+  "admin.system.stats.mindmaps.both": {
+    "defaultMessage": "Sơ đồ nằm một phần trong S3"
+  },
+  "admin.system.stats.mindmaps.database": {
+    "defaultMessage": "Sơ đồ trong cơ sở dữ liệu"
+  },
+  "admin.system.stats.mindmaps.removed": {
+    "defaultMessage": "Trong S3, đã xóa khỏi cơ sở dữ liệu"
+  },
+  "admin.system.stats.mindmaps.s3": {
+    "defaultMessage": "Sơ đồ trong S3"
+  },
   "admin.system.stats.users": {
     "defaultMessage": "Tổng số người dùng"
   },

@@ -1286,6 +1286,18 @@
   "admin.system.stats.mindmaps": {
     "defaultMessage": "Всего майнд-карт"
   },
+  "admin.system.stats.mindmaps.both": {
+    "defaultMessage": "Карты частично в S3"
+  },
+  "admin.system.stats.mindmaps.database": {
+    "defaultMessage": "Карты в базе данных"
+  },
+  "admin.system.stats.mindmaps.removed": {
+    "defaultMessage": "В S3, удалены из базы данных"
+  },
+  "admin.system.stats.mindmaps.s3": {
+    "defaultMessage": "Карты в S3"
+  },
   "admin.system.stats.users": {
     "defaultMessage": "Всего пользователей"
   },

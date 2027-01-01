@@ -2227,6 +2227,30 @@
       "value": "マインドマップの総数"
     }
   ],
+  "admin.system.stats.mindmaps.both": [
+    {
+      "type": 0,
+      "value": "一部が S3 にあるマップ"
+    }
+  ],
+  "admin.system.stats.mindmaps.database": [
+    {
+      "type": 0,
+      "value": "データベース内のマップ"
+    }
+  ],
+  "admin.system.stats.mindmaps.removed": [
+    {
+      "type": 0,
+      "value": "S3 にあり、データベースから削除済み"
+    }
+  ],
+  "admin.system.stats.mindmaps.s3": [
+    {
+      "type": 0,
+      "value": "S3 内のマップ"
+    }
+  ],
   "admin.system.stats.users": [
     {
       "type": 0,
