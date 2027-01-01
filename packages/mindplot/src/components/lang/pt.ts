@@ -53,6 +53,7 @@ const PT: LocaleMessages = {
   LINK: 'Link',
   MAP_LINK: 'Mapa mental',
   NOTE: 'Nota',
+  DELETE_STICKY_NOTE: 'Excluir nota adesiva',
   TASK_PRIORITY: 'Prioridade',
   TASK_DUE: 'Prazo',
   TASK_OVERDUE: 'Atrasada',

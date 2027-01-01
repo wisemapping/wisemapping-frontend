@@ -18,12 +18,18 @@
 import type StickyNote from '../../../src/components/StickyNote';
 import SVGExporter from '../../../src/components/export/SVGExporter';
 import StickyNoteModel from '../../../src/components/model/StickyNoteModel';
+import isTouchDevice from '../../../src/components/util/touchDevice';
 import { buildDesigner, SAMPLE_MAP, type Harness } from '../commands/designer-harness';
 import { Room } from './room';
 
 jest.mock('../../../src/components/export/PDFExporter', () => ({
   __esModule: true,
   default: class {},
+}));
+
+jest.mock('../../../src/components/util/touchDevice', () => ({
+  __esModule: true,
+  default: jest.fn(() => false),
 }));
 
 const WITH_NOTE = SAMPLE_MAP.replace(
@@ -33,6 +39,9 @@ const WITH_NOTE = SAMPLE_MAP.replace(
 
 const noteOf = ({ designer }: Harness, id = 20): StickyNote =>
   designer.getModel().findStickyNoteById(id)!;
+
+const deleteButton = (note: StickyNote): Element | null =>
+  note.getNode().querySelector('[test-id="delete-sticky-note"]');
 
 const fire = (target: EventTarget, type: string, init: MouseEventInit = {}): void => {
   target.dispatchEvent(new MouseEvent(type, { bubbles: true, cancelable: true, ...init }));
@@ -125,6 +134,47 @@ describe('A sticky note on the canvas', () => {
     expect(map.topic(2)).toBeDefined();
   });
 
+  it('has a button that deletes only it, while it is selected', () => {
+    expect(deleteButton(noteOf(map))).toBeNull();
+    map.topic(2).setOnFocus(true);
+    noteOf(map).setOnFocus(true);
+    const button = deleteButton(noteOf(map))!;
+    fire(button, 'mousedown');
+    fire(button, 'click');
+    expect(map.save()).not.toContain('<sticky');
+    expect(map.topic(2)).toBeDefined();
+
+    map.designer.undo();
+    expect(map.save()).toContain('text="Buy milk"');
+    noteOf(map).setOnFocus(true);
+    expect(deleteButton(noteOf(map))).not.toBeNull();
+    noteOf(map).setOnFocus(false);
+    expect(deleteButton(noteOf(map))).toBeNull();
+  });
+
+  it('brings back what was being typed when its deletion is undone', () => {
+    map.designer.editStickyNote(noteOf(map), 'Half a te');
+    noteOf(map).setOnFocus(true);
+    fire(deleteButton(noteOf(map))!, 'click');
+    expect(map.save()).not.toContain('<sticky');
+    map.designer.undo();
+    expect(map.save()).toContain('text="Half a te"');
+  });
+
+  it('has no delete button on a touch screen, whose bar has one', () => {
+    jest.mocked(isTouchDevice).mockReturnValue(true);
+    noteOf(map).setOnFocus(true);
+    expect(deleteButton(noteOf(map))).toBeNull();
+    jest.mocked(isTouchDevice).mockReturnValue(false);
+  });
+
+  it('is exported without its delete button', async () => {
+    noteOf(map).setOnFocus(true);
+    const svg = map.designer.getContainer().querySelector('svg')!;
+    expect(await new SVGExporter(svg).export()).not.toContain('delete-sticky-note');
+    expect(deleteButton(noteOf(map))).not.toBeNull();
+  });
+
   it('is in the exported picture, within its bounds', async () => {
     map.designer.getActionDispatcher().moveStickyNote(20, { x: 1500, y: -900 });
     const svg = map.designer.getContainer().querySelector('svg')!;
@@ -160,6 +210,8 @@ describe('A sticky note of a map that is only viewed', () => {
     const before = map.save();
     const note = noteOf(map);
     press(note);
+    note.setOnFocus(true);
+    expect(deleteButton(note)).toBeNull();
     fire(document, 'mousemove', { clientX: 200, clientY: 200 });
     fire(document, 'mouseup');
     fire(note.getNode(), 'dblclick');

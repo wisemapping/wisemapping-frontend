@@ -53,6 +53,7 @@ const VI: LocaleMessages = {
   LINK: 'Liên kết',
   MAP_LINK: 'Sơ đồ tư duy',
   NOTE: 'Ghi chú',
+  DELETE_STICKY_NOTE: 'Xóa giấy ghi chú',
   TASK_PRIORITY: 'Mức ưu tiên',
   TASK_DUE: 'Đến hạn',
   TASK_OVERDUE: 'Quá hạn',

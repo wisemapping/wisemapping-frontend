@@ -57,6 +57,7 @@ const DE: LocaleMessages = {
   LINK: 'Verknüpfung',
   MAP_LINK: 'Mindmap',
   NOTE: 'Notiz',
+  DELETE_STICKY_NOTE: 'Haftnotiz löschen',
   TASK_PRIORITY: 'Priorität',
   TASK_DUE: 'Fällig',
   TASK_OVERDUE: 'Überfällig',

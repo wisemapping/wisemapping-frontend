@@ -51,6 +51,7 @@ const HI: LocaleMessages = {
   LINK: 'लिंक',
   MAP_LINK: 'माइंड मैप',
   NOTE: 'नोट',
+  DELETE_STICKY_NOTE: 'स्टिकी नोट हटाएं',
   TASK_PRIORITY: 'प्राथमिकता',
   TASK_DUE: 'नियत तिथि',
   TASK_OVERDUE: 'समय सीमा पार',

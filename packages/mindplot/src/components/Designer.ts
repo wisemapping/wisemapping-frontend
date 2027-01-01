@@ -772,6 +772,16 @@ class Designer extends EventDispispatcher<DesignerEvents> {
     }
   }
 
+  /** @internal Deletes that sticky note, whatever else is selected. */
+  deleteStickyNote(note: StickyNote): void {
+    if (this.isReadOnly()) {
+      return;
+    }
+    // What was being typed is kept: undo brings it back.
+    this.commitTextEdit();
+    this._actionDispatcher.deleteEntities([], [], [note.getId()]);
+  }
+
   /** @internal Puts a sticky note on the canvas and on its map. */
   showStickyNote(model: StickyNoteModel): void {
     this.getMindmap().addStickyNote(model);

@@ -36,6 +36,14 @@ const writeLongText = async (page: Page, mapEditor: MapEditor): Promise<Locator>
   await page.keyboard.type(LONG);
   await page.keyboard.press('Enter');
   await expect(textEditor(page)).toHaveCount(0);
+  await expect(topic).toContainText(LONG);
+  // The handle follows the topic a moment later: measured before, a press would miss it.
+  await expect
+    .poll(async () => {
+      const edge = (await topic.boundingBox())!;
+      return Math.abs((await handle(mapEditor).boundingBox())!.x - (edge.x + edge.width));
+    })
+    .toBeLessThan(5);
   return topic;
 };
 

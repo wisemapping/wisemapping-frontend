@@ -57,6 +57,7 @@ const FR: LocaleMessages = {
   LINK: 'Lien',
   MAP_LINK: 'Carte mentale',
   NOTE: 'Note',
+  DELETE_STICKY_NOTE: 'Supprimer le pense-bête',
   TASK_PRIORITY: 'Priorité',
   TASK_DUE: 'Échéance',
   TASK_OVERDUE: 'En retard',

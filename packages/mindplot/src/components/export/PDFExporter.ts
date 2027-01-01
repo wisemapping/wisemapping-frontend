@@ -15,6 +15,7 @@
  *   See the License for the specific language governing permissions and
  *   limitations under the License.
  */
+import { withoutControls } from './canvasControls';
 import Exporter from './Exporter';
 
 class PDFExporter extends Exporter {
@@ -31,7 +32,7 @@ class PDFExporter extends Exporter {
 
   constructor(svgElement: Element, adjustToFit = true, backgroundColor = 'white') {
     super('pdf', 'application/pdf');
-    this.svgElement = svgElement;
+    this.svgElement = withoutControls(svgElement);
     this.adjustToFit = adjustToFit;
     this.backgroundColor = backgroundColor;
   }

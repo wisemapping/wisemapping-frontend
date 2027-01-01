@@ -55,3 +55,26 @@ describe('ElementDeleteWidget.decorate (BL4-27)', () => {
     expect(addEvent).toHaveBeenCalledTimes(4);
   });
 });
+
+describe('ElementDeleteWidget.show', () => {
+  it('puts its button on the top right corner of the icon, and a click removes it', () => {
+    const remove = jest.fn();
+    const icon = {
+      getGroup: () => undefined,
+      getPosition: () => ({ x: 30, y: 10 }),
+      getSize: () => ({ width: 20, height: 20 }),
+      remove,
+    } as unknown as Icon;
+    const group = new Group();
+    const widget = ElementDeleteWidget.getInstance({} as never);
+
+    widget.show(1, icon, group);
+    const button = group.getNode().querySelector('.mindplot-control')!;
+    expect(button.getAttribute('transform')).toContain('translate(43.00,3.00)');
+    button.dispatchEvent(new MouseEvent('click'));
+    expect(remove).toHaveBeenCalledTimes(1);
+
+    widget.close(0);
+    expect(group.getNode().querySelector('.mindplot-control')).toBeNull();
+  });
+});
