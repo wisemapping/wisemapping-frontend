@@ -52,6 +52,7 @@ const RU: LocaleMessages = {
   LINK: 'Ссылка',
   MAP_LINK: 'Интеллект-карта',
   NOTE: 'Заметка',
+  DELETE_STICKY_NOTE: 'Удалить стикер',
   TASK_PRIORITY: 'Приоритет',
   TASK_DUE: 'Срок',
   TASK_OVERDUE: 'Просрочено',

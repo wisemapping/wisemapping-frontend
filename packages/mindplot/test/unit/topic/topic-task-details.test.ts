@@ -56,10 +56,26 @@ const clickOnTask = (harness: Harness, id: number) =>
 afterEach(() => jest.useRealTimers());
 
 const open = async (...tasks: string[]): Promise<Harness> => {
-  const harness = await buildDesigner(buildMap(...tasks));
-  jest.useFakeTimers({ now: new Date(2026, 11, 27) });
-  harness.designer.refreshTaskIcons();
-  return harness;
+  // Before the map is drawn: the year of a due date shows, and takes room, only when it is not this one.
+  // Only the date: the map loads with the timers.
+  jest.useFakeTimers({
+    now: new Date(2026, 11, 27),
+    doNotFake: [
+      'cancelAnimationFrame',
+      'clearImmediate',
+      'clearInterval',
+      'clearTimeout',
+      'hrtime',
+      'nextTick',
+      'performance',
+      'queueMicrotask',
+      'requestAnimationFrame',
+      'setImmediate',
+      'setInterval',
+      'setTimeout',
+    ],
+  });
+  return buildDesigner(buildMap(...tasks));
 };
 
 describe('the priority and the due date of a task', () => {

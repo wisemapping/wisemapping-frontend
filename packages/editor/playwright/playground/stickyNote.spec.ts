@@ -102,6 +102,19 @@ test.describe('Sticky note', () => {
     await expect(notes(mapEditor)).toContainText('Gone');
   });
 
+  test('is deleted with the button on its corner, and comes back with undo', async ({
+    page,
+    mapEditor,
+  }) => {
+    const button = mapEditor.host.getByRole('button', { name: 'Delete sticky note' });
+    await expect(button).toHaveCount(0);
+    await addNote(page, mapEditor, 'Gone');
+    await button.click();
+    await expect(notes(mapEditor)).toHaveCount(0);
+    await mapEditor.undoButton.click();
+    await expect(notes(mapEditor)).toContainText('Gone');
+  });
+
   test('leaves the topics alone', async ({ page, mapEditor }) => {
     const topic = await MapEditor.centerOf(mapEditor.topic('Features'));
     await addNote(page, mapEditor, 'One');

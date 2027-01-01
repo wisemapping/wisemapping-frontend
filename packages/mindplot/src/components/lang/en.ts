@@ -50,6 +50,7 @@ const EN = {
   LINK: 'Link',
   MAP_LINK: 'Mind map',
   NOTE: 'Note',
+  DELETE_STICKY_NOTE: 'Delete sticky note',
   TASK_PRIORITY: 'Priority',
   TASK_DUE: 'Due',
   TASK_OVERDUE: 'Overdue',

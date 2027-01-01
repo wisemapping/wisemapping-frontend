@@ -17,6 +17,7 @@
  */
 import type SizeType from '../SizeType';
 import { BOUNDARY_CLASS, BOUNDARY_LABEL_CLASS } from '../Boundaries';
+import { withoutControls } from './canvasControls';
 import Exporter from './Exporter';
 
 class SVGExporter extends Exporter {
@@ -36,7 +37,7 @@ class SVGExporter extends Exporter {
 
   constructor(svgElement: Element, adjustToFit = true, backgroundColor = 'white') {
     super('svg', 'image/svg+xml');
-    this.svgElement = svgElement;
+    this.svgElement = withoutControls(svgElement);
     this.adjustToFit = adjustToFit;
     this.backgroundColor = backgroundColor;
   }

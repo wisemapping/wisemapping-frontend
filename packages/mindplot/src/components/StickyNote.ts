@@ -20,7 +20,9 @@ import type Canvas from './Canvas';
 import type CanvasElement from './CanvasElement';
 import type Designer from './Designer';
 import type { Box } from './EditedText';
+import buildDeleteButton, { placeOnCorner } from './deleteButton';
 import EventDispatcher from './EventDispatcher';
+import { $msg } from './Messages';
 import type StickyNoteModel from './model/StickyNoteModel';
 import type PositionType from './PositionType';
 import {
@@ -32,11 +34,15 @@ import {
 } from './stickyNoteLook';
 import { markGrabTouch } from './util/objectTouch';
 import { hasShortcutModifier } from './util/platform';
+import isTouchDevice from './util/touchDevice';
 
 /** The note's own events: it fires them, with itself as detail, on a focus change. */
 export type StickyNoteEventMap = { ontfocus: StickyNote; ontblur: StickyNote };
 
 const FOCUS_COLOR = '#3f96ff';
+
+/** Larger than on an icon: it is always in sight while the note is selected. */
+const DELETE_BUTTON_SIZE = 20;
 
 /** What an empty text is drawn as: it has a place and a height, for the text editor. */
 const NO_TEXT = '\u00a0';
@@ -52,6 +58,8 @@ class StickyNote extends EventDispatcher<StickyNoteEventMap> implements CanvasEl
   private readonly _box: Rect;
 
   private readonly _text: Text;
+
+  private _deleteButton: Group | undefined;
 
   private _onFocus = false;
 
@@ -100,6 +108,52 @@ class StickyNote extends EventDispatcher<StickyNoteEventMap> implements CanvasEl
     );
   }
 
+  /**
+   * Shown over the corner of the note while it is selected. A touch screen has its own in the bar at
+   * the bottom.
+   */
+  private showDeleteButton(shown: boolean): void {
+    if (!shown || this._designer.isReadOnly() || isTouchDevice()) {
+      if (this._deleteButton) {
+        this._group.removeChild(this._deleteButton);
+        this._deleteButton = undefined;
+      }
+      return;
+    }
+    if (!this._deleteButton) {
+      this._deleteButton = this.buildDeleteButton();
+      this._group.append(this._deleteButton);
+      this.placeDeleteButton();
+    }
+  }
+
+  private buildDeleteButton(): Group {
+    const button = buildDeleteButton(DELETE_BUTTON_SIZE);
+    button.setTestId('delete-sticky-note');
+    const node = button.getNode();
+    const label = $msg('DELETE_STICKY_NOTE');
+    node.setAttribute('role', 'button');
+    node.setAttribute('aria-label', label);
+    const tooltip = document.createElementNS('http://www.w3.org/2000/svg', 'title');
+    tooltip.textContent = label;
+    node.prepend(tooltip);
+
+    // On the note they would select it, drag it or open its text.
+    button.addEvent('mousedown', (event: Event) => event.stopPropagation());
+    button.addEvent('dblclick', (event: Event) => event.stopPropagation());
+    button.addEvent('click', (event: Event) => {
+      event.stopPropagation();
+      this._designer.deleteStickyNote(this);
+    });
+    return button;
+  }
+
+  private placeDeleteButton(): void {
+    if (this._deleteButton) {
+      placeOnCorner(this._deleteButton, this._box.getSize().width, 0);
+    }
+  }
+
   getId(): number {
     return this._model.getId();
   }
@@ -138,6 +192,7 @@ class StickyNote extends EventDispatcher<StickyNoteEventMap> implements CanvasEl
       this._onFocus = focus;
       this._designer.getModel().setStickyNoteSelected(this, focus);
       this.drawBorder();
+      this.showDeleteButton(focus);
       this.fireEvent(focus ? 'ontfocus' : 'ontblur', this);
     }
   }
@@ -170,6 +225,7 @@ class StickyNote extends EventDispatcher<StickyNoteEventMap> implements CanvasEl
     this._box.setSize(width, height);
     this._group.setSize(width, height);
     this._group.setCoordSize(width, height);
+    this.placeDeleteButton();
     this.showAt(this._model.getPosition());
   }
 
