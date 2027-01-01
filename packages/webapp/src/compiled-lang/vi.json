@@ -2239,6 +2239,30 @@
       "value": "Tổng số sơ đồ tư duy"
     }
   ],
+  "admin.system.stats.mindmaps.both": [
+    {
+      "type": 0,
+      "value": "Sơ đồ nằm một phần trong S3"
+    }
+  ],
+  "admin.system.stats.mindmaps.database": [
+    {
+      "type": 0,
+      "value": "Sơ đồ trong cơ sở dữ liệu"
+    }
+  ],
+  "admin.system.stats.mindmaps.removed": [
+    {
+      "type": 0,
+      "value": "Trong S3, đã xóa khỏi cơ sở dữ liệu"
+    }
+  ],
+  "admin.system.stats.mindmaps.s3": [
+    {
+      "type": 0,
+      "value": "Sơ đồ trong S3"
+    }
+  ],
   "admin.system.stats.users": [
     {
       "type": 0,

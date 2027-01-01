@@ -1286,6 +1286,18 @@
   "admin.system.stats.mindmaps": {
     "defaultMessage": "Nombre total de cartes mentales"
   },
+  "admin.system.stats.mindmaps.both": {
+    "defaultMessage": "Cartes partiellement dans S3"
+  },
+  "admin.system.stats.mindmaps.database": {
+    "defaultMessage": "Cartes dans la base de données"
+  },
+  "admin.system.stats.mindmaps.removed": {
+    "defaultMessage": "Dans S3, supprimées de la base de données"
+  },
+  "admin.system.stats.mindmaps.s3": {
+    "defaultMessage": "Cartes dans S3"
+  },
   "admin.system.stats.users": {
     "defaultMessage": "Nombre total d'utilisateurs"
   },

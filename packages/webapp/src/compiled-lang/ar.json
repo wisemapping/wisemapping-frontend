@@ -2358,6 +2358,30 @@
       "value": "إجمالي الخرائط الذهنية"
     }
   ],
+  "admin.system.stats.mindmaps.both": [
+    {
+      "type": 0,
+      "value": "خرائط موجودة جزئيًا في S3"
+    }
+  ],
+  "admin.system.stats.mindmaps.database": [
+    {
+      "type": 0,
+      "value": "الخرائط في قاعدة البيانات"
+    }
+  ],
+  "admin.system.stats.mindmaps.removed": [
+    {
+      "type": 0,
+      "value": "في S3، أزيلت من قاعدة البيانات"
+    }
+  ],
+  "admin.system.stats.mindmaps.s3": [
+    {
+      "type": 0,
+      "value": "الخرائط في S3"
+    }
+  ],
   "admin.system.stats.users": [
     {
       "type": 0,

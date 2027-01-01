@@ -794,6 +794,10 @@ class MockAdminClient implements AdminClientInterface {
       statistics: {
         totalUsers: this.adminUsers.length,
         totalMindmaps: this.adminMaps.length,
+        mindmapsInDatabase: this.adminMaps.length,
+        mindmapsInS3: 0,
+        mindmapsInBoth: 0,
+        mindmapsRemovedFromDatabase: 0,
       },
     });
   }

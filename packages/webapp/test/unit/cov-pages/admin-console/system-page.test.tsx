@@ -116,6 +116,47 @@ describe('SystemInformation', () => {
     expect(screen.getByText('3400')).toBeTruthy();
   });
 
+  test('shows how many maps are in the database, in S3 and partly in S3', async () => {
+    setup(
+      systemInfo({
+        statistics: {
+          totalUsers: 120,
+          totalMindmaps: 900,
+          mindmapsInDatabase: 600,
+          mindmapsInS3: 277,
+          mindmapsInBoth: 23,
+          mindmapsRemovedFromDatabase: 41,
+        },
+      }),
+    );
+
+    expect((await screen.findByText('Maps in Database')).parentElement?.textContent).toContain(
+      '600',
+    );
+    expect(screen.getByText('Maps in S3').parentElement?.textContent).toContain('277');
+    expect(screen.getByText('Maps Partly in S3').parentElement?.textContent).toContain('23');
+    expect(screen.getByText('In S3, Removed from Database').parentElement?.textContent).toContain(
+      '41',
+    );
+  });
+
+  test('shows a zero in S3, and no maps partly there when there are none', async () => {
+    setup(
+      systemInfo({ statistics: { mindmapsInDatabase: 600, mindmapsInS3: 0, mindmapsInBoth: 0 } }),
+    );
+
+    expect((await screen.findByText('Maps in S3')).parentElement?.textContent).toContain('0');
+    expect(screen.queryByText('Maps Partly in S3')).toBeNull();
+  });
+
+  test('says nothing of the storage with an API that does not report it', async () => {
+    setup();
+
+    expect(await screen.findByText('Total Mindmaps')).toBeTruthy();
+    expect(screen.queryByText('Maps in Database')).toBeNull();
+    expect(screen.queryByText('Maps in S3')).toBeNull();
+  });
+
   test.each([
     [5 * 3600 * 1000 + 7 * 60 * 1000, '5h 7m'],
     [3 * 60 * 1000 + 9000, '3m 9s'],

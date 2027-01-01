@@ -1286,6 +1286,18 @@
   "admin.system.stats.mindmaps": {
     "defaultMessage": "Mindmaps gesamt"
   },
+  "admin.system.stats.mindmaps.both": {
+    "defaultMessage": "Mindmaps teilweise in S3"
+  },
+  "admin.system.stats.mindmaps.database": {
+    "defaultMessage": "Mindmaps in der Datenbank"
+  },
+  "admin.system.stats.mindmaps.removed": {
+    "defaultMessage": "In S3, aus der Datenbank entfernt"
+  },
+  "admin.system.stats.mindmaps.s3": {
+    "defaultMessage": "Mindmaps in S3"
+  },
   "admin.system.stats.users": {
     "defaultMessage": "Benutzer gesamt"
   },

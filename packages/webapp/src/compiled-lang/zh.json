@@ -2243,6 +2243,30 @@
       "value": "思维导图总数"
     }
   ],
+  "admin.system.stats.mindmaps.both": [
+    {
+      "type": 0,
+      "value": "部分位于 S3 的导图"
+    }
+  ],
+  "admin.system.stats.mindmaps.database": [
+    {
+      "type": 0,
+      "value": "数据库中的导图"
+    }
+  ],
+  "admin.system.stats.mindmaps.removed": [
+    {
+      "type": 0,
+      "value": "在 S3 中，已从数据库移除"
+    }
+  ],
+  "admin.system.stats.mindmaps.s3": [
+    {
+      "type": 0,
+      "value": "S3 中的导图"
+    }
+  ],
   "admin.system.stats.users": [
     {
       "type": 0,

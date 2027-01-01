@@ -1286,6 +1286,18 @@
   "admin.system.stats.mindmaps": {
     "defaultMessage": "कुल माइंडमैप"
   },
+  "admin.system.stats.mindmaps.both": {
+    "defaultMessage": "आंशिक रूप से S3 में मैप"
+  },
+  "admin.system.stats.mindmaps.database": {
+    "defaultMessage": "डेटाबेस में मैप"
+  },
+  "admin.system.stats.mindmaps.removed": {
+    "defaultMessage": "S3 में, डेटाबेस से हटाए गए"
+  },
+  "admin.system.stats.mindmaps.s3": {
+    "defaultMessage": "S3 में मैप"
+  },
   "admin.system.stats.users": {
     "defaultMessage": "कुल उपयोगकर्ता"
   },

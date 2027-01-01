@@ -1286,6 +1286,18 @@
   "admin.system.stats.mindmaps": {
     "defaultMessage": "إجمالي الخرائط الذهنية"
   },
+  "admin.system.stats.mindmaps.both": {
+    "defaultMessage": "خرائط موجودة جزئيًا في S3"
+  },
+  "admin.system.stats.mindmaps.database": {
+    "defaultMessage": "الخرائط في قاعدة البيانات"
+  },
+  "admin.system.stats.mindmaps.removed": {
+    "defaultMessage": "في S3، أزيلت من قاعدة البيانات"
+  },
+  "admin.system.stats.mindmaps.s3": {
+    "defaultMessage": "الخرائط في S3"
+  },
   "admin.system.stats.users": {
     "defaultMessage": "إجمالي المستخدمين"
   },
