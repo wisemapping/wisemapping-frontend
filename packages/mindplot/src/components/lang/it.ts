@@ -57,6 +57,7 @@ const IT: LocaleMessages = {
   LINK: 'Collegamento',
   MAP_LINK: 'Mappa mentale',
   NOTE: 'Nota',
+  DELETE_STICKY_NOTE: 'Elimina post-it',
   TASK_PRIORITY: 'Priorità',
   TASK_DUE: 'Scadenza',
   TASK_OVERDUE: 'Scaduta',

@@ -48,6 +48,7 @@ const ZH: LocaleMessages = {
   LINK: '链接',
   MAP_LINK: '思维导图',
   NOTE: '笔记',
+  DELETE_STICKY_NOTE: '删除便利贴',
   TASK_PRIORITY: '优先级',
   TASK_DUE: '截止日期',
   TASK_OVERDUE: '已逾期',

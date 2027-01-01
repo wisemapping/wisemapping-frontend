@@ -51,6 +51,7 @@ const JA: LocaleMessages = {
   LINK: 'リンク',
   MAP_LINK: 'マインドマップ',
   NOTE: 'ノート',
+  DELETE_STICKY_NOTE: '付箋を削除',
   TASK_PRIORITY: '優先度',
   TASK_DUE: '期限',
   TASK_OVERDUE: '期限切れ',
