@@ -342,7 +342,14 @@ describe('MockAdminClient system', () => {
     await client.deleteAdminMap(1);
 
     const info = await client.getSystemInfo();
-    expect(info.statistics).toEqual({ totalUsers: 12, totalMindmaps: 11 });
+    expect(info.statistics).toEqual({
+      totalUsers: 12,
+      totalMindmaps: 11,
+      mindmapsInDatabase: 11,
+      mindmapsInS3: 0,
+      mindmapsInBoth: 0,
+      mindmapsRemovedFromDatabase: 0,
+    });
     expect(info.application.name).toContain('Mock');
   });
 

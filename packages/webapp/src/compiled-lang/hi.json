@@ -2265,6 +2265,30 @@
       "value": "कुल माइंडमैप"
     }
   ],
+  "admin.system.stats.mindmaps.both": [
+    {
+      "type": 0,
+      "value": "आंशिक रूप से S3 में मैप"
+    }
+  ],
+  "admin.system.stats.mindmaps.database": [
+    {
+      "type": 0,
+      "value": "डेटाबेस में मैप"
+    }
+  ],
+  "admin.system.stats.mindmaps.removed": [
+    {
+      "type": 0,
+      "value": "S3 में, डेटाबेस से हटाए गए"
+    }
+  ],
+  "admin.system.stats.mindmaps.s3": [
+    {
+      "type": 0,
+      "value": "S3 में मैप"
+    }
+  ],
   "admin.system.stats.users": [
     {
       "type": 0,

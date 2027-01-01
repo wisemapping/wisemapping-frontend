@@ -2277,6 +2277,30 @@
       "value": "Mindmaps gesamt"
     }
   ],
+  "admin.system.stats.mindmaps.both": [
+    {
+      "type": 0,
+      "value": "Mindmaps teilweise in S3"
+    }
+  ],
+  "admin.system.stats.mindmaps.database": [
+    {
+      "type": 0,
+      "value": "Mindmaps in der Datenbank"
+    }
+  ],
+  "admin.system.stats.mindmaps.removed": [
+    {
+      "type": 0,
+      "value": "In S3, aus der Datenbank entfernt"
+    }
+  ],
+  "admin.system.stats.mindmaps.s3": [
+    {
+      "type": 0,
+      "value": "Mindmaps in S3"
+    }
+  ],
   "admin.system.stats.users": [
     {
       "type": 0,

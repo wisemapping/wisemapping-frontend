@@ -1286,6 +1286,18 @@
   "admin.system.stats.mindmaps": {
     "defaultMessage": "マインドマップの総数"
   },
+  "admin.system.stats.mindmaps.both": {
+    "defaultMessage": "一部が S3 にあるマップ"
+  },
+  "admin.system.stats.mindmaps.database": {
+    "defaultMessage": "データベース内のマップ"
+  },
+  "admin.system.stats.mindmaps.removed": {
+    "defaultMessage": "S3 にあり、データベースから削除済み"
+  },
+  "admin.system.stats.mindmaps.s3": {
+    "defaultMessage": "S3 内のマップ"
+  },
   "admin.system.stats.users": {
     "defaultMessage": "ユーザーの総数"
   },

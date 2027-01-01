@@ -148,6 +148,13 @@ export interface SystemInfo {
   statistics: {
     totalUsers?: number;
     totalMindmaps?: number;
+    // Where the content of the maps is. An API before the bucket does not say it.
+    mindmapsInDatabase?: number;
+    mindmapsInS3?: number;
+    // Some in each: a map whose older history has not moved yet.
+    mindmapsInBoth?: number;
+    // Of those in S3, the ones without a copy left in the database.
+    mindmapsRemovedFromDatabase?: number;
     error?: string;
   };
   mindmapListingMetrics?: {

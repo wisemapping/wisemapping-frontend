@@ -147,6 +147,51 @@ const SystemInformation = (): ReactElement => {
   const listingMetrics = systemInfo?.mindmapListingMetrics;
   const hasListingSnapshot = listingMetrics?.enabled && listingMetrics.lastUpdated !== undefined;
 
+  // Where the content of the maps is. Nothing with an API that does not say it.
+  const storageStats: { key: string; label: string; count: number }[] = [];
+  const { mindmapsInDatabase, mindmapsInS3, mindmapsInBoth, mindmapsRemovedFromDatabase } =
+    systemInfo?.statistics ?? {};
+  if (mindmapsInDatabase !== undefined && mindmapsInS3 !== undefined) {
+    storageStats.push(
+      {
+        key: 'database',
+        label: intl.formatMessage({
+          id: 'admin.system.stats.mindmaps.database',
+          defaultMessage: 'Maps in Database',
+        }),
+        count: mindmapsInDatabase,
+      },
+      {
+        key: 's3',
+        label: intl.formatMessage({
+          id: 'admin.system.stats.mindmaps.s3',
+          defaultMessage: 'Maps in S3',
+        }),
+        count: mindmapsInS3,
+      },
+    );
+    if (mindmapsRemovedFromDatabase !== undefined) {
+      storageStats.push({
+        key: 'removed',
+        label: intl.formatMessage({
+          id: 'admin.system.stats.mindmaps.removed',
+          defaultMessage: 'In S3, Removed from Database',
+        }),
+        count: mindmapsRemovedFromDatabase,
+      });
+    }
+    if (mindmapsInBoth) {
+      storageStats.push({
+        key: 'both',
+        label: intl.formatMessage({
+          id: 'admin.system.stats.mindmaps.both',
+          defaultMessage: 'Maps Partly in S3',
+        }),
+        count: mindmapsInBoth,
+      });
+    }
+  }
+
   if (loadingInfo || loadingHealth) {
     return (
       <Box sx={{ p: 3 }}>
@@ -860,6 +905,16 @@ const SystemInformation = (): ReactElement => {
                       })}
                     </Typography>
                   </StatTile>
+                  {storageStats.map(({ key, label, count }) => (
+                    <StatTile key={key}>
+                      <Typography variant="h4" color="primary">
+                        {intl.formatNumber(count)}
+                      </Typography>
+                      <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+                        {label}
+                      </Typography>
+                    </StatTile>
+                  ))}
                 </Box>
               )}
               {systemInfo?.statistics?.error && (
