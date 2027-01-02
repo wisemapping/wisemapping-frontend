@@ -3117,7 +3117,7 @@
   "import.description": [
     {
       "type": 0,
-      "value": "Bạn có thể nhập sơ đồ WiseMapping, FreeMind, Freeplane, XMind, MindManager và OPML vào danh sách sơ đồ của mình. Chọn tệp bạn muốn nhập."
+      "value": "Bạn có thể nhập sơ đồ WiseMapping, FreeMind, Freeplane, XMind, MindManager, OPML và Markdown vào danh sách sơ đồ của mình. Chọn tệp bạn muốn nhập."
     }
   ],
   "import.error-file": [
@@ -3133,7 +3133,7 @@
   "import.error-unsupported-file": [
     {
       "type": 0,
-      "value": "Loại tệp này không được hỗ trợ. Bạn có thể nhập sơ đồ WiseMapping, FreeMind, Freeplane, XMind, MindManager và OPML."
+      "value": "Loại tệp này không được hỗ trợ. Bạn có thể nhập sơ đồ WiseMapping, FreeMind, Freeplane, XMind, MindManager, OPML và Markdown."
     }
   ],
   "import.title": [

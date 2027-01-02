@@ -3294,7 +3294,7 @@
   "import.description": [
     {
       "type": 0,
-      "value": "يمكنك استيراد خرائط WiseMapping وFreeMind وFreeplane وXMind وMindManager وOPML إلى قائمة خرائطك. اختر الملف الذي تريد استيراده."
+      "value": "يمكنك استيراد خرائط WiseMapping وFreeMind وFreeplane وXMind وMindManager وOPML وMarkdown إلى قائمة خرائطك. اختر الملف الذي تريد استيراده."
     }
   ],
   "import.error-file": [
@@ -3310,7 +3310,7 @@
   "import.error-unsupported-file": [
     {
       "type": 0,
-      "value": "نوع الملف غير مدعوم. يمكنك استيراد خرائط WiseMapping وFreeMind وFreeplane وXMind وMindManager وOPML."
+      "value": "نوع الملف غير مدعوم. يمكنك استيراد خرائط WiseMapping وFreeMind وFreeplane وXMind وMindManager وOPML وMarkdown."
     }
   ],
   "import.title": [

@@ -3162,7 +3162,7 @@
   "import.description": [
     {
       "type": 0,
-      "value": "Vous pouvez importer des cartes WiseMapping, FreeMind, Freeplane, XMind, MindManager et OPML dans votre liste de cartes. Sélectionnez le fichier que vous souhaitez importer."
+      "value": "Vous pouvez importer des cartes WiseMapping, FreeMind, Freeplane, XMind, MindManager, OPML et Markdown dans votre liste de cartes. Sélectionnez le fichier que vous souhaitez importer."
     }
   ],
   "import.error-file": [
@@ -3178,7 +3178,7 @@
   "import.error-unsupported-file": [
     {
       "type": 0,
-      "value": "Ce type de fichier n'est pas pris en charge. Vous pouvez importer des cartes WiseMapping, FreeMind, Freeplane, XMind, MindManager et OPML."
+      "value": "Ce type de fichier n'est pas pris en charge. Vous pouvez importer des cartes WiseMapping, FreeMind, Freeplane, XMind, MindManager, OPML et Markdown."
     }
   ],
   "import.title": [

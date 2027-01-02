@@ -3166,7 +3166,7 @@
   "import.description": [
     {
       "type": 0,
-      "value": "Du kannst Mindmaps von WiseMapping, FreeMind, Freeplane, XMind, MindManager und OPML importieren. Wähle die Datei aus, die du importieren möchtest."
+      "value": "Du kannst Mindmaps von WiseMapping, FreeMind, Freeplane, XMind, MindManager, OPML und Markdown importieren. Wähle die Datei aus, die du importieren möchtest."
     }
   ],
   "import.error-file": [
@@ -3182,7 +3182,7 @@
   "import.error-unsupported-file": [
     {
       "type": 0,
-      "value": "Dieser Dateityp wird nicht unterstützt. Du kannst Mindmaps von WiseMapping, FreeMind, Freeplane, XMind, MindManager und OPML importieren."
+      "value": "Dieser Dateityp wird nicht unterstützt. Du kannst Mindmaps von WiseMapping, FreeMind, Freeplane, XMind, MindManager, OPML und Markdown importieren."
     }
   ],
   "import.title": [

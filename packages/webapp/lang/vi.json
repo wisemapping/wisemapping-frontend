@@ -1341,13 +1341,13 @@
     "defaultMessage": "Nhập"
   },
   "import.description": {
-    "defaultMessage": "Bạn có thể nhập sơ đồ WiseMapping, FreeMind, Freeplane, XMind, MindManager và OPML vào danh sách sơ đồ của mình. Chọn tệp bạn muốn nhập."
+    "defaultMessage": "Bạn có thể nhập sơ đồ WiseMapping, FreeMind, Freeplane, XMind, MindManager, OPML và Markdown vào danh sách sơ đồ của mình. Chọn tệp bạn muốn nhập."
   },
   "import.error-file": {
     "defaultMessage": "Lỗi khi nhập {error}"
   },
   "import.error-unsupported-file": {
-    "defaultMessage": "Loại tệp này không được hỗ trợ. Bạn có thể nhập sơ đồ WiseMapping, FreeMind, Freeplane, XMind, MindManager và OPML."
+    "defaultMessage": "Loại tệp này không được hỗ trợ. Bạn có thể nhập sơ đồ WiseMapping, FreeMind, Freeplane, XMind, MindManager, OPML và Markdown."
   },
   "import.title": {
     "defaultMessage": "Nhập sơ đồ tư duy có sẵn"
