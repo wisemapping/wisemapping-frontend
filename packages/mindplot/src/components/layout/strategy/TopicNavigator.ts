@@ -20,7 +20,7 @@ import type Topic from '../../Topic';
 import { sideOf } from '../../util/side';
 import getCollapsedAncestorIds from '../../util/topicVisibility';
 import type { ArrowDirection } from './LayoutStrategy';
-import { listChildren, listRows } from '../list/listRows';
+import { listChildren, listRows } from '../list/rows';
 
 type Axis = 'x' | 'y';
 

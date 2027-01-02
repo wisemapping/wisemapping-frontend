@@ -19,16 +19,14 @@ import type PositionType from '../../PositionType';
 import boneLayout from './boneLayout';
 import type Node from '../Node';
 import type RootedTreeSet from '../RootedTreeSet';
-import { BRANCH_GAP, JOINT_GAP, SPINE_GAP, boneLean, isOverSpine } from '../spine/spineGeometry';
-import SpineSorter from '../spine/SpineSorter';
+import { BRANCH_GAP, JOINT_GAP, SPINE_GAP, boneLean, isOverSpine } from '../spine/geometry';
+import SpineCentralSorter from '../spine/CentralSorter';
 
 /**
  * Lays the main topics out at the end of the bones of a fish: its head is the central topic, on the
  * right, and the bones leave its spine over and under in turns, the first one next to the head.
  */
-class FishboneSorter extends SpineSorter {
-  protected override readonly name: string = 'FishboneSorter';
-
+class CentralSorter extends SpineCentralSorter {
   protected readonly heading = -1;
 
   protected jointAt(central: Node, main: Node, { x, y }: PositionType): number {
@@ -87,8 +85,8 @@ class FishboneSorter extends SpineSorter {
   }
 
   override toString(): string {
-    return 'Fishbone Sorter';
+    return 'Fishbone Central Sorter';
   }
 }
 
-export default FishboneSorter;
+export default CentralSorter;

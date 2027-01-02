@@ -17,7 +17,7 @@
  */
 import { describe, expect, it } from '@jest/globals';
 import LayoutManager from '../../../src/components/layout/LayoutManager';
-import { SPINE_GAP, boneLean } from '../../../src/components/layout/spine/spineGeometry';
+import { SPINE_GAP, boneLean } from '../../../src/components/layout/spine/geometry';
 
 /*
  * The timeline and the fishbone: where their sorters put the topics of maps of any shape.

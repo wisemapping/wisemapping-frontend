@@ -16,19 +16,17 @@
  *   limitations under the License.
  */
 import type PositionType from '../../PositionType';
-import { LIST_ROW_PADDING, listSpineOffset } from '../list/listGeometry';
+import { LIST_ROW_PADDING, listSpineOffset } from '../list/geometry';
 import type Node from '../Node';
 import type RootedTreeSet from '../RootedTreeSet';
-import { BRANCH_GAP, JOINT_GAP, SPINE_GAP, isOverSpine } from '../spine/spineGeometry';
-import SpineSorter, { listSpan } from '../spine/SpineSorter';
+import { BRANCH_GAP, JOINT_GAP, SPINE_GAP, isOverSpine } from '../spine/geometry';
+import SpineCentralSorter, { listSpan } from '../spine/CentralSorter';
 
 /**
  * Lays the main topics out along an axis that leaves the central topic to the right, over it and
  * under it in turns. The branch of each one is a list, on either side: it reads from top to bottom.
  */
-class TimelineSorter extends SpineSorter {
-  protected override readonly name: string = 'TimelineSorter';
-
+class CentralSorter extends SpineCentralSorter {
   protected readonly heading = 1;
 
   protected jointAt(_central: Node, main: Node, position: PositionType): number {
@@ -89,8 +87,8 @@ class TimelineSorter extends SpineSorter {
   }
 
   override toString(): string {
-    return 'Timeline Sorter';
+    return 'Timeline Central Sorter';
   }
 }
 
-export default TimelineSorter;
+export default CentralSorter;

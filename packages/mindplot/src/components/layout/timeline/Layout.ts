@@ -16,22 +16,15 @@
  *   limitations under the License.
  */
 import ContiguousLayout from '../ContiguousLayout';
-import FishboneSorter from './FishboneSorter';
-import type LayoutSorters from '../LayoutSorters';
-import type ContiguousSorter from '../ContiguousSorter';
-import RibSorter from './RibSorter';
-import FishboneStrategy from './FishboneStrategy';
+import ListSorter from '../list/Sorter';
+import CentralSorter from './CentralSorter';
+import Strategy from './Strategy';
 
-const fishboneSorters = (): LayoutSorters<ContiguousSorter> => {
-  const central = new FishboneSorter();
-  return { central, topic: new RibSorter(central) };
-};
+/** The timeline: the main topics along an axis, each one with its branch as a list. */
+class Layout extends ContiguousLayout {
+  protected readonly sorters = { central: new CentralSorter(), topic: new ListSorter() };
 
-/** The fishbone, or Ishikawa: the causes, on slanted bones, of the effect in the central topic. */
-class FishboneLayout extends ContiguousLayout {
-  protected readonly sorters = fishboneSorters();
-
-  readonly strategy = new FishboneStrategy();
+  readonly strategy = new Strategy();
 }
 
-export default FishboneLayout;
+export default Layout;

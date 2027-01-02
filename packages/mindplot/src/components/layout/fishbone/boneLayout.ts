@@ -16,11 +16,11 @@
  *   limitations under the License.
  */
 import type PositionType from '../../PositionType';
-import { LIST_ROW_PADDING } from '../list/listGeometry';
+import { LIST_ROW_PADDING } from '../list/geometry';
 import type Node from '../Node';
 import type RootedTreeSet from '../RootedTreeSet';
-import { MIN_BONE_HEIGHT, RIB_LENGTH, SPINE_GAP, boneLean } from '../spine/spineGeometry';
-import { type BranchSpan, listSpan } from '../spine/SpineSorter';
+import { MIN_BONE_HEIGHT, RIB_LENGTH, SPINE_GAP, boneLean } from '../spine/geometry';
+import { type BranchSpan, listSpan } from '../spine/CentralSorter';
 
 /** A box of a branch: along x, from the joint of its bone, and how near and far from the spine. */
 type Part = BranchSpan & { near: number; far: number };

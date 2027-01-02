@@ -21,10 +21,10 @@ import { LineType } from '../../LineType';
 import type PositionType from '../../PositionType';
 import type Topic from '../../Topic';
 import TopicConfig from '../../TopicConfig';
-import { RIB_LENGTH, boneLean } from '../spine/spineGeometry';
+import { RIB_LENGTH, boneLean } from '../spine/geometry';
 import type ConnectedTopic from '../strategy/ConnectedTopic';
-import type { BranchLine } from '../spine/SpineDropSearch';
-import SpineStrategy from '../spine/SpineStrategy';
+import type { BranchLine } from '../spine/BranchDropSearch';
+import SpineStrategy from '../spine/Strategy';
 
 /** Whether a main topic is over the spine, which goes through the centre of the central one. */
 const isMainOver = (main: ConnectedTopic): boolean =>
@@ -42,7 +42,7 @@ const boneX = (main: ConnectedTopic, y: number): number => {
  * The fishbone: the spine goes to the left from the central topic, the head, and a slanted bone
  * leaves it for each main one. The children of a main topic hang from its bone, each by its rib.
  */
-class FishboneStrategy extends SpineStrategy {
+class Strategy extends SpineStrategy {
   protected readonly forward = 'LEFT';
 
   protected readonly branchLine: BranchLine = {
@@ -115,4 +115,4 @@ class FishboneStrategy extends SpineStrategy {
   }
 }
 
-export default FishboneStrategy;
+export default Strategy;

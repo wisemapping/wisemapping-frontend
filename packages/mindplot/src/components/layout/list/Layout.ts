@@ -17,14 +17,14 @@
  */
 import ContiguousLayout from '../ContiguousLayout';
 import { sameSorter } from '../LayoutSorters';
-import ListSorter from './ListSorter';
-import ListStrategy from './ListStrategy';
+import Sorter from './Sorter';
+import Strategy from './Strategy';
 
 /** The list: a topic per row, each branch indented under its parent. */
-class ListLayout extends ContiguousLayout {
-  protected readonly sorters = sameSorter(new ListSorter());
+class Layout extends ContiguousLayout {
+  protected readonly sorters = sameSorter(new Sorter());
 
-  readonly strategy = new ListStrategy();
+  readonly strategy = new Strategy();
 }
 
-export default ListLayout;
+export default Layout;

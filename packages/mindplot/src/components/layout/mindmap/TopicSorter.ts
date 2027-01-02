@@ -27,9 +27,7 @@ import { sideOf } from '../../util/side';
  * The children of a topic that is not the central one, in a mind map: one under the other, on the
  * side of the map their parent is on.
  */
-class SymmetricSorter extends ContiguousSorter {
-  protected readonly name = 'SymmetricSorter';
-
+class TopicSorter extends ContiguousSorter {
   /**
    * Predict the order and position of a dragged node.
    */
@@ -49,7 +47,7 @@ class SymmetricSorter extends ContiguousSorter {
       const result = {
         x:
           parent.getPosition().x +
-          parentDirection * (parent.getSize().width + SymmetricSorter.INTERNODE_HORIZONTAL_PADDING),
+          parentDirection * (parent.getSize().width + TopicSorter.INTERNODE_HORIZONTAL_PADDING),
         y: parent.getPosition().y,
       };
       return { order: graph.getChildren(parent).length, position: result };
@@ -80,7 +78,7 @@ class SymmetricSorter extends ContiguousSorter {
         x:
           parent.getPosition().x +
           this._getChildrenDirection(graph, parent) *
-            (parent.getSize().width + SymmetricSorter.INTERNODE_HORIZONTAL_PADDING),
+            (parent.getSize().width + TopicSorter.INTERNODE_HORIZONTAL_PADDING),
         y: parent.getPosition().y,
       };
 
@@ -106,7 +104,7 @@ class SymmetricSorter extends ContiguousSorter {
       }
 
       // Fit after this node. Exactly at the centre of the node after counts as the pixel above
-      // it, as in BalancedSorter: excluding it fell through to "above the first", a jump.
+      // it, as in CentralSorter: excluding it fell through to "above the first", a jump.
       if (
         nodeAfter &&
         position.y > parentChild.getPosition().y &&
@@ -178,7 +176,7 @@ class SymmetricSorter extends ContiguousSorter {
       const yOffset = ysum + size.height / 2;
       const xOffset =
         direction *
-        (size.width / 2 + node.getSize().width / 2 + SymmetricSorter.INTERNODE_HORIZONTAL_PADDING);
+        (size.width / 2 + node.getSize().width / 2 + TopicSorter.INTERNODE_HORIZONTAL_PADDING);
 
       result.set(size.id, { x: xOffset, y: yOffset });
     });
@@ -230,11 +228,11 @@ class SymmetricSorter extends ContiguousSorter {
 
   /** @return {String} the print name of this class */
   toString(): string {
-    return 'Symmetric Sorter';
+    return 'Mindmap Topic Sorter';
   }
 
   override getVerticalPadding() {
-    return SymmetricSorter.INTERNODE_VERTICAL_PADDING;
+    return TopicSorter.INTERNODE_VERTICAL_PADDING;
   }
 
   static INTERNODE_VERTICAL_PADDING = 5;
@@ -242,4 +240,4 @@ class SymmetricSorter extends ContiguousSorter {
   static INTERNODE_HORIZONTAL_PADDING = 30;
 }
 
-export default SymmetricSorter;
+export default TopicSorter;

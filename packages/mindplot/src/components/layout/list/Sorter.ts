@@ -17,7 +17,7 @@
  */
 import type { SorterPrediction } from '../ChildrenSorterStrategy';
 import ContiguousSorter from '../ContiguousSorter';
-import { LIST_DROP_MARK_WIDTH, LIST_INDENT, LIST_ROW_PADDING } from './listGeometry';
+import { LIST_DROP_MARK_WIDTH, LIST_INDENT, LIST_ROW_PADDING } from './geometry';
 import type Node from '../Node';
 import type PositionType from '../../PositionType';
 import type RootedTreeSet from '../RootedTreeSet';
@@ -27,9 +27,7 @@ import type RootedTreeSet from '../RootedTreeSet';
  * their parent, all starting LIST_INDENT right of where it starts. A branch takes the rows of all
  * its open topics, so no two topics of a map ever share one.
  */
-class ListSorter extends ContiguousSorter {
-  protected readonly name: string = 'ListSorter';
-
+class Sorter extends ContiguousSorter {
   predict(
     treeSet: RootedTreeSet,
     parent: Node,
@@ -133,4 +131,4 @@ class ListSorter extends ContiguousSorter {
   }
 }
 
-export default ListSorter;
+export default Sorter;

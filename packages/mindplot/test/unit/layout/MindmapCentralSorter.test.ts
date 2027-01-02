@@ -17,14 +17,14 @@
  */
 
 import LayoutManager from '../../../src/components/layout/LayoutManager';
-import BalancedSorter from '../../../src/components/layout/mindmap/BalancedSorter';
+import MindmapCentralSorter from '../../../src/components/layout/mindmap/CentralSorter';
 import Node from '../../../src/components/layout/Node';
 import RootedTreeSet from '../../../src/components/layout/RootedTreeSet';
 
 const ROOT_NODE_SIZE = { width: 140, height: 90 };
 const NODE_SIZE = { width: 80, height: 60 };
 
-describe('BalancedSorter Layout Tests', () => {
+describe('MindmapCentralSorter Layout Tests', () => {
   it('should balance nodes on both sides', () => {
     const position = { x: 0, y: 0 };
     const manager = new LayoutManager(0, ROOT_NODE_SIZE);
@@ -129,8 +129,8 @@ describe('BalancedSorter Layout Tests', () => {
   });
 });
 
-describe('BalancedSorter.verify', () => {
-  const sorter = new BalancedSorter();
+describe('MindmapCentralSorter.verify', () => {
+  const sorter = new MindmapCentralSorter();
 
   /** A root with one child per given order, wired directly so verify sees them as-is. */
   const treeWithOrders = (orders: number[]): { treeSet: RootedTreeSet; root: Node } => {

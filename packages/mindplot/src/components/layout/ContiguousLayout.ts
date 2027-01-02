@@ -52,7 +52,7 @@ abstract class ContiguousLayout extends AbstractLayout {
 
   /**
    * Places the children of `node`, then their own children, down the tree. Every
-   * parent is laid out on every pass, as in MindmapLayout.layoutChildren: with the branches
+   * parent is laid out on every pass, as in the mind map: with the branches
    * measured once per pass it costs a walk of its children, and a child already in place is not
    * moved.
    */

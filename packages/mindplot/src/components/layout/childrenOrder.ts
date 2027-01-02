@@ -18,7 +18,7 @@
 import type Mindmap from '../model/Mindmap';
 import type NodeModel from '../model/NodeModel';
 import type { LayoutType } from './LayoutType';
-import { splitBySide } from './mindmap/mindmapSides';
+import { splitBySide } from './mindmap/sides';
 
 /*
  * The orders of the topics in the data of a map, as the sorters of the layouts keep them for those

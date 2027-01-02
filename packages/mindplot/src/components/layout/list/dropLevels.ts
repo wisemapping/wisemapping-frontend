@@ -16,8 +16,8 @@
  *   limitations under the License.
  */
 import type Topic from '../../Topic';
-import { LIST_INDENT } from './listGeometry';
-import { listChildren } from './listRows';
+import { LIST_INDENT } from './geometry';
+import { listChildren } from './rows';
 
 /*
  * What the drop searches of the layouts that read as a list share: between two rows there may be

@@ -19,7 +19,7 @@ import type PositionType from '../../PositionType';
 import type Topic from '../../Topic';
 import { DROP_REACH, type DropSearch } from '../strategy/DropSearch';
 import { type Box, boxOf, parentsUnderRow, union } from './dropLevels';
-import { listRows } from './listRows';
+import { listRows } from './rows';
 
 /** The rows of the central topic, or of a floating one, that a topic can be dropped under. */
 type List = { rows: { topic: Topic; centre: number }[]; box: Box };
@@ -29,7 +29,7 @@ type List = { rows: { topic: Topic; centre: number }[]; box: Box };
  * and its left edge how deep. Between two rows there may be several levels to choose from: a child
  * of the row above, or of any topic whose branch ends in that row.
  */
-class ListDropSearch implements DropSearch {
+class RowDropSearch implements DropSearch {
   private _lists: List[];
 
   private _draggedBranch: ReadonlySet<number>;
@@ -83,4 +83,4 @@ class ListDropSearch implements DropSearch {
   }
 }
 
-export default ListDropSearch;
+export default RowDropSearch;

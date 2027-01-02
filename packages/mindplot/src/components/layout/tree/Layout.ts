@@ -15,16 +15,23 @@
  *   See the License for the specific language governing permissions and
  *   limitations under the License.
  */
+import type ChildrenSorterStrategy from '../ChildrenSorterStrategy';
 import ContiguousLayout from '../ContiguousLayout';
-import ListSorter from '../list/ListSorter';
-import TimelineSorter from './TimelineSorter';
-import TimelineStrategy from './TimelineStrategy';
+import { sameSorter } from '../LayoutSorters';
+import type Node from '../Node';
+import Sorter from './Sorter';
+import Strategy from './Strategy';
 
-/** The timeline: the main topics along an axis, each one with its branch as a list. */
-class TimelineLayout extends ContiguousLayout {
-  protected readonly sorters = { central: new TimelineSorter(), topic: new ListSorter() };
+/** The tree: every topic is over its children, which sit side by side. */
+class Layout extends ContiguousLayout {
+  protected readonly sorters = sameSorter(new Sorter());
 
-  readonly strategy = new TimelineStrategy();
+  readonly strategy = new Strategy();
+
+  /** The same one, also from a mind map: it does not read one side after the other. */
+  protected override orderFrom(_previousSorter: ChildrenSorterStrategy, children: Node[]): Node[] {
+    return Layout.byOrder(children);
+  }
 }
 
-export default TimelineLayout;
+export default Layout;

@@ -17,8 +17,8 @@
  */
 import type PositionType from '../../PositionType';
 import type { SorterPrediction } from '../ChildrenSorterStrategy';
-import { LIST_INDENT } from '../list/listGeometry';
-import ListSorter from '../list/ListSorter';
+import { LIST_INDENT } from '../list/geometry';
+import ListSorter from '../list/Sorter';
 import type Node from '../Node';
 import type RootedTreeSet from '../RootedTreeSet';
 
@@ -44,7 +44,7 @@ export const listSpan = (treeSet: RootedTreeSet, node: Node): BranchSpan => {
  * Places the main topics along the spine that comes out of the central topic. Their branches are
  * measured as those of a list, which is how they are laid out.
  */
-abstract class SpineSorter extends ListSorter {
+abstract class CentralSorter extends ListSorter {
   /** Where a main topic at `position` joins the spine, along x. */
   protected abstract jointAt(central: Node, main: Node, position: PositionType): number;
 
@@ -92,4 +92,4 @@ abstract class SpineSorter extends ListSorter {
   }
 }
 
-export default SpineSorter;
+export default CentralSorter;

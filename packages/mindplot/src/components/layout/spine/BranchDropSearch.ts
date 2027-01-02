@@ -17,12 +17,12 @@
  */
 import type PositionType from '../../PositionType';
 import type Topic from '../../Topic';
-import { LIST_INDENT } from '../list/listGeometry';
-import { BRANCH_GAP, SPINE_GAP } from './spineGeometry';
+import { LIST_INDENT } from '../list/geometry';
+import { BRANCH_GAP, SPINE_GAP } from './geometry';
 import { DROP_REACH, type DropSearch } from '../strategy/DropSearch';
 import { type Box, boxOf, parentsUnderRow, union } from '../list/dropLevels';
-import ListDropSearch from '../list/ListDropSearch';
-import { listRows } from '../list/listRows';
+import RowDropSearch from '../list/RowDropSearch';
+import { listRows } from '../list/rows';
 
 /** What the search asks of the layout, about the line that holds the branch of a main topic. */
 export type BranchLine = {
@@ -42,7 +42,7 @@ type Branch = { main: Topic; rows: Topic[]; box: Box };
  * Drops on a map with a spine. Next to the spine, or where there is no branch, the topic becomes a
  * main one; over the rows of a branch, it goes between them as in a list.
  */
-class SpineDropSearch implements DropSearch {
+class BranchDropSearch implements DropSearch {
   private _line: BranchLine;
 
   private _draggedBranch: ReadonlySet<number>;
@@ -56,7 +56,7 @@ class SpineDropSearch implements DropSearch {
   /** All the map but the floating topics. */
   private _box: Box | undefined;
 
-  private _floating: ListDropSearch;
+  private _floating: RowDropSearch;
 
   constructor(
     topics: Topic[],
@@ -68,7 +68,7 @@ class SpineDropSearch implements DropSearch {
     this._draggedBranch = draggedBranch;
     this._draggedWidth = dragged.getSize().width;
     this._central = topics.find((topic) => topic.isCentralTopic());
-    this._floating = new ListDropSearch(
+    this._floating = new RowDropSearch(
       topics.filter((topic) => !topic.isCentralTopic()),
       dragged,
       draggedBranch,
@@ -155,4 +155,4 @@ class SpineDropSearch implements DropSearch {
   }
 }
 
-export default SpineDropSearch;
+export default BranchDropSearch;

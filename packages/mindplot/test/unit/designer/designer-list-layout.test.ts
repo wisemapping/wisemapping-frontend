@@ -17,7 +17,7 @@
  */
 import ToolbarNotifier from '../../../src/components/model/ToolbarNotifier';
 import DragPivot from '../../../src/components/DragPivot';
-import { LIST_INDENT, LIST_ROW_PADDING } from '../../../src/components/layout/list/listGeometry';
+import { LIST_INDENT, LIST_ROW_PADDING } from '../../../src/components/layout/list/geometry';
 import type { Harness } from '../commands/designer-harness';
 import { buildDesigner } from '../commands/designer-harness';
 import { LIST_MAP, LIST_ROWS } from '../layout/list-map';

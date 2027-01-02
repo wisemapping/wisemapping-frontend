@@ -15,23 +15,23 @@
  *   See the License for the specific language governing permissions and
  *   limitations under the License.
  */
-import type ChildrenSorterStrategy from '../ChildrenSorterStrategy';
 import ContiguousLayout from '../ContiguousLayout';
-import { sameSorter } from '../LayoutSorters';
-import type Node from '../Node';
-import TreeSorter from './TreeSorter';
-import TreeStrategy from './TreeStrategy';
+import CentralSorter from './CentralSorter';
+import type LayoutSorters from '../LayoutSorters';
+import type ContiguousSorter from '../ContiguousSorter';
+import TopicSorter from './TopicSorter';
+import Strategy from './Strategy';
 
-/** The tree: every topic is over its children, which sit side by side. */
-class TreeLayout extends ContiguousLayout {
-  protected readonly sorters = sameSorter(new TreeSorter());
+const fishboneSorters = (): LayoutSorters<ContiguousSorter> => {
+  const central = new CentralSorter();
+  return { central, topic: new TopicSorter(central) };
+};
 
-  readonly strategy = new TreeStrategy();
+/** The fishbone, or Ishikawa: the causes, on slanted bones, of the effect in the central topic. */
+class Layout extends ContiguousLayout {
+  protected readonly sorters = fishboneSorters();
 
-  /** The same one, also from a mind map: it does not read one side after the other. */
-  protected override orderFrom(_previousSorter: ChildrenSorterStrategy, children: Node[]): Node[] {
-    return TreeLayout.byOrder(children);
-  }
+  readonly strategy = new Strategy();
 }
 
-export default TreeLayout;
+export default Layout;

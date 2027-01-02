@@ -17,24 +17,22 @@
  */
 import type PositionType from '../../PositionType';
 import boneLayout from './boneLayout';
-import type FishboneSorter from './FishboneSorter';
-import { LIST_DROP_MARK_WIDTH } from '../list/listGeometry';
-import ListSorter from '../list/ListSorter';
+import type CentralSorter from './CentralSorter';
+import { LIST_DROP_MARK_WIDTH } from '../list/geometry';
+import ListSorter from '../list/Sorter';
 import type Node from '../Node';
 import type RootedTreeSet from '../RootedTreeSet';
-import { RIB_LENGTH, SPINE_GAP, boneLean } from '../spine/spineGeometry';
+import { RIB_LENGTH, SPINE_GAP, boneLean } from '../spine/geometry';
 
 /**
  * The sorter of every topic of a fishbone but the central one: it hangs the children of a main
  * topic from its bone, and lays those of any other out as a list.
  */
-class RibSorter extends ListSorter {
-  protected override readonly name: string = 'RibSorter';
-
-  private _fishbone: FishboneSorter;
+class TopicSorter extends ListSorter {
+  private _fishbone: CentralSorter;
 
   /** @param fishbone the sorter of the central topic, which places the bones these ribs hang from */
-  constructor(fishbone: FishboneSorter) {
+  constructor(fishbone: CentralSorter) {
     super();
     this._fishbone = fishbone;
   }
@@ -86,8 +84,8 @@ class RibSorter extends ListSorter {
   }
 
   override toString(): string {
-    return 'Rib Sorter';
+    return 'Fishbone Topic Sorter';
   }
 }
 
-export default RibSorter;
+export default TopicSorter;

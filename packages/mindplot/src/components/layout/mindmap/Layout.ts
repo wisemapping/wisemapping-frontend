@@ -17,20 +17,20 @@
  */
 import { getOrThrow } from '../../util/getOrThrow';
 import type Node from '../Node';
-import SymmetricSorter from './SymmetricSorter';
-import BalancedSorter from './BalancedSorter';
+import TopicSorter from './TopicSorter';
+import CentralSorter from './CentralSorter';
 import type ChildrenSorterStrategy from '../ChildrenSorterStrategy';
 import AbstractBasicSorter from '../AbstractBasicSorter';
 import LayoutPass from '../LayoutPass';
 import AbstractLayout from '../AbstractLayout';
 import type RootedTreeSet from '../RootedTreeSet';
-import MindmapStrategy from './MindmapStrategy';
+import Strategy from './Strategy';
 
 /** The mind map: the central topic's children on both sides of it, the branches growing sideways. */
-class MindmapLayout extends AbstractLayout {
-  protected readonly sorters = { central: new BalancedSorter(), topic: new SymmetricSorter() };
+class Layout extends AbstractLayout {
+  protected readonly sorters = { central: new CentralSorter(), topic: new TopicSorter() };
 
-  readonly strategy = new MindmapStrategy();
+  readonly strategy = new Strategy();
 
   layout(treeSet: RootedTreeSet): void {
     const roots = treeSet.getTreeRoots();
@@ -127,7 +127,7 @@ class MindmapLayout extends AbstractLayout {
           parentPosition.y +
           offset.y +
           (isInsideHere || bounded.has(child)
-            ? MindmapLayout.boundedAlignOffset(node, child, heightById, hasSiblings)
+            ? Layout.boundedAlignOffset(node, child, heightById, hasSiblings)
             : this.calculateAlignOffset(treeSet, node, child, heightById, hasSiblings)),
       };
       pass.moveBranch(child, newPos);
@@ -177,7 +177,7 @@ class MindmapLayout extends AbstractLayout {
 
     // The start of a sub-branch: a child with siblings and a single child of its own.
     const isStartOfSubBranch = hasSiblings && treeSet.getShownChildren(child).length === 1;
-    if (isStartOfSubBranch && MindmapLayout._branchIsTaller(child, heightById)) {
+    if (isStartOfSubBranch && Layout._branchIsTaller(child, heightById)) {
       if (treeSet.hasSinglePathToSingleLeaf(child)) {
         offset =
           (heightById.get(child.getId()) ?? 0) / 2 -
@@ -210,4 +210,5 @@ class MindmapLayout extends AbstractLayout {
     );
   }
 }
-export default MindmapLayout;
+
+export default Layout;

@@ -22,19 +22,19 @@ import type SizeType from '../../SizeType';
 import type Topic from '../../Topic';
 import TopicConfig from '../../TopicConfig';
 import Shape from '../../util/Shape';
-import { LIST_LINE_WIDTH, listSpineOffset } from './listGeometry';
+import { LIST_LINE_WIDTH, listSpineOffset } from './geometry';
 import childrenByOrder from '../strategy/childrenByOrder';
 import type ConnectedTopic from '../strategy/ConnectedTopic';
 import type { DropSearch } from '../strategy/DropSearch';
 import type { AddButtons, ArrowDirection, LayoutStrategy } from '../strategy/LayoutStrategy';
-import ListDropSearch from './ListDropSearch';
+import RowDropSearch from './RowDropSearch';
 import type TopicNavigator from '../strategy/TopicNavigator';
 
 /**
  * The list: a topic per row, each branch indented under its parent. The lines come down from near
  * the left end of the parent and turn right into the side of each child.
  */
-class ListStrategy implements LayoutStrategy {
+class Strategy implements LayoutStrategy {
   // Nothing is ever beside a topic, so its child button has room there with children too.
   readonly addButtons: AddButtons = { child: 'side', childOnParents: true, twoSided: false };
 
@@ -124,7 +124,7 @@ class ListStrategy implements LayoutStrategy {
     dragged: Topic,
     draggedBranch: ReadonlySet<number>,
   ): DropSearch {
-    return new ListDropSearch(topics, dragged, draggedBranch);
+    return new RowDropSearch(topics, dragged, draggedBranch);
   }
 
   /** All on the same side. */
@@ -149,4 +149,4 @@ class ListStrategy implements LayoutStrategy {
   }
 }
 
-export default ListStrategy;
+export default Strategy;

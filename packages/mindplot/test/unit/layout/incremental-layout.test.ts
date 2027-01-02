@@ -28,8 +28,8 @@ import path from 'path';
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import LayoutManager from '../../../src/components/layout/LayoutManager';
 import AbstractBasicSorter from '../../../src/components/layout/AbstractBasicSorter';
-import ListSorter from '../../../src/components/layout/list/ListSorter';
-import TreeSorter from '../../../src/components/layout/tree/TreeSorter';
+import ListSorter from '../../../src/components/layout/list/Sorter';
+import TreeSorter from '../../../src/components/layout/tree/Sorter';
 import RootedTreeSet from '../../../src/components/layout/RootedTreeSet';
 import type { LayoutType } from '../../../src/components/layout/LayoutType';
 

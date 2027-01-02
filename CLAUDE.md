@@ -65,8 +65,10 @@ Every package (and its Playwright and Storybook type checks) extends `tsconfig.s
 A layout (`mindmap`, `tree`, `list`, `timeline`, `fishbone`) is one class that extends `AbstractLayout`, in a folder with its name in `packages/mindplot/src/components/layout/`, with all its own code. Nothing outside asks which layout a map has, the editor included. `AbstractLayout` does not compile until the layout has all of its layers:
 
 - **`sorters`**: where the topics go: always the two together, the one of the central topic and the one of the rest (`LayoutSorters`).
-- **`strategy`**: what the canvas asks of it, a `LayoutStrategy`: where the lines join the topics, which line is drawn and how it bends, the collapse button, the drop search and the drag shadow, the arrow keys, the add buttons, and the sides the children read in (`childrenBySide`: a topic moves up and down within its side, and the outline reads one side after the other). Only `mindmap/mindmapSides.ts` knows that the parity of a main topic's order is its side.
+- **`strategy`**: what the canvas asks of it, a `LayoutStrategy`: where the lines join the topics, which line is drawn and how it bends, the collapse button, the drop search and the drag shadow, the arrow keys, the add buttons, and the sides the children read in (`childrenBySide`: a topic moves up and down within its side, and the outline reads one side after the other). Only `mindmap/sides.ts` knows that the parity of a main topic's order is its side.
 - **`renumber`** and **`layout`**: the orders of a map that comes from another layout, and the pass that places the topics. `ContiguousLayout` has both for the layouts whose main topics are a single sequence: all but the mind map.
+
+The folders have the same classes, without the name of the layout: `Layout`, `Strategy`, its drop search, and `Sorter`, or `CentralSorter` and `TopicSorter` when the two are different. Who imports one from outside gives it the name (`import FishboneLayout from './fishbone/Layout'`).
 
 The timeline and the fishbone share `layout/spine/`: main topics in turns over and under a line that comes out of the central one, each with its branch as a list. What several layouts use is in `layout/` and `layout/strategy/`.
 

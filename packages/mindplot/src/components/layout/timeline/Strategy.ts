@@ -19,10 +19,10 @@ import type { Orientation } from '@wisemapping/web2d';
 import { LineType } from '../../LineType';
 import type PositionType from '../../PositionType';
 import type Topic from '../../Topic';
-import { LIST_INDENT, listSpineOffset } from '../list/listGeometry';
+import { LIST_INDENT, listSpineOffset } from '../list/geometry';
 import type ConnectedTopic from '../strategy/ConnectedTopic';
-import type { BranchLine } from '../spine/SpineDropSearch';
-import SpineStrategy from '../spine/SpineStrategy';
+import type { BranchLine } from '../spine/BranchDropSearch';
+import SpineStrategy from '../spine/Strategy';
 
 /** Where the line to a main topic, and the one to its children, go up and down. */
 const stemX = (main: ConnectedTopic): number => {
@@ -34,7 +34,7 @@ const stemX = (main: ConnectedTopic): number => {
  * The timeline: an axis goes to the right from the central topic, and a stem leaves it, up or down,
  * for each main one. Those over the axis have their branch between them and it.
  */
-class TimelineStrategy extends SpineStrategy {
+class Strategy extends SpineStrategy {
   protected readonly forward = 'RIGHT';
 
   protected readonly branchLine: BranchLine = {
@@ -80,4 +80,4 @@ class TimelineStrategy extends SpineStrategy {
   }
 }
 
-export default TimelineStrategy;
+export default Strategy;

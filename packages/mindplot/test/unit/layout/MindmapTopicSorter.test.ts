@@ -17,16 +17,16 @@
  */
 
 import LayoutManager from '../../../src/components/layout/LayoutManager';
-import SymmetricSorter from '../../../src/components/layout/mindmap/SymmetricSorter';
-import BalancedSorter from '../../../src/components/layout/mindmap/BalancedSorter';
-import TreeSorter from '../../../src/components/layout/tree/TreeSorter';
+import MindmapTopicSorter from '../../../src/components/layout/mindmap/TopicSorter';
+import MindmapCentralSorter from '../../../src/components/layout/mindmap/CentralSorter';
+import TreeSorter from '../../../src/components/layout/tree/Sorter';
 import type { SorterPrediction } from '../../../src/components/layout/ChildrenSorterStrategy';
 import type ChildrenSorterStrategy from '../../../src/components/layout/ChildrenSorterStrategy';
 
 const ROOT_NODE_SIZE = { width: 140, height: 90 };
 const NODE_SIZE = { width: 80, height: 60 };
 
-describe('SymmetricSorter Layout Tests', () => {
+describe('MindmapTopicSorter Layout Tests', () => {
   it('should create symmetric layouts', () => {
     const position = { x: 0, y: 0 };
     const manager = new LayoutManager(0, ROOT_NODE_SIZE);
@@ -127,7 +127,7 @@ describe('SymmetricSorter Layout Tests', () => {
   });
 });
 
-describe('SymmetricSorter.predict of a new child of an isolated topic', () => {
+describe('MindmapTopicSorter.predict of a new child of an isolated topic', () => {
   // Topic 5 is not connected to the central topic: it is the root of its own tree.
   const isolatedAt = (x: number): LayoutManager => {
     const manager = new LayoutManager(0, ROOT_NODE_SIZE);
@@ -149,7 +149,7 @@ describe('SymmetricSorter.predict of a new child of an isolated topic', () => {
   });
 });
 
-describe('SymmetricSorter.predict previews the side the layout uses (BL4-36)', () => {
+describe('MindmapTopicSorter.predict previews the side the layout uses (BL4-36)', () => {
   it('drops onto a childless topic on the side of its children, not of the mouse', () => {
     // Topic 1 is on the right of the central topic and topic 2, which has no children, on the left.
     const manager = new LayoutManager(0, ROOT_NODE_SIZE);
@@ -175,12 +175,12 @@ describe('SymmetricSorter.predict previews the side the layout uses (BL4-36)', (
 
 describe('sorter predict signatures (BL5-33, BL5-34)', () => {
   // LayoutManager.predict hands the sorters a null node (a new child) and a null position. As a
-  // method, SymmetricSorter.predict could narrow them to non-null and still override the abstract
+  // method, MindmapTopicSorter.predict could narrow them to non-null and still override the abstract
   // one; as plain functions, it does not compile (ts-jest type-checks this file).
   // It returns the order and position by name (T5), not a tuple callers index by position.
   type Predict = (...args: Parameters<ChildrenSorterStrategy['predict']>) => SorterPrediction;
 
-  it.each([new SymmetricSorter(), new BalancedSorter(), new TreeSorter()])(
+  it.each([new MindmapTopicSorter(), new MindmapCentralSorter(), new TreeSorter()])(
     '%s takes the nullable node and position LayoutManager passes, and nothing more',
     (sorter) => {
       const { predict }: { predict: Predict } = sorter;
@@ -199,7 +199,7 @@ describe('sorter predict signatures (BL5-33, BL5-34)', () => {
   });
 });
 
-describe('SymmetricSorter.predict reads the children by order (BL5-81)', () => {
+describe('MindmapTopicSorter.predict reads the children by order (BL5-81)', () => {
   it('predicts the same slot whether or not a layout sorted the children', () => {
     // Topic 1 gets children 3 then 4, inserted first: their array is [3, 4], their orders [1, 0].
     const build = () => {

@@ -21,16 +21,16 @@ import type Topic from '../../Topic';
 import type ConnectedTopic from '../strategy/ConnectedTopic';
 import type { DropSearch } from '../strategy/DropSearch';
 import type { ArrowDirection } from '../strategy/LayoutStrategy';
-import { listRows } from '../list/listRows';
-import ListStrategy from '../list/ListStrategy';
-import SpineDropSearch, { type BranchLine } from './SpineDropSearch';
+import { listRows } from '../list/rows';
+import ListStrategy from '../list/Strategy';
+import BranchDropSearch, { type BranchLine } from './BranchDropSearch';
 import type TopicNavigator from '../strategy/TopicNavigator';
 
 /**
  * What a timeline and a fishbone share: main topics in turns over and under a spine that comes out
  * of the central one. All under them, and the floating topics, is a list.
  */
-abstract class SpineStrategy extends ListStrategy {
+abstract class Strategy extends ListStrategy {
   /** The arrow key that follows the spine away from the central topic. */
   protected abstract readonly forward: 'LEFT' | 'RIGHT';
 
@@ -87,7 +87,7 @@ abstract class SpineStrategy extends ListStrategy {
     dragged: Topic,
     draggedBranch: ReadonlySet<number>,
   ): DropSearch {
-    return new SpineDropSearch(topics, dragged, draggedBranch, this.branchLine);
+    return new BranchDropSearch(topics, dragged, draggedBranch, this.branchLine);
   }
 
   /**
@@ -106,7 +106,7 @@ abstract class SpineStrategy extends ListStrategy {
         navigator.goToFirstChild(node)
       );
     }
-    const main = SpineStrategy._mainOf(node);
+    const main = Strategy._mainOf(node);
     if (!main) {
       return super.moveSelection(navigator, node, direction);
     }
@@ -137,11 +137,11 @@ abstract class SpineStrategy extends ListStrategy {
   /** The main topic whose branch `node` is in. None for a floating one. */
   private static _mainOf(node: Topic): Topic | undefined {
     let topic: Topic | undefined = node;
-    while (topic && !SpineStrategy.isMain(topic)) {
+    while (topic && !Strategy.isMain(topic)) {
       topic = topic.getParent();
     }
     return topic;
   }
 }
 
-export default SpineStrategy;
+export default Strategy;

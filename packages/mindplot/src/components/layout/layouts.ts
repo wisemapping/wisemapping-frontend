@@ -16,12 +16,12 @@
  *   limitations under the License.
  */
 import type AbstractLayout from './AbstractLayout';
-import FishboneLayout from './fishbone/FishboneLayout';
+import FishboneLayout from './fishbone/Layout';
 import type { LayoutType } from './LayoutType';
-import ListLayout from './list/ListLayout';
-import MindmapLayout from './mindmap/MindmapLayout';
-import TimelineLayout from './timeline/TimelineLayout';
-import TreeLayout from './tree/TreeLayout';
+import ListLayout from './list/Layout';
+import MindmapLayout from './mindmap/Layout';
+import TimelineLayout from './timeline/Layout';
+import TreeLayout from './tree/Layout';
 
 /** Every layout, keyed by its type, so the compiler reports a type without its layout. */
 const LAYOUTS: Readonly<Record<LayoutType, AbstractLayout>> = {
