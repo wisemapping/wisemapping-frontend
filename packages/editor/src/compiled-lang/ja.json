@@ -660,7 +660,7 @@
   "editor-tour.layout.description": [
     {
       "type": 0,
-      "value": "マップをマインドマップ、ツリー、リストのいずれかで表示できます。いつでも切り替えられ、トピックはそのまま残ります。"
+      "value": "マップをマインドマップ、ツリー、リスト、タイムライン、フィッシュボーンのいずれかで表示できます。いつでも切り替えられ、トピックはそのまま残ります。"
     }
   ],
   "editor-tour.layout.title": [
@@ -1041,6 +1041,18 @@
       "value": "レイアウトを選択"
     }
   ],
+  "layout.fishbone.description": [
+    {
+      "type": 0,
+      "value": "中心トピックへつながる骨の上に原因を並べます。問題の背後にある要因を探すのに最適です（石川ダイアグラム）。"
+    }
+  ],
+  "layout.fishbone.name": [
+    {
+      "type": 0,
+      "value": "フィッシュボーン"
+    }
+  ],
   "layout.list.description": [
     {
       "type": 0,
@@ -1063,6 +1075,18 @@
     {
       "type": 0,
       "value": "マインドマップ"
+    }
+  ],
+  "layout.timeline.description": [
+    {
+      "type": 0,
+      "value": "メイントピックが軸に沿って並び、各ブランチは軸の上か下に表示されます。計画、ロードマップ、歴史に最適です。"
+    }
+  ],
+  "layout.timeline.name": [
+    {
+      "type": 0,
+      "value": "タイムライン"
     }
   ],
   "layout.tree.description": [

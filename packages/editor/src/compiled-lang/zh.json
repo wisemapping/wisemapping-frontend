@@ -648,7 +648,7 @@
   "editor-tour.layout.description": [
     {
       "type": 0,
-      "value": "将导图显示为心智图、树形或列表。您可以随时切换，主题保持不变。"
+      "value": "将导图显示为心智图、树形、列表、时间轴或鱼骨图。您可以随时切换，主题保持不变。"
     }
   ],
   "editor-tour.layout.title": [
@@ -1037,6 +1037,18 @@
       "value": "选择布局"
     }
   ],
+  "layout.fishbone.description": [
+    {
+      "type": 0,
+      "value": "各个原因排列在通向中心主题的鱼骨上。最适合查找问题背后的原因（石川图）。"
+    }
+  ],
+  "layout.fishbone.name": [
+    {
+      "type": 0,
+      "value": "鱼骨图"
+    }
+  ],
   "layout.list.description": [
     {
       "type": 0,
@@ -1059,6 +1071,18 @@
     {
       "type": 0,
       "value": "心智图"
+    }
+  ],
+  "layout.timeline.description": [
+    {
+      "type": 0,
+      "value": "主要主题沿轴线排列，各自的分支位于轴线上方或下方。最适合计划、路线图和历史。"
+    }
+  ],
+  "layout.timeline.name": [
+    {
+      "type": 0,
+      "value": "时间轴"
     }
   ],
   "layout.tree.description": [

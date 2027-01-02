@@ -36,20 +36,45 @@ export const MIDDLE_CURVED_CHAMFER = 10;
  */
 export const STRAIGHT_TOLERANCE_PX = 5;
 
+/** How far along x a slanted line goes for each unit along y: about 63 degrees from the horizontal. */
+export const SLANT = 0.5;
+
 /**
  * How far apart the ends of a connection are across the layout: in y for a mind map, in x for a
- * tree. An indented one has no such distance: it always turns, from the axis it leaves along to
- * the other.
+ * tree. One with a single corner has no such distance: it always turns.
  */
 const ACROSS: Record<Orientation, ((dx: number, dy: number) => number) | undefined> = {
   horizontal: (_dx, dy) => dy,
   vertical: (dx) => dx,
   indented: undefined,
+  axis: undefined,
+  slanted: undefined,
 };
 
+/** An orientation whose lines have one corner, and not two. */
+type CorneredOrientation = Exclude<Orientation, 'horizontal' | 'vertical'>;
+
+/** Where the only corner of a line is. */
+const CORNER: Record<CorneredOrientation, (from: Vec, to: Vec) => Vec> = {
+  indented: (from, to) => ({ x: from.x, y: to.y }),
+  axis: (from, to) => ({ x: to.x, y: from.y }),
+  // Back towards the start, which the slanted leg leans away from.
+  slanted: (from, to) => ({
+    x: to.x + Math.sign(from.x - to.x) * Math.abs(to.y - from.y) * SLANT,
+    y: from.y,
+  }),
+};
+
+export const cornerOf = (from: Vec, to: Vec, orientation: CorneredOrientation): Vec =>
+  CORNER[orientation](from, to);
+
+const corneredElbow =
+  (orientation: CorneredOrientation) =>
+  (from: Vec, to: Vec): Vec[] => [from, cornerOf(from, to, orientation), to];
+
 /**
- * Whether the ends of an elbow are close enough across `orientation` to draw it straight. An
- * indented one never is.
+ * Whether the ends of an elbow are close enough across `orientation` to draw it straight. One with
+ * a single corner never is.
  */
 export const isWithinStraightTolerance = (
   x1: number,
@@ -75,13 +100,14 @@ const middleElbow = (from: Vec, to: Vec, vertical: boolean): Vec[] => {
 const ELBOW_POINTS: Record<Orientation, (from: Vec, to: Vec) => Vec[]> = {
   horizontal: (from, to) => middleElbow(from, to, false),
   vertical: (from, to) => middleElbow(from, to, true),
-  indented: (from, to) => [from, { x: from.x, y: to.y }, to],
+  indented: corneredElbow('indented'),
+  axis: corneredElbow('axis'),
+  slanted: corneredElbow('slanted'),
 };
 
 /**
  * An elbow that breaks at 50% of the distance along the main axis: 4 points, or the 2 ends when
- * they are within STRAIGHT_TOLERANCE_PX across it. An indented one has its only corner under (or
- * over) the start, level with the end: 3 points.
+ * they are within STRAIGHT_TOLERANCE_PX across it. One with a single corner has 3 points.
  */
 export const elbowPoints = (from: Vec, to: Vec, orientation: Orientation): Vec[] =>
   isWithinStraightTolerance(from.x, from.y, to.x, to.y, orientation)
@@ -117,29 +143,39 @@ const chamferedMiddleElbow = (from: Vec, to: Vec, chamfer: number, vertical: boo
   ).map(toXY);
 };
 
+/** The 4 points of an elbow with a single corner, whose chamfer may take a whole leg. */
+const chamferedCorner =
+  (orientation: CorneredOrientation) =>
+  (from: Vec, to: Vec, chamfer: number): Vec[] => {
+    const corner = cornerOf(from, to, orientation);
+    const lengthTo = (end: Vec) => Math.hypot(end.x - corner.x, end.y - corner.y);
+    const cut = Math.min(chamfer, lengthTo(from), lengthTo(to));
+    const towards = (end: Vec): Vec => {
+      const length = lengthTo(end);
+      return length === 0
+        ? corner
+        : {
+            x: corner.x + ((end.x - corner.x) * cut) / length,
+            y: corner.y + ((end.y - corner.y) * cut) / length,
+          };
+    };
+    return [from, towards(from), towards(to), to];
+  };
+
 const CHAMFERED_ELBOW_POINTS: Record<Orientation, (from: Vec, to: Vec, chamfer: number) => Vec[]> =
   {
     horizontal: (from, to, chamfer) => chamferedMiddleElbow(from, to, chamfer, false),
     vertical: (from, to, chamfer) => chamferedMiddleElbow(from, to, chamfer, true),
-    // A single corner, whose chamfer may take a whole leg.
-    indented: (from, to, chamfer) => {
-      const dx = to.x - from.x;
-      const dy = to.y - from.y;
-      const cut = Math.min(chamfer, Math.abs(dx), Math.abs(dy));
-      return [
-        from,
-        { x: from.x, y: to.y - cut * Math.sign(dy) },
-        { x: from.x + cut * Math.sign(dx), y: to.y },
-        to,
-      ];
-    },
+    indented: chamferedCorner('indented'),
+    axis: chamferedCorner('axis'),
+    slanted: chamferedCorner('slanted'),
   };
 
 /**
  * An elbow that breaks at 50% of the distance along the main axis (x when horizontal, y when
  * vertical), with both corners chamfered by the same amount: 6 points. When the ends are at most
- * STRAIGHT_TOLERANCE_PX apart across the main axis, it is the 2 ends. An indented one has a single
- * corner: 4 points.
+ * STRAIGHT_TOLERANCE_PX apart across the main axis, it is the 2 ends. One with a single corner has
+ * 4 points.
  */
 export const chamferedElbowPoints = (
   from: Vec,
@@ -204,8 +240,10 @@ const MIDDLE_STRAIGHT_PATH: Record<
 > = {
   horizontal: (x1, y1, x2, y2) => middleStraightPath(x1, y1, x2, y2, false),
   vertical: (x1, y1, x2, y2) => middleStraightPath(x1, y1, x2, y2, true),
-  // Its corner takes the coordinates of the ends: there is no middle to round.
+  // Those with a single corner have no middle to round.
   indented: (x1, y1, x2, y2) => buildElbowPath(x1, y1, x2, y2, 'indented'),
+  axis: (x1, y1, x2, y2) => buildElbowPath(x1, y1, x2, y2, 'axis'),
+  slanted: (x1, y1, x2, y2) => buildElbowPath(x1, y1, x2, y2, 'slanted'),
 };
 
 /**

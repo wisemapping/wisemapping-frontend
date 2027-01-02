@@ -102,7 +102,7 @@
     "defaultMessage": "نسّق مواضيعك"
   },
   "editor-tour.layout.description": {
-    "defaultMessage": "اعرض خريطتك كخريطة ذهنية أو شجرة أو قائمة. يمكنك التبديل في أي وقت، وتبقى مواضيعك كما هي."
+    "defaultMessage": "اعرض خريطتك كخريطة ذهنية أو شجرة أو قائمة أو مخطط زمني أو هيكل السمكة. يمكنك التبديل في أي وقت، وتبقى مواضيعك كما هي."
   },
   "editor-tour.layout.title": {
     "defaultMessage": "اختر تخطيطًا"
@@ -650,6 +650,12 @@
   "layout-selector.title": {
     "defaultMessage": "اختر التخطيط"
   },
+  "layout.fishbone.description": {
+    "defaultMessage": "الأسباب على عظام تؤدي إلى الموضوع المركزي. الأنسب لاكتشاف ما وراء مشكلة ما (مخطط إيشيكاوا)."
+  },
+  "layout.fishbone.name": {
+    "defaultMessage": "هيكل السمكة"
+  },
   "layout.list.description": {
     "defaultMessage": "موضوع واحد في كل صف، مع إزاحة كل فرع أسفل موضوعه. الأنسب للملاحظات وقوائم المهام والفروع الطويلة."
   },
@@ -661,6 +667,12 @@
   },
   "layout.mindmap.name": {
     "defaultMessage": "خريطة ذهنية"
+  },
+  "layout.timeline.description": {
+    "defaultMessage": "المواضيع الرئيسية على طول محور، ولكل منها فرعه أعلى المحور أو أسفله. الأنسب للخطط وخرائط الطريق والتاريخ."
+  },
+  "layout.timeline.name": {
+    "defaultMessage": "مخطط زمني"
   },
   "layout.tree.description": {
     "defaultMessage": "تسلسل هرمي عمودي يتدفق من الأعلى إلى الأسفل. رائع للهياكل التنظيمية والتسلسلات الهرمية."

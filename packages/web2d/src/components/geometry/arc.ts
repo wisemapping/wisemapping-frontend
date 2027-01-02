@@ -16,11 +16,12 @@
  *   limitations under the License.
  */
 import { fixed, formatPoint, type Vec } from './path';
+import { cornerOf } from './polyline';
 import type { Orientation } from '../types';
 
 /*
  * The arc connector of ArcLine: a cubic curve that leaves the source along the cross axis and
- * reaches the target along the main axis. An indented one leaves along y and arrives along x.
+ * reaches the target along the main axis. One with a single corner goes round it.
  */
 
 /** Coordinates are written with 1 decimal (a negative zero is kept as `-0.0`). */
@@ -44,6 +45,14 @@ const ARC_CONTROL_POINTS: Record<Orientation, (from: Vec, to: Vec) => [Vec, Vec]
     { x: from.x, y: from.y + (to.y - from.y) / 2 },
     { x: from.x, y: to.y },
   ],
+  axis: (from, to) => {
+    const corner = cornerOf(from, to, 'axis');
+    return [corner, corner];
+  },
+  slanted: (from, to) => {
+    const corner = cornerOf(from, to, 'slanted');
+    return [corner, corner];
+  },
 };
 
 export const arcControlPoints = (from: Vec, to: Vec, orientation: Orientation): [Vec, Vec] =>

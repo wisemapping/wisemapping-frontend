@@ -3158,7 +3158,7 @@
   "import.description": [
     {
       "type": 0,
-      "value": "Você pode importar mapas do WiseMapping, FreeMind, Freeplane, XMind, MindManager e OPML para sua lista de mapas. Selecione o arquivo que deseja importar."
+      "value": "Você pode importar mapas do WiseMapping, FreeMind, Freeplane, XMind, MindManager, OPML e Markdown para sua lista de mapas. Selecione o arquivo que deseja importar."
     }
   ],
   "import.error-file": [
@@ -3174,7 +3174,7 @@
   "import.error-unsupported-file": [
     {
       "type": 0,
-      "value": "O tipo de arquivo não é suportado. Você pode importar mapas do WiseMapping, FreeMind, Freeplane, XMind, MindManager e OPML."
+      "value": "O tipo de arquivo não é suportado. Você pode importar mapas do WiseMapping, FreeMind, Freeplane, XMind, MindManager, OPML e Markdown."
     }
   ],
   "import.title": [

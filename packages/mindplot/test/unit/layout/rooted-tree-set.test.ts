@@ -19,11 +19,11 @@
 import { describe, expect, it } from '@jest/globals';
 import Node from '../../../src/components/layout/Node';
 import RootedTreeSet from '../../../src/components/layout/RootedTreeSet';
-import SymmetricSorter from '../../../src/components/layout/SymmetricSorter';
+import MindmapTopicSorter from '../../../src/components/layout/mindmap/TopicSorter';
 import type PositionType from '../../../src/components/PositionType';
 
 const SIZE = { width: 80, height: 20 };
-const sorter = new SymmetricSorter();
+const sorter = new MindmapTopicSorter();
 
 const tree = (positions: Record<number, PositionType>, edges: [number, number][]) => {
   const treeSet = new RootedTreeSet();

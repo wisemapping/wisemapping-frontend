@@ -16,15 +16,17 @@
  *   limitations under the License.
  */
 
-export type LayoutType = 'mindmap' | 'tree' | 'list';
+export type LayoutType = 'mindmap' | 'tree' | 'list' | 'timeline' | 'fishbone';
 
-export type OrientationType = 'horizontal' | 'vertical' | 'indented';
+export type OrientationType = 'horizontal' | 'vertical' | 'indented' | 'timeline' | 'fishbone';
 
-/** How the lines of each layout bend, which also names its strategy: see layoutStrategyOf. */
+/** What names the strategy of each layout: see layoutStrategyOf. */
 export const LAYOUT_ORIENTATION: Record<LayoutType, OrientationType> = {
   mindmap: 'horizontal',
   tree: 'vertical',
   list: 'indented',
+  timeline: 'timeline',
+  fishbone: 'fishbone',
 };
 
 export default LayoutType;

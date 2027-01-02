@@ -15,34 +15,44 @@
  *   See the License for the specific language governing permissions and
  *   limitations under the License.
  */
+import type { Orientation } from '@wisemapping/web2d';
+import type { LineType } from '../../LineType';
 import type PositionType from '../../PositionType';
 import type SizeType from '../../SizeType';
 import type Topic from '../../Topic';
 import TopicConfig from '../../TopicConfig';
 import Shape from '../../util/Shape';
-import { LIST_LINE_WIDTH, listSpineOffset } from '../listGeometry';
-import childrenByOrder from './childrenByOrder';
-import type ConnectedTopic from './ConnectedTopic';
-import type { DropSearch } from './DropSearch';
-import type { AddButtons, ArrowDirection, LayoutStrategy } from './LayoutStrategy';
-import ListDropSearch from './ListDropSearch';
-import type TopicNavigator from './TopicNavigator';
+import { LIST_LINE_WIDTH, listSpineOffset } from './geometry';
+import childrenByOrder from '../strategy/childrenByOrder';
+import type ConnectedTopic from '../strategy/ConnectedTopic';
+import type { DropSearch } from '../strategy/DropSearch';
+import type { AddButtons, ArrowDirection, LayoutStrategy } from '../strategy/LayoutStrategy';
+import RowDropSearch from './RowDropSearch';
+import type TopicNavigator from '../strategy/TopicNavigator';
 
 /**
  * The list: a topic per row, each branch indented under its parent. The lines come down from near
  * the left end of the parent and turn right into the side of each child.
  */
-class ListStrategy implements LayoutStrategy {
+class Strategy implements LayoutStrategy {
   // Nothing is ever beside a topic, so its child button has room there with children too.
   readonly addButtons: AddButtons = { child: 'side', childOnParents: true, twoSided: false };
 
-  parentConnectionPoint(parent: ConnectedTopic): PositionType {
+  lineType(style: LineType, _parent: ConnectedTopic): LineType {
+    return style;
+  }
+
+  lineOrientation(_parent: ConnectedTopic): Orientation {
+    return 'indented';
+  }
+
+  parentConnectionPoint(parent: ConnectedTopic, _childEnd: PositionType): PositionType {
     const { x, y } = parent.getPosition();
     const { width, height } = parent.getSize();
     return { x: x - width / 2 + listSpineOffset(width), y: y + height / 2 };
   }
 
-  childConnectionPoint(child: ConnectedTopic): PositionType {
+  childConnectionPoint(child: ConnectedTopic, _parentPosition: PositionType): PositionType {
     return Shape.sideConnectionPoint(child, true);
   }
 
@@ -51,6 +61,7 @@ class ListStrategy implements LayoutStrategy {
     atParent: PositionType,
     atChild: PositionType,
     organic: boolean,
+    _parent: ConnectedTopic,
   ): [PositionType, PositionType] {
     const down = atChild.y - atParent.y;
     const right = atChild.x - atParent.x;
@@ -100,7 +111,11 @@ class ListStrategy implements LayoutStrategy {
     return { x: position.x - size.width / 2, y: position.y - size.height / 2 };
   }
 
-  pivotConnectionPoint(pivot: PositionType, pivotSize: SizeType): PositionType {
+  pivotConnectionPoint(
+    pivot: PositionType,
+    pivotSize: SizeType,
+    _parent: ConnectedTopic,
+  ): PositionType {
     return Shape.calculateRectConnectionPoint(pivot, pivotSize, true);
   }
 
@@ -109,7 +124,7 @@ class ListStrategy implements LayoutStrategy {
     dragged: Topic,
     draggedBranch: ReadonlySet<number>,
   ): DropSearch {
-    return new ListDropSearch(topics, dragged, draggedBranch);
+    return new RowDropSearch(topics, dragged, draggedBranch);
   }
 
   /** All on the same side. */
@@ -134,4 +149,4 @@ class ListStrategy implements LayoutStrategy {
   }
 }
 
-export default ListStrategy;
+export default Strategy;

@@ -678,7 +678,7 @@
   "editor-tour.layout.description": [
     {
       "type": 0,
-      "value": "Mostre seu mapa como mapa mental, árvore ou lista. Você pode trocar a qualquer momento, e seus tópicos continuam como estão."
+      "value": "Mostre seu mapa como mapa mental, árvore, lista, linha do tempo ou espinha de peixe. Você pode trocar a qualquer momento, e seus tópicos continuam como estão."
     }
   ],
   "editor-tour.layout.title": [
@@ -1059,6 +1059,18 @@
       "value": "Escolher Layout"
     }
   ],
+  "layout.fishbone.description": [
+    {
+      "type": 0,
+      "value": "As causas em espinhas que levam ao tópico central. Ideal para descobrir o que está por trás de um problema (diagrama de Ishikawa)."
+    }
+  ],
+  "layout.fishbone.name": [
+    {
+      "type": 0,
+      "value": "Espinha de peixe"
+    }
+  ],
   "layout.list.description": [
     {
       "type": 0,
@@ -1081,6 +1093,18 @@
     {
       "type": 0,
       "value": "Mapa Mental"
+    }
+  ],
+  "layout.timeline.description": [
+    {
+      "type": 0,
+      "value": "Os tópicos principais ao longo de um eixo, cada um com seu ramo acima ou abaixo. Ideal para planos, roteiros e história."
+    }
+  ],
+  "layout.timeline.name": [
+    {
+      "type": 0,
+      "value": "Linha do tempo"
     }
   ],
   "layout.tree.description": [

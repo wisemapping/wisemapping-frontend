@@ -15,21 +15,20 @@
  *   See the License for the specific language governing permissions and
  *   limitations under the License.
  */
-import type { OrientationType } from '../LayoutType';
+import LAYOUTS from '../layouts';
+import { LAYOUT_ORIENTATION, type LayoutType, type OrientationType } from '../LayoutType';
 import type { LayoutStrategy } from './LayoutStrategy';
-import ListStrategy from './ListStrategy';
-import MindmapStrategy from './MindmapStrategy';
-import TreeStrategy from './TreeStrategy';
 
-// Keyed by the union, so the compiler reports an orientation without a strategy.
-const LAYOUT_STRATEGIES: Record<OrientationType, LayoutStrategy> = {
-  horizontal: new MindmapStrategy(),
-  vertical: new TreeStrategy(),
-  indented: new ListStrategy(),
-};
+// Each orientation is that of one layout.
+const STRATEGIES = Object.fromEntries(
+  (Object.keys(LAYOUTS) as LayoutType[]).map((type) => [
+    LAYOUT_ORIENTATION[type],
+    LAYOUTS[type].strategy,
+  ]),
+) as Record<OrientationType, LayoutStrategy>;
 
 /** The strategy of the layout that gives its topics `orientation`. */
 export const layoutStrategyOf = (orientation: OrientationType): LayoutStrategy =>
-  LAYOUT_STRATEGIES[orientation];
+  STRATEGIES[orientation];
 
 export default layoutStrategyOf;

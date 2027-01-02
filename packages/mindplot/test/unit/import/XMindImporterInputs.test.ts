@@ -135,11 +135,12 @@ describe('XMindImporter layout', () => {
     expect((await importMap(JSON.stringify(withExtensions))).getLayout()).toBe('tree');
   });
 
-  it('maps the structure of an XML root topic', async () => {
-    const tree = XML.replace(
-      '<topic id="r">',
-      '<topic id="r" structure-class="org.xmind.ui.fishbone">',
-    );
-    expect((await importMap(tree)).getLayout()).toBe('tree');
+  it.each([
+    ['org.xmind.ui.fishbone.rightHeaded', 'fishbone'],
+    ['org.xmind.ui.timeline.horizontal', 'timeline'],
+    ['org.xmind.ui.org-chart.down', 'tree'],
+  ])('maps the structure %s of an XML root topic', async (structure, layout) => {
+    const source = XML.replace('<topic id="r">', `<topic id="r" structure-class="${structure}">`);
+    expect((await importMap(source)).getLayout()).toBe(layout);
   });
 });

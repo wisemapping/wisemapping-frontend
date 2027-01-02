@@ -73,7 +73,7 @@ describe('mmap2json-2017 laid out', () => {
    * MindManager centres the main topics themselves on A (B and C are equally far above and below
    * it). The balanced layout centres the stack of their branches instead: B's branch is three
    * topics high and C's one, so B and C sit lower than in MindManager. That is the layout
-   * (BalancedSorter.computeOffsets sums the branch heights), not the import.
+   * (MindmapCentralSorter.computeOffsets sums the branch heights), not the import.
    */
   // Decided: WiseMapping centres the block of B (with its subtree) and C on A, not B and C
   // themselves as MindManager does; centring the topics would unbalance maps with uneven

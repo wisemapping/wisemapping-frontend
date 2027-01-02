@@ -20,13 +20,13 @@ import path from 'path';
 import { afterEach, describe, expect, it, jest } from '@jest/globals';
 import DragPivot from '../../../src/components/DragPivot';
 import LayoutManager from '../../../src/components/layout/LayoutManager';
-import ListSorter from '../../../src/components/layout/ListSorter';
+import ListSorter from '../../../src/components/layout/list/Sorter';
 import {
   LIST_DROP_MARK_WIDTH,
   LIST_INDENT,
   LIST_ROW_PADDING,
   listSpineOffset,
-} from '../../../src/components/layout/listGeometry';
+} from '../../../src/components/layout/list/geometry';
 import type SizeType from '../../../src/components/SizeType';
 
 const ROOT = { width: 200, height: 50 };
@@ -276,7 +276,7 @@ describe('ListSorter: orders', () => {
     const manager = build([{ id: 1 }, { id: 2 }]);
     manager.addNode(3, SIZE, ORIGIN).connectNode(0, 3, order);
     expect(ordersOf(manager, [1, 2, 3])).toEqual([0, 1, 2]);
-    expect(error).toHaveBeenCalledWith(expect.stringContaining('[ListSorter]'));
+    expect(error).toHaveBeenCalledWith(expect.stringContaining('[List Sorter]'));
   });
 
   it('closes a hole left in the orders before inserting, and refuses one when it checks', () => {
@@ -285,7 +285,7 @@ describe('ListSorter: orders', () => {
     (manager.find(2) as unknown as { setOrder(order: number): void }).setOrder(7);
     manager.addNode(3, SIZE, ORIGIN).connectNode(0, 3, 1);
     expect(ordersOf(manager, [1, 3, 2])).toEqual([0, 1, 2]);
-    expect(error).toHaveBeenCalledWith(expect.stringContaining('[ListSorter]'));
+    expect(error).toHaveBeenCalledWith(expect.stringContaining('[List Sorter]'));
   });
 
   it('puts the topics added in one go after the last one, in sequence', () => {

@@ -560,7 +560,9 @@ describe('buildNodeProperties map-scoped models', () => {
   it.each([
     ['tree', 'mindmap'],
     ['mindmap', 'list'],
-    ['list', 'tree'],
+    ['list', 'timeline'],
+    ['timeline', 'fishbone'],
+    ['fishbone', 'tree'],
   ] as const)('reads the layout (%s) and changes it (to %s)', (from, to) => {
     const { properties, spies } = setup({ layout: from });
     expect(properties.layout.getValue()).toBe(from);

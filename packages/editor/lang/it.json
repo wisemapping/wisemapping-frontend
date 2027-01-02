@@ -93,7 +93,7 @@
     "defaultMessage": "Dai stile ai tuoi argomenti"
   },
   "editor-tour.layout.description": {
-    "defaultMessage": "Mostra la tua mappa come mappa mentale, albero o elenco. Puoi cambiarlo in qualsiasi momento e i tuoi argomenti restano come sono."
+    "defaultMessage": "Mostra la tua mappa come mappa mentale, albero, elenco, linea temporale o lisca di pesce. Puoi cambiarlo in qualsiasi momento e i tuoi argomenti restano come sono."
   },
   "editor-tour.layout.title": {
     "defaultMessage": "Scegli un layout"
@@ -650,6 +650,12 @@
   "layout-selector.title": {
     "defaultMessage": "Scegli layout"
   },
+  "layout.fishbone.description": {
+    "defaultMessage": "Le cause su lische che portano all’argomento centrale. Ideale per scoprire cosa c’è dietro un problema (diagramma di Ishikawa)."
+  },
+  "layout.fishbone.name": {
+    "defaultMessage": "Lisca di pesce"
+  },
   "layout.list.description": {
     "defaultMessage": "Un argomento per riga, con ogni ramo rientrato sotto il suo argomento. Ideale per appunti, elenchi di attività e rami lunghi."
   },
@@ -661,6 +667,12 @@
   },
   "layout.mindmap.name": {
     "defaultMessage": "Mappa mentale"
+  },
+  "layout.timeline.description": {
+    "defaultMessage": "Gli argomenti principali lungo un asse, ognuno con il suo ramo sopra o sotto. Ideale per piani, roadmap e storia."
+  },
+  "layout.timeline.name": {
+    "defaultMessage": "Linea temporale"
   },
   "layout.tree.description": {
     "defaultMessage": "Gerarchia verticale dall'alto verso il basso. Ottima per organigrammi e strutture gerarchiche."

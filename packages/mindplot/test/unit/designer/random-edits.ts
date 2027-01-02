@@ -61,10 +61,12 @@ export const randomEdit = (editor: Harness, random: (max: number) => number): vo
       break;
     }
     case 8:
-      designer.changeLayout((['mindmap', 'tree', 'list'] as const)[random(3)]!);
+      designer.changeLayout(
+        (['mindmap', 'tree', 'list', 'timeline', 'fishbone'] as const)[random(5)]!,
+      );
       break;
     case 9:
-      designer.changeTheme((['classic', 'prism', 'ocean'] as const)[random(3)]!);
+      designer.changeTheme((['classic', 'prism', 'ocean'] as const)[random(5)]!);
       break;
     case 10:
     case 11: {

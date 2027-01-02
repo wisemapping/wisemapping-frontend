@@ -18,10 +18,10 @@
 import Node from '../../../src/components/layout/Node';
 import type { RaphaelPaper } from '../../../src/components/layout/RootedTreeSet';
 import RootedTreeSet from '../../../src/components/layout/RootedTreeSet';
-import SymmetricSorter from '../../../src/components/layout/SymmetricSorter';
+import MindmapTopicSorter from '../../../src/components/layout/mindmap/TopicSorter';
 
 const SIZE = { width: 80, height: 20 };
-const sorter = new SymmetricSorter();
+const sorter = new MindmapTopicSorter();
 const node = (id: number, x = 0, y = 0) => new Node(id, SIZE, { x, y }, sorter);
 const ids = (nodes: Node[]) => nodes.map((n) => n.getId());
 

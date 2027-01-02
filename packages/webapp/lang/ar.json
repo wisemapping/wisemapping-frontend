@@ -249,13 +249,13 @@
     "defaultMessage": "استيراد"
   },
   "import.description": {
-    "defaultMessage": "يمكنك استيراد خرائط WiseMapping وFreeMind وFreeplane وXMind وMindManager وOPML إلى قائمة خرائطك. اختر الملف الذي تريد استيراده."
+    "defaultMessage": "يمكنك استيراد خرائط WiseMapping وFreeMind وFreeplane وXMind وMindManager وOPML وMarkdown إلى قائمة خرائطك. اختر الملف الذي تريد استيراده."
   },
   "import.error-file": {
     "defaultMessage": "خطأ في الاستيراد {error}"
   },
   "import.error-unsupported-file": {
-    "defaultMessage": "نوع الملف غير مدعوم. يمكنك استيراد خرائط WiseMapping وFreeMind وFreeplane وXMind وMindManager وOPML."
+    "defaultMessage": "نوع الملف غير مدعوم. يمكنك استيراد خرائط WiseMapping وFreeMind وFreeplane وXMind وMindManager وOPML وMarkdown."
   },
   "import.title": {
     "defaultMessage": "استيراد خريطة ذهنية موجودة"

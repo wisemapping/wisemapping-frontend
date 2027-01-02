@@ -16,11 +16,12 @@
  *   limitations under the License.
  */
 import Node from '../../../src/components/layout/Node';
-import SymmetricSorter from '../../../src/components/layout/SymmetricSorter';
+import MindmapTopicSorter from '../../../src/components/layout/mindmap/TopicSorter';
 
 // BL5-185: the properties of a layout node are typed by key. What each one stores and when it
 // counts as changed, which the layout passes rely on, is pinned here.
-const build = () => new Node(1, { width: 80, height: 60 }, { x: 10, y: 20 }, new SymmetricSorter());
+const build = () =>
+  new Node(1, { width: 80, height: 60 }, { x: 10, y: 20 }, new MindmapTopicSorter());
 
 describe('layout Node properties (BL5-185)', () => {
   it('starts with its size, position and shrink set, and no order', () => {

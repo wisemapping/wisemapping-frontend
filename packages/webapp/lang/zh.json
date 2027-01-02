@@ -240,7 +240,7 @@
     "defaultMessage": "导入"
   },
   "import.description": {
-    "defaultMessage": "您可以将思维导图从 WiseMapping、FreeMind、Freeplane、XMind、MindManager 和 OPML 导入到您的思维导图列表中。选择要导入的文件。"
+    "defaultMessage": "您可以将思维导图从 WiseMapping、FreeMind、Freeplane、XMind、MindManager、OPML 和 Markdown 导入到您的思维导图列表中。选择要导入的文件。"
   },
   "import.title": {
     "defaultMessage": "导入现有的思维导图"
@@ -249,7 +249,7 @@
     "defaultMessage": "导入失败：{error}"
   },
   "import.error-unsupported-file": {
-    "defaultMessage": "不支持此文件类型。您可以导入 WiseMapping、FreeMind、Freeplane、XMind、MindManager 和 OPML 导图。"
+    "defaultMessage": "不支持此文件类型。您可以导入 WiseMapping、FreeMind、Freeplane、XMind、MindManager、OPML 和 Markdown 导图。"
   },
   "info.basic-info": {
     "defaultMessage": "基本信息"

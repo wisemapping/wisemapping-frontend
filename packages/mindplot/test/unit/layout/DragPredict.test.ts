@@ -61,7 +61,7 @@ const midY = (manager: LayoutManager, a: number, b: number): number =>
 const midX = (manager: LayoutManager, a: number, b: number): number =>
   (pos(manager, a).x + pos(manager, b).x) / 2;
 
-describe('SymmetricSorter drag prediction', () => {
+describe('MindmapTopicSorter drag prediction', () => {
   /**
    * root
    * ├── 1 (top right)     └── 10
@@ -122,7 +122,7 @@ describe('SymmetricSorter drag prediction', () => {
   });
 });
 
-describe('BalancedSorter drag prediction', () => {
+describe('MindmapCentralSorter drag prediction', () => {
   /**
    * Right side (even orders): 1, 2, 3, 4 at orders 0, 2, 4, 6.
    * Left side (odd orders): 5, 6 at orders 1, 3.

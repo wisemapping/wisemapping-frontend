@@ -1400,8 +1400,12 @@ abstract class Topic extends NodeGraph {
   }
 
   private createConnectionLine(targetTopic: Topic): TopicConnection {
-    const type: LineType = targetTopic.getConnectionStyle();
-    return new TopicConnection(this, targetTopic, type);
+    return new TopicConnection(this, targetTopic, targetTopic.getConnectionLineType());
+  }
+
+  /** The line drawn to its children: that of its style, unless the layout has another for it. */
+  getConnectionLineType(): LineType {
+    return layoutStrategyOf(this.getOrientation()).lineType(this.getConnectionStyle(), this);
   }
 
   append(child: Topic): void {
@@ -1500,7 +1504,7 @@ abstract class Topic extends NodeGraph {
         const targetTopic = this._outgoingLine.getParentTopic();
         // Has the style change ?
         const connStyleChanged =
-          this._outgoingLine.getLineType() !== targetTopic.getConnectionStyle();
+          this._outgoingLine.getLineType() !== targetTopic.getConnectionLineType();
 
         if (connStyleChanged) {
           this._outgoingLine.removeFromWorkspace(workspace);

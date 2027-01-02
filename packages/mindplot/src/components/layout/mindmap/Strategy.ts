@@ -16,48 +16,40 @@
  *   limitations under the License.
  */
 import { defaultControlPoints, isWithinStraightTolerance } from '@wisemapping/web2d';
+import type { Orientation } from '@wisemapping/web2d';
+import type { LineType } from '../../LineType';
 import type PositionType from '../../PositionType';
 import type SizeType from '../../SizeType';
 import type Topic from '../../Topic';
 import TopicConfig from '../../TopicConfig';
 import Shape from '../../util/Shape';
 import { sideOf } from '../../util/side';
-import { splitBySide } from '../mindmapSides';
-import BorderDropSearch, { type Border } from './BorderDropSearch';
-import childrenByOrder from './childrenByOrder';
-import type ConnectedTopic from './ConnectedTopic';
-import type { DropSearch } from './DropSearch';
-import type { AddButtons, ArrowDirection, LayoutStrategy } from './LayoutStrategy';
-import organicVariation from './organicVariation';
-import type TopicNavigator from './TopicNavigator';
-
-/** The parents beside the mouse, on the side that faces the centre of the map. */
-class SideDropSearch extends BorderDropSearch {
-  // sideOf, not Math.sign: at x === 0 it zeroed the distance and left no candidates.
-  protected borderFacing(position: PositionType): Border {
-    return sideOf(position.x) > 0 ? 'right' : 'left';
-  }
-
-  protected distance(position: PositionType, topic: Topic): number {
-    const side = sideOf(position.x);
-    const border = topic.getPosition().x + (topic.getSize().width / 2) * side;
-    return (position.x - border) * side;
-  }
-
-  protected isAligned(position: PositionType, topic: Topic): boolean {
-    return Math.abs(position.y - topic.getPosition().y) < topic.getSize().height / 2;
-  }
-}
+import { splitBySide } from './sides';
+import SideDropSearch from './SideDropSearch';
+import childrenByOrder from '../strategy/childrenByOrder';
+import type ConnectedTopic from '../strategy/ConnectedTopic';
+import type { DropSearch } from '../strategy/DropSearch';
+import type { AddButtons, ArrowDirection, LayoutStrategy } from '../strategy/LayoutStrategy';
+import organicVariation from '../strategy/organicVariation';
+import type TopicNavigator from '../strategy/TopicNavigator';
 
 /** The mind map: the branches grow sideways, on both sides of the central topic. */
-class MindmapStrategy implements LayoutStrategy {
+class Strategy implements LayoutStrategy {
   readonly addButtons: AddButtons = { child: 'side', childOnParents: false, twoSided: true };
 
-  parentConnectionPoint(parent: ConnectedTopic, childPosition: PositionType): PositionType {
+  lineType(style: LineType): LineType {
+    return style;
+  }
+
+  lineOrientation(): Orientation {
+    return 'horizontal';
+  }
+
+  parentConnectionPoint(parent: ConnectedTopic, childEnd: PositionType): PositionType {
     // The lines of the central topic come out of its centre, whatever side the child is on.
     return parent.isCentralTopic()
       ? parent.getPosition()
-      : Shape.workoutIncomingConnectionPoint(parent, childPosition);
+      : Shape.workoutIncomingConnectionPoint(parent, childEnd);
   }
 
   childConnectionPoint(child: ConnectedTopic, parentPosition: PositionType): PositionType {
@@ -125,12 +117,12 @@ class MindmapStrategy implements LayoutStrategy {
   pivotConnectionPoint(
     pivot: PositionType,
     pivotSize: SizeType,
-    parentPosition: PositionType,
+    parent: ConnectedTopic,
   ): PositionType {
     return Shape.calculateRectConnectionPoint(
       pivot,
       pivotSize,
-      Shape.isAtRight(parentPosition, pivot),
+      Shape.isAtRight(parent.getPosition(), pivot),
     );
   }
 
@@ -175,4 +167,4 @@ class MindmapStrategy implements LayoutStrategy {
   }
 }
 
-export default MindmapStrategy;
+export default Strategy;

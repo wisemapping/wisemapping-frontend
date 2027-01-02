@@ -15,16 +15,16 @@
  *   See the License for the specific language governing permissions and
  *   limitations under the License.
  */
-import { $assert } from '../util/assert';
-import type PositionType from '../PositionType';
-import AbstractBasicSorter from './AbstractBasicSorter';
-import type { SorterPrediction } from './ChildrenSorterStrategy';
-import { sideOfOrder, splitBySide } from './mindmapSides';
-import type Node from './Node';
-import type RootedTreeSet from './RootedTreeSet';
-import { sideOf } from '../util/side';
+import { $assert } from '../../util/assert';
+import type PositionType from '../../PositionType';
+import AbstractBasicSorter from '../AbstractBasicSorter';
+import type { SorterPrediction } from '../ChildrenSorterStrategy';
+import { sideOfOrder, splitBySide } from './sides';
+import type Node from '../Node';
+import type RootedTreeSet from '../RootedTreeSet';
+import { sideOf } from '../../util/side';
 
-class BalancedSorter extends AbstractBasicSorter {
+class CentralSorter extends AbstractBasicSorter {
   private static INTERNODE_VERTICAL_PADDING = 5;
 
   private static INTERNODE_HORIZONTAL_PADDING = 30;
@@ -83,7 +83,7 @@ class BalancedSorter extends AbstractBasicSorter {
           x:
             parent.getPosition().x +
             direction *
-              (parent.getSize().width / 2 + BalancedSorter.INTERNODE_HORIZONTAL_PADDING * 2),
+              (parent.getSize().width / 2 + CentralSorter.INTERNODE_HORIZONTAL_PADDING * 2),
           y: parent.getPosition().y,
         },
       };
@@ -108,7 +108,7 @@ class BalancedSorter extends AbstractBasicSorter {
         } else if (position) {
           yOffset = this._halfSiblingGap(children, index);
         } else {
-          yOffset = child.getSize().height + BalancedSorter.INTERNODE_VERTICAL_PADDING * 2;
+          yOffset = child.getSize().height + CentralSorter.INTERNODE_VERTICAL_PADDING * 2;
         }
         const childOrder = child.getOrder() ?? 0;
         const shifted =
@@ -231,9 +231,7 @@ class BalancedSorter extends AbstractBasicSorter {
       const yOffset = ysum + height.height / 2;
       const xOffset =
         direction *
-        (node.getSize().width / 2 +
-          height.width / 2 +
-          +BalancedSorter.INTERNODE_HORIZONTAL_PADDING);
+        (node.getSize().width / 2 + height.width / 2 + +CentralSorter.INTERNODE_HORIZONTAL_PADDING);
 
       $assert(!Number.isNaN(xOffset), 'xOffset can not be null');
       $assert(!Number.isNaN(yOffset), 'yOffset can not be null');
@@ -291,7 +289,7 @@ class BalancedSorter extends AbstractBasicSorter {
   }
 
   toString(): string {
-    return 'Balanced Sorter';
+    return 'Mindmap Central Sorter';
   }
 
   _getChildrenForOrder(parent: Node, graph: RootedTreeSet, order: number): Node[] {
@@ -301,8 +299,8 @@ class BalancedSorter extends AbstractBasicSorter {
   }
 
   override getVerticalPadding(): number {
-    return BalancedSorter.INTERNODE_VERTICAL_PADDING;
+    return CentralSorter.INTERNODE_VERTICAL_PADDING;
   }
 }
 
-export default BalancedSorter;
+export default CentralSorter;

@@ -36,12 +36,12 @@ export const POLYLINE_STYLES = ['Straight', 'MiddleStraight', 'MiddleCurved', 'C
 export type PolyLineStyle = (typeof POLYLINE_STYLES)[number];
 export const isPolyLineStyle: (value: unknown) => value is PolyLineStyle = isOneOf(POLYLINE_STYLES);
 
-/** The axis a connection line leaves its source along. */
 /**
- * How a connection bends: it leaves and arrives along x (a mind map), along y (a tree), or leaves
- * along y and arrives along x, with a single corner (an indented list).
+ * How a connection bends: it leaves and arrives along x (a mind map), along y (a tree), or has a
+ * single corner. With one, it leaves along y and arrives along x (an indented list), or leaves along
+ * x and arrives along y (the axis of a timeline), or at a slant (the bones of a fishbone).
  */
-export const ORIENTATIONS = ['horizontal', 'vertical', 'indented'] as const;
+export const ORIENTATIONS = ['horizontal', 'vertical', 'indented', 'axis', 'slanted'] as const;
 export type Orientation = (typeof ORIENTATIONS)[number];
 
 /** Font styles. */

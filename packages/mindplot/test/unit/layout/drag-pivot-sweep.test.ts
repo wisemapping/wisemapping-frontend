@@ -75,7 +75,7 @@ const sweepY = (
   return result;
 };
 
-describe('SymmetricSorter.predict: no jump at the centre of a child', () => {
+describe('MindmapTopicSorter.predict: no jump at the centre of a child', () => {
   it('has the children centred at -40, 0 and 40 under a parent at 0', () => {
     const manager = build();
     expect([11, 12, 13].map((id) => pos(manager, id).y)).toEqual([-40, 0, 40]);
@@ -127,7 +127,7 @@ describe('SymmetricSorter.predict: no jump at the centre of a child', () => {
   });
 });
 
-describe('BalancedSorter.predict: no jump at the centre of a main topic', () => {
+describe('MindmapCentralSorter.predict: no jump at the centre of a main topic', () => {
   it('order and pivot of the pixel above', () => {
     const manager = build('mindmap', true);
     const { x } = pos(manager, 1);
@@ -163,7 +163,7 @@ describe('TreeSorter.predict: no jump at the centre of a child', () => {
  * moves: the drop order, and so the final layout, stay.
  */
 describe('drag pivot before the first child and after the last one (option b)', () => {
-  it('SymmetricSorter: half a gap above the first child, and below the last one', () => {
+  it('MindmapTopicSorter: half a gap above the first child, and below the last one', () => {
     const manager = build();
     const { x } = pos(manager, 11);
 
@@ -171,7 +171,7 @@ describe('drag pivot before the first child and after the last one (option b)', 
     expect(manager.predict(1, 2, { x, y: 90 })).toEqual({ order: 3, position: { x, y: 60 } });
   });
 
-  it('SymmetricSorter: a lone child counts the gap the layout leaves after it', () => {
+  it('MindmapTopicSorter: a lone child counts the gap the layout leaves after it', () => {
     const manager = build();
     manager.removeNode(12);
     manager.removeNode(13);
@@ -188,7 +188,7 @@ describe('drag pivot before the first child and after the last one (option b)', 
     });
   });
 
-  it('BalancedSorter: half a gap above the first main topic, and below the last one', () => {
+  it('MindmapCentralSorter: half a gap above the first main topic, and below the last one', () => {
     const manager = build('mindmap', true);
     // Two children under 3, so the gap is not the 30 + 2 * 5 of a leaf.
     [31, 32].forEach((id, order) =>

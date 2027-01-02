@@ -249,13 +249,13 @@
     "defaultMessage": "インポート"
   },
   "import.description": {
-    "defaultMessage": "WiseMapping、FreeMind、Freeplane、XMind、MindManager、OPMLのマップをマップリストにインポートできます。インポートするファイルを選択してください。"
+    "defaultMessage": "WiseMapping、FreeMind、Freeplane、XMind、MindManager、OPML、Markdownのマップをマップリストにインポートできます。インポートするファイルを選択してください。"
   },
   "import.error-file": {
     "defaultMessage": "インポートエラー {error}"
   },
   "import.error-unsupported-file": {
-    "defaultMessage": "このファイル形式はサポートされていません。WiseMapping、FreeMind、Freeplane、XMind、MindManager、OPML のマップをインポートできます。"
+    "defaultMessage": "このファイル形式はサポートされていません。WiseMapping、FreeMind、Freeplane、XMind、MindManager、OPML、Markdown のマップをインポートできます。"
   },
   "import.title": {
     "defaultMessage": "既存のマインドマップをインポート"

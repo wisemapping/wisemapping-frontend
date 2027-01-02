@@ -245,4 +245,11 @@ describe.each(['complex.wxml', 'bug3.wxml'])('layout golden positions (%s)', (fi
   it('list: every node stays where the first version of the layout put it', () => {
     expect(run(file, 'list')).toMatchSnapshot();
   });
+
+  it.each(['timeline', 'fishbone'] as const)(
+    '%s: every node stays where the first version of the layout put it',
+    (layout) => {
+      expect(run(file, layout)).toMatchSnapshot();
+    },
+  );
 });

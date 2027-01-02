@@ -54,7 +54,7 @@ const setup = async () => {
 
 // A change of the layout or the theme redraws every topic, the ones of a collapsed branch too.
 describe('Redrawing a map with a collapsed branch', () => {
-  it.each(['tree', 'list'] as LayoutType[])(
+  it.each(['tree', 'list', 'timeline', 'fishbone'] as LayoutType[])(
     'keeps its topics hidden on a change to the %s, its undo and its redo',
     async (layout) => {
       const { designer, shownTexts } = await setup();

@@ -35,7 +35,8 @@
  * - **Links** (`href`, `xlink:href`): links, but not to a topic (`xmind:`) or attachment (`xap:`).
  * - **Relationships**: between two imported topics.
  * - **Fill color** (`svg:fill`, JSON only): the background and the border color of the topic.
- * - **Layout**: tree-like structure classes import as a `tree` map, the others as `mindmap`.
+ * - **Layout**: timelines and fishbones keep theirs, the other tree-like structure classes import as
+ *   a `tree` map, and the rest as `mindmap`.
  *
  * Attached topics are laid out again (alternating sides in a mind map, to the right in a tree),
  * all topics use the line shape and the map the prism theme. Ids are incremental, so the same file
@@ -438,7 +439,15 @@ class XMindImporter extends Importer {
 
     const normalized = structureClass.toLowerCase();
 
-    const treeIndicators = ['org-chart', 'tree', 'timeline', 'logic', 'fishbone', 'matrix'];
+    // As org.xmind.ui.timeline.horizontal and org.xmind.ui.fishbone.rightHeaded.
+    const sameLayout = (['timeline', 'fishbone'] as const).find((layout) =>
+      normalized.includes(layout),
+    );
+    if (sameLayout) {
+      return sameLayout;
+    }
+
+    const treeIndicators = ['org-chart', 'tree', 'logic', 'matrix'];
     if (treeIndicators.some((indicator) => normalized.includes(indicator))) {
       return 'tree';
     }

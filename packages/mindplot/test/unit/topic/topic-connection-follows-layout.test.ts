@@ -70,7 +70,7 @@ const staleLines = (harness: Harness): number[] =>
     .map((topic) => topic.getId());
 
 describe('connection lines after a parent moves or resizes (BL5-126)', () => {
-  it.each(['mindmap', 'tree', 'list'] as const)(
+  it.each(['mindmap', 'tree', 'list', 'timeline', 'fishbone'] as const)(
     'are all up to date (%s layout)',
     async (layout) => {
       const harness = await buildDesigner();

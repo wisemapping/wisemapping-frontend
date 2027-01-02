@@ -3101,7 +3101,7 @@
   "import.description": [
     {
       "type": 0,
-      "value": "WiseMapping、FreeMind、Freeplane、XMind、MindManager、OPMLのマップをマップリストにインポートできます。インポートするファイルを選択してください。"
+      "value": "WiseMapping、FreeMind、Freeplane、XMind、MindManager、OPML、Markdownのマップをマップリストにインポートできます。インポートするファイルを選択してください。"
     }
   ],
   "import.error-file": [
@@ -3117,7 +3117,7 @@
   "import.error-unsupported-file": [
     {
       "type": 0,
-      "value": "このファイル形式はサポートされていません。WiseMapping、FreeMind、Freeplane、XMind、MindManager、OPML のマップをインポートできます。"
+      "value": "このファイル形式はサポートされていません。WiseMapping、FreeMind、Freeplane、XMind、MindManager、OPML、Markdown のマップをインポートできます。"
     }
   ],
   "import.title": [

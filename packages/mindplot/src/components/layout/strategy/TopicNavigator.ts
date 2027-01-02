@@ -20,7 +20,7 @@ import type Topic from '../../Topic';
 import { sideOf } from '../../util/side';
 import getCollapsedAncestorIds from '../../util/topicVisibility';
 import type { ArrowDirection } from './LayoutStrategy';
-import { listRows } from './listRows';
+import { listChildren, listRows } from '../list/rows';
 
 type Axis = 'x' | 'y';
 
@@ -30,6 +30,14 @@ const ALIGNMENT_TOLERANCE = 30;
 /** The arrows do not go to a topic in a collapsed or hidden branch: it is not on the canvas. */
 const isOnCanvas = (topic: Topic): boolean =>
   getCollapsedAncestorIds(topic).length === 0 && !topic.isInHiddenBranch();
+
+const rootOf = (topic: Topic): Topic => {
+  let root = topic;
+  for (let parent = root.getParent(); parent; parent = root.getParent()) {
+    root = parent;
+  }
+  return root;
+};
 
 /**
  * The moves of the selection a layout builds its arrow keys from (LayoutStrategy.moveSelection).
@@ -181,14 +189,27 @@ class TopicNavigator {
     return true;
   }
 
-  /** Selects the topic in the row above or below `node`, in a list. */
-  goToRow(node: Topic, direction: 'UP' | 'DOWN'): boolean {
-    let root = node;
-    for (let parent = root.getParent(); parent; parent = root.getParent()) {
-      root = parent;
-    }
-    const rows = listRows(root);
-    const target = rows[rows.indexOf(node) + (direction === 'UP' ? -1 : 1)];
+  /** Selects the sibling before (-1) or after (1) `node`, in order. */
+  goToNextSibling(node: Topic, step: 1 | -1): boolean {
+    const parent = node.getParent();
+    const siblings = parent ? listChildren(parent) : [];
+    return this._reveal(siblings[siblings.indexOf(node) + step]);
+  }
+
+  /** Selects the first child of `node`, in order. */
+  goToFirstChild(node: Topic): boolean {
+    return this._reveal(listChildren(node)[0]);
+  }
+
+  /**
+   * Selects the topic in the row above or below `node`, in a list.
+   * @param rows the topics of the list from top to bottom: all those of its tree, by default
+   */
+  goToRow(node: Topic, direction: 'UP' | 'DOWN', rows: Topic[] = listRows(rootOf(node))): boolean {
+    return this._reveal(rows[rows.indexOf(node) + (direction === 'UP' ? -1 : 1)]);
+  }
+
+  private _reveal(target: Topic | undefined): boolean {
     if (!target) {
       return false;
     }

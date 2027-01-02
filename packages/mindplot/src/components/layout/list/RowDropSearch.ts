@@ -17,34 +17,19 @@
  */
 import type PositionType from '../../PositionType';
 import type Topic from '../../Topic';
-import { LIST_INDENT } from '../listGeometry';
-import { DROP_REACH, type DropSearch } from './DropSearch';
-import { listChildren, listRows } from './listRows';
-
-type Box = { left: number; right: number; top: number; bottom: number };
+import { DROP_REACH, type DropSearch } from '../strategy/DropSearch';
+import { type Box, boxOf, parentsUnderRow, union } from './dropLevels';
+import { listRows } from './rows';
 
 /** The rows of the central topic, or of a floating one, that a topic can be dropped under. */
 type List = { rows: { topic: Topic; centre: number }[]; box: Box };
-
-const boxOf = (topic: Topic): Box => {
-  const { x, y } = topic.getPosition();
-  const { width, height } = topic.getSize();
-  return { left: x - width / 2, right: x + width / 2, top: y - height / 2, bottom: y + height / 2 };
-};
-
-const union = (a: Box, b: Box): Box => ({
-  left: Math.min(a.left, b.left),
-  right: Math.max(a.right, b.right),
-  top: Math.min(a.top, b.top),
-  bottom: Math.max(a.bottom, b.bottom),
-});
 
 /**
  * Drops as an outliner does: the height of the dragged topic says between which two rows it goes,
  * and its left edge how deep. Between two rows there may be several levels to choose from: a child
  * of the row above, or of any topic whose branch ends in that row.
  */
-class ListDropSearch implements DropSearch {
+class RowDropSearch implements DropSearch {
   private _lists: List[];
 
   private _draggedBranch: ReadonlySet<number>;
@@ -74,14 +59,7 @@ class ListDropSearch implements DropSearch {
     if (!above) {
       return [];
     }
-    const levelDistance = (parent: Topic) => Math.abs(boxOf(parent).left + LIST_INDENT - left);
-    return this._parentsBelow(above)
-      .map((topic) => ({ topic, distance: levelDistance(topic) }))
-      .sort(
-        (a, b) =>
-          a.distance - b.distance || Number(b.topic === current) - Number(a.topic === current),
-      )
-      .map(({ topic }) => topic);
+    return parentsUnderRow(above, left, current, this._draggedBranch);
   }
 
   /** The last row above `y`, in the closest list within reach. */
@@ -103,32 +81,6 @@ class ListDropSearch implements DropSearch {
     });
     return result?.topic;
   }
-
-  /** The topics that can have a child in the row right under `above`, the deepest first. */
-  private _parentsBelow(above: Topic): Topic[] {
-    const result: Topic[] = [];
-    if (!above.areChildrenShrunken()) {
-      result.push(above);
-      if (this._otherChildren(above).length > 0) {
-        // Its first child is the next row: only another child of its fits before it.
-        return result;
-      }
-    }
-    let last = above;
-    for (let parent = last.getParent(); parent; parent = last.getParent()) {
-      result.push(parent);
-      const children = this._otherChildren(parent);
-      if (children[children.length - 1] !== last) {
-        break;
-      }
-      last = parent;
-    }
-    return result;
-  }
-
-  private _otherChildren(topic: Topic): Topic[] {
-    return listChildren(topic).filter((child) => !this._draggedBranch.has(child.getId()));
-  }
 }
 
-export default ListDropSearch;
+export default RowDropSearch;

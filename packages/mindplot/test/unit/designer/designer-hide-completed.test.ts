@@ -74,7 +74,7 @@ describe('hiding the finished topics', () => {
     expect(ALL.map((id) => topic(id).getPosition())).toEqual(before);
   });
 
-  it.each<LayoutType>(['mindmap', 'tree', 'list'])(
+  it.each<LayoutType>(['mindmap', 'tree', 'list', 'timeline', 'fishbone'])(
     'gives them no room in the %s layout, as if they were not there',
     async (layout) => {
       const { designer, topic } = await buildDesigner(buildMap(layout));
@@ -163,7 +163,7 @@ describe('hiding the finished topics', () => {
     expect(topic(3).getOrder()).toBe(2);
   });
 
-  it.each<LayoutType>(['mindmap', 'tree', 'list'])(
+  it.each<LayoutType>(['mindmap', 'tree', 'list', 'timeline', 'fishbone'])(
     'drops a topic after the shown one before it in the %s layout',
     async (layout) => {
       const { designer, topic } = await buildDesigner(buildMap(layout));

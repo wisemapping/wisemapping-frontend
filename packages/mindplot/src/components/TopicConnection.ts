@@ -17,7 +17,7 @@
  */
 
 import { CurvedLine, PolyLine, STRAIGHT_TOLERANCE_PX } from '@wisemapping/web2d';
-import type { Line, StrokeStyle } from '@wisemapping/web2d';
+import type { Line, Orientation, StrokeStyle } from '@wisemapping/web2d';
 import { $assert } from './util/assert';
 import type PositionType from './PositionType';
 import type Topic from './Topic';
@@ -82,7 +82,7 @@ class TopicConnection extends BaseConnectionLine {
   protected override initializeLine(): void {
     super.initializeLine();
     // Set orientation for polylines and arc lines based on parent topic
-    const orientation = this._parentTopic.getOrientation();
+    const orientation = this._getLineOrientation();
     if (this._line instanceof PolyLine) {
       this._line.setOrientation(orientation);
     } else if (this._line instanceof ArcLine) {
@@ -90,15 +90,21 @@ class TopicConnection extends BaseConnectionLine {
     }
   }
 
+  private _getLineOrientation(): Orientation {
+    const parent = this._parentTopic;
+    return layoutStrategyOf(parent.getOrientation()).lineOrientation(parent);
+  }
+
   private _getCtrlPoints(childTopic: Topic, parentTopic: Topic): [PositionType, PositionType] {
     // Child's outgoing point connects to parent's incoming point
     const childPos = childTopic.workoutOutgoingConnectionPoint(parentTopic.getPosition());
-    const parentPos = parentTopic.workoutIncomingConnectionPoint(childTopic.getPosition());
+    const parentPos = parentTopic.workoutIncomingConnectionPoint(childPos);
 
     return layoutStrategyOf(parentTopic.getOrientation()).curveControlPoints(
       parentPos,
       childPos,
       this.getLineType() === LineType.THICK_CURVED_ORGANIC,
+      parentTopic,
     );
   }
 
@@ -150,19 +156,18 @@ class TopicConnection extends BaseConnectionLine {
   redraw(): void {
     const line2d = this._line;
     const childTopic = this._childTopic;
-    const childPosition = childTopic.getPosition();
 
     const parentTopic = this._parentTopic;
     const parentPosition = parentTopic.getPosition();
 
     const childConnectionPos = childTopic.workoutOutgoingConnectionPoint(parentPosition);
-    const parentConnectionPos = parentTopic.workoutIncomingConnectionPoint(childPosition);
+    const parentConnectionPos = parentTopic.workoutIncomingConnectionPoint(childConnectionPos);
 
     line2d.setFrom(parentConnectionPos.x, parentConnectionPos.y);
     line2d.setTo(childConnectionPos.x, childConnectionPos.y);
 
     // Update orientation for polylines and arc lines
-    const orientation = parentTopic.getOrientation();
+    const orientation = this._getLineOrientation();
     if (line2d instanceof PolyLine) {
       line2d.setOrientation(orientation);
     } else if (line2d instanceof ArcLine) {
@@ -171,7 +176,8 @@ class TopicConnection extends BaseConnectionLine {
 
     // The curved line types (thin, thick and organic) draw a CurvedLine.
     if (line2d instanceof CurvedLine) {
-      line2d.setWidth(layoutStrategyOf(orientation).curveWidth(this._getStyleWidth()));
+      const strategy = layoutStrategyOf(parentTopic.getOrientation());
+      line2d.setWidth(strategy.curveWidth(this._getStyleWidth()));
       const ctrlPoints = this._getCtrlPoints(this._childTopic, this._parentTopic);
       line2d.setSrcControlPoint(ctrlPoints[0]);
       line2d.setDestControlPoint(ctrlPoints[1]);

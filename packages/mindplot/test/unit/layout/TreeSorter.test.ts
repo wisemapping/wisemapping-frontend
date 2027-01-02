@@ -65,7 +65,7 @@ describe('TreeSorter Order Recovery Tests', () => {
 
     // Verify error was logged
     expect(console.error).toHaveBeenCalledWith(
-      expect.stringContaining('[TreeSorter] Order discontinuity detected'),
+      expect.stringContaining('[Tree Sorter] Order discontinuity detected'),
     );
   });
 
@@ -96,7 +96,7 @@ describe('TreeSorter Order Recovery Tests', () => {
 
     // Verify error was logged
     expect(console.error).toHaveBeenCalledWith(
-      expect.stringContaining('[TreeSorter] Invalid order value detected'),
+      expect.stringContaining('[Tree Sorter] Invalid order value detected'),
     );
   });
 
@@ -123,7 +123,7 @@ describe('TreeSorter Order Recovery Tests', () => {
 
     // Verify error was logged
     expect(console.error).toHaveBeenCalledWith(
-      expect.stringContaining('[TreeSorter] Invalid order value detected'),
+      expect.stringContaining('[Tree Sorter] Invalid order value detected'),
     );
   });
 
@@ -150,7 +150,7 @@ describe('TreeSorter Order Recovery Tests', () => {
 
     // Verify error was logged
     expect(console.error).toHaveBeenCalledWith(
-      expect.stringContaining('[TreeSorter] Invalid order value detected'),
+      expect.stringContaining('[Tree Sorter] Invalid order value detected'),
     );
   });
 
