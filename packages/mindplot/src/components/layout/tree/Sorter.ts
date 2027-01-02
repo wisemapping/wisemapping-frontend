@@ -15,15 +15,13 @@
  *   See the License for the specific language governing permissions and
  *   limitations under the License.
  */
-import ContiguousSorter from './ContiguousSorter';
-import type { SorterPrediction } from './ChildrenSorterStrategy';
-import type RootedTreeSet from './RootedTreeSet';
-import type Node from './Node';
-import type PositionType from '../PositionType';
+import ContiguousSorter from '../ContiguousSorter';
+import type { SorterPrediction } from '../ChildrenSorterStrategy';
+import type RootedTreeSet from '../RootedTreeSet';
+import type Node from '../Node';
+import type PositionType from '../../PositionType';
 
-class TreeSorter extends ContiguousSorter {
-  protected readonly name = 'TreeSorter';
-
+class Sorter extends ContiguousSorter {
   private static INTERNODE_VERTICAL_PADDING = 70; // Increased spacing between parent and child (5x the original 14)
 
   private static INTERNODE_HORIZONTAL_PADDING = 5; // Very compact horizontal spacing (75% reduction)
@@ -41,7 +39,7 @@ class TreeSorter extends ContiguousSorter {
 
       const result = {
         x: parent.getPosition().x,
-        y: parent.getPosition().y + parent.getSize().height + TreeSorter.INTERNODE_VERTICAL_PADDING,
+        y: parent.getPosition().y + parent.getSize().height + Sorter.INTERNODE_VERTICAL_PADDING,
       };
       return { order, position: result };
     }
@@ -64,7 +62,7 @@ class TreeSorter extends ContiguousSorter {
     if (!firstChild) {
       const result = {
         x: parent.getPosition().x,
-        y: parent.getPosition().y + parent.getSize().height + TreeSorter.INTERNODE_VERTICAL_PADDING,
+        y: parent.getPosition().y + parent.getSize().height + Sorter.INTERNODE_VERTICAL_PADDING,
       };
       return { order: 0, position: result };
     }
@@ -79,7 +77,7 @@ class TreeSorter extends ContiguousSorter {
 
     // Calculate Y position (all children at same level)
     const yPos =
-      parent.getPosition().y + parent.getSize().height + TreeSorter.INTERNODE_VERTICAL_PADDING;
+      parent.getPosition().y + parent.getSize().height + Sorter.INTERNODE_VERTICAL_PADDING;
 
     // Calculate X position - between siblings or at edges
     // index is in [0, parentChildren.length]: no child before it, no child after it, or both.
@@ -115,7 +113,7 @@ class TreeSorter extends ContiguousSorter {
     const neighbour = children[index === 0 ? 1 : index - 1];
     const gap = neighbour
       ? Math.abs(neighbour.getPosition().x - child.getPosition().x)
-      : child.getSize().width + TreeSorter.INTERNODE_HORIZONTAL_PADDING * 2;
+      : child.getSize().width + Sorter.INTERNODE_HORIZONTAL_PADDING * 2;
     return gap / 2;
   }
 
@@ -146,7 +144,7 @@ class TreeSorter extends ContiguousSorter {
 
       // Y offset: fixed distance below parent
       const yOffset =
-        node.getSize().height / 2 + TreeSorter.INTERNODE_VERTICAL_PADDING + childData.height / 2;
+        node.getSize().height / 2 + Sorter.INTERNODE_VERTICAL_PADDING + childData.height / 2;
 
       result.set(childData.id, { x: xOffset, y: yOffset });
 
@@ -168,7 +166,7 @@ class TreeSorter extends ContiguousSorter {
   }
 
   override getBranchExtentKey(): string {
-    return `width:${TreeSorter.INTERNODE_HORIZONTAL_PADDING}`;
+    return `width:${Sorter.INTERNODE_HORIZONTAL_PADDING}`;
   }
 
   private _computeChildrenWidth(
@@ -177,7 +175,7 @@ class TreeSorter extends ContiguousSorter {
     widthCache?: Map<number, number>,
   ): number {
     // Include horizontal padding
-    const nodeWidth = node.getSize().width + TreeSorter.INTERNODE_HORIZONTAL_PADDING * 2;
+    const nodeWidth = node.getSize().width + Sorter.INTERNODE_HORIZONTAL_PADDING * 2;
 
     let result: number;
     const children = treeSet.getShownChildren(node);
@@ -207,8 +205,8 @@ class TreeSorter extends ContiguousSorter {
   }
 
   override getVerticalPadding(): number {
-    return TreeSorter.INTERNODE_VERTICAL_PADDING;
+    return Sorter.INTERNODE_VERTICAL_PADDING;
   }
 }
 
-export default TreeSorter;
+export default Sorter;

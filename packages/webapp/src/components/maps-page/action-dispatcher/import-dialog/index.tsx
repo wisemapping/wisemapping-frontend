@@ -160,7 +160,7 @@ const ImportDialog = ({ onClose }: CreateProps): React.ReactElement => {
         }
         setModel((current) => ({ ...current, title, content: undefined }));
 
-        const extensionAccept = ['wxml', 'mm', 'mmx', 'xmind', 'mmap', 'opml'];
+        const extensionAccept = ['wxml', 'mm', 'mmx', 'xmind', 'mmap', 'opml', 'md', 'markdown'];
 
         if (!extensionFile || !extensionAccept.includes(extensionFile)) {
           setErrorFile({
@@ -168,7 +168,7 @@ const ImportDialog = ({ onClose }: CreateProps): React.ReactElement => {
             message: intl.formatMessage({
               id: 'import.error-unsupported-file',
               defaultMessage:
-                'The file type is not supported. You can import WiseMapping, FreeMind, Freeplane, XMind, MindManager, and OPML maps.',
+                'The file type is not supported. You can import WiseMapping, FreeMind, Freeplane, XMind, MindManager, OPML, and Markdown maps.',
             }),
           });
           return;
@@ -232,7 +232,7 @@ const ImportDialog = ({ onClose }: CreateProps): React.ReactElement => {
         description={intl.formatMessage({
           id: 'import.description',
           defaultMessage:
-            'You can import WiseMapping, FreeMind, Freeplane, XMind, MindManager, and OPML maps to your list of maps. Select the file you want to import.',
+            'You can import WiseMapping, FreeMind, Freeplane, XMind, MindManager, OPML, and Markdown maps to your list of maps. Select the file you want to import.',
         })}
         submitButton={intl.formatMessage({ id: 'import.button', defaultMessage: 'Import' })}
       >
@@ -243,7 +243,7 @@ const ImportDialog = ({ onClose }: CreateProps): React.ReactElement => {
         )}
         <FormControl fullWidth={true}>
           <HiddenFileInput
-            accept=".wxml,.mm,.mmx,.xmind,.mmap,.opml"
+            accept=".wxml,.mm,.mmx,.xmind,.mmap,.opml,.md,.markdown"
             id="contained-button-file"
             type="file"
             required={true}

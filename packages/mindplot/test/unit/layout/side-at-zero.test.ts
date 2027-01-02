@@ -59,7 +59,7 @@ describe('sideOf', () => {
   });
 });
 
-describe('SymmetricSorter: isolated topic at x === 0', () => {
+describe('MindmapTopicSorter: isolated topic at x === 0', () => {
   it('lays its children out to the right instead of on top of it', () => {
     const manager = new LayoutManager(0, ROOT_NODE_SIZE);
     // Topic 5 is not connected to the central topic: it is the root of its own tree.
@@ -82,7 +82,7 @@ describe('SymmetricSorter: isolated topic at x === 0', () => {
   });
 });
 
-describe('BalancedSorter.predict', () => {
+describe('MindmapCentralSorter.predict', () => {
   it('puts a position at the root x on the right, as _getRelativeDirection does', () => {
     const manager = new LayoutManager(0, ROOT_NODE_SIZE);
 

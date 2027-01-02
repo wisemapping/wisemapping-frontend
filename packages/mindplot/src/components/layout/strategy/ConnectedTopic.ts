@@ -23,6 +23,9 @@ import type SizeType from '../../SizeType';
 interface ConnectedTopic {
   isCentralTopic(): boolean;
 
+  /** Undefined for the central topic and the floating ones. */
+  getParent(): ConnectedTopic | undefined;
+
   /** Its centre. */
   getPosition(): PositionType;
 

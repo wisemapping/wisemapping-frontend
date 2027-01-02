@@ -274,3 +274,46 @@ describe('geometry/polyline indented', () => {
     );
   });
 });
+
+/** The lines of a timeline and of a fishbone: along the spine first, then to the topic. */
+describe('geometry/polyline along a spine', () => {
+  it.each(['axis', 'slanted'] as const)('%s is never drawn straight', (orientation) => {
+    expect(isWithinStraightTolerance(0, 0, 100, 2, orientation)).toBe(false);
+    expect(isWithinStraightTolerance(0, 0, 2, 100, orientation)).toBe(false);
+  });
+
+  it('axis: turns in line with the end', () => {
+    expect(elbowPoints(O, { x: 80, y: -60 }, 'axis')).toEqual([
+      O,
+      { x: 80, y: 0 },
+      { x: 80, y: -60 },
+    ]);
+    expect(chamferedElbowPoints(O, { x: 80, y: -60 }, 5, 'axis')).toEqual([
+      O,
+      { x: 75, y: 0 },
+      { x: 80, y: -5 },
+      { x: 80, y: -60 },
+    ]);
+  });
+
+  it.each([
+    [-100, -60, -70],
+    [-100, 60, -70],
+    [100, 60, 70],
+  ])('slanted: the leg to (%i, %i) leans away from the start', (x, y, cornerX) => {
+    expect(elbowPoints(O, { x, y }, 'slanted')).toEqual([O, { x: cornerX, y: 0 }, { x, y }]);
+  });
+
+  it.each(['axis', 'slanted'] as const)(
+    '%s stays on the point for a zero length',
+    (orientation) => {
+      expect(elbowPoints(O, O, orientation)).toEqual([O, O, O]);
+      expect(chamferedElbowPoints(O, O, 5, orientation)).toEqual([O, O, O, O]);
+    },
+  );
+
+  it('every style is written as points', () => {
+    expect(buildMiddleStraightPath(0, 0, 80, 60, 'axis')).toBe('0, 0 80, 0 80, 60');
+    expect(buildElbowPath(0, 0, -100, 60, 'slanted')).toBe('0, 0 -70, 0 -100, 60');
+  });
+});

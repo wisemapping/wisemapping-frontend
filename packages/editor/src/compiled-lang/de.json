@@ -678,7 +678,7 @@
   "editor-tour.layout.description": [
     {
       "type": 0,
-      "value": "Zeige deine Mindmap als Mindmap, Baum oder Liste. Du kannst jederzeit wechseln, deine Themen bleiben dabei, wie sie sind."
+      "value": "Zeige deine Mindmap als Mindmap, Baum, Liste, Zeitachse oder Fischgräte. Du kannst jederzeit wechseln, deine Themen bleiben dabei, wie sie sind."
     }
   ],
   "editor-tour.layout.title": [
@@ -1059,6 +1059,18 @@
       "value": "Layout auswählen"
     }
   ],
+  "layout.fishbone.description": [
+    {
+      "type": 0,
+      "value": "Die Ursachen an Gräten, die zum zentralen Thema führen. Ideal, um herauszufinden, was hinter einem Problem steckt (Ishikawa-Diagramm)."
+    }
+  ],
+  "layout.fishbone.name": [
+    {
+      "type": 0,
+      "value": "Fischgräte"
+    }
+  ],
   "layout.list.description": [
     {
       "type": 0,
@@ -1081,6 +1093,18 @@
     {
       "type": 0,
       "value": "Mindmap"
+    }
+  ],
+  "layout.timeline.description": [
+    {
+      "type": 0,
+      "value": "Die Hauptthemen entlang einer Achse, jedes mit seinem Zweig darüber oder darunter. Ideal für Pläne, Roadmaps und Geschichte."
+    }
+  ],
+  "layout.timeline.name": [
+    {
+      "type": 0,
+      "value": "Zeitachse"
     }
   ],
   "layout.tree.description": [

@@ -96,7 +96,7 @@
     "defaultMessage": "Оформлюйте теми"
   },
   "editor-tour.layout.description": {
-    "defaultMessage": "Покажіть карту як карту розуму, дерево або список. Макет можна змінити будь-коли — теми залишаться такими ж."
+    "defaultMessage": "Покажіть карту як карту розуму, дерево, список, шкалу часу або риб’ячу кістку. Макет можна змінити будь-коли — теми залишаться такими ж."
   },
   "editor-tour.layout.title": {
     "defaultMessage": "Виберіть макет"
@@ -650,6 +650,12 @@
   "layout-selector.title": {
     "defaultMessage": "Вибрати макет"
   },
+  "layout.fishbone.description": {
+    "defaultMessage": "Причини на «кістках», що ведуть до центральної теми. Найкраще, щоб знайти, що стоїть за проблемою (діаграма Ісікави)."
+  },
+  "layout.fishbone.name": {
+    "defaultMessage": "Риб’яча кістка"
+  },
   "layout.list.description": {
     "defaultMessage": "Одна тема в рядку, кожна гілка з відступом під своєю темою. Найкраще для нотаток, списків завдань і довгих гілок."
   },
@@ -661,6 +667,12 @@
   },
   "layout.mindmap.name": {
     "defaultMessage": "Карта розуму"
+  },
+  "layout.timeline.description": {
+    "defaultMessage": "Головні теми вздовж осі, гілка кожної — над віссю або під нею. Найкраще для планів, дорожніх карт та історії."
+  },
+  "layout.timeline.name": {
+    "defaultMessage": "Шкала часу"
   },
   "layout.tree.description": {
     "defaultMessage": "Вертикальна ієрархія зверху вниз. Відмінно підходить для організаційних схем і ієрархічних структур."

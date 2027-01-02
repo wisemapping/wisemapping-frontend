@@ -270,7 +270,7 @@
     "defaultMessage": "Định dạng và làm phong phú chủ đề"
   },
   "editor-tour.layout.description": {
-    "defaultMessage": "Hiển thị sơ đồ dưới dạng sơ đồ tư duy, cây hoặc danh sách. Bạn có thể chuyển đổi bất cứ lúc nào mà các chủ đề vẫn giữ nguyên."
+    "defaultMessage": "Hiển thị sơ đồ dưới dạng sơ đồ tư duy, cây, danh sách, dòng thời gian hoặc xương cá. Bạn có thể chuyển đổi bất cứ lúc nào mà các chủ đề vẫn giữ nguyên."
   },
   "editor-tour.layout.title": {
     "defaultMessage": "Chọn bố cục"
@@ -443,6 +443,12 @@
   "layout-selector.title": {
     "defaultMessage": "Chọn bố cục"
   },
+  "layout.fishbone.description": {
+    "defaultMessage": "Các nguyên nhân nằm trên những xương dẫn tới chủ đề trung tâm. Phù hợp nhất để tìm ra điều gì đứng sau một vấn đề (biểu đồ Ishikawa)."
+  },
+  "layout.fishbone.name": {
+    "defaultMessage": "Xương cá"
+  },
   "layout.list.description": {
     "defaultMessage": "Mỗi chủ đề một dòng, mỗi nhánh thụt vào dưới chủ đề của nó. Phù hợp nhất cho ghi chú, danh sách công việc và các nhánh dài."
   },
@@ -454,6 +460,12 @@
   },
   "layout.mindmap.name": {
     "defaultMessage": "Sơ đồ tư duy"
+  },
+  "layout.timeline.description": {
+    "defaultMessage": "Các chủ đề chính nằm dọc theo một trục, mỗi chủ đề có nhánh ở trên hoặc dưới trục. Phù hợp nhất cho kế hoạch, lộ trình và lịch sử."
+  },
+  "layout.timeline.name": {
+    "defaultMessage": "Dòng thời gian"
   },
   "layout.tree.description": {
     "defaultMessage": "Phân cấp theo chiều dọc từ trên xuống dưới. Rất phù hợp cho sơ đồ tổ chức và các cấu trúc phân cấp."

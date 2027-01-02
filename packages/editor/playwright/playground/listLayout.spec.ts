@@ -17,6 +17,7 @@
  */
 import type { Page } from '@playwright/test';
 import { expect, MapEditor, test, type DesignerHost, type Point } from '../fixtures';
+import { chooseLayout, selectedText, structure, topicBox, type Designer } from '../layouts';
 
 /**
  * The list layout, as a user meets it: chosen in the app bar, then edited with the mouse and the
@@ -36,34 +37,6 @@ const MAP = `<map name="welcome" version="tango" layout="list">
   </topic>
 </map>`;
 
-type Position = { x: number; y: number };
-type TopicNode = {
-  getText(): string;
-  getOrder(): number | undefined;
-  getChildren(): TopicNode[];
-  getPosition(): Position;
-  getSize(): { width: number; height: number };
-};
-type Designer = {
-  getModel(): {
-    getCentralTopic(): TopicNode;
-    getTopics(): TopicNode[];
-    filterSelectedTopics(): TopicNode[];
-  };
-};
-
-/** The map as an indented text, a line per topic: what the model holds. */
-const structure = (mapEditor: MapEditor): Promise<string[]> =>
-  mapEditor.host.evaluate((host: DesignerHost<Designer>) => {
-    const lines = (topic: TopicNode, level: number): string[] => [
-      `${'  '.repeat(level)}${topic.getText()}`,
-      ...[...topic.getChildren()]
-        .sort((a, b) => (a.getOrder() ?? 0) - (b.getOrder() ?? 0))
-        .flatMap((child) => lines(child, level + 1)),
-    ];
-    return lines(host.getDesigner().getModel().getCentralTopic(), 0);
-  });
-
 const INITIAL = [
   'Trip',
   '  Before',
@@ -74,30 +47,6 @@ const INITIAL = [
   '  There',
   '  Back home',
 ];
-
-const selectedText = (mapEditor: MapEditor): Promise<string | undefined> =>
-  mapEditor.host.evaluate((host: DesignerHost<Designer>) =>
-    host.getDesigner().getModel().filterSelectedTopics()[0]?.getText(),
-  );
-
-type ScreenBox = { left: number; right: number; top: number; bottom: number };
-
-/** The box of a topic on screen, as the layout placed it (with the shape it may not draw). */
-const topicBox = (mapEditor: MapEditor, text: string): Promise<ScreenBox> =>
-  mapEditor.host.evaluate((host: DesignerHost<Designer>, wanted) => {
-    const topic = host
-      .getDesigner()
-      .getModel()
-      .getTopics()
-      .find((candidate) => candidate.getText() === wanted)!;
-    const { x, y } = topic.getPosition();
-    const { width, height } = topic.getSize();
-    const toScreen = host.shadowRoot!.querySelector('svg')!.getScreenCTM()!;
-    const corner = (dx: number, dy: number) =>
-      new DOMPoint(x + (dx * width) / 2, y + (dy * height) / 2).matrixTransform(toScreen);
-    const [topLeft, bottomRight] = [corner(-1, -1), corner(1, 1)];
-    return { left: topLeft.x, right: bottomRight.x, top: topLeft.y, bottom: bottomRight.y };
-  }, text);
 
 /** The topics on screen, from top to bottom. */
 const rowsOnScreen = async (mapEditor: MapEditor, texts: string[]): Promise<string[]> => {
@@ -114,14 +63,6 @@ const openList = async (mapEditor: MapEditor, page: Page) => {
   await mapEditor.waitUntilLoaded();
   await page.getByRole('button', { name: /^Zoom to Fit/ }).click();
   await expect.poll(() => structure(mapEditor)).toEqual(INITIAL);
-};
-
-const chooseLayout = async (page: Page, name: 'Mindmap' | 'Tree' | 'List') => {
-  const dialog = page.getByRole('dialog', { name: 'Choose Layout' });
-  await page.getByRole('button', { name: 'Change Layout' }).click();
-  await dialog.getByRole('button', { name: new RegExp(`^${name}`) }).click();
-  await dialog.getByRole('button', { name: 'Accept' }).click();
-  await expect(dialog).toBeHidden();
 };
 
 const zoomToFit = (page: Page) => page.getByRole('button', { name: /^Zoom to Fit/ }).click();

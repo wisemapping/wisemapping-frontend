@@ -221,12 +221,13 @@ export const drawBoundary = (topic: PreviewTopic, box: Box, readable: boolean): 
 export const drawConnection = (
   child: PreviewTopic,
   parent: PreviewTopic,
-  orientation: OrientationType,
+  layout: OrientationType,
 ): string => {
-  const strategy = layoutStrategyOf(orientation);
-  const from = strategy.parentConnectionPoint(parent, child.getPosition());
+  const strategy = layoutStrategyOf(layout);
+  const orientation = strategy.lineOrientation(parent);
   const to = strategy.childConnectionPoint(child, parent.getPosition());
-  const type = parent.theme.getConnectionType(parent);
+  const from = strategy.parentConnectionPoint(parent, to);
+  const type = strategy.lineType(parent.theme.getConnectionType(parent), parent);
   const stroke = child.getConnectionColor();
   const width = connectionStrokeWidth(type, parent.isCentralTopic());
 
@@ -248,7 +249,7 @@ export const drawConnection = (
     case LineType.THICK_CURVED:
     case LineType.THICK_CURVED_ORGANIC: {
       const organic = type === LineType.THICK_CURVED_ORGANIC;
-      const [atParent, atChild] = strategy.curveControlPoints(from, to, organic);
+      const [atParent, atChild] = strategy.curveControlPoints(from, to, organic, parent);
       const taper = strategy.curveWidth(curveStyleWidth(type, parent.isCentralTopic()));
       return path(curvePathData(from, to, atParent, atChild, taper), stroke);
     }

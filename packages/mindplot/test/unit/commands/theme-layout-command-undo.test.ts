@@ -112,28 +112,31 @@ describe('ChangeLayoutCommand undo/redo', () => {
       )
       .join('')}</topic></map>`;
 
-    it.each(['tree', 'list'] as const)('undoing a change to the %s', async (layout) => {
-      const { designer, save, topic } = await buildDesigner(MAP);
-      const main = () =>
-        orders.map((_, index) => ({
-          order: topic(FIRST_ID + index).getOrder(),
-          position: topic(FIRST_ID + index).getPosition(),
-        }));
-      const before = { xml: save(), main: main() };
-      expect(before.main.map(({ order }) => order)).toEqual(orders);
+    it.each(['tree', 'list', 'timeline', 'fishbone'] as const)(
+      'undoing a change to the %s',
+      async (layout) => {
+        const { designer, save, topic } = await buildDesigner(MAP);
+        const main = () =>
+          orders.map((_, index) => ({
+            order: topic(FIRST_ID + index).getOrder(),
+            position: topic(FIRST_ID + index).getPosition(),
+          }));
+        const before = { xml: save(), main: main() };
+        expect(before.main.map(({ order }) => order)).toEqual(orders);
 
-      designer.changeLayout(layout);
-      const after = save();
-      designer.undo();
-      // The side and the place of every topic, on the canvas and in the saved map.
-      expect(main()).toEqual(before.main);
-      expect(save()).toEqual(before.xml);
+        designer.changeLayout(layout);
+        const after = save();
+        designer.undo();
+        // The side and the place of every topic, on the canvas and in the saved map.
+        expect(main()).toEqual(before.main);
+        expect(save()).toEqual(before.xml);
 
-      designer.redo();
-      expect(save()).toEqual(after);
-      designer.undo();
-      expect(save()).toEqual(before.xml);
-    });
+        designer.redo();
+        expect(save()).toEqual(after);
+        designer.undo();
+        expect(save()).toEqual(before.xml);
+      },
+    );
 
     it('undoing one change after the other', async () => {
       const { designer, save } = await buildDesigner(MAP);

@@ -678,7 +678,7 @@
   "editor-tour.layout.description": [
     {
       "type": 0,
-      "value": "Mostra la tua mappa come mappa mentale, albero o elenco. Puoi cambiarlo in qualsiasi momento e i tuoi argomenti restano come sono."
+      "value": "Mostra la tua mappa come mappa mentale, albero, elenco, linea temporale o lisca di pesce. Puoi cambiarlo in qualsiasi momento e i tuoi argomenti restano come sono."
     }
   ],
   "editor-tour.layout.title": [
@@ -1059,6 +1059,18 @@
       "value": "Scegli layout"
     }
   ],
+  "layout.fishbone.description": [
+    {
+      "type": 0,
+      "value": "Le cause su lische che portano all’argomento centrale. Ideale per scoprire cosa c’è dietro un problema (diagramma di Ishikawa)."
+    }
+  ],
+  "layout.fishbone.name": [
+    {
+      "type": 0,
+      "value": "Lisca di pesce"
+    }
+  ],
   "layout.list.description": [
     {
       "type": 0,
@@ -1081,6 +1093,18 @@
     {
       "type": 0,
       "value": "Mappa mentale"
+    }
+  ],
+  "layout.timeline.description": [
+    {
+      "type": 0,
+      "value": "Gli argomenti principali lungo un asse, ognuno con il suo ramo sopra o sotto. Ideale per piani, roadmap e storia."
+    }
+  ],
+  "layout.timeline.name": [
+    {
+      "type": 0,
+      "value": "Linea temporale"
     }
   ],
   "layout.tree.description": [

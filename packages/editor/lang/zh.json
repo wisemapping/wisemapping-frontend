@@ -72,7 +72,7 @@
     "defaultMessage": "设置主题样式"
   },
   "editor-tour.layout.description": {
-    "defaultMessage": "将导图显示为心智图、树形或列表。您可以随时切换，主题保持不变。"
+    "defaultMessage": "将导图显示为心智图、树形、列表、时间轴或鱼骨图。您可以随时切换，主题保持不变。"
   },
   "editor-tour.layout.title": {
     "defaultMessage": "选择布局"
@@ -650,6 +650,12 @@
   "layout-selector.title": {
     "defaultMessage": "选择布局"
   },
+  "layout.fishbone.description": {
+    "defaultMessage": "各个原因排列在通向中心主题的鱼骨上。最适合查找问题背后的原因（石川图）。"
+  },
+  "layout.fishbone.name": {
+    "defaultMessage": "鱼骨图"
+  },
   "layout.list.description": {
     "defaultMessage": "每行一个主题，各分支缩进显示在其主题下方。最适合笔记、任务清单和较长的分支。"
   },
@@ -661,6 +667,12 @@
   },
   "layout.mindmap.name": {
     "defaultMessage": "心智图"
+  },
+  "layout.timeline.description": {
+    "defaultMessage": "主要主题沿轴线排列，各自的分支位于轴线上方或下方。最适合计划、路线图和历史。"
+  },
+  "layout.timeline.name": {
+    "defaultMessage": "时间轴"
   },
   "layout.tree.description": {
     "defaultMessage": "从上到下的垂直层次结构。非常适合组织架构图和层次结构。"

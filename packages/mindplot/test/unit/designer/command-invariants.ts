@@ -19,7 +19,13 @@ import { parse, serialize } from './room';
 /** The layout works with fractions, and which way they round depends on how it got there. */
 const ROUNDING = 3;
 
-export const LAYOUTS = ['mindmap', 'tree', 'list'] as const satisfies readonly LayoutType[];
+export const LAYOUTS = [
+  'mindmap',
+  'tree',
+  'list',
+  'timeline',
+  'fishbone',
+] as const satisfies readonly LayoutType[];
 
 /**
  * With a background of its own:

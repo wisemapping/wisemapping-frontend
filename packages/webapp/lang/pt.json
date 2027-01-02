@@ -249,13 +249,13 @@
     "defaultMessage": "Importar"
   },
   "import.description": {
-    "defaultMessage": "Você pode importar mapas do WiseMapping, FreeMind, Freeplane, XMind, MindManager e OPML para sua lista de mapas. Selecione o arquivo que deseja importar."
+    "defaultMessage": "Você pode importar mapas do WiseMapping, FreeMind, Freeplane, XMind, MindManager, OPML e Markdown para sua lista de mapas. Selecione o arquivo que deseja importar."
   },
   "import.error-file": {
     "defaultMessage": "Erro de importação {error}"
   },
   "import.error-unsupported-file": {
-    "defaultMessage": "O tipo de arquivo não é suportado. Você pode importar mapas do WiseMapping, FreeMind, Freeplane, XMind, MindManager e OPML."
+    "defaultMessage": "O tipo de arquivo não é suportado. Você pode importar mapas do WiseMapping, FreeMind, Freeplane, XMind, MindManager, OPML e Markdown."
   },
   "import.title": {
     "defaultMessage": "Importar mapa mental existente"

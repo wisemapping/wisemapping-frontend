@@ -188,6 +188,21 @@ describe('ImportDialog files', () => {
     expect(await screen.findByText('Import error bad zip')).toBeTruthy();
   });
 
+  test.each(['md', 'markdown'])('a Markdown file (.%s) is imported as text', async (extension) => {
+    const { importMap } = setup();
+
+    selectFile(new File(['# Plan'], `Plan.${extension}`));
+
+    await waitFor(() => expect(mockCreateImporter).toHaveBeenCalledWith(extension, '# Plan'));
+    await act(() => new Promise((resolve) => setTimeout(resolve, 10)));
+    submit();
+    await waitFor(() => expect(importMap).toHaveBeenCalledTimes(1));
+    expect(importMap.mock.calls[0]?.[0]).toMatchObject({
+      title: 'Plan',
+      contentType: 'application/xml',
+    });
+  });
+
   test('only the last picked file is imported', async () => {
     const { importMap } = setup();
 

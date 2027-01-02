@@ -15,6 +15,8 @@
  *   See the License for the specific language governing permissions and
  *   limitations under the License.
  */
+import type { Orientation } from '@wisemapping/web2d';
+import type { LineType } from '../../LineType';
 import type PositionType from '../../PositionType';
 import type SizeType from '../../SizeType';
 import type Topic from '../../Topic';
@@ -46,8 +48,14 @@ export type AddButtons = {
 export interface LayoutStrategy {
   // --- Lines from a parent to its children ---
 
-  /** Where the line to the child at `childPosition` leaves `parent`. */
-  parentConnectionPoint(parent: ConnectedTopic, childPosition: PositionType): PositionType;
+  /** The line drawn from `parent` to its children, when `style` is the one they have. */
+  lineType(style: LineType, parent: ConnectedTopic): LineType;
+
+  /** How the elbows and the arcs from `parent` to its children bend. */
+  lineOrientation(parent: ConnectedTopic): Orientation;
+
+  /** Where the line that reaches a child at `childEnd` leaves `parent`. */
+  parentConnectionPoint(parent: ConnectedTopic, childEnd: PositionType): PositionType;
 
   /** Where the line from the parent at `parentPosition` reaches `child`. */
   childConnectionPoint(child: ConnectedTopic, parentPosition: PositionType): PositionType;
@@ -60,6 +68,7 @@ export interface LayoutStrategy {
     atParent: PositionType,
     atChild: PositionType,
     organic: boolean,
+    parent: ConnectedTopic,
   ): [PositionType, PositionType];
 
   /** The width a curved line leaves its parent with, from the one its style has: it tapers off. */
@@ -86,7 +95,7 @@ export interface LayoutStrategy {
   pivotConnectionPoint(
     pivot: PositionType,
     pivotSize: SizeType,
-    parentPosition: PositionType,
+    parent: ConnectedTopic,
   ): PositionType;
 
   /**

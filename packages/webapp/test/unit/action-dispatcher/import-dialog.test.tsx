@@ -76,7 +76,7 @@ describe('ImportDialog', () => {
       const alert = await screen.findByRole('alert');
       await waitFor(() =>
         expect(alert.textContent).toContain(
-          'The file type is not supported. You can import WiseMapping, FreeMind, Freeplane, XMind, MindManager, and OPML maps.',
+          'The file type is not supported. You can import WiseMapping, FreeMind, Freeplane, XMind, MindManager, OPML, and Markdown maps.',
         ),
       );
       // The importer is not run, so its "Unsupported type" error does not replace the message.

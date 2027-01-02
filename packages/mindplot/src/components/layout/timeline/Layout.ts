@@ -15,25 +15,16 @@
  *   See the License for the specific language governing permissions and
  *   limitations under the License.
  */
-import type PositionType from '../PositionType';
-import type SizeType from '../SizeType';
-import type Node from './Node';
+import ContiguousLayout from '../ContiguousLayout';
+import ListSorter from '../list/Sorter';
+import CentralSorter from './CentralSorter';
+import Strategy from './Strategy';
 
-/**
- * How the layout manager lays out the nodes of its trees. There is one per LayoutType; its
- * orientation, which names the strategy of the canvas, is in LAYOUT_ORIENTATION.
- */
-interface NodeLayout {
-  createNode(id: number, size: SizeType, position: PositionType, type: string): Node;
+/** The timeline: the main topics along an axis, each one with its branch as a list. */
+class Layout extends ContiguousLayout {
+  protected readonly sorters = { central: new CentralSorter(), topic: new ListSorter() };
 
-  connectNode(parentId: number, childId: number, order: number): void;
-
-  disconnectNode(nodeId: number): void;
-
-  layout(): void;
-
-  /** Takes over the nodes of another layout: gives them its sorters, and orders these accept. */
-  migrateFromLayout(centralId: number): void;
+  readonly strategy = new Strategy();
 }
 
-export default NodeLayout;
+export default Layout;

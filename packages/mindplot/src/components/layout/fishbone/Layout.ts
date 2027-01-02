@@ -15,17 +15,23 @@
  *   See the License for the specific language governing permissions and
  *   limitations under the License.
  */
-import type RootedTreeSet from './RootedTreeSet';
-import TreeSorter from './TreeSorter';
-import SingleSorterLayout from './SingleSorterLayout';
+import ContiguousLayout from '../ContiguousLayout';
+import CentralSorter from './CentralSorter';
+import type LayoutSorters from '../LayoutSorters';
+import type ContiguousSorter from '../ContiguousSorter';
+import TopicSorter from './TopicSorter';
+import Strategy from './Strategy';
 
-/** The tree: every topic is over its children, which sit side by side. */
-class TreeLayout extends SingleSorterLayout {
-  constructor(treeSet: RootedTreeSet) {
-    super(treeSet, TreeLayout.TREE_SORTER);
-  }
+const fishboneSorters = (): LayoutSorters<ContiguousSorter> => {
+  const central = new CentralSorter();
+  return { central, topic: new TopicSorter(central) };
+};
 
-  static TREE_SORTER = new TreeSorter();
+/** The fishbone, or Ishikawa: the causes, on slanted bones, of the effect in the central topic. */
+class Layout extends ContiguousLayout {
+  protected readonly sorters = fishboneSorters();
+
+  readonly strategy = new Strategy();
 }
 
-export default TreeLayout;
+export default Layout;

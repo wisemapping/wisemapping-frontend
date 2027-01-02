@@ -28,8 +28,8 @@ import path from 'path';
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import LayoutManager from '../../../src/components/layout/LayoutManager';
 import AbstractBasicSorter from '../../../src/components/layout/AbstractBasicSorter';
-import ListSorter from '../../../src/components/layout/ListSorter';
-import TreeSorter from '../../../src/components/layout/TreeSorter';
+import ListSorter from '../../../src/components/layout/list/Sorter';
+import TreeSorter from '../../../src/components/layout/tree/Sorter';
 import RootedTreeSet from '../../../src/components/layout/RootedTreeSet';
 import type { LayoutType } from '../../../src/components/layout/LayoutType';
 
@@ -97,7 +97,7 @@ describe('layout pass work (bug3.wxml, 278 topics)', () => {
     };
   };
 
-  it.each(['mindmap', 'tree', 'list'] as LayoutType[])(
+  it.each(['mindmap', 'tree', 'list', 'timeline', 'fishbone'] as LayoutType[])(
     '%s: a pass that changes nothing measures each branch once and moves nothing',
     (layoutType) => {
       const { manager, ids } = build(layoutType);
@@ -111,6 +111,7 @@ describe('layout pass work (bug3.wxml, 278 topics)', () => {
     },
   );
 
+  // Not in a timeline nor in a fishbone: a wider branch pushes the next ones along the spine.
   it.each(['mindmap', 'tree', 'list'] as LayoutType[])(
     '%s: a change that moves one leaf walks that leaf only',
     (layoutType) => {

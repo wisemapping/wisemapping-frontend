@@ -231,7 +231,7 @@ class HTMLTopicSelected {
     // AbstractBasicSorter._getRelativeDirection: offset = position.x - reference.x
     // Returns 1 (right) if offset >= 0, -1 (left) if offset < 0
     // So: topic.x < central.x → left side (true), topic.x >= central.x → right side (false)
-    // This matches the logic used in BalancedSorter: order = position.x > rootNode.getPosition().x ? 0 : 1
+    // This matches the logic of the central sorter of the mind map: order = position.x > rootNode.getPosition().x ? 0 : 1
     try {
       const topicPosition = this._topic.getPosition();
       const centralPosition = centralTopic.getPosition();

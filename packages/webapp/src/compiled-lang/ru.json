@@ -3256,7 +3256,7 @@
   "import.description": [
     {
       "type": 0,
-      "value": "Можно импортировать файлы WiseMapping, FreeMind, Freeplane, XMind, MindManager и OPML. Выберите файл, который хотите импортировать."
+      "value": "Можно импортировать файлы WiseMapping, FreeMind, Freeplane, XMind, MindManager, OPML и Markdown. Выберите файл, который хотите импортировать."
     }
   ],
   "import.error-file": [
@@ -3272,7 +3272,7 @@
   "import.error-unsupported-file": [
     {
       "type": 0,
-      "value": "Этот тип файла не поддерживается. Вы можете импортировать карты WiseMapping, FreeMind, Freeplane, XMind, MindManager и OPML."
+      "value": "Этот тип файла не поддерживается. Вы можете импортировать карты WiseMapping, FreeMind, Freeplane, XMind, MindManager, OPML и Markdown."
     }
   ],
   "import.title": [

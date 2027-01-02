@@ -19,10 +19,8 @@ import { $assert } from '../util/assert';
 import EventDispispatcher from '../EventDispatcher';
 import type { RaphaelPaper } from './RootedTreeSet';
 import RootedTreeSet from './RootedTreeSet';
-import OriginalLayout from './OriginalLayout';
-import TreeLayout from './TreeLayout';
-import ListLayout from './ListLayout';
-import type NodeLayout from './NodeLayout';
+import type AbstractLayout from './AbstractLayout';
+import LAYOUTS from './layouts';
 import ChangeEvent from './ChangeEvent';
 import type SizeType from '../SizeType';
 import type Node from './Node';
@@ -58,9 +56,6 @@ type NodeView = Omit<
 class LayoutManager extends EventDispispatcher<LayoutManagerEvents> {
   private _treeSet: RootedTreeSet;
 
-  // Keyed by the union, so the compiler reports a layout type without a layout.
-  private _layouts: Record<LayoutType, NodeLayout>;
-
   private _layoutType: LayoutType;
 
   // The central topic: the root created with the manager. Floating topics are roots too.
@@ -83,11 +78,6 @@ class LayoutManager extends EventDispispatcher<LayoutManagerEvents> {
     $assert(rootSize, 'rootSize can not be null');
 
     this._treeSet = new RootedTreeSet();
-    this._layouts = {
-      mindmap: new OriginalLayout(this._treeSet),
-      tree: new TreeLayout(this._treeSet),
-      list: new ListLayout(this._treeSet),
-    };
     this._layoutType = layoutType;
     this._rootNodeId = rootNodeId;
 
@@ -102,8 +92,8 @@ class LayoutManager extends EventDispispatcher<LayoutManagerEvents> {
     this._eventsById = new Map();
   }
 
-  private _getCurrentLayout(): NodeLayout {
-    return this._layouts[this._layoutType];
+  private _getCurrentLayout(): AbstractLayout {
+    return LAYOUTS[this._layoutType];
   }
 
   updateNodeSize(id: number, size: SizeType): void {
@@ -179,7 +169,7 @@ class LayoutManager extends EventDispispatcher<LayoutManagerEvents> {
   }
 
   connectNode(parentId: number, childId: number, order: number) {
-    this._getCurrentLayout().connectNode(parentId, childId, order);
+    this._getCurrentLayout().connectNode(this._treeSet, parentId, childId, order);
     this._changedSinceLayout = true;
 
     return this;
@@ -187,7 +177,7 @@ class LayoutManager extends EventDispispatcher<LayoutManagerEvents> {
 
   disconnectNode(id: number): void {
     $assert(typeof id === 'number', 'id can not be null');
-    this._getCurrentLayout().disconnectNode(id);
+    this._getCurrentLayout().disconnectNode(this._treeSet, id);
     this._changedSinceLayout = true;
   }
 
@@ -294,7 +284,7 @@ class LayoutManager extends EventDispispatcher<LayoutManagerEvents> {
 
   layout(flush?: boolean): LayoutManager {
     // File repositioning ...
-    this._getCurrentLayout().layout();
+    this._getCurrentLayout().layout(this._treeSet);
     this._changedSinceLayout = false;
 
     // Collect changes ...
@@ -313,7 +303,7 @@ class LayoutManager extends EventDispispatcher<LayoutManagerEvents> {
       this._layoutType = layoutType;
 
       // The new layout sets its own sorters and orders on the nodes of the previous one.
-      this._getCurrentLayout().migrateFromLayout(this._rootNodeId);
+      this._getCurrentLayout().migrateFromLayout(this._treeSet, this._rootNodeId);
 
       // Trigger re-layout with new layout type
       this.layout(true);

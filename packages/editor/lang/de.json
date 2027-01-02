@@ -30,7 +30,7 @@
     "defaultMessage": "Gestalte deine Themen"
   },
   "editor-tour.layout.description": {
-    "defaultMessage": "Zeige deine Mindmap als Mindmap, Baum oder Liste. Du kannst jederzeit wechseln, deine Themen bleiben dabei, wie sie sind."
+    "defaultMessage": "Zeige deine Mindmap als Mindmap, Baum, Liste, Zeitachse oder Fischgräte. Du kannst jederzeit wechseln, deine Themen bleiben dabei, wie sie sind."
   },
   "editor-tour.layout.title": {
     "defaultMessage": "Wähle ein Layout"
@@ -650,6 +650,12 @@
   "layout-selector.title": {
     "defaultMessage": "Layout auswählen"
   },
+  "layout.fishbone.description": {
+    "defaultMessage": "Die Ursachen an Gräten, die zum zentralen Thema führen. Ideal, um herauszufinden, was hinter einem Problem steckt (Ishikawa-Diagramm)."
+  },
+  "layout.fishbone.name": {
+    "defaultMessage": "Fischgräte"
+  },
   "layout.list.description": {
     "defaultMessage": "Ein Thema pro Zeile, jeder Zweig unter seinem Thema eingerückt. Ideal für Notizen, Aufgabenlisten und lange Zweige."
   },
@@ -661,6 +667,12 @@
   },
   "layout.mindmap.name": {
     "defaultMessage": "Mindmap"
+  },
+  "layout.timeline.description": {
+    "defaultMessage": "Die Hauptthemen entlang einer Achse, jedes mit seinem Zweig darüber oder darunter. Ideal für Pläne, Roadmaps und Geschichte."
+  },
+  "layout.timeline.name": {
+    "defaultMessage": "Zeitachse"
   },
   "layout.tree.description": {
     "defaultMessage": "Vertikale Hierarchie von oben nach unten. Hervorragend für Organigramme und hierarchische Strukturen."

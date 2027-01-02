@@ -26,9 +26,6 @@ import type Node from './Node';
  * a gap is repaired, and reported.
  */
 abstract class ContiguousSorter extends AbstractBasicSorter {
-  /** Names the sorter in the errors it reports. */
-  protected abstract readonly name: string;
-
   insert(treeSet: RootedTreeSet, parent: Node, child: Node, order: number): void {
     const children = this._getSortedChildren(treeSet, parent);
 
@@ -38,7 +35,7 @@ abstract class ContiguousSorter extends AbstractBasicSorter {
     // Check for invalid order values
     if (!Number.isFinite(order) || order < 0) {
       console.error(
-        `[${this.name}] Invalid order value detected - attempting recovery.\n` +
+        `[${this.toString()}] Invalid order value detected - attempting recovery.\n` +
           `  Child ID: ${child.getId()}\n` +
           `  Parent ID: ${parent.getId()}\n` +
           `  Invalid order: ${order} (${typeof order})\n` +
@@ -50,7 +47,7 @@ abstract class ContiguousSorter extends AbstractBasicSorter {
     } else if (order > children.length) {
       // Check for gaps/holes in sequence
       console.error(
-        `[${this.name}] Order discontinuity detected - attempting recovery.\n` +
+        `[${this.toString()}] Order discontinuity detected - attempting recovery.\n` +
           `  Child ID: ${child.getId()}\n` +
           `  Parent ID: ${parent.getId()}\n` +
           `  Requested order: ${order}\n` +
@@ -71,7 +68,7 @@ abstract class ContiguousSorter extends AbstractBasicSorter {
 
       if (hasHoles) {
         console.error(
-          `[${this.name}] Existing children have discontinuous orders - repairing.\n` +
+          `[${this.toString()}] Existing children have discontinuous orders - repairing.\n` +
             `  Parent ID: ${parent.getId()}\n` +
             `  Expected orders: [${expectedOrders.join(', ')}]\n` +
             `  Actual orders: [${actualOrders.join(', ')}]\n` +

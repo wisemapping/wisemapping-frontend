@@ -45,10 +45,12 @@ import type { ElementEventListener } from './components/WorkspaceElement';
 import type StyleAttributes from './components/StyleAttributes';
 import {
   CURVED_CHAMFER,
+  SLANT,
   STRAIGHT_TOLERANCE_PX,
   buildChamferedElbowPath,
   buildElbowPath,
   buildMiddleStraightPath,
+  cornerOf,
   isWithinStraightTolerance,
 } from './components/geometry/polyline';
 import { curvePathData, defaultControlPoints } from './components/geometry/curve';
@@ -103,6 +105,8 @@ export {
   defaultControlPoints,
   // The geometry of the lines, for who writes the SVG without the elements (mindplot's preview).
   CURVED_CHAMFER,
+  SLANT,
+  cornerOf,
   FONT_PT_TO_PX,
   wrapLine,
   arcPathData,

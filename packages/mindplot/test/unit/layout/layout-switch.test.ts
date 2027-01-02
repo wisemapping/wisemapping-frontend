@@ -18,10 +18,10 @@
 
 import { describe, expect, it } from '@jest/globals';
 import LayoutManager from '../../../src/components/layout/LayoutManager';
-import BalancedSorter from '../../../src/components/layout/BalancedSorter';
-import SymmetricSorter from '../../../src/components/layout/SymmetricSorter';
-import ListSorter from '../../../src/components/layout/ListSorter';
-import TreeSorter from '../../../src/components/layout/TreeSorter';
+import MindmapCentralSorter from '../../../src/components/layout/mindmap/CentralSorter';
+import MindmapTopicSorter from '../../../src/components/layout/mindmap/TopicSorter';
+import ListSorter from '../../../src/components/layout/list/Sorter';
+import TreeSorter from '../../../src/components/layout/tree/Sorter';
 
 const ROOT_SIZE = { width: 140, height: 90 };
 const SIZE = { width: 80, height: 30 };
@@ -32,7 +32,7 @@ describe('layout switch migration (BL5-82)', () => {
     const manager = new LayoutManager(0, ROOT_SIZE, 'tree');
     manager.setLayoutType('mindmap');
 
-    expect(manager.find(0).getSorter()).toBeInstanceOf(BalancedSorter);
+    expect(manager.find(0).getSorter()).toBeInstanceOf(MindmapCentralSorter);
 
     // Its first two children go to either side, as in a mind map, not under it.
     manager.addNode(1, SIZE, { x: 0, y: 0 }).connectNode(0, 1, 0);
@@ -48,8 +48,8 @@ describe('layout switch migration (BL5-82)', () => {
     manager.addNode(2, SIZE, { x: 0, y: 0 }).connectNode(1, 2, 0);
 
     manager.setLayoutType('mindmap');
-    expect(manager.find(1).getSorter()).toBeInstanceOf(SymmetricSorter);
-    expect(manager.find(2).getSorter()).toBeInstanceOf(SymmetricSorter);
+    expect(manager.find(1).getSorter()).toBeInstanceOf(MindmapTopicSorter);
+    expect(manager.find(2).getSorter()).toBeInstanceOf(MindmapTopicSorter);
 
     manager.setLayoutType('tree');
     [0, 1, 2].forEach((id) => expect(manager.find(id).getSorter()).toBeInstanceOf(TreeSorter));
@@ -60,7 +60,7 @@ describe('layout switch migration (BL5-82)', () => {
   it('gives a floating topic the sorter of a topic, as when it is created', () => {
     const manager = new LayoutManager(0, ROOT_SIZE, 'mindmap');
     manager.addNode(5, SIZE, { x: 400, y: 400 });
-    expect(manager.find(5).getSorter()).toBeInstanceOf(SymmetricSorter);
+    expect(manager.find(5).getSorter()).toBeInstanceOf(MindmapTopicSorter);
 
     manager.setLayoutType('tree');
     manager.addNode(6, SIZE, { x: 0, y: 0 }).connectNode(5, 6, 0);
@@ -68,8 +68,8 @@ describe('layout switch migration (BL5-82)', () => {
     manager.addNode(8, SIZE, { x: 0, y: 0 }).connectNode(5, 8, 2);
     manager.setLayoutType('mindmap');
 
-    expect(manager.find(0).getSorter()).toBeInstanceOf(BalancedSorter);
-    expect(manager.find(5).getSorter()).toBeInstanceOf(SymmetricSorter);
+    expect(manager.find(0).getSorter()).toBeInstanceOf(MindmapCentralSorter);
+    expect(manager.find(5).getSorter()).toBeInstanceOf(MindmapTopicSorter);
     expect([6, 7, 8].map((id) => manager.find(id).getOrder())).toEqual([0, 1, 2]);
     // All on one side of the floating topic, one under the other.
     const floating = manager.find(5).getPosition();
@@ -157,9 +157,9 @@ describe('switching to and from the list', () => {
     expect(manager.find(5).getPosition()).toEqual({ x: 400, y: 400 });
 
     manager.setLayoutType('mindmap');
-    expect(manager.find(0).getSorter()).toBeInstanceOf(BalancedSorter);
+    expect(manager.find(0).getSorter()).toBeInstanceOf(MindmapCentralSorter);
     [1, 2, 5, 11].forEach((id) =>
-      expect(manager.find(id).getSorter()).toBeInstanceOf(SymmetricSorter),
+      expect(manager.find(id).getSorter()).toBeInstanceOf(MindmapTopicSorter),
     );
   });
 });

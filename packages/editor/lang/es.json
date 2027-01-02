@@ -30,7 +30,7 @@
     "defaultMessage": "Da estilo a tus tópicos"
   },
   "editor-tour.layout.description": {
-    "defaultMessage": "Muestra tu mapa como mapa mental, árbol o lista. Puedes cambiarlo cuando quieras y tus tópicos se mantienen igual."
+    "defaultMessage": "Muestra tu mapa como mapa mental, árbol, lista, línea de tiempo o espina de pescado. Puedes cambiarlo cuando quieras y tus tópicos se mantienen igual."
   },
   "editor-tour.layout.title": {
     "defaultMessage": "Elige un diseño"
@@ -656,6 +656,12 @@
   "layout-selector.title": {
     "defaultMessage": "Elegir Diseño"
   },
+  "layout.fishbone.description": {
+    "defaultMessage": "Las causas en espinas que llevan al tema central. Ideal para encontrar qué hay detrás de un problema (diagrama de Ishikawa)."
+  },
+  "layout.fishbone.name": {
+    "defaultMessage": "Espina de pescado"
+  },
   "layout.list.description": {
     "defaultMessage": "Un tema por fila, con cada rama sangrada debajo de su tema. Ideal para notas, listas de tareas y ramas largas."
   },
@@ -667,6 +673,12 @@
   },
   "layout.mindmap.name": {
     "defaultMessage": "Mapa Mental"
+  },
+  "layout.timeline.description": {
+    "defaultMessage": "Los temas principales a lo largo de un eje, cada uno con su rama encima o debajo. Ideal para planes, hojas de ruta e historia."
+  },
+  "layout.timeline.name": {
+    "defaultMessage": "Línea de tiempo"
   },
   "layout.tree.description": {
     "defaultMessage": "Jerarquía vertical de arriba a abajo. Excelente para organigramas y estructuras jerárquicas."

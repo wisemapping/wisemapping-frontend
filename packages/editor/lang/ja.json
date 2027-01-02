@@ -93,7 +93,7 @@
     "defaultMessage": "トピックのスタイル"
   },
   "editor-tour.layout.description": {
-    "defaultMessage": "マップをマインドマップ、ツリー、リストのいずれかで表示できます。いつでも切り替えられ、トピックはそのまま残ります。"
+    "defaultMessage": "マップをマインドマップ、ツリー、リスト、タイムライン、フィッシュボーンのいずれかで表示できます。いつでも切り替えられ、トピックはそのまま残ります。"
   },
   "editor-tour.layout.title": {
     "defaultMessage": "レイアウトを選ぶ"
@@ -650,6 +650,12 @@
   "layout-selector.title": {
     "defaultMessage": "レイアウトを選択"
   },
+  "layout.fishbone.description": {
+    "defaultMessage": "中心トピックへつながる骨の上に原因を並べます。問題の背後にある要因を探すのに最適です（石川ダイアグラム）。"
+  },
+  "layout.fishbone.name": {
+    "defaultMessage": "フィッシュボーン"
+  },
   "layout.list.description": {
     "defaultMessage": "1 行に 1 トピック。各ブランチは親トピックの下にインデントされます。メモ、タスクリスト、長いブランチに最適です。"
   },
@@ -661,6 +667,12 @@
   },
   "layout.mindmap.name": {
     "defaultMessage": "マインドマップ"
+  },
+  "layout.timeline.description": {
+    "defaultMessage": "メイントピックが軸に沿って並び、各ブランチは軸の上か下に表示されます。計画、ロードマップ、歴史に最適です。"
+  },
+  "layout.timeline.name": {
+    "defaultMessage": "タイムライン"
   },
   "layout.tree.description": {
     "defaultMessage": "上から下に流れる垂直階層。組織図や階層構造に最適。"

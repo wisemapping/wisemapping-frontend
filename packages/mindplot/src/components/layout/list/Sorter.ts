@@ -15,21 +15,19 @@
  *   See the License for the specific language governing permissions and
  *   limitations under the License.
  */
-import type { SorterPrediction } from './ChildrenSorterStrategy';
-import ContiguousSorter from './ContiguousSorter';
-import { LIST_DROP_MARK_WIDTH, LIST_INDENT, LIST_ROW_PADDING } from './listGeometry';
-import type Node from './Node';
-import type PositionType from '../PositionType';
-import type RootedTreeSet from './RootedTreeSet';
+import type { SorterPrediction } from '../ChildrenSorterStrategy';
+import ContiguousSorter from '../ContiguousSorter';
+import { LIST_DROP_MARK_WIDTH, LIST_INDENT, LIST_ROW_PADDING } from './geometry';
+import type Node from '../Node';
+import type PositionType from '../../PositionType';
+import type RootedTreeSet from '../RootedTreeSet';
 
 /**
  * Lays the children of a topic out as the rows of an indented list: one under the other, below
  * their parent, all starting LIST_INDENT right of where it starts. A branch takes the rows of all
  * its open topics, so no two topics of a map ever share one.
  */
-class ListSorter extends ContiguousSorter {
-  protected readonly name = 'ListSorter';
-
+class Sorter extends ContiguousSorter {
   predict(
     treeSet: RootedTreeSet,
     parent: Node,
@@ -64,7 +62,7 @@ class ListSorter extends ContiguousSorter {
    * The centre of the mark of a child of `parent` that would go right after `previous` and its
    * branch, or first without one: in the gap between the two rows, where the child would start.
    */
-  private _dropMark(
+  protected _dropMark(
     treeSet: RootedTreeSet,
     parent: Node,
     previous: Node | undefined,
@@ -133,4 +131,4 @@ class ListSorter extends ContiguousSorter {
   }
 }
 
-export default ListSorter;
+export default Sorter;

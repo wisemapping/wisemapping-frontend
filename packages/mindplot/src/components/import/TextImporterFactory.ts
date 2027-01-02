@@ -21,6 +21,7 @@ import FreemindImporter from './FreemindImporter';
 import FreeplaneImporter from './FreeplaneImporter';
 import XMindImporter from './XMindImporter';
 import MindManagerImporter from './MindManagerImporter';
+import MarkdownImporter from './MarkdownImporter';
 import OPMLImporter from './OPMLImporter';
 import type Importer from './Importer';
 import { decodeUtf8 } from './support/Utf8Decoder';
@@ -46,6 +47,9 @@ export default class TextImporterFactory {
         return new MindManagerImporter(map);
       case 'opml':
         return new OPMLImporter(mapAsString);
+      case 'md':
+      case 'markdown':
+        return new MarkdownImporter(mapAsString);
       default:
         throw new Error(`Unsupported type ${type}`);
     }
