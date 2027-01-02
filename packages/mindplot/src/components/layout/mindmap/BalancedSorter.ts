@@ -15,14 +15,14 @@
  *   See the License for the specific language governing permissions and
  *   limitations under the License.
  */
-import { $assert } from '../util/assert';
-import type PositionType from '../PositionType';
-import AbstractBasicSorter from './AbstractBasicSorter';
-import type { SorterPrediction } from './ChildrenSorterStrategy';
+import { $assert } from '../../util/assert';
+import type PositionType from '../../PositionType';
+import AbstractBasicSorter from '../AbstractBasicSorter';
+import type { SorterPrediction } from '../ChildrenSorterStrategy';
 import { sideOfOrder, splitBySide } from './mindmapSides';
-import type Node from './Node';
-import type RootedTreeSet from './RootedTreeSet';
-import { sideOf } from '../util/side';
+import type Node from '../Node';
+import type RootedTreeSet from '../RootedTreeSet';
+import { sideOf } from '../../util/side';
 
 class BalancedSorter extends AbstractBasicSorter {
   private static INTERNODE_VERTICAL_PADDING = 5;

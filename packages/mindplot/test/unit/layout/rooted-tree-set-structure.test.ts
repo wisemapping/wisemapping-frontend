@@ -18,7 +18,7 @@
 import Node from '../../../src/components/layout/Node';
 import type { RaphaelPaper } from '../../../src/components/layout/RootedTreeSet';
 import RootedTreeSet from '../../../src/components/layout/RootedTreeSet';
-import SymmetricSorter from '../../../src/components/layout/SymmetricSorter';
+import SymmetricSorter from '../../../src/components/layout/mindmap/SymmetricSorter';
 
 const SIZE = { width: 80, height: 20 };
 const sorter = new SymmetricSorter();

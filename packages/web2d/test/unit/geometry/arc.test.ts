@@ -42,6 +42,17 @@ describe('geometry/arc arcControlPoints', () => {
     ]);
   });
 
+  it('axis and slanted: bend at the corner of their elbow', () => {
+    expect(arcControlPoints(O, { x: 80, y: 60 }, 'axis')).toEqual([
+      { x: 80, y: 0 },
+      { x: 80, y: 0 },
+    ]);
+    expect(arcControlPoints(O, { x: -100, y: 60 }, 'slanted')).toEqual([
+      { x: -70, y: 0 },
+      { x: -70, y: 0 },
+    ]);
+  });
+
   it.each(['horizontal', 'vertical'] as const)('handles negative directions (%s)', (o) => {
     const [c1, c2] = arcControlPoints({ x: 10, y: 10 }, { x: -70, y: -150 }, o);
     if (o === 'horizontal') {
@@ -57,7 +68,7 @@ describe('geometry/arc arcControlPoints', () => {
     }
   });
 
-  it.each(['horizontal', 'vertical', 'indented'] as const)(
+  it.each(['horizontal', 'vertical', 'indented', 'axis', 'slanted'] as const)(
     'collapses onto the ends for a zero-length arc (%s)',
     (o) => {
       const p = { x: 4, y: 5 };

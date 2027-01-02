@@ -17,7 +17,7 @@
  */
 
 import LayoutManager from '../../../src/components/layout/LayoutManager';
-import BalancedSorter from '../../../src/components/layout/BalancedSorter';
+import BalancedSorter from '../../../src/components/layout/mindmap/BalancedSorter';
 import Node from '../../../src/components/layout/Node';
 import RootedTreeSet from '../../../src/components/layout/RootedTreeSet';
 

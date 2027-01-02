@@ -18,11 +18,13 @@
 import { describe, expect, it } from '@jest/globals';
 import { LAYOUT_ORIENTATION, type LayoutType } from '../../../../src/components/layout/LayoutType';
 import LayoutManager from '../../../../src/components/layout/LayoutManager';
-import { LIST_INDENT } from '../../../../src/components/layout/listGeometry';
+import { LIST_INDENT } from '../../../../src/components/layout/list/listGeometry';
 import layoutStrategyOf from '../../../../src/components/layout/strategy/layoutStrategyOf';
-import ListStrategy from '../../../../src/components/layout/strategy/ListStrategy';
-import MindmapStrategy from '../../../../src/components/layout/strategy/MindmapStrategy';
-import TreeStrategy from '../../../../src/components/layout/strategy/TreeStrategy';
+import ListStrategy from '../../../../src/components/layout/list/ListStrategy';
+import MindmapStrategy from '../../../../src/components/layout/mindmap/MindmapStrategy';
+import FishboneStrategy from '../../../../src/components/layout/fishbone/FishboneStrategy';
+import TimelineStrategy from '../../../../src/components/layout/timeline/TimelineStrategy';
+import TreeStrategy from '../../../../src/components/layout/tree/TreeStrategy';
 import type { TopicShapeType } from '../../../../src/components/model/INodeModel';
 import type Topic from '../../../../src/components/Topic';
 import TopicConfig from '../../../../src/components/TopicConfig';
@@ -54,11 +56,15 @@ const topic = ({
     get2DElement: () => ({ getPosition: () => ({ x: x - width / 2, y: y - height / 2 }) }),
   }) as unknown as Topic;
 
+const ORIGIN = { x: 0, y: 0 };
+
 describe('layoutStrategyOf', () => {
   it.each([
     ['mindmap', MindmapStrategy],
     ['tree', TreeStrategy],
     ['list', ListStrategy],
+    ['timeline', TimelineStrategy],
+    ['fishbone', FishboneStrategy],
   ] as const)('gives the strategy of the %s layout', (layout, strategy) => {
     const { getOrientation } = { getOrientation: () => LAYOUT_ORIENTATION[layout] };
     expect(layoutStrategyOf(getOrientation())).toBeInstanceOf(strategy);
@@ -79,18 +85,18 @@ describe('ListStrategy lines', () => {
 
   it.each([true, false])('leave from the bottom, near the left end (central: %s)', (central) => {
     const parent = topic({ x: 200, y: 50, width: 100, height: 40, central });
-    expect(strategy.parentConnectionPoint(parent)).toEqual({ x: 150 + SPINE, y: 70 });
+    expect(strategy.parentConnectionPoint(parent, ORIGIN)).toEqual({ x: 150 + SPINE, y: 70 });
   });
 
   it('leave from the middle of a topic too narrow for that', () => {
     const parent = topic({ width: 24 });
-    expect(strategy.parentConnectionPoint(parent).x).toBe(0);
+    expect(strategy.parentConnectionPoint(parent, ORIGIN).x).toBe(0);
   });
 
   it.each(['rectangle', 'rounded rectangle', 'elipse', 'none'] as TopicShapeType[])(
     'reach the left side of a child of shape %s, at half its height',
     (shape) => {
-      const { x, y } = strategy.childConnectionPoint(topic({ x: 90, y: 100, shape }));
+      const { x, y } = strategy.childConnectionPoint(topic({ x: 90, y: 100, shape }), ORIGIN);
       // A bit inside, so that no gap shows between the line and the border.
       expect(x).toBeGreaterThanOrEqual(40);
       expect(x).toBeLessThan(45);
@@ -99,23 +105,23 @@ describe('ListStrategy lines', () => {
   );
 
   it('run into the underline of a child that has one', () => {
-    const { x, y } = strategy.childConnectionPoint(topic({ x: 90, y: 100, shape: 'line' }));
+    const { x, y } = strategy.childConnectionPoint(topic({ x: 90, y: 100, shape: 'line' }), ORIGIN);
     expect(x).toBeCloseTo(40, 0);
     expect(y).toBe(120);
   });
 
   it('reach the left side also of a child left of the centre of the map', () => {
-    expect(strategy.childConnectionPoint(topic({ x: -300 })).x).toBeLessThan(-300);
+    expect(strategy.childConnectionPoint(topic({ x: -300 }), ORIGIN).x).toBeLessThan(-300);
   });
 
   it('bend with both control points at the corner, or short of it when organic', () => {
     const from = { x: 10, y: 20 };
     const to = { x: 30, y: 120 };
-    expect(strategy.curveControlPoints(from, to, false)).toEqual([
+    expect(strategy.curveControlPoints(from, to, false, topic())).toEqual([
       { x: 0, y: 100 },
       { x: -20, y: 0 },
     ]);
-    const [src, dest] = strategy.curveControlPoints(from, to, true);
+    const [src, dest] = strategy.curveControlPoints(from, to, true, topic());
     expect(src.x).toBe(0);
     expect(src.y).toBeLessThan(100);
     expect(dest.x).toBeGreaterThan(-20);
@@ -135,7 +141,7 @@ describe('ListStrategy lines', () => {
   it.each([24, 100, 300])('put the collapse connector on them (%i wide)', (width) => {
     const parent = topic({ width, height: 40 });
     const { x, y } = strategy.collapseConnectorPosition(parent);
-    const line = strategy.parentConnectionPoint(parent);
+    const line = strategy.parentConnectionPoint(parent, ORIGIN);
     // The connector is placed from the corner of the topic, the line on the map.
     expect(x + TopicConfig.CONNECTOR_WIDTH / 2).toBe(line.x + width / 2);
     expect(y).toBe(line.y + 20);
@@ -172,7 +178,11 @@ describe('ListStrategy drag', () => {
   });
 
   it('joins the pivot by its left side', () => {
-    const { x, y } = strategy.pivotConnectionPoint({ x: 100, y: 50 }, { width: 50, height: 6 });
+    const { x, y } = strategy.pivotConnectionPoint(
+      { x: 100, y: 50 },
+      { width: 50, height: 6 },
+      topic(),
+    );
     expect(x).toBeCloseTo(75, -1);
     expect(y).toBe(50);
   });
@@ -183,6 +193,8 @@ describe('The buttons that add a topic', () => {
     ['mindmap', { child: 'side', childOnParents: false, twoSided: true }],
     ['tree', { child: 'bottom', childOnParents: false, twoSided: true }],
     ['list', { child: 'side', childOnParents: true, twoSided: false }],
+    ['timeline', { child: 'side', childOnParents: true, twoSided: false }],
+    ['fishbone', { child: 'side', childOnParents: true, twoSided: false }],
   ] as const)('of a %s', (layout, expected) => {
     expect(layoutStrategyOf(LAYOUT_ORIENTATION[layout]).addButtons).toEqual(expected);
   });

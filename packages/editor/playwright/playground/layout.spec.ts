@@ -27,11 +27,14 @@ import { expect, test, type DesignerHost, type MapEditor } from '../fixtures';
  */
 
 const dialog = (page: Page) => page.getByRole('dialog', { name: 'Choose Layout' });
-const option = (page: Page, name: 'Mindmap' | 'Tree' | 'List') =>
+const option = (page: Page, name: 'Mindmap' | 'Tree' | 'List' | 'Timeline' | 'Fishbone') =>
   dialog(page).getByRole('button', { name: new RegExp(`^${name}`) });
 
 /** Picks `name` in the layout dialog and accepts it. */
-const changeLayout = async (page: Page, name: 'Mindmap' | 'Tree' | 'List') => {
+const changeLayout = async (
+  page: Page,
+  name: 'Mindmap' | 'Tree' | 'List' | 'Timeline' | 'Fishbone',
+) => {
   await page.getByRole('button', { name: 'Change Layout' }).click();
   await option(page, name).click();
   await dialog(page).getByRole('button', { name: 'Accept' }).click();
@@ -87,6 +90,8 @@ test.describe('Layout', () => {
     await expect(option(page, 'Mindmap')).toHaveAttribute('aria-pressed', 'true');
     await expect(option(page, 'Tree')).toHaveAttribute('aria-pressed', 'false');
     await expect(option(page, 'List')).toHaveAttribute('aria-pressed', 'false');
+    await expect(option(page, 'Timeline')).toHaveAttribute('aria-pressed', 'false');
+    await expect(option(page, 'Fishbone')).toHaveAttribute('aria-pressed', 'false');
     await mapEditor.expectScreenshot('layout-dialog');
   });
 

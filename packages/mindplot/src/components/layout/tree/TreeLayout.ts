@@ -15,25 +15,23 @@
  *   See the License for the specific language governing permissions and
  *   limitations under the License.
  */
-import type PositionType from '../PositionType';
-import type SizeType from '../SizeType';
-import type Node from './Node';
+import type ChildrenSorterStrategy from '../ChildrenSorterStrategy';
+import ContiguousLayout from '../ContiguousLayout';
+import { sameSorter } from '../LayoutSorters';
+import type Node from '../Node';
+import TreeSorter from './TreeSorter';
+import TreeStrategy from './TreeStrategy';
 
-/**
- * How the layout manager lays out the nodes of its trees. There is one per LayoutType; its
- * orientation, which names the strategy of the canvas, is in LAYOUT_ORIENTATION.
- */
-interface NodeLayout {
-  createNode(id: number, size: SizeType, position: PositionType, type: string): Node;
+/** The tree: every topic is over its children, which sit side by side. */
+class TreeLayout extends ContiguousLayout {
+  protected readonly sorters = sameSorter(new TreeSorter());
 
-  connectNode(parentId: number, childId: number, order: number): void;
+  readonly strategy = new TreeStrategy();
 
-  disconnectNode(nodeId: number): void;
-
-  layout(): void;
-
-  /** Takes over the nodes of another layout: gives them its sorters, and orders these accept. */
-  migrateFromLayout(centralId: number): void;
+  /** The same one, also from a mind map: it does not read one side after the other. */
+  protected override orderFrom(_previousSorter: ChildrenSorterStrategy, children: Node[]): Node[] {
+    return TreeLayout.byOrder(children);
+  }
 }
 
-export default NodeLayout;
+export default TreeLayout;

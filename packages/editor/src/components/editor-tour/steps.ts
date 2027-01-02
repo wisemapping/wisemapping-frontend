@@ -93,7 +93,7 @@ export const buildEditorTourSteps = (designer: Designer, intl: IntlShape): TourS
     description: intl.formatMessage({
       id: 'editor-tour.layout.description',
       defaultMessage:
-        'Show your map as a mind map, a tree or a list. You can switch at any time, and your topics stay as they are.',
+        'Show your map as a mind map, a tree, a list, a timeline or a fishbone. You can switch at any time, and your topics stay as they are.',
     }),
   },
   {

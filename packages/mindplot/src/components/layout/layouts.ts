@@ -15,17 +15,21 @@
  *   See the License for the specific language governing permissions and
  *   limitations under the License.
  */
-import type RootedTreeSet from './RootedTreeSet';
-import TreeSorter from './TreeSorter';
-import SingleSorterLayout from './SingleSorterLayout';
+import type AbstractLayout from './AbstractLayout';
+import FishboneLayout from './fishbone/FishboneLayout';
+import type { LayoutType } from './LayoutType';
+import ListLayout from './list/ListLayout';
+import MindmapLayout from './mindmap/MindmapLayout';
+import TimelineLayout from './timeline/TimelineLayout';
+import TreeLayout from './tree/TreeLayout';
 
-/** The tree: every topic is over its children, which sit side by side. */
-class TreeLayout extends SingleSorterLayout {
-  constructor(treeSet: RootedTreeSet) {
-    super(treeSet, TreeLayout.TREE_SORTER);
-  }
+/** Every layout, keyed by its type, so the compiler reports a type without its layout. */
+const LAYOUTS: Readonly<Record<LayoutType, AbstractLayout>> = {
+  mindmap: new MindmapLayout(),
+  tree: new TreeLayout(),
+  list: new ListLayout(),
+  timeline: new TimelineLayout(),
+  fishbone: new FishboneLayout(),
+};
 
-  static TREE_SORTER = new TreeSorter();
-}
-
-export default TreeLayout;
+export default LAYOUTS;

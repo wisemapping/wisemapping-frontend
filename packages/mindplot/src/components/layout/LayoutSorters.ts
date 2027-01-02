@@ -16,26 +16,22 @@
  *   limitations under the License.
  */
 import type ChildrenSorterStrategy from './ChildrenSorterStrategy';
-import ListSorter from './ListSorter';
-import type Node from './Node';
-import type RootedTreeSet from './RootedTreeSet';
-import SingleSorterLayout from './SingleSorterLayout';
 
-/** The list: a topic per row, each branch indented under its parent. */
-class ListLayout extends SingleSorterLayout {
-  constructor(treeSet: RootedTreeSet) {
-    super(treeSet, ListLayout.LIST_SORTER);
-  }
+/**
+ * The sorters of a layout, which are what it is made of: a layout can not be defined without them
+ * (see AbstractLayout), and only it gives them to its topics, always the two together.
+ */
+type LayoutSorters<Sorter extends ChildrenSorterStrategy = ChildrenSorterStrategy> = {
+  /** Places the main topics around the central one. */
+  readonly central: Sorter;
 
-  /**
-   * A mind map alternates the sides as topics are added, so by order they would come out shuffled:
-   * the list takes one side after the other. Back in a mind map, its first half is the right side.
-   */
-  protected override orderFrom(previousSorter: ChildrenSorterStrategy, children: Node[]): Node[] {
-    return previousSorter.inReadingOrder(children);
-  }
+  /** Places the children of every other topic, the floating ones included. */
+  readonly topic: Sorter;
+};
 
-  static LIST_SORTER = new ListSorter();
-}
+/** The sorters of a layout that treats the central topic as any other. */
+export const sameSorter = <Sorter extends ChildrenSorterStrategy>(
+  sorter: Sorter,
+): LayoutSorters<Sorter> => ({ central: sorter, topic: sorter });
 
-export default ListLayout;
+export default LayoutSorters;

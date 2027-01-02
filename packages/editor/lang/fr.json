@@ -30,7 +30,7 @@
     "defaultMessage": "Mettez en forme vos nœuds"
   },
   "editor-tour.layout.description": {
-    "defaultMessage": "Affichez votre carte sous forme de carte mentale, d’arbre ou de liste. Vous pouvez en changer à tout moment, vos nœuds restent tels quels."
+    "defaultMessage": "Affichez votre carte sous forme de carte mentale, d’arbre, de liste, de chronologie ou d’arête de poisson. Vous pouvez en changer à tout moment, vos nœuds restent tels quels."
   },
   "editor-tour.layout.title": {
     "defaultMessage": "Choisissez une disposition"
@@ -650,6 +650,12 @@
   "layout-selector.title": {
     "defaultMessage": "Choisir la disposition"
   },
+  "layout.fishbone.description": {
+    "defaultMessage": "Les causes sur des arêtes qui mènent au sujet central. Idéal pour trouver ce qui se cache derrière un problème (diagramme d’Ishikawa)."
+  },
+  "layout.fishbone.name": {
+    "defaultMessage": "Arête de poisson"
+  },
   "layout.list.description": {
     "defaultMessage": "Un sujet par ligne, chaque branche en retrait sous son sujet. Idéal pour les notes, les listes de tâches et les longues branches."
   },
@@ -661,6 +667,12 @@
   },
   "layout.mindmap.name": {
     "defaultMessage": "Carte mentale"
+  },
+  "layout.timeline.description": {
+    "defaultMessage": "Les sujets principaux le long d’un axe, chacun avec sa branche au-dessus ou en dessous. Idéal pour les plans, les feuilles de route et l’histoire."
+  },
+  "layout.timeline.name": {
+    "defaultMessage": "Chronologie"
   },
   "layout.tree.description": {
     "defaultMessage": "Hiérarchie verticale de haut en bas. Excellente pour les organigrammes et les structures hiérarchiques."

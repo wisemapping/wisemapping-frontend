@@ -75,6 +75,39 @@ const ListLayoutIcon = () => (
   </SvgIcon>
 );
 
+// An axis with topics over and under it.
+const TimelineLayoutIcon = () => (
+  <SvgIcon viewBox="0 0 48 48">
+    <rect x="2" y="19" width="10" height="10" rx="2" fill="currentColor" />
+    <path
+      d="M12 24H46M19 24V14M30 24V34M41 24V14"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="3"
+    />
+    <rect x="14" y="5" width="14" height="9" rx="2" fill="currentColor" />
+    <rect x="25" y="34" width="14" height="9" rx="2" fill="currentColor" />
+    <rect x="34" y="5" width="13" height="9" rx="2" fill="currentColor" />
+  </SvgIcon>
+);
+
+// The head on the right, and slanted bones on both sides of the spine.
+const FishboneLayoutIcon = () => (
+  <SvgIcon viewBox="0 0 48 48">
+    <rect x="35" y="18" width="12" height="12" rx="2" fill="currentColor" />
+    <path
+      d="M4 24H35M31 24L23 8M31 24L23 40M17 24L9 8M17 24L9 40"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="3"
+    />
+    <rect x="16" y="3" width="12" height="7" rx="2" fill="currentColor" />
+    <rect x="2" y="3" width="12" height="7" rx="2" fill="currentColor" />
+    <rect x="16" y="38" width="12" height="7" rx="2" fill="currentColor" />
+    <rect x="2" y="38" width="12" height="7" rx="2" fill="currentColor" />
+  </SvgIcon>
+);
+
 type LayoutSelectorProps = {
   closeModal: () => void;
   layoutModel: NodeProperty<LayoutType>;
@@ -114,6 +147,24 @@ const LayoutSelector = ({ closeModal, layoutModel }: LayoutSelectorProps): React
           'One topic per row, each branch indented under its topic. Best for notes, task lists and long branches.',
       }),
       icon: <ListLayoutIcon />,
+    },
+    timeline: {
+      name: intl.formatMessage({ id: 'layout.timeline.name', defaultMessage: 'Timeline' }),
+      description: intl.formatMessage({
+        id: 'layout.timeline.description',
+        defaultMessage:
+          'The main topics along an axis, each with its branch over or under it. Best for plans, roadmaps and history.',
+      }),
+      icon: <TimelineLayoutIcon />,
+    },
+    fishbone: {
+      name: intl.formatMessage({ id: 'layout.fishbone.name', defaultMessage: 'Fishbone' }),
+      description: intl.formatMessage({
+        id: 'layout.fishbone.description',
+        defaultMessage:
+          'The causes on bones that lead to the central topic. Best for finding what is behind a problem (Ishikawa diagram).',
+      }),
+      icon: <FishboneLayoutIcon />,
     },
   };
   const layouts = (Object.keys(options) as LayoutType[]).map((id) => ({ id, ...options[id] }));

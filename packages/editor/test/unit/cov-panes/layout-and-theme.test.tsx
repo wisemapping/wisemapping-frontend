@@ -39,6 +39,8 @@ describe('LayoutSelector', () => {
   it.each([
     ['Tree', 'tree'],
     ['List', 'list'],
+    ['Timeline', 'timeline'],
+    ['Fishbone', 'fishbone'],
   ])('%s: changes the layout when it is accepted, and closes', (name, layout) => {
     const layoutModel = property<LayoutType>('mindmap');
     const closeModal = jest.fn();

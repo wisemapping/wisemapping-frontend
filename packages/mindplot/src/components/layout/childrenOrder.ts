@@ -18,7 +18,7 @@
 import type Mindmap from '../model/Mindmap';
 import type NodeModel from '../model/NodeModel';
 import type { LayoutType } from './LayoutType';
-import { splitBySide } from './mindmapSides';
+import { splitBySide } from './mindmap/mindmapSides';
 
 /*
  * The orders of the topics in the data of a map, as the sorters of the layouts keep them for those
@@ -95,7 +95,7 @@ export const changeLayoutOf = (mindmap: Mindmap, layout: LayoutType): void => {
     );
     return;
   }
-  // A list reads one side and then the other.
-  const reads = layout === 'list' && previous === 'mindmap' ? splitBySide(sorted).flat() : sorted;
+  // All but the tree read one side and then the other.
+  const reads = layout !== 'tree' && previous === 'mindmap' ? splitBySide(sorted).flat() : sorted;
   reads.forEach((child, index) => child.setOrder(index));
 };

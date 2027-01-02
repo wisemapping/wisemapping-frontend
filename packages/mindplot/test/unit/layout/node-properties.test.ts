@@ -16,7 +16,7 @@
  *   limitations under the License.
  */
 import Node from '../../../src/components/layout/Node';
-import SymmetricSorter from '../../../src/components/layout/SymmetricSorter';
+import SymmetricSorter from '../../../src/components/layout/mindmap/SymmetricSorter';
 
 // BL5-185: the properties of a layout node are typed by key. What each one stores and when it
 // counts as changed, which the layout passes rely on, is pinned here.

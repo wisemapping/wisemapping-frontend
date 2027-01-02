@@ -18,10 +18,10 @@
 
 import { describe, expect, it } from '@jest/globals';
 import LayoutManager from '../../../src/components/layout/LayoutManager';
-import BalancedSorter from '../../../src/components/layout/BalancedSorter';
-import SymmetricSorter from '../../../src/components/layout/SymmetricSorter';
-import ListSorter from '../../../src/components/layout/ListSorter';
-import TreeSorter from '../../../src/components/layout/TreeSorter';
+import BalancedSorter from '../../../src/components/layout/mindmap/BalancedSorter';
+import SymmetricSorter from '../../../src/components/layout/mindmap/SymmetricSorter';
+import ListSorter from '../../../src/components/layout/list/ListSorter';
+import TreeSorter from '../../../src/components/layout/tree/TreeSorter';
 
 const ROOT_SIZE = { width: 140, height: 90 };
 const SIZE = { width: 80, height: 30 };

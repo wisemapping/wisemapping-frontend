@@ -294,7 +294,7 @@
     "defaultMessage": "Style and enrich topics"
   },
   "editor-tour.layout.description": {
-    "defaultMessage": "Show your map as a mind map, a tree or a list. You can switch at any time, and your topics stay as they are."
+    "defaultMessage": "Show your map as a mind map, a tree, a list, a timeline or a fishbone. You can switch at any time, and your topics stay as they are."
   },
   "editor-tour.layout.title": {
     "defaultMessage": "Choose a layout"
@@ -473,6 +473,12 @@
   "layout-selector.title": {
     "defaultMessage": "Choose Layout"
   },
+  "layout.fishbone.description": {
+    "defaultMessage": "The causes on bones that lead to the central topic. Best for finding what is behind a problem (Ishikawa diagram)."
+  },
+  "layout.fishbone.name": {
+    "defaultMessage": "Fishbone"
+  },
   "layout.list.description": {
     "defaultMessage": "One topic per row, each branch indented under its topic. Best for notes, task lists and long branches."
   },
@@ -484,6 +490,12 @@
   },
   "layout.mindmap.name": {
     "defaultMessage": "Mindmap"
+  },
+  "layout.timeline.description": {
+    "defaultMessage": "The main topics along an axis, each with its branch over or under it. Best for plans, roadmaps and history."
+  },
+  "layout.timeline.name": {
+    "defaultMessage": "Timeline"
   },
   "layout.tree.description": {
     "defaultMessage": "Vertical hierarchy flowing top-to-bottom. Great for organizational charts and hierarchical structures."

@@ -19,7 +19,7 @@
 import { describe, expect, it } from '@jest/globals';
 import Node from '../../../src/components/layout/Node';
 import RootedTreeSet from '../../../src/components/layout/RootedTreeSet';
-import SymmetricSorter from '../../../src/components/layout/SymmetricSorter';
+import SymmetricSorter from '../../../src/components/layout/mindmap/SymmetricSorter';
 import type PositionType from '../../../src/components/PositionType';
 
 const SIZE = { width: 80, height: 20 };

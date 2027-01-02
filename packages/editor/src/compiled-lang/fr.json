@@ -670,7 +670,7 @@
   "editor-tour.layout.description": [
     {
       "type": 0,
-      "value": "Affichez votre carte sous forme de carte mentale, d’arbre ou de liste. Vous pouvez en changer à tout moment, vos nœuds restent tels quels."
+      "value": "Affichez votre carte sous forme de carte mentale, d’arbre, de liste, de chronologie ou d’arête de poisson. Vous pouvez en changer à tout moment, vos nœuds restent tels quels."
     }
   ],
   "editor-tour.layout.title": [
@@ -1051,6 +1051,18 @@
       "value": "Choisir la disposition"
     }
   ],
+  "layout.fishbone.description": [
+    {
+      "type": 0,
+      "value": "Les causes sur des arêtes qui mènent au sujet central. Idéal pour trouver ce qui se cache derrière un problème (diagramme d’Ishikawa)."
+    }
+  ],
+  "layout.fishbone.name": [
+    {
+      "type": 0,
+      "value": "Arête de poisson"
+    }
+  ],
   "layout.list.description": [
     {
       "type": 0,
@@ -1073,6 +1085,18 @@
     {
       "type": 0,
       "value": "Carte mentale"
+    }
+  ],
+  "layout.timeline.description": [
+    {
+      "type": 0,
+      "value": "Les sujets principaux le long d’un axe, chacun avec sa branche au-dessus ou en dessous. Idéal pour les plans, les feuilles de route et l’histoire."
+    }
+  ],
+  "layout.timeline.name": [
+    {
+      "type": 0,
+      "value": "Chronologie"
     }
   ],
   "layout.tree.description": [

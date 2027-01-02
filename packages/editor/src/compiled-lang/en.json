@@ -670,7 +670,7 @@
   "editor-tour.layout.description": [
     {
       "type": 0,
-      "value": "Show your map as a mind map, a tree or a list. You can switch at any time, and your topics stay as they are."
+      "value": "Show your map as a mind map, a tree, a list, a timeline or a fishbone. You can switch at any time, and your topics stay as they are."
     }
   ],
   "editor-tour.layout.title": [
@@ -1051,6 +1051,18 @@
       "value": "Choose Layout"
     }
   ],
+  "layout.fishbone.description": [
+    {
+      "type": 0,
+      "value": "The causes on bones that lead to the central topic. Best for finding what is behind a problem (Ishikawa diagram)."
+    }
+  ],
+  "layout.fishbone.name": [
+    {
+      "type": 0,
+      "value": "Fishbone"
+    }
+  ],
   "layout.list.description": [
     {
       "type": 0,
@@ -1073,6 +1085,18 @@
     {
       "type": 0,
       "value": "Mindmap"
+    }
+  ],
+  "layout.timeline.description": [
+    {
+      "type": 0,
+      "value": "The main topics along an axis, each with its branch over or under it. Best for plans, roadmaps and history."
+    }
+  ],
+  "layout.timeline.name": [
+    {
+      "type": 0,
+      "value": "Timeline"
     }
   ],
   "layout.tree.description": [

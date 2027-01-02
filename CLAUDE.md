@@ -62,12 +62,15 @@ Every package (and its Playwright and Storybook type checks) extends `tsconfig.s
 
 ## Map layouts (mindplot)
 
-A layout (`mindmap`, `tree`, `list`) is two strategies in `packages/mindplot/src/components/layout/`, and nothing outside them asks which layout a map has, the editor included:
+A layout (`mindmap`, `tree`, `list`, `timeline`, `fishbone`) is one class that extends `AbstractLayout`, in a folder with its name in `packages/mindplot/src/components/layout/`, with all its own code. Nothing outside asks which layout a map has, the editor included. `AbstractLayout` does not compile until the layout has all of its layers:
 
-- **Where the topics go**: a `NodeLayout` with its sorters (`ListLayout` + `ListSorter`), registered in `LayoutManager`.
-- **What the canvas asks of it**: a `LayoutStrategy` (`strategy/ListStrategy.ts`), registered in `strategy/layoutStrategyOf.ts`: where the lines join the topics and how they bend, the collapse button, the drop search and the drag shadow, the arrow keys, the add buttons, and the sides the children read in (`childrenBySide`: a topic moves up and down within its side, and the outline reads one side after the other). Only `layout/mindmapSides.ts` knows that the parity of a main topic's order is its side.
+- **`sorters`**: where the topics go: always the two together, the one of the central topic and the one of the rest (`LayoutSorters`).
+- **`strategy`**: what the canvas asks of it, a `LayoutStrategy`: where the lines join the topics, which line is drawn and how it bends, the collapse button, the drop search and the drag shadow, the arrow keys, the add buttons, and the sides the children read in (`childrenBySide`: a topic moves up and down within its side, and the outline reads one side after the other). Only `mindmap/mindmapSides.ts` knows that the parity of a main topic's order is its side.
+- **`renumber`** and **`layout`**: the orders of a map that comes from another layout, and the pass that places the topics. `ContiguousLayout` has both for the layouts whose main topics are a single sequence: all but the mind map.
 
-Both registries are `Record`s keyed by the layout type or orientation, so a layout missing from one does not compile. Something new that differs by layout is a member of the strategy, not an `if` on the layout in `Topic`, `TopicConnection` or `DragTopic`. A new layout also needs its orientation in web2d (`types.ts`, the line geometry), its option in the editor's layout selector, and its value in the backend's `mindmap.xsd`.
+The timeline and the fishbone share `layout/spine/`: main topics in turns over and under a line that comes out of the central one, each with its branch as a list. What several layouts use is in `layout/` and `layout/strategy/`.
+
+`LAYOUTS` (`layout/layouts.ts`) is a `Record` keyed by the layout type, as `LAYOUT_ORIENTATION` is, so a type without its layout does not compile. Something new that differs by layout is a member of the strategy, not an `if` on the layout in `Topic`, `TopicConnection` or `DragTopic`. A new layout also needs the lines it bends in another way in web2d (`types.ts`, the line geometry), its option in the editor's layout selector, and its value in the API: `mindmap.xsd`, `MapLayout` and `MindmapReader`, released first.
 
 ## The preview of a map (mindplot)
 

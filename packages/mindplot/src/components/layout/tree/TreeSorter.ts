@@ -15,11 +15,11 @@
  *   See the License for the specific language governing permissions and
  *   limitations under the License.
  */
-import ContiguousSorter from './ContiguousSorter';
-import type { SorterPrediction } from './ChildrenSorterStrategy';
-import type RootedTreeSet from './RootedTreeSet';
-import type Node from './Node';
-import type PositionType from '../PositionType';
+import ContiguousSorter from '../ContiguousSorter';
+import type { SorterPrediction } from '../ChildrenSorterStrategy';
+import type RootedTreeSet from '../RootedTreeSet';
+import type Node from '../Node';
+import type PositionType from '../../PositionType';
 
 class TreeSorter extends ContiguousSorter {
   protected readonly name = 'TreeSorter';

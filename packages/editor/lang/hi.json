@@ -93,7 +93,7 @@
     "defaultMessage": "विषयों को सजाएँ"
   },
   "editor-tour.layout.description": {
-    "defaultMessage": "अपने मैप को माइंडमैप, पेड़ या सूची के रूप में दिखाएँ। आप इसे कभी भी बदल सकते हैं, और आपके विषय वैसे ही रहते हैं।"
+    "defaultMessage": "अपने मैप को माइंडमैप, पेड़, सूची, समयरेखा या फ़िशबोन के रूप में दिखाएँ। आप इसे कभी भी बदल सकते हैं, और आपके विषय वैसे ही रहते हैं।"
   },
   "editor-tour.layout.title": {
     "defaultMessage": "लेआउट चुनें"
@@ -650,6 +650,12 @@
   "layout-selector.title": {
     "defaultMessage": "लेआउट चुनें"
   },
+  "layout.fishbone.description": {
+    "defaultMessage": "कारण उन हड्डियों पर जो केंद्रीय विषय तक जाती हैं। किसी समस्या के पीछे के कारण खोजने के लिए सबसे अच्छा (इशिकावा आरेख)।"
+  },
+  "layout.fishbone.name": {
+    "defaultMessage": "फ़िशबोन"
+  },
   "layout.list.description": {
     "defaultMessage": "हर पंक्ति में एक विषय, और हर शाखा अपने विषय के नीचे इंडेंट की हुई। नोट्स, कार्य सूचियों और लंबी शाखाओं के लिए सबसे अच्छा।"
   },
@@ -661,6 +667,12 @@
   },
   "layout.mindmap.name": {
     "defaultMessage": "माइंडमैप"
+  },
+  "layout.timeline.description": {
+    "defaultMessage": "मुख्य विषय एक अक्ष के साथ, हर एक की शाखा उसके ऊपर या नीचे। योजनाओं, रोडमैप और इतिहास के लिए सबसे अच्छा।"
+  },
+  "layout.timeline.name": {
+    "defaultMessage": "समयरेखा"
   },
   "layout.tree.description": {
     "defaultMessage": "ऊपर से नीचे की ओर ऊर्ध्वाधर पदानुक्रम। संगठनात्मक चार्ट और पदानुक्रमिक संरचनाओं के लिए उत्कृष्ट।"

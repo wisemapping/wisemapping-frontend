@@ -15,50 +15,53 @@
  *   See the License for the specific language governing permissions and
  *   limitations under the License.
  */
-import { $assert } from '../util/assert';
-import { getOrThrow } from '../util/getOrThrow';
-import Node from './Node';
+import { getOrThrow } from '../../util/getOrThrow';
+import type Node from '../Node';
 import SymmetricSorter from './SymmetricSorter';
 import BalancedSorter from './BalancedSorter';
-import type SizeType from '../SizeType';
-import type PositionType from '../PositionType';
-import type ChildrenSorterStrategy from './ChildrenSorterStrategy';
-import AbstractBasicSorter from './AbstractBasicSorter';
-import LayoutPass from './LayoutPass';
-import AbstractLayout from './AbstractLayout';
+import type ChildrenSorterStrategy from '../ChildrenSorterStrategy';
+import AbstractBasicSorter from '../AbstractBasicSorter';
+import LayoutPass from '../LayoutPass';
+import AbstractLayout from '../AbstractLayout';
+import type RootedTreeSet from '../RootedTreeSet';
+import MindmapStrategy from './MindmapStrategy';
 
 /** The mind map: the central topic's children on both sides of it, the branches growing sideways. */
-class OriginalLayout extends AbstractLayout {
-  createNode(id: number, size: SizeType, position: PositionType, type: string): Node {
-    $assert(typeof id === 'number', 'id can not be null');
-    const strategy: ChildrenSorterStrategy =
-      type === 'root' ? OriginalLayout.BALANCED_SORTER : OriginalLayout.SYMMETRIC_SORTER;
-    return new Node(id, size, position, strategy);
-  }
+class MindmapLayout extends AbstractLayout {
+  protected readonly sorters = { central: new BalancedSorter(), topic: new SymmetricSorter() };
 
-  layout(): void {
-    const roots = this._treeSet.getTreeRoots();
+  readonly strategy = new MindmapStrategy();
+
+  layout(treeSet: RootedTreeSet): void {
+    const roots = treeSet.getTreeRoots();
     roots.forEach((node) => {
       // Calculate all node heights ...
       const sorter = node.getSorter();
-      const heightById = sorter.computeChildrenIdByHeights(this._treeSet, node);
+      const heightById = sorter.computeChildrenIdByHeights(treeSet, node);
 
       // The mind map sorters lay the branches out by these same heights: measure them only once.
-      const pass = new LayoutPass(this._treeSet, node);
+      const pass = new LayoutPass(treeSet, node);
       pass.seedExtents(
         AbstractBasicSorter.heightExtentKey(sorter.getVerticalPadding()),
         heightById,
       );
 
-      this.layoutChildren(node, heightById, pass, this.boundedBranches(node), false);
+      this.layoutChildren(
+        treeSet,
+        node,
+        heightById,
+        pass,
+        this.boundedBranches(treeSet, node),
+        false,
+      );
     });
   }
 
   /** The nodes with a boundary in their branch, their own included. */
-  private boundedBranches(root: Node): Set<Node> {
+  private boundedBranches(treeSet: RootedTreeSet, root: Node): Set<Node> {
     const result = new Set<Node>();
     const visit = (node: Node): boolean => {
-      const inChildren = this._treeSet.getShownChildren(node).map(visit).includes(true);
+      const inChildren = treeSet.getShownChildren(node).map(visit).includes(true);
       const isBounded = inChildren || node.getBoundaryPadding() > 0;
       if (isBounded) {
         result.add(node);
@@ -69,59 +72,21 @@ class OriginalLayout extends AbstractLayout {
     return result;
   }
 
-  /**
-   * Migrates node ordering from TreeLayout's continuous ordering
-   * to OriginalLayout's balanced ordering (even/odd for the central topic's children).
-   * The other tree roots, floating topics, get the sorter of a topic, as createNode gives them.
-   */
-  migrateFromLayout(centralId: number): void {
-    const roots = this._treeSet.getTreeRoots();
-    roots.forEach((node) => {
-      this._migrateNodeOrdering(node, node.getId() === centralId);
-    });
-  }
-
-  private _migrateNodeOrdering(node: Node, isRoot: boolean): void {
-    // Update sorter strategy based on node type, also for a node without children yet: it would
-    // otherwise keep the sorter of the other layout for the children it gets.
-    node.setSorter(isRoot ? OriginalLayout.BALANCED_SORTER : OriginalLayout.SYMMETRIC_SORTER);
-
-    const children = this._treeSet.getChildren(node);
-    if (children.length === 0) {
-      return;
-    }
-
-    if (isRoot) {
-      // Sort children by current order
-      const sortedChildren = [...children].sort(
-        (a, b) => (a.getOrder() ?? 0) - (b.getOrder() ?? 0),
-      );
-
-      // Redistribute: first half to right (even), second half to left (odd)
-      const midpoint = Math.ceil(sortedChildren.length / 2);
-
-      sortedChildren.forEach((child, index) => {
-        if (index < midpoint) {
-          // Right side: 0, 2, 4, 6...
-          child.setOrder(index * 2);
-        } else {
-          // Left side: 1, 3, 5, 7...
-          child.setOrder((index - midpoint) * 2 + 1);
-        }
-      });
-    } else {
-      // For non-root nodes, ensure continuous ordering
-      const sortedChildren = [...children].sort(
-        (a, b) => (a.getOrder() ?? 0) - (b.getOrder() ?? 0),
-      );
-      sortedChildren.forEach((child, index) => {
+  /** The main topics take a side each: even orders on the right, odd ones on the left. */
+  protected renumber(
+    children: Node[],
+    _previousSorter: ChildrenSorterStrategy,
+    isCentral: boolean,
+  ): void {
+    const sorted = AbstractLayout.byOrder(children);
+    // The first half goes on the right.
+    const half = Math.ceil(sorted.length / 2);
+    sorted.forEach((child, index) => {
+      if (isCentral) {
+        child.setOrder(index < half ? index * 2 : (index - half) * 2 + 1);
+      } else {
         child.setOrder(index);
-      });
-    }
-
-    // Recursively fix all descendants
-    children.forEach((child) => {
-      this._migrateNodeOrdering(child, false);
+      }
     });
   }
 
@@ -134,19 +99,20 @@ class OriginalLayout extends AbstractLayout {
    * changes nothing moves nothing.
    */
   private layoutChildren(
+    treeSet: RootedTreeSet,
     node: Node,
     heightById: Map<number, number>,
     pass: LayoutPass,
     bounded: ReadonlySet<Node>,
     isInside: boolean,
   ): void {
-    const children = this._treeSet.getShownChildren(node);
+    const children = treeSet.getShownChildren(node);
     if (children.length === 0) {
       return;
     }
 
     const sorter = node.getSorter();
-    const offsetById = sorter.computeOffsets(this._treeSet, node, pass.extentsFor(sorter));
+    const offsetById = sorter.computeOffsets(treeSet, node, pass.extentsFor(sorter));
     const parentPosition = node.getPosition();
     const hasSiblings = children.length > 1;
 
@@ -161,15 +127,15 @@ class OriginalLayout extends AbstractLayout {
           parentPosition.y +
           offset.y +
           (isInsideHere || bounded.has(child)
-            ? OriginalLayout.boundedAlignOffset(node, child, heightById, hasSiblings)
-            : this.calculateAlignOffset(node, child, heightById, hasSiblings)),
+            ? MindmapLayout.boundedAlignOffset(node, child, heightById, hasSiblings)
+            : this.calculateAlignOffset(treeSet, node, child, heightById, hasSiblings)),
       };
       pass.moveBranch(child, newPos);
     });
 
     // Continue reordering the children nodes ...
     children.forEach((child) => {
-      this.layoutChildren(child, heightById, pass, bounded, isInsideHere);
+      this.layoutChildren(treeSet, child, heightById, pass, bounded, isInsideHere);
     });
   }
 
@@ -198,6 +164,7 @@ class OriginalLayout extends AbstractLayout {
    * would tell, without filtering the children of `node` for each of them.
    */
   private calculateAlignOffset(
+    treeSet: RootedTreeSet,
     node: Node,
     child: Node,
     heightById: Map<number, number>,
@@ -209,14 +176,14 @@ class OriginalLayout extends AbstractLayout {
     const childHeight = child.getSize().height;
 
     // The start of a sub-branch: a child with siblings and a single child of its own.
-    const isStartOfSubBranch = hasSiblings && this._treeSet.getShownChildren(child).length === 1;
-    if (isStartOfSubBranch && OriginalLayout._branchIsTaller(child, heightById)) {
-      if (this._treeSet.hasSinglePathToSingleLeaf(child)) {
+    const isStartOfSubBranch = hasSiblings && treeSet.getShownChildren(child).length === 1;
+    if (isStartOfSubBranch && MindmapLayout._branchIsTaller(child, heightById)) {
+      if (treeSet.hasSinglePathToSingleLeaf(child)) {
         offset =
           (heightById.get(child.getId()) ?? 0) / 2 -
           (childHeight + child.getSorter().getVerticalPadding() * 2) / 2;
       } else {
-        offset = this._treeSet.isLeaf(child) ? 0 : -(childHeight - nodeHeight) / 2;
+        offset = treeSet.isLeaf(child) ? 0 : -(childHeight - nodeHeight) / 2;
       }
     } else if (nodeHeight > childHeight) {
       if (hasSiblings) {
@@ -242,9 +209,5 @@ class OriginalLayout extends AbstractLayout {
       node.getSize().height + node.getSorter().getVerticalPadding() * 2
     );
   }
-
-  static SYMMETRIC_SORTER: ChildrenSorterStrategy = new SymmetricSorter();
-
-  static BALANCED_SORTER: ChildrenSorterStrategy = new BalancedSorter();
 }
-export default OriginalLayout;
+export default MindmapLayout;

@@ -20,13 +20,13 @@ import path from 'path';
 import { afterEach, describe, expect, it, jest } from '@jest/globals';
 import DragPivot from '../../../src/components/DragPivot';
 import LayoutManager from '../../../src/components/layout/LayoutManager';
-import ListSorter from '../../../src/components/layout/ListSorter';
+import ListSorter from '../../../src/components/layout/list/ListSorter';
 import {
   LIST_DROP_MARK_WIDTH,
   LIST_INDENT,
   LIST_ROW_PADDING,
   listSpineOffset,
-} from '../../../src/components/layout/listGeometry';
+} from '../../../src/components/layout/list/listGeometry';
 import type SizeType from '../../../src/components/SizeType';
 
 const ROOT = { width: 200, height: 50 };

@@ -16,17 +16,19 @@
  *   limitations under the License.
  */
 import { defaultControlPoints, isWithinStraightTolerance } from '@wisemapping/web2d';
+import type { Orientation } from '@wisemapping/web2d';
+import type { LineType } from '../../LineType';
 import type PositionType from '../../PositionType';
 import type SizeType from '../../SizeType';
 import type Topic from '../../Topic';
 import TopicConfig from '../../TopicConfig';
-import BorderDropSearch, { type Border } from './BorderDropSearch';
-import childrenByOrder from './childrenByOrder';
-import type ConnectedTopic from './ConnectedTopic';
-import type { DropSearch } from './DropSearch';
-import type { AddButtons, ArrowDirection, LayoutStrategy } from './LayoutStrategy';
-import organicVariation from './organicVariation';
-import type TopicNavigator from './TopicNavigator';
+import BorderDropSearch, { type Border } from '../strategy/BorderDropSearch';
+import childrenByOrder from '../strategy/childrenByOrder';
+import type ConnectedTopic from '../strategy/ConnectedTopic';
+import type { DropSearch } from '../strategy/DropSearch';
+import type { AddButtons, ArrowDirection, LayoutStrategy } from '../strategy/LayoutStrategy';
+import organicVariation from '../strategy/organicVariation';
+import type TopicNavigator from '../strategy/TopicNavigator';
 
 /** The parents above the mouse. */
 class TopDropSearch extends BorderDropSearch {
@@ -46,6 +48,14 @@ class TopDropSearch extends BorderDropSearch {
 /** The tree: every topic is over its children, which sit side by side. */
 class TreeStrategy implements LayoutStrategy {
   readonly addButtons: AddButtons = { child: 'bottom', childOnParents: false, twoSided: true };
+
+  lineType(style: LineType): LineType {
+    return style;
+  }
+
+  lineOrientation(): Orientation {
+    return 'vertical';
+  }
 
   /** The centre of the bottom of the parent. */
   parentConnectionPoint(parent: ConnectedTopic): PositionType {

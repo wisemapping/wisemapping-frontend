@@ -15,13 +15,13 @@
  *   See the License for the specific language governing permissions and
  *   limitations under the License.
  */
-import { $assert } from '../util/assert';
-import ContiguousSorter from './ContiguousSorter';
-import type { SorterPrediction } from './ChildrenSorterStrategy';
-import type RootedTreeSet from './RootedTreeSet';
-import type Node from './Node';
-import type PositionType from '../PositionType';
-import { sideOf } from '../util/side';
+import { $assert } from '../../util/assert';
+import ContiguousSorter from '../ContiguousSorter';
+import type { SorterPrediction } from '../ChildrenSorterStrategy';
+import type RootedTreeSet from '../RootedTreeSet';
+import type Node from '../Node';
+import type PositionType from '../../PositionType';
+import { sideOf } from '../../util/side';
 
 /**
  * The children of a topic that is not the central one, in a mind map: one under the other, on the

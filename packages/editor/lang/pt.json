@@ -96,7 +96,7 @@
     "defaultMessage": "Estilize seus tópicos"
   },
   "editor-tour.layout.description": {
-    "defaultMessage": "Mostre seu mapa como mapa mental, árvore ou lista. Você pode trocar a qualquer momento, e seus tópicos continuam como estão."
+    "defaultMessage": "Mostre seu mapa como mapa mental, árvore, lista, linha do tempo ou espinha de peixe. Você pode trocar a qualquer momento, e seus tópicos continuam como estão."
   },
   "editor-tour.layout.title": {
     "defaultMessage": "Escolha um layout"
@@ -650,6 +650,12 @@
   "layout-selector.title": {
     "defaultMessage": "Escolher Layout"
   },
+  "layout.fishbone.description": {
+    "defaultMessage": "As causas em espinhas que levam ao tópico central. Ideal para descobrir o que está por trás de um problema (diagrama de Ishikawa)."
+  },
+  "layout.fishbone.name": {
+    "defaultMessage": "Espinha de peixe"
+  },
   "layout.list.description": {
     "defaultMessage": "Um tópico por linha, com cada ramo recuado abaixo do seu tópico. Ideal para notas, listas de tarefas e ramos longos."
   },
@@ -661,6 +667,12 @@
   },
   "layout.mindmap.name": {
     "defaultMessage": "Mapa Mental"
+  },
+  "layout.timeline.description": {
+    "defaultMessage": "Os tópicos principais ao longo de um eixo, cada um com seu ramo acima ou abaixo. Ideal para planos, roteiros e história."
+  },
+  "layout.timeline.name": {
+    "defaultMessage": "Linha do tempo"
   },
   "layout.tree.description": {
     "defaultMessage": "Hierarquia vertical de cima para baixo. Ótimo para organogramas e estruturas hierárquicas."

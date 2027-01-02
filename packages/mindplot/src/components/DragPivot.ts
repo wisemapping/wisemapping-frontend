@@ -93,11 +93,10 @@ class DragPivot implements CanvasElement {
 
     // Calculate pivot connection point ...
     const size = this._size;
-    const targetPosition = targetTopic.getPosition();
     const line = this._getConnectionLine();
 
     const strategy = layoutStrategyOf(targetTopic.getOrientation());
-    const pivotPoint = strategy.pivotConnectionPoint(position, size, targetPosition);
+    const pivotPoint = strategy.pivotConnectionPoint(position, size, targetTopic);
     line?.setFrom(pivotPoint.x, pivotPoint.y);
 
     // Update rect position
@@ -112,7 +111,12 @@ class DragPivot implements CanvasElement {
 
     // Bent as TopicConnection draws it, but from the pivot to the parent.
     if (line) {
-      const [atTarget, atPivot] = strategy.curveControlPoints(targetPoint, pivotPoint, false);
+      const [atTarget, atPivot] = strategy.curveControlPoints(
+        targetPoint,
+        pivotPoint,
+        false,
+        targetTopic,
+      );
       line.setSrcControlPoint(new Point(atPivot.x, atPivot.y));
       line.setDestControlPoint(new Point(atTarget.x, atTarget.y));
     }

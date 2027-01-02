@@ -233,11 +233,11 @@ export const CASES: CommandCases = {
   changeLayout: {
     'to another': (map) => {
       const layout = map.designer.getMindmap().getLayout();
-      actions(map).changeLayout(layout === 'tree' ? 'list' : 'tree');
+      actions(map).changeLayout(layout === 'tree' ? 'timeline' : 'tree');
     },
     'to the one of the sides': (map) => {
       const layout = map.designer.getMindmap().getLayout();
-      actions(map).changeLayout(layout === 'mindmap' ? 'list' : 'mindmap');
+      actions(map).changeLayout(layout === 'mindmap' ? 'fishbone' : 'mindmap');
     },
   },
   shrinkBranch: {

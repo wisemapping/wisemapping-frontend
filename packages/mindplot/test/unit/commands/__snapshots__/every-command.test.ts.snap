@@ -2,7 +2,7 @@
 
 exports[`Every command addFeatureToTopic: a link 1`] = `
 {
-  "mindmap, tree, list": [
+  "mindmap, tree, list, timeline, fishbone": [
     "- in 0: <topic order="0" text="A" id="1" bgColor="#ff0000"><note><![CDATA[Of A]]></note></topic>",
     "- in 3: <topic order="0" text="B1" shape="none" imageEmoji="🎉" id="4" fontStyle=";;;bold;italic;" textWidth="90"/>",
     "- <topic position="400,400" text="Floating" id="5"/>",
@@ -18,7 +18,7 @@ exports[`Every command addFeatureToTopic: a link 1`] = `
 
 exports[`Every command addFeatureToTopic: a note 1`] = `
 {
-  "mindmap, tree, list": [
+  "mindmap, tree, list, timeline, fishbone": [
     "- <topic central="true" text="Central" id="0"/>",
     "- in 1: <topic order="0" text="A1" id="2" boundary="dotted" boundaryColor="#aabbcc" boundaryText="Group"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
     "- in 3: <topic order="0" text="B1" shape="none" imageEmoji="🎉" id="4" fontStyle=";;;bold;italic;" textWidth="90"/>",
@@ -40,7 +40,7 @@ lines ]]]]><![CDATA[>]]></note></topic>",
 
 exports[`Every command addFeatureToTopic: a note with what is not saved 1`] = `
 {
-  "mindmap, tree, list": [
+  "mindmap, tree, list, timeline, fishbone": [
     "- in 1: <topic order="0" text="A1" id="2" boundary="dotted" boundaryColor="#aabbcc" boundaryText="Group"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
     "- in 3: <topic order="0" text="B1" shape="none" imageEmoji="🎉" id="4" fontStyle=";;;bold;italic;" textWidth="90"/>",
     "+ in 1: <topic order="0" text="A1" id="2" boundary="dotted" boundaryColor="#aabbcc" boundaryText="Group"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/><note><![CDATA[ab
@@ -56,7 +56,7 @@ c]]></note></topic>",
 
 exports[`Every command addFeatureToTopic: an icon 1`] = `
 {
-  "mindmap, tree, list": [
+  "mindmap, tree, list, timeline, fishbone": [
     "- <topic central="true" text="Central" id="0"/>",
     "- in 0: <topic order="0" text="A" id="1" bgColor="#ff0000"><note><![CDATA[Of A]]></note></topic>",
     "- in 1: <topic order="0" text="A1" id="2" boundary="dotted" boundaryColor="#aabbcc" boundaryText="Group"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
@@ -78,7 +78,7 @@ exports[`Every command addFeatureToTopic: an icon 1`] = `
 
 exports[`Every command addRelationship: between shown topics 1`] = `
 {
-  "mindmap, tree, list": [
+  "mindmap, tree, list, timeline, fishbone": [
     "+ <relationship srcTopicId="6" destTopicId="10" lineType="3" endArrow="true" startArrow="false" strokeStyle="dashed"/>",
     "selected: 0 1 2 4 5 3-5 6-10",
     "selected once undone: 0 1 2 4 5 3-5",
@@ -89,7 +89,7 @@ exports[`Every command addRelationship: between shown topics 1`] = `
 
 exports[`Every command addRelationship: from a floating topic, with a style 1`] = `
 {
-  "mindmap, tree, list": [
+  "mindmap, tree, list, timeline, fishbone": [
     "+ <relationship srcTopicId="5" destTopicId="1" lineType="3" endArrow="true" startArrow="true" strokeColor="#123456" strokeStyle="dotted"/>",
     "selected: 0 1 2 4 5 3-5 5-1",
     "selected once undone: 0 1 2 4 5 3-5",
@@ -100,7 +100,7 @@ exports[`Every command addRelationship: from a floating topic, with a style 1`] 
 
 exports[`Every command addStickyNote: an empty one 1`] = `
 {
-  "mindmap, tree, list": [
+  "mindmap, tree, list, timeline, fishbone": [
     "+ <sticky id="100" position="10,-21"/>",
     "selected: note-100",
     "selected once undone: ",
@@ -111,7 +111,7 @@ exports[`Every command addStickyNote: an empty one 1`] = `
 
 exports[`Every command addStickyNote: one with everything 1`] = `
 {
-  "mindmap, tree, list": [
+  "mindmap, tree, list, timeline, fishbone": [
     "+ <sticky id="100" position="-300,200" bgColor="#a7f3d0"><text><![CDATA[One
 two ]]]]><![CDATA[>]]></text></sticky>",
     "selected: note-100",
@@ -123,7 +123,7 @@ two ]]]]><![CDATA[>]]></text></sticky>",
 
 exports[`Every command addTopics: a branch 1`] = `
 {
-  "mindmap, tree, list": [
+  "mindmap, tree, list, timeline, fishbone": [
     "- in 3: <topic order="0" text="B1" shape="none" imageEmoji="🎉" id="4" fontStyle=";;;bold;italic;" textWidth="90"/>",
     "+ in 3: <topic order="0" text="Branch" id="100"/>",
     "+ in 100: <topic order="0" text="Middle" id="101"/>",
@@ -138,7 +138,7 @@ exports[`Every command addTopics: a branch 1`] = `
 
 exports[`Every command addTopics: a child of the central topic 1`] = `
 {
-  "mindmap, tree, list": [
+  "mindmap, tree, list, timeline, fishbone": [
     "+ in 0: <topic order="4" text="New" id="100"/>",
     "selected: 100",
     "selected once undone: ",
@@ -149,7 +149,7 @@ exports[`Every command addTopics: a child of the central topic 1`] = `
 
 exports[`Every command addTopics: between two 1`] = `
 {
-  "mindmap, tree, list": [
+  "mindmap, tree, list, timeline, fishbone": [
     "- in 1: <topic order="1" text="A2" id="6"><task progress="50"/></topic>",
     "+ in 1: <topic order="1" text="New" id="100"/>",
     "+ in 1: <topic order="2" text="A2" id="6"><task progress="50"/></topic>",
@@ -162,7 +162,7 @@ exports[`Every command addTopics: between two 1`] = `
 
 exports[`Every command addTopics: connected to nothing 1`] = `
 {
-  "mindmap, tree, list": [
+  "mindmap, tree, list, timeline, fishbone": [
     "+ <topic position="120,130" text="Free" id="100"/>",
     "+ <topic position="120,130" text="Free too" id="101"/>",
     "+ in 101: <topic order="0" text="Child" id="102"/>",
@@ -175,7 +175,7 @@ exports[`Every command addTopics: connected to nothing 1`] = `
 
 exports[`Every command addTopics: several, under several 1`] = `
 {
-  "mindmap, tree, list": [
+  "mindmap, tree, list, timeline, fishbone": [
     "- in 1: <topic order="0" text="A1" id="2" boundary="dotted" boundaryColor="#aabbcc" boundaryText="Group"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
     "- in 1: <topic order="1" text="A2" id="6"><task progress="50"/></topic>",
     "+ in 1: <topic order="0" text="In A" id="100"/>",
@@ -193,7 +193,7 @@ exports[`Every command addTopics: several, under several 1`] = `
 
 exports[`Every command addTopics: under a collapsed topic 1`] = `
 {
-  "mindmap, tree, list": [
+  "mindmap, tree, list, timeline, fishbone": [
     "- in 0: <topic order="2" text="C" shrink="true" id="7"/>",
     "+ in 0: <topic order="2" text="C" id="7"/>",
     "+ in 7: <topic order="1" text="New" id="100"/>",
@@ -206,7 +206,7 @@ exports[`Every command addTopics: under a collapsed topic 1`] = `
 
 exports[`Every command changeBackgroundColorToTopic: to that of the theme 1`] = `
 {
-  "mindmap, tree, list": [
+  "mindmap, tree, list, timeline, fishbone": [
     "- in 0: <topic order="0" text="A" id="1" bgColor="#ff0000"><note><![CDATA[Of A]]></note></topic>",
     "+ in 0: <topic order="0" text="A" id="1"><note><![CDATA[Of A]]></note></topic>",
     "selected: 0 1 2 4 5 3-5",
@@ -218,7 +218,7 @@ exports[`Every command changeBackgroundColorToTopic: to that of the theme 1`] = 
 
 exports[`Every command changeBackgroundColorToTopic: to the one that one has 1`] = `
 {
-  "mindmap, tree, list": [
+  "mindmap, tree, list, timeline, fishbone": [
     "- <topic central="true" text="Central" id="0"/>",
     "- in 1: <topic order="0" text="A1" id="2" boundary="dotted" boundaryColor="#aabbcc" boundaryText="Group"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
     "- in 3: <topic order="0" text="B1" shape="none" imageEmoji="🎉" id="4" fontStyle=";;;bold;italic;" textWidth="90"/>",
@@ -238,7 +238,7 @@ exports[`Every command changeBackgroundColorToTopic: to the one that one has 1`]
 
 exports[`Every command changeBorderColorToTopic: to one 1`] = `
 {
-  "mindmap, tree, list": [
+  "mindmap, tree, list, timeline, fishbone": [
     "- <topic central="true" text="Central" id="0"/>",
     "- in 0: <topic order="0" text="A" id="1" bgColor="#ff0000"><note><![CDATA[Of A]]></note></topic>",
     "- in 1: <topic order="0" text="A1" id="2" boundary="dotted" boundaryColor="#aabbcc" boundaryText="Group"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
@@ -260,7 +260,7 @@ exports[`Every command changeBorderColorToTopic: to one 1`] = `
 
 exports[`Every command changeBorderStyleToTopic: to one 1`] = `
 {
-  "mindmap, tree, list": [
+  "mindmap, tree, list, timeline, fishbone": [
     "- <topic central="true" text="Central" id="0"/>",
     "- in 0: <topic order="0" text="A" id="1" bgColor="#ff0000"><note><![CDATA[Of A]]></note></topic>",
     "- in 1: <topic order="0" text="A1" id="2" boundary="dotted" boundaryColor="#aabbcc" boundaryText="Group"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
@@ -282,7 +282,7 @@ exports[`Every command changeBorderStyleToTopic: to one 1`] = `
 
 exports[`Every command changeBoundaryToTopic: a new one 1`] = `
 {
-  "mindmap, tree, list": [
+  "mindmap, tree, list, timeline, fishbone": [
     "- in 0: <topic order="0" text="A" id="1" bgColor="#ff0000"><note><![CDATA[Of A]]></note></topic>",
     "- in 1: <topic order="0" text="A1" id="2" boundary="dotted" boundaryColor="#aabbcc" boundaryText="Group"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
     "- in 3: <topic order="0" text="B1" shape="none" imageEmoji="🎉" id="4" fontStyle=";;;bold;italic;" textWidth="90"/>",
@@ -302,7 +302,7 @@ exports[`Every command changeBoundaryToTopic: a new one 1`] = `
 
 exports[`Every command changeBoundaryToTopic: its colour 1`] = `
 {
-  "mindmap, tree, list": [
+  "mindmap, tree, list, timeline, fishbone": [
     "- in 0: <topic order="0" text="A" id="1" bgColor="#ff0000"><note><![CDATA[Of A]]></note></topic>",
     "- in 1: <topic order="0" text="A1" id="2" boundary="dotted" boundaryColor="#aabbcc" boundaryText="Group"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
     "- in 3: <topic order="0" text="B1" shape="none" imageEmoji="🎉" id="4" fontStyle=";;;bold;italic;" textWidth="90"/>",
@@ -322,7 +322,7 @@ exports[`Every command changeBoundaryToTopic: its colour 1`] = `
 
 exports[`Every command changeBoundaryToTopic: its text 1`] = `
 {
-  "mindmap, tree, list": [
+  "mindmap, tree, list, timeline, fishbone": [
     "- in 0: <topic order="0" text="A" id="1" bgColor="#ff0000"><note><![CDATA[Of A]]></note></topic>",
     "- in 1: <topic order="0" text="A1" id="2" boundary="dotted" boundaryColor="#aabbcc" boundaryText="Group"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
     "- in 3: <topic order="0" text="B1" shape="none" imageEmoji="🎉" id="4" fontStyle=";;;bold;italic;" textWidth="90"/>",
@@ -342,7 +342,7 @@ exports[`Every command changeBoundaryToTopic: its text 1`] = `
 
 exports[`Every command changeBoundaryToTopic: to no text 1`] = `
 {
-  "mindmap, tree, list": [
+  "mindmap, tree, list, timeline, fishbone": [
     "- in 0: <topic order="0" text="A" id="1" bgColor="#ff0000"><note><![CDATA[Of A]]></note></topic>",
     "- in 1: <topic order="0" text="A1" id="2" boundary="dotted" boundaryColor="#aabbcc" boundaryText="Group"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
     "- in 3: <topic order="0" text="B1" shape="none" imageEmoji="🎉" id="4" fontStyle=";;;bold;italic;" textWidth="90"/>",
@@ -362,7 +362,7 @@ exports[`Every command changeBoundaryToTopic: to no text 1`] = `
 
 exports[`Every command changeBoundaryToTopic: to none 1`] = `
 {
-  "mindmap, tree, list": [
+  "mindmap, tree, list, timeline, fishbone": [
     "- in 1: <topic order="0" text="A1" id="2" boundary="dotted" boundaryColor="#aabbcc" boundaryText="Group"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
     "+ in 1: <topic order="0" text="A1" id="2"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
     "selected: 0 1 2 4 5 3-5",
@@ -374,7 +374,7 @@ exports[`Every command changeBoundaryToTopic: to none 1`] = `
 
 exports[`Every command changeBoundaryToTopic: to that of the branch 1`] = `
 {
-  "mindmap, tree, list": [
+  "mindmap, tree, list, timeline, fishbone": [
     "- in 0: <topic order="0" text="A" id="1" bgColor="#ff0000"><note><![CDATA[Of A]]></note></topic>",
     "- in 1: <topic order="0" text="A1" id="2" boundary="dotted" boundaryColor="#aabbcc" boundaryText="Group"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
     "- in 3: <topic order="0" text="B1" shape="none" imageEmoji="🎉" id="4" fontStyle=";;;bold;italic;" textWidth="90"/>",
@@ -394,6 +394,13 @@ exports[`Every command changeBoundaryToTopic: to that of the branch 1`] = `
 
 exports[`Every command changeCanvasStyle: to a grid 1`] = `
 {
+  "fishbone": [
+    "- <map name="sample" layout="fishbone" backgroundColor="#fafafa" backgroundPattern="dots" backgroundGridSize="20" backgroundGridColor="#dddddd" version="tango"/>",
+    "+ <map name="sample" layout="fishbone" backgroundColor="#eeeeee" backgroundPattern="grid" backgroundGridSize="25" backgroundGridColor="#cccccc" version="tango"/>",
+    "selected: 0 1 2 4 5 3-5",
+    "selected once undone: 0 1 2 4 5 3-5",
+    "selected once redone: 0 1 2 4 5 3-5",
+  ],
   "list": [
     "- <map name="sample" layout="list" backgroundColor="#fafafa" backgroundPattern="dots" backgroundGridSize="20" backgroundGridColor="#dddddd" version="tango"/>",
     "+ <map name="sample" layout="list" backgroundColor="#eeeeee" backgroundPattern="grid" backgroundGridSize="25" backgroundGridColor="#cccccc" version="tango"/>",
@@ -404,6 +411,13 @@ exports[`Every command changeCanvasStyle: to a grid 1`] = `
   "mindmap": [
     "- <map name="sample" layout="mindmap" backgroundColor="#fafafa" backgroundPattern="dots" backgroundGridSize="20" backgroundGridColor="#dddddd" version="tango"/>",
     "+ <map name="sample" layout="mindmap" backgroundColor="#eeeeee" backgroundPattern="grid" backgroundGridSize="25" backgroundGridColor="#cccccc" version="tango"/>",
+    "selected: 0 1 2 4 5 3-5",
+    "selected once undone: 0 1 2 4 5 3-5",
+    "selected once redone: 0 1 2 4 5 3-5",
+  ],
+  "timeline": [
+    "- <map name="sample" layout="timeline" backgroundColor="#fafafa" backgroundPattern="dots" backgroundGridSize="20" backgroundGridColor="#dddddd" version="tango"/>",
+    "+ <map name="sample" layout="timeline" backgroundColor="#eeeeee" backgroundPattern="grid" backgroundGridSize="25" backgroundGridColor="#cccccc" version="tango"/>",
     "selected: 0 1 2 4 5 3-5",
     "selected once undone: 0 1 2 4 5 3-5",
     "selected once redone: 0 1 2 4 5 3-5",
@@ -420,6 +434,13 @@ exports[`Every command changeCanvasStyle: to a grid 1`] = `
 
 exports[`Every command changeCanvasStyle: to one without a pattern 1`] = `
 {
+  "fishbone": [
+    "- <map name="sample" layout="fishbone" backgroundColor="#fafafa" backgroundPattern="dots" backgroundGridSize="20" backgroundGridColor="#dddddd" version="tango"/>",
+    "+ <map name="sample" layout="fishbone" version="tango"/>",
+    "selected: 0 1 2 4 5 3-5",
+    "selected once undone: 0 1 2 4 5 3-5",
+    "selected once redone: 0 1 2 4 5 3-5",
+  ],
   "list": [
     "- <map name="sample" layout="list" backgroundColor="#fafafa" backgroundPattern="dots" backgroundGridSize="20" backgroundGridColor="#dddddd" version="tango"/>",
     "+ <map name="sample" layout="list" version="tango"/>",
@@ -430,6 +451,13 @@ exports[`Every command changeCanvasStyle: to one without a pattern 1`] = `
   "mindmap": [
     "- <map name="sample" layout="mindmap" backgroundColor="#fafafa" backgroundPattern="dots" backgroundGridSize="20" backgroundGridColor="#dddddd" version="tango"/>",
     "+ <map name="sample" layout="mindmap" version="tango"/>",
+    "selected: 0 1 2 4 5 3-5",
+    "selected once undone: 0 1 2 4 5 3-5",
+    "selected once redone: 0 1 2 4 5 3-5",
+  ],
+  "timeline": [
+    "- <map name="sample" layout="timeline" backgroundColor="#fafafa" backgroundPattern="dots" backgroundGridSize="20" backgroundGridColor="#dddddd" version="tango"/>",
+    "+ <map name="sample" layout="timeline" version="tango"/>",
     "selected: 0 1 2 4 5 3-5",
     "selected once undone: 0 1 2 4 5 3-5",
     "selected once redone: 0 1 2 4 5 3-5",
@@ -446,6 +474,13 @@ exports[`Every command changeCanvasStyle: to one without a pattern 1`] = `
 
 exports[`Every command changeCanvasStyle: to that of the theme 1`] = `
 {
+  "fishbone": [
+    "- <map name="sample" layout="fishbone" backgroundColor="#fafafa" backgroundPattern="dots" backgroundGridSize="20" backgroundGridColor="#dddddd" version="tango"/>",
+    "+ <map name="sample" layout="fishbone" version="tango"/>",
+    "selected: 0 1 2 4 5 3-5",
+    "selected once undone: 0 1 2 4 5 3-5",
+    "selected once redone: 0 1 2 4 5 3-5",
+  ],
   "list": [
     "- <map name="sample" layout="list" backgroundColor="#fafafa" backgroundPattern="dots" backgroundGridSize="20" backgroundGridColor="#dddddd" version="tango"/>",
     "+ <map name="sample" layout="list" version="tango"/>",
@@ -456,6 +491,13 @@ exports[`Every command changeCanvasStyle: to that of the theme 1`] = `
   "mindmap": [
     "- <map name="sample" layout="mindmap" backgroundColor="#fafafa" backgroundPattern="dots" backgroundGridSize="20" backgroundGridColor="#dddddd" version="tango"/>",
     "+ <map name="sample" layout="mindmap" version="tango"/>",
+    "selected: 0 1 2 4 5 3-5",
+    "selected once undone: 0 1 2 4 5 3-5",
+    "selected once redone: 0 1 2 4 5 3-5",
+  ],
+  "timeline": [
+    "- <map name="sample" layout="timeline" backgroundColor="#fafafa" backgroundPattern="dots" backgroundGridSize="20" backgroundGridColor="#dddddd" version="tango"/>",
+    "+ <map name="sample" layout="timeline" version="tango"/>",
     "selected: 0 1 2 4 5 3-5",
     "selected once undone: 0 1 2 4 5 3-5",
     "selected once redone: 0 1 2 4 5 3-5",
@@ -472,7 +514,7 @@ exports[`Every command changeCanvasStyle: to that of the theme 1`] = `
 
 exports[`Every command changeColorToStickyNote: of several 1`] = `
 {
-  "mindmap, tree, list": [
+  "mindmap, tree, list, timeline, fishbone": [
     "- <sticky id="1" position="-420,-260" text="Yellow"/>",
     "- <sticky id="2" position="260,-300" bgColor="#fbcfe8"><text><![CDATA[Two
 lines]]></text></sticky>",
@@ -488,7 +530,7 @@ lines]]></text></sticky>",
 
 exports[`Every command changeColorToStickyNote: to the usual one 1`] = `
 {
-  "mindmap, tree, list": [
+  "mindmap, tree, list, timeline, fishbone": [
     "- <sticky id="2" position="260,-300" bgColor="#fbcfe8"><text><![CDATA[Two
 lines]]></text></sticky>",
     "+ <sticky id="2" position="260,-300"><text><![CDATA[Two
@@ -502,7 +544,7 @@ lines]]></text></sticky>",
 
 exports[`Every command changeConnectionColorToTopic: to one 1`] = `
 {
-  "mindmap, tree, list": [
+  "mindmap, tree, list, timeline, fishbone": [
     "- <topic central="true" text="Central" id="0"/>",
     "- in 0: <topic order="0" text="A" id="1" bgColor="#ff0000"><note><![CDATA[Of A]]></note></topic>",
     "- in 1: <topic order="0" text="A1" id="2" boundary="dotted" boundaryColor="#aabbcc" boundaryText="Group"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
@@ -524,7 +566,7 @@ exports[`Every command changeConnectionColorToTopic: to one 1`] = `
 
 exports[`Every command changeConnectionStyleToTopic: to one 1`] = `
 {
-  "mindmap, tree, list": [
+  "mindmap, tree, list, timeline, fishbone": [
     "- <topic central="true" text="Central" id="0"/>",
     "- in 0: <topic order="0" text="A" id="1" bgColor="#ff0000"><note><![CDATA[Of A]]></note></topic>",
     "- in 1: <topic order="0" text="A1" id="2" boundary="dotted" boundaryColor="#aabbcc" boundaryText="Group"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
@@ -546,7 +588,7 @@ exports[`Every command changeConnectionStyleToTopic: to one 1`] = `
 
 exports[`Every command changeFeatureToTopic: the link 1`] = `
 {
-  "mindmap, tree, list": [
+  "mindmap, tree, list, timeline, fishbone": [
     "- in 1: <topic order="0" text="A1" id="2" boundary="dotted" boundaryColor="#aabbcc" boundaryText="Group"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
     "+ in 1: <topic order="0" text="A1" id="2" boundary="dotted" boundaryColor="#aabbcc" boundaryText="Group"><link url="https://example.org/other" urlType="url"/><eicon id="⭐"/></topic>",
     "selected: 0 1 2 4 5 3-5",
@@ -558,7 +600,7 @@ exports[`Every command changeFeatureToTopic: the link 1`] = `
 
 exports[`Every command changeFeatureToTopic: the note 1`] = `
 {
-  "mindmap, tree, list": [
+  "mindmap, tree, list, timeline, fishbone": [
     "- in 0: <topic order="0" text="A" id="1" bgColor="#ff0000"><note><![CDATA[Of A]]></note></topic>",
     "+ in 0: <topic order="0" text="A" id="1" bgColor="#ff0000"><note><![CDATA[Another]]></note></topic>",
     "selected: 0 1 2 4 5 3-5",
@@ -570,7 +612,7 @@ exports[`Every command changeFeatureToTopic: the note 1`] = `
 
 exports[`Every command changeFontColorToTopic: to one 1`] = `
 {
-  "mindmap, tree, list": [
+  "mindmap, tree, list, timeline, fishbone": [
     "- <topic central="true" text="Central" id="0"/>",
     "- in 0: <topic order="0" text="A" id="1" bgColor="#ff0000"><note><![CDATA[Of A]]></note></topic>",
     "- in 1: <topic order="0" text="A1" id="2" boundary="dotted" boundaryColor="#aabbcc" boundaryText="Group"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
@@ -592,7 +634,7 @@ exports[`Every command changeFontColorToTopic: to one 1`] = `
 
 exports[`Every command changeFontFamilyToTopic: to one 1`] = `
 {
-  "mindmap, tree, list": [
+  "mindmap, tree, list, timeline, fishbone": [
     "- <topic central="true" text="Central" id="0"/>",
     "- in 0: <topic order="0" text="A" id="1" bgColor="#ff0000"><note><![CDATA[Of A]]></note></topic>",
     "- in 1: <topic order="0" text="A1" id="2" boundary="dotted" boundaryColor="#aabbcc" boundaryText="Group"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
@@ -614,7 +656,7 @@ exports[`Every command changeFontFamilyToTopic: to one 1`] = `
 
 exports[`Every command changeFontSizeToTopic: to a decimal one 1`] = `
 {
-  "mindmap, tree, list": [
+  "mindmap, tree, list, timeline, fishbone": [
     "- in 0: <topic order="0" text="A" id="1" bgColor="#ff0000"><note><![CDATA[Of A]]></note></topic>",
     "- in 1: <topic order="0" text="A1" id="2" boundary="dotted" boundaryColor="#aabbcc" boundaryText="Group"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
     "- in 3: <topic order="0" text="B1" shape="none" imageEmoji="🎉" id="4" fontStyle=";;;bold;italic;" textWidth="90"/>",
@@ -634,7 +676,7 @@ exports[`Every command changeFontSizeToTopic: to a decimal one 1`] = `
 
 exports[`Every command changeFontSizeToTopic: to one 1`] = `
 {
-  "mindmap, tree, list": [
+  "mindmap, tree, list, timeline, fishbone": [
     "- <topic central="true" text="Central" id="0"/>",
     "- in 0: <topic order="0" text="A" id="1" bgColor="#ff0000"><note><![CDATA[Of A]]></note></topic>",
     "- in 1: <topic order="0" text="A1" id="2" boundary="dotted" boundaryColor="#aabbcc" boundaryText="Group"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
@@ -656,7 +698,7 @@ exports[`Every command changeFontSizeToTopic: to one 1`] = `
 
 exports[`Every command changeFontStyleToTopic: of some that have it 1`] = `
 {
-  "mindmap, tree, list": [
+  "mindmap, tree, list, timeline, fishbone": [
     "- <topic central="true" text="Central" id="0"/>",
     "- in 0: <topic order="0" text="A" id="1" bgColor="#ff0000"><note><![CDATA[Of A]]></note></topic>",
     "- in 1: <topic order="0" text="A1" id="2" boundary="dotted" boundaryColor="#aabbcc" boundaryText="Group"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
@@ -678,7 +720,7 @@ exports[`Every command changeFontStyleToTopic: of some that have it 1`] = `
 
 exports[`Every command changeFontWeightToTopic: of some that have it 1`] = `
 {
-  "mindmap, tree, list": [
+  "mindmap, tree, list, timeline, fishbone": [
     "- <topic central="true" text="Central" id="0"/>",
     "- in 0: <topic order="0" text="A" id="1" bgColor="#ff0000"><note><![CDATA[Of A]]></note></topic>",
     "- in 1: <topic order="0" text="A1" id="2" boundary="dotted" boundaryColor="#aabbcc" boundaryText="Group"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
@@ -700,7 +742,7 @@ exports[`Every command changeFontWeightToTopic: of some that have it 1`] = `
 
 exports[`Every command changeImageEmojiCharToTopic: to none 1`] = `
 {
-  "mindmap, tree, list": [
+  "mindmap, tree, list, timeline, fishbone": [
     "- in 3: <topic order="0" text="B1" shape="none" imageEmoji="🎉" id="4" fontStyle=";;;bold;italic;" textWidth="90"/>",
     "+ in 3: <topic order="0" text="B1" shape="none" id="4" fontStyle=";;;bold;italic;" textWidth="90"/>",
     "selected: 0 1 2 4 5 3-5",
@@ -712,7 +754,7 @@ exports[`Every command changeImageEmojiCharToTopic: to none 1`] = `
 
 exports[`Every command changeImageEmojiCharToTopic: to one 1`] = `
 {
-  "mindmap, tree, list": [
+  "mindmap, tree, list, timeline, fishbone": [
     "- <topic central="true" text="Central" id="0"/>",
     "- in 0: <topic order="0" text="A" id="1" bgColor="#ff0000"><note><![CDATA[Of A]]></note></topic>",
     "- in 1: <topic order="0" text="A1" id="2" boundary="dotted" boundaryColor="#aabbcc" boundaryText="Group"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
@@ -734,7 +776,7 @@ exports[`Every command changeImageEmojiCharToTopic: to one 1`] = `
 
 exports[`Every command changeImageGalleryIconNameToTopic: to one 1`] = `
 {
-  "mindmap, tree, list": [
+  "mindmap, tree, list, timeline, fishbone": [
     "- <topic central="true" text="Central" id="0"/>",
     "- in 0: <topic order="0" text="A" id="1" bgColor="#ff0000"><note><![CDATA[Of A]]></note></topic>",
     "- in 1: <topic order="0" text="A1" id="2" boundary="dotted" boundaryColor="#aabbcc" boundaryText="Group"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
@@ -756,6 +798,13 @@ exports[`Every command changeImageGalleryIconNameToTopic: to one 1`] = `
 
 exports[`Every command changeLayout: to another 1`] = `
 {
+  "fishbone": [
+    "- <map name="sample" layout="fishbone" backgroundColor="#fafafa" backgroundPattern="dots" backgroundGridSize="20" backgroundGridColor="#dddddd" version="tango"/>",
+    "+ <map name="sample" layout="tree" backgroundColor="#fafafa" backgroundPattern="dots" backgroundGridSize="20" backgroundGridColor="#dddddd" version="tango"/>",
+    "selected: 0 1 2 4 5 3-5",
+    "selected once undone: 0 1 2 4 5 3-5",
+    "selected once redone: 0 1 2 4 5 3-5",
+  ],
   "list": [
     "- <map name="sample" layout="list" backgroundColor="#fafafa" backgroundPattern="dots" backgroundGridSize="20" backgroundGridColor="#dddddd" version="tango"/>",
     "+ <map name="sample" layout="tree" backgroundColor="#fafafa" backgroundPattern="dots" backgroundGridSize="20" backgroundGridColor="#dddddd" version="tango"/>",
@@ -770,9 +819,16 @@ exports[`Every command changeLayout: to another 1`] = `
     "selected once undone: 0 1 2 4 5 3-5",
     "selected once redone: 0 1 2 4 5 3-5",
   ],
+  "timeline": [
+    "- <map name="sample" layout="timeline" backgroundColor="#fafafa" backgroundPattern="dots" backgroundGridSize="20" backgroundGridColor="#dddddd" version="tango"/>",
+    "+ <map name="sample" layout="tree" backgroundColor="#fafafa" backgroundPattern="dots" backgroundGridSize="20" backgroundGridColor="#dddddd" version="tango"/>",
+    "selected: 0 1 2 4 5 3-5",
+    "selected once undone: 0 1 2 4 5 3-5",
+    "selected once redone: 0 1 2 4 5 3-5",
+  ],
   "tree": [
     "- <map name="sample" layout="tree" backgroundColor="#fafafa" backgroundPattern="dots" backgroundGridSize="20" backgroundGridColor="#dddddd" version="tango"/>",
-    "+ <map name="sample" layout="list" backgroundColor="#fafafa" backgroundPattern="dots" backgroundGridSize="20" backgroundGridColor="#dddddd" version="tango"/>",
+    "+ <map name="sample" layout="timeline" backgroundColor="#fafafa" backgroundPattern="dots" backgroundGridSize="20" backgroundGridColor="#dddddd" version="tango"/>",
     "selected: 0 1 2 4 5 3-5",
     "selected once undone: 0 1 2 4 5 3-5",
     "selected once redone: 0 1 2 4 5 3-5",
@@ -782,6 +838,17 @@ exports[`Every command changeLayout: to another 1`] = `
 
 exports[`Every command changeLayout: to the one of the sides 1`] = `
 {
+  "fishbone": [
+    "- <map name="sample" layout="fishbone" backgroundColor="#fafafa" backgroundPattern="dots" backgroundGridSize="20" backgroundGridColor="#dddddd" version="tango"/>",
+    "- in 0: <topic order="1" text="B" id="3"/>",
+    "- in 0: <topic order="2" text="C" shrink="true" id="7"/>",
+    "+ <map name="sample" layout="mindmap" backgroundColor="#fafafa" backgroundPattern="dots" backgroundGridSize="20" backgroundGridColor="#dddddd" version="tango"/>",
+    "+ in 0: <topic order="1" text="C" shrink="true" id="7"/>",
+    "+ in 0: <topic order="2" text="B" id="3"/>",
+    "selected: 0 1 2 4 5 3-5",
+    "selected once undone: 0 1 2 4 5 3-5",
+    "selected once redone: 0 1 2 4 5 3-5",
+  ],
   "list": [
     "- <map name="sample" layout="list" backgroundColor="#fafafa" backgroundPattern="dots" backgroundGridSize="20" backgroundGridColor="#dddddd" version="tango"/>",
     "- in 0: <topic order="1" text="B" id="3"/>",
@@ -797,7 +864,18 @@ exports[`Every command changeLayout: to the one of the sides 1`] = `
     "- <map name="sample" layout="mindmap" backgroundColor="#fafafa" backgroundPattern="dots" backgroundGridSize="20" backgroundGridColor="#dddddd" version="tango"/>",
     "- in 0: <topic order="1" text="B" id="3"/>",
     "- in 0: <topic order="2" text="C" shrink="true" id="7"/>",
-    "+ <map name="sample" layout="list" backgroundColor="#fafafa" backgroundPattern="dots" backgroundGridSize="20" backgroundGridColor="#dddddd" version="tango"/>",
+    "+ <map name="sample" layout="fishbone" backgroundColor="#fafafa" backgroundPattern="dots" backgroundGridSize="20" backgroundGridColor="#dddddd" version="tango"/>",
+    "+ in 0: <topic order="1" text="C" shrink="true" id="7"/>",
+    "+ in 0: <topic order="2" text="B" id="3"/>",
+    "selected: 0 1 2 4 5 3-5",
+    "selected once undone: 0 1 2 4 5 3-5",
+    "selected once redone: 0 1 2 4 5 3-5",
+  ],
+  "timeline": [
+    "- <map name="sample" layout="timeline" backgroundColor="#fafafa" backgroundPattern="dots" backgroundGridSize="20" backgroundGridColor="#dddddd" version="tango"/>",
+    "- in 0: <topic order="1" text="B" id="3"/>",
+    "- in 0: <topic order="2" text="C" shrink="true" id="7"/>",
+    "+ <map name="sample" layout="mindmap" backgroundColor="#fafafa" backgroundPattern="dots" backgroundGridSize="20" backgroundGridColor="#dddddd" version="tango"/>",
     "+ in 0: <topic order="1" text="C" shrink="true" id="7"/>",
     "+ in 0: <topic order="2" text="B" id="3"/>",
     "selected: 0 1 2 4 5 3-5",
@@ -820,7 +898,7 @@ exports[`Every command changeLayout: to the one of the sides 1`] = `
 
 exports[`Every command changeRelationshipColor: of several 1`] = `
 {
-  "mindmap, tree, list": [
+  "mindmap, tree, list, timeline, fishbone": [
     "- <relationship srcTopicId="2" destTopicId="4" lineType="3" srcCtrlPoint="40,50" endArrow="false" startArrow="false" strokeStyle="dashed"/>",
     "- <relationship srcTopicId="3" destTopicId="5" lineType="3" endArrow="true" startArrow="false" strokeStyle="dashed"/>",
     "+ <relationship srcTopicId="2" destTopicId="4" lineType="3" srcCtrlPoint="40,50" endArrow="false" startArrow="false" strokeColor="#abc123" strokeStyle="dashed"/>",
@@ -834,7 +912,7 @@ exports[`Every command changeRelationshipColor: of several 1`] = `
 
 exports[`Every command changeRelationshipEndArrow: of several 1`] = `
 {
-  "mindmap, tree, list": [
+  "mindmap, tree, list, timeline, fishbone": [
     "- <relationship srcTopicId="2" destTopicId="4" lineType="3" srcCtrlPoint="40,50" endArrow="false" startArrow="false" strokeStyle="dashed"/>",
     "+ <relationship srcTopicId="2" destTopicId="4" lineType="3" srcCtrlPoint="40,50" endArrow="true" startArrow="false" strokeStyle="dashed"/>",
     "selected: 0 1 2 4 5 3-5",
@@ -846,7 +924,7 @@ exports[`Every command changeRelationshipEndArrow: of several 1`] = `
 
 exports[`Every command changeRelationshipStartArrow: of several 1`] = `
 {
-  "mindmap, tree, list": [
+  "mindmap, tree, list, timeline, fishbone": [
     "- <relationship srcTopicId="2" destTopicId="4" lineType="3" srcCtrlPoint="40,50" endArrow="false" startArrow="false" strokeStyle="dashed"/>",
     "- <relationship srcTopicId="3" destTopicId="5" lineType="3" endArrow="true" startArrow="false" strokeStyle="dashed"/>",
     "+ <relationship srcTopicId="2" destTopicId="4" lineType="3" srcCtrlPoint="40,50" endArrow="false" startArrow="true" strokeStyle="dashed"/>",
@@ -860,7 +938,7 @@ exports[`Every command changeRelationshipStartArrow: of several 1`] = `
 
 exports[`Every command changeRelationshipStrokeStyle: of several 1`] = `
 {
-  "mindmap, tree, list": [
+  "mindmap, tree, list, timeline, fishbone": [
     "- <relationship srcTopicId="2" destTopicId="4" lineType="3" srcCtrlPoint="40,50" endArrow="false" startArrow="false" strokeStyle="dashed"/>",
     "- <relationship srcTopicId="3" destTopicId="5" lineType="3" endArrow="true" startArrow="false" strokeStyle="dashed"/>",
     "+ <relationship srcTopicId="2" destTopicId="4" lineType="3" srcCtrlPoint="40,50" endArrow="false" startArrow="false" strokeStyle="solid"/>",
@@ -874,7 +952,7 @@ exports[`Every command changeRelationshipStrokeStyle: of several 1`] = `
 
 exports[`Every command changeShapeTypeToTopic: to one 1`] = `
 {
-  "mindmap, tree, list": [
+  "mindmap, tree, list, timeline, fishbone": [
     "- <topic central="true" text="Central" id="0"/>",
     "- in 0: <topic order="0" text="A" id="1" bgColor="#ff0000"><note><![CDATA[Of A]]></note></topic>",
     "- in 1: <topic order="0" text="A1" id="2" boundary="dotted" boundaryColor="#aabbcc" boundaryText="Group"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
@@ -896,7 +974,7 @@ exports[`Every command changeShapeTypeToTopic: to one 1`] = `
 
 exports[`Every command changeShapeTypeToTopic: to that of the theme 1`] = `
 {
-  "mindmap, tree, list": [
+  "mindmap, tree, list, timeline, fishbone": [
     "- in 3: <topic order="0" text="B1" shape="none" imageEmoji="🎉" id="4" fontStyle=";;;bold;italic;" textWidth="90"/>",
     "+ in 3: <topic order="0" text="B1" imageEmoji="🎉" id="4" fontStyle=";;;bold;italic;" textWidth="90"/>",
     "selected: 0 1 2 4 5 3-5",
@@ -908,7 +986,7 @@ exports[`Every command changeShapeTypeToTopic: to that of the theme 1`] = `
 
 exports[`Every command changeTaskToTopic: the priority and the day 1`] = `
 {
-  "mindmap, tree, list": [
+  "mindmap, tree, list, timeline, fishbone": [
     "- in 0: <topic order="0" text="A" id="1" bgColor="#ff0000"><note><![CDATA[Of A]]></note></topic>",
     "- in 1: <topic order="1" text="A2" id="6"><task progress="50"/></topic>",
     "- <topic position="400,400" text="Floating" id="5"/>",
@@ -924,7 +1002,7 @@ exports[`Every command changeTaskToTopic: the priority and the day 1`] = `
 
 exports[`Every command changeTaskToTopic: the progress of several, parent and child 1`] = `
 {
-  "mindmap, tree, list": [
+  "mindmap, tree, list, timeline, fishbone": [
     "- in 0: <topic order="0" text="A" id="1" bgColor="#ff0000"><note><![CDATA[Of A]]></note></topic>",
     "- in 1: <topic order="0" text="A1" id="2" boundary="dotted" boundaryColor="#aabbcc" boundaryText="Group"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
     "- in 1: <topic order="1" text="A2" id="6"><task progress="50"/></topic>",
@@ -942,7 +1020,7 @@ exports[`Every command changeTaskToTopic: the progress of several, parent and ch
 
 exports[`Every command changeTaskToTopic: to none 1`] = `
 {
-  "mindmap, tree, list": [
+  "mindmap, tree, list, timeline, fishbone": [
     "- in 1: <topic order="1" text="A2" id="6"><task progress="50"/></topic>",
     "+ in 1: <topic order="1" text="A2" id="6"/>",
     "selected: 0 1 2 4 5 3-5",
@@ -954,6 +1032,13 @@ exports[`Every command changeTaskToTopic: to none 1`] = `
 
 exports[`Every command changeTasksToCentral: to the central topic 1`] = `
 {
+  "fishbone": [
+    "- <map name="sample" layout="fishbone" backgroundColor="#fafafa" backgroundPattern="dots" backgroundGridSize="20" backgroundGridColor="#dddddd" version="tango"/>",
+    "+ <map name="sample" layout="fishbone" backgroundColor="#fafafa" backgroundPattern="dots" backgroundGridSize="20" backgroundGridColor="#dddddd" tasksToCentral="true" version="tango"/>",
+    "selected: 0 1 2 4 5 3-5",
+    "selected once undone: 0 1 2 4 5 3-5",
+    "selected once redone: 0 1 2 4 5 3-5",
+  ],
   "list": [
     "- <map name="sample" layout="list" backgroundColor="#fafafa" backgroundPattern="dots" backgroundGridSize="20" backgroundGridColor="#dddddd" version="tango"/>",
     "+ <map name="sample" layout="list" backgroundColor="#fafafa" backgroundPattern="dots" backgroundGridSize="20" backgroundGridColor="#dddddd" tasksToCentral="true" version="tango"/>",
@@ -964,6 +1049,13 @@ exports[`Every command changeTasksToCentral: to the central topic 1`] = `
   "mindmap": [
     "- <map name="sample" layout="mindmap" backgroundColor="#fafafa" backgroundPattern="dots" backgroundGridSize="20" backgroundGridColor="#dddddd" version="tango"/>",
     "+ <map name="sample" layout="mindmap" backgroundColor="#fafafa" backgroundPattern="dots" backgroundGridSize="20" backgroundGridColor="#dddddd" tasksToCentral="true" version="tango"/>",
+    "selected: 0 1 2 4 5 3-5",
+    "selected once undone: 0 1 2 4 5 3-5",
+    "selected once redone: 0 1 2 4 5 3-5",
+  ],
+  "timeline": [
+    "- <map name="sample" layout="timeline" backgroundColor="#fafafa" backgroundPattern="dots" backgroundGridSize="20" backgroundGridColor="#dddddd" version="tango"/>",
+    "+ <map name="sample" layout="timeline" backgroundColor="#fafafa" backgroundPattern="dots" backgroundGridSize="20" backgroundGridColor="#dddddd" tasksToCentral="true" version="tango"/>",
     "selected: 0 1 2 4 5 3-5",
     "selected once undone: 0 1 2 4 5 3-5",
     "selected once redone: 0 1 2 4 5 3-5",
@@ -980,7 +1072,7 @@ exports[`Every command changeTasksToCentral: to the central topic 1`] = `
 
 exports[`Every command changeTextToStickyNote: to nothing 1`] = `
 {
-  "mindmap, tree, list": [
+  "mindmap, tree, list, timeline, fishbone": [
     "- <sticky id="1" position="-420,-260" text="Yellow"/>",
     "+ <sticky id="1" position="-420,-260"/>",
     "selected: 0 1 2 4 5 3-5",
@@ -992,7 +1084,7 @@ exports[`Every command changeTextToStickyNote: to nothing 1`] = `
 
 exports[`Every command changeTextToStickyNote: to one line 1`] = `
 {
-  "mindmap, tree, list": [
+  "mindmap, tree, list, timeline, fishbone": [
     "- <sticky id="2" position="260,-300" bgColor="#fbcfe8"><text><![CDATA[Two
 lines]]></text></sticky>",
     "+ <sticky id="2" position="260,-300" text="Same &amp; &lt;b&gt;same&lt;/b&gt;" bgColor="#fbcfe8"/>",
@@ -1005,7 +1097,7 @@ lines]]></text></sticky>",
 
 exports[`Every command changeTextToStickyNote: to one with what is not saved 1`] = `
 {
-  "mindmap, tree, list": [
+  "mindmap, tree, list, timeline, fishbone": [
     "- <sticky id="1" position="-420,-260" text="Yellow"/>",
     "+ <sticky id="1" position="-420,-260"><text><![CDATA[ab
 c
@@ -1019,7 +1111,7 @@ c
 
 exports[`Every command changeTextToStickyNote: to several 1`] = `
 {
-  "mindmap, tree, list": [
+  "mindmap, tree, list, timeline, fishbone": [
     "- <sticky id="1" position="-420,-260" text="Yellow"/>",
     "+ <sticky id="1" position="-420,-260"><text><![CDATA[One
 two ]]]]><![CDATA[>
@@ -1033,7 +1125,7 @@ two ]]]]><![CDATA[>
 
 exports[`Every command changeTextToTopic: to nothing 1`] = `
 {
-  "mindmap, tree, list": [
+  "mindmap, tree, list, timeline, fishbone": [
     "- in 0: <topic order="0" text="A" id="1" bgColor="#ff0000"><note><![CDATA[Of A]]></note></topic>",
     "- in 1: <topic order="0" text="A1" id="2" boundary="dotted" boundaryColor="#aabbcc" boundaryText="Group"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
     "- in 3: <topic order="0" text="B1" shape="none" imageEmoji="🎉" id="4" fontStyle=";;;bold;italic;" textWidth="90"/>",
@@ -1053,7 +1145,7 @@ exports[`Every command changeTextToTopic: to nothing 1`] = `
 
 exports[`Every command changeTextToTopic: to one line 1`] = `
 {
-  "mindmap, tree, list": [
+  "mindmap, tree, list, timeline, fishbone": [
     "- <topic central="true" text="Central" id="0"/>",
     "- in 0: <topic order="0" text="A" id="1" bgColor="#ff0000"><note><![CDATA[Of A]]></note></topic>",
     "- in 1: <topic order="0" text="A1" id="2" boundary="dotted" boundaryColor="#aabbcc" boundaryText="Group"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
@@ -1075,7 +1167,7 @@ exports[`Every command changeTextToTopic: to one line 1`] = `
 
 exports[`Every command changeTextToTopic: to one with what is not saved 1`] = `
 {
-  "mindmap, tree, list": [
+  "mindmap, tree, list, timeline, fishbone": [
     "- in 0: <topic order="0" text="A" id="1" bgColor="#ff0000"><note><![CDATA[Of A]]></note></topic>",
     "- in 1: <topic order="0" text="A1" id="2" boundary="dotted" boundaryColor="#aabbcc" boundaryText="Group"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
     "- in 3: <topic order="0" text="B1" shape="none" imageEmoji="🎉" id="4" fontStyle=";;;bold;italic;" textWidth="90"/>",
@@ -1105,7 +1197,7 @@ c
 
 exports[`Every command changeTextToTopic: to several 1`] = `
 {
-  "mindmap, tree, list": [
+  "mindmap, tree, list, timeline, fishbone": [
     "- in 0: <topic order="0" text="A" id="1" bgColor="#ff0000"><note><![CDATA[Of A]]></note></topic>",
     "- in 1: <topic order="0" text="A1" id="2" boundary="dotted" boundaryColor="#aabbcc" boundaryText="Group"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
     "- in 3: <topic order="0" text="B1" shape="none" imageEmoji="🎉" id="4" fontStyle=";;;bold;italic;" textWidth="90"/>",
@@ -1135,7 +1227,7 @@ two ]]]]><![CDATA[>
 
 exports[`Every command changeTextWidthToTopic: to one 1`] = `
 {
-  "mindmap, tree, list": [
+  "mindmap, tree, list, timeline, fishbone": [
     "- <topic central="true" text="Central" id="0"/>",
     "- in 0: <topic order="0" text="A" id="1" bgColor="#ff0000"><note><![CDATA[Of A]]></note></topic>",
     "- in 1: <topic order="0" text="A1" id="2" boundary="dotted" boundaryColor="#aabbcc" boundaryText="Group"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
@@ -1157,7 +1249,7 @@ exports[`Every command changeTextWidthToTopic: to one 1`] = `
 
 exports[`Every command changeTextWidthToTopic: to one too narrow 1`] = `
 {
-  "mindmap, tree, list": [
+  "mindmap, tree, list, timeline, fishbone": [
     "- in 0: <topic order="0" text="A" id="1" bgColor="#ff0000"><note><![CDATA[Of A]]></note></topic>",
     "- in 1: <topic order="0" text="A1" id="2" boundary="dotted" boundaryColor="#aabbcc" boundaryText="Group"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
     "- in 3: <topic order="0" text="B1" shape="none" imageEmoji="🎉" id="4" fontStyle=";;;bold;italic;" textWidth="90"/>",
@@ -1177,7 +1269,7 @@ exports[`Every command changeTextWidthToTopic: to one too narrow 1`] = `
 
 exports[`Every command changeTextWidthToTopic: to that of its text 1`] = `
 {
-  "mindmap, tree, list": [
+  "mindmap, tree, list, timeline, fishbone": [
     "- in 3: <topic order="0" text="B1" shape="none" imageEmoji="🎉" id="4" fontStyle=";;;bold;italic;" textWidth="90"/>",
     "+ in 3: <topic order="0" text="B1" shape="none" imageEmoji="🎉" id="4" fontStyle=";;;bold;italic;"/>",
     "selected: 0 1 2 4 5 3-5",
@@ -1189,6 +1281,13 @@ exports[`Every command changeTextWidthToTopic: to that of its text 1`] = `
 
 exports[`Every command changeTheme: to another 1`] = `
 {
+  "fishbone": [
+    "- <map name="sample" layout="fishbone" backgroundColor="#fafafa" backgroundPattern="dots" backgroundGridSize="20" backgroundGridColor="#dddddd" version="tango"/>",
+    "+ <map name="sample" theme="ocean" layout="fishbone" backgroundColor="#fafafa" backgroundPattern="dots" backgroundGridSize="20" backgroundGridColor="#dddddd" version="tango"/>",
+    "selected: 0 1 2 4 5 3-5",
+    "selected once undone: 0 1 2 4 5 3-5",
+    "selected once redone: 0 1 2 4 5 3-5",
+  ],
   "list": [
     "- <map name="sample" layout="list" backgroundColor="#fafafa" backgroundPattern="dots" backgroundGridSize="20" backgroundGridColor="#dddddd" version="tango"/>",
     "+ <map name="sample" theme="ocean" layout="list" backgroundColor="#fafafa" backgroundPattern="dots" backgroundGridSize="20" backgroundGridColor="#dddddd" version="tango"/>",
@@ -1199,6 +1298,13 @@ exports[`Every command changeTheme: to another 1`] = `
   "mindmap": [
     "- <map name="sample" layout="mindmap" backgroundColor="#fafafa" backgroundPattern="dots" backgroundGridSize="20" backgroundGridColor="#dddddd" version="tango"/>",
     "+ <map name="sample" theme="ocean" layout="mindmap" backgroundColor="#fafafa" backgroundPattern="dots" backgroundGridSize="20" backgroundGridColor="#dddddd" version="tango"/>",
+    "selected: 0 1 2 4 5 3-5",
+    "selected once undone: 0 1 2 4 5 3-5",
+    "selected once redone: 0 1 2 4 5 3-5",
+  ],
+  "timeline": [
+    "- <map name="sample" layout="timeline" backgroundColor="#fafafa" backgroundPattern="dots" backgroundGridSize="20" backgroundGridColor="#dddddd" version="tango"/>",
+    "+ <map name="sample" theme="ocean" layout="timeline" backgroundColor="#fafafa" backgroundPattern="dots" backgroundGridSize="20" backgroundGridColor="#dddddd" version="tango"/>",
     "selected: 0 1 2 4 5 3-5",
     "selected once undone: 0 1 2 4 5 3-5",
     "selected once redone: 0 1 2 4 5 3-5",
@@ -1224,7 +1330,7 @@ exports[`Every command deleteEntities: a collapsed one, with a relationship from
     "selected once undone: 0 7",
     "selected once redone: 0",
   ],
-  "tree, list": [
+  "tree, list, timeline, fishbone": [
     "- in 0: <topic order="2" text="C" shrink="true" id="7"/>",
     "- in 7: <topic order="0" text="C1" id="8"/>",
     "- in 8: <topic order="0" text="C11" id="9"/>",
@@ -1240,7 +1346,7 @@ exports[`Every command deleteEntities: a collapsed one, with a relationship from
 
 exports[`Every command deleteEntities: one of each, and a sticky note 1`] = `
 {
-  "mindmap, tree, list": [
+  "mindmap, tree, list, timeline, fishbone": [
     "- in 3: <topic order="0" text="B1" shape="none" imageEmoji="🎉" id="4" fontStyle=";;;bold;italic;" textWidth="90"/>",
     "- <relationship srcTopicId="2" destTopicId="4" lineType="3" srcCtrlPoint="40,50" endArrow="false" startArrow="false" strokeStyle="dashed"/>",
     "- <relationship srcTopicId="3" destTopicId="5" lineType="3" endArrow="true" startArrow="false" strokeStyle="dashed"/>",
@@ -1254,7 +1360,7 @@ exports[`Every command deleteEntities: one of each, and a sticky note 1`] = `
 
 exports[`Every command deleteEntities: only relationships 1`] = `
 {
-  "mindmap, tree, list": [
+  "mindmap, tree, list, timeline, fishbone": [
     "- <relationship srcTopicId="2" destTopicId="4" lineType="3" srcCtrlPoint="40,50" endArrow="false" startArrow="false" strokeStyle="dashed"/>",
     "- <relationship srcTopicId="3" destTopicId="5" lineType="3" endArrow="true" startArrow="false" strokeStyle="dashed"/>",
     "selected: 0 1 2 4 5",
@@ -1266,7 +1372,7 @@ exports[`Every command deleteEntities: only relationships 1`] = `
 
 exports[`Every command deleteEntities: only sticky notes 1`] = `
 {
-  "mindmap, tree, list": [
+  "mindmap, tree, list, timeline, fishbone": [
     "- <sticky id="1" position="-420,-260" text="Yellow"/>",
     "- <sticky id="2" position="260,-300" bgColor="#fbcfe8"><text><![CDATA[Two
 lines]]></text></sticky>",
@@ -1294,7 +1400,7 @@ exports[`Every command deleteEntities: several branches, one inside another 1`] 
     "selected once undone: 1 3",
     "selected once redone: 3",
   ],
-  "tree, list": [
+  "tree, list, timeline, fishbone": [
     "- in 0: <topic order="0" text="A" id="1" bgColor="#ff0000"><note><![CDATA[Of A]]></note></topic>",
     "- in 1: <topic order="0" text="A1" id="2" boundary="dotted" boundaryColor="#aabbcc" boundaryText="Group"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
     "- in 1: <topic order="1" text="A2" id="6"><task progress="50"/></topic>",
@@ -1318,7 +1424,7 @@ exports[`Every command deleteEntities: several branches, one inside another 1`] 
 
 exports[`Every command deleteEntities: topics and relationships 1`] = `
 {
-  "mindmap, tree, list": [
+  "mindmap, tree, list, timeline, fishbone": [
     "- in 0: <topic order="3" text="D" id="10"/>",
     "- in 5: <topic order="0" text="F1" id="11"/>",
     "- <relationship srcTopicId="2" destTopicId="4" lineType="3" srcCtrlPoint="40,50" endArrow="false" startArrow="false" strokeStyle="dashed"/>",
@@ -1332,7 +1438,7 @@ exports[`Every command deleteEntities: topics and relationships 1`] = `
 
 exports[`Every command dragTopic: a floating one 1`] = `
 {
-  "mindmap, tree, list": [
+  "mindmap, tree, list, timeline, fishbone": [
     "- <topic position="400,400" text="Floating" id="5"/>",
     "+ in 1: <topic order="2" text="Floating" id="5"/>",
     "selected: 0 1 2 4 5",
@@ -1353,7 +1459,7 @@ exports[`Every command dragTopic: to another parent 1`] = `
     "selected once undone: 0 1 2 4 5 3-5",
     "selected once redone: 0 1 2 4 5 3-5",
   ],
-  "tree, list": [
+  "tree, list, timeline, fishbone": [
     "- in 0: <topic order="0" text="A" id="1" bgColor="#ff0000"><note><![CDATA[Of A]]></note></topic>",
     "- in 0: <topic order="1" text="B" id="3"/>",
     "- in 0: <topic order="2" text="C" shrink="true" id="7"/>",
@@ -1371,7 +1477,7 @@ exports[`Every command dragTopic: to another parent 1`] = `
 
 exports[`Every command dragTopic: to another place of the same one 1`] = `
 {
-  "mindmap, tree, list": [
+  "mindmap, tree, list, timeline, fishbone": [
     "- in 1: <topic order="0" text="A1" id="2" boundary="dotted" boundaryColor="#aabbcc" boundaryText="Group"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
     "- in 1: <topic order="1" text="A2" id="6"><task progress="50"/></topic>",
     "+ in 1: <topic order="0" text="A2" id="6"><task progress="50"/></topic>",
@@ -1394,7 +1500,7 @@ exports[`Every command dragTopic: to nowhere 1`] = `
     "selected once undone: 0 1 2 4 5 3-5",
     "selected once redone: 0 1 2 4 5 3-5",
   ],
-  "tree, list": [
+  "tree, list, timeline, fishbone": [
     "- in 0: <topic order="0" text="A" id="1" bgColor="#ff0000"><note><![CDATA[Of A]]></note></topic>",
     "- in 0: <topic order="1" text="B" id="3"/>",
     "- in 0: <topic order="2" text="C" shrink="true" id="7"/>",
@@ -1423,7 +1529,7 @@ exports[`Every command dragTopic: to the central topic 1`] = `
     "selected once undone: 0 1 2 4 5 3-5",
     "selected once redone: 0 1 2 4 5 3-5",
   ],
-  "tree, list": [
+  "tree, list, timeline, fishbone": [
     "- in 0: <topic order="0" text="A" id="1" bgColor="#ff0000"><note><![CDATA[Of A]]></note></topic>",
     "- in 0: <topic order="1" text="B" id="3"/>",
     "- in 3: <topic order="0" text="B1" shape="none" imageEmoji="🎉" id="4" fontStyle=";;;bold;italic;" textWidth="90"/>",
@@ -1443,7 +1549,7 @@ exports[`Every command dragTopic: to the central topic 1`] = `
 
 exports[`Every command moveControlPoint: of the end 1`] = `
 {
-  "mindmap, tree, list": [
+  "mindmap, tree, list, timeline, fishbone": [
     "- <relationship srcTopicId="2" destTopicId="4" lineType="3" srcCtrlPoint="40,50" endArrow="false" startArrow="false" strokeStyle="dashed"/>",
     "+ <relationship srcTopicId="2" destTopicId="4" lineType="3" srcCtrlPoint="40,50" destCtrlPoint="-30,45" endArrow="false" startArrow="false" strokeStyle="dashed"/>",
     "selected: 0 1 2 4 5 2-4 3-5",
@@ -1455,7 +1561,7 @@ exports[`Every command moveControlPoint: of the end 1`] = `
 
 exports[`Every command moveControlPoint: of the start 1`] = `
 {
-  "mindmap, tree, list": [
+  "mindmap, tree, list, timeline, fishbone": [
     "- <relationship srcTopicId="3" destTopicId="5" lineType="3" endArrow="true" startArrow="false" strokeStyle="dashed"/>",
     "+ <relationship srcTopicId="3" destTopicId="5" lineType="3" srcCtrlPoint="30,45" endArrow="true" startArrow="false" strokeStyle="dashed"/>",
     "selected: 0 1 2 4 5 3-5",
@@ -1467,7 +1573,7 @@ exports[`Every command moveControlPoint: of the start 1`] = `
 
 exports[`Every command moveStickyNote: to another place 1`] = `
 {
-  "mindmap, tree, list": [
+  "mindmap, tree, list, timeline, fishbone": [
     "- <sticky id="1" position="-420,-260" text="Yellow"/>",
     "+ <sticky id="1" position="78,0" text="Yellow"/>",
     "selected: 0 1 2 4 5 3-5",
@@ -1479,7 +1585,7 @@ exports[`Every command moveStickyNote: to another place 1`] = `
 
 exports[`Every command moveTopic: a floating one 1`] = `
 {
-  "mindmap, tree, list": [
+  "mindmap, tree, list, timeline, fishbone": [
     "- <topic position="400,400" text="Floating" id="5"/>",
     "+ <topic position="-310,420" text="Floating" id="5"/>",
     "selected: 0 1 2 4 5 3-5",
@@ -1491,7 +1597,7 @@ exports[`Every command moveTopic: a floating one 1`] = `
 
 exports[`Every command removeFeatureFromTopic: one of two 1`] = `
 {
-  "mindmap, tree, list": [
+  "mindmap, tree, list, timeline, fishbone": [
     "- in 1: <topic order="0" text="A1" id="2" boundary="dotted" boundaryColor="#aabbcc" boundaryText="Group"><link url="https://example.org/" urlType="url"/><eicon id="⭐"/></topic>",
     "+ in 1: <topic order="0" text="A1" id="2" boundary="dotted" boundaryColor="#aabbcc" boundaryText="Group"><eicon id="⭐"/></topic>",
     "selected: 0 1 2 4 5 3-5",
@@ -1503,7 +1609,7 @@ exports[`Every command removeFeatureFromTopic: one of two 1`] = `
 
 exports[`Every command removeFeatureFromTopic: the note 1`] = `
 {
-  "mindmap, tree, list": [
+  "mindmap, tree, list, timeline, fishbone": [
     "- in 0: <topic order="0" text="A" id="1" bgColor="#ff0000"><note><![CDATA[Of A]]></note></topic>",
     "+ in 0: <topic order="0" text="A" id="1" bgColor="#ff0000"/>",
     "selected: 0 1 2 4 5 3-5",
@@ -1515,7 +1621,7 @@ exports[`Every command removeFeatureFromTopic: the note 1`] = `
 
 exports[`Every command shrinkBranch: of one that was collapsed 1`] = `
 {
-  "mindmap, tree, list": [
+  "mindmap, tree, list, timeline, fishbone": [
     "- in 0: <topic order="2" text="C" shrink="true" id="7"/>",
     "+ in 0: <topic order="2" text="C" id="7"/>",
     "selected: 0 1 2 4 5 3-5",
@@ -1527,7 +1633,7 @@ exports[`Every command shrinkBranch: of one that was collapsed 1`] = `
 
 exports[`Every command shrinkBranch: of several, one inside another 1`] = `
 {
-  "mindmap, tree, list": [
+  "mindmap, tree, list, timeline, fishbone": [
     "- in 0: <topic order="0" text="A" id="1" bgColor="#ff0000"><note><![CDATA[Of A]]></note></topic>",
     "- in 0: <topic order="1" text="B" id="3"/>",
     "- in 7: <topic order="0" text="C1" id="8"/>",

@@ -648,7 +648,7 @@
   "editor-tour.layout.description": [
     {
       "type": 0,
-      "value": "Hiển thị sơ đồ dưới dạng sơ đồ tư duy, cây hoặc danh sách. Bạn có thể chuyển đổi bất cứ lúc nào mà các chủ đề vẫn giữ nguyên."
+      "value": "Hiển thị sơ đồ dưới dạng sơ đồ tư duy, cây, danh sách, dòng thời gian hoặc xương cá. Bạn có thể chuyển đổi bất cứ lúc nào mà các chủ đề vẫn giữ nguyên."
     }
   ],
   "editor-tour.layout.title": [
@@ -1029,6 +1029,18 @@
       "value": "Chọn bố cục"
     }
   ],
+  "layout.fishbone.description": [
+    {
+      "type": 0,
+      "value": "Các nguyên nhân nằm trên những xương dẫn tới chủ đề trung tâm. Phù hợp nhất để tìm ra điều gì đứng sau một vấn đề (biểu đồ Ishikawa)."
+    }
+  ],
+  "layout.fishbone.name": [
+    {
+      "type": 0,
+      "value": "Xương cá"
+    }
+  ],
   "layout.list.description": [
     {
       "type": 0,
@@ -1051,6 +1063,18 @@
     {
       "type": 0,
       "value": "Sơ đồ tư duy"
+    }
+  ],
+  "layout.timeline.description": [
+    {
+      "type": 0,
+      "value": "Các chủ đề chính nằm dọc theo một trục, mỗi chủ đề có nhánh ở trên hoặc dưới trục. Phù hợp nhất cho kế hoạch, lộ trình và lịch sử."
+    }
+  ],
+  "layout.timeline.name": [
+    {
+      "type": 0,
+      "value": "Dòng thời gian"
     }
   ],
   "layout.tree.description": [

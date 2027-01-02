@@ -17,9 +17,9 @@
  */
 
 import LayoutManager from '../../../src/components/layout/LayoutManager';
-import SymmetricSorter from '../../../src/components/layout/SymmetricSorter';
-import BalancedSorter from '../../../src/components/layout/BalancedSorter';
-import TreeSorter from '../../../src/components/layout/TreeSorter';
+import SymmetricSorter from '../../../src/components/layout/mindmap/SymmetricSorter';
+import BalancedSorter from '../../../src/components/layout/mindmap/BalancedSorter';
+import TreeSorter from '../../../src/components/layout/tree/TreeSorter';
 import type { SorterPrediction } from '../../../src/components/layout/ChildrenSorterStrategy';
 import type ChildrenSorterStrategy from '../../../src/components/layout/ChildrenSorterStrategy';
 
